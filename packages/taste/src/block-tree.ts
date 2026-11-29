@@ -18,14 +18,19 @@ export type TemplateNode = {
 
 const partNode = Symbol("part")
 
-type PartNode = TemplateNode & { readonly [partNode]: true }
+export type PartNode = TemplateNode & { readonly [partNode]: true }
 
-export type LayoutFrame = {
-  readonly type: "frame"
-  readonly name: string
-  readonly props?: TemplateProps & { readonly text?: never; readonly geometry?: never }
-  readonly children?: readonly (LayoutFrame | PartNode)[]
+const layoutFields = ["box", "sizing", "layout", "cell", "plot", "absolute"] as const
+const placing: ReadonlySet<string> = new Set(layoutFields)
+
+export type LayoutProps = Pick<TemplateProps, (typeof layoutFields)[number]>
+
+export type Content = {
+  readonly props?: LayoutProps
+  readonly children: readonly (LayoutFrame | PartNode)[]
 }
+
+export type LayoutFrame = Content & { readonly type: "frame"; readonly name: string }
 
 export function markPart(node: TemplateNode): PartNode {
   return { ...node, [partNode]: true }
@@ -33,7 +38,8 @@ export function markPart(node: TemplateNode): PartNode {
 
 export function checkLayout(node: LayoutFrame | PartNode): void {
   if (partNode in node) return
-  if (node.type !== "frame" || node.props?.text !== undefined || node.props?.geometry !== undefined)
-    throw new Error(`${node.name}: use a part for drawing layers`)
-  node.children?.forEach(checkLayout)
+  const type: string = node.type
+  const drawn = type === "frame" ? Object.keys(node.props ?? {}).find((key) => !placing.has(key)) : type
+  if (drawn !== undefined) throw new Error(`${node.name}: draw ${drawn} with a part`)
+  node.children.forEach(checkLayout)
 }
