@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { compiled } from "./testing/agent-fixtures.js"
+import { compiled, minter } from "./testing/agent-fixtures.js"
 import { doomFromTree } from "./doom-tree.js"
 import { parentOf, propOf } from "./doom-walk.js"
 import type { NodeId } from "./ids.js"
@@ -189,6 +189,30 @@ describe("deleting the slide a line points into", () => {
   it("leaves a line on the deleted slide alone", () => {
     const grown = slides()
     expect(freeLineEnds(grown.doom, detach([grown.slides[0]!]), measure)).toEqual(detach([grown.slides[0]!]))
+  })
+
+  it("leaves a line on the deleted slide alone when the same batch moves it and deletes its shape", () => {
+    const grown = deck()
+    const first = grown.slides[0]!
+    const writes: readonly Write[] = [
+      { node: grown.ids.l!, prop: "parent", value: { id: first, at: orderKeyBetween(null, null) } },
+      ...detach([grown.ids.j!, first]),
+    ]
+    expect(freeLineEnds(grown.doom, writes, measure)).toEqual(writes)
+  })
+
+  it("frees the end where it painted when the agent moves the line's frame off the slide it deleted", () => {
+    const grown = deck()
+    const [first, second] = [grown.slides[0]!, grown.slides[1]!]
+    const removed = step(grown.doom, "remove", compiled(grown.doom, { op: "remove", targets: [first] })).after
+    const moved = compiled(removed, { op: "move", targets: [grown.ids.j!], parent: second }, minter(), {
+      read: grown.doom,
+    })
+    const line = moved.find((write) => write.node === grown.ids.l && write.prop === "geometry")
+    expect(line?.value).toMatchObject({ start: { x: 300, y: 225 } })
+    expect(startOf(step(removed, "move", moved).after, second, grown.ids.l!)).toEqual(
+      startOf(grown.doom, first, grown.ids.l!),
+    )
   })
 })
 
