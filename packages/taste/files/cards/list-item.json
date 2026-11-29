@@ -1,0 +1,137 @@
+{
+  "name": "list item",
+  "kind": "part",
+  "job": "One entry in a list: a bullet, number or tick with its text.",
+  "references": [
+    {
+      "title": "BCG, The Economic Impact of Ford and the F-Series",
+      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "page": 2,
+      "what was measured": "First two entries in the numbered approach list. Source page [960.0, 540.0] pt, fitted at 2 px/pt. first-line bboxes [100.213, 338.969, 304.212, 354.593] and [100.213, 373.769, 264.975, 389.393], first text font 12.0 pt. Measured type-size=24.000, entry-pitch=2.900."
+    },
+    {
+      "title": "Bain, Syracuse University Diagnostic Report",
+      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "page": 11,
+      "what was measured": "First two entries in the main bullets. Source page [720.0, 540.0] pt, fitted at 2 px/pt. first-line bboxes [47.175, 114.836, 314.14, 139.153] and [36.24, 156.86, 110.96, 181.148], first text font 20.064 pt. Measured type-size=40.128, entry-pitch=2.095."
+    },
+    {
+      "title": "Essex County Council, Corporate Performance Report Summary, January 2025",
+      "url": "https://data.essex.gov.uk/download/2oo95/fv3/Corporate%20Performance%20Report%20Q2%20Scrutiny%2021.01.2025%20%281%29.pdf",
+      "page": 2,
+      "what was measured": "First two entries in the right-hand question list. Source page [960.0, 540.0] pt, fitted at 2 px/pt. first-line bboxes [599.21, 191.93, 856.597, 211.88] and [599.21, 271.586, 890.039, 291.566], first text font 15.96 pt. Measured type-size=31.920, entry-pitch=4.991."
+    }
+  ],
+  "rules": [
+    {
+      "id": "list-item-parallel",
+      "rule": "Do same-level list items use parallel grammatical structure?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-item-numbering",
+      "rule": "If items are sequential or ranked, does numbering show that order?",
+      "source": {
+        "id": "MSL",
+        "section": "Numbered lists"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-item-unordered",
+      "rule": "If sequence and priority are immaterial, do the entries use bullets?",
+      "source": {
+        "id": "MSL",
+        "section": "Bulleted lists"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-item-lead-in",
+      "rule": "Does a heading or lead-in introduce the items?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-item-one-sentence",
+      "rule": "For a GOV.UK-style bullet list, is each item at most one sentence?",
+      "source": {
+        "id": "GOVAZ",
+        "section": "Bullet points and steps"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-item-terminators",
+      "rule": "Do bullet items avoid trailing semicolons, commas and conjunctions?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-item-icon-consistency",
+      "rule": "In an icon-led list, does any change of icon convey meaning?",
+      "source": {
+        "id": "USIL",
+        "section": "Usability guidance / Use the same icon for each item"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-item-contrast",
+      "rule": "Does essential text meet WCAG AA against its immediate background, with at least 4.5:1 for normal text and 3:1 for large text?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Success Criterion 1.4.3 and Key Terms / large scale"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "One item",
+      "expected": "Show it as standalone text unless it is an explicitly numbered step in a larger sequence."
+    },
+    {
+      "case": "20 items",
+      "expected": "Split into meaningful groups or pages and preserve numbering for ordered items."
+    },
+    {
+      "case": "Two-line item",
+      "expected": "Use a hanging indent so its second line starts under the text."
+    },
+    {
+      "case": "Mixed fragments and sentences",
+      "expected": "Edit same-level entries into one grammatical form."
+    }
+  ],
+  "measures": [
+    {
+      "id": "type-size",
+      "what": "List body font size",
+      "how": "Read the first line’s content font size, excluding the bullet or number, on the fitted 1920 × 1080 slide.",
+      "min": 24.0,
+      "max": 40.128,
+      "unit": "px",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    },
+    {
+      "id": "entry-pitch",
+      "what": "First-line spacing between neighbouring entries",
+      "how": "Subtract the tops of adjacent same-level first-line text boxes and divide by the first entry’s font size.",
+      "min": 2.094,
+      "max": 4.991,
+      "unit": "font sizes",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    }
+  ]
+}

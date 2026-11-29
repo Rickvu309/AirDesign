@@ -1,0 +1,155 @@
+{
+  "name": "statement",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Give one message the whole slide. A single large sentence, with an optional short lead and support line, for a point that needs no chart.",
+  "references": [
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 165,
+      "what was measured": "Printed slide 12 of the initiative-detail deck: “Recommendation 2: Increase field intake …” on a full-width green band. Source page [756.1, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Statement lines x 36.0–750.2, y 247.4–293.7 pt, 20.0 pt bold; band y 227.6–312.4. Measured statement-type-size=40.0 px, statement-words=19 (after the 2-word lead), statement-lines=2."
+    },
+    {
+      "title": "Accenture Strategy for thinktv, The Moneyball Moment for Marketing in Canada",
+      "url": "https://thinktv.ca/wp-content/uploads/2019/03/Accenture-Presentation-Feb-25.pdf",
+      "page": 7,
+      "what was measured": "Section statement “Canadian companies can justify an increase in their overall media spend” with the lead number 1 and a support line beneath. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Statement lines x 103.0–846.0, y 91.6–255.8 pt at 44.0 pt; lead x 25.0–65.0 at 60.0 pt; support y 262.2–298.0 at 32.0 pt bold. Measured statement-type-size=88.0 px, statement-words=11, statement-lines=3, support-to-statement size 0.727."
+    },
+    {
+      "title": "Global Fashion Group, Capital Markets Day 2023 presentation",
+      "url": "https://irpages2.eqs.com/download/companies/globalfashion/Presentations/GFG_2023CMD_presentation.pdf",
+      "page": 4,
+      "what was measured": "Vision statement “Our vision is to be the #1 fashion and lifestyle destination in LATAM, SEA & ANZ”, lead words in accent colour, a lighter purpose line beneath and a photograph at right. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Statement lines x 66.0–293.7, y 40.2–282.7 pt at 37.0 pt bold; support lines y 320.1–442.5 at 37.0 pt regular. Measured statement-type-size=74.0 px, statement-words=16, statement-lines=6."
+    }
+  ],
+  "rules": [
+    {
+      "id": "statement-one-idea",
+      "rule": "Does the slide carry one idea only, with no bullet list, chart or table competing with the statement?",
+      "source": {
+        "id": "FIELD-how-to-design-a-better-pitch-deck",
+        "section": "Simple: one idea per slide"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "statement-declarative",
+      "rule": "Is the statement a single declarative sentence rather than a topic label or a list of features?",
+      "source": {
+        "id": "FIELD-writing-a-business-plan",
+        "section": "Company purpose: a single declarative sentence"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "statement-glance",
+      "rule": "Can a reader take in the statement’s meaning within three seconds?",
+      "source": {
+        "id": "FIELD-the-glance-test",
+        "section": "The glance test: meaning clear in three seconds or less"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "statement-set-apart",
+      "rule": "Is the statement marked as the most important thing by size or contrast, with empty space around it?",
+      "source": {
+        "id": "FIELD-the-glance-test",
+        "section": "Contrast and whitespace mark the most important information"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "statement-legible-weight",
+      "rule": "Is the statement set in large, heavy, simple type rather than thin light text?",
+      "source": {
+        "id": "FIELD-how-to-design-a-better-pitch-deck",
+        "section": "Legible: large, bold, simple type with strong contrast"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "statement-lead",
+      "rule": "If a lead is shown, is it a short section number or name placed before the statement and set apart by colour, weight or size?",
+      "source": {
+        "id": "REF-BCG-DALLAS",
+        "section": "PDF p. 165, “Recommendation 2:” leads the sentence. Observed in 3 of 3 references (number, label and accent words)."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "statement-support-below",
+      "rule": "If a support line is shown, is it directly beneath the statement and smaller or lighter than it?",
+      "source": {
+        "id": "REF-ACCENTURE-MONEYBALL",
+        "section": "PDF p. 7, 32 pt support under a 44 pt statement. Observed in both references that show a support line."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "statement-left-aligned",
+      "rule": "Are the statement’s lines left-aligned on one edge, not centred?",
+      "source": {
+        "id": "REF-GFG-CMD",
+        "section": "PDF p. 4, all lines start at x 66.0 pt. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "A short statement of five words or fewer",
+      "expected": "Keep the display size; let the empty space carry it. Do not stretch it to fill the width or add filler."
+    },
+    {
+      "case": "A long statement over twenty words",
+      "expected": "Edit to the one point and move the rest to the support line or the next slide. Never shrink the type to fit."
+    },
+    {
+      "case": "A statement with a key number",
+      "expected": "Keep the number inside the sentence; emphasis on the number uses the accent, not a separate big-number part."
+    },
+    {
+      "case": "A statement beside a picture",
+      "expected": "Give the text its own column on the left and keep the picture from running behind the words, so contrast holds."
+    },
+    {
+      "case": "No lead and no support line",
+      "expected": "Omit both parts and their space; the statement alone holds the slide."
+    },
+    {
+      "case": "A section divider of a deck with numbered sections",
+      "expected": "Use the section number as the lead, matching the agenda numbering."
+    }
+  ],
+  "measures": [
+    {
+      "id": "statement-type-size",
+      "what": "Statement font size",
+      "how": "Read the statement text layer font size on a 1920 × 1080 canvas after fitting the slide.",
+      "min": 40.0,
+      "max": 88.0,
+      "unit": "px",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    },
+    {
+      "id": "statement-words",
+      "what": "Length of the statement",
+      "how": "Count the words in the statement text layer, excluding the lead and the support line.",
+      "min": 11,
+      "max": 19,
+      "unit": "words",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    },
+    {
+      "id": "statement-lines",
+      "what": "Lines the statement wraps to",
+      "how": "Count the laid-out lines of the statement text layer.",
+      "min": 2,
+      "max": 6,
+      "unit": "lines",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. The six-line case is a narrow column beside a photograph. Sample bounds are for the depicted variant."
+    }
+  ]
+}

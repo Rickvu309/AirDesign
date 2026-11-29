@@ -1,0 +1,133 @@
+{
+  "name": "label",
+  "kind": "part",
+  "job": "A short piece of text that names a thing: a bar, a node, a column, an axis.",
+  "references": [
+    {
+      "title": "BCG, The Economic Impact of Ford and the F-Series",
+      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "page": 23,
+      "what was measured": "Horizontal bar category “Ford F-Series”. Source page [960.0, 540.0] pt, fitted at 2 px/pt. text bbox [352.355, 73.896, 410.416, 86.863], font 9.96 pt, bar left 417.12 pt. Measured type-size=19.920, mark-gap=0.517."
+    },
+    {
+      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
+      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "page": 20,
+      "what was measured": "Left panel category “Bachelor or higher”. Source page [780.0, 540.0] pt, fitted at 2 px/pt. text bbox [5.82, 212.912, 90.026, 224.084], font 10.02 pt, first group bar left 95.629 pt. Measured type-size=20.040, mark-gap=0.502."
+    },
+    {
+      "title": "Essex County Council, Corporate Performance Report Summary, January 2025",
+      "url": "https://data.essex.gov.uk/download/2oo95/fv3/Corporate%20Performance%20Report%20Q2%20Scrutiny%2021.01.2025%20%281%29.pdf",
+      "page": 10,
+      "what was measured": "Horizontal bar category “Health & Wellbeing”. Source page [960.0, 540.0] pt, fitted at 2 px/pt. text bbox [223.78, 263.06, 335.452, 278.06], font 12.0 pt, bar left 346.91 pt. Measured type-size=24.000, mark-gap=0.764."
+    }
+  ],
+  "rules": [
+    {
+      "id": "label-identifies-target",
+      "rule": "Can a reader tell which thing the label names?",
+      "source": {
+        "id": "AF-C",
+        "section": "Formatting charts / Chart labels"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "label-plain-terms",
+      "rule": "Does the label use the same plain-language term as the accompanying exhibit text for the same thing?",
+      "source": {
+        "id": "ONS-TEXT",
+        "section": "Overview"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "label-horizontal",
+      "rule": "Is chart label text horizontal?",
+      "source": {
+        "id": "AF-C",
+        "section": "Formatting charts / Chart labels / Tips for chart labels"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "label-long-category",
+      "rule": "If a chart’s category name is very long, is it shortened without obscuring its meaning?",
+      "source": {
+        "id": "ONS-TEXT",
+        "section": "Category labels"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "label-bar-category-alignment",
+      "rule": "For labels beside horizontal bars, do the label boxes share a right edge?",
+      "source": {
+        "id": "ONS-TYPE",
+        "section": "Axis labels / y-axis labels (categorical)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "label-sans-serif",
+      "rule": "For a UK government chart, is the category label set in a sans serif typeface?",
+      "source": {
+        "id": "AF-ACCESS",
+        "section": "Chart labels and annotations"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "label-new-abbreviations",
+      "rule": "For a technical figure, are abbreviations already established in the prose or glossary, with no new abbreviation invented to make the label fit?",
+      "source": {
+        "id": "GDS",
+        "section": "Text in images"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "label-contrast",
+      "rule": "Does essential text meet WCAG AA against its immediate background, with at least 4.5:1 for normal text and 3:1 for large text?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Success Criterion 1.4.3 and Key Terms / large scale"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "A 40-character category label",
+      "expected": "Use a concise name that preserves the distinction. Give long category names room beside horizontal bars."
+    },
+    {
+      "case": "Two sibling names share a prefix",
+      "expected": "Keep the words that distinguish them and show any shared context once."
+    },
+    {
+      "case": "An unfamiliar acronym",
+      "expected": "Spell it out or define it nearby."
+    }
+  ],
+  "measures": [
+    {
+      "id": "type-size",
+      "what": "Category label font size",
+      "how": "Read the text layer font size after fitting reference content to the 1920 × 1080 canvas.",
+      "min": 19.92,
+      "max": 24.0,
+      "unit": "px",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    },
+    {
+      "id": "mark-gap",
+      "what": "Horizontal label-to-bar gap",
+      "how": "Subtract label right from the corresponding bar or bar group left, then divide by the label line box height.",
+      "min": 0.501,
+      "max": 0.764,
+      "unit": "label heights",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    }
+  ]
+}

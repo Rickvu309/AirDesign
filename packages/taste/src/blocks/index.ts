@@ -23,6 +23,17 @@ export function blocks() {
   }))
 }
 
+export function partsOf(name: string): readonly string[] {
+  const definition = registered.get(name)
+  if (definition === undefined) return []
+  const used = new Set<string>()
+  definition.build(
+    {},
+    kitFor(definition, {}, (part) => used.add(part)),
+  )
+  return [...used]
+}
+
 function resolved(node: TemplateNode, bind: (name: string, field: readonly string[]) => unknown): TreeNode {
   const children = node.children ?? []
   const names = new Set(children.map((child) => child.name))

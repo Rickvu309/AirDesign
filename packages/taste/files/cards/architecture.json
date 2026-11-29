@@ -1,0 +1,156 @@
+{
+  "name": "architecture",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Components in groups with the links between them. Use it to show how a system is built: what the parts are, how they are grouped, and which part calls or feeds which.",
+  "references": [
+    {
+      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 18,
+      "what was measured": "Printed slide 17, NYCHA IT application landscape: about 30 named systems, two dashed group boundaries, a key of three fills. Source page [756.0, 540.0] pt, fitted at 2.540 px/pt. Element names 9.0 pt. Smallest gap between two linked elements: Construction mgmt. box bottom y=413.0 to QWEB & Microstation box top y=428.2 = 15.2 pt. Measured element-name-size=22.9 px, link-gap=1.69 em."
+    },
+    {
+      "title": "Chen, Liu et al., A Tale of Two Paths: Toward a Hybrid Data Plane for Efficient Far-Memory Applications (OSDI '24 talk slides)",
+      "url": "https://www.usenix.org/system/files/osdi24_slides_chen-lei.pdf",
+      "page": 13,
+      "what was measured": "Atlas overview: two server elements each enclosing a cache element, joined by labelled block arrows. Source page [720.0, 405.0] pt, fitted at 2.667 px/pt. Top-level element names 24.0 pt. Compute Server box x=99.3–263.6 and Memory Server box x=449.2–613.5, gap 185.6 pt holding the Runtime and Paging links. Measured element-name-size=64.0 px, link-gap=7.73 em."
+    },
+    {
+      "title": "Shu, Qian et al., Burstable Cloud Block Storage with Data Processing Units (OSDI '24 talk slides)",
+      "url": "https://www.usenix.org/system/files/osdi24_slides-shu.pdf",
+      "page": 3,
+      "what was measured": "Three-layer cloud block storage: compute, partitioning and persistence clusters as stacked bands, links between layers labelled with their protocol. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Cluster names 18.0 pt. Compute band y=169.9–232.9, partitioning band y=276.0–338.5, persistence band from y=381.6: gaps of 43.1 pt. Measured element-name-size=36.0 px, link-gap=2.39 em."
+    },
+    {
+      "title": "Sun, Huang, Zhao et al., Llumnix: Dynamic Scheduling for Large Language Model Serving (OSDI '24 talk slides)",
+      "url": "https://www.usenix.org/system/files/osdi24_slides-sun-biao.pdf",
+      "page": 24,
+      "what was measured": "Distributed scheduling architecture: a global scheduler above model instances that enclose a llumlet and an executor, with labelled dispatch and report links and a line-style key. Source page [1920.0, 1080.0] pt, fitted at 1 px/pt. Top-level names 34.6 pt. Global Scheduler box bottom y=371.3 to llumlet box top y=466.9 = 95.6 pt. Measured element-name-size=34.6 px, link-gap=2.76 em."
+    }
+  ],
+  "rules": [
+    {
+      "id": "architecture-key",
+      "rule": "Does the diagram carry a key that explains every line style, arrowhead and border style it uses?",
+      "source": {
+        "id": "C4N",
+        "section": "Diagrams / Diagram key/legend; C4C Relationships and Elements (arrow heads, line styles, border styles)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "architecture-one-way-lines",
+      "rule": "Does every line carry one arrowhead, from the element that starts the interaction to the one it depends on, with a two-way exchange drawn as two lines?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Use directional arrows; Avoid bidirectional arrows. Agrees with C4N Relationships: every line represents a unidirectional relationship"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "architecture-line-labels",
+      "rule": "In a C4-style diagram, does every line carry a label that states the intent of the relationship, reads in the direction of the arrow, and is more specific than a single word such as “Uses”?",
+      "source": {
+        "id": "C4N",
+        "section": "Relationships"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "architecture-protocol",
+      "rule": "Where a line joins two separately running containers, does its label name the technology or protocol used?",
+      "source": {
+        "id": "C4N",
+        "section": "Relationships; C4C Relationships (protocols for inter-process communication)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "architecture-one-level",
+      "rule": "Do all elements on the diagram sit at one level of abstraction, with finer detail moved to a separate diagram rather than drawn into this one?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Layer, don't overload; C4C Elements (type of every element, i.e. the level of abstraction)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "architecture-group-named",
+      "rule": "Is every grouping boundary or band named?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Label everything clearly (each icon, grouping container, and relationship)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "architecture-consistent-lines",
+      "rule": "Do relationships of the same kind use the same line weight, line type and arrowhead everywhere on the diagram?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Maintain consistency; Avoid ambiguous lines"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "architecture-group-enclosure",
+      "rule": "When elements belong to one group, are they drawn inside one enclosing boundary or band, not only marked by a shared colour?",
+      "source": {
+        "id": "REF-BCG-NYCHA",
+        "section": "Printed slide 17, PDF p. 18, dashed group boundaries around work-order and CRM systems. Observed in 4 of 4 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two elements and one link",
+      "expected": "Draw both elements and the labelled one-way line. Keep the key only for the line and border styles actually used."
+    },
+    {
+      "case": "Thirty elements or more",
+      "expected": "Keep one level of abstraction. Collapse groups into single elements and move their insides to a follow-up diagram with the same group names."
+    },
+    {
+      "case": "A two-way exchange between two elements",
+      "expected": "Draw two one-way lines, each with its own label, or one line with request and response stated in the label."
+    },
+    {
+      "case": "Long element names or long technology names",
+      "expected": "Wrap inside the element by measured text size. Lay out by measured element size before routing lines, so no line passes through an element."
+    },
+    {
+      "case": "Many lines between two layers",
+      "expected": "Route lines through the gaps between elements and keep labels clear of each other. Split the view or merge parallel relationships when the lines cannot be routed without crossing elements."
+    },
+    {
+      "case": "A 4:3 slide or a narrow box",
+      "expected": "Switch the main direction or wrap rows so lines still fit in the gaps, rather than shrinking text or failing to draw."
+    },
+    {
+      "case": "An element that belongs to two groups",
+      "expected": "Place it in one group and draw its relationship to the other, or use overlapping boundaries only when the key explains the overlap."
+    }
+  ],
+  "measures": [
+    {
+      "id": "architecture-element-name-size",
+      "what": "Type size of top-level element names",
+      "how": "Read the font size of the name text inside the top-level elements on a 1920 × 1080 canvas after fitting the slide. Use the most common name size where names differ.",
+      "min": 22.9,
+      "max": 64.0,
+      "unit": "px",
+      "basis": "Observed min–max from 4 measured PDF pages in 4 published decks. The minimum is a read-deck system landscape and the other three are presented talks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants."
+    },
+    {
+      "id": "architecture-link-gap",
+      "what": "Smallest gap between two linked elements, in units of the element name size",
+      "how": "For each pair of elements joined by a line, take the clear distance between their boxes along the line's axis. Divide the smallest such distance by the element name font size.",
+      "min": 1.69,
+      "max": 7.73,
+      "unit": "em",
+      "basis": "Measured, no published source. Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants."
+    }
+  ]
+}

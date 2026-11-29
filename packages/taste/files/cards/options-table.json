@@ -1,0 +1,132 @@
+{
+  "name": "options-table",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Compare a shortlist side by side. Put options in columns and shared decision criteria in rows. Call out the recommended option when the evidence supports one.",
+  "references": [
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 195,
+      "what was measured": "Slide numbered 42 in the initiative detail pack. Three pathways assessed against risk and adoption criteria, with a prioritization row. Column boundaries inferred from the header centres, body boxes and outer rules. Approximate column boundaries in PDF points, x=[51.41, 182.27, 367.0, 550.5, 733.0]. Criteria share 19.2%. Narrowest/widest option 98.8%."
+    },
+    {
+      "title": "DC Department of General Services and Marshall Moya Design, Master Plan Cons & Pros",
+      "url": "https://dgs.dc.gov/sites/default/files/dc/sites/dgs/page_content/attachments/Pros%20%26%20Cons%20Doc%20%201.%202.%20%26%203.pdf",
+      "page": 8,
+      "what was measured": "Three design options compared side by side with site plans and construction implications. Measured the rendered exhibit’s visible column rules and edges. Approximate column boundaries in PDF points, x=[0, 484.5, 975.5, 1468.5, 2016]. Criteria share 24.0%. Narrowest/widest option 89.7%."
+    },
+    {
+      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
+      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "page": 20,
+      "what was measured": "Exhibit 12, ERP Hosted Model Descriptions. Four deployment options assessed against five attributes. Measured rendered cell boundaries and excluded the separate notes panel below. Approximate column boundaries in PDF points, x=[44, 151, 258, 365, 472, 579]. Criteria share 20.0%. Narrowest/widest option 100.0%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "options-grid",
+      "rule": "Is each option a column, with the criterion named once at the left of the row that compares it?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Support Scannability"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "options-shortlist",
+      "rule": "Does the table put at most five options side by side?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Use Comparison Tables for Up to 5 Items"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "options-common-basis",
+      "rule": "Within each row, do comparable entries use the same units, reference period or rating scale where those apply?",
+      "source": {
+        "id": "FHWA-EVAL",
+        "section": "Define Basis Options Analysis and Evaluation Criteria"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "options-distinct-rows",
+      "rule": "Can a reader trace a criterion across every option by following an unbroken row boundary or a clear band of spacing?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Support Scannability"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "options-complete-comparison",
+      "rule": "Can a reader tell the result or its availability for every option on every criterion, including gaps in the evidence?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Be Consistent"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "options-visible-recommendation",
+      "rule": "When the exhibit recommends an option, does a visible header treatment, decision row or adjacent callout explicitly identify the named choice?",
+      "source": {
+        "id": "FHWA-EVAL",
+        "section": "Conduct Comparative Analysis and Select Preferred Option"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two options and two criteria",
+      "expected": "Keep both options visible under equally prominent names. Use only rows that distinguish the options or establish a decision constraint."
+    },
+    {
+      "case": "Twenty candidate options",
+      "expected": "Use the stated screening criteria to reach a shortlist. Keep the screening evidence available in supporting slides. Keep comparison criteria consistent across panels if the full set is required."
+    },
+    {
+      "case": "Twenty criteria",
+      "expected": "Put the decisive criteria on the decision slide. Move supporting rows into a second table with the same option order and repeated headings."
+    },
+    {
+      "case": "Long option or criterion names",
+      "expected": "Wrap clear short names in the header row or criteria column. Keep full distinct names visible somewhere on the exhibit when abbreviation would make options ambiguous."
+    },
+    {
+      "case": "Missing assessment or a criterion that does not apply",
+      "expected": "Write “Not assessed” or “Not applicable” as appropriate. Keep a genuine zero or “No” distinct, and flag any missing evidence that could affect the recommendation."
+    },
+    {
+      "case": "Signed values or an estimate range",
+      "expected": "Use a common unit and reference period within the criterion. Show negative signs and uncertainty consistently for all comparable options."
+    },
+    {
+      "case": "Recommended option loses on some criteria, or no option is yet recommended",
+      "expected": "When a pick exists, identify it by name with a visible emphasis treatment and preserve unfavourable results in its column. When evidence is incomplete or tied, state the open decision and keep column emphasis neutral."
+    }
+  ],
+  "measures": [
+    {
+      "id": "options-criteria-width-share",
+      "what": "Width reserved for criteria names",
+      "how": "Divide the width of the left criteria column’s header/cell box by the total width of the table’s header/cell union. Exclude separate side labels and notes. Multiply by 100.",
+      "min": 19.2,
+      "max": 24.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three- and four-option exhibits. Two-option tables and unusually long criteria may need a different share."
+    },
+    {
+      "id": "options-column-width-balance",
+      "what": "Balance of width between the narrowest and widest options",
+      "how": "Divide the narrowest option column width by the widest. If the option uses subcolumns, take their shared header width. Exclude the criteria column. Multiply by 100.",
+      "min": 89.7,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three- and four-option exhibits. The goal is comparable space for equivalent evidence."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "name": "issue-tree",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Break one problem into branch questions and progressively more specific subquestions. Use the tree to show which questions need answers to resolve the main problem.",
+  "references": [
+    {
+      "title": "Senegal and MCC, Senegal II Constraints Analysis",
+      "url": "https://assets.mcc.gov/content/uploads/2017/05/Senegal_II_CA_withCover.pdf",
+      "page": 20,
+      "what was measured": "Figure 1-1 on printed p. 18, a three-way breakdown of constraints to private investment. Measured the diagram only, excluding the figure caption and report prose. Approximate node envelope x=95–517 pt, root box x=151–381 pt and y=273–307 pt, first-child band starts at y=320 pt. Measured root span 54.5% and root-to-rank gap 38.2% of root height."
+    },
+    {
+      "title": "Niger and MCC, Threshold Program Design: Constraints Analysis Final Report",
+      "url": "https://assets.mcc.gov/content/uploads/2017/05/Niger_CA_withCover.pdf",
+      "page": 7,
+      "what was measured": "Figure 0.1 on printed p. 5, two main diagnostic branches and compact leaf lists. Measured filled node edges, excluding shadows. Approximate node envelope x=43–521 pt, root box x=192–411 pt and y=169–203 pt, first-child band starts at y=218 pt. Measured root span 45.8% and root-to-rank gap 44.1% of root height."
+    },
+    {
+      "title": "World Bank, Togo: Reviving the Traditional Sectors and Preparing for the Future",
+      "url": "https://documents1.worldbank.org/curated/en/926311468119669280/pdf/537110ESW0Repl1B01PUBLIC01219120101.pdf",
+      "page": 33,
+      "what was measured": "Figure 1.2 on printed p. 3, two diagnostic branches with uneven depth. Measured node edges, excluding the diagram frame. Approximate node envelope x=120–428 pt, root box x=247–330 pt and y=186–214 pt, first-child band starts at y=227 pt. Measured root span 26.9% and root-to-rank gap 46.4% of root height."
+    }
+  ],
+  "rules": [
+    {
+      "id": "issue-root",
+      "rule": "Is there one visible root that states the problem or question the whole diagram breaks down?",
+      "source": {
+        "id": "IBC-ISSUE",
+        "section": "Issue Trees"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "issue-sibling-separation",
+      "rule": "Within each split, do the visible sibling questions address distinct parts of the parent question?",
+      "source": {
+        "id": "IBC-ISSUE",
+        "section": "Issue Trees / mutually exclusive"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "issue-sibling-coverage",
+      "rule": "Within the scope stated on the exhibit, would answering the visible sibling questions cover the parent question?",
+      "source": {
+        "id": "IBC-ISSUE",
+        "section": "Issue Trees / collectively exhaustive"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "issue-decomposition",
+      "rule": "Does following a branch from the root lead to progressively more specific questions or causal factors the reader could investigate?",
+      "source": {
+        "id": "MCC-ROOT",
+        "section": "Conducting the root cause analysis"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "issue-single-parent",
+      "rule": "Can every non-root node be traced back to the root through one unambiguous chain of parent edges?",
+      "source": {
+        "id": "REF-MCC-NIGER",
+        "section": "Figure 0.1, PDF p. 7. Observed in 3 of 3 cited HRV-derived exhibits."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "issue-rank",
+      "rule": "Is the first split laid out as a single visual rank of peers, with the root on its own rank?",
+      "source": {
+        "id": "REF-MCC-SENEGAL",
+        "section": "Figure 1-1, PDF p. 20. Observed in 3 of 3 cited HRV-derived exhibits."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "issue-routing",
+      "rule": "Do links travel through the spaces between nodes without crossing an unrelated node or another branch?",
+      "source": {
+        "id": "REF-WB-TOGO",
+        "section": "Figure 1.2, PDF p. 33. Observed in 3 of 3 cited HRV-derived exhibits. A junction shared by siblings is part of their own branch."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "One root with just two child questions",
+      "expected": "Show a single fork and give the two children the same visual rank. Expand only where genuine subquestions exist."
+    },
+    {
+      "case": "Twenty nodes or a branch with long labels",
+      "expected": "Keep the overview at the first useful split and expand dense branches in follow-up trees with the same branch names. Wrap long labels and lay out by measured node size before routing connectors."
+    },
+    {
+      "case": "One branch is several levels deeper than its siblings",
+      "expected": "Allow earlier leaves and leave the path to the deep branch visibly traceable. Use a detail view if the main fork loses room."
+    },
+    {
+      "case": "A factor appears to belong under two parents",
+      "expected": "Clarify the split so each branch asks a distinct question. If the purpose is to display a true shared dependency, use a graph suited to dependencies."
+    },
+    {
+      "case": "An unresolved or unresearched branch",
+      "expected": "Retain the visible subquestion and mark the open point where it affects the analysis. Leave it as a leaf until its subquestions are known."
+    }
+  ],
+  "measures": [
+    {
+      "id": "issue-root-span",
+      "what": "Root width relative to the spread of the tree",
+      "how": "For a top-down tree, divide the root node box width by the x-span of the union of all node boxes, excluding lines and the diagram frame. Multiply by 100.",
+      "min": 26.9,
+      "max": 54.5,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three public diagnostic exhibits drawn top-down, all derived from HRV. This sample supplies no calibrated horizontal-tree range."
+    },
+    {
+      "id": "issue-first-rank-gap",
+      "what": "Open space between the root and first rank relative to root height",
+      "how": "For a top-down tree, subtract the root box bottom from the nearest first-level child box top. Divide by the root box height, then multiply by 100.",
+      "min": 38.2,
+      "max": 46.4,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three top-down diagnostic exhibits. Rounded raster measurements from PDF renders."
+    }
+  ]
+}

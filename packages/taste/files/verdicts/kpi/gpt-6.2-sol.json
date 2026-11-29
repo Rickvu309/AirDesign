@@ -1,0 +1,384 @@
+{
+  "block": "kpi",
+  "definition": "sha256:d59bb3d6c226bbc683d42e704ede15b593f131041c1b217c2b42709b1e2b1acd",
+  "checklist": "sha256:ae0098dfe0815f48fcec44169eefc47c8b1a09cefa713f6c33f2194b03234130",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The line below the label reads “+6 pts vs 35% target, +12 pts vs FY25,” with a plus sign on both changes."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The headline value is 41%, with the percent sign attached to the number."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The single KPI uses a bold dark sans serif value and one sans serif metric label."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The 41% is visibly larger than both the metric label and the comparison text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” sits directly beneath 41% and shares its left edge."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The tile displays 41% as text with no gauge, speedometer, or traffic light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The group contains one headline KPI, 41%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” specifies the metric and the region it covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The metric is labeled “Gross margin in the Nordics,” and the comparison line uses no alternate name for it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The metric label and the comparison text both read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide shows a single KPI label and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide contains no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There are no chart categories, and the KPI label itself is set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The metric label spells out “Gross margin in the Nordics.” The comparison uses standard shorthand such as “FY25.”"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the value measures 14.42:1, the label 14.42:1, and the comparison 6.37:1."
+      }
+    },
+    "consulting": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The line below the label reads “+6 pts vs 35% target, +12 pts vs FY25,” with a plus sign on both changes."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The headline value is 41%, with the percent sign attached to the number."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The single KPI uses a dark navy serif value and one sans serif metric label."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The 41% is visibly larger than both the metric label and the comparison text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” sits directly beneath 41% and shares its left edge."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The tile displays 41% as text with no gauge, speedometer, or traffic light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The group contains one headline KPI, 41%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” specifies the metric and the region it covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The metric is labeled “Gross margin in the Nordics,” and the comparison line uses no alternate name for it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The metric label and the comparison text both read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide shows a single KPI label and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide contains no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There are no chart categories, and the KPI label itself is set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The metric label spells out “Gross margin in the Nordics.” The comparison uses standard shorthand such as “FY25.”"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the value measures 17.37:1, the label 17.37:1, and the comparison 5.83:1."
+      }
+    },
+    "editorial": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The line below the label reads “+6 pts vs 35% target, +12 pts vs FY25,” with a plus sign on both changes."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The headline value is 41%, with the percent sign attached to the number."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The single KPI uses a dark serif value and one sans serif metric label."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The 41% is visibly larger than both the metric label and the comparison text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” sits directly beneath 41% and shares its left edge."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The tile displays 41% as text with no gauge, speedometer, or traffic light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The group contains one headline KPI, 41%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” specifies the metric and the region it covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The metric is labeled “Gross margin in the Nordics,” and the comparison line uses no alternate name for it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The metric label and the comparison text both read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide shows a single KPI label and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide contains no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There are no chart categories, and the KPI label itself is set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The metric label spells out “Gross margin in the Nordics.” The comparison uses standard shorthand such as “FY25.”"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Against the warm off-white background, the value measures 15.44:1, the label 15.44:1, and the comparison 5.98:1."
+      }
+    },
+    "midnight": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The line below the label reads “+6 pts vs 35% target, +12 pts vs FY25,” with a plus sign on both changes."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The headline value is 41%, with the percent sign attached to the number."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The single KPI uses a large near-white sans serif value and one sans serif metric label."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The 41% is visibly larger than both the metric label and the comparison text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” sits directly beneath 41% and shares its left edge."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The tile displays 41% as text with no gauge, speedometer, or traffic light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The group contains one headline KPI, 41%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” specifies the metric and the region it covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The metric is labeled “Gross margin in the Nordics,” and the comparison line uses no alternate name for it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The metric label and the comparison text both read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide shows a single KPI label and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide contains no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There are no chart categories, and the KPI label itself is set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The metric label spells out “Gross margin in the Nordics.” The comparison uses standard shorthand such as “FY25.”"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Against the dark navy background, the value measures 16.71:1, the label 16.71:1, and the comparison 7.35:1."
+      }
+    },
+    "neutral": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The line below the label reads “+6 pts vs 35% target, +12 pts vs FY25,” with a plus sign on both changes."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The headline value is 41%, with the percent sign attached to the number."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The single KPI uses a bold near-black sans serif value and one sans serif metric label."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The 41% is visibly larger than both the metric label and the comparison text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” sits directly beneath 41% and shares its left edge."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The tile displays 41% as text with no gauge, speedometer, or traffic light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The group contains one headline KPI, 41%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” specifies the metric and the region it covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The metric is labeled “Gross margin in the Nordics,” and the comparison line uses no alternate name for it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The metric label and the comparison text both read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide shows a single KPI label and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide contains no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There are no chart categories, and the KPI label itself is set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The metric label spells out “Gross margin in the Nordics.” The comparison uses standard shorthand such as “FY25.”"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the value measures 17.63:1, the label 17.63:1, and the comparison 5.96:1."
+      }
+    },
+    "technical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The line below the label reads “+6 pts vs 35% target, +12 pts vs FY25,” with a plus sign on both changes."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The headline value is 41%, with the percent sign attached to the number."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "The single KPI uses a bold navy sans serif value and one sans serif metric label."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The 41% is visibly larger than both the metric label and the comparison text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” sits directly beneath 41% and shares its left edge."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The tile displays 41% as text with no gauge, speedometer, or traffic light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The group contains one headline KPI, 41%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Gross margin in the Nordics” specifies the metric and the region it covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The metric is labeled “Gross margin in the Nordics,” and the comparison line uses no alternate name for it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The metric label and the comparison text both read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide shows a single KPI label and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide contains no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There are no chart categories, and the KPI label itself is set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The metric label spells out “Gross margin in the Nordics.” The comparison uses standard shorthand such as “FY25.”"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Against the pale blue-gray background, the value measures 15.91:1, the label 15.91:1, and the comparison 7.22:1."
+      }
+    }
+  }
+}

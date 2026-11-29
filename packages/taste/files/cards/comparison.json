@@ -1,0 +1,148 @@
+{
+  "name": "comparison",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Set two or three subjects side by side under matching headings, so the reader compares them point by point. The versus variant puts a current state against a proposed one.",
+  "references": [
+    {
+      "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 98,
+      "what was measured": "Printed slide 97, roles of the governing board against roles of senior management. Source page [756.1, 540.0] pt, fitted at 2.539 px/pt. Column heading boxes [36.0, 96.9, 348.0, 150.2] and [408.1, 96.9, 720.1, 150.2]. Measured column-balance=100.0, gutter-share=8.8."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: initiative detail",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 223,
+      "what was measured": "Initiative detail slide 70, estimated impact against resource requirements, each with matching Methodology and Key Assumptions subheads. Source page [756.1, 540.0] pt, fitted at 2.539 px/pt. Column heading boxes [36.0, 212.1, 348.0, 243.6] and [408.1, 212.1, 720.1, 243.6]. Measured column-balance=100.0, gutter-share=8.8."
+    },
+    {
+      "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 34,
+      "what was measured": "Printed slide 33, versus variant: current state against recommended future state, three function rows with arrows in the gutter. Source page [756.1, 540.0] pt, fitted at 2.539 px/pt. Column heading boxes [116.3, 82.5, 393.3, 114.0] and [419.3, 82.5, 741.5, 114.0]; row labels excluded. Measured column-balance=86.0, gutter-share=4.2."
+    },
+    {
+      "title": "McKinsey for WMATA, Next steps for workstream (published in Slideworks' next steps examples)",
+      "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_immediate_next_steps_example_328ab76064.png",
+      "page": "Printed slide 81, a raster in Slideworks' article How to Write a Next Steps Slide",
+      "what was measured": "Two columns, For this effort against Next steps for WMATA, under one header rule and split by a dotted divider. Measured on the 2544 × 2032 raster scaled to 1000 px: content x=30–970, divider x=494. Measured column-balance=97.5. Gutter not measured: the columns are split by a rule, not a gap."
+    }
+  ],
+  "rules": [
+    {
+      "id": "comparison-subject-count",
+      "rule": "Does the block put at most three subjects side by side?",
+      "source": {
+        "id": "REF-BCG-NYCHA",
+        "section": "Printed slides 33 and 97. Observed in 4 of 4 references, each with two subjects. Four or more subjects go to the options table."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "comparison-column-heading",
+      "rule": "Does each column open with a heading above its points that names the subject it holds?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Support Scannability"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comparison-matching-points",
+      "rule": "Do the columns cover the same points in the same order, so each point on one side has its counterpart on the other or an explicit none?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Be Consistent"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comparison-shared-columns",
+      "rule": "Are the subjects drawn as aligned columns of one grid rather than as free-standing cards that each set out their content differently?",
+      "source": {
+        "id": "NNCD",
+        "section": "When Cards Are Useful"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comparison-same-parts",
+      "rule": "Does every column use the same parts in the same order, with no column carrying an extra box, picture or different variant?",
+      "source": {
+        "id": "CTILE",
+        "section": "Overview / Variants and Formatting / Alignment"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comparison-heading-band",
+      "rule": "Do the column headings share one top edge and one band height, so the first points start level?",
+      "source": {
+        "id": "CTILE",
+        "section": "Formatting / Alignment / Tile groups"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comparison-one-accent",
+      "rule": "If one subject is the recommended or proposed one, is it the only subject marked with the accent colour?",
+      "source": {
+        "id": "SW-22",
+        "section": "Colour highlights the one data point that matters"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "comparison-versus-order",
+      "rule": "In the versus variant, does the current or baseline state sit left of the proposed state, with both headings naming their state?",
+      "source": {
+        "id": "REF-BCG-NYCHA",
+        "section": "Printed slide 33, current state left and recommended future state right. Also seen in the McKinsey WMATA slide. Left-to-right reading as time order."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two subjects with unequal numbers of points",
+      "expected": "Keep the shared points level and in the same order. Put the unmatched points last, or show an explicit none, and keep both columns the same width."
+    },
+    {
+      "case": "Three subjects",
+      "expected": "Use three equal columns with the same heading band. Send four or more subjects, or a scored matrix, to the options table."
+    },
+    {
+      "case": "One long heading or one long point",
+      "expected": "Wrap inside its column. Give every heading the band height of the tallest, and push the following matching points down together."
+    },
+    {
+      "case": "Versus variant with arrows or row labels",
+      "expected": "Put the row labels in their own column at the left and any arrow inside the gutter, never over text."
+    },
+    {
+      "case": "A 4:3 slide or a narrow body",
+      "expected": "Keep the columns side by side and narrow the gutter before the text. Split the content if a point would wrap past four lines."
+    }
+  ],
+  "measures": [
+    {
+      "id": "comparison-column-balance",
+      "what": "Narrowest column width relative to the widest",
+      "how": "Take each subject column's heading or column box width, excluding a row label column. Divide the narrowest by the widest. Multiply by 100.",
+      "min": 86.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min–max from 4 measured references: 3 PDF pages in 2 published decks and 1 published slide raster. Each reference gives the page and sampled geometry. The 86.0 low end is the versus variant."
+    },
+    {
+      "id": "comparison-gutter-share",
+      "what": "Gap between adjacent columns relative to the block width",
+      "how": "Subtract the right edge of one column box from the left edge of the next. Divide by the union width of the subject columns, excluding a row label column. Multiply by 100.",
+      "min": 4.2,
+      "max": 8.8,
+      "unit": "%",
+      "basis": "Observed min–max from 3 measured PDF pages in 2 published decks. Each reference gives the page and sampled geometry. The 4.2 low end holds arrows in the gutter. The raster reference uses a divider and is left out."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "name": "axis",
+  "kind": "part",
+  "job": "The line marks are measured against, with its title.",
+  "references": [
+    {
+      "title": "BCG, The Economic Impact of Ford and the F-Series",
+      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "page": 14,
+      "what was measured": "Adjacent y-axis ticks 0 and 500. Source page [960.0, 540.0] pt, fitted at 2 px/pt. text bboxes [91.501, 415.587, 97.741, 431.211] and [78.997, 317.091, 97.717, 332.715], tick font 12.0 pt. Measured tick-size=24.000, tick-pitch=8.208."
+    },
+    {
+      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
+      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "page": 20,
+      "what was measured": "Adjacent x-axis ticks 10 and 20. Source page [780.0, 540.0] pt, fitted at 2 px/pt. text bboxes [132.764, 372.205, 143.44, 383.066] and [174.758, 372.205, 185.434, 383.066], tick font 9.742 pt. Measured tick-size=19.485, tick-pitch=4.310."
+    },
+    {
+      "title": "Essex County Council, Corporate Performance Report Summary, January 2025",
+      "url": "https://data.essex.gov.uk/download/2oo95/fv3/Corporate%20Performance%20Report%20Q2%20Scrutiny%2021.01.2025%20%281%29.pdf",
+      "page": 10,
+      "what was measured": "Adjacent x-axis ticks 5 and 10. Source page [960.0, 540.0] pt, fitted at 2 px/pt. text bboxes [382.92, 441.912, 389.736, 456.912] and [419.06, 441.912, 432.344, 456.912], tick font 12.0 pt. Measured tick-size=24.000, tick-pitch=3.281."
+    }
+  ],
+  "rules": [
+    {
+      "id": "axis-bar-zero",
+      "rule": "Does a bar, column or area chart use zero as its value baseline?",
+      "source": {
+        "id": "ONS-AXES",
+        "section": "Axis start point"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "axis-same-scale",
+      "rule": "Do comparable panels with the same unit use the same axis bounds and intervals?",
+      "source": {
+        "id": "ONS-AXES",
+        "section": "Consistent axis scales"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "axis-round-ticks",
+      "rule": "For a linear numeric scale, are the labelled tick increments round and regular?",
+      "source": {
+        "id": "ONS-AXES",
+        "section": "Gridlines / Gridline intervals"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "axis-time-direction",
+      "rule": "Does the chart’s time axis run left to right?",
+      "source": {
+        "id": "ONS-AXES",
+        "section": "Time axes"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "axis-horizontal",
+      "rule": "Are tick labels horizontal?",
+      "source": {
+        "id": "ONS-TYPE",
+        "section": "Overview"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "axis-units",
+      "rule": "On a Nature-style research figure, are axes labelled with the measurement unit in parentheses where a unit applies?",
+      "source": {
+        "id": "FIELD-nature-research-figure-guide",
+        "section": "Preparing figures / Graphs"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "axis-contrast",
+      "rule": "Does essential text meet WCAG AA against its immediate background, with at least 4.5:1 for normal text and 3:1 for large text?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Success Criterion 1.4.3 and Key Terms / large scale"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "A bar chart with positive and negative values",
+      "expected": "Include zero within the scale and draw the bars from the zero line in both directions."
+    },
+    {
+      "case": "A nearly flat line series",
+      "expected": "Follow the field’s scale guidance and show the tick values clearly."
+    },
+    {
+      "case": "Long category tick labels",
+      "expected": "Use horizontal bars or shorten the labels to fit horizontally."
+    },
+    {
+      "case": "Two panels intended for comparison",
+      "expected": "Keep the axis scale and range consistent when the panels share a unit."
+    }
+  ],
+  "measures": [
+    {
+      "id": "tick-size",
+      "what": "Numeric tick font size",
+      "how": "Read the tick text layer’s font size after fitting to the 1920 × 1080 canvas.",
+      "min": 19.484,
+      "max": 24.0,
+      "unit": "px",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    },
+    {
+      "id": "tick-pitch",
+      "what": "Spacing between labelled numeric ticks",
+      "how": "Project the text box centres of two consecutive labelled ticks onto the axis. Divide their distance by the first tick’s font size.",
+      "min": 3.281,
+      "max": 8.209,
+      "unit": "font sizes",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    }
+  ]
+}

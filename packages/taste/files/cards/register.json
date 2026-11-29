@@ -1,0 +1,2151 @@
+[
+  {
+    "id": "AF-ACCESS",
+    "title": "UK Government Analysis Function, Making analytical publications accessible",
+    "url": "https://analysisfunction.civilservice.gov.uk/policy-store/making-analytical-publications-accessible/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "AF-C",
+    "title": "UK Government Analysis Function, Data visualisation: charts",
+    "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "AF-K",
+    "title": "UK Government Analysis Function, Data visualisation: colours in charts",
+    "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "AF-T",
+    "title": "UK Government Analysis Function, Data visualisation: tables",
+    "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-tables/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ATAV",
+    "title": "Atlassian Design System, Avatar usage",
+    "url": "https://atlassian.design/components/avatar/usage",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ATG",
+    "title": "Atlassian, \"What is a Gantt chart?\"",
+    "url": "https://atlassian.com/agile/project-management/gantt-chart",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "ATLZ",
+    "title": "Atlassian Design System, Lozenge usage",
+    "url": "https://atlassian.design/components/lozenge/usage",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ATR",
+    "title": "Atlassian, \"Product Roadmap Guide\"",
+    "url": "https://atlassian.com/agile/product-management/product-roadmaps",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "BBC",
+    "title": "BBC Visual and Data Journalism cookbook for R graphics",
+    "url": "https://bbc.github.io/rcookbook/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "BPMN",
+    "title": "OMG BPMN 2.0.2 specification PDF",
+    "url": "https://omg.org/spec/BPMN/2.0.2/PDF",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "BUT1",
+    "title": "Butterick, Practical Typography, \"Summary of key rules\"",
+    "url": "https://practicaltypography.com/summary-of-key-rules.html",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "BUT2",
+    "title": "Butterick, \"Block quotations\"",
+    "url": "https://practicaltypography.com/block-quotations.html",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "BUT3",
+    "title": "Butterick, \"Bulleted and numbered lists\"",
+    "url": "https://practicaltypography.com/bulleted-and-numbered-lists.html",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "BUT4",
+    "title": "Butterick, \"Hyphens and dashes\"",
+    "url": "https://practicaltypography.com/hyphens-and-dashes.html",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "C4C",
+    "title": "C4 model, Diagram review checklist",
+    "url": "https://c4model.com/diagrams/checklist",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "C4N",
+    "title": "C4 model, Notation",
+    "url": "https://c4model.com/diagrams/notation",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "CARBON",
+    "title": "IBM Carbon Data Visualization",
+    "url": "https://carbondesignsystem.com/data-visualization/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "CARBON-LEGEND",
+    "title": "IBM Carbon, Legends",
+    "url": "https://carbondesignsystem.com/data-visualization/legends/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "CAT-10-real-consulting-proposals-free-to-download",
+    "title": "\"14 real consulting proposals\" (McKinsey 6, BCG 3, Bain 1, Deloitte 2 headings, the last holding Deloitte, EY and Accenture pitches)",
+    "url": "https://slideworks.io/resources/10-real-consulting-proposals-free-to-download",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "CAT-30-real-bain-presentations",
+    "title": "Bain (\"55+\")",
+    "url": "https://slideworks.io/resources/30-real-bain-presentations",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "CAT-47-real-mckinsey-presentations",
+    "title": "McKinsey (\"160+\")",
+    "url": "https://slideworks.io/resources/47-real-mckinsey-presentations",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "CAT-54-real-bcg-presentations",
+    "title": "BCG (\"105+\")",
+    "url": "https://slideworks.io/resources/54-real-bcg-presentations",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "CAT-750-real-consulting-presentations-from-mckinsey-deloitte-ey-and-more",
+    "title": "\"750+ real consulting presentations\" (hub: McKinsey, BCG, Bain and Deloitte each get 3 featured examples; own lists for Deloitte, KPMG, EY, PwC, Strategy&, Accenture, L.E.K.)",
+    "url": "https://slideworks.io/resources/750-real-consulting-presentations-from-mckinsey-deloitte-ey-and-more",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "CAT-business-case",
+    "title": "Business Case",
+    "url": "https://slideworks.io/templates/business-case",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-business-strategy",
+    "title": "Business Strategy",
+    "url": "https://slideworks.io/templates/business-strategy",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-consulting-maps-bundle",
+    "title": "Consulting Maps Bundle",
+    "url": "https://slideworks.io/templates/consulting-maps-bundle",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-consulting-powerpoint-templates",
+    "title": "Consulting PowerPoint Templates",
+    "url": "https://slideworks.io/templates/consulting-powerpoint-templates",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-consulting-proposal",
+    "title": "Consulting Proposal",
+    "url": "https://slideworks.io/templates/consulting-proposal",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-consulting-toolkit",
+    "title": "Consulting Toolkit",
+    "url": "https://slideworks.io/templates/consulting-toolkit",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-digital-transformation",
+    "title": "Digital Transformation (coming soon)",
+    "url": "https://slideworks.io/templates/digital-transformation",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-due-diligence",
+    "title": "Due Diligence Report",
+    "url": "https://slideworks.io/templates/due-diligence",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-full-access-bundle",
+    "title": "Full Access Bundle",
+    "url": "https://slideworks.io/templates/full-access-bundle",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-go-to-market-strategy",
+    "title": "Go-To-Market Strategy",
+    "url": "https://slideworks.io/templates/go-to-market-strategy",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-market-analysis",
+    "title": "Competitive Market Analysis",
+    "url": "https://slideworks.io/templates/market-analysis",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-market-analysis-templates",
+    "title": "Market Analysis Templates",
+    "url": "https://slideworks.io/templates/market-analysis-templates",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-market-entry-analysis",
+    "title": "Market Entry Analysis",
+    "url": "https://slideworks.io/templates/market-entry-analysis",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-merger-acquisitions",
+    "title": "Mergers & Acquisitions (coming soon)",
+    "url": "https://slideworks.io/templates/merger-acquisitions",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-operational-diagnostic",
+    "title": "Operational Excellence I: Diagnostic (coming soon)",
+    "url": "https://slideworks.io/templates/operational-diagnostic",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-product-strategy",
+    "title": "Product Strategy",
+    "url": "https://slideworks.io/templates/product-strategy",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-project-management-toolkit",
+    "title": "Project Management (Toolkit)",
+    "url": "https://slideworks.io/templates/project-management-toolkit",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CAT-strategy-templates",
+    "title": "Strategy Templates",
+    "url": "https://slideworks.io/templates/strategy-templates",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "CPI",
+    "title": "IBM Carbon, Progress indicator usage",
+    "url": "https://carbondesignsystem.com/components/progress-indicator/usage/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "CSL",
+    "title": "IBM Carbon, Structured list usage",
+    "url": "https://carbondesignsystem.com/components/structured-list/usage/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "CTAG",
+    "title": "IBM Carbon, Tag usage",
+    "url": "https://carbondesignsystem.com/components/tag/usage/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "CTILE",
+    "title": "IBM Carbon, Tile usage",
+    "url": "https://carbondesignsystem.com/components/tile/usage/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "DW",
+    "title": "Datawrapper chart guidance",
+    "url": "https://datawrapper.de/blog/text-in-data-visualizations",
+    "tier": 4,
+    "read": "summary"
+  },
+  {
+    "id": "ECO-M",
+    "title": "The Economist, Mistakes, we’ve drawn a few",
+    "url": "https://medium.economist.com/mistakes-weve-drawn-a-few-8cdd8a42d368",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "ECO-SG",
+    "title": "The Economist visual styleguide v1.2",
+    "url": "https://design-system.economist.com/documents/CHARTstyleguide_20170505.pdf",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "EUR",
+    "title": "Eurostat, Rounding of numbers",
+    "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tutorial:Rounding_of_numbers",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FHWA-EVAL",
+    "title": "FHWA, Making the Business Case for Traffic Incident Management, Chapter 3: Evaluate and Select",
+    "url": "https://ops.fhwa.dot.gov/publications/fhwahop16084/chap3.htm",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-aha-ress-speaker-and-oral-abstract-guidelines",
+    "title": "AHA ReSS speaker and oral abstract guidelines",
+    "url": "https://professional.heart.org/en/-/media/PHD-Files/Meetings/RESS/2026/ReSS-Presentation-Guidelines-for-invited-speakers-and-oral-abstract-presenters.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-apa-7-tables-and-figures-purdue-owl-summary",
+    "title": "APA 7 tables and figures (Purdue OWL summary)",
+    "url": "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_tables_and_figures.html",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-asco-2026-education-faculty-resources-and-directives",
+    "title": "ASCO 2026 Education Faculty Resources and Directives",
+    "url": "https://asco.confex.com/asco/f/2026AMEducationFacultyGuidelines",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-attach-startup-pitch-decks",
+    "title": "Attach \"Startup Pitch Decks\"",
+    "url": "https://attach.io/startup-pitch-decks/",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-aws-architecture-icons",
+    "title": "AWS architecture icons",
+    "url": "https://aws.amazon.com/architecture/icons/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-azure-architecture-center-reference-diagrams",
+    "title": "Azure Architecture Center reference diagrams",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/browse/",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-azure-architecture-icons",
+    "title": "Azure architecture icons",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+    "title": "Azure Well-Architected: architecture design diagrams",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-c4-model-diagram-review-checklist",
+    "title": "C4 model: diagram review checklist",
+    "url": "https://c4model.com/diagrams/checklist",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-c4-model-notation",
+    "title": "C4 model: notation",
+    "url": "https://c4model.com/diagrams/notation",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-cb-insights-billion-dollar-startup-decks",
+    "title": "CB Insights billion-dollar startup decks",
+    "url": "https://www.cbinsights.com/blog/billion-dollar-startup-pitch-decks",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-cbo-presentations",
+    "title": "CBO presentations",
+    "url": "https://www.cbo.gov/publication/most-recent/presentations",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-cirrus-insight-roundup",
+    "title": "Cirrus Insight roundup",
+    "url": "https://www.cirrusinsight.com/blog/startup-pitch-decks",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-consort-2025",
+    "title": "CONSORT 2025",
+    "url": "https://www.consort-spirit.org",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-data-visualisation-charts",
+    "title": "Data visualisation: charts",
+    "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-docsend-pitch-deck-research",
+    "title": "DocSend pitch deck research",
+    "url": "https://www.dropbox.com/resources/docsend-pitch-deck-research",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-duarte-slidedocs",
+    "title": "Duarte Slidedocs",
+    "url": "https://www.duarte.com/resources/guides-tools/slidedocs/",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-edgar-full-text-search-faq",
+    "title": "EDGAR full-text search FAQ",
+    "url": "https://www.sec.gov/edgar/search/efts-faq.html",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-engaging-your-jury-with-demonstrative-exhibits",
+    "title": "Engaging Your Jury with Demonstrative Exhibits",
+    "url": "https://www.americanbar.org/groups/litigation/resources/litigation-news/2023/engaging-your-jury-with-demonstrative-exhibits",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-epic-v-apple-opening-demonstratives",
+    "title": "Epic v. Apple opening demonstratives",
+    "url": "https://9to5mac.com/2021/05/03/apple-epic-openings-remarks-trial/",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-esmo-congress-2024-oral-abstract-presenter-instructions",
+    "title": "ESMO Congress 2024, oral abstract presenter instructions",
+    "url": "https://dam.esmo.org/image/upload/ESMO-Congress-2024-Oral-Presenters-Instructions.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-fda-advisory-committee-meeting-materials-odac-example",
+    "title": "FDA advisory committee meeting materials (ODAC example)",
+    "url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/may-20-21-2025-meeting-oncologic-drugs-advisory-committee-05202025",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-federal-rule-of-evidence-107-illustrative-aids-with-2024-committee-notes",
+    "title": "Federal Rule of Evidence 107, Illustrative Aids, with 2024 committee notes",
+    "url": "https://www.law.cornell.edu/rules/fre/rule_107",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-google-cloud-icon-library",
+    "title": "Google Cloud icon library",
+    "url": "https://cloud.google.com/icons",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-how-to-design-a-better-pitch-deck",
+    "title": "How to design a better pitch deck",
+    "url": "https://www.ycombinator.com/blog/how-to-design-a-better-pitch-deck",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-how-to-present-like-an-apple-executive",
+    "title": "How to Present Like an Apple Executive",
+    "url": "https://www.inc.com/carmine-gallo/ho-present-like-an-apple-executive.html",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-ibcs-standards-2-0",
+    "title": "IBCS Standards 2.0",
+    "url": "https://ibcs.com/standards/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-jama-instructions-for-authors",
+    "title": "JAMA Instructions for Authors",
+    "url": "https://jamanetwork.com/journals/jama/pages/instructions-for-authors",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-journey-mapping-101",
+    "title": "Journey Mapping 101",
+    "url": "https://www.nngroup.com/articles/journey-mapping-101/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-mayer-s-12-principles-of-multimedia-learning",
+    "title": "Mayer's 12 Principles of Multimedia Learning",
+    "url": "https://services.dartmouth.edu/TDClient/1806/Portal/KB/PrintArticle?ID=171655",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-mit-opencourseware",
+    "title": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-n-d-cal-public-trial-exhibit-host",
+    "title": "N.D. Cal. public trial exhibit host",
+    "url": "https://files.cand.uscourts.gov/files/23-cv-02880_FTC_v_Microsoft/PX6000.pdf",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-nature-final-submission",
+    "title": "Nature final submission",
+    "url": "https://www.nature.com/nature/for-authors/final-submission",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-nature-research-figure-guide",
+    "title": "Nature research figure guide",
+    "url": "https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-nejm-new-manuscripts",
+    "title": "NEJM new manuscripts",
+    "url": "https://www.nejm.org/author-center/new-manuscripts",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-neurips-2025-poster-instructions",
+    "title": "NeurIPS 2025 poster instructions",
+    "url": "https://neurips.cc/Conferences/2025/PosterInstructions",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-neurips-virtual-site-and-slideslive-recordings",
+    "title": "NeurIPS virtual site and SlidesLive recordings",
+    "url": "https://neurips.cc",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-not-all-demonstratives-are-created-equal-fowler-2018",
+    "title": "Not All Demonstratives Are Created Equal (Fowler 2018)",
+    "url": "https://www.cov.com/-/media/files/corporate/publications/2018/03/not_all_demonstratives_are_created_equal_five_easy_ways_to_improve_yours.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-odac-yearly-index",
+    "title": "ODAC yearly index",
+    "url": "https://www.fda.gov/advisory-committees/oncologic-drugs-advisory-committee/2025-meeting-materials-oncologic-drugs-advisory-committee",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-oecd-style-guide",
+    "title": "OECD Style Guide",
+    "url": "https://www.oecd.org/en/publications/oecd-style-guide_9789264243439-en",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-ons-data-visualisation-chart-text-axes-and-gridlines-typography",
+    "title": "ONS data visualisation: chart text, axes and gridlines, typography",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-open-access-journal-figures-plos-elife-pmc",
+    "title": "Open-access journal figures (PLOS, eLife, PMC)",
+    "url": "https://journals.plos.org",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-personas-make-users-memorable",
+    "title": "Personas Make Users Memorable",
+    "url": "https://www.nngroup.com/articles/persona/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-principles-of-instruction-rosenshine-2012",
+    "title": "Principles of Instruction (Rosenshine 2012)",
+    "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-prisma-2020-statement",
+    "title": "PRISMA 2020 statement",
+    "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003583",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-public-roadmap-boards-buffer-prodpad-and-others",
+    "title": "Public roadmap boards (Buffer, ProdPad and others)",
+    "url": "https://www.launchnotes.com/blog/product-roadmap-examples",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-research-based-principles-for-designing-multimedia-instruction-mayer-2023",
+    "title": "Research-Based Principles for Designing Multimedia Instruction (Mayer 2023)",
+    "url": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-science-preparing-an-initial-manuscript",
+    "title": "Science: preparing an initial manuscript",
+    "url": "https://www.science.org/content/page/instructions-preparing-initial-manuscript",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-sec-edgar-banker-decks-in-schedule-13e-3",
+    "title": "SEC EDGAR: banker decks in Schedule 13E-3",
+    "url": "https://sec.gov/Archives/edgar/data/18169/000119312513341430/d585745dex99c3.htm",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-sec-edgar-investor-presentations-as-8-k-exhibits",
+    "title": "SEC EDGAR: investor presentations as 8-K exhibits",
+    "url": "https://www.sec.gov/edgar/search/",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-sec-non-gaap-financial-measures-regulation-g-item-10-e",
+    "title": "SEC Non-GAAP Financial Measures (Regulation G, Item 10(e))",
+    "url": "https://www.sec.gov/corpfin/non-gaap-financial-measures",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-speaker-deck",
+    "title": "Speaker Deck",
+    "url": "https://speakerdeck.com",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-stanford-cs231n-lecture-slides",
+    "title": "Stanford CS231n lecture slides",
+    "url": "https://cs231n.stanford.edu/slides/2026/lecture_1_part_1.pdf",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-strobe-checklists",
+    "title": "STROBE checklists",
+    "url": "https://www.strobe-statement.org/checklists/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-ten-simple-rules-for-better-figures-rougier-droettboom-bourne-2014",
+    "title": "Ten Simple Rules for Better Figures (Rougier, Droettboom, Bourne 2014)",
+    "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-ten-simple-rules-for-effective-presentation-slides-naegle-2021",
+    "title": "Ten Simple Rules for Effective Presentation Slides (Naegle 2021)",
+    "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009554",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-ten-simple-rules-for-making-good-oral-presentations-bourne-2007",
+    "title": "Ten Simple Rules for Making Good Oral Presentations (Bourne 2007)",
+    "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0030077",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-the-10-20-30-rule",
+    "title": "The 10/20/30 Rule",
+    "url": "https://guykawasaki.com/the_102030_rule/",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-the-glance-test",
+    "title": "The Glance Test",
+    "url": "https://www.duarte.com/resources/guides-tools/the-glance-test/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-uk-coronavirus-press-conference-slides",
+    "title": "UK coronavirus press conference slides",
+    "url": "https://www.gov.uk/government/publications/slides-and-datasets-to-accompany-coronavirus-press-conference-1-april-2020",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-urban-institute-data-visualization-style-guide",
+    "title": "Urban Institute Data Visualization Style Guide",
+    "url": "https://urbaninstitute.github.io/graphics-styleguide/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-usenix-conference-technical-sessions",
+    "title": "USENIX conference technical sessions",
+    "url": "https://www.usenix.org/conference/osdi24/technical-sessions",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "FIELD-uswds-data-visualizations",
+    "title": "USWDS data visualizations",
+    "url": "https://designsystem.digital.gov/components/data-visualizations/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-ux-roadmaps",
+    "title": "UX Roadmaps",
+    "url": "https://www.nngroup.com/articles/ux-roadmaps/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-visual-presentation-helps-juries-see-the-law",
+    "title": "Visual Presentation Helps Juries See the Law",
+    "url": "https://www.americanbar.org/groups/litigation/publications/litigation_journal/2022-23/spring/visual-presentation-helps-juries-see-law/",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-what-is-good-presentation-design",
+    "title": "What is good presentation design?",
+    "url": "http://presentationzen.com/blog/what-is-good-presentation-design",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-world-bank-data-visualization-style-guide",
+    "title": "World Bank Data Visualization Style Guide",
+    "url": "https://worldbank.github.io/data-visualization-style-guide/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-writing-a-business-plan",
+    "title": "Writing a Business Plan",
+    "url": "https://www.sequoiacap.com/article/writing-a-business-plan/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-yahoo-finance-pitch-deck-library",
+    "title": "Yahoo Finance pitch deck library",
+    "url": "https://news.yahoo.com/pitch-deck-library-search-over-150726372.html",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "FIELD-yc-seed-deck-template",
+    "title": "YC seed deck template",
+    "url": "https://docs.google.com/presentation/d/17nFIwCyf2Kz-Ao5HGnmvNZ74L8eSKA2C2Qdaoe-47OM/htmlpresent",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FT",
+    "title": "Financial Times Visual Vocabulary",
+    "url": "https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "GDS",
+    "title": "Google developer documentation style guide, Figures and other images",
+    "url": "https://developers.google.com/style/images",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "GOVAZ",
+    "title": "GOV.UK A to Z style guide",
+    "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "GOVIMG",
+    "title": "GOV.UK Design System, Images",
+    "url": "https://design-system.service.gov.uk/styles/images/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "GOVIMG2",
+    "title": "GOV.UK publishing guidance, Images",
+    "url": "https://guidance.publishing.service.gov.uk/formatting-content/images/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "GOVIN",
+    "title": "GOV.UK Design System, Inset text",
+    "url": "https://design-system.service.gov.uk/components/inset-text/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "GOVTAG",
+    "title": "GOV.UK Design System, Tag",
+    "url": "https://design-system.service.gov.uk/components/tag/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "GOVTBL",
+    "title": "GOV.UK Design System, Table",
+    "url": "https://design-system.service.gov.uk/components/table/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "GOVWT",
+    "title": "GOV.UK Design System, Warning text",
+    "url": "https://design-system.service.gov.uk/components/warning-text/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "HIG",
+    "title": "Apple Human Interface Guidelines, Icons",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/icons",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "IBC-ISSUE",
+    "title": "Illinois Business Consulting, Consultant Resources: Issue Trees",
+    "url": "https://giesgroups.illinois.edu/ibc/consultant-resources/#issue-trees",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "IBCS",
+    "title": "IBCS Standards v1.1",
+    "url": "https://web.archive.org/web/20181230021154/http://www.ibcs.com/standards/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "IBCS2",
+    "title": "IBCS Standards v2.0",
+    "url": "https://www.ibcs.com/standards/",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "IBM-BA",
+    "title": "IBM Business Analytics, Business analytics design guidelines (design cheat sheet)",
+    "url": "https://public.dhe.ibm.com/software/data/sw-library/cognos/mobile/C11/guides/BA_Design_CheatSheet.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ISO5807",
+    "title": "Wikipedia \"Flowchart\" (symbol table citing ANSI/ISO 5807)",
+    "url": "https://en.wikipedia.org/wiki/Flowchart",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "JUDGE-can-gpts-evaluate-graphic-design-based-on-design-principles",
+    "title": "Can GPTs Evaluate Graphic Design Based on Design Principles?",
+    "url": "https://arxiv.org/abs/2410.08885",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-chart-to-experience",
+    "title": "Chart-to-Experience",
+    "url": "https://arxiv.org/abs/2505.17374",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-designpref",
+    "title": "DesignPref",
+    "url": "https://arxiv.org/abs/2511.20513",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "JUDGE-duarte-what-would-duarte-do-slide-design-makeovers",
+    "title": "Duarte, \"What would Duarte do: slide design makeovers\"",
+    "url": "https://duarte.com/resources/webinars-videos/what-would-duarte-do-slide-design-makeovers",
+    "tier": 3,
+    "read": "unreachable"
+  },
+  {
+    "id": "JUDGE-evaluating-human-llm-alignment-on-visualization-preference",
+    "title": "Evaluating Human-LLM Alignment on Visualization Preference",
+    "url": "https://arxiv.org/abs/2611.06272",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-ft-chart-doctor",
+    "title": "FT Chart Doctor",
+    "url": "https://github.com/Financial-Times/chart-doctor",
+    "tier": 3,
+    "read": "unreachable"
+  },
+  {
+    "id": "JUDGE-ibcs-standards-and-examples",
+    "title": "IBCS Standards and examples",
+    "url": "https://ibcs.com/standards",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-junk-charts",
+    "title": "Junk Charts",
+    "url": "https://junkcharts.typepad.com",
+    "tier": 3,
+    "read": "unreachable"
+  },
+  {
+    "id": "JUDGE-makeover-monday",
+    "title": "Makeover Monday",
+    "url": "https://makeovermonday.co.uk",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-massvis",
+    "title": "MASSVIS",
+    "url": "https://massvis.mit.edu",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "JUDGE-perceptual-edge-examples",
+    "title": "Perceptual Edge examples",
+    "url": "https://perceptualedge.com/examples.php",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-policyviz-redesigns",
+    "title": "PolicyViz redesigns",
+    "url": "https://policyviz.com/category/redesigns",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-ppteval-and-zenodo10k-in-pptagent-generating-and-evaluating-presentations-beyond-text-to-slides",
+    "title": "PPTEval and Zenodo10K, in PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides",
+    "url": "https://arxiv.org/abs/2501.03936",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-presentation-zen-slide-makeovers",
+    "title": "Presentation Zen, slide makeovers",
+    "url": "https://garrreynolds.com/slide-makeovers",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-presentation-zen-what-is-good-presentation-design",
+    "title": "Presentation Zen, \"What is good presentation design?\"",
+    "url": "https://presentationzen.com/blog/what-is-good-presentation-design",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-presentbench-a-fine-grained-rubric-based-benchmark-for-slide-generation",
+    "title": "PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation",
+    "url": "https://arxiv.org/abs/2603.07244",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-redeck-deckquiz-calibration",
+    "title": "ReDeck DeckQuiz calibration",
+    "url": "https://arxiv.org/abs/2609.00194",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-reflex-and-refslides-taming-llms-with-negative-samples",
+    "title": "REFLEX and RefSlides: Taming LLMs with Negative Samples",
+    "url": "https://arxiv.org/abs/2505.18240",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-seeing-like-a-designer-without-one",
+    "title": "Seeing Like a Designer Without One",
+    "url": "https://arxiv.org/abs/2508.19289",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-slideaudit-a-dataset-and-taxonomy-for-automated-evaluation-of-presentation-slides",
+    "title": "SlideAudit: A Dataset and Taxonomy for Automated Evaluation of Presentation Slides",
+    "url": "https://arxiv.org/abs/2508.03630",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-slidesgen-bench-with-slides-align1-5k",
+    "title": "SlidesGen-Bench with Slides-Align1.5k",
+    "url": "https://arxiv.org/abs/2601.09487",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-slideworks-ai-tool-test",
+    "title": "Slideworks AI tool test",
+    "url": "https://slideworks.io/resources/best-ai-presentation-tools-for-powerpoint-ex-mckinsey-consultant-5-tool-experiment-and-review",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-storytelling-with-data-makeovers-index",
+    "title": "Storytelling with Data, makeovers index",
+    "url": "https://storytellingwithdata.com/makeovers",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-swd-blog-post-my-favorite-makeover-that-didn-t-make-the-book",
+    "title": "SWD blog post \"my favorite makeover (that didn't make the book)\"",
+    "url": "https://storytellingwithdata.com/blog/my-favorite-makeover-that-didnt-make-the-book",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-swd-blog-post-transform-an-overview-slide",
+    "title": "SWD blog post \"transform an overview slide\"",
+    "url": "https://storytellingwithdata.com/blog/transform-an-overview-slide",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-swd-challenge",
+    "title": "SWD challenge",
+    "url": "https://storytellingwithdata.com/swdchallenge",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "JUDGE-the-economist-mistakes-we-ve-drawn-a-few",
+    "title": "The Economist, \"Mistakes, we've drawn a few\"",
+    "url": "https://medium.economist.com/mistakes-weve-drawn-a-few-8cdd8a42d368",
+    "tier": 3,
+    "read": "unreachable"
+  },
+  {
+    "id": "JUDGE-uicrit",
+    "title": "UICrit",
+    "url": "https://arxiv.org/abs/2407.08850",
+    "tier": 2,
+    "read": "unreachable"
+  },
+  {
+    "id": "JUDGE-visjudge-bench-aesthetics-and-quality-assessment-of-visualizations",
+    "title": "VisJudge-Bench: Aesthetics and Quality Assessment of Visualizations",
+    "url": "https://arxiv.org/abs/2510.22373",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "KG",
+    "title": "The Kanban Guide",
+    "url": "https://kanbanguides.org/english/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "MATERIAL",
+    "title": "Material Design 2 Data visualization",
+    "url": "https://m2.material.io/design/communication/data-visualization.html",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "MCC-ROOT",
+    "title": "Millennium Challenge Corporation, Compact Development Guidance: Guidelines for the Root Cause Analysis",
+    "url": "https://www.mcc.gov/publications-sections/story-cdg-chapter-6-guidelines-for-root-cause-analysis/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "MCK",
+    "title": "McKinsey, \"How to master the seven-step problem-solving process\"",
+    "url": "https://mckinsey.com",
+    "tier": 3,
+    "read": "unreachable"
+  },
+  {
+    "id": "MINTO",
+    "title": "barbaraminto.com (home, /concept)",
+    "url": "https://barbaraminto.com",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "MSL",
+    "title": "Microsoft Writing Style Guide, Lists",
+    "url": "https://learn.microsoft.com/en-us/style-guide/scannable-content/lists",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNBL",
+    "title": "NN/g \"7 Tips for Presenting Bulleted Lists\"",
+    "url": "https://nngroup.com/articles/presenting-bulleted-lists/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNCD",
+    "title": "NN/g \"Cards: UI-Component Definition\"",
+    "url": "https://nngroup.com/articles/cards-component/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNCT",
+    "title": "NN/g \"Comparison Tables for Products, Services, and Features\"",
+    "url": "https://nngroup.com/articles/comparison-tables/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNIC",
+    "title": "NN/g \"Icon Usability\"",
+    "url": "https://nngroup.com/articles/icon-usability/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNJ",
+    "title": "NN/g \"Journey Mapping 101\"",
+    "url": "https://nngroup.com/articles/journey-mapping-101/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNJ2",
+    "title": "NN/g \"When and How to Create Customer Journey Maps\"",
+    "url": "https://nngroup.com/articles/customer-journey-mapping/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNPH",
+    "title": "NN/g \"Photos as Web Content\"",
+    "url": "https://nngroup.com/articles/photos-as-web-content/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNPM",
+    "title": "NN/g \"Using Prioritization Matrices\"",
+    "url": "https://nngroup.com/articles/prioritization-matrices/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNRM",
+    "title": "NN/g \"UX Roadmaps: Definition and Components\"",
+    "url": "https://nngroup.com/articles/ux-roadmaps/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "NNSB",
+    "title": "NN/g \"Service Blueprints: Definition\"",
+    "url": "https://nngroup.com/articles/service-blueprints-definition/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "OECD",
+    "title": "OECD Style Guide, fourth edition",
+    "url": "https://oecd.org/en/publications/oecd-style-guide-fourth-edition_2ca15c7e-en.html",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "ONS",
+    "title": "Office for National Statistics data visualisation service manual",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "ONS-AXES",
+    "title": "ONS, Chart details: Axes and gridlines",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ONS-BAR",
+    "title": "ONS, Simple comparisons: Bar chart",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/bar-charts",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "ONS-CLUSTER-BAR",
+    "title": "ONS, Simple comparisons: Clustered bar chart",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/clustered-bar-chart",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "ONS-COLUMN",
+    "title": "ONS, Data over time: Column chart",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/column-chart",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ONS-ELEMENTS",
+    "title": "ONS, Chart elements",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/build-specifications/chart-elements",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ONS-LINE",
+    "title": "ONS, Data over time: Line chart",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/line-chart",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ONS-STACK-BAR",
+    "title": "ONS, Parts of a whole: Stacked bar charts",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/stacked-bar-charts",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "ONS-TEXT",
+    "title": "ONS, Chart details: Chart text",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/guidance/chart-text",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ONS-TYPE",
+    "title": "ONS, Chart typography",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/build-specifications/typography",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "PPR",
+    "title": "ProductPlan, \"What is a product roadmap?\"",
+    "url": "https://productplan.com/learn/what-is-a-product-roadmap/",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "REF-ACCENTURE-IAC-2022-CFO",
+    "title": "Accenture, Investor and Analyst Conference 2022, CFO slides",
+    "url": "https://investor.accenture.com/~/media/Files/A/Accenture-IR-V3/events-and-presentations/accenture-investor-and-analyst-conference-cfo-slides.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-ACCENTURE-MONEYBALL",
+    "title": "Accenture Strategy for thinktv, The Moneyball Moment for Marketing in Canada",
+    "url": "https://thinktv.ca/wp-content/uploads/2019/03/Accenture-Presentation-Feb-25.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BAIN-IMPLEMENTATION-ROADMAP",
+    "title": "Bain, High-level implementation roadmap with priorities",
+    "url": "https://slideworks-cms.imgix.net/image_300_8eeb50fc28.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BAIN-PE-ROADSHOW-2023",
+    "title": "Bain, 2023 Global Private Equity Report roadshow deck",
+    "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BAIN-SYRACUSE-UNIVERSITY-DIAGNOSTIC-REPORT",
+    "title": "Bain, Syracuse University Diagnostic Report",
+    "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BAIN-UNIVERSITY-OF-NORTH-CAROLINA-AT-CHAPEL-HILL-COST-DIAGNOSTIC-FINAL-REPORT-SUMMARY",
+    "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic Final Report Summary",
+    "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-ALTAGAMMA-2023",
+    "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
+    "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-BDB-ROADMAP",
+    "title": "BCG Germany, BdB proposal: Time and milestone planning",
+    "url": "https://slideworks-cms.imgix.net/image_308_2391058129.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-DALLAS",
+    "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
+    "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-DEFENCE-2017",
+    "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017",
+    "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-konsulentrapport-budgetanalyser-af-forsvaret-2017-.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-DEFENCE-2017-PART2",
+    "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
+    "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-NYC-MEDIA-2012",
+    "title": "BCG for the City of New York, Evaluating NYC Media Sector Development, 2012",
+    "url": "https://www.nyc.gov/html/film/downloads/pdf/Media_in_NYC_2012.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-NYCHA",
+    "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
+    "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-NYCHA-2012",
+    "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations, 2012",
+    "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-NZDEFENCE2",
+    "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
+    "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-OER",
+    "title": "BCG for the Hewlett Foundation, The Open Education Resources Ecosystem",
+    "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-SW17-AM",
+    "title": "BCG, Exhibit 1: AM dealmaking activity has grown in recent years (image in Slideworks' timeline article)",
+    "url": "https://slideworks-cms.imgix.net/bcg_timeline1_35444d7bcf.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-SW17-LOCKDOWN",
+    "title": "BCG, lockdown strategies: localized lockdown measures (image in Slideworks' timeline article)",
+    "url": "https://slideworks-cms.imgix.net/image_356_41ae3f2579.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
+    "title": "BCG, The Economic Impact of Ford and the F-Series",
+    "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
+    "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
+    "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-DC-MASTER-PLAN",
+    "title": "DC Department of General Services and Marshall Moya Design, Master Plan Cons & Pros",
+    "url": "https://dgs.dc.gov/sites/default/files/dc/sites/dgs/page_content/attachments/Pros%20%26%20Cons%20Doc%20%201.%202.%20%26%203.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-DELOITTE-NJDELOITTE",
+    "title": "Deloitte, Digital Transformation (New Jersey Innovation Day)",
+    "url": "https://static.carahsoft.com/concrete/files/1415/4152/8827/New_Jersey_Innovation_Day_Deloitte_Presentation.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-DELOITTE-NMSU",
+    "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction Report",
+    "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-DELOITTE-NMSU-2015",
+    "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction, 2015",
+    "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-ESSEX-COUNTY-COUNCIL-CORPORATE-PERFORMANCE-REPORT-SUMMARY-JANUARY-2025",
+    "title": "Essex County Council, Corporate Performance Report Summary, January 2025",
+    "url": "https://data.essex.gov.uk/download/2oo95/fv3/Corporate%20Performance%20Report%20Q2%20Scrutiny%2021.01.2025%20%281%29.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-GFG-CMD",
+    "title": "Global Fashion Group, Capital Markets Day 2023 presentation",
+    "url": "https://irpages2.eqs.com/download/companies/globalfashion/Presentations/GFG_2023CMD_presentation.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCC-NIGER",
+    "title": "Niger and MCC, Threshold Program Design: Constraints Analysis Final Report",
+    "url": "https://assets.mcc.gov/content/uploads/2017/05/Niger_CA_withCover.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCC-SENEGAL",
+    "title": "Senegal and MCC, Senegal II Constraints Analysis",
+    "url": "https://assets.mcc.gov/content/uploads/2017/05/Senegal_II_CA_withCover.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-IACPM-GENAI-2025",
+    "title": "IACPM and McKinsey, Gen AI in Credit Portfolio Management webinar, 2025",
+    "url": "https://iacpm.org/wp-content/uploads/2025/03/IACPM-McKinsey-Gen-AI-Webinar-2025.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-LUXURY-AI-2026",
+    "title": "McKinsey, AI for Luxury Real Estate, Luxury Market Summit 2026",
+    "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-SOVEREIGN-AI-2026",
+    "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
+    "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-WMF-2024",
+    "title": "McKinsey, World Materials Forum 2024 opening presentation",
+    "url": "https://worldmaterialsforum.com/files/Presentations2024/WMF2024-Opening-Bekaert.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCKINSEY-RISK-AUTOMATION-MATRIX",
+    "title": "McKinsey, risk processes ranked by automation feasibility (exhibit in Slideworks, Mastering Risk Mitigation Slides)",
+    "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_risk_prioritization_example_ba48cfeb9f.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCKINSEY-WMATA-NEXT-STEPS",
+    "title": "McKinsey for WMATA, Next steps for workstream (raster in Slideworks' next steps article)",
+    "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_immediate_next_steps_example_328ab76064.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-NVIDIA-Q3-FY27-INVESTOR-PRESENTATION",
+    "title": "NVIDIA, Q3 FY27 Investor Presentation",
+    "url": "https://investor.nvidia.com/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-ORANGE-ERP",
+    "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
+    "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-PWC-EMOBILITY",
+    "title": "PwC, e-mobility in India: Market paradigms and ways to play (2021)",
+    "url": "https://www.acma.in/uploads/docmanager/PwC_PoV_E%20Mobility%20in%20India%20_May_21.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-SONOS-MARKET-SIZING",
+    "title": "Sonos, investor presentation slide on new core TAM, as reproduced in Slideworks’ market sizing article",
+    "url": "https://slideworks-cms.imgix.net/sonos_market_sizing_a3e9c6c6a3.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-USENIX-OSDI-CHEN-LEI",
+    "title": "Chen, Liu et al., A Tale of Two Paths: Toward a Hybrid Data Plane for Efficient Far-Memory Applications, OSDI '24 talk slides",
+    "url": "https://www.usenix.org/system/files/osdi24_slides_chen-lei.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-USENIX-OSDI-SHU",
+    "title": "Shu, Qian et al., Burstable Cloud Block Storage with Data Processing Units, OSDI '24 talk slides",
+    "url": "https://www.usenix.org/system/files/osdi24_slides-shu.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-USENIX-OSDI-SUN-BIAO",
+    "title": "Sun, Huang, Zhao et al., Llumnix: Dynamic Scheduling for Large Language Model Serving, OSDI '24 talk slides",
+    "url": "https://www.usenix.org/system/files/osdi24_slides-sun-biao.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-WB-TOGO",
+    "title": "World Bank, Togo: Reviving the Traditional Sectors and Preparing for the Future",
+    "url": "https://documents1.worldbank.org/curated/en/926311468119669280/pdf/537110ESW0Repl1B01PUBLIC01219120101.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REY",
+    "title": "Garr Reynolds, \"Top Ten Slide Tips\"",
+    "url": "https://garrreynolds.com/design-tips",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-1",
+    "title": "How We Test AI Slide Tools: Our 10 Consulting Criteria",
+    "url": "https://slideworks.io/resources/how-we-test-ai-slide-tools-our-10-consulting-criteria",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-10",
+    "title": "Accelerate Your PowerPoint Deck Creation",
+    "url": "https://slideworks.io/resources/accelerate-your-power-point-deck-creation-from-days-to-hours",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-11",
+    "title": "Getting to the \"So What\"",
+    "url": "https://slideworks.io/resources/getting-to-so-what-guide-to-creating-actionable-business-insights",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-12",
+    "title": "What Real Consulting Deliverables Look Like",
+    "url": "https://slideworks.io/resources/what-real-consulting-deliverables-look-like-bcg-example",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-13",
+    "title": "Key Takeaway Slides",
+    "url": "https://slideworks.io/resources/how-to-write-key-takeaway-slides-with-examples-and-free-template",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-14",
+    "title": "Recommendation Slides",
+    "url": "https://slideworks.io/resources/how-to-write-recommendation-slides",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-15",
+    "title": "Next Steps Slide",
+    "url": "https://slideworks.io/resources/how-to-write-next-steps-slide-with-examples-and-free-template",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-16",
+    "title": "Roadmap Slides",
+    "url": "https://slideworks.io/resources/how-to-write-roadmap-slides",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-17",
+    "title": "Timeline Slides",
+    "url": "https://slideworks.io/resources/timeline-slides-mckinsey-bcg-bain-examples",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-18",
+    "title": "Market Sizing Slides: TAM, SAM & SOM",
+    "url": "https://slideworks.io/resources/market-sizing-slides-tam-sam-som-examples",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-19",
+    "title": "Risk Mitigation Slides",
+    "url": "https://slideworks.io/resources/mastering-risk-mitigation-slides-best-practice-guide",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-2",
+    "title": "How to Write Slide Action Titles Like McKinsey",
+    "url": "https://slideworks.io/resources/how-to-write-action-titles-like-mckinsey",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-20",
+    "title": "Can Claude Fable 5.1 make consulting-grade slides?",
+    "url": "https://slideworks.io/resources/can-claude-fable-5-1-make-consulting-grade-slides",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-21",
+    "title": "Claude Fable 5.1 vs GPT-6 Astra",
+    "url": "https://slideworks.io/resources/claude-fable-5-1-vs-gpt-6-astra-which-ai-makes-better-consulting-slides",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-22",
+    "title": "Specialized AI slide generator or general AI model?",
+    "url": "https://slideworks.io/resources/specialized-ai-slide-generator-vs-chatgpt-claude",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-23",
+    "title": "Best AI Presentation Tools for PowerPoint",
+    "url": "https://slideworks.io/resources/best-ai-presentation-tools-for-powerpoint-ex-mckinsey-consultant-5-tool-experiment-and-review",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-24",
+    "title": "How to Run a QBR",
+    "url": "https://slideworks.io/resources/how-to-run-a-quarterly-business-review-qbr-structure-and-template",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-25",
+    "title": "750+ real consulting presentations",
+    "url": "https://slideworks.io/resources/750-real-consulting-presentations-from-mckinsey-deloitte-ey-and-more",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-26",
+    "title": "Product Strategy Deck: The MBB Consultant Cheat Sheet",
+    "url": "https://slideworks.io/resources/product-strategy-deck-cheat-sheet",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-27",
+    "title": "Best Templates and Tools for Strategy Presentations",
+    "url": "https://slideworks.io/resources/best-templates-and-tools-for-strategy-presentations",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-28",
+    "title": "Best Tools and Templates for Business Case Presentations",
+    "url": "https://slideworks.io/resources/best-tools-and-templates-for-business-case-presentations",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-29",
+    "title": "How to Write a Market Entry Report",
+    "url": "https://slideworks.io/resources/how-to-write-a-market-entry-report-the-structure-mckinsey-bcg-and-bain-use",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-3",
+    "title": "How McKinsey Consultants Make PowerPoint Presentations",
+    "url": "https://slideworks.io/resources/how-mckinsey-consultants-make-presentations",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-30",
+    "title": "What is the MECE Framework",
+    "url": "https://slideworks.io/resources/mece-mutually-exclusive-collectively-exhaustive",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-31",
+    "title": "20 PowerPoint shortcuts",
+    "url": "https://slideworks.io/resources/20-powerpoint-shortcuts-every-consultant-must-know",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-32",
+    "title": "160+ Real McKinsey Presentations",
+    "url": "https://slideworks.io/resources/47-real-mckinsey-presentations",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "SW-33",
+    "title": "105+ Real BCG Presentations",
+    "url": "https://slideworks.io/resources/54-real-bcg-presentations",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "SW-34",
+    "title": "55+ Real Bain Presentations",
+    "url": "https://slideworks.io/resources/30-real-bain-presentations",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "SW-35",
+    "title": "14 Real Consulting Proposals",
+    "url": "https://slideworks.io/resources/10-real-consulting-proposals-free-to-download",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "SW-36",
+    "title": "The BCG and McKinsey problem solving process",
+    "url": "https://slideworks.io/resources/mckinsey-problem-solving-process",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-37",
+    "title": "Consulting Proposals Like McKinsey",
+    "url": "https://slideworks.io/resources/how-to-write-consulting-proposals-like-mckinsey",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-38",
+    "title": "Picking apart a McKinsey consulting proposal",
+    "url": "https://slideworks.io/resources/picking-apart-a-mckinsey-consulting-proposal",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-39",
+    "title": "How to Write a Solid Business Case",
+    "url": "https://slideworks.io/resources/how-to-write-a-solid-business-case-examples-and-template",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-4",
+    "title": "BCG's Approach to Great Slides",
+    "url": "https://slideworks.io/resources/bcg-approach-to-great-slides-practical-guide-from-former-consultant",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-40",
+    "title": "How to Write a Market Analysis",
+    "url": "https://slideworks.io/resources/how-to-write-a-market-analysis-framework-template",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-41",
+    "title": "How to do a Competitive Analysis",
+    "url": "https://slideworks.io/resources/competitive-analysis-framework-and-template",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-42",
+    "title": "How to write a Due Diligence Report",
+    "url": "https://slideworks.io/resources/commercial-due-diligence-report-and-how-to-create-one",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-43",
+    "title": "Go-To-Market Strategy Framework",
+    "url": "https://slideworks.io/resources/go-to-market-gtm-strategy",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-44",
+    "title": "How to Create a Pricing Strategy",
+    "url": "https://slideworks.io/resources/key-components-of-a-best-practice-pricing-strategy",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-45",
+    "title": "How to Create a Great Product Strategy",
+    "url": "https://slideworks.io/resources/how-to-product-strategy-mckinsey",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-46",
+    "title": "Corporate Strategy",
+    "url": "https://slideworks.io/resources/corporate-strategy-what-and-how",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-47",
+    "title": "Three Levels of Strategy",
+    "url": "https://slideworks.io/resources/three-levels-of-strategy",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-48",
+    "title": "What is Strategy?",
+    "url": "https://slideworks.io/resources/what-is-strategy-thoughts-from-a-former-bain-consultant",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-49",
+    "title": "5 Key Elements of a Successful Strategy Document",
+    "url": "https://slideworks.io/resources/5-key-elements-successful-strategy",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-5",
+    "title": "How to Write an Effective Executive Summary",
+    "url": "https://slideworks.io/resources/how-to-write-executive-summary",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-50",
+    "title": "100-day Plan",
+    "url": "https://slideworks.io/resources/100-day-plan-strategic-guide-for-new-leaders",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-51",
+    "title": "Management Consulting Fees",
+    "url": "https://slideworks.io/resources/management-consulting-fees-how-mc-kinsey-prices-projects",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "SW-6",
+    "title": "The Pyramid Principle",
+    "url": "https://slideworks.io/resources/the-pyramid-principle-mckinsey-toolbox-with-examples",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-7",
+    "title": "How to use McKinsey's SCR framework",
+    "url": "https://slideworks.io/resources/how-to-use-McKinseys-scr-framework-with-examples",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-8",
+    "title": "Decoding McKinsey's new visual identity and PowerPoint template",
+    "url": "https://slideworks.io/resources/decoding-mckinseys-visual-identity-and-powerpoint-template",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-9",
+    "title": "How Consulting Decks Differ from AI-Generated Decks",
+    "url": "https://slideworks.io/resources/how-consulting-decks-differ-from-ai-generated-decks-and-how-to-use-ai-well",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "SW-addin",
+    "title": "Slideworks addin",
+    "url": "https://slideworks.io/addin",
+    "tier": 4,
+    "read": "summary"
+  },
+  {
+    "id": "SW-how-it-works",
+    "title": "Slideworks how-it-works",
+    "url": "https://slideworks.io/how-it-works",
+    "tier": 4,
+    "read": "summary"
+  },
+  {
+    "id": "SW-resources",
+    "title": "Slideworks resources",
+    "url": "https://slideworks.io/resources",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "SW-sitemap-xml",
+    "title": "Slideworks sitemap.xml",
+    "url": "https://slideworks.io/sitemap.xml",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "SW-templates",
+    "title": "Slideworks templates",
+    "url": "https://slideworks.io/templates",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "TUF",
+    "title": "Tufte, \"PowerPoint Does Rocket Science\" notebook",
+    "url": "https://edwardtufte.com/notebook/powerpoint-does-rocket-science-and-better-techniques-for-technical-reports/",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "UML",
+    "title": "IBM Developer, \"The sequence diagram\" (D. Bell)",
+    "url": "https://developer.ibm.com/articles/the-sequence-diagram/",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "URB",
+    "title": "Urban Institute Graphics Style Guide",
+    "url": "https://urbaninstitute.github.io/graphics-styleguide/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "USIL",
+    "title": "USWDS Icon list",
+    "url": "https://designsystem.digital.gov/components/icon-list/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "USPL",
+    "title": "USWDS Process list",
+    "url": "https://designsystem.digital.gov/components/process-list/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "USSB",
+    "title": "USWDS Summary box",
+    "url": "https://designsystem.digital.gov/components/summary-box/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "USSI",
+    "title": "USWDS Step indicator",
+    "url": "https://designsystem.digital.gov/components/step-indicator/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "WCAG",
+    "title": "W3C, WCAG 2.2 Understanding documents",
+    "url": "https://w3.org/WAI/WCAG22/Understanding/",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "WCAG-COLOR",
+    "title": "W3C, Understanding SC 1.4.1 Use of Color",
+    "url": "https://w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "WCAG-TEXT",
+    "title": "W3C, WCAG 2.2 Understanding SC 1.4.3 Contrast (Minimum)",
+    "url": "https://w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
+    "id": "WDT",
+    "title": "Wikipedia \"Decision tree\"",
+    "url": "https://en.wikipedia.org/wiki/Decision_tree",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "WGANTT",
+    "title": "Wikipedia \"Gantt chart\"",
+    "url": "https://en.wikipedia.org/wiki/Gantt_chart",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "WHB",
+    "title": "Wikipedia \"Harvey balls\"",
+    "url": "https://en.wikipedia.org/wiki/Harvey_balls",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "WORG",
+    "title": "Wikipedia \"Organizational chart\"",
+    "url": "https://en.wikipedia.org/wiki/Organizational_chart",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "WRM",
+    "title": "Wikipedia \"Risk matrix\" (cites Cox 2008, MIL-STD-882, NASA GSFC-STD-0002)",
+    "url": "https://en.wikipedia.org/wiki/Risk_matrix",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "WVENN",
+    "title": "Wikipedia \"Venn diagram\"",
+    "url": "https://en.wikipedia.org/wiki/Venn_diagram",
+    "tier": 4,
+    "read": "summary"
+  }
+]

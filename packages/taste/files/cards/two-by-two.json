@@ -1,0 +1,141 @@
+{
+  "name": "two-by-two",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Four quadrants on two axes, with items placed in them. Use it to sort items on two criteria, such as impact and effort, so the quadrant that calls for action stands out.",
+  "references": [
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (council deck)",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 28,
+      "what was measured": "Printed slide 26, initiatives by impact and effort: named, numbered cells holding item lists, with a wedge axis per criterion (impact up, lowest effort right). A three-column variant whose middle column spans both rows. Source page [780.1, 540.0] pt, fitted at 2.461 px/pt. Cells 208.5 × 144.0 pt with 3.2 pt gutters, field x=89.2–720.9. Measured cell-aspect=1.45, field-width-share=81.0%."
+    },
+    {
+      "title": "PwC, e-mobility in India: Market paradigms and ways to play",
+      "url": "https://www.acma.in/uploads/docmanager/PwC_PoV_E%20Mobility%20in%20India%20_May_21.pdf",
+      "page": 27,
+      "what was measured": "EVs: ways to play, platform (adapted or new) against EV design (adapted or new). Three named quadrant cards and one quadrant marked -NA-, both ends of each axis named, a table of advantages beside it. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Axis lines bound the field at x=90.8–500.4 and y=199.6–486.4 pt. Measured cell-aspect=1.43, field-width-share=42.7%."
+    },
+    {
+      "title": "McKinsey, risk processes ranked by automation feasibility (exhibit shown in Slideworks, Mastering Risk Mitigation Slides)",
+      "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_risk_prioritization_example_ba48cfeb9f.png",
+      "page": "Unnumbered exhibit in Slideworks’ risk mitigation article",
+      "what was measured": "Efficiency impact against effectiveness impact, Low and High at both ends of each axis, eleven numbered points with a ranked list beside them, bottom-left quadrant left empty. Measured the 2078 × 1570 px raster. Field 779 × 779 px from x=273, exhibit width 2078 px. Measured cell-aspect=1.00, field-width-share=37.5%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "two-by-two-two-criteria",
+      "rule": "Does the matrix sort its items on exactly two criteria, one per axis?",
+      "source": {
+        "id": "NNPM",
+        "section": "Adapting the Chart to Your Needs / Increase the number of criteria"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "two-by-two-split-extra-criteria",
+      "rule": "If more than two criteria matter, are they split into pairs on separate matrices rather than added to this one through size, colour or a third axis?",
+      "source": {
+        "id": "NNPM",
+        "section": "Adapting the Chart to Your Needs / Increase the number of criteria"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "two-by-two-action-corner",
+      "rule": "Does the top-right quadrant hold the items that call for action first: the best outcomes on a prioritisation matrix, the most severe risks on a risk matrix?",
+      "source": {
+        "id": "NNPM",
+        "section": "Adapting the Chart to Your Needs / Create multiple plots to compare across criteria (best items fall top right); SW-19 (most severe risks in the upper right-hand corner)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "two-by-two-same-orientation",
+      "rule": "If the deck holds more than one matrix, does every matrix put the best outcome at the same end of each axis?",
+      "source": {
+        "id": "NNPM",
+        "section": "Adapting the Chart to Your Needs / Create multiple plots to compare across criteria"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "two-by-two-axis-direction",
+      "rule": "Is each axis named with its criterion, and does it show which end is high or better, by end labels or an arrow?",
+      "source": {
+        "id": "REF-BCG-DALLAS",
+        "section": "Council deck slide 26, PDF p. 28, wedge axes labelled High / Immediate Impact and Lowest Effort. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "two-by-two-equal-cells",
+      "rule": "Are the quadrants drawn at one width and one height, so position alone carries the meaning?",
+      "source": {
+        "id": "REF-PWC-EMOBILITY",
+        "section": "PDF p. 27, four equal quadrants bounded by the axes. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "two-by-two-empty-quadrant",
+      "rule": "If a quadrant holds no item, is it still drawn, left empty or marked not applicable?",
+      "source": {
+        "id": "REF-PWC-EMOBILITY",
+        "section": "PDF p. 27, top-left quadrant marked -NA-. Observed in both references that have an empty quadrant."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "One or two items",
+      "expected": "Keep all four quadrants so the empty ones still read as positions. Use a list instead if the sorting adds nothing."
+    },
+    {
+      "case": "Twenty items",
+      "expected": "Plot numbered points with a key list beside the matrix, or group items under each quadrant name and move the detail to a follow-up slide."
+    },
+    {
+      "case": "Long item names",
+      "expected": "Wrap inside the quadrant by measured text size. Switch to numbered points with a key when the names no longer fit."
+    },
+    {
+      "case": "Every item in one quadrant",
+      "expected": "Keep the matrix and its empty quadrants; that clustering is the finding. Say so in the title."
+    },
+    {
+      "case": "An item scored on the boundary between quadrants",
+      "expected": "Plot a scored point at its true position on the line. When items are listed by quadrant, place it in one quadrant and do not repeat it."
+    },
+    {
+      "case": "A risk matrix or a criterion where lower is better, such as effort",
+      "expected": "Turn the axis so the action quadrant still sits top right, and name the reversed end, such as “Lowest effort”."
+    },
+    {
+      "case": "Three or more criteria",
+      "expected": "Draw two matrices that pair the criteria, with the same orientation, rather than encoding a third criterion in size or colour."
+    }
+  ],
+  "measures": [
+    {
+      "id": "two-by-two-cell-aspect",
+      "what": "Width-to-height ratio of one quadrant",
+      "how": "Take one quadrant cell box, or half the field bounded by the axes in each direction when cells are not drawn. Divide its width by its height.",
+      "min": 1.0,
+      "max": 1.45,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min–max from 3 references: 2 measured PDF pages and 1 published raster exhibit. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants."
+    },
+    {
+      "id": "two-by-two-field-width-share",
+      "what": "Width of the quadrant field relative to the exhibit",
+      "how": "Union the quadrant cells, or take the rectangle bounded by the two axes when cells are not drawn, excluding axis titles. Divide its width by the content canvas width and multiply by 100. The low end has a key list or table beside the matrix.",
+      "min": 37.5,
+      "max": 81.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max from 3 references: 2 measured PDF pages and 1 published raster exhibit. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants."
+    }
+  ]
+}

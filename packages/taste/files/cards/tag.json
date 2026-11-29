@@ -1,0 +1,137 @@
+{
+  "name": "tag",
+  "kind": "part",
+  "job": "A small labelled pill, such as \"New\" or \"At risk\".",
+  "references": [
+    {
+      "title": "Essex County Council, Corporate Performance Report Summary, January 2025",
+      "url": "https://data.essex.gov.uk/download/2oo95/fv3/Corporate%20Performance%20Report%20Q2%20Scrutiny%2021.01.2025%20%281%29.pdf",
+      "page": 4,
+      "what was measured": "Category marker “Service Excellence”. Source page [960.0, 540.0] pt, fitted at 2 px/pt. label bbox [826.2, 368.54, 924.942, 382.34], pill or badge bbox [801.17, 352.91, 949.72, 398.17], font 11.04 pt. Measured label-width-share=0.665, label-height-share=0.305."
+    },
+    {
+      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
+      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "page": 30,
+      "what was measured": "Category marker “Liveability”. Source page [780.0, 540.0] pt, fitted at 2 px/pt. label bbox [696.3, 2.868, 761.766, 18.456], pill or badge bbox [675.63, -0.003, 778.5, 20.59], font 13.98 pt. Measured label-width-share=0.636, label-height-share=0.757."
+    },
+    {
+      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
+      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "page": 34,
+      "what was measured": "Category marker “Innovation”. Source page [780.0, 540.0] pt, fitted at 2 px/pt. label bbox [694.8, 2.868, 763.266, 18.456], pill or badge bbox [675.63, -0.003, 778.5, 20.59], font 13.98 pt. Measured label-width-share=0.666, label-height-share=0.757."
+    }
+  ],
+  "rules": [
+    {
+      "id": "tag-short",
+      "rule": "Where the wording can be edited, does the tag use a few words or fewer than 20 characters?",
+      "source": {
+        "id": "CTAG",
+        "section": "Content / Main elements / Title"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tag-one-line",
+      "rule": "Does the tag render on one line?",
+      "source": {
+        "id": "CTAG",
+        "section": "Content / Overflow content"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tag-status-phrase",
+      "rule": "Does a status tag use an adjective or other descriptive status wording?",
+      "source": {
+        "id": "GOVTAG",
+        "section": "How it works"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tag-sentence-case",
+      "rule": "For a GOV.UK-style status tag, is the label in sentence case?",
+      "source": {
+        "id": "GOVTAG",
+        "section": "Help improve this component / Change history, December 2023"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tag-visible-meaning",
+      "rule": "Can the tag’s status or category be read from the text independently of its fill colour?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Success Criterion 1.4.1 and Intent"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tag-align-with-peers",
+      "rule": "Is a group of Carbon-style tags vertically aligned with nearby text or components?",
+      "source": {
+        "id": "CTAG",
+        "section": "Layout / Placement"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tag-consistent-colour",
+      "rule": "If the same status tag appears more than once, does it keep the same fill colour?",
+      "source": {
+        "id": "GOVTAG",
+        "section": "Using colour with tags"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tag-contrast",
+      "rule": "Does essential text meet WCAG AA against its immediate background, with at least 4.5:1 for normal text and 3:1 for large text?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Success Criterion 1.4.3 and Key Terms / large scale"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "A 27-character status",
+      "expected": "Use a shorter visible equivalent. Keep the full wording nearby if the distinction would be lost."
+    },
+    {
+      "case": "Two states with the same fill",
+      "expected": "Keep distinct text so the states remain identifiable."
+    },
+    {
+      "case": "Seven categories on a narrow row",
+      "expected": "Wrap whole tags to another row. Keep text within each tag on a single line."
+    },
+    {
+      "case": "No known status",
+      "expected": "Omit the tag when the absence is unambiguous. Use an explicit unknown state when readers would otherwise infer a status."
+    }
+  ],
+  "measures": [
+    {
+      "id": "label-width-share",
+      "what": "Label width relative to the tag",
+      "how": "Union the tag text line boxes. Divide by the outer badge width, including fill or outline.",
+      "min": 0.636,
+      "max": 0.666,
+      "unit": "proportion",
+      "basis": "Observed min–max from 3 measured PDF pages in 2 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    },
+    {
+      "id": "label-height-share",
+      "what": "Label height relative to the tag",
+      "how": "Union the tag text line boxes. Divide by the outer badge height, including fill or outline.",
+      "min": 0.304,
+      "max": 0.757,
+      "unit": "proportion",
+      "basis": "Observed min–max from 3 measured PDF pages in 2 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    }
+  ]
+}
