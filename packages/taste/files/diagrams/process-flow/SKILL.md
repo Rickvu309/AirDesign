@@ -22,11 +22,10 @@ Steps in order, left to right, an arrow from each step to the next. Under each s
 
 ## The script
 
-Change the values at the top: the slide, the flow's box on the slide, the steps and the step to accent. The rest measures the words and places every layer.
+Change the values at the top: the slide, the steps and the step to accent. The flow fills the slide's body region; to place it elsewhere, change `box`. The rest measures the words and places every layer.
 
 ```js
 const slide = "<slide id>"
-const box = { x: 120, y: 280, w: 1680, h: 680 }
 const steps = [
   { name: "Take the order", how: "Stores, web and app feed one queue" },
   { name: "Pick and pack", how: "Warehouse team, within two hours" },
@@ -42,23 +41,32 @@ if (steps.length < 3 || steps.length > 6)
 if (!steps.some((step) => step.name === focus))
   throw new Error(`focus names no step: set it to one of ${steps.map((step) => step.name).join(", ")}.`)
 const roomy = steps.length <= 4
-const gap = roomy ? 112 : 72
+
+const v = variables({})
+const box = {
+  x: v["layout.margin.side"],
+  y: v["layout.region.body.y"],
+  w: v["layout.region.body.w"],
+  h: v["layout.region.body.h"],
+}
+const block = { boxMinHeight: roomy ? 136 : 104 }
+const gap = roomy ? v["space.1400"] : v["space.900"]
 const w = Math.floor((box.w - gap * (steps.length - 1)) / steps.length)
-const pad = roomy ? 28 : 20
+const pad = roomy ? v["inset.card"] : v["space.250"]
 const nameOf = (step) => `**${step.name}**`
 
 const flow = insert({ parent: slide, kind: "frame", layout: "none", name: "Process flow", box })
-const probe = insert({ parent: flow, kind: "text", text: "-", box: { x: 0, y: 0, w, h: 40 } })
+const probe = insert({ parent: flow, kind: "text", text: "-", box: { x: 0, y: 0, w, h: 1 } })
 const tall = (text, textStyle, width) => {
   update({ target: probe, text, textStyle, box: { w: width } })
   return get({ target: probe }).box.h
 }
 const howStyle = roomy ? "body" : "body2"
 const nameH = steps.map((step) => tall(nameOf(step), "body", w - 2 * pad))
-const boxH = Math.ceil(Math.max(roomy ? 136 : 104, ...nameH.map((h) => h + 2 * pad)))
+const boxH = Math.ceil(Math.max(block.boxMinHeight, ...nameH.map((h) => h + 2 * pad)))
 const howH = Math.ceil(Math.max(...steps.map((step) => tall(step.how, howStyle, w))))
 remove({ target: probe })
-const below = 24
+const below = v["gap.group"]
 const blockH = boxH + below + howH
 if (blockH > box.h)
   throw new Error(`The flow needs ${blockH} px of height and its box holds ${box.h}: shorten the longest step.`)

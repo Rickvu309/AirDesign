@@ -24,11 +24,10 @@ A bridge from a starting total to an ending total through the steps that moved i
 
 ## The script
 
-Change the seven values at the top: the slide, the chart's box on the slide, the header, the starting total, the steps, the ending total's name and how a value reads.
+Change the six values at the top: the slide, the header, the starting total, the steps, the ending total's name and how a value reads. The rest reads the deck's variables and does the arithmetic. The chart fills the slide's body region; to place it elsewhere, change `box`.
 
 ```js
 const slide = "<slide id>"
-const box = { x: 120, y: 300, w: 1680, h: 620 }
 const header = "**Operating profit**, FY25 to FY26, $M"
 const first = ["FY25", 412]
 const steps = [
@@ -42,8 +41,20 @@ const steps = [
 const last = "FY26"
 const shown = (value) => `${value}`
 
-const { sizes } = variables({})
-const wide = (words, size) => Math.ceil(words.replaceAll("*", "").length * size * 0.56)
+const v = variables({})
+const box = {
+  x: v["layout.margin.side"],
+  y: v["layout.region.body.y"],
+  w: v["layout.region.body.w"],
+  h: v["layout.region.body.h"],
+}
+const block = { textWidth: 0.56 }
+const body2 = v["text.body2"].fontSize
+const lineH = Math.ceil(body2 * v["leading.body2"])
+const rule = v["sizing.rule"]
+const inset = v["space.050"]
+const axis = { fill: "text", opacity: v["chart.axisOpacity"] }
+const wide = (words, size) => Math.ceil(words.replaceAll("*", "").length * size * block.textWidth)
 const signed = (value) => (value >= 0 ? `+${shown(value)}` : `−${shown(-value)}`)
 let level = first[1]
 const bars = [
@@ -55,16 +66,15 @@ const bars = [
   }),
   { name: last, from: 0, to: level, fill: "total", text: `**${shown(level)}**` },
 ]
-const lineH = Math.ceil(sizes.body2 * 1.4)
 const slot = box.w / bars.length
-const lines = bars.some(({ name }) => wide(name, sizes.body2) > slot - 8) ? 2 : 1
+const lines = bars.some(({ name }) => wide(name, body2) > slot - 2 * inset) ? 2 : 1
 const nameH = lines * lineH
 const low = Math.min(0, ...bars.map(({ to }) => to))
 const high = Math.max(...bars.map(({ from, to }) => Math.max(from, to)))
-const plotTop = 64 + lineH + 12
-const plotBottom = box.h - nameH - 16
+const plotTop = v["space.800"] + lineH + v["gap.related"]
+const plotBottom = box.h - nameH - v["chart.labelGap"]
 const yOf = (value) => plotBottom - Math.round(((value - low) * (plotBottom - plotTop)) / (high - low))
-const thick = Math.min(120, Math.round(slot * 0.6))
+const thick = Math.min(v["chart.columnMax"], Math.round(slot * v["chart.barShare"]))
 const xOf = (i) => Math.round(i * slot + (slot - thick) / 2)
 
 const chart = insert({ parent: slide, kind: "frame", layout: "none", name: "Waterfall chart", box })
@@ -74,11 +84,11 @@ insert({
   name: "Header",
   textStyle: "body2",
   text: header,
-  box: { x: 0, y: 0, w: box.w, h: 40 },
+  box: { x: 0, y: 0, w: box.w, h: lineH },
 })
 bars.forEach(({ name, from, to, fill, text }, i) => {
   const top = yOf(Math.max(from, to))
-  const h = Math.max(2, yOf(Math.min(from, to)) - top)
+  const h = Math.max(rule, yOf(Math.min(from, to)) - top)
   const left = Math.round(i * slot)
   const w = Math.round((i + 1) * slot) - left
   insert({
@@ -98,19 +108,19 @@ bars.forEach(({ name, from, to, fill, text }, i) => {
     textStyle: "body2",
     text,
     align: "center",
-    box: { x: left, y: top - 8 - lineH, w, h: lineH },
+    box: { x: left, y: top - v["space.100"] - lineH, w, h: lineH },
   })
   insert({
     parent: chart,
     kind: "text",
     name: "Name",
-    padding: { t: 0, r: 4, b: 0, l: 4 },
+    padding: { t: 0, r: inset, b: 0, l: inset },
     textStyle: "body2",
     color: "text2",
     text: name,
     align: "center",
     alignV: "top",
-    box: { x: left, y: plotBottom + 16, w, h: nameH },
+    box: { x: left, y: plotBottom + v["chart.labelGap"], w, h: nameH },
   })
   if (i === 0) return
   const y = yOf(bars[i - 1].to)
@@ -120,9 +130,8 @@ bars.forEach(({ name, from, to, fill, text }, i) => {
     shape: "rect",
     name: "Connector",
     radius: 0,
-    fill: "text",
-    opacity: 0.4,
-    box: { x: xOf(i - 1) + thick, y: y - 1, w: xOf(i) - xOf(i - 1) - thick, h: 2 },
+    ...axis,
+    box: { x: xOf(i - 1) + thick, y: y - rule / 2, w: xOf(i) - xOf(i - 1) - thick, h: rule },
   })
 })
 insert({
@@ -131,9 +140,8 @@ insert({
   shape: "rect",
   name: "Zero line",
   radius: 0,
-  fill: "text",
-  opacity: 0.4,
-  box: { x: 0, y: yOf(0), w: box.w, h: 2 },
+  ...axis,
+  box: { x: 0, y: yOf(0), w: box.w, h: rule },
 })
 get({ target: chart }).problems
 ```
@@ -142,4 +150,4 @@ get({ target: chart }).problems
 
 - `problems` is empty, or a step's name needs fewer words.
 - The ending total is the number the title quotes. If it is not, a step is missing or wrong.
-- A source line sits below the chart, at y 990.
+- A source line sits below the chart, at `layout.region.source.y`.

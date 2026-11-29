@@ -19,17 +19,16 @@ Horizontal bars ranked from largest to smallest: a ranking, market shares, a com
 - Bars start at a zero line and the longest bar takes the whole track: length = value / largest × track.
 - Label the data: each value sits just after its bar's end, so there is no value axis and no gridlines.
 - Names sit left of the bars on one line, right-aligned to one edge. The name column is as wide as the longest name, up to 40% of the chart. A longer name needs fewer words.
-- A bar takes 60% of its row, 64 px at most, so the gaps stay smaller than the bars.
+- A bar takes `chart.barShare` of its row, `chart.barMax` at most, so the gaps stay smaller than the bars.
 - One bar in `accent1`, the one the title talks about, with its value in bold. The others are `text` at 20% opacity. With no single point, every bar is `accent1`.
 - The unit lives once, in the header above the chart: "Revenue by market, $M". Values are bare numbers at one precision: whole numbers, or one decimal when the values are under 10.
 
 ## The script
 
-Change the six values at the top: the slide, the chart's box on the slide, the header, the rows, the name to accent and how a value reads. The rest does the arithmetic and reads the deck's text sizes.
+Change the five values at the top: the slide, the header, the rows, the name to accent and how a value reads. The rest reads the deck's variables and does the arithmetic. The chart fills the slide's body region; to place it elsewhere, change `box`.
 
 ```js
 const slide = "<slide id>"
-const box = { x: 120, y: 300, w: 1680, h: 620 }
 const header = "**Revenue by market**, $M"
 const rows = [
   ["France", 268],
@@ -42,18 +41,29 @@ const rows = [
 const accent = "Germany"
 const shown = (value) => `${value}`
 
-const { sizes } = variables({})
-const wide = (words, size) => Math.ceil(words.replaceAll("*", "").length * size * 0.56)
+const v = variables({})
+const box = {
+  x: v["layout.margin.side"],
+  y: v["layout.region.body.y"],
+  w: v["layout.region.body.w"],
+  h: v["layout.region.body.h"],
+}
+const block = { textWidth: 0.56, boldWidth: 1.4 }
+const body2 = v["text.body2"].fontSize
+const lineH = Math.ceil(body2 * v["leading.body2"])
+const rule = v["sizing.rule"]
+const wide = (words, size) => Math.ceil(words.replaceAll("*", "").length * size * block.textWidth)
 const ranked = rows.toSorted((a, b) => (a[0] === "Other") - (b[0] === "Other") || b[1] - a[1])
 const largest = Math.max(...ranked.map(([, value]) => value))
-const top = 72
-const nameW = Math.min(Math.round(box.w * 0.4), Math.max(...ranked.map(([name]) => wide(name, sizes.body2))))
-const valueW = Math.ceil(Math.max(...ranked.map(([, value]) => wide(`**${shown(value)}**`, sizes.body2))) * 1.4) + 8
-const barX = nameW + 24
-const track = box.w - barX - 16 - valueW
+const top = v["space.900"]
+const nameW = Math.min(Math.round(box.w * v["chart.nameShare"]), Math.max(...ranked.map(([name]) => wide(name, body2))))
+const boldW = Math.max(...ranked.map(([, value]) => wide(`**${shown(value)}**`, body2)))
+const valueW = Math.ceil(boldW * block.boldWidth) + v["space.100"]
+const barX = nameW + v["gap.group"]
+const track = box.w - barX - v["chart.labelGap"] - valueW
 const row = (box.h - top) / ranked.length
-const thick = Math.min(64, Math.round(row * 0.6))
-const muted = { fill: "text", opacity: 0.2 }
+const thick = Math.min(v["chart.barMax"], Math.round(row * v["chart.barShare"]))
+const muted = { fill: "text", opacity: v["opacity.200"] }
 
 const chart = insert({ parent: slide, kind: "frame", layout: "none", name: "Bar chart", box })
 insert({
@@ -62,12 +72,12 @@ insert({
   name: "Header",
   textStyle: "body2",
   text: header,
-  box: { x: 0, y: 0, w: box.w, h: 40 },
+  box: { x: 0, y: 0, w: box.w, h: lineH },
 })
 ranked.forEach(([name, value], i) => {
   const y = Math.round(top + i * row)
   const h = Math.round(top + (i + 1) * row) - y
-  const w = Math.max(2, Math.round((track * value) / largest))
+  const w = Math.max(rule, Math.round((track * value) / largest))
   const lit = name === accent
   insert({
     parent: chart,
@@ -100,7 +110,7 @@ ranked.forEach(([name, value], i) => {
     text: lit ? `**${shown(value)}**` : shown(value),
     align: "left",
     alignV: "center",
-    box: { x: barX + w + 16, y, w: box.w - barX - w - 16, h },
+    box: { x: barX + w + v["chart.labelGap"], y, w: box.w - barX - w - v["chart.labelGap"], h },
   })
 })
 insert({
@@ -110,8 +120,8 @@ insert({
   name: "Zero line",
   radius: 0,
   fill: "text",
-  opacity: 0.4,
-  box: { x: barX - 2, y: top, w: 2, h: box.h - top },
+  opacity: v["chart.axisOpacity"],
+  box: { x: barX - rule, y: top, w: rule, h: box.h - top },
 })
 get({ target: chart }).problems
 ```
@@ -120,4 +130,4 @@ get({ target: chart }).problems
 
 - `problems` is empty, or a name needs fewer words.
 - Read the title again: the accented bar is the one it talks about.
-- A source line sits below the chart, at y 990.
+- A source line sits below the chart, at `layout.region.source.y`.
