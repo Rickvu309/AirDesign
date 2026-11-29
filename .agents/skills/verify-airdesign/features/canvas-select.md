@@ -1,6 +1,6 @@
 # Select layers on a slide
 
-Selecting layers on the slide behaves as Figma Slides does: a click takes a layer, or a group whole; Shift+click adds or takes away; Cmd/Ctrl+click reaches inside a group or frame; a double-click or Enter steps one level in. Shift+Enter or `\` selects the parent, and Escape clears. A marquee from empty slide space selects every layer it touches, and Shift+marquee adds to the selection. Ctrl/Cmd+A selects unlocked layers at the current depth. Hovering draws a 1 px outline around the layer a click would take. A locked layer lets the click pass through, and a hidden one is not painted. The words are in `select.md`.
+Selecting layers on the slide behaves as Figma Slides does: a click takes a layer, or a group whole; Shift+click adds or takes away; Cmd/Ctrl+click reaches inside a group or frame; a double-click or Enter steps one level in. Shift+Enter or `\` selects the parent, and Escape clears. A marquee from empty slide space selects every layer it touches, and Shift+marquee adds to the selection. Ctrl/Cmd+A selects unlocked layers at the current depth. Hovering draws a 1 px outline around the layer a click would take. A locked layer lets the click pass through, and a hidden one is not painted. The words are in `docs/words/canvas.md`.
 
 ## Sub-features
 

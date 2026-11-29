@@ -34,7 +34,7 @@ An edit, from a person or an agent, is read by `catalog` and applied by `doom` t
 4. `pnpm gate` stamps the commit. Never `--no-verify`.
 5. `pnpm land --title "<imperative, at most 72 chars>" --body-file <file>` follows the PR to merged. Write the body with the `pr` skill. Fix a body later with `pnpm pr-body <number> <file>`, never `gh api`.
 
-`ci` judges. `COMMANDS.md` explains every command, `pnpm rules` every checked rule, and `CHECKS.md` the rules review holds: read them when one fails.
+`ci` judges. `COMMANDS.md` says when to run each command, `pnpm rules` prints every checked rule, and `CHECKS.md` holds the rules review holds. Read them when a check fails.
 
 ## Ways to hurt yourself
 

@@ -39,6 +39,11 @@ same(
 same("a change to COMMANDS.md alone changes no check", judges("COMMANDS.md"), false)
 same("the file-size check covers COMMANDS.md", authored("COMMANDS.md"), true)
 same(
+  "COMMANDS.md stays far under the file-size limit, leaving each command's detail to its own output and rule file",
+  tokensOf(Buffer.byteLength(read("COMMANDS.md"))) <= tokenLimit / 4,
+  true,
+)
+same(
   "AGENTS.md says what every app and package is for",
   ["apps", "packages"].flatMap((folder) =>
     fs
