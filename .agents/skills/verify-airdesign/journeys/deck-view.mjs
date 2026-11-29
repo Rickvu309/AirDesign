@@ -1,6 +1,7 @@
 import { createRequire } from "node:module"
 import { expect } from "@playwright/test"
 import { connectOutsideAgent } from "./aira-panel.mjs"
+import { settledIsland } from "../bin/verify-chat-deck-navigation.mjs"
 import { openDoomDeck } from "../look/doom-deck.mjs"
 
 const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")
@@ -65,34 +66,33 @@ const widths = [
 async function slideLeads(page, capture, [width, height]) {
   await page.setViewportSize({ width, height })
   const slide = page.locator("[data-view-slide]")
-  const strip = page.locator("nav[data-slide-list]")
   const room = page.locator("main")
+  const side = width < 640 ? 24 : 40
   await expect
     .poll(
       async () => {
         const [shown, space] = [await slide.boundingBox(), await room.boundingBox()]
-        return Math.min(space.width - shown.width, space.height - shown.height)
+        const fit = Math.floor(Math.min(space.width - side * 2, ((space.height - 92) * shown.width) / shown.height))
+        return Math.abs(shown.width - fit)
       },
-      { message: `at ${String(width)} px the slide fills its room` },
+      { message: `at ${String(width)} px the slide fills its room below the island` },
     )
-    .toBeLessThanOrEqual(2 * (width < 640 ? 16 : 24) + 1)
-  if (width < 480) {
-    await expect(strip, `at ${String(width)} px the strip is hidden`).toBeHidden()
-    const end = await slide.getAttribute("data-view-slide")
-    await page.getByRole("button", { name: deckViewCopy.previousSlide }).click()
-    await expect(slide).not.toHaveAttribute("data-view-slide", end)
-    await page.getByRole("button", { name: deckViewCopy.nextSlide }).click()
-    await expect(slide).toHaveAttribute("data-view-slide", end)
-  } else {
-    await expect(strip).toBeVisible()
-    const shown = await slide.boundingBox()
-    for (const thumb of await page.locator("[data-view-thumb]").all()) {
-      const box = await thumb.boundingBox()
-      expect(box.height, `at ${String(width)} px a thumbnail stays a thin row`).toBeLessThanOrEqual(48)
-      expect(box.width, `at ${String(width)} px a thumbnail is smaller than the slide`).toBeLessThan(shown.width / 2)
-    }
+    .toBeLessThanOrEqual(1)
+  const fit = await settledIsland(page)
+  const shown = await slide.boundingBox()
+  for (const thumb of await page.locator("[data-view-thumb]").all()) {
+    const box = await thumb.boundingBox()
+    expect(box.height, `at ${String(width)} px a preview stays a thin row`).toBeLessThanOrEqual(48)
+    expect(box.width, `at ${String(width)} px a preview is smaller than the slide`).toBeLessThan(shown.width / 2)
   }
+  const end = await slide.getAttribute("data-view-slide")
+  await page.getByRole("button", { name: deckViewCopy.previousSlide }).click()
+  await expect(slide).not.toHaveAttribute("data-view-slide", end)
+  await page.getByRole("button", { name: deckViewCopy.nextSlide }).click()
+  await expect(slide).toHaveAttribute("data-view-slide", end)
+  await page.mouse.move(0, 0)
   await capture(`deck-view-${String(width)}`)
+  return fit
 }
 
 export default async function drive(kit) {
@@ -125,8 +125,10 @@ export default async function drive(kit) {
   await page.goto("about:blank")
   await page.goto(`/deck-view.html?deck=${deck}`)
   await page.locator(`[data-deck-view-ready="${deck}"]`).waitFor()
-  await expect(page.locator("[data-view-thumb]")).toHaveCount(2)
-  await page.locator(`[data-view-thumb="${slide}"]`).click()
+  await expect(page.locator("[data-deck-view-look]")).toHaveAttribute("data-deck-view-look", "grid")
+  await expect(page.locator("[data-view-tile]")).toHaveCount(2)
+  await page.locator(`[data-view-tile="${slide}"]`).click()
+  await page.waitForFunction(() => document.getAnimations().every((running) => running.playState !== "running"))
   await expect(
     page.locator(`[data-view-slide="${slide}"]`).getByText("Renewals carried the quarter", { exact: true }),
   ).toBeVisible()
@@ -143,9 +145,10 @@ export default async function drive(kit) {
   expect(gap.size).toBeUndefined()
   expect(gap.mean).toBeLessThan(0.5)
 
-  for (const size of widths) await slideLeads(page, capture, size)
+  const islands = []
+  for (const size of widths) islands.push(Math.round((await slideLeads(page, capture, size)).island[0]))
   note(
-    `The slide is the largest thing on the page at ${widths.map(([width]) => String(width)).join(", ")} px wide; the strip is hidden under 480 px.`,
+    `The slide fills its room below the island at ${widths.map(([width]) => String(width)).join(", ")} px wide, and the island ends at its content: ${islands.join(", ")} px.`,
   )
   await page.setViewportSize({ width: 1470, height: 923 })
 

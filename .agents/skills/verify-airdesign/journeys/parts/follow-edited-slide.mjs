@@ -1,4 +1,4 @@
-export async function followEditedSlide({ kit, deck, first, cookie, view, painted, execute, tell, ask, unfaulted }) {
+export async function followEditedSlide({ kit, deck, first, cookie, view, execute, tell, ask, unfaulted }) {
   const { expect, capture, note } = kit
   const three = await execute({
     deck,
@@ -19,16 +19,17 @@ export async function followEditedSlide({ kit, deck, first, cookie, view, painte
   const layer = edited.structuredContent.result
   const saved = await kit.post(kit.doomRoutes.open, { deck }, cookie)
   expect(saved.json.fold.nodes[layer].text.chars).toBe("Where we go next")
-  const thumb = view.locator(`[data-view-thumb="${third}"]`)
-  await unfaulted(expect(thumb.locator(`[data-node="${layer}"]`)).toBeVisible())
-  await unfaulted(expect(painted).toBeVisible())
+  const tile = view.locator(`[data-view-tile="${third}"]`)
+  await unfaulted(expect(tile.locator(`[data-node="${layer}"]`)).toBeVisible())
+  await expect(tile).not.toHaveAttribute("aria-current", "true")
   await tell("view", "ui/notifications/tool-result", edited)
   await ask("view", "ping", {})
+  await expect(view.locator("[data-view-tile]").nth(2)).toHaveAttribute("data-view-tile", third)
+  await unfaulted(expect(tile).toHaveAttribute("aria-current", "true"))
   await capture("chat-view-edited-slide")
+  await tile.click()
   await unfaulted(expect(view.locator(`[data-view-slide="${third}"]`)).toBeVisible())
-  await expect(view.locator("[data-view-thumb]").nth(2)).toHaveAttribute("data-view-thumb", third)
-  await expect(thumb).toHaveAttribute("aria-current", "true")
   note(
-    `An outside agent edited slide 3 (${third}) without screenshot(). The server kept the edit, and the chat showed slide 3 as soon as it received the answer.`,
+    `An outside agent edited slide 3 (${third}) without screenshot(). Its grid tile painted the edit at once, and the chat made slide 3 current as soon as it received the answer.`,
   )
 }
