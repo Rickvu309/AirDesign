@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { gestureFor } from "@/lib/gestures"
 import { editorOwnsKey } from "@/editor/editor-key-ownership"
 import type { GridInteraction, GridStep } from "@/editor/grid-interaction"
-import type { GridLayout } from "@/editor/grid-lines"
+import type { GridLayout } from "@/editing/grid-layout"
 import {
   edgePan,
   marqueeBox,

@@ -37,6 +37,10 @@ let root: Root
 let browser: Window & typeof globalThis
 let reduced = false
 const animate = vi.fn<(this: Element, keyframes: Keyframe[], options: KeyframeAnimationOptions) => void>()
+const frame = vi.fn<(paint: FrameRequestCallback) => number>((paint) => {
+  paint(performance.now() + 1000)
+  return 0
+})
 
 beforeEach(async () => {
   const name = "jsdom"
@@ -49,12 +53,14 @@ beforeEach(async () => {
     clientHeight: { value: 250 },
     scrollIntoView: { value: () => undefined },
     animate: { value: animate },
+    setPointerCapture: { value: () => undefined },
   })
   Object.defineProperty(browser, "matchMedia", {
     value: (query: string) => ({ matches: reduced && query.includes("reduce") }),
   })
   reduced = false
   animate.mockClear()
+  frame.mockClear()
   for (const [key, value] of Object.entries({
     window: browser,
     location: browser.location,
@@ -67,6 +73,8 @@ beforeEach(async () => {
       disconnect() {}
     },
     IS_REACT_ACT_ENVIRONMENT: true,
+    requestAnimationFrame: frame,
+    cancelAnimationFrame: () => undefined,
   })) {
     vi.stubGlobal(key, value)
   }
@@ -222,20 +230,121 @@ it("backs out with Escape: the pick, then the slide, then fullscreen", async () 
   expect(requestDisplayMode).toHaveBeenCalledExactlyOnceWith("inline")
 })
 
-it("resizes the grid's tiles through five zoom levels", async () => {
-  await open()
-  const width = () => tile(0).querySelector<HTMLElement>("[data-slide-card]")?.style.width
-  expect(host.textContent).toContain("100%")
-  expect(width()).toBe("268px")
+const board = () => find<HTMLElement>("[data-deck-canvas]")
+const world = () => find<HTMLElement>("[data-deck-world]")
+const level = () => find<HTMLElement>("[data-zoom-level]").textContent
+function camera() {
+  const match = /translate\((-?[\d.e-]+)px, (-?[\d.e-]+)px\) scale\(([\d.e-]+)\)/.exec(world().style.transform)
+  if (match === null) throw new Error(`No camera in ${world().style.transform}`)
+  return { x: Number(match[1]), y: Number(match[2]), scale: Number(match[3]) }
+}
+const wheel = async (init: WheelEventInit) =>
+  act(async () => board().dispatchEvent(new browser.WheelEvent("wheel", { bubbles: true, cancelable: true, ...init })))
+const pointer = async (type: string, at: HTMLElement, x: number, y: number) =>
+  act(async () =>
+    at.dispatchEvent(
+      new browser.PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        pointerId: 1,
+        isPrimary: true,
+        pointerType: "mouse",
+        button: 0,
+        clientX: x,
+        clientY: y,
+      }),
+    ),
+  )
+function shownBox(index: number) {
+  const card = tile(index).parentElement!
+  const { x, y, scale } = camera()
+  const left = x + Number.parseFloat(card.style.left) * scale
+  const top = y + Number.parseFloat(card.style.top) * scale
+  return { left, top, right: left + Number.parseFloat(card.style.width) * scale }
+}
+
+it("pans the canvas with the wheel and zooms at the pointer with Ctrl and the wheel", async () => {
+  await open({ displayMode: "fullscreen" })
+  const fitted = camera()
+  const percent = level()
+  expect(percent).toBe(`${String(Math.round(fitted.scale * 100))}%`)
+  await wheel({ deltaX: 30, deltaY: 100 })
+  expect(camera().x).toBeCloseTo(fitted.x - 30)
+  expect(camera().y).toBeCloseTo(fitted.y - 100)
+  expect(camera().scale).toBe(fitted.scale)
+  await wheel({ deltaY: 40, shiftKey: true })
+  expect(camera().x).toBeCloseTo(fitted.x - 70)
+  const before = camera()
+  const anchor = { x: 120, y: 90 }
+  const under = { x: (anchor.x - before.x) / before.scale, y: (anchor.y - before.y) / before.scale }
+  await wheel({ deltaY: -10, ctrlKey: true, clientX: anchor.x, clientY: anchor.y })
+  const zoomed = camera()
+  expect(zoomed.scale).toBeCloseTo(before.scale * Math.exp(0.1))
+  expect(zoomed.x + under.x * zoomed.scale).toBeCloseTo(anchor.x)
+  expect(zoomed.y + under.y * zoomed.scale).toBeCloseTo(anchor.y)
+  expect(level()).toBe(`${String(Math.round(zoomed.scale * 100))}%`)
+})
+
+it("steps the zoom with the island and fits every slide from the level", async () => {
+  await open({ displayMode: "fullscreen" })
+  const fitted = camera()
+  await click(button("Zoom in"))
+  expect(camera().scale).toBeCloseTo(fitted.scale * 1.25)
+  expect(frame).toHaveBeenCalled()
+  await click(button("Zoom in"))
   await click(button("Zoom out"))
-  expect(host.textContent).toContain("75%")
-  await click(button("Zoom out"))
-  expect(host.textContent).toContain("50%")
-  expect(width()).toBe("124px")
-  expect(button("Zoom out").getAttribute("aria-disabled")).toBe("true")
-  for (let step = 0; step < 4; step += 1) await click(button("Zoom in"))
-  expect(host.textContent).toContain("200%")
-  expect(button("Zoom in").getAttribute("aria-disabled")).toBe("true")
+  expect(camera().scale).toBeCloseTo(fitted.scale * 1.25)
+  expect(level()).toBe(`${String(Math.round(fitted.scale * 125))}%`)
+  await click(find<HTMLElement>("[data-zoom-level]"))
+  expect(camera()).toEqual(fitted)
+  expect(level()).toBe(`${String(Math.round(fitted.scale * 100))}%`)
+})
+
+it("moves the camera without a glide when motion is reduced", async () => {
+  reduced = true
+  await open({ displayMode: "fullscreen" })
+  const fitted = camera()
+  await click(button("Zoom in"))
+  expect(camera().scale).toBeCloseTo(fitted.scale * 1.25)
+  expect(frame).not.toHaveBeenCalled()
+})
+
+it("pans on a drag that never opens a slide, and opens one on a click", async () => {
+  await open({ displayMode: "fullscreen" })
+  const fitted = camera()
+  await pointer("pointerdown", tile(1), 100, 100)
+  await pointer("pointermove", tile(1), 102, 101)
+  expect(camera()).toEqual(fitted)
+  await pointer("pointermove", tile(1), 140, 110)
+  await pointer("pointerup", board(), 140, 110)
+  await click(tile(1))
+  expect(camera()).toEqual({ ...fitted, x: fitted.x + 40, y: fitted.y + 10 })
+  expect(host.querySelector("[data-deck-view-look]")?.getAttribute("data-deck-view-look")).toBe("grid")
+  await pointer("pointerdown", tile(1), 100, 100)
+  await pointer("pointerup", tile(1), 100, 100)
+  await click(tile(1))
+  expect(current()).toBe(grown.slides[1])
+  await key("Escape")
+  expect(camera()).toEqual({ ...fitted, x: fitted.x + 40, y: fitted.y + 10 })
+})
+
+it("moves the current slide with the arrows and pans just enough to keep it in view", async () => {
+  await open({ displayMode: "fullscreen" })
+  for (let step = 0; step < 6; step += 1) await click(button("Zoom in"))
+  find<HTMLElement>("main").focus()
+  await key("ArrowRight")
+  await key("ArrowRight")
+  expect(tile(2).getAttribute("aria-current")).toBe("true")
+  const box = shownBox(2)
+  expect(box.left).toBeGreaterThanOrEqual(0)
+  expect(box.right).toBeLessThanOrEqual(300)
+  expect(box.top).toBeGreaterThanOrEqual(52)
+  const kept = camera()
+  await key("ArrowLeft")
+  expect(tile(1).getAttribute("aria-current")).toBe("true")
+  expect(shownBox(1).left).toBeGreaterThanOrEqual(0)
+  expect(camera().scale).toBe(kept.scale)
+  expect(animate).not.toHaveBeenCalled()
 })
 
 it("picks a slide from the island's previews in slide view", async () => {

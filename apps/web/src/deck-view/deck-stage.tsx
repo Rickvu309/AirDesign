@@ -4,6 +4,7 @@ import {
   useEffect,
   useEffectEvent,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -15,22 +16,20 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { zoomCopy } from "@/copy/product-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
+import { gridLayout, gridMove } from "@/editing/grid-layout"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 import { slideNumber } from "@/lib/slide-numbering"
 import { appUrl } from "./app-url"
+import { DeckCanvas, reducedMotion, type DeckCanvasHandle } from "./deck-canvas"
 import { OpenLink } from "./open-link"
-import { fitWidth, stepOf, useRoom, ViewSlide, type Room } from "./view-slide"
+import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 
 type Look = "grid" | "slide"
 
 const looks: readonly Look[] = ["grid", "slide"]
 
-const zoomLevels = [50, 75, 100, 150, 200] as const
-
-const tileGap = 20
-
-const tileMinimum = 220
+const zoomStep = { in: 1.25, out: 0.8 } as const
 
 const previewWidth = 56
 
@@ -42,10 +41,6 @@ const reducedFade = { duration: 200, easing: "ease" } as const
 
 const leaveTime = 160
 
-function reducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-}
-
 function zoomFrom(target: Element | null | undefined, from: DOMRect | null) {
   if (!(target instanceof HTMLElement) || from === null) return
   if (reducedMotion()) {
@@ -53,8 +48,9 @@ function zoomFrom(target: Element | null | undefined, from: DOMRect | null) {
     return
   }
   const to = target.getBoundingClientRect()
+  const unit = target.offsetWidth > 0 ? to.width / target.offsetWidth : 1
   const scale = to.width > 0 ? from.width / to.width : 1
-  const moved = `translate(${String(from.left - to.left)}px, ${String(from.top - to.top)}px) scale(${String(scale)})`
+  const moved = `translate(${String((from.left - to.left) / unit)}px, ${String((from.top - to.top) / unit)}px) scale(${String(scale)})`
   target.animate(
     [
       { transformOrigin: "0 0", transform: moved },
@@ -62,17 +58,6 @@ function zoomFrom(target: Element | null | undefined, from: DOMRect | null) {
     ],
     zoomTravel,
   )
-}
-
-function sideOf(room: Room): number {
-  return room.width < 640 ? 16 : 24
-}
-
-function tilesOf(room: Room, level: number): { readonly columns: number; readonly width: number } {
-  const inner = Math.max(0, room.width - sideOf(room) * 2)
-  const minimum = (tileMinimum * level) / 100
-  const columns = Math.max(1, Math.floor((inner + tileGap) / (minimum + tileGap)))
-  return { columns, width: Math.floor((inner - tileGap * (columns - 1)) / columns) }
 }
 
 function islandSize(island: HTMLElement, layer: HTMLElement) {
@@ -168,23 +153,31 @@ export function DeckStage({
   readonly exitFullscreen: (() => void) | undefined
 }) {
   const [look, setLook] = useState<Look>("grid")
-  const [zoom, setZoom] = useState(2)
   const [jump, setJump] = useState(false)
   const [stage, room] = useRoom("stage")
-  const tiles = useRef<HTMLOListElement>(null)
+  const canvas = useRef<DeckCanvasHandle>(null)
+  const readout = useRef<HTMLElement | null>(null)
+  const percent = useRef<number | null>(null)
   const strip = useRef<HTMLElement>(null)
   const island = useRef<HTMLDivElement>(null)
   const zoomedFrom = useRef<DOMRect | null>(null)
   const refocus = useRef<"switch" | "stage" | null>(null)
   const stepped = useRef(false)
   const { size } = doom.deckOf(view)
+  const layout = useMemo(
+    () =>
+      gridLayout(
+        doom.slideGroups(view).map((group) => group.slides),
+        { width: size.w, height: size.h },
+      ),
+    [view, size.w, size.h],
+  )
   const slide = slides[at]
-  const level = zoomLevels[zoom] ?? 100
   const many = slides.length > 1
   const grid = look === "grid"
   const laidOut = room !== null
 
-  const currentTile = () => tiles.current?.querySelector('[aria-current="true"] [data-slide-card]')
+  const currentTile = () => stage.current?.querySelector('[data-view-tile][aria-current="true"] [data-slide-card]')
   const shownSlide = () => stage.current?.querySelector("[data-view-slide]")
 
   const showLook = (next: Look, from: Element | null | undefined) => {
@@ -207,7 +200,6 @@ export function DeckStage({
   useLayoutEffect(() => {
     const from = zoomedFrom.current
     zoomedFrom.current = null
-    if (look === "grid") currentTile()?.scrollIntoView({ block: "nearest", inline: "nearest" })
     zoomFrom(look === "slide" ? shownSlide() : currentTile(), from)
     const focus = refocus.current
     refocus.current = null
@@ -217,10 +209,11 @@ export function DeckStage({
   }, [look])
 
   useLayoutEffect(() => {
-    const list = grid ? tiles : strip
-    const current = list.current?.querySelector<HTMLElement>('[aria-current="true"]')
-    current?.scrollIntoView({ block: "nearest", inline: "nearest" })
-    if (stepped.current) current?.focus()
+    const current = (grid ? stage : strip).current?.querySelector<HTMLElement>(
+      grid ? '[data-view-tile][aria-current="true"]' : '[aria-current="true"]',
+    )
+    if (!grid) current?.scrollIntoView({ block: "nearest", inline: "nearest" })
+    if (stepped.current) current?.focus({ preventScroll: true })
     stepped.current = false
   }, [at, grid, laidOut])
 
@@ -242,11 +235,14 @@ export function DeckStage({
       return
     }
     if (!many) return
-    const next = stepOf(event.key, at, slides.length)
+    const next = grid ? gridMove(event.key, layout.cards, at) : stepOf(event.key, at, slides.length)
     if (next === null) return
     event.preventDefault()
     if (next === at) return
-    stepped.current = (grid ? tiles : strip).current?.contains(document.activeElement) ?? false
+    const focused = document.activeElement
+    stepped.current = grid
+      ? focused instanceof HTMLElement && focused.dataset.viewTile !== undefined
+      : (strip.current?.contains(focused) ?? false)
     setJump(true)
     choose(next)
   })
@@ -257,9 +253,6 @@ export function DeckStage({
     return () => document.removeEventListener("keydown", listen)
   }, [])
 
-  const columns = room === null ? null : tilesOf(room, level)
-  const side = room === null ? 0 : sideOf(room)
-  const tileHeight = columns === null ? 0 : Math.round((columns.width * size.h) / size.w)
   const previewHeight = Math.round(((previewWidth * size.h) / size.w) * 2) / 2
   const width = room === null ? 0 : fitWidth(room, size, { x: room.width < 640 ? 24 : 40, top: 64, bottom: 28 })
   const [firstLayer] = layers
@@ -294,24 +287,29 @@ export function DeckStage({
         className="size-7.5"
         aria-label={zoomCopy.zoomOut}
         title={zoomCopy.zoomOut}
-        disabled={zoom === 0}
-        focusableWhenDisabled
-        onClick={() => setZoom(Math.max(0, zoom - 1))}
+        onClick={() => canvas.current?.zoomBy(zoomStep.out)}
       >
         <EditorIcon name="minus" />
       </Button>
-      <span className="deck-view-zoom-level" aria-live="polite">
-        {deckViewCopy.zoomLevel(level)}
-      </span>
+      <Button
+        ref={(node: HTMLElement | null) => {
+          readout.current = node
+          if (node !== null && percent.current !== null) node.textContent = deckViewCopy.zoomLevel(percent.current)
+        }}
+        variant="ghost"
+        size="bare"
+        title={zoomCopy.fit}
+        aria-description={zoomCopy.fit}
+        onClick={() => canvas.current?.fit()}
+        data-zoom-level
+      />
       <Button
         variant="ghost"
         size="icon"
         className="size-7.5"
         aria-label={zoomCopy.zoomIn}
         title={zoomCopy.zoomIn}
-        disabled={zoom === zoomLevels.length - 1}
-        focusableWhenDisabled
-        onClick={() => setZoom(Math.min(zoomLevels.length - 1, zoom + 1))}
+        onClick={() => canvas.current?.zoomBy(zoomStep.in)}
       >
         <EditorIcon name="plus" />
       </Button>
@@ -392,48 +390,20 @@ export function DeckStage({
             if (event.target === event.currentTarget && layers.length > 0) pick?.([])
           }}
         >
-          <div
-            className={cn("absolute inset-0 overflow-y-auto overscroll-contain", !grid && "invisible")}
-            inert={!grid}
-            data-slide-list
-          >
-            {columns !== null && (
-              <ol
-                ref={tiles}
-                aria-label={slideListCopy.listName}
-                className="grid content-start"
-                style={{
-                  padding: `64px ${String(side)}px 32px`,
-                  gridTemplateColumns: `repeat(${String(columns.columns)}, ${String(columns.width)}px)`,
-                  gap: tileGap,
-                }}
-              >
-                {slides.map((each, index) => (
-                  <li key={each} className="flex">
-                    <Button
-                      variant="slide-card"
-                      size="bare"
-                      aria-current={index === at ? "true" : undefined}
-                      tabIndex={index === at ? 0 : -1}
-                      aria-label={slideListCopy.slideName(slideNumber(index), slides.length)}
-                      aria-keyshortcuts={deckViewCopy.keys.open}
-                      onClick={(event) => openSlide(index, event.currentTarget.querySelector("[data-slide-card]"))}
-                      data-view-tile={each}
-                    >
-                      <Filmstrip
-                        className="deck-view-paper block overflow-hidden bg-white"
-                        width={columns.width}
-                        height={tileHeight}
-                        paint={() => <DoomSlide doom={view} slide={each} width={columns.width} assetUrl={assetUrl} />}
-                      />
-                      <span aria-hidden="true" className="deck-view-badge">
-                        {slideNumber(index)}
-                      </span>
-                    </Button>
-                  </li>
-                ))}
-              </ol>
-            )}
+          <div className={cn("absolute inset-0", !grid && "invisible")} inert={!grid}>
+            <DeckCanvas
+              handle={canvas}
+              view={view}
+              layout={layout}
+              current={at}
+              active={grid}
+              assetUrl={assetUrl}
+              onScale={(next) => {
+                percent.current = next
+                if (readout.current !== null) readout.current.textContent = deckViewCopy.zoomLevel(next)
+              }}
+              onOpen={openSlide}
+            />
           </div>
           {!grid && slide !== undefined && width > 0 && (
             <>

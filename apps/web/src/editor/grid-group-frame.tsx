@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { gridGroupCommand } from "@/editor/editor-grid-keys"
 import type { GridBand } from "@/editor/grid-drop"
-import type { GridRect } from "@/editor/grid-lines"
-import { gridGrip } from "@/editor/grid-viewport"
+import type { GridRect } from "@/editing/grid-layout"
+import { gridGrip } from "@/editing/grid-camera"
 
 export type GridGroupHover = "band" | "slide" | "handle" | "add"
 
