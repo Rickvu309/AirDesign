@@ -1,5 +1,5 @@
-import { namedColor } from "./color.js"
-import { colorVars, effectStyleNames, readEffectList } from "./paint.js"
+import { namedColor, readColor } from "./color.js"
+import { type Color, colorVars, effectStyleNames, readEffectList } from "./paint.js"
 import { type Reader, Reject, finite, integer, list, literal, object, words } from "./read-kit.js"
 import { textStyleNames } from "./text.js"
 import type { Theme } from "./theme.js"
@@ -130,6 +130,19 @@ export function resolveVariables(layers: readonly VariableLayer[]): {
   }
   for (const [old, now] of Object.entries(oldVariableNames)) if (now in resolved) resolved[old] = resolved[now]!
   return { variables: resolved, problems }
+}
+
+export function numberVariable(variables: Variables, name: string): number {
+  const value = variables[name]
+  if (typeof value !== "number") throw new Error(`${name} is not a number variable`)
+  return value
+}
+
+export function colorVariable(variables: Variables, name: string): Color {
+  const value = variables[name]
+  const color = typeof value === "string" ? (namedColor(value) ?? readColor(value)) : undefined
+  if (color === undefined) throw new Error(`${name} is not a colour variable`)
+  return color
 }
 
 const emOf = (px: number, size: number) => Math.round((px / size) * 10_000) / 10_000

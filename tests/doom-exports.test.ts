@@ -25,12 +25,12 @@ it("hands other packs only the Doom names they import", () => {
     Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Sides Site
     SlideStart Span StartRules StrokeStyle Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeSlide UndoBy
     Undoable Undoing Undone VariableLayer Variables Write WriteKey adjustDefaults applyEdit applyMatrix artMatrix bakeLayout bakeTextLayers
-    boxMatrix bytesOf charsByFace childrenOf contentAreaOf contentMatrix copiedMove countsOf coverCrop cropSides deckName
+    boxMatrix bytesOf charsByFace childrenOf colorVariable contentAreaOf contentMatrix copiedMove countsOf coverCrop cropSides deckName
     deckNameFollows deckOf deckTexts descendantsOf doomFaces doomFromTree duplicateWrites emptyDoom familyOf fitShift
-    flows fontFace fontSamples freeLineEnds freedEnds gapFor graphemes hasDeck holdsLineEnd holdsText identityMatrix
+    flows fontFace fontSamples freeLineEnds freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix
     intentSession intentWrites intentsSchema invertMatrix isLaidOut isLive isRefusal land landEdit layerKind layoutProblems
     leavingRoots limits lineArrowheads liveRuns lockedIn lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout
-    mediaSize mediaTypeOf mediaTypes missingGlyphsIn moveToSlide nodeId nodeKinds notesText oldVariableNames onDeck onTop orderKeyBetween
+    mediaSize mediaTypeOf mediaTypes missingGlyphsIn moveToSlide nodeId nodeKinds notesText numberVariable oldVariableNames onDeck onTop orderKeyBetween
     overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit placeBox placeSlide
     presetHolds presetOutline propOf props readColor readEdit readFold readIntent readLanded readLinkAddress readNodeId
     readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance
@@ -43,7 +43,7 @@ it("hands other packs only the Doom names they import", () => {
 
 it("hands tests and the bench the Doom names only they import, behind @airdesign/doom/testing", () => {
   expect(exportedNames("packages/doom/src/testing/index.ts")).toEqual(
-    `IntentColor Run Tree agentReadFixture board boardDeckIntents colorVars compileIntent compileIntents foldToJson invert
+    `IntentColor Run Tree agentReadFixture board boardDeckIntents colorVars compileIntent compileIntents defaults foldToJson invert
     invertRun placement starts testTheme`.split(/\s+/),
   )
 })

@@ -109,16 +109,17 @@ function placed(inside: Size, size: Size, at: { readonly x: number; readonly y: 
   return { x: along(at.x, size.w, inside.w), y: along(at.y, size.h, inside.h), ...size }
 }
 
-function onTop(inside: Size, size: Size, anchor: Box | undefined): Box {
+function onTop(view: doom.Doom, inside: Size, size: Size, anchor: Box | undefined): Box {
   if (anchor === undefined) return placed(inside, size, centeredIn(inside, size))
-  const nudge = doom.gapFor(inside.w, placementRules)
+  const deck = doom.deckOf(view)
+  const nudge = placementRules.defaults(deck.theme, deck.size).gap
   return placed(inside, size, { x: anchor.x + nudge, y: anchor.y + nudge })
 }
 
 function openArea(view: doom.Doom, parent: doom.NodeId, inside: Size, least: Size, anchor: Box | undefined): Box {
   const content = doom.contentAreaOf(view, parent, placementRules)
   if (content !== undefined && fits(content, least)) return content
-  return onTop(inside, least, anchor)
+  return onTop(view, inside, least, anchor)
 }
 
 function iconAt(view: doom.Doom, parent: doom.NodeId, inside: Size, anchor: Box | undefined): Box {

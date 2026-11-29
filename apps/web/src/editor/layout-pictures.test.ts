@@ -44,10 +44,10 @@ describe("layout pictures", () => {
     expect(solids(themed.title)).toContain(roseText)
     expect(solids(themed.title)).not.toContain(testTheme.colors.text)
     expect(plain.title.size).toEqual(wide)
-    expect(widest(plain.title)).toBe(1600)
+    expect(widest(plain.title)).toBe(1680)
     const narrow = layoutPictures(testTheme, { w: 1280, h: 720 }, undefined, measure)
     expect(narrow.title.size).toEqual({ w: 1280, h: 720 })
-    expect(widest(narrow.title)).toBe(1066)
+    expect(widest(narrow.title)).toBe(1040)
     const fills = [{ kind: "solid" as const, color: roseGround }]
     const filled = layoutPictures(testTheme, wide, fills, measure)
     expect(filled.blank.background).toEqual([{ kind: "solid", color: roseGround, opacity: 1 }])

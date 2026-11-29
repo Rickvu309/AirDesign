@@ -6,7 +6,7 @@ import { childrenOf, propOf } from "./doom-walk.js"
 import { type SlideStart, slideStartWrites, slideStarts } from "./slide-starts.js"
 import { titleOnlyWrites } from "./slide-placeholders.js"
 import { applyEdit, isRefusal, rev, type Doom, type NodeId } from "./index.js"
-import { placement } from "./testing/placement-rules.js"
+import { defaults, placement } from "./testing/placement-rules.js"
 import { testTheme } from "./testing/theme.js"
 import { starts } from "./testing/start-rules.js"
 
@@ -43,7 +43,7 @@ describe("a designed starting slide", () => {
       const titles = top.filter((node) => propOf(node, "role") === "title")
       expect(titles).toHaveLength(1)
       expect(propOf(titles[0]!, "text")).toMatchObject({ chars: starts.title.chars, style: "title" })
-      expect(propOf(titles[0]!, "box")).toMatchObject({ x: 160, y: 80, w: 1600 })
+      expect(propOf(titles[0]!, "box")).toMatchObject({ x: 120, y: 80, w: 1680 })
       const boxes = top.map((node) => propOf(node, "box")!)
       for (const box of boxes) {
         expect(box.x).toBeGreaterThanOrEqual(0)
@@ -96,14 +96,14 @@ describe("the content area of a slide", () => {
     const titled = applyEdit(grown.doom, {
       once: "title",
       author: person,
-      writes: titleOnlyWrites(grown.slides[0]!, minter("t"), { w: 1920, h: 1080 }, starts),
+      writes: titleOnlyWrites(grown.slides[0]!, minter("t"), { w: 1920, h: 1080 }, starts, defaults),
       rev: rev(grown.doom.rev + 1),
     })
     if (isRefusal(titled)) throw new Error(JSON.stringify(titled))
     const area = contentAreaOf(titled, grown.slides[0]!, placement)!
-    expect(area).toMatchObject({ x: 160, w: 1600 })
+    expect(area).toMatchObject({ x: 120, w: 1680 })
     expect(area.y).toBeGreaterThan(200)
     expect(area.y + area.h).toBeLessThanOrEqual(1000)
-    expect(contentAreaOf(doom, slide, placement)).toEqual({ x: 160, y: 80, w: 1600, h: 920 })
+    expect(contentAreaOf(doom, slide, placement)).toEqual({ x: 120, y: 80, w: 1680, h: 920 })
   })
 })

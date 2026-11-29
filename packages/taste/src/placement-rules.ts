@@ -1,22 +1,33 @@
-import type { PlacementRules } from "@airdesign/doom"
+import { colorVariable, numberVariable, type PlacementRules } from "@airdesign/doom"
+
+import { variablesOf } from "./variables.js"
 
 export const placementRules: PlacementRules = {
-  gapShare: 0.015,
-  padShare: 0.02,
+  defaults: (theme, size) => {
+    const variables = variablesOf(theme, size)
+    const number = (name: string) => numberVariable(variables, name)
+    const ink = (name: string) => ({ kind: "solid" as const, color: colorVariable(variables, name) })
+    return {
+      gap: number("gap.group"),
+      cellGap: number("space.400"),
+      margin: number("layout.margin.side"),
+      cardRadius: number("radius.card"),
+      iconSide: number("sizing.icon"),
+      lineWeight: number("stroke.regular"),
+      strokeWeight: number("stroke.thin"),
+      shadowOpacity: number("opacity.300"),
+      headerRule: { weight: number("stroke.thin"), ink: ink("color.text.default") },
+      rowRule: { weight: number("stroke.hairline"), ink: ink("color.rule") },
+    }
+  },
   smallestFreeShare: { w: 0.1, h: 0.05 },
-  marginShare: 1 / 12,
   edgeShare: 1 / 13.5,
   freeMarginShare: 0.04,
   strokeReachShare: 0.02,
-  iconSide: 96,
   iconStrokeDivisor: 12,
-  lineWeight: 3,
-  strokeWeight: 2,
   table: {
     name: "Grid",
     ruleName: "Rule",
     totalRow: /^(?:grand\s+)?total\b/iu,
-    headerRule: { weight: 2, ink: { kind: "solid", color: { var: "text" } } },
-    rowRule: { weight: 1, ink: { kind: "solid", color: { var: "text", tint: 0.8 } } },
   },
 }

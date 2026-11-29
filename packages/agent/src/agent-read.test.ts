@@ -95,7 +95,7 @@ describe("readForAgent", () => {
     )
     expect(plain).not.toContain("color=text ")
     expect(plain).not.toContain("padding=0")
-    expect(plain).toContain("layout=row gap=29")
+    expect(plain).toContain("layout=row gap=24")
   })
 
   it("names a frame, a line, an icon and a role", () => {

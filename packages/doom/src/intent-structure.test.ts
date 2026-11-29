@@ -7,7 +7,7 @@ import { childrenOf, propOf, slidesOf } from "./doom-walk.js"
 import type { Doom } from "./doom.js"
 import { ids, theme } from "./sample-deck.js"
 import { titleSlideWrites } from "./slide-placeholders.js"
-import { placement } from "./testing/placement-rules.js"
+import { defaults, placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 
 const set = (target: string, look: Record<string, unknown>): Intent => ({ op: "update", target, ...look }) as Intent
@@ -64,7 +64,7 @@ describe("rotation and flips land on the box the canvas's rotate and flip write"
   })
 
   it("keeps rotation and flip when an add of text fills an empty title or subtitle placeholder", () => {
-    const before = apply(agentDeck(), titleSlideWrites(ids.slide, minter("p"), { w: 1920, h: 1080 }, starts))
+    const before = apply(agentDeck(), titleSlideWrites(ids.slide, minter("p"), { w: 1920, h: 1080 }, starts, defaults))
     const byRole = (doom: Doom, role: "title" | "subtitle") =>
       childrenOf(doom, ids.slide).find((node) => propOf(node, "role") === role)!
     const titleBefore = propOf(byRole(before, "title"), "box")!
