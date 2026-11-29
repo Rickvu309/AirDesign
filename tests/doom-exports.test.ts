@@ -24,20 +24,20 @@ it("hands other packs only the Doom names they import", () => {
     Node NodeId NodeKind NodeType OrderKey Paint Para PlacedBox PlacementRules Point Pressed ProblemRules PropName Props Refusal Replaced
     Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Sides Site
     SlideStart Span StartRules StrokeStyle Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeSlide UndoBy
-    Undoable Undoing Undone Write WriteKey adjustDefaults applyEdit applyMatrix artMatrix bakeLayout bakeTextLayers
+    Undoable Undoing Undone VariableLayer Variables Write WriteKey adjustDefaults applyEdit applyMatrix artMatrix bakeLayout bakeTextLayers
     boxMatrix bytesOf charsByFace childrenOf contentAreaOf contentMatrix copiedMove countsOf coverCrop cropSides deckName
     deckNameFollows deckOf deckTexts descendantsOf doomFaces doomFromTree duplicateWrites emptyDoom familyOf fitShift
     flows fontFace fontSamples freeLineEnds freedEnds gapFor graphemes hasDeck holdsLineEnd holdsText identityMatrix
     intentSession intentWrites intentsSchema invertMatrix isLaidOut isLive isRefusal land landEdit layerKind layoutProblems
     leavingRoots limits lineArrowheads liveRuns lockedIn lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout
-    mediaSize mediaTypeOf mediaTypes missingGlyphsIn moveToSlide nodeId nodeKinds notesText onDeck onTop orderKeyBetween
+    mediaSize mediaTypeOf mediaTypes missingGlyphsIn moveToSlide nodeId nodeKinds notesText oldVariableNames onDeck onTop orderKeyBetween
     overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit placeBox placeSlide
     presetHolds presetOutline propOf props readColor readEdit readFold readIntent readLanded readLinkAddress readNodeId
-    readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide returningRoots rev revsToJson routeDistance
+    readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance
     runsToJson sameColor sameValue shapeNames siteSpot slideBackground slideGroups slideKeyText slideOf
     slideStartWrites slideStarts slidesOf solveLayout storedFace strokeDash styleWrite
-    textArea textFont textFromMarkdown textLimits textToMarkdown tinted titleSlideWrites touchedSlides undo unfittedBox
-    uniformAlign uniformColor unmeasuredTexts viewOf wrapDegrees wrapRotation`.split(/\s+/),
+    textArea textFont textFromMarkdown textLimits textToMarkdown themeVariables tinted titleSlideWrites touchedSlides undo unfittedBox
+    uniformAlign uniformColor unmeasuredTexts variableCategories viewOf wrapDegrees wrapRotation`.split(/\s+/),
   )
 })
 

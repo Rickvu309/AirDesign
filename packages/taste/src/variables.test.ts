@@ -1,0 +1,145 @@
+import { oldVariableNames, resolveVariables, variableCategories } from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { formats, styles, variableLayersOf, variablesOf } from "./index.js"
+
+const each = (prefix: string, names: readonly (string | number)[]) => names.map((name) => `${prefix}.${String(name)}`)
+const textStyles = ["display", "bigNumber", "title", "heading", "body", "body2", "caption", "label"]
+
+const namesByCategory: Readonly<Record<string, readonly string[]>> = {
+  color: [
+    ...each("color.palette", [
+      "text",
+      "background",
+      "text2",
+      "background2",
+      ...each("accent", [1, 2, 3, 4, 5, 6]).map((name) => name.replace(".", "")),
+      "link",
+      "followedLink",
+      "positive",
+      "negative",
+      "total",
+    ]),
+    ...each("color.text", ["default", "muted", "onEmphasis"]),
+    ...each("color.surface", ["default", "raised"]),
+    "color.emphasis",
+    "color.rule",
+    ...each("color.status", ["positive", "negative", "total"]),
+    ...each("color.series", [1, 2, 3, 4, 5, 6, "muted"]),
+  ],
+  fontFamily: each("font", ["heading", "body", "mono"]),
+  fontSize: each("size", [16, 18, 20, 22, 24, 28, 32, 36, 40, 48, 56, 64, 72, 80, 88, 96, 108, 120, 132, 144]),
+  fontWeight: each("weight", ["regular", "medium", "semibold", "bold"]),
+  lineHeight: each("leading", textStyles),
+  letterSpacing: each("tracking", textStyles),
+  textStyle: each("text", textStyles),
+  spacing: [
+    ...each("space", [
+      "0",
+      "025",
+      "050",
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1200,
+      1400,
+      1600,
+      2000,
+    ]),
+    ...each("gap", ["related", "group", "section"]),
+    ...each("inset", ["text", "card"]),
+  ],
+  sizing: each("sizing", ["dot", "marker.small", "marker", "icon", "rule"]),
+  layout: [
+    ...each("layout.slide", ["w", "h"]),
+    "layout.margin.side",
+    ...each("layout.region", ["title.y", "body.y", "body.w", "body.h", "source.y"]),
+    ...each("layout.grid", ["columns", "gutter"]),
+  ],
+  radius: each("radius", ["none", "small", "medium", "large", "xlarge", "full", "card"]),
+  strokeWidth: each("stroke", ["hairline", "thin", "regular", "heavy"]),
+  strokeStyle: each("line", ["solid", "dashed", "dotted"]),
+  shadow: each("shadow", ["soft", "lifted", "glow"]),
+  opacity: each("opacity", [100, 200, 300, 400]),
+  chart: each("chart", [
+    "barShare",
+    "tickTarget",
+    "nameShare",
+    "endLabelShare",
+    "partLabelShare",
+    "barMax",
+    "columnMax",
+    "stackMax",
+    "gridOpacity",
+    "axisOpacity",
+    "labelGap",
+    "niceSteps",
+  ]),
+}
+
+const looks = styles.flatMap((style) =>
+  [
+    { label: style.id, theme: style.theme },
+    ...style.variants.map((variant) => ({ label: `${style.id} ${variant.name}`, theme: variant.theme })),
+  ].flatMap((look) =>
+    formats.map((format) => ({
+      label: `${look.label} ${format.name}`,
+      theme: look.theme,
+      size: { w: format.variables["layout.slide.w"] as number, h: format.variables["layout.slide.h"] as number },
+    })),
+  ),
+)
+
+describe("variables", () => {
+  it("lists 155 names in the 16 categories", () => {
+    expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
+    expect(Object.values(namesByCategory).flat()).toHaveLength(155)
+  })
+
+  it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {
+    const { variables, problems } = resolveVariables(variableLayersOf(theme, size))
+    expect(problems).toEqual([])
+    const old = new Set(Object.keys(oldVariableNames))
+    expect(
+      Object.keys(variables)
+        .filter((name) => !old.has(name))
+        .sort(),
+    ).toEqual(Object.values(namesByCategory).flat().sort())
+  })
+
+  it.each(looks)("builds every text style in $label from a size and a weight on the scale", ({ theme, size }) => {
+    const variables = variablesOf(theme, size)
+    const steps = (group: string) =>
+      Object.entries(variables).flatMap(([name, value]) => (name.startsWith(`${group}.`) ? [value] : []))
+    for (const name of namesByCategory.textStyle!) {
+      const built = variables[name] as { readonly fontSize: number; readonly fontWeight: number }
+      expect(steps("size"), `${name} size`).toContain(built.fontSize)
+      expect(steps("weight"), `${name} weight`).toContain(built.fontWeight)
+    }
+  })
+
+  it.each(looks)("resolves every old name to its new name's value in $label", ({ theme, size }) => {
+    const variables = variablesOf(theme, size)
+    for (const [old, now] of Object.entries(oldVariableNames)) {
+      expect(variables[old], old).toBeDefined()
+      expect(variables[old], old).toEqual(variables[now])
+    }
+    expect(variables.accent1).toBe(theme.colors.accent1)
+    expect(variables.body).toMatchObject({ fontSize: theme.textStyles.body.size })
+  })
+
+  it("gives each style its own card corner", () => {
+    const card = (id: string) =>
+      variablesOf(styles.find((style) => style.id === id)!.theme, { w: 1920, h: 1080 })["radius.card"]
+    expect(["consulting", "editorial", "midnight", "neutral", "technical"].map(card)).toEqual([4, 0, 20, 16, 8])
+  })
+})

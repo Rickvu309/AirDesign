@@ -97,6 +97,14 @@ export { freedEnds, freeLineEnds, lostBy, mayLeaveDeck } from "./freed-line-ends
 export { leavingRoots, returningRoots } from "./lost-ends.js"
 export { holdsLineEnd } from "./line-end-holder.js"
 export { parseTheme, textFont } from "./theme.js"
+export {
+  type VariableLayer,
+  type Variables,
+  oldVariableNames,
+  resolveVariables,
+  themeVariables,
+  variableCategories,
+} from "./variables.js"
 export { type Grown, type TreeNode, type TreeSlide, doomFromTree } from "./doom-tree.js"
 export { deckName, deckOf } from "./deck-of.js"
 export {

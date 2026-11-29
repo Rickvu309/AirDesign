@@ -28,7 +28,9 @@ export default async function drive({ signIn, post, mcpRoutes, expect, note }) {
   })
   const variables = await call("execute", { deck, script: 'variables({ style: "neutral" })' })
   const neutral = await call("execute", { deck, script: "get()" })
-  expect(neutral.result).toMatchObject({ style: "neutral", theme: variables.result })
+  expect(neutral.result).toMatchObject({ style: "neutral" })
+  expect(variables.result).toMatchObject(neutral.result.theme)
+  expect(variables.result).toMatchObject({ "radius.card": 16, "layout.margin.side": 120 })
   expect(neutral.result.theme).not.toEqual(theme)
   await call("stop_run", { deck, runId: variables.runId })
   note(

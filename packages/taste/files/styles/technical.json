@@ -120,6 +120,13 @@
       }
     ]
   },
+  "variables": {
+    "color.palette.followedLink": "#633ca0",
+    "radius.card": "{radius.medium}",
+    "font.mono": "Geist Mono",
+    "color.rule": "text+80",
+    "color.series.muted": "text+70"
+  },
   "variants": {
     "dense": {
       "textStyles": {
@@ -136,7 +143,6 @@
     }
   },
   "powerPoint": {
-    "map": "light",
-    "followedLink": "#633ca0"
+    "map": "light"
   }
 }

@@ -120,6 +120,11 @@
       }
     ]
   },
+  "variables": {
+    "color.palette.followedLink": "#061f79",
+    "radius.card": "{radius.small}",
+    "font.mono": "Source Code Pro"
+  },
   "variants": {
     "dense": {
       "textStyles": {
@@ -138,7 +143,6 @@
     }
   },
   "powerPoint": {
-    "map": "light",
-    "followedLink": "#061f79"
+    "map": "light"
   }
 }

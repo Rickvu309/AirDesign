@@ -120,6 +120,13 @@
       }
     ]
   },
+  "variables": {
+    "color.palette.followedLink": "#7b4b6e",
+    "radius.card": "{radius.none}",
+    "font.mono": "JetBrains Mono",
+    "color.rule": "text+80",
+    "color.series.muted": "text+70"
+  },
   "variants": {
     "research": {
       "colors": {
@@ -130,7 +137,6 @@
     }
   },
   "powerPoint": {
-    "map": "light",
-    "followedLink": "#7b4b6e"
+    "map": "light"
   }
 }

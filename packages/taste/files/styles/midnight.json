@@ -120,6 +120,13 @@
       }
     ]
   },
+  "variables": {
+    "color.palette.followedLink": "#c3a9ff",
+    "radius.card": "{radius.xlarge}",
+    "font.mono": "JetBrains Mono",
+    "color.rule": "background2+12",
+    "color.series.muted": "text2-45"
+  },
   "variants": {
     "briefing": {
       "textStyles": {
@@ -142,7 +149,6 @@
     }
   },
   "powerPoint": {
-    "map": "dark",
-    "followedLink": "#c3a9ff"
+    "map": "dark"
   }
 }
