@@ -21,7 +21,10 @@ function boxOf(box: unknown): Pick<Paste, "box"> | Answer {
   return { box: Object.fromEntries(sides.map((key) => [key, given[key]])) as NonNullable<Paste["box"]> }
 }
 
-export function readPaste(fields: Fields): Pick<Paste, "piece" | "box"> | Answer | undefined {
+export function readPaste(
+  fields: Fields,
+  variables: doom.Variables,
+): Pick<Paste, "piece" | "box"> | Answer | undefined {
   if (fields.from === undefined) {
     const placed = ["parent", "box"].find((key) => fields[key] !== undefined)
     return placed === undefined
@@ -34,7 +37,8 @@ export function readPaste(fields: Fields): Pick<Paste, "piece" | "box"> | Answer
   const listed = ["target", "targets"].find((key) => fields[key] !== undefined)
   if (listed !== undefined) return refused("field", { field: listed, note: "copy takes from or targets, not both." })
   const from = fields.from
-  const found = typeof from === "string" && from.startsWith(kitPrefix) ? piece(from.slice(kitPrefix.length)) : undefined
+  const found =
+    typeof from === "string" && from.startsWith(kitPrefix) ? piece(from.slice(kitPrefix.length), variables) : undefined
   if (found === undefined)
     return refused("field", {
       field: "from",

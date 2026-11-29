@@ -1,4 +1,8 @@
 {
+  "parameters": {
+    "shareWidth": 420,
+    "barHeight": 72
+  },
   "type": "frame",
   "name": "Share box",
   "props": {
@@ -17,7 +21,7 @@
     },
     "layout": {
       "mode": "column",
-      "gap": 16,
+      "gap": "{space.200}",
       "padding": {
         "t": 0,
         "r": 0,
@@ -59,8 +63,8 @@
             "box": {
               "x": 0,
               "y": 0,
-              "w": 420,
-              "h": 72,
+              "w": "{parameters.shareWidth}",
+              "h": "{parameters.barHeight}",
               "rotation": 0,
               "flipH": false,
               "flipV": false
@@ -90,7 +94,7 @@
               "x": 0,
               "y": 0,
               "w": 1260,
-              "h": 72,
+              "h": "{parameters.barHeight}",
               "rotation": 0,
               "flipH": false,
               "flipV": false
@@ -121,7 +125,7 @@
         },
         "layout": {
           "mode": "row",
-          "gap": 24,
+          "gap": "{gap.group}",
           "padding": {
             "t": 0,
             "r": 0,

@@ -17,9 +17,9 @@
     },
     "layout": {
       "mode": "column",
-      "gap": 8,
+      "gap": "{space.100}",
       "padding": {
-        "t": 28,
+        "t": "{inset.card}",
         "r": 0,
         "b": 0,
         "l": 0
@@ -32,15 +32,15 @@
         "color": {
           "var": "text"
         },
-        "opacity": 0.2
+        "opacity": "{opacity.200}"
       }
     ],
     "stroke": {
-      "weight": 2,
+      "weight": "{stroke.thin}",
       "align": "inside",
       "dash": "solid",
       "sides": {
-        "t": 2
+        "t": "{stroke.thin}"
       }
     }
   },

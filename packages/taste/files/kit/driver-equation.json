@@ -1,4 +1,7 @@
 {
+  "parameters": {
+    "signWidth": 48
+  },
   "type": "frame",
   "name": "Driver equation",
   "props": {
@@ -17,7 +20,7 @@
     },
     "layout": {
       "mode": "row",
-      "gap": 16,
+      "gap": "{space.200}",
       "padding": {
         "t": 0,
         "r": 0,
@@ -38,11 +41,11 @@
         },
         "layout": {
           "mode": "column",
-          "gap": 8,
+          "gap": "{space.100}",
           "padding": {
-            "t": 28,
+            "t": "{inset.card}",
             "r": 0,
-            "b": 28,
+            "b": "{inset.card}",
             "l": 0
           },
           "align": "top-left"
@@ -110,7 +113,7 @@
         "box": {
           "x": 0,
           "y": 0,
-          "w": 48,
+          "w": "{parameters.signWidth}",
           "h": 60,
           "rotation": 0,
           "flipH": false,
@@ -151,12 +154,12 @@
         },
         "layout": {
           "mode": "column",
-          "gap": 8,
+          "gap": "{space.100}",
           "padding": {
-            "t": 28,
-            "r": 28,
-            "b": 28,
-            "l": 28
+            "t": "{inset.card}",
+            "r": "{inset.card}",
+            "b": "{inset.card}",
+            "l": "{inset.card}"
           },
           "align": "top-left"
         },
@@ -170,7 +173,7 @@
         ],
         "strokes": [],
         "stroke": {
-          "weight": 3,
+          "weight": "{stroke.regular}",
           "align": "inside",
           "dash": "solid"
         }
@@ -237,7 +240,7 @@
         "box": {
           "x": 0,
           "y": 0,
-          "w": 48,
+          "w": "{parameters.signWidth}",
           "h": 60,
           "rotation": 0,
           "flipH": false,
@@ -278,12 +281,12 @@
         },
         "layout": {
           "mode": "column",
-          "gap": 8,
+          "gap": "{space.100}",
           "padding": {
-            "t": 28,
-            "r": 28,
-            "b": 28,
-            "l": 28
+            "t": "{inset.card}",
+            "r": "{inset.card}",
+            "b": "{inset.card}",
+            "l": "{inset.card}"
           },
           "align": "top-left"
         },
@@ -304,7 +307,7 @@
           }
         ],
         "stroke": {
-          "weight": 3,
+          "weight": "{stroke.regular}",
           "align": "inside",
           "dash": "solid"
         }
@@ -371,7 +374,7 @@
         "box": {
           "x": 0,
           "y": 0,
-          "w": 48,
+          "w": "{parameters.signWidth}",
           "h": 60,
           "rotation": 0,
           "flipH": false,
@@ -412,12 +415,12 @@
         },
         "layout": {
           "mode": "column",
-          "gap": 8,
+          "gap": "{space.100}",
           "padding": {
-            "t": 28,
-            "r": 28,
-            "b": 28,
-            "l": 28
+            "t": "{inset.card}",
+            "r": "{inset.card}",
+            "b": "{inset.card}",
+            "l": "{inset.card}"
           },
           "align": "top-left"
         },
@@ -431,7 +434,7 @@
         ],
         "strokes": [],
         "stroke": {
-          "weight": 3,
+          "weight": "{stroke.regular}",
           "align": "inside",
           "dash": "solid"
         }

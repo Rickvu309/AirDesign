@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { guides, piece, pieces, problemRules, style } from "./index.js"
+import { guides, piece, pieces, problemRules, style, styles, variablesOf } from "./index.js"
 import { testTheme } from "@airdesign/doom/testing"
 
 type Text = { readonly chars: string; readonly spans: readonly { readonly end: number }[] }
@@ -14,6 +14,9 @@ const files = readdirSync(piecesDir)
   .filter((file) => file.endsWith(".json"))
   .map((file) => file.slice(0, -5))
   .sort()
+
+const wide = { w: 1920, h: 1080 }
+const neutral = variablesOf(style("neutral")!.theme, wide)
 
 const layerNames = (node: doom.TreeNode): readonly string[] => [
   ...(node.name === undefined ? [] : [node.name]),
@@ -31,22 +34,42 @@ describe("kit pieces", () => {
   it("has every piece a guide names", () => {
     const named = guides().flatMap((entry) => [...entry.markdown.matchAll(/kit\/([a-z0-9-]+)/g)].map((m) => m[1]))
     expect(named.length).toBeGreaterThan(0)
-    expect([...new Set(named)].filter((name) => piece(name!) === undefined)).toEqual([])
+    const known = pieces().map((each) => each.name)
+    expect([...new Set(named)].filter((name) => !known.includes(name!))).toEqual([])
   })
 
   it("lists every piece file and opens each one with its size", () => {
     expect(files.length).toBeGreaterThan(0)
     expect(pieces().map((each) => each.name)).toEqual(files)
     for (const name of files) {
-      const opened = piece(name)
+      const opened = piece(name, neutral)
       const box = (opened?.tree.props as { box?: { w: number; h: number } } | undefined)?.box
       expect(opened?.size).toEqual({ w: box?.w, h: box?.h })
     }
   })
 
   it("grows each piece into layers Doom accepts", () => {
-    for (const each of pieces())
-      expect(() => doom.doomFromTree({ theme: testTheme, slides: [{ children: [each.tree] }] })).not.toThrow()
+    for (const { name } of pieces())
+      expect(() =>
+        doom.doomFromTree({ theme: testTheme, slides: [{ children: [piece(name, neutral)!.tree] }] }),
+      ).not.toThrow()
+  })
+
+  it("holds names that every style resolves when the piece is copied", () => {
+    for (const { theme } of styles)
+      for (const { name } of pieces()) {
+        const tree = JSON.stringify(piece(name, variablesOf(theme, wide))!.tree)
+        expect(tree, name).not.toMatch(/"\{[^{}"]+\}"/)
+      }
+    expect(piece("kpi", neutral)!.tree.props).toMatchObject({
+      layout: { gap: 8, padding: { t: 28 } },
+      strokes: [{ opacity: 0.2 }],
+      stroke: { weight: 2, sides: { t: 2 } },
+    })
+  })
+
+  it("refuses a piece that names a variable the deck does not have", () => {
+    expect(() => piece("kpi", {})).toThrow("kit/kpi names space.100, which is not defined")
   })
 
   it("names only theme colours and text styles, so a piece follows any deck's theme", () => {
@@ -82,17 +105,17 @@ describe("kit pieces", () => {
       const layers = [...line.matchAll(/`([A-Z][A-Za-z0-9 ]*)`/g)].map((m) => m[1]!)
       expect(layers.length, name).toBeGreaterThan(0)
       expect(
-        layers.filter((layer) => !layerNames(piece(name)!.tree).includes(layer)),
+        layers.filter((layer) => !layerNames(piece(name, neutral)!.tree).includes(layer)),
         name,
       ).toEqual([])
     }
   })
 
   it("opens nothing outside the pieces", () => {
-    expect(piece("missing")).toBeUndefined()
-    expect(piece("../package")).toBeUndefined()
-    expect(piece("/etc/passwd")).toBeUndefined()
-    expect(piece("")).toBeUndefined()
+    expect(piece("missing", neutral)).toBeUndefined()
+    expect(piece("../package", neutral)).toBeUndefined()
+    expect(piece("/etc/passwd", neutral)).toBeUndefined()
+    expect(piece("", neutral)).toBeUndefined()
   })
 })
 
@@ -157,7 +180,8 @@ describe("every piece in every library theme", () => {
     it(`lays out with ${words} words: nothing spills, overlaps, leaves the slide or reads under 24 px`, () => {
       for (const theme of themes)
         for (const each of pieces()) {
-          const tree = words === "sample" ? each.tree : longer(each.tree)
+          const drawn = piece(each.name, variablesOf(style(theme)!.theme, wide))!.tree
+          const tree = words === "sample" ? drawn : longer(drawn)
           const grown = doom.doomFromTree({
             theme: style(theme)!.theme,
             slides: [{ children: placed[each.name]!.map((spot) => at(tree, spot)) }],

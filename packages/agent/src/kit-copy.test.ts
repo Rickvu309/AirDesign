@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { guide, guides, piece, pieces, style } from "@airdesign/taste"
+import { guide, guides, piece, pieces, style, variablesOf } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
@@ -8,6 +8,7 @@ import { testTheme } from "@airdesign/doom/testing"
 
 const start = () => doom.doomFromTree({ theme: testTheme, slides: [{ name: "Title", children: [] }] }).doom
 const estimate = doom.measureWith({})
+const neutral = variablesOf(style("neutral")!.theme, { w: 1920, h: 1080 })
 
 type Answer = Record<string, any>
 
@@ -61,8 +62,22 @@ describe("copy from the kit", () => {
     }
   })
 
+  it("copies a piece with the spacing, strokes and opacity its names read in the deck", async () => {
+    const by = agent()
+    const { deck, slides } = await by.made()
+    const answer = await by.call("execute", {
+      deck,
+      script: `copy({ from: "kit/kpi", parent: "${slides[0]}", box: { x: 120, y: 320 } })[0]`,
+    })
+    expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+    const kpi = by.fold(deck).nodes.get(answer.fields.result as doom.NodeId)
+    expect(doom.propOf(kpi, "layout")).toMatchObject({ gap: 8, padding: { t: 28 } })
+    expect(doom.propOf(kpi, "stroke")).toMatchObject({ weight: 2, sides: { t: 2 } })
+    expect(doom.propOf(kpi, "strokes")).toMatchObject([{ opacity: 0.2 }])
+  })
+
   it("lands plain owned layers: editing the copy never touches the piece", async () => {
-    const before = structuredClone(piece("title-block"))
+    const before = structuredClone(piece("title-block", neutral))
     const by = agent()
     const { deck } = await by.made()
     const answer = await by.call("execute", {
@@ -81,7 +96,7 @@ describe("copy from the kit", () => {
     for (const id of [block, ...doom.childrenOf(fold, block as doom.NodeId).map((each) => each.id)])
       expect(fold.nodes.get(id as doom.NodeId)).not.toHaveProperty("instance")
     expect(doom.propOf(fold.nodes.get(title as doom.NodeId), "text")?.chars).toBe("Revenue grew 18% on two new markets")
-    expect(piece("title-block")).toEqual(before)
+    expect(piece("title-block", neutral)).toEqual(before)
   })
 
   it("lands a script that copies two pieces and edits one as one edit, and undo_run takes it all back", async () => {

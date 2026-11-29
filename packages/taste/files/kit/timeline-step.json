@@ -6,7 +6,7 @@
       "x": 0,
       "y": 0,
       "w": 420,
-      "h": 216,
+      "h": 212,
       "rotation": 0,
       "flipH": false,
       "flipV": false
@@ -17,7 +17,7 @@
     },
     "layout": {
       "mode": "column",
-      "gap": 28,
+      "gap": "{space.350}",
       "padding": {
         "t": 0,
         "r": 0,
@@ -40,7 +40,7 @@
           "x": 0,
           "y": 0,
           "w": 420,
-          "h": 20,
+          "h": "{sizing.marker.small}",
           "rotation": 0,
           "flipH": false,
           "flipV": false
@@ -68,8 +68,8 @@
             "box": {
               "x": 0,
               "y": 0,
-              "w": 20,
-              "h": 20,
+              "w": "{sizing.marker.small}",
+              "h": "{sizing.marker.small}",
               "rotation": 0,
               "flipH": false,
               "flipV": false
@@ -99,7 +99,7 @@
               "x": 0,
               "y": 0,
               "w": 400,
-              "h": 2,
+              "h": "{sizing.rule}",
               "rotation": 0,
               "flipH": false,
               "flipV": false
@@ -114,7 +114,7 @@
                 "color": {
                   "var": "text"
                 },
-                "opacity": 0.2
+                "opacity": "{opacity.200}"
               }
             ]
           }
@@ -131,10 +131,10 @@
         },
         "layout": {
           "mode": "column",
-          "gap": 10,
+          "gap": "{space.100}",
           "padding": {
             "t": 0,
-            "r": 48,
+            "r": "{space.600}",
             "b": 0,
             "l": 0
           },

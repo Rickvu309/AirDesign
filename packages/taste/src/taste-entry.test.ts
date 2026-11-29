@@ -14,7 +14,7 @@ const structuralPieces = [
   { name: "share-box", size: { w: 1680, h: 131 } },
   { name: "source-line", size: { w: 1680, h: 31 } },
   { name: "statement", size: { w: 1440, h: 318 } },
-  { name: "timeline-step", size: { w: 420, h: 216 } },
+  { name: "timeline-step", size: { w: 420, h: 212 } },
   { name: "title-block", size: { w: 1680, h: 105 } },
   { name: "two-by-two", size: { w: 1680, h: 499 } },
 ]
@@ -53,7 +53,7 @@ describe("the taste entry", () => {
     ])
     const named: readonly [Guide | undefined, Piece | undefined, Style | undefined, StyleText | undefined] = [
       taste.guide("slides"),
-      taste.piece("kpi"),
+      taste.piece("kpi", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080 })),
       taste.style("neutral"),
       taste.styleText("neutral"),
     ]
@@ -82,8 +82,7 @@ describe("the taste entry", () => {
   })
 
   it("reads only the structural kit pieces, each with its size, and no copy of a chart or diagram recipe", async () => {
-    const { pieces, piece } = await import("./index.js")
-    expect(pieces().map(({ name, size }) => ({ name, size }))).toEqual(structuralPieces)
-    for (const { name, size } of structuralPieces) expect(piece(name)?.size).toEqual(size)
+    const { pieces } = await import("./index.js")
+    expect(pieces()).toEqual(structuralPieces)
   })
 })
