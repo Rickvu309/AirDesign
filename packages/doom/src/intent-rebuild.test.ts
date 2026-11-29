@@ -183,6 +183,50 @@ describe("rebuild redraws a placed block from its definition", () => {
     })
   })
 
+  it("redraws a line's label from the data, keeps one a person typed, and copies it with the line", () => {
+    const labelled = (props: KpiProps): TreeNode => {
+      const piece = kpi(props)
+      const link: TreeNode = {
+        type: "shape",
+        name: "Link",
+        props: (made) => ({
+          box: spot(0, 0, 10, 10),
+          text: words(`${props.label} feeds it`, { resize: "widthAndHeight" }),
+          geometry: {
+            kind: "line",
+            start: { node: made.Value!, site: "b" },
+            end: { node: made.Label!, site: "t" },
+            route: "straight",
+            arrows: ["none", "arrow"],
+            labelAt: 0.4,
+          },
+        }),
+      }
+      return { ...piece, children: [...(piece.children ?? []), link] }
+    }
+    const doom = build(agentDeck(), { op: "paste", piece: labelled(first), parent: ids.slide })
+    const root = lastChild(doom, ids.slide).id
+    const redrawn = redraw(doom, { op: "rebuild", target: root, base: labelled(first), next: labelled(second) })
+    expect(textOf(redrawn, layer(redrawn, root, "Link"))).toBe("Sales feeds it")
+    const typed = edited(redrawn, [
+      {
+        node: layer(redrawn, root, "Link"),
+        prop: "text",
+        value: words("Typed by hand", { resize: "widthAndHeight" }),
+      },
+    ])
+    const kept = redraw(typed, { op: "rebuild", target: root, base: labelled(second), next: labelled(first) })
+    expect(textOf(kept, layer(kept, root, "Link"))).toBe("Typed by hand")
+    expect(propOf(kept.nodes.get(root), "origin")).toMatchObject({ block: "kpi" })
+    const copied = build(kept, { op: "copy", targets: [root] }, minter("c"))
+    const copy = lastChild(copied, ids.slide).id
+    expect(textOf(copied, layer(copied, copy, "Link"))).toBe("Typed by hand")
+    expect(propOf(copied.nodes.get(layer(copied, copy, "Link")), "geometry")).toMatchObject({
+      labelAt: 0.4,
+      start: { node: layer(copied, copy, "Figures", "Value") },
+    })
+  })
+
   it("refuses a rebuild that lands after a structural edit detached the block", () => {
     const { doom, root } = placed(first)
     const queued = landed(doom, compiled(doom, rebuild(root, first, second), minter("r"))).edit
