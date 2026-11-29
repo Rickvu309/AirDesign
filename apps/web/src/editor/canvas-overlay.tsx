@@ -1,3 +1,4 @@
+import { useId } from "react"
 import * as doom from "@airdesign/doom"
 import type { Guide } from "./snapping"
 import type { Rect } from "./selection"
@@ -84,10 +85,26 @@ function Outline({
   readonly "data-selection-outline"?: string
 }) {
   const route = routeOf(placed, scale)
-  return route === null ? (
-    <polygon {...marks} points={polygon(placed, scale)} fill="none" stroke={edge} style={screenLine(1)} />
-  ) : (
-    <path {...marks} d={route} fill="none" stroke={edge} style={screenLine(1)} />
+  const id = useId()
+  const plate = placed.node.geometry?.kind === "line" ? placed.node.geometry.label : undefined
+  if (route === null)
+    return <polygon {...marks} points={polygon(placed, scale)} fill="none" stroke={edge} style={screenLine(1)} />
+  if (plate === undefined) return <path {...marks} d={route} fill="none" stroke={edge} style={screenLine(1)} />
+  const corners = [
+    { x: plate.x, y: plate.y },
+    { x: plate.x + plate.w, y: plate.y },
+    { x: plate.x + plate.w, y: plate.y + plate.h },
+    { x: plate.x, y: plate.y + plate.h },
+  ].map((corner) => apply(placed.matrix, corner))
+  const under = corners.map((corner) => `${String(corner.x * scale)},${String(corner.y * scale)}`).join(" ")
+  return (
+    <>
+      <mask id={id} maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">
+        <rect x="-100000" y="-100000" width="200000" height="200000" fill="white" />
+        <polygon points={under} fill="black" />
+      </mask>
+      <path {...marks} d={route} fill="none" stroke={edge} style={screenLine(1)} mask={`url(#${id})`} />
+    </>
   )
 }
 
