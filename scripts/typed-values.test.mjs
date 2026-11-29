@@ -34,7 +34,7 @@ it("finds a typed gap, stroke and hex colour in a kit piece and passes names", (
       strokes: [{ kind: "solid", color: plantedHex, opacity: "{opacity.200}" }],
       stroke: { weight: 2, sides: { t: "{stroke.thin}" } },
     }),
-    "kpi.json",
+    "sample.json",
   )
   same(
     what,
@@ -58,7 +58,7 @@ it("finds a name set outside its scope in a kit piece and passes names in scope"
       { layout: { mode: "column", gap: "{radius.card}", padding: { t: "{space.350}" } }, radius: "{radius.card}" },
       [child],
     ),
-    "kpi.json",
+    "sample.json",
   )
   same(
     what,
@@ -132,7 +132,7 @@ it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
     writeFileSync(path.join(root, file), text)
   }
   write(
-    "packages/taste/files/kit/kpi.json",
+    "packages/taste/files/kit/sample.json",
     JSON.stringify({ ...piece({ radius: 4 }), parameters: { stepWidth: 420 } }),
   )
   write(
@@ -140,6 +140,8 @@ it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
     "Bars at `chart.barMax`.\n\n```js\nconst v = variables({})\nconst w = 64\n```\n",
   )
   write("packages/agent/src/execute/SKILL.md", "Use `x: 120`.\n")
+  write("packages/taste/src/parts/sample.ts", "const weights = [0, 1, 2, 3] as const")
+  write("packages/taste/src/blocks/sample.ts", "const width = 44")
   write("packages/doom/src/painted-face.ts", "const boldWeight = 700\n")
   same(
     what,
@@ -148,6 +150,8 @@ it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
       ["kit", 4],
       ["recipe", 64],
       ["guide", 120],
+      ["definition", 3],
+      ["definition", 44],
       ["doom", "const boldWeight = 700"],
     ],
   )

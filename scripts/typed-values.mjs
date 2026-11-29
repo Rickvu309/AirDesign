@@ -7,6 +7,7 @@ await import("../apps/api/src/source-hooks.ts")
 const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 
 const kitDir = "packages/taste/files/kit"
+const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
 const recipeDirs = ["packages/taste/files/charts", "packages/taste/files/diagrams"]
 const guideFiles = (root) => [
   "packages/agent/src/execute/SKILL.md",
@@ -20,11 +21,11 @@ const arithmetic = new Set([0, 1, 2])
 const digitCounts = new Set(["toFixed", "toPrecision"])
 const prosePixels = /(?<![\w.])(?:([xywh]):\s*(\d+)|(\d+) px|y (\d{3,4})|(\d+) apart|radius (\d+))\b/g
 
-function markdownUnder(root, dir) {
+function filesUnder(root, dir, extension) {
   const full = path.join(root, dir)
   if (!existsSync(full)) return []
   return readdirSync(full, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+    .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
     .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)))
     .toSorted()
 }
@@ -80,6 +81,8 @@ export function kitValues(piece, where) {
   return found
 }
 
+const markdownUnder = (root, dir) => filesUnder(root, dir, ".md")
+
 const nodesOf = (node, visit) => {
   if (Array.isArray(node)) for (const each of node) nodesOf(each, visit)
   else if (node !== null && typeof node === "object") {
@@ -120,6 +123,18 @@ export function recipeValues(script, where) {
     if (node.start < (readFrom ?? 0) || arithmetic.has(node.value) || counts.has(node.start)) return
     if (blocks.some(([start, end]) => node.start >= start && node.end <= end)) return
     found.push({ source: "recipe", where: `${where}:${lineOf(node.start)}`, field: node.raw, value: node.value })
+  })
+  return found
+}
+
+function definitionValues(script, where) {
+  const { program, errors } = parseSync(where, script)
+  if (errors.length > 0) return [{ source: "definition", where, field: "parse", value: errors[0].message }]
+  const found = []
+  nodesOf(program, (node) => {
+    if (node.type !== "Literal" || typeof node.value !== "number" || arithmetic.has(node.value)) return
+    const line = script.slice(0, node.start).split("\n").length
+    found.push({ source: "definition", where: `${where}:${line}`, field: node.raw, value: node.value })
   })
   return found
 }
@@ -196,7 +211,10 @@ export function typedValues(root) {
   const guides = guideFiles(root)
     .filter((file) => existsSync(path.join(root, file)))
     .flatMap((file) => guideValues(read(root, file), file, { skipCode: recipeFiles.includes(file) }))
-  return [...kit, ...recipes, ...guides, ...doomValues(root)]
+  const definitions = definitionDirs.flatMap((dir) =>
+    filesUnder(root, dir, ".ts").flatMap((file) => definitionValues(read(root, file), file)),
+  )
+  return [...kit, ...recipes, ...guides, ...definitions, ...doomValues(root)]
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -205,11 +223,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const each of found) console.log(`${each.source} ${each.where} ${each.field} ${JSON.stringify(each.value)}`)
   const count = (source) => found.filter((each) => each.source === source).length
   console.log(
-    `typed values: ${String(found.length)} (kit ${String(count("kit"))}, recipe ${String(count("recipe"))}, guide ${String(count("guide"))}, doom ${String(count("doom"))})`,
+    `typed values: ${String(found.length)} (kit ${String(count("kit"))}, recipe ${String(count("recipe"))}, guide ${String(count("guide"))}, definition ${String(count("definition"))}, doom ${String(count("doom"))})`,
   )
   if (found.length > 0) {
     console.log(
-      "Read the value from variables({}) by a name whose category may set that field, or keep block geometry in `const block = {...}` or a piece's parameters.",
+      "Read the value from variables({}) by a name whose category may set that field, or keep block geometry in `const block = {...}` or a piece's parameters for existing recipes and kit pieces.",
     )
     process.exitCode = 1
   }

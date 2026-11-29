@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { piece } from "@airdesign/taste"
+import { blocks, piece } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -9,7 +9,7 @@ type Fields = Readonly<Record<string, unknown>>
 const kitPrefix = "kit/"
 const coordinate = (value: unknown) => typeof value === "number" && Number.isFinite(value)
 
-function boxOf(box: unknown): Pick<Paste, "box"> | Answer {
+export function pasteBox(box: unknown): Pick<Paste, "box"> | Answer {
   if (box === undefined) return {}
   const given = typeof box === "object" && box !== null ? (box as Fields) : {}
   const sides = ["x", "y", "w", "h"].filter((key) => given[key] !== undefined)
@@ -31,19 +31,24 @@ export function readPaste(
       ? undefined
       : refused("field", {
           field: placed,
-          note: `copy takes ${placed} only with from: a kit piece. A layer's copy lands right after it; move it after.`,
+          note: `copy takes ${placed} only when copying a kit piece. A layer's copy lands right after it; move it after.`,
         })
   }
   const listed = ["target", "targets"].find((key) => fields[key] !== undefined)
   if (listed !== undefined) return refused("field", { field: listed, note: "copy takes from or targets, not both." })
   const from = fields.from
-  const found =
-    typeof from === "string" && from.startsWith(kitPrefix) ? piece(from.slice(kitPrefix.length), variables) : undefined
+  const name = typeof from === "string" && from.startsWith(kitPrefix) ? from.slice(kitPrefix.length) : undefined
+  if (name !== undefined && blocks().some((entry) => entry.name === name))
+    return refused("field", {
+      field: "from",
+      note: `Place ${name} with insert({ kind: "block", block: "${name}", parent, box }). The kit skill lists its properties.`,
+    })
+  const found = name === undefined ? undefined : piece(name, variables)
   if (found === undefined)
     return refused("field", {
       field: "from",
       note: `The kit has no ${JSON.stringify(from)}. Its pieces are listed by airdesign_read_skill({ name: "kit" }).`,
     })
-  const box = boxOf(fields.box)
+  const box = pasteBox(fields.box)
   return "fields" in box ? box : { piece: found.tree, ...box }
 }

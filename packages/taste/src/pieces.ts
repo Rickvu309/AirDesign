@@ -39,7 +39,7 @@ export function bindingProblem(name: string, field: readonly string[]): string |
   return `${name} may set ${wrong.scopes.join(" or ")}, not ${wrong.scope}`
 }
 
-function resolved(
+export function resolveAliases(
   value: unknown,
   field: readonly string[],
   named: (name: string, field: readonly string[]) => unknown,
@@ -48,10 +48,13 @@ function resolved(
     const name = alias.exec(value)?.[1]
     return name === undefined ? value : named(name, field)
   }
-  if (Array.isArray(value)) return value.map((each) => resolved(each, field, named))
+  if (Array.isArray(value)) return value.map((each) => resolveAliases(each, field, named))
   if (typeof value === "object" && value !== null)
     return Object.fromEntries(
-      Object.entries(value).map(([key, each]) => [key, resolved(each, key === "props" ? [] : [...field, key], named)]),
+      Object.entries(value).map(([key, each]) => [
+        key,
+        resolveAliases(each, key === "props" ? [] : [...field, key], named),
+      ]),
     )
   return value
 }
@@ -66,7 +69,7 @@ export function pieceFromFile(name: string, file: PieceFile, variables: Variable
     if (value === undefined) throw new Error(`kit/${name} names ${key}, which is not defined`)
     return value
   }
-  return { name, size: sizeOf(file), tree: resolved(tree, [], named) as TreeNode }
+  return { name, size: sizeOf(file), tree: resolveAliases(tree, [], named) as TreeNode }
 }
 
 export function piece(name: string, variables: Variables): Piece | undefined {

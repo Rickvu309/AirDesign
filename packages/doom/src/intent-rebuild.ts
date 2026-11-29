@@ -5,7 +5,7 @@ import type { TreeNode } from "./doom-tree.js"
 import type { Doom, Node } from "./doom.js"
 import type { NodeId } from "./ids.js"
 import { grownPiece } from "./intent-copy.js"
-import { type Draft, living, stop } from "./intent-draft.js"
+import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { keptByHand } from "./linked-block.js"
 import type { PropName, Props } from "./props.js"
@@ -82,8 +82,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     for (const prop of props) {
       if (unmerged.has(prop)) continue
       const value = mergedValue(prop as PropName, each, root, ids)
-      if (!sameValue(propOf(each.current, prop as PropName), value))
-        writes.push({ node: id, prop: prop as PropName, value: value ?? null })
+      if (!sameValue(propOf(each.current, prop as PropName), value)) put(draft, id, { [prop]: value ?? null })
     }
   }
   for (const node of dropped) writes.push({ node: node.id, prop: "parent", value: null })

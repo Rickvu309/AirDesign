@@ -1,6 +1,6 @@
 import { readForAgent } from "./agent-read.js"
 import * as doom from "@airdesign/doom"
-import { placementRules, startRules, variablesOf } from "@airdesign/taste"
+import { block, BlockPropertyError, placementRules, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { imagesPerCall } from "./budget.js"
@@ -10,7 +10,7 @@ import { withCatalogFonts } from "./font-names.js"
 import { measuredSteps } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { listed } from "./problems-answer.js"
-import { readPaste } from "./kit-paste.js"
+import { pasteBox, readPaste } from "./kit-paste.js"
 import { laidOnce, readNodes } from "./read-nodes.js"
 import { imageName, imageProblem, pictureSizes, withAsset } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
@@ -110,8 +110,8 @@ const looks = doom.lookNames
 const lookSet: ReadonlySet<string> = new Set(looks)
 
 export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
-  insert: ["parent", "kind", "after", "group", ...looks],
-  update: ["target", ...looks],
+  insert: ["parent", "kind", "block", "after", "group", ...looks],
+  update: ["target", "props", ...looks],
   replace: ["target", "kind", ...looks],
   copy: ["target", "targets", "from", "parent", "box"],
   move: ["target", "targets", "parent", "after", "before", "group", "box"],
@@ -284,9 +284,52 @@ function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Record<st
 }
 
 async function insert(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
+  if (fields.kind === "block") {
+    const { kind: _kind, block, parent, box: rawBox, ...props } = fields
+    const piece = expanded(plan, op, "insert", block, props)
+    const box = pasteBox(rawBox)
+    if ("fields" in box) stop(plan, op, "insert", box)
+    const into = nodeOf(plan, op, "insert", parent, "parent")
+    return roots(plan, await step(plan, op, "insert", { op: "paste", parent: into.id, piece, ...box }))
+  }
   const added = await compile(plan, op, "insert", fields)
   if (fields.kind !== "slide") return roots(plan, added)
   return added.filter((id) => plan.view.nodes.get(id)?.type === "slide")
+}
+
+function expanded(
+  plan: Plan,
+  op: number,
+  verb: "insert" | "update",
+  name: unknown,
+  props: unknown,
+  previous?: doom.Props["origin"]["props"],
+) {
+  const { theme, size } = doom.deckOf(plan.view)
+  try {
+    return block(name, props, variablesOf(theme, size), previous)
+  } catch (error) {
+    if (!(error instanceof BlockPropertyError)) throw error
+    return stop(plan, op, verb, refused("field", { field: error.field, note: error.message }))
+  }
+}
+
+async function update(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
+  if (!Object.hasOwn(fields, "props")) {
+    await compile(plan, op, "update", fields)
+    return
+  }
+  const { target, props, ...look } = fields
+  const extra = Object.keys(look)[0]
+  if (extra !== undefined)
+    stop(plan, op, "update", refused("field", { field: extra, note: `Set ${extra} in a separate update from props.` }))
+  const node = nodeOf(plan, op, "update", target, "target")
+  const origin = doom.propOf(node, "origin")
+  if (origin === undefined)
+    stop(plan, op, "update", refused("field", { field: "target", note: "Choose a linked block to update its props." }))
+  const next = expanded(plan, op, "update", origin.block, props, origin.props)
+  const base = expanded(plan, op, "update", origin.block, origin.props)
+  await step(plan, op, "update", { op: "rebuild", target: node.id, base, next })
 }
 
 async function copy(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
@@ -333,8 +376,10 @@ async function read(plan: Plan, op: number, verb: Verb, fields: Readonly<Record<
   const inside = new Set([node.id, ...doom.descendantsOf(plan.view, node.id).map((each) => each.id)])
   const lines = readForAgent(plan.view, [slide], laid.boxes, node.type === "slide" ? undefined : node.id).split("\n")
   const box = laid.boxes?.get(node.id) ?? doom.propOf(node, "box")
+  const origin = doom.propOf(node, "origin")
   return {
     id: node.id,
+    ...(origin === undefined ? {} : { origin }),
     kind: kindWords(node),
     ...(box === undefined ? {} : { box: { x: box.x, y: box.y, w: box.w, h: box.h } }),
     ...(node.type === "slide" ? {} : { parent: doom.parentOf(node)?.id }),
@@ -355,7 +400,7 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   plan.ops += 1
   const op = plan.ops
   const fields = fieldsOf(raw)
-  known(plan, op, verb, fields)
+  if (verb !== "insert" || fields.kind !== "block") known(plan, op, verb, fields)
   const named = (ids: readonly string[]) => {
     if (ids.length === 1 && typeof fields.name === "string") plan.names.set(fields.name, ids[0] as string)
     return ids
@@ -365,8 +410,9 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
       return named(await insert(plan, op, fields))[0]
     case "copy":
       return named(await copy(plan, op, fields))
-    case "replace":
     case "update":
+      return update(plan, op, fields)
+    case "replace":
     case "ungroup": {
       const made = roots(plan, await compile(plan, op, verb, fields))
       return verb === "replace" ? named(made)[0] : undefined
