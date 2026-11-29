@@ -44,6 +44,26 @@ function lineBounds(host: HTMLElement, offset: number): { readonly start: number
     : { start: Number(line.dataset.start), end: Number(line.dataset.end) }
 }
 
+type Frame = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+function wordsFrame(lines: readonly doom.ResolvedLine[]): Frame {
+  const x = Math.min(...lines.map((line) => line.x))
+  const y = Math.min(...lines.map((line) => line.y))
+  return {
+    x,
+    y,
+    w: Math.max(...lines.map((line) => line.x + line.w)) - x,
+    h: Math.max(...lines.map((line) => line.y + line.h)) - y,
+  }
+}
+
+const shifted = (line: doom.ResolvedLine, by: Frame): doom.ResolvedLine => ({
+  ...line,
+  x: line.x - by.x,
+  y: line.y - by.y,
+  ...(line.label === undefined ? {} : { label: { ...line.label, x: line.label.x - by.x } }),
+})
+
 export function TextHost(props: {
   readonly deck: string
   readonly slides: readonly doom.NodeId[]
@@ -232,13 +252,16 @@ export function TextHost(props: {
     if (cut) current.replace(from, to, "")
   }
 
+  const frame = node.geometry?.kind === "line" && lines.length > 0 ? wordsFrame(lines) : null
+  const area = frame === null ? { inset: 0 } : { left: frame.x, top: frame.y, width: frame.w, height: frame.h }
+  const shown = frame === null ? lines : lines.map((line) => shifted(line, frame))
   return (
     <>
       <div
         ref={layer}
         aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={session.draft.overflow === "ellipsis" ? { overflow: "hidden" } : undefined}
+        className="pointer-events-none absolute"
+        style={{ ...area, ...(session.draft.overflow === "ellipsis" ? { overflow: "hidden" } : {}) }}
       >
         {[
           [0, 0],
@@ -270,7 +293,7 @@ export function TextHost(props: {
         spellCheck={false}
         style={{
           position: "absolute",
-          inset: 0,
+          ...area,
           pointerEvents: "auto",
           outline: "none",
           cursor: "text",
@@ -307,7 +330,7 @@ export function TextHost(props: {
           })
         }}
       >
-        <TextLines lines={lines} editing />
+        <TextLines lines={shown} editing />
       </div>
     </>
   )
