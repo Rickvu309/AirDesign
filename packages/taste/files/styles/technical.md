@@ -8,7 +8,7 @@ Precise documentation. A cool off-white page, Geist throughout, everything on a 
 
 ## Layout
 
-- Place things on a 12-column grid across the 1680 px body: columns 118 px wide with 24 px gaps.
+- Place things on the grid of `layout.grid.columns` columns across `layout.region.body.w`, with `layout.grid.gutter` between them.
 - Diagrams flow in one direction (see parameters): boxes joined by `line` connectors with `route: "elbow"` and arrows, labels inside the boxes, eight boxes at most per slide.
 - Name a group of boxes with a `label` above it and an outline frame around it.
 - Put specs, limits and comparisons in tables.
@@ -29,7 +29,7 @@ Precise documentation. A cool off-white page, Geist throughout, everything on a 
 
 ## Decoration
 
-- Allowed: 2 px strokes, radius 8 on boxes, dashed lines for optional or async paths, a Lucide icon inside a box to name what it is (database, server, queue), the same icon set on every slide.
+- Allowed: `stroke.thin` strokes, `radius.card` on boxes, dashed lines for optional or async paths, a Lucide icon inside a box to name what it is (database, server, queue), the same icon set on every slide.
 - Not allowed: shadows or any `effect`, gradients, filled colour blocks behind whole sections, decorative icons, illustrations, `accent3` (violet) as a highlight.
 
 ## Hierarchy

@@ -29,7 +29,7 @@ A stage. Dark navy, light type, and colour that shines only because everything a
 
 ## Decoration
 
-- Allowed: `background2` panels with radius 20, a 2 px border in `background2+12`, full-bleed pictures.
+- Allowed: `background2` panels with `radius.card`, a `stroke.thin` border in `background2+12`, full-bleed pictures.
 - Not allowed: glows and every `effect`, gradients, blur, white or light panels, pure black, decorative icons, more than one accent on a slide.
 
 ## Hierarchy

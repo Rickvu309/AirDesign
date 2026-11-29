@@ -11,7 +11,7 @@ Plain and modern, like a well-made internal document turned into slides. No mood
 - Title at the top left, the same place on every content slide. Align left.
 - Choose the body by content: one chart, two columns, three stacked points, or one statement in `heading` centred in the body area.
 - Group two to four parallel items (options, steps, owners) in cards of equal width, in one row or a 2 by 2 grid, each as tall as its content. Fill the rest of the body with the evidence, never with empty card.
-- Leave 48 to 64 px between groups and 24 px inside them.
+- Leave `gap.section` to `space.800` between groups and `gap.group` inside them.
 
 ## Token map
 
@@ -28,7 +28,7 @@ Plain and modern, like a well-made internal document turned into slides. No mood
 
 ## Decoration
 
-- Allowed: `background2` cards with radius 16 and no border, hairline rules.
+- Allowed: `background2` cards with `radius.card` and no border, hairline rules.
 - Not allowed: shadows or any `effect`, gradients, borders around cards, tinted slide backgrounds, decorative icons, a second accent colour on one slide.
 
 ## Hierarchy
