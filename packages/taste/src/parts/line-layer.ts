@@ -1,11 +1,11 @@
-import type { ColorVar, NodeId } from "@airdesign/doom"
+import { type ColorVar, type NodeId, textFromMarkdown } from "@airdesign/doom"
 
 import type { Emphasis } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 
-export const directions = ["right", "down"] as const
+export const directions = ["right", "down", "up"] as const
 
-const sites = { right: ["r", "l"], down: ["b", "t"] } as const
+const sites = { right: ["r", "l"], down: ["b", "t"], up: ["t", "b"] } as const
 
 type Joins = {
   readonly name: string
@@ -13,6 +13,7 @@ type Joins = {
   readonly to: string
   readonly direction: (typeof directions)[number]
   readonly emphasis: Emphasis
+  readonly label?: string
 }
 
 export type LineLook = {
@@ -22,16 +23,19 @@ export type LineLook = {
 }
 
 const layerNamed = (name: string) => name as NodeId
+const centred = { align: "center" } as const
 
 export function lineLayer(
-  { name, from, to, direction, emphasis }: Joins,
+  { name, from, to, direction, emphasis, label = "" }: Joins,
   { colors, weights, head }: LineLook,
 ): TemplateNode {
   const [out, into] = sites[direction]
+  const words = textFromMarkdown(label, "caption")
   return {
     type: "shape",
     name,
     props: {
+      ...(label === "" ? {} : { text: { ...words, resize: "widthAndHeight", paras: words.paras.map(() => centred) } }),
       strokes: [{ kind: "solid", color: { var: colors[emphasis] } }],
       stroke: { weight: weights[emphasis], align: "center", dash: "solid" },
       geometry: {

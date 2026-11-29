@@ -13,8 +13,11 @@ export const node = definePart({
     text: text(""),
     emphasis,
     tone: choice(tones, "quiet"),
-    size: choice(["regular", "small"], "regular"),
+    size: choice(["regular", "small", "detail"], "regular"),
     align: choice(aligns, "left"),
+    type: text(""),
+    technology: text(""),
+    does: text(""),
   },
   variants: emphases,
   settings: {
@@ -22,13 +25,19 @@ export const node = definePart({
     light: "{part.node.done}",
     outline: "accent1",
     weight: "{part.node.weight}",
-    inset: "{part.node.inset}",
-    styles: { regular: "body", small: "body2" },
+    insets: { regular: "{part.node.inset}", small: "{part.node.inset}", detail: "{part.node.inset.detail}" },
+    styles: { regular: "body", small: "body2", detail: "caption" },
   },
-  build: ({ size, tone, emphasis, ...words }, { fills, light, outline, weight, inset, styles }) => {
+  build: (
+    { size, tone, emphasis, type, technology, does, ...words },
+    { fills, light, outline, weight, insets, styles },
+  ) => {
+    const kind = [type, technology].filter((each) => each !== "").join(": ")
+    const detail = [kind === "" ? "" : `[${kind}]`, does].filter((each) => each !== "")
+    const said = detail.length === 0 ? words : { ...words, text: [`**${words.text}**`, ...detail].join("\n") }
     const layer = textLayer(
-      { ...words, emphasis: emphasis === "muted" ? "muted" : "default" },
-      { style: styles[size], bold: true, alignV: "center", inset },
+      { ...said, emphasis: emphasis === "muted" ? "muted" : "default" },
+      { style: styles[size], bold: detail.length === 0, alignV: "center", inset: insets[size] },
     )
     return {
       ...layer,

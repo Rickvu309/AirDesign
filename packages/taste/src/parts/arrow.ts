@@ -6,7 +6,14 @@ export const arrow = definePart({
   name: "arrow",
   group: "connector",
   tier: "simple",
-  props: { name: text("Arrow"), from: text(""), to: text(""), direction: choice(directions, "right"), emphasis },
+  props: {
+    name: text("Arrow"),
+    from: text(""),
+    to: text(""),
+    direction: choice(directions, "right"),
+    emphasis,
+    label: text(""),
+  },
   variants: emphases,
   settings: {
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
