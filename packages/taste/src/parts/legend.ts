@@ -32,30 +32,27 @@ function swatchOf(mark: Mark, name: string, look: Look): readonly TemplateNode[]
         },
       },
     ]
-  const outlined: readonly TemplateNode[] =
-    mark === "path"
-      ? [
-          {
-            type: "shape",
-            name: `${name} part`,
-            props: {
-              ...sized,
-              fills: [{ kind: "solid", color: { var: "background2" } }],
-              strokes: [{ kind: "solid", color: { var: "accent1" } }],
-              stroke: { weight: look.path, align: "inside", dash: "solid" },
-            },
-          },
-        ]
-      : []
+  if (mark === "path")
+    return [
+      {
+        type: "shape",
+        name,
+        props: {
+          ...sized,
+          fills: [{ kind: "solid", color: { var: "background2" } }],
+          strokes: [{ kind: "solid", color: { var: "accent1" } }],
+          stroke: { weight: look.path, align: "inside", dash: "solid" },
+        },
+      },
+    ]
   return [
     { type: "frame", name, props: sized },
-    ...outlined,
     {
       type: "shape",
       name: `${name} line`,
       props: {
-        strokes: [{ kind: "solid", color: { var: mark === "path" ? "accent1" : "text2" } }],
-        stroke: { weight: mark === "path" ? look.path : look.line, align: "center", dash: "solid" },
+        strokes: [{ kind: "solid", color: { var: "text2" } }],
+        stroke: { weight: look.line, align: "center", dash: "solid" },
         geometry: {
           kind: "line",
           start: { node: name as never, site: "l" },

@@ -137,7 +137,7 @@
   "part.legend.group": "{stroke.thin}",
   "part.legend.line": "{stroke.regular}",
   "part.legend.near": "{space.100}",
-  "part.legend.path": "{stroke.heavy}",
+  "part.legend.path": "{stroke.regular}",
   "part.legend.swatch": "{space.600}",
   "part.reference-line.weight": "{sizing.rule}",
   "part.reference-line.faded.default": "{opacity.400}",

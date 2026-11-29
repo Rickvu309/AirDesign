@@ -47,12 +47,10 @@ function systemDrawn(drawing: Drawing, system: System) {
   expect(links.map((line) => `${line.from} ${line.to}`).sort()).toEqual(
     system.links.map(({ from, to }) => `${named.get(from)!.id} ${named.get(to)!.id}`).sort(),
   )
-  const onPath = (from: string, to: string) =>
-    system.path.some((name, at) => name === from && system.path[at + 1] === to)
   for (const { from, to, says, over } of system.links) {
     const line = links.find((each) => each.name === `${from} to ${to}`)!
     expect(line.text, line.name).toBe(`${says} [${over}]`)
-    expect(line.stroke.includes("accent1"), line.name).toBe(onPath(from, to))
+    expect(line.stroke.includes("accent1"), line.name).toBe(false)
     const [start, end] = [line.points[0]!, line.points.at(-1)!]
     const [above, below] = [named.get(from)!.box, named.get(to)!.box]
     expect(near(start.y, above.y < below.y ? above.y + above.h : above.y), line.name).toBe(true)
@@ -80,7 +78,7 @@ function systemDrawn(drawing: Drawing, system: System) {
   const entries = drawing.layers.filter((layer) => layer.name.startsWith("Key: ") && layer.text !== "")
   expect(entries.map((entry) => entry.text)).toEqual([
     "Call or data flow: what [how]",
-    ...(system.path.length > 1 ? ["Path the title follows"] : []),
+    ...(system.path.length > 1 ? ["Part on the path the title follows"] : []),
     "Layer",
   ])
 }
