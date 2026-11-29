@@ -1,0 +1,768 @@
+{
+  "block": "waterfall",
+  "definition": "sha256:fe6062379d9ac905c0320f7f0a0f0e345611aa6abe7ef1f06077370ae38f604e",
+  "checklist": "sha256:4fe7665a711c80f70c60854a74e98b5c6ce29120f37d803a4e1f0209518f5a06",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "Dark grey base bar 'Dec 25' (86) and total bar 'Sep 26' (52) both rise from the zero baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Each bar starts where the last ended: Jan drops 86 to 74, Feb rises 74 to 82, Mar 82 to 97, and Sep ends at 52."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin grey connector lines run from the end of each bar to the start of the next, from Dec 25 through to Sep 26."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Contributions run in month order, Jan to Sep, between the Dec 25 and Sep 26 values."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "No subtotal bars are shown, so the rule does not apply."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Increases carry a plus (+8, +15, +4, +6) and rise, decreases carry a minus (-12, -6, -18, -22, -9) and drop, so direction reads without colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are dark green, decreases are red, and the Dec 25 and Sep 26 bars are neutral dark grey."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "11 bars in total, under fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The bars are vertical, so the horizontal-bar rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive values (+8, +15, +4, +6) sit above their bars and negatives (-12, -6, -18, -22, -9) below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Variance labels sit outside each bar in its direction of change: above for increases, below for decreases."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All decreases use a leading minus sign: -12, -6, -18, -22, -9."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All labels are one or two digits, for example 86, -22, 52, with $M in the subtitle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value labels sit on the white background outside the bars and are well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month names under each bar, with Dec 25 and Sep 26 on the end bars, show what each bar is, and the subtitle explains net flow by month."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline's 'September', 'May' and 'July' match the labels Sep, May, Jul; the subtitle's 'December 2025' and 'September 2026' match Dec 25 and Sep 26."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Month labels and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Month labels are short, with none needing to be shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The bars are vertical, so the horizontal-bar rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations and 'Dec 25' and 'Sep 26' for the dates stated in the subtitle; nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate month labels on white are well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cash fell to $52M by September on outflows in May and July' with a subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cash drops from 86 to 52, with the largest falls in May (-18) and July (-22), exactly as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 12 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with 'Cash fell to $52M', the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group cash, December 2025 to September 2026, net flow by month, $M' gives measure, coverage, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names Group as reporting unit, cash and net flow in $M, and the period December 2025 to September 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white pass 4.5:1."
+      }
+    },
+    "consulting": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "Charcoal bars 'Dec 25' (86) and 'Sep 26' (52) both stand on the zero baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Each bar picks up where the previous one stopped: 86 down to 74 for Jan, up to 82 for Feb, up to 97 for Mar, and finally 52."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin grey lines join each bar's end to the next bar's start across the whole chart."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Bars follow month order Jan to Sep between the two cash values."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "No subtotals are drawn, so the rule does not apply."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Values carry explicit signs (+15, -22 and so on) and bars step up or down, so direction does not depend on colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are dark green, decreases are red, base and total bars are neutral charcoal."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "11 bars, below the limit of fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Bars are vertical; the horizontal-bar rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive labels such as +15 sit above the bars, negative labels such as -22 sit below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Change labels are outside the bars in the direction of the change: above rises, below falls."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every negative has a leading minus sign: -12, -6, -18, -22, -9."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All values are at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value labels sit on white outside the bars, giving very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month labels under the bars, with Dec 25 and Sep 26 for the ends, are clear with the subtitle's 'net flow by month'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline's 'September', 'May', 'July' correspond to the labels Sep, May, Jul, and Dec 25 and Sep 26 match the subtitle's dates."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Month labels are short and untruncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Vertical bars only, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations plus 'Dec 25' and 'Sep 26', which match the subtitle's dates."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey month labels on white are above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark-navy title 'Cash fell to $52M by September on outflows in May and July' with a grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cash falls from 86 to 52 with the largest outflows in May (-18) and July (-22), matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 12 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key result 'Cash fell to $52M' begins the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives group cash, December 2025 to September 2026, net flow by month and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names Group, cash and net flow in $M, and the period December 2025 to September 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark title and mid-grey subtitle on white pass 4.5:1."
+      }
+    },
+    "editorial": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "Brown-grey 'Dec 25' (86) and 'Sep 26' (52) bars both start from the zero baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Each bar begins at the previous bar's end level: 86, 74, 82, 97, 91, 73, 77, 55, 46, ending at 52."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin grey lines link each bar to the next, including from Sep to the final 52 bar."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Contributions run chronologically from Jan to Sep between the two values."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "No subtotal bars exist."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Signs (+ and the minus sign) and up or down steps show direction without colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are dark olive-green, decreases are crimson red, and the base and total bars are neutral brown-grey."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "11 bars, which is at most fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The bars are vertical, not horizontal."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "+8, +15, +4 and +6 sit above their bars; -12, -6, -18, -22 and -9 sit below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Change labels are outside their bars in the change's direction."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negative values use a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All numbers are at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black value labels on cream sit outside the bars and have high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month labels under each bar and dates on the end bars are explained by the subtitle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'September', 'May' and 'July' in the headline match Sep, May, Jul labels; Dec 25 and Sep 26 match the subtitle's dates."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Month names are short, none shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Vertical bars only, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations and 'Dec 25' and 'Sep 26' that match the subtitle's dates."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey month labels on cream are about 5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Cash fell to $52M by September on outflows in May and July' with a brown-grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cash goes from 86 to 52, with the biggest outflows in May (-18) and July (-22), as the headline claims."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 12 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Cash fell to $52M' opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives group cash, period, net flow by month and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names Group, cash with net flow in $M and the period December 2025 to September 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and brown-grey subtitle on cream pass 4.5:1."
+      }
+    },
+    "midnight": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "Light grey base bar 'Dec 25' (86) and total bar 'Sep 26' (52) both rise from the zero baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Each floating bar begins where the previous ended, from 86 through 74, 82, 97, 91, 73, 77, 55, 46 to 52."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin dark-grey connector lines join each bar to the next; they are faint on navy but visible."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Bars are in month order Jan to Sep between the two totals."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "No subtotals are drawn."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Signed labels (+15, -22) and rising or falling steps show direction without colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are mint green, decreases are coral red, and base and total bars are neutral light grey."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "11 bars, within fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Bars are vertical; the horizontal-bar rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positives (+8, +15, +4, +6) sit above and negatives (-12, -6, -18, -22, -9) below their bars."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Change labels are outside the bars, above for rises and below for falls."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negatives have a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All numbers are one or two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White value labels outside the bars on dark navy are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month names under the bars, with Dec 25 and Sep 26 on the end bars, are explained by the subtitle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline's 'September', 'May', 'July' match the labels Sep, May, Jul and Dec 25 and Sep 26 match the subtitle's dates."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Month labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Vertical bars only, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations and 'Dec 25' and 'Sep 26' matching the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue month labels on dark navy exceed 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title 'Cash fell to $52M by September on outflows in May and July' with a grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cash falls from 86 to 52, with the largest drops in May (-18) and July (-22), as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 12 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Cash fell to $52M' is at the start of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives group cash, period, net flow by month and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives Group, cash and net flow in $M, and the period December 2025 to September 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on navy are far above 4.5:1."
+      }
+    },
+    "neutral": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "Slate-grey base bar 'Dec 25' (86) and total bar 'Sep 26' (52) both start on the zero baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Every floating bar starts at the previous end level: Jan 86 to 74, Feb up to 82, Mar up to 97, down to 91, 73, up 77, down 55, 46, up to 52."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin grey lines run from each bar end to the next bar start."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Bars follow month order Jan to Sep."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "No subtotals appear, so not applicable."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Plus and minus signs plus rising and falling steps tell direction without colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are dark green, decreases red, and base and total are neutral slate grey."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "11 bars, within fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Bars are vertical, not horizontal."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "+8, +15, +4, +6 sit above their bars, and -12, -6, -18, -22, -9 sit below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Change labels sit outside the bars in the direction of the change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negatives use a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values have at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value labels outside the bars on white are very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month names under each bar and dates on the end bars are clear given the subtitle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'September', 'May' and 'July' in the headline match Sep, May, Jul, and Dec 25 and Sep 26 match the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Month labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Vertical bars only, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations plus 'Dec 25' and 'Sep 26', matching the subtitle's dates."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey month labels on white pass 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Cash fell to $52M by September on outflows in May and July' with a grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cash falls from 86 to 52, led by May (-18) and July (-22), as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 12 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key result 'Cash fell to $52M' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives group cash, period, net flow by month and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives Group, cash and net flow in $M, and the period December 2025 to September 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey subtitle on white pass 4.5:1."
+      }
+    },
+    "technical": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "Slate base bar 'Dec 25' (86) and total bar 'Sep 26' (52) both stand on the zero baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Each bar starts at the end level of the previous one, from 86 through 74, 82, 97, 91, 73, 77, 55, 46 to 52."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin grey lines connect each bar to the next along the whole chart."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Contributions are in month order, Jan to Sep."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "No subtotal bars are present."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Signed labels and step direction show increases and decreases without colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are deep teal-green, decreases red, and base and total bars neutral slate."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "11 bars, below fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Bars are vertical, so the horizontal-bar rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positives sit above bars (+15, +8, +4, +6) and negatives below (-12, -6, -18, -22, -9)."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Change labels are outside the bars in the direction of the change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negative values use a leading minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Numbers have at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy value labels outside the bars on pale background are well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month names under bars and dates on the end bars are explained by the subtitle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline's 'September', 'May', 'July' match Sep, May, Jul; Dec 25 and Sep 26 match the subtitle's dates."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Month labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Vertical bars only, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a geometric sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations and 'Dec 25' and 'Sep 26' matching the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate month labels on pale blue-white are above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Cash fell to $52M by September on outflows in May and July' with a slate subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cash falls from 86 to 52, with May (-18) and July (-22) the largest drops, as stated."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 12 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with 'Cash fell to $52M'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives group cash, period December 2025 to September 2026, net flow by month and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives Group, cash with net flow in $M, and the period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on pale background are well above 4.5:1."
+      }
+    }
+  }
+}

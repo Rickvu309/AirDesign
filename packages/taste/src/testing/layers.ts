@@ -11,6 +11,7 @@ export type Layer = {
   readonly fontSize?: number
   readonly chars?: string
   readonly lines?: number
+  readonly stroke?: number
 }
 export type TextLayer = Layer & { readonly fontSize: number; readonly chars: string; readonly lines: number }
 
@@ -33,7 +34,8 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
         fontSize === undefined || node.text === undefined || node.text === null
           ? {}
           : { fontSize, chars: doom.propOf(stored, "text")?.chars ?? "", lines: node.text.lines.length }
-      const layer = { id: node.id, name: doom.propOf(stored, "name") ?? "", parent, box, ...words }
+      const stroke = node.stroke === null ? {} : { stroke: node.stroke.weight }
+      const layer = { id: node.id, name: doom.propOf(stored, "name") ?? "", parent, box, ...words, ...stroke }
       return [layer, ...flat(node.children, box, node.id)]
     })
   return flat(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })

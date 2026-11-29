@@ -60,7 +60,7 @@ How a frame places its children: none, row, column, grid, plot or graph. Doom co
 _Avoid_: flow, auto layout (in code)
 
 **plot**:
-A layout that places each child by values on two scales, `x` and `y`, each a `band` of slots or a `linear` range. A child's `plot` gives a value, a span `[a, b]`, or `start` or `end` outside the data area, which shrinks to keep every child inside the frame. Doom knows plots, never charts.
+A layout that places each child by values on two scales, `x` and `y`, each a `band` of slots or a `linear` range. A child's `plot` gives a value, a span `[a, b]`, or `start` or `end` outside the data area, which shrinks to keep every child inside the frame. A span with `between: "marks"` runs from the edge of the mark in one slot to the edge of the mark in the other, not centre to centre. Doom knows plots, never charts.
 _Avoid_: chart layout, axes
 
 **graph**:

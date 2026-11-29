@@ -136,7 +136,7 @@ it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
     JSON.stringify({ ...piece({ radius: 4 }), parameters: { stepWidth: 420 } }),
   )
   write(
-    "packages/taste/files/charts/bar/SKILL.md",
+    "packages/taste/files/diagrams/sample/SKILL.md",
     "Bars at `chart.barMax`.\n\n```js\nconst v = variables({})\nconst w = 64\n```\n",
   )
   write("packages/agent/src/execute/SKILL.md", "Use `x: 120`.\n")

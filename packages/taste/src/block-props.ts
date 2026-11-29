@@ -89,6 +89,61 @@ export function rows(fallback: readonly Row[]): Property<readonly Row[]> {
   }
 }
 
+const filled = (value: unknown): value is string => text("").accepts(value) && value.trim() !== ""
+const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value)
+const between = (list: readonly unknown[], { min, max }: Count) => list.length >= min && list.length <= max
+const distinct = (list: readonly string[]) => new Set(list).size === list.length
+const counted = ({ min, max }: Count) => (min === max ? String(min) : `${String(min)} to ${String(max)}`)
+
+type Count = { readonly min: number; readonly max: number }
+
+export function row(fallback: readonly [name: string, value: number]): Property<readonly [string, number]> {
+  return {
+    type: "a [name, value] pair, value a number",
+    default: fallback,
+    accepts: (value): value is readonly [string, number] =>
+      Array.isArray(value) && value.length === 2 && filled(value[0]) && finite(value[1]),
+  }
+}
+
+export function names(fallback: readonly string[], count: Count): Property<readonly string[]> {
+  return {
+    type: `a list of ${counted(count)} different names`,
+    default: fallback,
+    accepts: (value): value is readonly string[] =>
+      Array.isArray(value) && between(value, count) && value.every(filled) && distinct(value),
+  }
+}
+
+export type Series = readonly [name: string, values: readonly (number | null)[]]
+
+export function series(fallback: readonly Series[], count: Count): Property<readonly Series[]> {
+  const isSeries = (value: unknown): value is Series =>
+    Array.isArray(value) &&
+    value.length === 2 &&
+    filled(value[0]) &&
+    Array.isArray(value[1]) &&
+    value[1].every((each) => each === null || finite(each))
+  return {
+    type: `a list of ${counted(count)} [name, values] series with different names, one value per period, null when there is no data`,
+    default: fallback,
+    accepts: (value): value is readonly Series[] =>
+      Array.isArray(value) && between(value, count) && value.every(isSeries) && distinct(value.map(([name]) => name)),
+  }
+}
+
+export type Point = readonly [x: number, y: number]
+
+export function points(): Property<readonly (Point | null)[]> {
+  const isPoint = (value: unknown): value is Point => Array.isArray(value) && value.length === 2 && value.every(finite)
+  return {
+    type: "a list of [x, y] points, each from 0 to 1 across and down the part's box, null for a gap",
+    default: [],
+    accepts: (value): value is readonly (Point | null)[] =>
+      Array.isArray(value) && value.every((each) => each === null || isPoint(each)),
+  }
+}
+
 export const emphases = ["default", "emphasised", "muted"] as const
 export type Emphasis = (typeof emphases)[number]
 export const emphasis = choice(emphases, "default")
@@ -121,7 +176,7 @@ export type Item<F extends string> = { readonly [K in F]: string }
 export function items<const F extends string>(
   fields: readonly F[],
   fallback: readonly Item<F>[],
-  count: { readonly min: number; readonly max: number },
+  count: Count,
 ): Property<readonly Item<F>[]> {
   const words = text("")
   const allowed: ReadonlySet<string> = new Set(fields)
@@ -131,9 +186,8 @@ export function items<const F extends string>(
     !Array.isArray(item) &&
     Object.keys(item).every((key) => allowed.has(key)) &&
     fields.every((key) => words.accepts((item as Record<string, unknown>)[key]))
-  const many = count.min === count.max ? String(count.min) : `${String(count.min)} to ${String(count.max)}`
   return {
-    type: `a list of ${many} items, each { ${fields.join(", ")} } in text`,
+    type: `a list of ${counted(count)} items, each { ${fields.join(", ")} } in text`,
     default: fallback,
     accepts: (value): value is readonly Item<F>[] =>
       Array.isArray(value) && value.length >= count.min && value.length <= count.max && value.every(isItem),

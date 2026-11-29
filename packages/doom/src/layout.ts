@@ -61,6 +61,7 @@ export type PlotPlace = {
   readonly y?: AxisPlace
   readonly align?: Align9
   readonly offset?: { readonly x?: Px; readonly y?: Px }
+  readonly between?: "centres" | "marks"
 }
 
 const readTrack: Reader<Track> = oneOf<Track>(
@@ -132,7 +133,13 @@ const readAxisPlace: Reader<AxisPlace> = oneOf<AxisPlace>(datum, pair(datum), li
 
 export const readPlotPlace: Reader<PlotPlace> = object(
   {},
-  { x: readAxisPlace, y: readAxisPlace, align: readAlign, offset: object({}, { x: px(), y: px() }) },
+  {
+    x: readAxisPlace,
+    y: readAxisPlace,
+    align: readAlign,
+    offset: object({}, { x: px(), y: px() }),
+    between: literal(["centres", "marks"]),
+  },
 )
 
 export const readGraphPlace: Reader<GraphPlace> = object(

@@ -23,6 +23,7 @@ type Along = {
   readonly shift: number
   readonly anchor: number
   readonly fills: boolean
+  readonly marks: boolean
 }
 type Reach = { readonly from: number; readonly to: number; readonly before: number; readonly after: number }
 type Area = { readonly start: number; readonly size: number }
@@ -87,9 +88,10 @@ function solveAxis(axis: Axis, alongs: readonly Along[], own: (index: number) =>
   return alongs.map((along, index) => {
     const kind = kinds[index]
     const span = reach(axis, along, kind === "mark" ? mark : kind === "room" ? roomOf(along) : owned[index]!)
+    const inset = along.marks && Array.isArray(along.at) ? mark / 2 : 0
     return {
-      at: axis.lead + area.start + span.from * area.size + span.before,
-      size: (span.to - span.from) * area.size + span.after - span.before,
+      at: axis.lead + area.start + span.from * area.size + span.before + inset,
+      size: Math.max(0, (span.to - span.from) * area.size + span.after - span.before - inset * 2),
     }
   })
 }
@@ -109,6 +111,7 @@ export function plotBoxes(
       shift: place.offset?.x ?? 0,
       anchor: anchorOf(place.align, 1),
       fills: fills.w,
+      marks: place.between === "marks",
     })),
     (index) => sizeOf(children[index]!.node, null, null).w,
   )
@@ -119,6 +122,7 @@ export function plotBoxes(
       shift: place.offset?.y ?? 0,
       anchor: anchorOf(place.align, 0),
       fills: fills.h,
+      marks: place.between === "marks",
     })),
     (index) => sizeOf(children[index]!.node, across[index]!.size, null).h,
   )

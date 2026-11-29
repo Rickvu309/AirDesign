@@ -1,0 +1,768 @@
+{
+  "block": "waterfall",
+  "definition": "sha256:fe6062379d9ac905c0320f7f0a0f0e345611aa6abe7ef1f06077370ae38f604e",
+  "checklist": "sha256:4fe7665a711c80f70c60854a74e98b5c6ce29120f37d803a4e1f0209518f5a06",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "The charcoal Dec 25 bar at 86 and Sep 26 bar at 52 both rise from the shared baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Jan starts at 86, Feb starts at the bottom of Jan, and the same shared-level progression continues to Sep 26."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin gray connectors link every step, including the top of Sep +6 to the top of the 52 total."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "The monthly changes run Jan through Sep between the Dec 25 opening and Sep 26 ending balances."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "Only the two charcoal endpoint balances reach the baseline, with monthly steps between them."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Jan −12 steps down and Feb +8 steps up, and both signs are printed."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Mar +15 is dark green, Jul −22 is red, and both balance bars are charcoal gray."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "Nine monthly contributions and two balance bars make eleven bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The 86 and 52 balances and the monthly changes are all vertical columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "86 and 52 sit above their columns, +15 sits above March, and −18 sits below May."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The +4 label appears above June's rise and the −22 label below July's fall."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Figures such as +8 and −12 label floating monthly columns in the waterfall."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Jan −12, Apr −6, May −18, Jul −22 and Aug −9 all use leading minus signs."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle uses $M and the printed values, including 86 and −22, take at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal labels such as 86, +15 and −22 sit outside the bars on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Months center under their respective bars, with Sep +6 followed by the grounded Sep 26 balance of 52."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title names May and July, and the corresponding decreases are labeled May and Jul on the axis."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Dec 25 through Sep 26 and the signed change labels all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The month labels use recognizable short forms such as Dec 25 and Sep 26."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The month names are beneath upright columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slate month ticks, including Dec 25 and Sep 26, use sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out December 2025 and September 2026, and the axis uses conventional month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate month labels have clear contrast against the white field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold headline above the plot states that cash fell to $52M."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cash falls from 86 to 52 and the largest negative steps are May −18 and July −22, as the title highlights."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline from Cash through July uses twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with Cash fell to $52M before naming the months responsible."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group cash, monthly net flows in $M and December 2025 to September 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a monthly cash-flow exhibit showing changes between two balances."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies Group cash, monthly net flow in $M and December 2025 to September 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The charcoal title and slate subtitle stand out on white."
+      }
+    },
+    "consulting": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "The dark gray 86 opening balance and 52 closing balance both stand on the baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "The top of the opening balance matches Jan's start, and each Jan–Sep step continues from the previous closing level."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Fine cool gray lines cross all gaps, including from the low end of May −18 to the start of Jun +4."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Dec 25 is followed by the nine calendar months Jan through Sep and then the Sep 26 closing balance."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "The only grounded dark gray bars are 86 and 52, with signed monthly flows floating between them."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Mar +15 steps upward and Apr −6 steps downward with explicit signs."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases like Feb +8 are deep green, decreases like May −18 are red, and endpoints are charcoal."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "The exhibit has 11 bars, including Jan–Sep and the two cash balances."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The cash bridge is drawn with upright columns from Dec 25 to Sep 26."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The positive values 86, +8, +15, +4, +6 and 52 sit above their columns, and negatives sit below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "−12 is below Jan's low edge and +8 is above Feb's high edge, matching the changes."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The values are attached to balance columns and monthly contribution columns."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every red step has a leading minus, including −6 in Apr and −9 in Aug."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales cash to $M, with figures like 52, +15 and −22 printed as whole millions."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy 86, 52 and signed value labels are set over white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The centered dates and values identify the Dec 25 opening and Sep 26 closing bars and each floating month."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The plotted May and Jul labels correspond to the headline's May and July outflows."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The gray month names and the navy amount labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Dec 25 and Sep 26 shorten the full subtitle dates while retaining the month and year."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The cash figures are charted as vertical columns with centered months below."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The axis labels from Dec 25 to Sep 26 are gray sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Dec 25 and Sep 26 match the expanded dates in the subtitle, and the intervening labels use standard month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Medium-dark gray labels such as Jan and Sep 26 are legible on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large navy Cash fell to $52M line clearly titles the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The chart ends at 52, with May −18 and July −22 the two largest outflows cited in the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline about the cash balance and May and July outflows contains twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The $52M September balance leads, followed by the May and July explanation."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The gray subtitle supplies Group cash, net flow by month in $M, and the December 2025 to September 2026 period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The upright bars depict a financial bridge between two monthly cash balances."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group cash is the stated subject, with monthly net cash flow in $M and both periods specified."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and gray subtitle contrast clearly with their white background."
+      }
+    },
+    "editorial": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "The warm gray 86 and 52 balance columns both extend down to the baseline on cream."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Feb starts at Jan's low edge, Mar starts at Feb's high edge, and the remaining flows continue from their prior levels."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Hairline warm gray connectors run between each step, including from the Mar peak to the start of Apr."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "The cream chart places Jan through Sep in calendar order between the opening Dec 25 and closing Sep 26."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "The warm gray end bars are the only baseline-anchored balances, and all intervening bars are signed flows."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "The printed April −6 accompanies a downward step and the printed June +4 accompanies an upward step."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "The upward steps are olive green, the downward steps crimson and the endpoint balances warm gray."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "The cream chart has nine monthly steps bracketed by two balances, for eleven bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eleven bars are vertical, including the 86 and 52 balance columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The 86 and 52 totals and all positive flows are above their bars, while −6 and the other negatives are below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Above Mar's olive bar is +15, and below May's crimson bar is −18."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The amounts annotate columns in the cream-backed waterfall."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All five outflows use a leading minus sign, from Jan −12 to Aug −9."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "With the subtitle's $M unit, the numeric labels are whole values of one or two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black values such as +15 and −22 appear in the cream space around the bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each month sits centered below a single bar and Jul lines up with the crimson −22 step."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's May and July are shown as May and the usual Jul abbreviation on the horizontal axis."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The month labels, endpoint balances and signed changes all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Dec 25 and Sep 26 give short but recognizable labels for the full dates in the subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The month labels sit below upright bars across the cream plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The brown-gray calendar labels have sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The full December 2025 and September 2026 dates are in the subtitle, and Jan through Sep use standard month forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray dates have clear contrast with the cream immediately behind them."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black Cash fell to $52M headline sits above the cream plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 52 close follows the two largest outflows, May −18 and Jul −22, highlighted in the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The cream-backed headline beginning Cash fell consists of twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first clause gives the fall to $52M by September before mentioning the drivers."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle describes group cash in $M and monthly net flows between December 2025 and September 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The cream exhibit charts the monthly changes to cash between two dates."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies Group cash, net flow by month in $M, and the opening and closing dates."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark brown-gray subtitle have clear contrast against cream."
+      }
+    },
+    "midnight": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "The light gray opening bar at 86 and closing bar at 52 both rest on the same baseline."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "The floating bars match prior closing heights throughout, including Aug's low end meeting the bottom of Sep +6."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin gray connectors bridge every gap on navy, including the link from the last green step to the gray 52 bar."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug and Sep follow Dec 25 in time order before the Sep 26 total."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "The pale gray 86 and 52 are the endpoint balances, with only signed monthly contributions between."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "The white −22 is placed at the downward July step and +6 at the upward September step."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases are mint green, decreases coral red, and the 86 and 52 balances light gray."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "The midnight waterfall has eleven bars, nine flows plus the two balance columns."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All bars, including the pale endpoint balances, are vertical."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The white 86, 52 and positive change values sit above their bars, and the negative values sit below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The +15 sits above the green Mar step and −22 sits below the coral Jul step."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "White numeric labels identify the bars in the navy cash waterfall."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The white −12, −6, −18, −22 and −9 labels all lead with a minus sign."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle uses $M and the values, including 86 and −22, stay within two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white totals and signed amounts are set in the dark navy space beyond the bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The pale Sep label centers below +6, while Sep 26 centers below the gray balance labeled 52."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's May and July connect to the May and Jul labels under the two largest coral bars."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both the pale month labels and the white values read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The short dates Dec 25 and Sep 26 retain the month and year on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The dates are centered beneath vertical bars across the navy plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The pale slate month ticks are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "December 2025 and September 2026 are written out in the subtitle, and the axis uses standard abbreviated dates."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light slate month labels contrast clearly with the dark navy beneath the baseline."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark exhibit has a bold white headline about the cash decline."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The white headline calls out the visibly lower 52 close and the largest coral drops in May and July."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold white cash headline contains twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cash fell to $52M by September opens the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle identifies Group cash, monthly net flow in $M and December 2025 through September 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The navy chart is a statistical cash bridge across consecutive months."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group cash, net flow by month, $M and the two endpoint dates all appear in the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline text and light slate subtitle text contrast with the navy background."
+      }
+    },
+    "neutral": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "Slate gray 86 and 52 columns stand on the baseline beneath Dec 25 and Sep 26."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "May starts at the April low, June starts at the May low, and each other step likewise starts at the preceding close."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Fine gray lines connect all successive bars, including July's lower edge to August's upper edge."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "The chart runs from the December 2025 balance through the Jan–Sep flows to the September 2026 balance."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "Only the two slate gray balances are grounded, with nine floating signed flows in between."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "February +8 rises, while January −12 and July −22 descend, with their signs clearly printed."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Positive steps are dark teal green, negative steps red and the balance columns slate gray."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "There are eleven bars on the white chart, the nine Jan–Sep changes and two balances."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The opening and closing balances and all monthly changes use vertical columns."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The 86 and 52 labels and positive changes appear above the upper edges, while negative changes are labeled below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "June +4 is above its upward step and July −22 is below its downward step."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Labels such as 86, +8 and −22 annotate bars in a cash waterfall."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Each outflow has a leading minus, including the consecutive Jul −22 and Aug −9."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "$M appears in the subtitle and the plotted figures use one or two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black amounts, including −18 and +6, are printed on white outside the bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The final labels distinguish the floating Sep +6 step from the grounded Sep 26 balance of 52."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The May and Jul ticks refer to the same May and July called out in the heading."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The dark gray month ticks and the near-black signed amounts are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Month-year endpoints fit as Dec 25 and Sep 26, and intermediate names fit as standard short months."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The tick labels center below vertical columns on the white plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The gray month labels from Dec 25 to Sep 26 use sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The endpoints are expanded in the subtitle and the month ticks use conventional abbreviations such as Feb and Aug."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray calendar text stands out against the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black headline above the plot describes the September cash balance."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The ending bar reads 52 and the largest red contributions are −18 for May and −22 for July, matching the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The near-black headline from Cash to July has twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline gives the cash fall and $52M endpoint before discussing the outflows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The gray subtitle names group cash, the monthly net flow in $M and the December 2025 to September 2026 window."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The white exhibit shows cash balances and their monthly changes."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle provides the Group scope, cash and monthly net flow in $M, and the start and end dates."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark gray subtitle both have clear contrast against white."
+      }
+    },
+    "technical": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "The slate 86 Dec 25 and 52 Sep 26 bars both start at the baseline on the pale chart."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "The April −6 step starts level with March's peak, and the bars continue at matching levels through the last flow."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin slate lines link each finish to its successor, including Jun's upper edge to Jul's upper edge."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "The sequence progresses from Dec 25 through Jan to Sep and finishes at the Sep 26 balance."
+      },
+      "wf-subtotals": {
+        "answer": "yes",
+        "evidence": "The two slate endpoint columns are the only baseline-anchored balances."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "The larger March bar rises and reads +15, while July drops and reads −22."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Increases such as +15 are dark teal green, outflows such as −22 are red, and both endpoints are slate gray."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "Nine separate monthly flows and two cash balances give eleven bars."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The pale blue-gray chart uses vertical bars throughout."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The endpoint totals and positive flows are labeled above, and the five outflows are labeled below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The navy +6 sits above September's upward step and −9 sits below August's downward step."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The numbers annotate columns, from the opening 86 column through the ending 52 column."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All outflows have a leading minus, visible on −12, −6, −18, −22 and −9."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The exhibit uses $M and figures are whole numbers with at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy values sit on pale blue-gray, including both bold balances and the separate signed labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each date is centered under its bar, with Jul below −22 and Sep 26 below the gray 52 balance."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The May and Jul labels preserve the month names called out as May and July in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The slate dates and navy values read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "December 2025 and September 2026 are shortened to clear Dec 25 and Sep 26 axis labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The dates sit under a series of upright waterfall columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The blue-gray month labels use sans-serif forms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the full December and September endpoint dates, and the axis uses familiar month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate month labels contrast clearly with the pale blue-gray field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy Cash fell to $52M headline sits above the waterfall."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The last column reads 52 and the deepest drops are May −18 and July −22, supporting the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The navy headline from Cash through July comprises twelve words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cash fell to $52M by September appears before the two months cited as drivers."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies Group cash, net flow by month, $M and December 2025 to September 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The light blue-gray exhibit shows monthly financial data between two balance dates."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group cash is specified with net flow by month in $M and the December 2025–September 2026 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline and dark slate subtitle contrast with the pale blue-gray background."
+      }
+    }
+  }
+}

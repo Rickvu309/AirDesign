@@ -23,4 +23,4 @@ Use `copy({ from: "kit/<piece>", parent, box? })` to place editable layers. Size
 
 ## Recipes
 
-Read `charts/line` for several periods or series and `diagrams/architecture` for connected systems.
+Read `diagrams/architecture` for connected systems.

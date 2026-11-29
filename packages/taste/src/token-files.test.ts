@@ -37,11 +37,7 @@ describe("design token files", () => {
       { config: defineConfig({ lint: { rules: { "core/consistent-naming": "off" } } }, { cwd: new URL("file:///") }) },
     )
     const { layer } = tokenLayerOf(tokensOf(theme, size))
-    expect(Object.keys(tokens).sort()).toEqual(
-      Object.keys(layer)
-        .filter((name) => name !== "chart.niceSteps")
-        .sort(),
-    )
+    expect(Object.keys(tokens).sort()).toEqual(Object.keys(layer).sort())
     const rule = namedColor(variablesOf(theme, size)["color.rule"] as string)!
     expect(tokens["color.rule"]!.$value).toMatchObject({ hex: theme.colors[rule.var] })
   })

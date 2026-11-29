@@ -204,6 +204,20 @@ describe("writers keep a binding only where the value is the variable's", () => 
     expect(boundOf(rebuilt, root)).toEqual(boundOf(doom, root))
   })
 
+  it("binds a field the new properties add beside a field the layer already binds", () => {
+    const doom = build(agentDeck(), { op: "paste", piece: piece("Revenue"), parent: ids.slide })
+    const root = lastChild(doom, ids.slide).id
+    const next = piece("Net revenue")
+    const muted = {
+      ...next,
+      props: { ...next.props, opacity: 0.4, bound: { ...next.props.bound, opacity: "opacity.400" } },
+    }
+    const rebuild: Intent = { op: "rebuild", target: root, base: piece("Revenue"), next: muted }
+    const rebuilt = landed(doom, compiled(doom, rebuild, minter("r"))).after
+    expect(propOf(rebuilt.nodes.get(root), "opacity")).toBe(0.4)
+    expect(boundOf(rebuilt, root)).toEqual({ ...boundOf(doom, root), opacity: "opacity.400" })
+  })
+
   it("keeps a hand-set fill opacity unbound through a rebuild", () => {
     const doom = build(agentDeck(), { op: "paste", piece: piece("Revenue"), parent: ids.slide })
     const root = lastChild(doom, ids.slide).id

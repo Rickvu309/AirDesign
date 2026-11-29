@@ -6,7 +6,7 @@ Aira and connected agents read AirDesign’s design guides and build slides from
 
 - `guides` call `airdesign_read_skill` to list guides, or pass `{ name }` to read one. `airdesign_get_style` reads a style guide and its parameters (`packages/agent/src/skill-tools.ts`).
 - `kit` read `kit`, then copy a piece with `copy({ from: "kit/title-block", parent: slide, box: { x: 120, y: 80 } })` in `airdesign_execute`. The copy has its own editable layers (`packages/agent/src/kit-paste.ts` and `packages/taste/files/kit/SKILL.md`).
-- `recipes` read a guide such as `charts/line`, `charts/waterfall` or `diagrams/architecture`. Replace its sample data and run the adapted script in one `airdesign_execute` call. It draws editable Doom layers.
+- `recipes` read a guide such as `diagrams/architecture`. Replace its sample data and run the adapted script in one `airdesign_execute` call. It draws editable Doom layers.
 - `style` `variables({ style, variant })` applies a style and an optional variant to the deck.
 
 ## How to get to it (user POV)

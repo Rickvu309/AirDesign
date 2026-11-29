@@ -346,6 +346,22 @@ describe("a plot of a waterfall", () => {
     expect(at("zero").y).toBeCloseTo(base)
   })
 
+  it("runs a step line between the bars' facing edges when it is placed between the marks", () => {
+    const at = solved(
+      chart(plot(band(8, 0.6, 120), linear(0, 514)), [
+        ...steps
+          .slice(1)
+          .map((_, i) => block(`step ${i + 1}`, 1, 2, { plot: { x: [i, i + 1], y: steps[i]![2], between: "marks" } })),
+        ...steps.map(([, from, to], i) => mark(`bar ${i}`, { x: i, y: [from, to] })),
+      ]),
+    )
+    for (let i = 1; i < steps.length; i += 1) {
+      expect(at(`step ${i}`).x).toBeCloseTo(right(at(`bar ${i - 1}`)))
+      expect(right(at(`step ${i}`))).toBeCloseTo(at(`bar ${i}`).x)
+    }
+    near(at("bar 0"), { x: 25, w: 75 })
+  })
+
   it("joins each bar to the next with a step line at the running total, reaching both bars", () => {
     const { at, yOf } = drawn()
     for (let i = 1; i < steps.length; i += 1) {
@@ -386,11 +402,13 @@ describe("a plot's places", () => {
     expect(refused({ mode: "plot", x: band(0, 0.5), y: band(3, 0.5), padding: padding(0) })).toBe(true)
     expect(refused({ mode: "plot", x: linear(-3, 9), y: band(3, 0.5, 40), padding: padding(0) })).toBe(false)
     expect(props.plot.read({ x: "middle" })).toEqual({ refused: "shape" })
-    expect(props.plot.read({ x: [0, 4], y: "end", align: "top-left", offset: { y: -4 } })).toEqual({
+    expect(props.plot.read({ x: [0, 4], y: "end", align: "top-left", offset: { y: -4 }, between: "marks" })).toEqual({
       x: [0, 4],
       y: "end",
       align: "top-left",
       offset: { y: -4 },
+      between: "marks",
     })
+    expect(props.plot.read({ x: [0, 4], between: "edges" })).toEqual({ refused: "shape" })
   })
 })

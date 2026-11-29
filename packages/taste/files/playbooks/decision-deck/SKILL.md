@@ -17,8 +17,8 @@ Options, chosen by what the slide must prove. Copy them from `kit`; each recipe 
 - The thesis as a product of its drivers, each with its state and its implication: the `driver-equation` block from the kit skill.
 - A recommendation that holds only under conditions: the `two-by-two` block from the kit skill, quadrants named by the action each implies.
 - Options side by side: the `comparison` block from the kit skill for two or three, the `table` block with the recommended row as its `focus` for more attributes.
-- Money from a start to an end: `charts/waterfall`. Ranked items: the `bar` block from the kit skill. Periods: the `column` block from the kit skill or `charts/stacked-column`.
-- Proof that an action caused a result: `charts/line`, the treated group in the accent against a matched control in gray, the start marked.
+- Money from a start to an end: the `waterfall` block from the kit skill. Ranked items: the `bar` block from the kit skill. Periods: the `column` or `stacked-column` block from the kit skill.
+- Proof that an action caused a result: the `line` block from the kit skill, the treated group in the accent against a matched control in gray, the start marked.
 - The open questions behind the recommendation, each with its hypothesis, the analysis that tests it and its owner: the `plan-table` block with the columns Question, Hypothesis, Analysis, Source and Owner.
 - Headline figures: the `kpi` block from the kit skill. Takeaways tied to one exhibit: `kit/numbered-callout`. Sources: `kit/source-line`.
 

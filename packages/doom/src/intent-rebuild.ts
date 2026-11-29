@@ -100,7 +100,9 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
       const value = { id: ids.get(slot.id)!, at: slot.at }
       if (!sameValue(parentOf(each.current), value)) writes.push({ node: id, prop: "parent", value })
     }
-    const props = new Set([...Object.keys(each.current ?? {}), ...Object.keys(each.next)])
+    const props = [...new Set([...Object.keys(each.current ?? {}), ...Object.keys(each.next)])].toSorted(
+      (a, b) => Number(a === "bound") - Number(b === "bound"),
+    )
     for (const prop of props) {
       if (unmerged.has(prop)) continue
       const value = mergedValue(prop as PropName, each, root, ids)

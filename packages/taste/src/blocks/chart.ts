@@ -26,11 +26,18 @@ export function valueScale(rows: readonly Row[]) {
 const minus = "−"
 const places = (value: number) => String(Math.abs(value)).split(".")[1]?.length ?? 0
 
+export const digitsOf = (values: readonly (number | null)[]) =>
+  Math.max(0, ...values.map((value) => (value === null ? 0 : places(value))))
+
+export const shown = (value: number, digits: number, suffix: string) =>
+  `${value < 0 ? minus : ""}${Math.abs(value).toFixed(digits)}${suffix}`
+
+export const signed = (value: number, digits: number, suffix: string) =>
+  `${value < 0 ? "" : "+"}${shown(value, digits, suffix)}`
+
 export function printed(rows: readonly Row[], suffix: string): readonly string[] {
-  const digits = Math.max(0, ...rows.map(([, value]) => (value === null ? 0 : places(value))))
-  return rows.map(([, value]) =>
-    value === null ? "No data" : `${value < 0 ? minus : ""}${Math.abs(value).toFixed(digits)}${suffix}`,
-  )
+  const digits = digitsOf(rows.map(([, value]) => value))
+  return rows.map(([, value]) => (value === null ? "No data" : shown(value, digits, suffix)))
 }
 
 export function lit(block: string, rows: readonly Row[], focus: string) {

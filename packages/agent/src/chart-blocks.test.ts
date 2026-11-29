@@ -45,6 +45,7 @@ async function placed(style: string, block: string, props: object) {
     plot: boxes.get(plot.id)!,
     at: (name: string): Box => boxes.get(layer(name).id)!,
     chars: (name: string) => doom.propOf(layer(name), "text")?.chars,
+    opacity: (name: string) => doom.propOf(layer(name), "opacity"),
     lit: (name: string) =>
       doom.propOf(layer(name), "fills")?.[0]?.kind === "solid" && doom.propOf(layer(name), "opacity") === undefined,
   }
@@ -195,6 +196,229 @@ describe("an agent places a column chart block", () => {
           expect(bottom(chart.at(`Value ${at}`))).toBeCloseTo(chart.at(`Column ${at}`).y)
           expect(chart.lit(`Column ${at}`), name).toBe(name === data.focus)
         })
+      })
+})
+
+type Series = readonly (readonly [string, readonly (number | null)[]])[]
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+const lines: Readonly<
+  Record<
+    string,
+    { readonly periods: readonly string[]; readonly series: Series; readonly focus: string; readonly marker: string }
+  >
+> = {
+  sample: {
+    periods: ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"],
+    series: [
+      ["Pilot stores", [3.1, 3.0, 3.2, 3.9, 4.2, 4.3, 4.4, 4.5]],
+      ["Control stores", [3.0, 3.1, 3.1, 3.2, 3.3, 3.2, 3.3, 3.3]],
+    ],
+    focus: "Pilot stores",
+    marker: "W4",
+  },
+  "10 weeks": {
+    periods: ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10"],
+    series: [
+      ["Test stores", [4.1, 4.0, 4.2, 4.1, 5.6, 6.0, 6.2, 6.1, 6.4, 6.5]],
+      ["Control stores", [4.0, 4.1, 4.1, 4.0, 4.2, 4.1, 4.3, 4.2, 4.2, 4.3]],
+    ],
+    focus: "Test stores",
+    marker: "W5",
+  },
+  "long labels": {
+    periods: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"],
+    series: [
+      ["Stores in the pilot region", [2.1, 2.0, 2.2, 3.4, 3.9, 4.1, 4.4, 4.6]],
+      ["Matched control stores", [2.0, 2.1, 2.1, 2.2, 2.1, 2.3, 2.2, 2.4]],
+      ["All other stores nationwide", [1.0, 1.1, 1.1, 1.2, 1.1, 1.2, 1.2, 1.3]],
+    ],
+    focus: "Stores in the pilot region",
+    marker: "Apr",
+  },
+  "36 months with a gap": {
+    periods: Array.from({ length: 36 }, (_, i) => `${months[i % 12]!} ${String(24 + Math.floor(i / 12))}`),
+    series: [["Orders", Array.from({ length: 36 }, (_, i) => (i === 20 ? null : 40 + i * 2 + (i % 4)))]],
+    focus: "",
+    marker: "",
+  },
+}
+
+describe("an agent places a line chart block", () => {
+  for (const [variant, data] of Object.entries(lines))
+    for (const { id } of styles)
+      it(`${variant}, ${id}: no problems, every line named at its end level with its last value`, async () => {
+        const chart = await placed(id, "line", data)
+        expect(chart.problems).toEqual([])
+        const area = chart.at("Series 1")
+        data.series.forEach(([name], s) => {
+          const at = String(s + 1)
+          expect(chart.at(`Series ${at}`)).toEqual(area)
+          expect(chart.chars(`Label ${at}`)).toContain(name)
+          expect(chart.at(`Label ${at}`).x).toBeCloseTo(right(area))
+          expect(chart.opacity(`Series ${at}`), name).toBe(data.focus === "" || name === data.focus ? undefined : 0.4)
+        })
+        expect(chart.chars("Period 1")).toBe(data.periods[0])
+        expect(chart.chars(`Period ${String(data.periods.length)}`)).toBe(data.periods.at(-1))
+      })
+})
+
+const stacks: Readonly<
+  Record<string, { readonly periods: readonly string[]; readonly parts: Series; readonly focus: string }>
+> = {
+  sample: {
+    periods: ["2022", "2023", "2024", "2025", "2026E"],
+    parts: [
+      ["Cloud", [12, 21, 33, 46, 60]],
+      ["Licences", [41, 39, 36, 32, 29]],
+      ["Services", [18, 19, 20, 21, 22]],
+      ["Support", [9, 10, 10, 11, 11]],
+    ],
+    focus: "Cloud",
+  },
+  "3 periods": {
+    periods: ["2024", "2025", "2026E"],
+    parts: [
+      ["Retail", [120, 131, 140]],
+      ["Online", [40, 66, 95]],
+      ["Wholesale", [80, 74, 70]],
+    ],
+    focus: "Online",
+  },
+  "10 periods, five parts": {
+    periods: ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026E"],
+    parts: [
+      ["Cloud", [4, 7, 11, 16, 22, 29, 37, 46, 56, 67]],
+      ["Licences", [40, 41, 41, 40, 38, 36, 33, 30, 27, 24]],
+      ["Services", [12, 13, 14, 15, 16, 17, 18, 19, 20, 21]],
+      ["Support", [8, 8, 9, 9, 9, 10, 10, 11, 11, 11]],
+      ["Other", [20, 18, 16, 14, 12, 10, 9, 8, 7, 6]],
+    ],
+    focus: "Cloud",
+  },
+  "long labels": {
+    periods: ["2023", "2024", "2025", "2026E"],
+    parts: [
+      ["Managed cloud services", [30, 42, 55, 70]],
+      ["On-premise licences", [60, 54, 47, 40]],
+      ["Professional services", [25, 26, 27, 28]],
+    ],
+    focus: "Managed cloud services",
+  },
+}
+
+describe("an agent places a stacked column chart block", () => {
+  for (const [variant, data] of Object.entries(stacks))
+    for (const { id } of styles)
+      it(`${variant}, ${id}: no problems, the focus on the zero line, each stack as tall as its total`, async () => {
+        const chart = await placed(id, "stacked-column", data)
+        expect(chart.problems).toEqual([])
+        const zero = chart.at("Zero line")
+        const stack = data.parts.toSorted(([a], [b]) => Number(b === data.focus) - Number(a === data.focus))
+        const scale = chart.at("Segment 1.1").h / stack[0]![1][0]!
+        data.periods.forEach((period, i) => {
+          const at = String(i + 1)
+          const total = stack.reduce((sum, [, values]) => sum + values[i]!, 0)
+          expect(chart.chars(`Name ${at}`)).toBe(period)
+          expect(chart.chars(`Total ${at}`)).toBe(String(total))
+          expect(bottom(chart.at(`Segment ${at}.1`))).toBeCloseTo(zero.y)
+          expect(zero.y - chart.at(`Segment ${at}.${String(stack.length)}`).y).toBeCloseTo(total * scale)
+          expect(chart.lit(`Segment ${at}.1`)).toBe(true)
+        })
+        stack.forEach(([name], k) => expect(chart.chars(`Part ${String(k + 1)}`)).toBe(name))
+      })
+})
+
+const walks: Readonly<
+  Record<
+    string,
+    {
+      readonly start: readonly [string, number]
+      readonly steps: readonly (readonly [string, number])[]
+      readonly end: string
+    }
+  >
+> = {
+  sample: {
+    start: ["Dec 25", 86],
+    steps: [
+      ["Jan", -12],
+      ["Feb", 8],
+      ["Mar", 15],
+      ["Apr", -6],
+      ["May", -18],
+      ["Jun", 4],
+      ["Jul", -22],
+      ["Aug", -9],
+      ["Sep", 6],
+    ],
+    end: "Sep 26",
+  },
+  "3 steps": {
+    start: ["FY25", 200],
+    steps: [
+      ["Price", 30],
+      ["Costs", -45],
+      ["Volume", 12],
+    ],
+    end: "FY26",
+  },
+  "10 steps": {
+    start: ["FY25", 412],
+    steps: [
+      ["Volume", 64],
+      ["Price", 38],
+      ["Mix", -12],
+      ["Inputs", -71],
+      ["Labour", -24],
+      ["Freight", 9],
+      ["Savings", 45],
+      ["FX", -9],
+      ["Other", 6],
+      ["Tax", -18],
+    ],
+    end: "FY26",
+  },
+  "long labels": {
+    start: ["Operating profit FY25", 412],
+    steps: [
+      ["Higher volume in retail", 64],
+      ["Raw material inflation", -71],
+      ["Productivity programme", 45],
+    ],
+    end: "Operating profit FY26",
+  },
+  "below zero": {
+    start: ["FY25", 40],
+    steps: [
+      ["Write-down", -90],
+      ["Recovery", 25],
+    ],
+    end: "FY26",
+  },
+}
+
+describe("an agent places a waterfall chart block", () => {
+  for (const [variant, data] of Object.entries(walks))
+    for (const { id } of styles)
+      it(`${variant}, ${id}: no problems, each step floating at the running total, the end its sum`, async () => {
+        const chart = await placed(id, "waterfall", data)
+        expect(chart.problems).toEqual([])
+        const zero = chart.at("Zero line").y
+        const scale = chart.at("Bar 1").h / Math.abs(data.start[1])
+        let level = data.start[1]
+        data.steps.forEach(([name, value], i) => {
+          const at = String(i + 2)
+          const bar = chart.at(`Bar ${at}`)
+          expect(chart.chars(`Name ${at}`)).toBe(name)
+          expect(bar.h).toBeCloseTo(Math.abs(value) * scale)
+          expect(Math.max(zero - bar.y, zero - bottom(bar))).toBeCloseTo(Math.max(level, level + value) * scale)
+          level += value
+        })
+        const end = String(data.steps.length + 2)
+        expect(chart.chars(`Value ${end}`)).toBe(String(level).replace("-", "−"))
+        expect(chart.at(`Bar ${end}`).h).toBeCloseTo(Math.abs(level) * scale)
       })
 })
 

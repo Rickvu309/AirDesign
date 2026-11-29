@@ -83,6 +83,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "body.h",
       "bar.w",
       "barNames.w",
+      "stack.w",
       "kpi.w",
       "statement.w",
       "matrix.w",
@@ -95,20 +96,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
   strokeStyle: each("line", ["solid", "dashed", "dotted"]),
   shadow: each("shadow", ["soft", "lifted", "glow"]),
   opacity: each("opacity", [100, 200, 300, 400]),
-  chart: each("chart", [
-    "barShare",
-    "tickTarget",
-    "nameShare",
-    "endLabelShare",
-    "partLabelShare",
-    "barMax",
-    "columnMax",
-    "stackMax",
-    "gridOpacity",
-    "axisOpacity",
-    "labelGap",
-    "niceSteps",
-  ]),
+  chart: each("chart", ["barShare", "barMax", "columnMax", "stackShare", "stackMax"]),
   blur: each("blur", ["soft", "strong"]),
   part: partSettings,
 }
@@ -127,9 +115,9 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("variables", () => {
-  it("lists 167 names in 17 categories and each part's settings in the part category", () => {
+  it("lists 161 names in 17 categories and each part's settings in the part category", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(167 + partSettings.length)
+    expect(Object.values(namesByCategory).flat()).toHaveLength(161 + partSettings.length)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {
