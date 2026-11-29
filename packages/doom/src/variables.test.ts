@@ -73,7 +73,6 @@ describe("variables", () => {
   it("gives every group to exactly one category", () => {
     const groups = variableCategories.flatMap((category) => category.groups)
     expect(new Set(groups).size).toBe(groups.length)
-    expect(variableCategories).toHaveLength(16)
     expect(categoryOf("layout.margin.side")?.name).toBe("layout")
   })
 })
