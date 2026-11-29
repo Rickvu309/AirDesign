@@ -69,6 +69,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   }
   pair(target, base.root, next.root)
   const writes = draft.writes
+  const seen = draft.reading.read ?? draft.doom
   for (const each of pairs) {
     const id = ids.get(each.next.id)!
     const root = each.current === target
@@ -82,7 +83,11 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     for (const prop of props) {
       if (unmerged.has(prop)) continue
       const value = mergedValue(prop as PropName, each, root, ids)
-      if (!sameValue(propOf(each.current, prop as PropName), value)) put(draft, id, { [prop]: value ?? null })
+      if (sameValue(propOf(each.current, prop as PropName), value)) continue
+      if (prop === "origin") {
+        const base = seen.revs.get(id)?.get(prop)
+        writes.push({ node: id, prop, value: value ?? null, ...(base === undefined ? {} : { base }) })
+      } else put(draft, id, { [prop]: value ?? null })
     }
   }
   for (const node of dropped) writes.push({ node: node.id, prop: "parent", value: null })

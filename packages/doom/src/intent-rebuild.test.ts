@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { applyEdit } from "./apply-edit.js"
 import { compileIntent } from "./intent-compile.js"
 import type { Intent } from "./intent-read.js"
 import { agentDeck, build, compiled, lastChild, minter } from "./testing/agent-fixtures.js"
@@ -9,7 +10,7 @@ import { starts } from "./testing/start-rules.js"
 import { childrenOf, propOf } from "./doom-walk.js"
 import type { TreeNode } from "./doom-tree.js"
 import type { Doom, Write } from "./doom.js"
-import type { NodeId } from "./ids.js"
+import { type NodeId, rev } from "./ids.js"
 import { land } from "./land.js"
 import { isRefusal } from "./refusal.js"
 import { ids, person } from "./sample-deck.js"
@@ -156,6 +157,19 @@ describe("rebuild redraws a placed block from its definition", () => {
     expect(line).toMatchObject({
       start: { node: layer(redrawn, root, "Figures", "Value") },
       end: { node: layer(redrawn, root, "Figures", "Label") },
+    })
+  })
+
+  it("refuses a rebuild that lands after a structural edit detached the block", () => {
+    const { doom, root } = placed(first)
+    const queued = landed(doom, compiled(doom, rebuild(root, first, second), minter("r"))).edit
+    const name = layer(doom, root, "Figures", "Label")
+    const detached = edited(doom, [{ node: name, prop: "name", value: "Metric" }])
+    expect(propOf(detached.nodes.get(root), "origin")).toBeUndefined()
+    expect(applyEdit(detached, { ...queued, rev: rev(detached.rev + 1) })).toMatchObject({
+      refused: "stale",
+      node: root,
+      prop: "origin",
     })
   })
 
