@@ -1,6 +1,8 @@
 import { type TreeNode, type Variables, bindable, misbinding } from "@airdesign/doom"
 
 import { filesDir, fs, nodePath } from "./package-files.js"
+import { style } from "./styles.js"
+import { formats, variablesOf } from "./variables.js"
 
 const piecesDir = () => nodePath().join(filesDir(), "kit")
 const pieceName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -14,9 +16,7 @@ export type Piece = {
   readonly tree: TreeNode
 }
 
-type PieceFile = Readonly<Record<string, unknown>> & {
-  readonly props?: { readonly box?: Size }
-}
+type PieceFile = Readonly<Record<string, unknown>>
 
 function fileOf(name: string): PieceFile | undefined {
   if (!pieceName.test(name)) return undefined
@@ -25,8 +25,9 @@ function fileOf(name: string): PieceFile | undefined {
   return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as PieceFile) : undefined
 }
 
-function sizeOf(file: PieceFile): Size {
-  return { w: file.props?.box?.w ?? 0, h: file.props?.box?.h ?? 0 }
+function sizeOf(tree: TreeNode): Size {
+  const box = (tree.props as { readonly box?: Size } | undefined)?.box
+  return { w: box?.w ?? 0, h: box?.h ?? 0 }
 }
 
 export function bindingProblem(name: string, field: readonly string[]): string | undefined {
@@ -76,7 +77,8 @@ export function pieceFromFile(name: string, file: PieceFile, variables: Variable
     if (value === undefined) throw new Error(`kit/${name} names ${key}, which is not defined`)
     return value
   }
-  return { name, size: sizeOf(file), tree: resolveAliases(file, [], named) as TreeNode }
+  const tree = resolveAliases(file, [], named) as TreeNode
+  return { name, size: sizeOf(tree), tree }
 }
 
 export function piece(name: string, variables: Variables): Piece | undefined {
@@ -85,13 +87,14 @@ export function piece(name: string, variables: Variables): Piece | undefined {
 }
 
 export function pieces(): readonly Pick<Piece, "name" | "size">[] {
+  const shown = variablesOf(style("neutral")!.theme, formats[0]!.size)
   return fs()
     .readdirSync(piecesDir())
     .filter((file) => file.endsWith(".json"))
     .map((file) => file.slice(0, -5))
     .sort()
     .flatMap((name) => {
-      const file = fileOf(name)
-      return file === undefined ? [] : [{ name, size: sizeOf(file) }]
+      const found = piece(name, shown)
+      return found === undefined ? [] : [{ name, size: found.size }]
     })
 }

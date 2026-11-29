@@ -5,7 +5,7 @@
     "box": {
       "x": 0,
       "y": 0,
-      "w": 1440,
+      "w": "{layout.region.statement.w}",
       "h": 368,
       "rotation": 0,
       "flipH": false,

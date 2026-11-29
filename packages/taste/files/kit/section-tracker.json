@@ -5,7 +5,7 @@
     "box": {
       "x": 0,
       "y": 0,
-      "w": 480,
+      "w": "{layout.region.tracker.w}",
       "h": 41,
       "rotation": 0,
       "flipH": false,
