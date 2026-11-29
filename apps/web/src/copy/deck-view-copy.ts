@@ -1,6 +1,6 @@
 import { shortcutCopy } from "./shortcut-copy.ts"
 
-const { ArrowLeft, ArrowRight, Home, End, Escape } = shortcutCopy.keyNames
+const { ArrowLeft, ArrowRight, Home, End, Escape, Enter } = shortcutCopy.keyNames
 
 export const deckViewCopy = {
   openInAirDesign: "Open in AirDesign",
@@ -11,15 +11,18 @@ export const deckViewCopy = {
   nextSlide: "Next slide",
   counter: (at: number, count: number) => `${String(at)} / ${String(count)}`,
   fullscreen: "Fullscreen",
-  exitFullscreen: "Exit fullscreen",
+  look: "View",
+  zoomLevel: (percent: number) => `${String(percent)}%`,
   selectedLayer: "Selected layer",
-  layersSelected: (count: number) => (count === 1 ? "1 layer selected" : `${String(count)} layers selected`),
-  clear: "Clear",
+  selectedLayerNamed: (name: string) => `Selected layer ${name}`,
+  layersSelected: (count: number) => (count === 1 ? "1 layer" : `${String(count)} layers`),
+  sharedWithChat: " · shared with the chat",
   clearSelection: "Clear selection",
   keys: {
     previous: ArrowLeft,
     next: ArrowRight,
     slide: [ArrowLeft, ArrowRight, Home, End].join(" "),
     clear: Escape,
+    open: Enter,
   },
 } as const

@@ -2,7 +2,9 @@ import { createRequire } from "node:module"
 import { expect } from "@playwright/test"
 import { hostLook } from "./chat-host.mjs"
 
-const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")
+const load = createRequire(import.meta.url)
+const { deckViewCopy } = load("../../../../apps/web/src/copy/deck-view-copy.ts")
+const { zoomCopy } = load("../../../../apps/web/src/copy/product-copy.ts")
 
 export async function pickBar(painted, bar) {
   const scale = (await painted.boundingBox()).width / 1920
@@ -11,7 +13,10 @@ export async function pickBar(painted, bar) {
 
 async function slidePixels(page, painted) {
   const box = await painted.boundingBox()
-  return page.screenshot({ clip: { x: box.x + 2, y: box.y + 2, width: box.width - 4, height: box.height - 4 } })
+  const inset = 16
+  return page.screenshot({
+    clip: { x: box.x + inset, y: box.y + inset, width: box.width - inset * 2, height: box.height - inset * 2 },
+  })
 }
 
 async function chromeContrast(header) {
@@ -65,6 +70,33 @@ async function trackSlidePaint(button, next) {
   }, next)
 }
 
+export async function islandFits(view) {
+  const fit = await view.locator("[data-deck-view-island]").evaluate((island) => {
+    const layer = island.querySelector("[data-island-layer]:not([data-leaving])")
+    const style = getComputedStyle(layer)
+    const box = island.getBoundingClientRect()
+    return {
+      island: [box.width, box.height],
+      layer: [Number.parseFloat(style.width), Number.parseFloat(style.height)],
+      overflow: layer.firstElementChild.scrollWidth - layer.firstElementChild.clientWidth,
+      room: island.parentElement.clientWidth,
+    }
+  })
+  expect(Math.abs(fit.island[0] - fit.layer[0]), JSON.stringify(fit)).toBeLessThan(0.02)
+  expect(Math.abs(fit.island[1] - fit.layer[1]), JSON.stringify(fit)).toBeLessThan(0.02)
+  expect(fit.overflow, JSON.stringify(fit)).toBe(0)
+  expect(fit.island[0], JSON.stringify(fit)).toBeLessThanOrEqual(fit.room - 24 + 0.02)
+  return fit
+}
+
+export async function settledIsland(view) {
+  await expect(view.locator("[data-island-layer][data-leaving]")).toHaveCount(0)
+  await view
+    .locator("[data-deck-view-island]")
+    .evaluate((island) => Promise.all(island.getAnimations({ subtree: true }).map((running) => running.finished)))
+  return islandFits(view)
+}
+
 export async function verifyChatDeckNavigation({
   page,
   view,
@@ -81,24 +113,25 @@ export async function verifyChatDeckNavigation({
   await expect(view.locator("[data-view-selection], [data-view-selected]")).toHaveCount(0)
   await expect.poll(async () => (await seenBy("view")).contexts.at(-1).structuredContent.selected).toEqual([])
 
-  await edit(`
+  const added = await edit(`
+      const added = []
       for (let number = 2; number <= 5; number++) {
         const next = insert({ kind: "slide" })
         insert({ parent: next, kind: "text", textStyle: "title", text: "Hiking trips · " + number, box: { x: 120, y: 240, w: 760, h: 300 } })
+        added.push(next)
       }
+      added
     `)
-  const thumbs = view.locator("[data-view-thumb]")
-  await expect(thumbs).toHaveCount(5)
-  const slideIds = await thumbs.evaluateAll((buttons) => buttons.map((button) => button.dataset.viewThumb))
+  const slideIds = [slide, ...added.structuredContent.result]
   const chrome = view.locator("[data-deck-view-ready]")
-  const header = view.locator("header")
+  const header = view.locator(".deck-view-bar")
   const root = view.locator("html")
-  const strip = view.getByRole("navigation", { name: "Slides" })
   const showing = view.locator("[data-view-slide]")
+  const tiles = view.locator("[data-view-tile]")
   const next = view.getByRole("button", { name: deckViewCopy.nextSlide })
   const previous = view.getByRole("button", { name: deckViewCopy.previousSlide })
   const fullscreen = view.getByRole("button", { name: deckViewCopy.fullscreen, exact: true })
-  const exit = view.getByRole("button", { name: deckViewCopy.exitFullscreen })
+  await expect(view.getByText("1 / 5", { exact: true })).toBeVisible()
   const resize = async (width, height) => {
     await page.setViewportSize({ width: width + 48, height: height + 48 })
     await page.locator("#view").evaluate(
@@ -111,8 +144,6 @@ export async function verifyChatDeckNavigation({
   }
   const lead = async (minimum) => {
     await expect.poll(async () => (await showing.boundingBox()).width).toBeGreaterThanOrEqual(minimum)
-    const box = await showing.boundingBox()
-    expect(box.height).toBeGreaterThan((await header.boundingBox()).height)
     expect(await chrome.evaluate((element) => element.scrollWidth)).toBe((await chrome.boundingBox()).width)
   }
   const measure = async (name, targets) => {
@@ -123,27 +154,25 @@ export async function verifyChatDeckNavigation({
   }
 
   await resize(300, 250)
-  await expect(strip).toBeHidden()
   await expect(previous).toBeDisabled()
   await expect.poll(async () => (await seenBy("view")).sizes.at(-1)?.width).toBe(300)
-  await lead(265)
+  await lead(300)
   await captures.narrow()
   await measure("narrow", { header, next, slide: showing })
   await next.click()
   await expect(showing).toHaveAttribute("data-view-slide", slideIds[1])
   await previous.click()
   await expect(showing).toHaveAttribute("data-view-slide", slide)
-  note("At 300 px the filmstrip is hidden and the header stepped from slide 1 to 2 and back.")
+  note("At 300 px the card's bar stepped from slide 1 to 2 and back.")
 
   await resize(736, 560)
-  await expect(strip).toBeVisible()
   await expect(root).toHaveAttribute("data-host-theme", "light")
   await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)")
-  await lead(685)
+  await lead(736)
   await page.mouse.move(0, 0)
   const lightPixels = await slidePixels(page, painted)
   await captures.light()
-  await measure("light", { header, fullscreen, slide: showing, strip })
+  await measure("light", { header, fullscreen, slide: showing })
 
   await page.evaluate(() => {
     document.body.dataset.theme = "dark"
@@ -151,16 +180,15 @@ export async function verifyChatDeckNavigation({
   await tell("view", "ui/notifications/host-context-changed", { theme: "dark", styles: { variables: hostLook } })
   await expect(root).toHaveAttribute("data-host-theme", "dark")
   await expect(header).toHaveCSS("background-color", "rgb(38, 38, 36)")
-  await expect(header).toHaveCSS("border-bottom-color", "rgba(250, 249, 245, 0.15)")
+  await expect(header).toHaveCSS("border-top-color", "rgba(250, 249, 245, 0.15)")
   await expect(chrome).toHaveCSS("background-color", "rgb(28, 28, 27)")
   await expect(header.locator("h1")).toHaveCSS("color", "rgb(250, 249, 245)")
   await expect(header.getByText("1 / 5", { exact: true })).toHaveCSS("color", "rgb(204, 202, 193)")
-  await expect(strip).toHaveCSS("background-color", "rgb(38, 38, 36)")
-  await lead(685)
+  await lead(736)
   expect((await slidePixels(page, painted)).equals(lightPixels)).toBe(true)
   const hostContrast = await chromeContrast(header)
   await captures.dark()
-  await measure("dark", { header, fullscreen, slide: showing, strip })
+  await measure("dark", { header, fullscreen, slide: showing })
   await tell("view", "ui/notifications/host-context-changed", { styles: { variables: {} } })
   await expect(header).toHaveCSS("background-color", "rgb(30, 30, 30)")
   const fallbackContrast = await chromeContrast(header)
@@ -190,30 +218,59 @@ export async function verifyChatDeckNavigation({
   await page.setViewportSize({ width: 1518, height: 871 })
   const sized = (await seenBy("view")).sizes
   await fullscreen.click()
-  await expect(exit).toBeVisible()
+  await expect(chrome).toHaveAttribute("data-deck-view-look", "grid")
   await expect(chrome).toHaveCSS("padding-top", "16px")
   await expect(chrome).toHaveCSS("padding-right", "24px")
   await expect(chrome).toHaveCSS("padding-bottom", "16px")
   await expect(chrome).toHaveCSS("padding-left", "24px")
-  await lead(1120)
-  await pickBar(painted, bar)
-  await expect(view.locator("[data-view-selection]")).toContainText("Growth")
+  await expect(tiles).toHaveCount(5)
+  await expect(tiles.first()).toHaveAttribute("aria-current", "true")
+  await expect(showing).toHaveCount(0)
+  const grid = await settledIsland(view)
   await captures.fullscreen()
-  await measure("fullscreen", { header, exit, slide: showing, selection: view.locator("[data-view-selection]") })
+  const tileWidth = async () => (await tiles.first().boundingBox()).width
+  const atHundred = await tileWidth()
+  await view.getByRole("button", { name: zoomCopy.zoomIn }).click()
+  await expect(view.getByText(deckViewCopy.zoomLevel(150), { exact: true })).toBeVisible()
+  expect(await tileWidth()).toBeGreaterThan(atHundred)
+  await view.getByRole("button", { name: zoomCopy.zoomOut }).click()
+  expect(await tileWidth()).toBe(atHundred)
+  await measure("fullscreen grid", { island: view.locator("[data-deck-view-island]"), tile: tiles.first() })
+
+  await tiles.nth(1).click()
+  await expect(chrome).toHaveAttribute("data-deck-view-look", "slide")
+  await expect(showing).toHaveAttribute("data-view-slide", slideIds[1])
+  await expect.poll(async () => (await seenBy("view")).contexts.at(-1).structuredContent.slide).toBe(slideIds[1])
+  await view.locator(`[data-view-thumb="${slide}"]`).click()
+  await expect(showing).toHaveAttribute("data-view-slide", slide)
+  await expect(view.locator(`[data-view-thumb="${slide}"]`)).toHaveAttribute("aria-current", "true")
+  await lead(1120)
+  const picked = await settledIsland(view)
+  await pickBar(painted, bar)
+  await expect(view.locator("[data-view-selected]")).toBeVisible()
+  await expect(view.locator("[data-view-selection]")).toHaveCount(0)
+  await captures.fullscreenSlide()
+  await measure("fullscreen slide", { island: view.locator("[data-deck-view-island]"), slide: showing })
   expect((await seenBy("view")).sizes).toEqual(sized)
   await page.keyboard.press("Escape")
-  await expect(fullscreen).toBeVisible()
-  await expect(view.locator("[data-view-selection]")).toBeVisible()
+  await expect(view.locator("[data-view-selected]")).toHaveCount(0)
+  await expect(chrome).toHaveAttribute("data-deck-view-look", "slide")
   await page.keyboard.press("Escape")
-  await expect(view.locator("[data-view-selection], [data-view-selected]")).toHaveCount(0)
-  await fullscreen.click()
-  await exit.click()
+  await expect(chrome).toHaveAttribute("data-deck-view-look", "grid")
+  await expect(tiles.first()).toHaveAttribute("aria-current", "true")
+  const back = await settledIsland(view)
+  expect(back.island).toEqual(grid.island)
+  note(
+    `The island measured ${grid.island.join(" x ")} px in the grid, ${picked.island.join(" x ")} px on a slide and ${back.island.join(" x ")} px back in the grid, each equal to its content.`,
+  )
+  expect((await seenBy("view")).modes).toEqual(["fullscreen"])
+  await page.keyboard.press("Escape")
   await expect(fullscreen).toBeVisible()
   await expect(chrome).toHaveCSS("padding-top", "0px")
-  await expect.poll(async () => (await seenBy("view")).modes).toEqual(["fullscreen", "inline", "fullscreen", "inline"])
+  await expect.poll(async () => (await seenBy("view")).modes).toEqual(["fullscreen", "inline"])
   await expect.poll(async () => (await seenBy("view")).sizes.length).toBeGreaterThan(sized.length)
   note(
-    "Fullscreen applies the insets and leaves sizing to the host. Escape exits first and clears on the next press. Both toggle directions work by click.",
+    "Fullscreen opens on the grid with the insets and leaves sizing to the host. A tile opens its slide, a preview picks another, and Escape clears the pick, returns to the grid, then returns to inline.",
   )
 
   await resize(736, 560)

@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react"
-import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { connectChatHost, parentLine, type ChatHost, type HostContext, type HostState } from "./chat-host"
 import { chatAssets, chatDoomRemote } from "./chat-remote"
@@ -30,8 +29,7 @@ function useHostLook({ theme, styles }: HostContext) {
 
 function NoDeck() {
   return (
-    <div className="deck-view flex h-dvh items-center justify-center gap-2.5 px-6 text-sm text-(--deck-view-quiet)">
-      <AirdesignMark size={20} />
+    <div className="deck-view flex h-dvh items-center justify-center px-6 text-sm text-(--deck-view-quiet)">
       {deckViewCopy.noDeck}
     </div>
   )

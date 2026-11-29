@@ -45,6 +45,7 @@ const buttonVariants = cva(
         "panel-tab":
           "rounded-[var(--shape-control)] text-quiet hover:text-foreground active:translate-y-0 aria-pressed:bg-white aria-pressed:text-foreground aria-pressed:shadow-[0px_1px_2px_var(--black-10)]",
         "slide-thumb": "rounded-[var(--shape-card)] hover:bg-black/4 active:translate-y-0",
+        "slide-card": "rounded-xs border-0 active:translate-y-0",
         "editable-label":
           "block truncate rounded-md border-0 text-left text-[length:inherit] text-foreground hover:bg-black/4 active:not-aria-[haspopup]:translate-y-0",
       },
@@ -71,6 +72,7 @@ const buttonVariants = cva(
         "icon-sm": "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
         thumb: "h-auto p-1",
+        bare: "h-auto p-0",
       },
     },
     compoundVariants: [

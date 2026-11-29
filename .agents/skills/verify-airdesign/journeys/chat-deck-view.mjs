@@ -282,6 +282,7 @@ export default async function drive(kit) {
         light: () => capture("chat-view-light"),
         dark: () => capture("chat-view-dark"),
         fullscreen: () => capture("chat-view-fullscreen"),
+        fullscreenSlide: () => capture("chat-view-fullscreen-slide"),
       },
       note,
       seenBy,
@@ -296,14 +297,14 @@ export default async function drive(kit) {
       `Open in AirDesign sent ui/open-link with ${origin}/s/${deck}; the view sized its frame ${String(sizes.length)} times, last to ${String(sizes.at(-1).height)} px.`,
     )
 
-    await view.locator(`[data-view-thumb="${slide}"]`).click()
+    await view.getByRole("button", { name: deckViewCopy.fullscreen, exact: true }).click()
+    await expect(view.locator('[data-deck-view-look="grid"]')).toBeVisible()
     await followEditedSlide({
       kit,
       deck,
       first: slide,
       cookie,
       view,
-      painted,
       execute: (args) => execute(agent, args),
       tell,
       ask,
