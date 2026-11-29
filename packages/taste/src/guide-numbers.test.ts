@@ -18,7 +18,7 @@ const guideText: readonly Stated[] = guides().map((each) => ({ where: each.name,
 const claims: readonly Claim[] = [
   {
     claim: "the readable floor",
-    says: /\b(?:nothing|no text) (?:under|below|smaller than) (\d+) ?px/gi,
+    says: /\b(?:nothing|no text) (?:under|below|smaller than) `size\.(\d+)`/gi,
     in: guideText,
     code: () => [problemRules.readable],
   },

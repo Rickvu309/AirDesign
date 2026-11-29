@@ -39,8 +39,8 @@ Then read the one playbook your intent names and follow it.
 ## Every slide
 
 - The title is one sentence of 12 words or fewer, two lines at most. Count the words.
-- Text takes its size from the theme's text styles: `title`, `heading`, `body`, `body2`, `caption`, `label`, `bigNumber`. Nothing under 24 px on the 1920 by 1080 slide, chart labels and footnotes included. When content does not fit, split the slide or cut words.
-- Fill the body area, from under the title to above the source line, about y 280 to 960. The main chart, table or diagram is as tall as that space, not its natural height. A row of cards gets the exhibit that explains it below. An empty band over a quarter of the slide, or a slide with a few words, is unfinished: add the proof or merge it.
+- Text takes its size from the theme's text styles: `title`, `heading`, `body`, `body2`, `caption`, `label`, `bigNumber`. Nothing under `size.24` on the 1920 by 1080 slide, chart labels and footnotes included. When content does not fit, split the slide or cut words.
+- Fill the body area, from under the title to above the source line: from `layout.region.body.y` for `layout.region.body.h`. The main chart, table or diagram is as tall as that space, not its natural height. A row of cards gets the exhibit that explains it below. An empty band over a quarter of the slide, or a slide with a few words, is unfinished: add the proof or merge it.
 - One accent per slide, on the thing the title names.
 - One figure, one value: a number reads the same in the title, the chart and the table, with the same rounding.
 - Bars and columns stand on a zero baseline. A bridge whose steps are thin against its total may start its axis at a labelled value above zero, with any target drawn as a line.
