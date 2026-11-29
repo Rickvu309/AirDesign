@@ -21,7 +21,7 @@ const sameBox = (left: Box | undefined, right: Box) =>
 function fixed(node: Node, from: Sizing["w"]): Write[] {
   const sizing = propOf(node, "sizing")
   if (sizing === undefined) return []
-  const next = { w: sizing.w === from ? "fixed" : sizing.w, h: sizing.h === from ? "fixed" : sizing.h }
+  const next = { ...sizing, w: sizing.w === from ? "fixed" : sizing.w, h: sizing.h === from ? "fixed" : sizing.h }
   return next.w === sizing.w && next.h === sizing.h ? [] : [{ node: node.id, prop: "sizing", value: next }]
 }
 

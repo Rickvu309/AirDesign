@@ -45,7 +45,14 @@ export type Layout =
       readonly gap: Px
       readonly padding: Sides
     }
-export type Sizing = { readonly w: "fixed" | "hug" | "fill"; readonly h: "fixed" | "hug" | "fill" }
+export type Sizing = {
+  readonly w: "fixed" | "hug" | "fill"
+  readonly h: "fixed" | "hug" | "fill"
+  readonly minW?: Px
+  readonly maxW?: Px
+  readonly minH?: Px
+  readonly maxH?: Px
+}
 export type Cell = { readonly row: number; readonly col: number; readonly rowSpan?: number; readonly colSpan?: number }
 export type AxisPlace = number | readonly [number, number] | "start" | "end"
 export type GraphPlace = { readonly rank: number; readonly span?: number; readonly heading?: boolean }
@@ -108,7 +115,13 @@ export const readLayout: Reader<Layout> = variant("mode", {
 
 const sizeMode = literal(["fixed", "hug", "fill"] as const)
 
-export const readSizing: Reader<Sizing> = object({ w: sizeMode, h: sizeMode })
+const readSizes = object({ w: sizeMode, h: sizeMode }, { minW: size, maxW: size, minH: size, maxH: size })
+
+export const readSizing: Reader<Sizing> = (raw) => {
+  const sizing = readSizes(raw)
+  const { minW = 0, maxW = Infinity, minH = 0, maxH = Infinity } = sizing
+  return minW <= maxW && minH <= maxH ? sizing : reject()
+}
 
 export const readCell: Reader<Cell> = object(
   { row: integer(0, 999), col: integer(0, 999) },

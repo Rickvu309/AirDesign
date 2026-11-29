@@ -94,6 +94,8 @@ function layoutWords(layout: Layout): readonly string[] {
   return [`layout=${layout.mode}`, `gap=${num(layout.gap)}`, ...(padding === "0" ? [] : [`padding=${padding}`])]
 }
 
+const limitKeys = ["minW", "maxW", "minH", "maxH"] as const
+
 function placeWords(doom: Doom, node: Node, boxes: ReadonlyMap<NodeId, Box> | undefined): string | undefined {
   const solved = boxes?.get(node.id)
   const box = solved ?? propOf(node, "box")
@@ -146,6 +148,8 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   if (propOf(node, "mask") === true) out.push("mask")
   const layout = propOf(node, "layout")
   if (layout !== undefined && node.type === "frame") out.push(...layoutWords(layout))
+  const sizing = propOf(node, "sizing")
+  for (const key of limitKeys) if (sizing?.[key] !== undefined) out.push(`${key}=${num(sizing[key])}`)
   if (text !== undefined) {
     out.push(`style=${text.style}`, `resize=${text.resize}`)
     if (text.padding !== undefined) out.push(`padding=${sidesWords(text.padding)}`)

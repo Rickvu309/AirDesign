@@ -131,6 +131,19 @@ describe("rebuild redraws a placed block from its definition", () => {
     expect(propOf(rebuilt.nodes.get(root), "box")).toEqual(spot(300, 200, 520, 260))
   })
 
+  it("keeps the block's place in a plot, a grid or a graph, and stays linked when that place is set", () => {
+    const { doom, root } = placed(first)
+    const places: readonly Write[] = [
+      { node: root, prop: "plot", value: { x: 2, y: [0, 10], align: "bottom-center" } },
+      { node: root, prop: "cell", value: { row: 1, col: 2 } },
+      { node: root, prop: "graph", value: { rank: 3 } },
+    ]
+    const set = edited(doom, places)
+    expect(propOf(set.nodes.get(root), "origin")).toBeDefined()
+    const rebuilt = redraw(set, rebuild(root, first, second))
+    for (const { prop, value } of places) expect(propOf(rebuilt.nodes.get(root), prop as "plot")).toEqual(value)
+  })
+
   it("points a line drawn between two layers at the layers it keeps", () => {
     const linked = (props: KpiProps): TreeNode => {
       const piece = kpi(props)

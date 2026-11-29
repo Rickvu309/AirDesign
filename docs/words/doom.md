@@ -67,6 +67,10 @@ _Avoid_: chart layout, axes
 A layout that places its children in ranks, running `right` or `down`, and reads its own lines as the edges between them. A child's `graph` gives its `rank`, a `span` of ranks, or `heading` to sit in the padding level with its rank. A `tree` centres each parent on its first and last children; `ranks` centres each rank. Doom gives the frame's lines their ends and lanes, and keeps room between ranks for them. Doom knows graphs, never issue trees.
 _Avoid_: diagram layout, flowchart
 
+**sizing**:
+How a layer's width and height are set on each axis: `fixed`, `hug` its content or `fill` its frame, kept between an optional `minW` and `maxW`, `minH` and `maxH`. Doom holds the limits in every layout: hugging words wrap at the max, and filling children that reach a limit leave the rest to the others.
+_Avoid_: size constraints, resizing (for this)
+
 **placement**:
 The position, size, rotation and corners of every layer on a slide, which Doom derives from the nodes and their layout.
 _Avoid_: slide geometry, world box, transform tree
