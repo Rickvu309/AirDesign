@@ -2,6 +2,7 @@ import { isRefusal, parseTheme, sameValue, type Theme, type VariableLayer } from
 
 import { filesDir, fs, nodePath } from "./package-files.js"
 
+import clinical from "../files/styles/clinical.json" with { type: "json" }
 import consulting from "../files/styles/consulting.json" with { type: "json" }
 import editorial from "../files/styles/editorial.json" with { type: "json" }
 import midnight from "../files/styles/midnight.json" with { type: "json" }
@@ -78,7 +79,7 @@ function readStyle({ id, name, powerPoint: _powerPoint, variables, variants, ...
 const neutralStyle = readStyle(neutral)
 export const newDeckTheme = neutralStyle.theme
 export const styles: readonly Style[] = [
-  ...[consulting, editorial, midnight].map(readStyle),
+  ...[clinical, consulting, editorial, midnight].map(readStyle),
   neutralStyle,
   readStyle(technical),
 ]
