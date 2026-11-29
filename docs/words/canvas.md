@@ -33,7 +33,7 @@ An edit the canvas shows before the device has stored it.
 _Avoid_: optimistic update, preview, pending paint
 
 **marquee**:
-The rectangle a person drags from empty space to select the unlocked top-level layers it touches, or the nested ones with Cmd or Ctrl held.
+The rectangle a person drags from empty space to select the unlocked top-level layers it touches. With Cmd or Ctrl held it selects every unlocked leaf layer it touches, at any depth.
 _Avoid_: lasso, rubber-band, drag box
 
 **deep select**:

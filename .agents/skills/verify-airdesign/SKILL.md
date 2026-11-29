@@ -26,7 +26,7 @@ V=.agents/skills/verify-airdesign/bin/verify-airdesign.mjs
 
 ## Run the app
 
-`$V launch` builds and starts a private AirDesign: the built `apps/web` and the real `apps/api` behind one origin, on a new PostgreSQL 18 cluster. Set `AIRDESIGN_POSTGRES_BIN` when Postgres 18 is not in `/usr/lib/postgresql/18/bin` or `~/.local/pgsql-18`. Keep the `run` it prints, because every other command takes it. Add `--no-build` only when you built this exact checkout already.
+`$V launch` builds and starts a private AirDesign: the built `apps/web` and the real `apps/api` behind one origin, on a new PostgreSQL 18 cluster. When `postgres` and `initdb` are not in `/usr/lib/postgresql/18/bin` or `~/.local/pgsql-18/usr/lib/postgresql/18/bin`, set `AIRDESIGN_POSTGRES_BIN` to the folder that holds them. Keep the `run` it prints, because every other command takes it. Add `--no-build` only when you built this exact checkout already.
 
 `$V doctor <run>` proves the stack is yours, serves the app, and runs this checkout's `HEAD`. Run it whenever anything looks off, and gate each drive on it: `$V doctor <run> >/dev/null && $V journey <run> <name>`. Drive only a run you launched whose doctor passes. Stop and launch again after you change code. Doctor checks only the commit.
 
