@@ -8,6 +8,10 @@ export const listItem = definePart({
   tier: "simple",
   props: { name: text("Points"), text: text(""), emphasis },
   variants: emphases,
-  settings: { style: "body", color: { var: "text2" }, para: { list: "bullet", spaceAfter: "{gap.related}" } },
+  settings: {
+    style: "body",
+    color: { var: "text2" },
+    para: { list: "bullet", spaceAfter: "{part.list-item.spaceAfter}" },
+  },
   build: textLayer,
 })

@@ -8,7 +8,7 @@ export const progressBar = definePart({
   props: { name: text("Bar"), share: fraction(0.5), emphasis },
   variants: emphases,
   settings: {
-    height: "{sizing.progress}",
+    height: "{part.progress-bar.height}",
     fills: { default: "text", emphasised: "accent1", muted: "text2" },
     track: "background2",
   },

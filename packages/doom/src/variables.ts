@@ -62,6 +62,12 @@ export const variableCategories: readonly VariableCategory[] = [
   { name: "opacity", groups: ["opacity"], kinds: ["fraction"], scopes: ["opacity"] },
   { name: "chart", groups: ["chart"], kinds: ["number", "numbers"], scopes: ["chart"] },
   { name: "blur", groups: ["blur"], kinds: ["number"], scopes: ["effect"] },
+  {
+    name: "part",
+    groups: ["part"],
+    kinds: ["number"],
+    scopes: ["fontSize", "gap", "padding", "position", "width", "height", "radius", "strokeWidth", "opacity"],
+  },
 ]
 
 export type VariableValue = string | number | readonly number[] | Readonly<Record<string, unknown>> | readonly unknown[]

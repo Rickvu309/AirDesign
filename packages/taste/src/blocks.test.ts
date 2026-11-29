@@ -1,10 +1,11 @@
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it } from "vitest"
 
-import { checkLayout } from "./block-tree.js"
-import { block, blocks, formats, style, styles } from "./index.js"
+import { emphases } from "./block-props.js"
+import { checkLayout, type TemplateNode } from "./block-tree.js"
+import { block, blocks, formats, style, styles, variablesOf } from "./index.js"
 import { kitFor, parts } from "./parts/index.js"
 
-import midnight from "../files/styles/midnight.json" with { type: "json" }
+import core from "../files/variables/core.json" with { type: "json" }
 
 const wide = formats[0]!.size
 
@@ -63,7 +64,7 @@ describe("container parts", () => {
     expect(held).toMatchObject({
       type: "frame",
       name: "KPI",
-      props: { stroke: { sides: { t: "{stroke.thin}" } }, layout: column },
+      props: { stroke: { sides: { t: "{part.rule.weight.default}" } }, layout: column },
       children: [{ name: "Measure" }],
     })
     expect(() => checkLayout(held)).not.toThrow()
@@ -76,42 +77,39 @@ describe("container parts", () => {
   })
 })
 
-describe("part settings a style tunes", () => {
-  const tuned = async (parts: unknown) => {
-    vi.resetModules()
-    vi.doMock("../files/styles/midnight.json", () => ({ default: { ...midnight, parts } }))
-    try {
-      return await import("./index.js")
-    } finally {
-      vi.doUnmock("../files/styles/midnight.json")
-      vi.resetModules()
-    }
+describe("part settings", () => {
+  const namedIn = (value: unknown, field: string): readonly string[] => {
+    if (field === "text.chars") return []
+    if (typeof value === "string") return /^\{([^{}]+)\}$/.exec(value)?.slice(1) ?? []
+    if (typeof value !== "object" || value === null) return []
+    return Object.entries(value).flatMap(([key, each]) => namedIn(each, field === "" ? key : `${field}.${key}`))
   }
+  const namedBy = (node: TemplateNode): readonly string[] => [
+    ...namedIn(node.props ?? {}, ""),
+    ...(node.children ?? []).flatMap(namedBy),
+  ]
+  const kit = kitFor({ name: "sample" })
+  const named = parts.map(({ name }) => ({
+    part: name,
+    names: [...new Set(emphases.flatMap((emphasis) => namedBy(kit.part(name, { emphasis }))))],
+  }))
 
-  it("draws a part with the setting its deck's style tunes, and every other style keeps the part's own", async () => {
-    const taste = await tuned({ rule: { weights: { default: "{stroke.heavy}" } } })
-    const kpiIn = (id: string) => taste.block("kpi", {}, { theme: taste.style(id)!.theme, size: wide }).props
-    expect(kpiIn("midnight")).toMatchObject({ stroke: { weight: 4, sides: { t: 4 } } })
-    expect(kpiIn("neutral")).toMatchObject({ stroke: { weight: 2, sides: { t: 2 } } })
+  it("draws each part with only its own settings, so a style can tune every one of them", () => {
+    expect(named.flatMap(({ part, names }) => names.filter((name) => !name.startsWith(`part.${part}.`)))).toEqual([])
   })
 
-  it.each([
-    {
-      fault: "an unknown part",
-      parts: { ribbon: { weights: { default: "{stroke.heavy}" } } },
-      note: /midnight\.json: no part ribbon/,
-    },
-    {
-      fault: "an unknown setting",
-      parts: { rule: { dash: "{line.dashed}" } },
-      note: /midnight\.json: rule has no setting dash/,
-    },
-    {
-      fault: "a typed number where the part names a variable",
-      parts: { rule: { weights: { default: 4 } } },
-      note: /midnight\.json: rule weights must be shaped like \{"default":"\{stroke\.thin\}"/,
-    },
-  ])("refuses $fault and names the style, part and setting", async ({ parts, note }) => {
-    await expect(tuned(parts)).rejects.toThrow(note)
+  it("defines every part setting a part draws with in every style and format, and no other", () => {
+    const drawn = named.flatMap(({ names }) => names).sort()
+    expect(
+      Object.keys(core)
+        .filter((name) => name.startsWith("part."))
+        .sort(),
+    ).toEqual(drawn)
+    for (const { id, theme } of styles)
+      for (const { name: format, size } of formats)
+        expect(
+          drawn.filter((name) => variablesOf(theme, size)[name] === undefined),
+          `${id} ${format}`,
+        ).toEqual([])
   })
 })

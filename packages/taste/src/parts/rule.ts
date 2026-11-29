@@ -8,18 +8,22 @@ export const rule = definePart({
   props: { name: text("Rule"), emphasis },
   variants: emphases,
   settings: {
-    weights: { default: "{stroke.thin}", emphasised: "{stroke.heavy}", muted: "{stroke.thin}" },
+    weight: {
+      default: "{part.rule.weight.default}",
+      emphasised: "{part.rule.weight.emphasised}",
+      muted: "{part.rule.weight.muted}",
+    },
     colors: { default: "text", emphasised: "accent1", muted: "text2" },
-    faded: "{opacity.200}",
+    faded: "{part.rule.faded}",
   },
-  build: ({ name, emphasis }, { weights, colors, faded }, content) => ({
+  build: ({ name, emphasis }, { weight, colors, faded }, content) => ({
     type: "frame",
     name,
     props: {
       strokes: [
         { kind: "solid", color: { var: colors[emphasis] }, ...(emphasis === "emphasised" ? {} : { opacity: faded }) },
       ],
-      stroke: { weight: weights[emphasis], align: "inside", dash: "solid", sides: { t: weights[emphasis] } },
+      stroke: { weight: weight[emphasis], align: "inside", dash: "solid", sides: { t: weight[emphasis] } },
     },
     children: content,
   }),

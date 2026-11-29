@@ -3,7 +3,7 @@ import { BlockPropertyError } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
-import { partTuningOf, variablesOf } from "../variables.js"
+import { variablesOf } from "../variables.js"
 import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
 import { kpi } from "./kpi.js"
@@ -35,7 +35,7 @@ export function partsOf(name: string): readonly string[] {
   const used = new Set<string>()
   definition.build(
     {},
-    kitFor(definition, {}, (part) => used.add(part)),
+    kitFor(definition, (part) => used.add(part)),
   )
   return [...used]
 }
@@ -64,7 +64,7 @@ export function block(
       "block",
       `Choose a block from the kit skill: ${definitions.map((each) => each.name).join(", ")}.`,
     )
-  const kit = kitFor(definition, partTuningOf(theme))
+  const kit = kitFor(definition)
   const variables = variablesOf(theme, size)
   const input =
     previous === undefined || typeof raw !== "object" || raw === null || Array.isArray(raw)

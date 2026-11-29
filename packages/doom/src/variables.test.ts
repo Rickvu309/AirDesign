@@ -95,6 +95,17 @@ describe("variables", () => {
     expect(misbinding("motion.fast", ["layout", "gap"])).toEqual({ scopes: [], scope: "gap" })
   })
 
+  it("takes any part's own setting without knowing the part", () => {
+    const { variables, problems } = resolveVariables([
+      { "stroke.heavy": 4, "part.ribbon.thickness": "{stroke.heavy}", "part.ribbon.label": "bold" },
+    ])
+    expect(problems).toEqual(["part.ribbon.label: part.ribbon.label is not a number"])
+    expect(variables["part.ribbon.thickness"]).toBe(4)
+    for (const field of [["stroke", "weight"], ["box", "h"], ["layout", "padding", "t"], ["radius"], ["opacity"]])
+      expect(misbinding("part.ribbon.thickness", field), field.join(".")).toBeUndefined()
+    expect(misbinding("part.ribbon.thickness", ["fills", "0", "color"])?.scope).toBe("fill")
+  })
+
   it("gives every category at least one scope", () => {
     expect(variableCategories.filter((category) => category.scopes.length === 0)).toEqual([])
   })

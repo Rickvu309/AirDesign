@@ -101,5 +101,19 @@
   "chart.gridOpacity": "{opacity.100}",
   "chart.axisOpacity": "{opacity.400}",
   "chart.labelGap": "{space.200}",
-  "chart.niceSteps": [1, 2, 2.5, 5, 10]
+  "chart.niceSteps": [1, 2, 2.5, 5, 10],
+  "part.axis.arrow": "{sizing.dot}",
+  "part.axis.weight": "{sizing.rule}",
+  "part.card.weight": "{stroke.regular}",
+  "part.list-item.spaceAfter": "{gap.related}",
+  "part.milestone.size": "{sizing.marker.small}",
+  "part.operator.width": "{sizing.operator}",
+  "part.progress-bar.height": "{sizing.progress}",
+  "part.rule.weight.default": "{stroke.thin}",
+  "part.rule.weight.emphasised": "{stroke.heavy}",
+  "part.rule.weight.muted": "{stroke.thin}",
+  "part.rule.faded": "{opacity.200}",
+  "part.time-axis.height": "{sizing.marker.small}",
+  "part.time-axis.weight": "{sizing.rule}",
+  "part.time-axis.faded": "{opacity.200}"
 }

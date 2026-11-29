@@ -1,11 +1,13 @@
 import { oldVariableNames, resolveVariables, variableCategories } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
+import core from "../files/variables/core.json" with { type: "json" }
 import renamed from "../files/variables/renamed.json" with { type: "json" }
 import { formats, styles, variableLayersOf, variablesOf } from "./index.js"
 
 const each = (prefix: string, names: readonly (string | number)[]) => names.map((name) => `${prefix}.${String(name)}`)
 const textStyles = ["display", "bigNumber", "title", "heading", "body", "body2", "caption", "label"]
+const partSettings = Object.keys(core).filter((name) => name.startsWith("part."))
 
 const namesByCategory: Readonly<Record<string, readonly string[]>> = {
   color: [
@@ -86,6 +88,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "niceSteps",
   ]),
   blur: each("blur", ["soft", "strong"]),
+  part: partSettings,
 }
 
 const looks = styles.flatMap((style) =>
@@ -102,9 +105,9 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("variables", () => {
-  it("lists 162 names in the 17 categories", () => {
+  it("lists 162 names in 17 categories and each part's settings in the part category", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(162)
+    expect(Object.values(namesByCategory).flat()).toHaveLength(162 + partSettings.length)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {

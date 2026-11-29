@@ -39,10 +39,10 @@ export function definePart<const S extends PartSchema, const Settings>(
 ) {
   return {
     ...definition,
-    build(raw: unknown, kit: Kit, settings: Settings = definition.settings, content: readonly Child[] = []) {
+    build(raw: unknown, kit: Kit, content: readonly Child[] = []) {
       const props = readProps(definition.name, definition.props, raw)
-      if (definition.tier === "simple") return definition.build(props, settings, content)
-      const tree = definition.build(props, settings, kit)
+      if (definition.tier === "simple") return definition.build(props, definition.settings, content)
+      const tree = definition.build(props, definition.settings, kit)
       checkLayout(tree)
       return tree
     },
