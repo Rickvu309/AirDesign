@@ -1,4 +1,4 @@
-import type { TreeNode } from "@airdesign/doom"
+import type { Props, TreeNode } from "@airdesign/doom"
 import { block, partsOf } from "../blocks/index.js"
 import { filesDir, fs, nodePath } from "../package-files.js"
 import { styles } from "../styles.js"
@@ -125,6 +125,14 @@ function drawn({ props, children, ...node }: TreeNode): TreeNode {
   return { ...node, props: shown, ...(children === undefined ? {} : { children: children.map(drawn) }) }
 }
 
+function atOwnBox(tree: TreeNode): TreeNode {
+  const {
+    sizing: { minW: _minW, minH: _minH, ...sizing },
+    ...props
+  } = tree.props as Props
+  return { ...tree, props: { ...props, sizing } }
+}
+
 export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards()): readonly Check[] {
   if (!all.has(name)) throw new CardError(`${name} has no card in packages/taste/files/cards`)
   const parts = partsOf(name).filter((part) => all.get(part)?.kind === "part")
@@ -133,7 +141,10 @@ export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards
 
 export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()): Sheet {
   const rules = checklistOf(name, all)
-  const drawings = styles.map(({ id, theme }) => [id, drawn(block(name, {}, { theme, size: judgedFormat.size }))])
+  const drawings = styles.map(({ id, theme }) => [
+    id,
+    drawn(atOwnBox(block(name, {}, { theme, size: judgedFormat.size }))),
+  ])
   return {
     block: name,
     format: judgedFormat.name,

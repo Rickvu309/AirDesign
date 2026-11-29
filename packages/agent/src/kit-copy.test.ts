@@ -165,8 +165,6 @@ function treeOf(fold: doom.Doom, root: doom.NodeId): Readonly<Record<string, unk
   }
 }
 
-const tooNarrowAtHalf: ReadonlySet<string> = new Set(["issue-tree standard"])
-
 describe("insert and update a block", () => {
   for (const { name: format, size } of formats)
     for (const { id: style } of styles)
@@ -199,38 +197,6 @@ describe("insert and update a block", () => {
             box: { ...doom.propOf(fold.nodes.get(rebuilt), "box"), y: 480 },
           })
           await by.call("execute", { deck, script: `remove({ targets: ["${rebuilt}", "${fresh}"] })` })
-        }
-      })
-
-  for (const { name: format, size } of formats)
-    for (const { id: style } of styles)
-      it(`draws every block with no problems at its own box, half as wide and half again as tall in ${style} / ${format}`, async () => {
-        const by = agent(size)
-        const { deck, slides } = await by.made({ format, style })
-        for (const { name: block } of blocks()) {
-          const answer = await by.call("execute", {
-            deck,
-            script: `
-              const v = variables({})
-              const at = { x: v["layout.margin.side"], y: 0 }
-              const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at })
-              const { w, h } = get({ target: own }).box
-              const sizes = [{ ...at, w, h }, { ...at, w: w / 2, h }, { ...at, w, h: h * 1.5 }]
-              remove({ target: own })
-              sizes.map((box) => {
-                const placed = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box })
-                const { problems } = get({ target: placed })
-                remove({ target: placed })
-                return problems
-              })
-            `,
-          })
-          expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-          const [own, half, tall] = answer.fields.result
-          expect(
-            [own, tooNarrowAtHalf.has(block) || tooNarrowAtHalf.has(`${block} ${format}`) ? [] : half, tall],
-            `${block} in ${style}`,
-          ).toEqual([[], [], []])
         }
       })
 

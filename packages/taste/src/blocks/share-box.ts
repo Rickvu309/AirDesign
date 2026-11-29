@@ -1,4 +1,4 @@
-import { fraction, text } from "../block-props.js"
+import { blockRules, fraction, text } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
 export const shareBox = defineBlock({
@@ -6,6 +6,7 @@ export const shareBox = defineBlock({
   need: "Show part of a whole.",
   guidance: "Write the share as a figure in the label.",
   layout: "plot",
+  minimum: blockRules({ w: 624 }),
   props: {
     share: fraction(0.25),
     label: text("Our share: **25%**, $5M"),

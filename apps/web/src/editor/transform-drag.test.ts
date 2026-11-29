@@ -95,6 +95,23 @@ describe("resizing", () => {
     expect(box.rotation).toBe(90)
   })
 
+  it("stops a resize at the layer's min size and keeps the far sides in place", () => {
+    const held = grow([
+      {
+        type: "frame",
+        name: "block",
+        props: {
+          box: spot(100, 100, 400, 200),
+          fills: paint,
+          sizing: { w: "fixed", h: "fixed", minW: 300, minH: 150 },
+        },
+      },
+    ])
+    const moved = transformedBy(input(held, [held.ids.block!], "top-left", { x: 100, y: 100 }, { x: 450, y: 280 }))
+    expect(boxOf(moved.writes, held.ids.block!)).toEqual(spot(200, 150, 300, 150))
+    expect(moved.label).toBe("300 × 150")
+  })
+
   it("makes a hug size fixed on the axis it changed and keeps its min and max", () => {
     const hug = grow([
       {

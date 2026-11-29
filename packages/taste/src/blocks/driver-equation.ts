@@ -1,4 +1,4 @@
-import { choice, focusIn, items, text } from "../block-props.js"
+import { blockRules, choice, focusIn, items, text } from "../block-props.js"
 import type { Child, LayoutProps } from "../block-tree.js"
 import { signs } from "../parts/operator.js"
 import { defineBlock } from "./definition.js"
@@ -78,6 +78,7 @@ export const driverEquation = defineBlock({
   guidance:
     "Name what each term counts and give its value and change in its note. In a narrow box the result moves below the terms. Narrower still, the terms stack.",
   layout: "sequence",
+  minimum: blockRules({ w: 624 }),
   props: {
     drivers: items(
       ["name", "note"],

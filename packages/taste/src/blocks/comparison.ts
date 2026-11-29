@@ -1,4 +1,4 @@
-import { focusIn, items, text } from "../block-props.js"
+import { blockRules, focusIn, items, text } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
 const letters = "ABC"
@@ -8,6 +8,7 @@ export const comparison = defineBlock({
   need: "Compare options.",
   guidance: "Use two or three options. For four or more, use a table.",
   layout: "grid",
+  minimum: blockRules({ w: 624 }),
   props: {
     options: items(
       ["heading", "points"],
