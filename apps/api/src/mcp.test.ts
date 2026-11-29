@@ -201,7 +201,7 @@ describe("mcp route", () => {
         deck: first.deck,
         script: scriptOf([
           { op: "insert", kind: "text", parent: first.slides[0], text: "Q3 **board** update", textStyle: "heading" },
-          { op: "insert", kind: "frame", parent: first.slides[0], rows: [["Revenue", "$4.2M"]] },
+          { op: "insert", kind: "text", parent: first.slides[0], text: "Revenue $4.2M" },
         ]),
       })
       expect(landed.isError).not.toBe(true)

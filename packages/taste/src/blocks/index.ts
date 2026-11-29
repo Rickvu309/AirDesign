@@ -21,9 +21,11 @@ import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
 import { issueTree } from "./issue-tree.js"
 import { kpi } from "./kpi.js"
+import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
 import { shareBox } from "./share-box.js"
 import { statement } from "./statement.js"
+import { table } from "./table.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 
@@ -34,9 +36,11 @@ const definitions = [
   driverEquation,
   issueTree,
   kpi,
+  planTable,
   processFlow,
   shareBox,
   statement,
+  table,
   timeline,
   twoByTwo,
 ]
@@ -213,9 +217,14 @@ function fitted(forms: readonly string[], draw: (form: string) => TreeNode, room
   return best!.tree
 }
 
+function checked(definition: Definition, tree: TreeNode, { theme, size }: Deck): TreeNode {
+  definition.fit?.(tree, theme, variablesOf(theme, size))
+  return tree
+}
+
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
   const definition = definitionOf(name)
-  return fitted(definition.forms, drawing(definition, raw, deck), room, deck)
+  return checked(definition, fitted(definition.forms, drawing(definition, raw, deck), room, deck), deck)
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
@@ -224,6 +233,6 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   return {
     base: drawing(definition, origin.props, deck)(was),
-    next: fitted(definition.forms, drawing(definition, given, deck), room, deck),
+    next: checked(definition, fitted(definition.forms, drawing(definition, given, deck), room, deck), deck),
   }
 }

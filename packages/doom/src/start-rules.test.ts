@@ -5,7 +5,7 @@ import { childrenOf, propOf } from "./doom-walk.js"
 import { doomFromTree } from "./doom-tree.js"
 import { applyEdit, emptyDoom, isRefusal, rev, type Doom, type NodeId } from "./index.js"
 import { slideStartWrites } from "./slide-starts.js"
-import type { StartRules } from "./start-rules.js"
+import type { SlideContent, StartRules } from "./start-rules.js"
 import { minter } from "./testing/agent-fixtures.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
@@ -18,25 +18,27 @@ const french: StartRules = {
   deckName: "Présentation vide",
   title: { name: "Titre", chars: "Sans titre" },
   subtitle: { name: "Sous-titre", chars: "Sous-titre" },
-  content: {
-    text: [{ op: "insert", kind: "text", textStyle: "body", text: "- Premier point" }],
-    grid: [
-      {
-        op: "insert",
-        kind: "frame",
-        rows: [
-          ["", "Colonne"],
-          ["Ligne", "Texte"],
-        ],
-      },
-    ],
-  },
 }
+
+const frenchContent: SlideContent = ({ size }) => ({
+  text: [{ op: "insert", kind: "text", textStyle: "body", text: "- Premier point" }],
+  grid: [
+    {
+      op: "paste",
+      piece: {
+        type: "frame",
+        name: "Tableau",
+        props: { box: { x: 0, y: 0, w: size.w / 2, h: 0, rotation: 0, flipH: false, flipV: false } },
+      },
+      box: { x: 120, y: 280 },
+    },
+  ],
+})
 
 function started(rules: StartRules, start: "title" | "text" | "grid"): { doom: Doom; slide: NodeId } {
   const grown = doomFromTree({ theme, slides: [{ children: [] }] })
   const slide = grown.slides[0]!
-  const writes = slideStartWrites(grown.doom, slide, minter("s"), start, placement, rules)
+  const writes = slideStartWrites(grown.doom, slide, minter("s"), start, placement, rules, frenchContent)
   const next = applyEdit(grown.doom, { once: "start", author: person, writes, rev: rev(grown.doom.rev + 1) })
   if (isRefusal(next)) throw new Error(JSON.stringify(next))
   return { doom: next, slide }
@@ -55,11 +57,12 @@ describe("a new slide follows the start rules it is given", () => {
     expect(wordsOn(doom, slide)).toEqual(["Titre", "Sans titre", "Sous-titre", "Sous-titre"])
   })
 
-  it("fills a start's content from the rules", () => {
+  it("fills a start's content from the content it is given", () => {
     const text = started(french, "text")
     expect(wordsOn(text.doom, text.slide)).toContain("Premier point")
     const grid = started(french, "grid")
-    expect(wordsOn(grid.doom, grid.slide)).toEqual(expect.arrayContaining(["Colonne", "Ligne", "Texte"]))
+    const table = childrenOf(grid.doom, grid.slide).find((node) => propOf(node, "name") === "Tableau")
+    expect(propOf(table!, "box")).toMatchObject({ x: 120, y: 280, w: 960 })
   })
 
   it("names a deck from its rules' blank name when the title is cleared", () => {

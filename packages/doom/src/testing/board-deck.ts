@@ -1,5 +1,6 @@
 import type { Intent } from "../intent-read.js"
 import type { NodeId } from "../ids.js"
+import { gridPiece } from "./grid-piece.js"
 
 const title = (slide: NodeId, text: string): Intent => ({
   op: "insert",
@@ -27,16 +28,15 @@ export function boardDeckIntents(slides: readonly NodeId[]): readonly (readonly 
     [
       title(two, "Results at a glance"),
       {
-        op: "insert",
-        kind: "frame",
+        op: "paste",
         parent: two,
-        name: "Results",
-        rows: [
+        box: { x: 120, y: 220 },
+        piece: gridPiece("Results", [
           ["Metric", "Result", "Change"],
           ["Revenue", "$4.2M", "+12% YoY"],
           ["Margin", "31%", "+2 pts"],
           ["Net retention", "118%", "Best in two years"],
-        ],
+        ]),
       },
       { op: "insert", kind: "shape", parent: two, name: "Decision", text: "Approve the expansion budget by Friday" },
     ],
@@ -107,16 +107,15 @@ export function boardDeckIntents(slides: readonly NodeId[]): readonly (readonly 
     [
       title(five, "Roadmap"),
       {
-        op: "insert",
-        kind: "frame",
+        op: "paste",
         parent: five,
-        name: "Roadmap",
-        rows: [
+        box: { x: 120, y: 220 },
+        piece: gridPiece("Roadmap", [
           ["", "Q1", "Q2", "Q3", "Q4"],
           ["Product", "Beta", "Launch", "Scale", "API"],
           ["Sales", "Pilot", "Roll out", "Expand", "Partners"],
           ["Team", "Hire 5", "Hire 8", "Hire 6", "Review"],
-        ],
+        ]),
       },
     ],
   ]

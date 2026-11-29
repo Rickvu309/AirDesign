@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { placementRules, startRules, style } from "./index.js"
+import { placementRules, startContent, startRules, style } from "./index.js"
 
 let minted = 0
 const mint = () => doom.nodeId(`p:${String((minted += 1))}`)
@@ -21,7 +21,7 @@ function added(name: string, intent: Record<string, unknown>) {
 
 function startedIn(name: string, start: doom.SlideStart) {
   const { deck, slide } = deckIn(name)
-  const writes = doom.slideStartWrites(deck, slide, mint, start, placementRules, startRules)
+  const writes = doom.slideStartWrites(deck, slide, mint, start, placementRules, startRules, startContent)
   const next = doom.applyEdit(deck, { once: start, author: { kind: "person", id: "test" }, writes, rev: doom.rev(1) })
   if (doom.isRefusal(next)) throw new Error(JSON.stringify(next))
   return doom.childrenOf(next, slide)
@@ -54,58 +54,5 @@ describe("Doom's defaults in a deck are the deck's variables", () => {
     expect(doom.propOf(body!, "box")!.y).toBeGreaterThanOrEqual(top.y + top.h + 24)
     const { made } = added("neutral", { kind: "frame", layout: "row" })
     expect(doom.propOf(made, "layout")).toMatchObject({ gap: 24 })
-  })
-
-  it.each([
-    ["consulting", { var: "text", tint: 0.85 }],
-    ["editorial", { var: "text", tint: 0.8 }],
-    ["midnight", { var: "background2", tint: 0.12 }],
-  ])("rules a table's rows in a %s deck as a hairline in the style's rule colour", (name, color) => {
-    const rows = [
-      ["", "Q3"],
-      ["North", "4"],
-      ["South", "5"],
-    ]
-    const { doom: after, made } = added(name, { kind: "frame", rows })
-    const rules = doom.childrenOf(after, made.id).filter((cell) => doom.propOf(cell, "name") === "Rule")
-    expect(rules.map((rule) => [doom.propOf(rule, "stroke")!.sides, doom.propOf(rule, "strokes")])).toEqual([
-      [{ b: 2 }, [{ kind: "solid", color: { var: "text" } }]],
-      [{ b: 1 }, [{ kind: "solid", color }]],
-    ])
-  })
-})
-
-describe("a table's cell gap", () => {
-  const rows = [
-    ["Metric", "Q3", "Q4"],
-    ...Array.from({ length: 8 }, (_, at) => [`Region ${String(at + 1)}`, "4.2", "5.1"]),
-  ]
-  const lands = (rules: doom.PlacementRules, h: number) => {
-    const { deck, slide } = deckIn("consulting")
-    const change = {
-      op: "insert",
-      parent: slide,
-      kind: "frame",
-      rows,
-      box: { x: 120, y: 280, w: 1680, h },
-    } as doom.Intent
-    return !("refused" in doom.intentWrites(deck, [change], { mint, placement: rules, starts: startRules }))
-  }
-  const shortest = (rules: doom.PlacementRules) => {
-    let [low, high] = [100, 1000]
-    while (low < high) {
-      const mid = Math.floor((low + high) / 2)
-      if (lands(rules, mid)) high = mid
-      else low = mid + 1
-    }
-    return low
-  }
-
-  it("lands every table in a box no taller than the gap of 29 before variables needed", () => {
-    const before: doom.PlacementRules = {
-      ...placementRules,
-      defaults: (theme, size) => ({ ...placementRules.defaults(theme, size), cellGap: 29 }),
-    }
-    expect(shortest(placementRules)).toBeLessThanOrEqual(shortest(before))
   })
 })

@@ -94,7 +94,6 @@ describe("kit pieces", () => {
     expect(lines.map((each) => each.name).sort()).toEqual([
       "cover",
       "numbered-callout",
-      "qa-plan-table",
       "section-tracker",
       "source-line",
       "title-block",
@@ -123,7 +122,6 @@ const placed: Readonly<Record<string, readonly Spot[]>> = {
   "source-line": [{ x: 120, y: 990 }],
   cover: [{ x: 120, y: 320 }],
   "numbered-callout": [0, 1, 2].map((at) => ({ x: 1080, y: 300 + at * 200 })),
-  "qa-plan-table": [{ x: 120, y: 280 }],
   "section-tracker": [{ x: 1320, y: 80 }],
 }
 

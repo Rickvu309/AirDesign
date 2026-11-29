@@ -203,13 +203,6 @@ const lookFields: LookFields = {
   to: field(endSchema, readEnd),
   route: choice(["straight", "elbow", "curve"]),
   lane: number(-10_000, 10_000),
-  rows: field(
-    {
-      type: "array",
-      items: { type: "array", items: { type: "string" } },
-    },
-    list(list(words(limits.valueBytes), 24, 1), 64, 1),
-  ),
   box: field(
     {
       type: "object",

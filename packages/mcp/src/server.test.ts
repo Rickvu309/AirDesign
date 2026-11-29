@@ -150,7 +150,7 @@ describe("createServer", () => {
           insert({ parent: two, kind: "text", text: "$4.2M" })
           insert({ parent: three, kind: "shape", name: "Revenue", fill: "accent1" })
           insert({ parent: four, kind: "icon", icon: "trending-up" })
-          insert({ parent: five, kind: "frame", rows: [["", "Q1"], ["Product", "Beta"]] })
+          insert({ parent: five, kind: "block", block: "table", box: { x: 120, y: 280 }, rows: [["", "Q1"], ["Product", "Beta"]] })
           get().slides.length
         `,
       })

@@ -9,7 +9,7 @@ const descriptions: Readonly<Record<string, string>> = {
   "$defs.change.properties.op":
     "insert: kind, parent, look; or kind slide, after?, group?, and the slide's look. update: target, look. replace: target, kind, look; the new layer takes the old one's place and box. copy: targets, layers or slides, each copied right after itself. move: targets. For layers, parent?, after? or before?, and box? places them together by x, y or both; w, h do not resize. With several targets or a box, parent names a slide. For slides, after is a slide id or null for first, and group? a group id or new. For one slide group, before or after names another group. reorder: targets, direction. remove: targets, layers or slides. group: targets, layout?, and the group's look. ungroup: target. variables: name?, nameFollows?, language?, theme?, colors?, fonts?. Colors and fonts override the selected theme when provided. Group ids are in get as group=<id>.",
   "$defs.change.properties.kind":
-    "slide adds a slide. text and shape hold words. line. path: d. frame groups children, or rows makes a grid. picture: fill {image}. icon.",
+    "slide adds a slide. text and shape hold words. line. path: d. frame groups children. picture: fill {image}. icon.",
   "$defs.change.properties.parent": "The slide or frame to insert into or move into.",
   "$defs.change.properties.target":
     "A node id; '<slide>.title', '<slide>.subtitle' or '<slide>.body', the node with that role; '*.title' and the like, that role on every slide.",
@@ -64,8 +64,6 @@ const descriptions: Readonly<Record<string, string>> = {
   "$defs.change.properties.route": "How a line runs between its ends.",
   "$defs.change.properties.lane":
     "Where an elbow line's middle leg runs: a y when its start leaves a top or bottom side, else an x.",
-  "$defs.change.properties.rows":
-    "Insert with kind frame. Words in a grid, one array for each row, the first row the header. Markdown works in a cell. An empty string leaves the cell empty.",
   "$defs.change.properties.box":
     "x, y, w, h in pixels on the slide, or inside the frame you add into. update, replace and move keep what you leave out. insert takes all four, or none for the largest free area.",
   "$defs.change.properties.name": "Layer name, or with variables the deck's name. Never empty.",

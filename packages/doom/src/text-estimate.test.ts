@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { textFromMarkdown } from "./markdown.js"
 import { theme } from "./sample-deck.js"
-import { textHeight, widestLine, widestWord, wrappedLines } from "./text-estimate.js"
+import { textHeight, wrappedLines } from "./text-estimate.js"
 
 const words = theme()
 const body = (markdown: string) => textFromMarkdown(markdown, "body")
@@ -37,7 +37,7 @@ describe("textHeight", () => {
   })
 })
 
-describe("wrappedLines and widestLine", () => {
+describe("wrappedLines", () => {
   it("breaks at spaces, and splits a word that is wider than the room", () => {
     expect(wrappedLines("aaa bbb ccc", 100, false)).toBe(1)
     expect(wrappedLines("aaa bbb ccc", 3, false)).toBe(3)
@@ -46,28 +46,16 @@ describe("wrappedLines and widestLine", () => {
 
   it("measures capitals wider than lower case, and upper-case styles wider than the same words", () => {
     expect(wrappedLines("WWWW WWWW", 3, false)).toBeGreaterThan(wrappedLines("iiii iiii", 3, false))
-    expect(
-      widestLine(
-        ["Revenue"],
-        { ...words, textStyles: { ...words.textStyles, body: { ...words.textStyles.body, case: "upper" } } },
-        "body",
-      ),
-    ).toBeGreaterThan(widestLine(["Revenue"], words, "body"))
+    expect(wrappedLines("Revenue Revenue", 9, true)).toBeGreaterThan(wrappedLines("Revenue Revenue", 9, false))
   })
 
-  it("answers the widest of several lines in pixels", () => {
-    expect(widestLine(["ab", "abcdef"], words, "body")).toBeGreaterThan(widestLine(["ab"], words, "body"))
-    expect(widestLine([], words, "body")).toBe(0)
-  })
-
-  it("widens a word by the weight it paints, with the bold flag as Bold", () => {
+  it("widens the words by the weight the style paints", () => {
     const at = (weight: number) => ({
       ...words,
       textStyles: { ...words.textStyles, body: { ...words.textStyles.body, weight } },
     })
-    const wide = [400, 500, 600, 700].map((weight) => widestWord(["Revenue"], at(weight), "body"))
-    expect(wide).toEqual([...wide].sort((one, two) => one - two))
-    expect(new Set(wide).size).toBe(4)
-    expect(widestWord(["Revenue"], at(500), "body", true)).toBeCloseTo(wide[3]!)
+    const text = body("Revenue grew while margin held across every region we sell into this year")
+    const tall = [400, 700].map((weight) => textHeight(text, at(weight), 300))
+    expect(tall[1]).toBeGreaterThan(tall[0]!)
   })
 })

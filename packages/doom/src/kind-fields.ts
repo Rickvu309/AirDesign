@@ -49,19 +49,17 @@ export const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = {
   shape: [...common, ...painted, ...words, "shape"],
   path: [...common, ...painted, ...words, "d", "fillStroke"],
   line: [...common, "stroke", "strokeWidth", "dash", "arrow", "startArrow", "from", "to", "route", "lane"],
-  frame: [...common, ...painted, "layout", "gap", "padding", "align", "rows", "clip"],
+  frame: [...common, ...painted, "layout", "gap", "padding", "align", "clip"],
   picture: [...common, ...painted, "shape", "fit", "crop"],
   icon: [...common, "icon", "stroke", "strokeWidth"],
 }
 
-const madeOnly: ReadonlySet<LookField> = new Set(["rows"])
 const heldOnly: ReadonlySet<LookField> = new Set(["insert"])
 
 export type LookVerb = "insert" | "update"
 
 export function lookFieldsOf(verb: LookVerb, kind: NodeKind): readonly LookField[] {
-  const skipped = verb === "insert" ? heldOnly : madeOnly
-  return kindFields[kind].filter((field) => !skipped.has(field))
+  return verb === "insert" ? kindFields[kind].filter((field) => !heldOnly.has(field)) : kindFields[kind]
 }
 
 const looks: ReadonlySet<string> = new Set(Object.values(kindFields).flat())

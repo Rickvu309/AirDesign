@@ -1,0 +1,360 @@
+{
+  "block": "plan-table",
+  "definition": "sha256:1a610b3266af3269505011d7e40a77e66f45a7d9081de9b2fb9754757407fd20",
+  "checklist": "sha256:0657e327a00e1891d20287108bf85664a8e6b392928b6b554efdfeb9e56860f7",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each of the four lines pairs one action with its owner and date, such as signing the agencies with Jonas and 15 Jan."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The four actions begin with Sign, Size, Price and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four action rows are visible beneath the headings."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The three columns are headed Action, Owner and Due, 2027."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The dates run chronologically from 15 Jan to 29 Jan to 12 Feb to 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "yes",
+        "evidence": "The table shows only Action, Owner and Due, 2027, with no status field."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action column takes up more than half the table width, leaving shorter spans for Owner and Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The body cells contain action text, names or dates such as 15 Jan, with no standalone numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The actions and owner names line up at the left edge of their respective columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The body shows action descriptions, names and day-month dates with no comparable numeric measures."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The only displayed figures are calendar days and the year, so no sub-unit decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Padding and horizontal rules separate the four populated rows, and all three columns carry content."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every action has an owner and a due date, so the table has no missing cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Header and body text sampled against the slide background measure 6.4:1 and 14.4:1, respectively."
+      }
+    },
+    "consulting": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each of the four lines pairs one action with its owner and date, such as signing the agencies with Jonas and 15 Jan."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The four actions begin with Sign, Size, Price and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four action rows are visible beneath the headings."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The three columns are headed Action, Owner and Due, 2027."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The dates run chronologically from 15 Jan to 29 Jan to 12 Feb to 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "yes",
+        "evidence": "The table shows only Action, Owner and Due, 2027, with no status field."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action column takes up more than half the table width, leaving shorter spans for Owner and Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The body cells contain action text, names or dates such as 15 Jan, with no standalone numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The actions and owner names line up at the left edge of their respective columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The body shows action descriptions, names and day-month dates with no comparable numeric measures."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The only displayed figures are calendar days and the year, so no sub-unit decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Padding and horizontal rules separate the four populated rows, and all three columns carry content."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every action has an owner and a due date, so the table has no missing cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Header and body text sampled against the slide background measure 5.8:1 and 17.4:1, respectively."
+      }
+    },
+    "editorial": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each of the four lines pairs one action with its owner and date, such as signing the agencies with Jonas and 15 Jan."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The four actions begin with Sign, Size, Price and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four action rows are visible beneath the headings."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The three columns are headed Action, Owner and Due, 2027."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The dates run chronologically from 15 Jan to 29 Jan to 12 Feb to 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "yes",
+        "evidence": "The table shows only Action, Owner and Due, 2027, with no status field."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action column takes up more than half the table width, leaving shorter spans for Owner and Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The body cells contain action text, names or dates such as 15 Jan, with no standalone numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The actions and owner names line up at the left edge of their respective columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The body shows action descriptions, names and day-month dates with no comparable numeric measures."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The only displayed figures are calendar days and the year, so no sub-unit decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Padding and horizontal rules separate the four populated rows, and all three columns carry content."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every action has an owner and a due date, so the table has no missing cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Header and body text sampled against the slide background measure 6.0:1 and 15.4:1, respectively."
+      }
+    },
+    "midnight": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each of the four lines pairs one action with its owner and date, such as signing the agencies with Jonas and 15 Jan."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The four actions begin with Sign, Size, Price and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four action rows are visible beneath the headings."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The three columns are headed Action, Owner and Due, 2027."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The dates run chronologically from 15 Jan to 29 Jan to 12 Feb to 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "yes",
+        "evidence": "The table shows only Action, Owner and Due, 2027, with no status field."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action column takes up more than half the table width, leaving shorter spans for Owner and Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The body cells contain action text, names or dates such as 15 Jan, with no standalone numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The actions and owner names line up at the left edge of their respective columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The body shows action descriptions, names and day-month dates with no comparable numeric measures."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The only displayed figures are calendar days and the year, so no sub-unit decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Padding and horizontal rules separate the four populated rows, and all three columns carry content."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every action has an owner and a due date, so the table has no missing cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Header and body text sampled against the slide background measure 7.4:1 and 16.7:1, respectively."
+      }
+    },
+    "neutral": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each of the four lines pairs one action with its owner and date, such as signing the agencies with Jonas and 15 Jan."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The four actions begin with Sign, Size, Price and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four action rows are visible beneath the headings."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The three columns are headed Action, Owner and Due, 2027."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The dates run chronologically from 15 Jan to 29 Jan to 12 Feb to 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "yes",
+        "evidence": "The table shows only Action, Owner and Due, 2027, with no status field."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action column takes up more than half the table width, leaving shorter spans for Owner and Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The body cells contain action text, names or dates such as 15 Jan, with no standalone numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The actions and owner names line up at the left edge of their respective columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The body shows action descriptions, names and day-month dates with no comparable numeric measures."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The only displayed figures are calendar days and the year, so no sub-unit decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Padding and horizontal rules separate the four populated rows, and all three columns carry content."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every action has an owner and a due date, so the table has no missing cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Header and body text sampled against the slide background measure 6.0:1 and 17.6:1, respectively."
+      }
+    },
+    "technical": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Each of the four lines pairs one action with its owner and date, such as signing the agencies with Jonas and 15 Jan."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The four actions begin with Sign, Size, Price and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four action rows are visible beneath the headings."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The three columns are headed Action, Owner and Due, 2027."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The dates run chronologically from 15 Jan to 29 Jan to 12 Feb to 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "yes",
+        "evidence": "The table shows only Action, Owner and Due, 2027, with no status field."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The Action column takes up more than half the table width, leaving shorter spans for Owner and Due."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The body cells contain action text, names or dates such as 15 Jan, with no standalone numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The actions and owner names line up at the left edge of their respective columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The body shows action descriptions, names and day-month dates with no comparable numeric measures."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The only displayed figures are calendar days and the year, so no sub-unit decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Padding and horizontal rules separate the four populated rows, and all three columns carry content."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every action has an owner and a due date, so the table has no missing cells."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Header and body text sampled against the slide background measure 7.2:1 and 15.9:1, respectively."
+      }
+    }
+  }
+}

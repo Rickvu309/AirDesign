@@ -44,12 +44,6 @@ const seen: Readonly<Record<string, Seen>> = {
   icon: { person: ["actions:icon#swap"] },
   arrow: { person: ["gesture:tool-arrow", "panel:border.end"] },
   startArrow: { person: ["panel:border.start"] },
-  rows: {
-    declined: "One simple panel. Agents still set auto layout.",
-    partly: ["gesture:edit-text"],
-  },
-  items: { person: ["gesture:edit-text", "gesture:move"] },
-  axes: { person: ["gesture:edit-text"] },
   from: { person: ["gesture:line-end"] },
   to: { person: ["gesture:line-end"] },
   route: { person: ["panel:border.route"] },
@@ -99,7 +93,6 @@ const owedToPerson = [
   "layout",
   "gap",
   "padding",
-  "rows",
   "transition",
   "spaceBefore",
   "spaceAfter",
@@ -107,23 +100,12 @@ const owedToPerson = [
   "innerShadow",
 ]
 
-const structural = new Set([
-  "op",
-  "kind",
-  "group",
-  "direction",
-  "rows",
-  "items",
-  "axes",
-  "theme",
-  "colors",
-  "fonts",
-  "nameFollows",
-])
+const structural = new Set(["op", "kind", "group", "direction", "theme", "colors", "fonts", "nameFollows"])
 
 describe("every value an agent sets names where a person sees it and changes it", () => {
   it("names every field of the agent's schema, and every op a person has", () => {
     expect([...agentFields].filter((field) => seen[field] === undefined)).toEqual([])
+    expect(Object.keys(seen).filter((field) => ![...agentFields].includes(field))).toEqual([])
     expect(
       [...agentOps].filter(
         (op) =>
@@ -160,8 +142,7 @@ describe("every value an agent sets names where a person sees it and changes it"
     expect(seen.layout).toEqual({ declined: reason, partly: ["panel:remove-auto-layout"] })
     expect(seen.gap).toEqual({ declined: reason })
     expect(seen.padding).toEqual({ declined: reason })
-    expect(seen.rows).toEqual({ declined: reason, partly: ["gesture:edit-text"] })
-    for (const field of ["align", "layout", "gap", "padding", "rows"]) expect(owedToPerson).toContain(field)
+    for (const field of ["align", "layout", "gap", "padding"]) expect(owedToPerson).toContain(field)
   })
 
   it("leaves a slide's transition and paragraph spacing to the agent, with the reason", () => {

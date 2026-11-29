@@ -133,9 +133,6 @@ _Avoid_: token link, variable reference
 The visual and layout choices an intent names for a slide or layer, such as its fill, text style, radius or box. Which choices each kind takes is its entry in `kindFields`.
 _Avoid_: style, traits, fields
 
-**grid of words**:
-A frame added with `rows`, one list of cells per row, that lays words out as a table.
-
 **problem**:
 A code that `layoutProblems` measures on a slide (`overflow`, `overlap`, `line-crosses-text`, `rule-crosses-text`, `off-slide`, `small-text`, `lone-word`, `low-contrast`) or `themeProblems` finds in an edit (`off-scale`, `off-palette`, `off-font`), with the layer and its numbers. Taste sets the limits as `ProblemRules`, and `packages/agent/src/problem-words.ts` words each one.
 _Avoid_: finding, note, warning

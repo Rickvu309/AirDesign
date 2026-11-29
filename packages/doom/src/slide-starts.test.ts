@@ -8,14 +8,14 @@ import { titleOnlyWrites } from "./slide-placeholders.js"
 import { applyEdit, isRefusal, rev, type Doom, type NodeId } from "./index.js"
 import { defaults, placement } from "./testing/placement-rules.js"
 import { testTheme } from "./testing/theme.js"
-import { starts } from "./testing/start-rules.js"
+import { content, starts } from "./testing/start-rules.js"
 
 const person = { kind: "person", id: "test" } as const
 
 function started(start: SlideStart): { doom: Doom; slide: NodeId } {
   const grown = doomFromTree({ theme: testTheme, slides: [{ children: [] }] })
   const slide = grown.slides[0]!
-  const writes = slideStartWrites(grown.doom, slide, minter("s"), start, placement, starts)
+  const writes = slideStartWrites(grown.doom, slide, minter("s"), start, placement, starts, content)
   const next = applyEdit(grown.doom, {
     once: "start",
     author: person,

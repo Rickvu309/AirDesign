@@ -223,7 +223,6 @@ describe("set by node id", () => {
     expect(refusal(richDeck(), set(ids.title, { icon: "x" }))).toMatchObject({ field: "icon" })
     expect(refusal(richDeck(), set(ids.title, { layout: "row" }))).toMatchObject({ field: "layout" })
     expect(refusal(richDeck(), set(ids.slide, { opacity: 0.5 }))).toMatchObject({ field: "opacity" })
-    expect(refusal(richDeck(), set(ids.card, { rows: [["value"]] }))).toMatchObject({ field: "rows" })
   })
 
   it("paints a slide's background", () => {

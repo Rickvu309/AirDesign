@@ -40,13 +40,7 @@ describe("rotation and flips land on the box the canvas's rotate and flip write"
       { kind: "shape", fill: "accent1" },
       { kind: "line" },
       { kind: "frame" },
-      {
-        kind: "frame",
-        rows: [
-          ["A", "B"],
-          ["1", "2"],
-        ],
-      },
+      { kind: "frame", layout: "row" },
       { kind: "icon", icon: "star" },
       { kind: "text", text: "Note" },
       { kind: "picture", fill: { image: "https://x.test/a.png" } },

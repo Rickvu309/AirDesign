@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { gridNeeds } from "./answer.js"
 import { problemNote } from "./problem-words.js"
 import { testTheme } from "@airdesign/doom/testing"
 
@@ -112,26 +111,5 @@ describe("the agent words each problem Doom measures", () => {
     ],
   ])("says what to fix for %s", (_, problem, words) => {
     expect(problemNote(fold, problem)).toBe(words)
-  })
-})
-
-describe("the agent words a grid too tight for its box", () => {
-  const cell = { row: 0, col: 1, word: "Pneumonoultramicroscopicsilicovolcanoconiosis", needs: 564, room: 71 }
-
-  it("names the row, the column and the word of the first cell too narrow for its word", () => {
-    expect(gridNeeds({ cell, more: 0, style: "caption" })).toBe(
-      "a shorter word than “Pneumonoultramicroscopicsilicovolcanoconiosis” in row 1, column 2, which needs 564 px at caption size in a column of 71 px; or fewer columns or a wider box",
-    )
-  })
-
-  it("counts the other cells too narrow for their words", () => {
-    expect(gridNeeds({ cell, more: 1, style: "caption" })).toContain("71 px (and 1 more cell); or fewer columns")
-    expect(gridNeeds({ cell, more: 3, style: "caption" })).toContain("71 px (and 3 more cells); or fewer columns")
-  })
-
-  it("names the rows and the height when every word fits but the rows do not", () => {
-    expect(gridNeeds({ rows: 30, needs: 1771, room: 400, style: "caption" })).toBe(
-      "fewer than 30 rows or a taller box: at caption size they need 1771 px and the box has 400 px",
-    )
   })
 })

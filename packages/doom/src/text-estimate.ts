@@ -50,8 +50,8 @@ export function wrappedLines(chars: string, room: number, upper: boolean): numbe
 
 type Style = Theme["textStyles"][Text["style"]]
 
-const emOf = (style: Style, bold = false) => {
-  const weight = weightOf[paintedWeight(style.weight, bold || undefined)]
+const emOf = (style: Style) => {
+  const weight = weightOf[paintedWeight(style.weight, undefined)]
   return style.size * (1 + Math.max(0, weight - weightOf.Regular) * wideningPerWeight) + style.tracking
 }
 
@@ -68,23 +68,4 @@ export function textHeight(text: Text, theme: Theme, width: Px): Px {
     total += para.spaceAfter ?? (para.list === undefined ? 0 : style.size * bulletGap)
   })
   return total
-}
-
-export function widestLine(chars: readonly string[], theme: Theme, style: Text["style"]): Px {
-  const size = theme.textStyles[style].size
-  return Math.max(0, ...chars.map((each) => wordWidth(each, theme.textStyles[style].case === "upper") * size))
-}
-
-export function widestWord(chars: readonly string[], theme: Theme, style: Text["style"], bold = false): Px {
-  const look = theme.textStyles[style]
-  const upper = look.case === "upper"
-  const em = emOf(look, bold)
-  const words = chars.flatMap((each) => each.split(/\s+/).filter((word) => word.length > 0))
-  return Math.max(0, ...words.map((word) => wordWidth(word, upper) * em))
-}
-
-export function widestWhole(chars: readonly string[], theme: Theme, style: Text["style"]): Px {
-  const look = theme.textStyles[style]
-  const upper = look.case === "upper"
-  return Math.max(0, ...chars.map((each) => wordWidth(each, upper) * emOf(look)))
 }

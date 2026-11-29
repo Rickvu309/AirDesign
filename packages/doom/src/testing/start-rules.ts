@@ -1,4 +1,5 @@
-import type { StartRules } from "../start-rules.js"
+import type { SlideContent, StartRules } from "../start-rules.js"
+import { gridPiece } from "./grid-piece.js"
 
 export const starts: StartRules = {
   deckName: "Blank deck",
@@ -9,24 +10,25 @@ export const starts: StartRules = {
   subtitleHighShare: 1 / 8,
   titleTopShare: 2 / 27,
   titleOnlyHighShare: 1 / 9,
-  content: {
-    text: [
-      {
-        op: "insert",
-        kind: "text",
-        textStyle: "body",
-        text: ["First point", "Second point", "Third point"].map((point) => `- ${point}`).join("\n"),
-      },
-    ],
-    grid: [
-      {
-        op: "insert",
-        kind: "frame",
-        rows: [
-          ["", "Column one", "Column two", "Column three"],
-          ...["Row one", "Row two", "Row three"].map((row) => [row, "Text", "Text", "Text"]),
-        ],
-      },
-    ],
-  },
 }
+
+export const content: SlideContent = () => ({
+  text: [
+    {
+      op: "insert",
+      kind: "text",
+      textStyle: "body",
+      text: ["First point", "Second point", "Third point"].map((point) => `- ${point}`).join("\n"),
+    },
+  ],
+  grid: [
+    {
+      op: "paste",
+      box: { x: 120, y: 280 },
+      piece: gridPiece("Grid", [
+        ["", "Column one", "Column two", "Column three"],
+        ...["Row one", "Row two", "Row three"].map((row) => [row, "Text", "Text", "Text"]),
+      ]),
+    },
+  ],
+})
