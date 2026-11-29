@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
-import { guideValues, kitValues, recipeValues, typedValues } from "./typed-values.mjs"
+import { guideValues, kitValues, typedValues } from "./typed-values.mjs"
 
 const plantedHex = ["#", "16191d"].join("")
 
@@ -87,34 +87,6 @@ it("finds a fixed child's typed size and an absolute child's position, but not t
   )
 })
 
-it("lets a recipe's input carry data and its block carry geometry, and finds a number typed after variables()", (what) => {
-  const script = [
-    'const rows = [["France", 268]]',
-    "const v = variables({})",
-    "const block = { boxWidth: 240 }",
-    'const half = v["layout.region.body.w"] / 2 - 1',
-    'const gap = 24 + v["space.100"]',
-    "const step = 10 ** Math.floor(Math.log10(gap))",
-    "const shown = step.toFixed(4) + gap.toPrecision(6) + 3 ** 2",
-  ].join("\n")
-  same(
-    what,
-    recipeValues(script, "charts/bar").map(({ where, value }) => [where, value]),
-    [
-      ["charts/bar:5", 24],
-      ["charts/bar:7", 3],
-    ],
-  )
-})
-
-it("counts every number in a recipe that never reads its variables", (what) => {
-  same(
-    what,
-    recipeValues("const box = { x: 120, y: 0 }", "charts/bar").map(({ value }) => value),
-    [120],
-  )
-})
-
 it("finds pixels typed in guide prose and passes names", (what) => {
   const markdown =
     "Cards take radius 16.\nPlace it at `x: 120, y: 80`.\nA bar is `chart.barMax` at most, never 64 px.\nStack copies 40 apart, at y 990, on a 1920 by 1080 slide."
@@ -125,7 +97,7 @@ it("finds pixels typed in guide prose and passes names", (what) => {
   )
 })
 
-it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
+it("reads a repo's kit, guides, definitions and Doom forms together", (what) => {
   const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
   const write = (file, text) => {
     mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
@@ -134,10 +106,6 @@ it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
   write(
     "packages/taste/files/kit/sample.json",
     JSON.stringify({ ...piece({ radius: 4 }), parameters: { stepWidth: 420 } }),
-  )
-  write(
-    "packages/taste/files/diagrams/sample/SKILL.md",
-    "Bars at `chart.barMax`.\n\n```js\nconst v = variables({})\nconst w = 64\n```\n",
   )
   write("packages/agent/src/execute/SKILL.md", "Use `x: 120`.\n")
   write("packages/taste/src/parts/sample.ts", "const weights = [0, 1, 2, 3] as const")
@@ -152,7 +120,6 @@ it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
     typedValues(root).map(({ source, value }) => [source, value]),
     [
       ["kit", 4],
-      ["recipe", 64],
       ["guide", 120],
       ["definition", 3],
       ["definition", 44],
