@@ -7,6 +7,8 @@ dependencies:
   - apps/web/src/lib
 public:
   - canvas-zoom.ts
+  - grid-camera.ts
+  - grid-layout.ts
   - hit-test.ts
   - painted-picture.ts
   - picture-file.ts

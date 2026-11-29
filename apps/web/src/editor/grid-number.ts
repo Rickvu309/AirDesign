@@ -1,4 +1,4 @@
-import { gridSpacing, type GridLayout } from "@/editor/grid-lines"
+import { gridSpacing, type GridLayout } from "@/editing/grid-layout"
 
 export type GridNumberPlacement = "above" | "inside" | "hidden"
 

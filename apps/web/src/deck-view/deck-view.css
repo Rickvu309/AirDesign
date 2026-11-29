@@ -228,11 +228,15 @@
   transform: translateX(30px);
 }
 
-.deck-view-zoom-level {
-  min-width: 42px;
+.deck-view-island [data-zoom-level] {
+  min-width: 48px;
+  height: 30px;
+  padding: 0 4px;
+  border-radius: 8px;
+  color: var(--deck-view-text);
   font-size: 12px;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
-  text-align: center;
 }
 
 .deck-view-strip {
@@ -275,45 +279,90 @@
   opacity: 0.6;
 }
 
-.deck-view [data-view-tile] {
-  position: relative;
-  border-radius: 3px;
+.deck-view-board {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
 }
 
-.deck-view [data-view-tile] > [data-slide-card] {
+.deck-view-board[data-panning] {
+  cursor: grabbing;
+}
+
+.deck-view-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.deck-view-world :is(.deck-view-card, [data-view-tile], .deck-view-lift, .deck-view-clip) {
+  --grid-scale: inherit;
+}
+
+.deck-view-card {
+  position: absolute;
+  contain: layout size style;
+}
+
+.deck-view-card[data-current] {
+  z-index: 1;
+}
+
+.deck-view-card > [data-view-tile] {
+  --focus-ring-width: calc(2px / var(--grid-scale));
+  --focus-ring-offset: calc(3px / var(--grid-scale));
+  border-radius: calc(3px / var(--grid-scale));
+}
+
+.deck-view-lift {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.deck-view-clip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: calc(3px / var(--grid-scale));
+  background-color: white;
+}
+
+.deck-view-frame {
+  border-radius: 3px;
+  box-shadow: var(--deck-view-paper-shadow);
   transition: box-shadow 180ms ease;
 }
 
-.deck-view [data-view-tile][aria-current="true"] > [data-slide-card] {
+[data-view-tile][aria-current="true"] .deck-view-frame {
   box-shadow:
     0 0 0 2px var(--deck-view-accent),
     var(--deck-view-paper-shadow);
 }
 
-.deck-view-badge {
-  position: absolute;
-  bottom: 7px;
-  left: 8px;
-  display: grid;
-  place-items: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 6px;
-  color: white;
-  background-color: rgb(20 20 20 / 0.55);
-  backdrop-filter: blur(6px);
-  font-size: 11px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  opacity: 0;
-  transition: opacity 160ms ease;
+.deck-view-world:not([data-numbered]) .deck-view-label {
+  display: none;
 }
 
-.deck-view [data-view-tile][aria-current="true"] .deck-view-badge {
-  color: var(--deck-view-on-accent);
-  background-color: var(--deck-view-accent);
-  opacity: 1;
+.deck-view-number {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding-bottom: 6px;
+  color: var(--deck-view-quiet);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  transition: color 140ms ease;
+}
+
+.deck-view-card[data-current] .deck-view-number {
+  color: var(--deck-view-accent);
+  font-weight: 600;
 }
 
 .deck-view-edge {
@@ -359,18 +408,20 @@
     opacity: 1;
   }
 
-  .deck-view [data-view-tile]:hover .deck-view-badge {
-    opacity: 1;
-  }
-
-  .deck-view [data-view-tile]:hover > [data-slide-card] {
+  .deck-view-board:not([data-panning]) [data-view-tile]:hover .deck-view-frame {
     box-shadow: var(--deck-view-paper-lift);
   }
 
-  .deck-view [data-view-tile][aria-current="true"]:hover > [data-slide-card] {
+  .deck-view-board:not([data-panning]) [data-view-tile][aria-current="true"]:hover .deck-view-frame {
     box-shadow:
       0 0 0 2px var(--deck-view-accent),
       var(--deck-view-paper-lift);
+  }
+
+  .deck-view-board:not([data-panning])
+    .deck-view-card:not([data-current]):has([data-view-tile]:hover)
+    .deck-view-number {
+    color: var(--deck-view-text);
   }
 }
 
@@ -431,18 +482,12 @@
     transition: transform 140ms var(--ease-out);
   }
 
-  .deck-view [data-view-tile] {
-    transition: transform 160ms var(--ease-out);
+  .deck-view-lift {
+    transition: transform 180ms var(--ease-out);
   }
 
-  .deck-view [data-view-tile]:active {
+  .deck-view-board:not([data-panning]) [data-view-tile]:active > .deck-view-lift {
     transform: scale(0.97);
-  }
-
-  .deck-view [data-view-tile] > [data-slide-card] {
-    transition:
-      transform 180ms var(--ease-out),
-      box-shadow 180ms ease;
   }
 
   .deck-view-edge {
@@ -452,8 +497,8 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .deck-view [data-view-tile]:hover > [data-slide-card] {
-      transform: translateY(-2px);
+    .deck-view-board:not([data-panning]) [data-view-tile]:hover:not(:active) > .deck-view-lift {
+      transform: translateY(calc(-2px / var(--grid-scale)));
     }
   }
 }

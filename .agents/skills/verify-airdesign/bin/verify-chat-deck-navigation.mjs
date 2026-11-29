@@ -97,6 +97,68 @@ export async function settledIsland(view) {
   return islandFits(view)
 }
 
+export async function verifyDeckCanvas({ page, view, note }) {
+  const tiles = view.locator("[data-view-tile]")
+  const level = view.locator("[data-zoom-level]")
+  const look = view.locator("[data-deck-view-look]")
+  const box = (index) => tiles.nth(index).boundingBox()
+  const near = (value, within = 0.5) => ({ asymmetricMatch: (actual) => Math.abs(actual - value) < within })
+  const fitted = await level.textContent()
+  const start = await box(1)
+  const canvas = view.locator("[data-deck-canvas]")
+  const room = await canvas.boundingBox()
+  await canvas.evaluate((element) => {
+    window.wheeled = 0
+    element.addEventListener("wheel", (event) => {
+      window.wheeled += event.deltaY
+    })
+  })
+  await page.mouse.move(room.x + room.width / 2, room.y + room.height / 2)
+  await page.mouse.wheel(0, 120)
+  await expect.poll(() => canvas.evaluate(() => window.wheeled)).toBeGreaterThan(0)
+  const wheeled = await canvas.evaluate(() => window.wheeled)
+  await expect.poll(async () => (await box(1)).y).toEqual(near(start.y - wheeled))
+  expect((await box(1)).x).toEqual(near(start.x))
+  await expect(level).toHaveText(fitted)
+  const panned = await box(1)
+  await page.keyboard.down("ControlLeft")
+  await page.mouse.wheel(0, -10)
+  await page.keyboard.up("ControlLeft")
+  await expect(level).not.toHaveText(fitted)
+  const pinched = (await canvas.evaluate(() => window.wheeled)) - wheeled
+  const zoomed = await box(1)
+  expect(zoomed.width / panned.width).toEqual(near(Math.exp(-pinched * 0.01), 0.002))
+  const grab = { x: zoomed.x + zoomed.width / 2, y: zoomed.y + zoomed.height / 2 }
+  await page.mouse.move(grab.x, grab.y)
+  await page.mouse.down()
+  await page.mouse.move(grab.x + 30, grab.y + 20, { steps: 5 })
+  await page.mouse.up()
+  await expect(look).toHaveAttribute("data-deck-view-look", "grid")
+  expect((await box(1)).x).toEqual(near(zoomed.x + 30))
+  expect((await box(1)).y).toEqual(near(zoomed.y + 20))
+  const stepped = await box(1)
+  await view.getByRole("button", { name: zoomCopy.zoomIn }).click()
+  await expect.poll(async () => (await box(1)).width / stepped.width).toEqual(near(1.25, 0.002))
+  await view.getByRole("button", { name: zoomCopy.zoomIn }).click()
+  await view.getByRole("button", { name: zoomCopy.zoomIn }).click()
+  await page.keyboard.press("ArrowDown")
+  await expect(tiles.nth(4)).toHaveAttribute("aria-current", "true")
+  const shown = await box(4)
+  expect(shown.x).toBeGreaterThanOrEqual(room.x)
+  expect(shown.y).toBeGreaterThanOrEqual(room.y)
+  expect(shown.x + shown.width).toBeLessThanOrEqual(room.x + room.width)
+  expect(shown.y + shown.height).toBeLessThanOrEqual(room.y + room.height)
+  await page.keyboard.press("ArrowUp")
+  await expect(tiles.first()).toHaveAttribute("aria-current", "true")
+  await level.click()
+  await expect(level).toHaveText(fitted)
+  await expect.poll(async () => (await box(1)).x).toEqual(near(start.x))
+  expect((await box(1)).y).toEqual(near(start.y))
+  note(
+    `The grid opened fitted at ${fitted}. The wheel panned ${wheeled} px, Ctrl with the wheel zoomed ${(zoomed.width / panned.width).toFixed(3)}x at the pointer, a 36 px drag on a slide panned without opening it, Zoom in stepped 1.25x, ArrowDown moved to slide 5 and kept it in view, and the level fitted every slide again.`,
+  )
+}
+
 export async function verifyChatDeckNavigation({
   page,
   view,
@@ -228,13 +290,7 @@ export async function verifyChatDeckNavigation({
   await expect(showing).toHaveCount(0)
   const grid = await settledIsland(view)
   await captures.fullscreen()
-  const tileWidth = async () => (await tiles.first().boundingBox()).width
-  const atHundred = await tileWidth()
-  await view.getByRole("button", { name: zoomCopy.zoomIn }).click()
-  await expect(view.getByText(deckViewCopy.zoomLevel(150), { exact: true })).toBeVisible()
-  expect(await tileWidth()).toBeGreaterThan(atHundred)
-  await view.getByRole("button", { name: zoomCopy.zoomOut }).click()
-  expect(await tileWidth()).toBe(atHundred)
+  await verifyDeckCanvas({ page, view, note })
   await measure("fullscreen grid", { island: view.locator("[data-deck-view-island]"), tile: tiles.first() })
 
   await tiles.nth(1).click()

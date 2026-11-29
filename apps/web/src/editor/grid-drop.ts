@@ -1,4 +1,4 @@
-import type { GridCard, GridLayout, GridRect, GridSize } from "@/editor/grid-lines"
+import type { GridCard, GridLayout, GridRect, GridSize } from "@/editing/grid-layout"
 import { gridAnchor, gridMovePlacement, sameGroups, type GridMoveSide } from "@/editor/grid-move"
 
 export type GridRange = { readonly start: number; readonly end: number }

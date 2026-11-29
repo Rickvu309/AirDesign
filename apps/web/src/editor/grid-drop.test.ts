@@ -14,7 +14,7 @@ import {
   slotUnder,
   terminalGroupBand,
 } from "@/editor/grid-drop"
-import { gridLayout } from "@/editor/grid-lines"
+import { gridLayout } from "@/editing/grid-layout"
 import { nodeId } from "@airdesign/doom"
 
 const card = { left: 100, width: 300 }

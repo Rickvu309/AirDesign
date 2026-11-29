@@ -2,8 +2,8 @@ import * as doom from "@airdesign/doom"
 import { exportRoutes } from "@/export/export-routes"
 import { editorRoutes } from "./editor-routes"
 import { airaSamples, EditorSample, groupedSample, sampleText, saveSamples } from "./editor-sample"
-import { gridLayout } from "./grid-lines"
-import { fittedGridCards } from "./grid-viewport"
+import { gridLayout } from "@/editing/grid-layout"
+import { fittedGridCards } from "@/editing/grid-camera"
 
 const gridRoom = { width: 1470, height: 923 - 96 - 76 }
 

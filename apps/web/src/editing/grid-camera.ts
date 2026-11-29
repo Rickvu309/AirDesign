@@ -1,6 +1,6 @@
 import { arrowOf } from "@/lib/gestures"
 import { zoomRanges } from "@/editing/canvas-zoom"
-import type { GridLayout, GridRect, GridSize } from "@/editor/grid-lines"
+import type { GridLayout, GridRect, GridSize } from "@/editing/grid-layout"
 
 export type GridView = { readonly x: number; readonly y: number; readonly scale: number }
 export type GridCamera = "fit" | GridView

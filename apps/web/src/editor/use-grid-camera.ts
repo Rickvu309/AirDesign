@@ -3,7 +3,7 @@ import { gestureFor, releases } from "@/lib/gestures"
 import { steppedZoom, zoomKey, zoomRanges, type Zoom } from "@/editing/canvas-zoom"
 import { editorOwnsKey } from "@/editor/editor-key-ownership"
 import { gridZoomPlacement } from "@/editor/grid-number"
-import type { GridLayout, GridRect, GridSize } from "@/editor/grid-lines"
+import type { GridLayout, GridRect, GridSize } from "@/editing/grid-layout"
 import type { GridElementFrame } from "@/editor/use-grid-editing"
 import {
   arrowGrid,
@@ -25,7 +25,7 @@ import {
   zoomedGridBy,
   type GridCamera,
   type GridView,
-} from "@/editor/grid-viewport"
+} from "@/editing/grid-camera"
 import { typing } from "./use-canvas-keys"
 
 const settleAfter = 180

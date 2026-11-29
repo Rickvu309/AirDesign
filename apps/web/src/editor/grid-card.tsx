@@ -4,7 +4,7 @@ import { slideListCopy } from "@/copy/slide-list-copy"
 import { slideNumberLabel } from "@/lib/slide-numbering"
 import { GridGapAdd } from "@/editor/grid-gap-add"
 import type { GridNumberPlacement } from "@/editor/grid-number"
-import type { GridCard as Placed } from "@/editor/grid-lines"
+import type { GridCard as Placed } from "@/editing/grid-layout"
 import { SkippedSlide } from "@/editor/skipped-slide"
 import { Thumb } from "./thumb"
 

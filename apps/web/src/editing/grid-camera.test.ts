@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { gridLayout, gridSpacing } from "@/editor/grid-lines"
+import { gridLayout, gridSpacing } from "@/editing/grid-layout"
 import {
   arrowGrid,
   boundedGridScale,
@@ -18,7 +18,7 @@ import {
   revealedGrid,
   wheeledGrid,
   zoomedGrid,
-} from "./grid-viewport"
+} from "@/editing/grid-camera"
 
 const wide = { width: 1920, height: 1080 }
 const fourByThree = { width: 1440, height: 1080 }
