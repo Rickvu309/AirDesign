@@ -115,6 +115,25 @@ describe("readForAgent", () => {
     expect(line).toContain("layout=plot x=band:6 y=linear:-30..412.5 padding=72,0,0,0")
   })
 
+  it("names a graph's direction, arrangement and gaps", () => {
+    const graphed = apply(doom, [
+      {
+        node: ids.card,
+        prop: "layout",
+        value: {
+          mode: "graph",
+          direction: "down",
+          arrange: "ranks",
+          rankGap: 48,
+          gap: 64,
+          padding: { t: 0, r: 0, b: 0, l: 160 },
+        },
+      },
+    ])
+    const line = lines(readForAgent(graphed, "all")).find((line) => line.trim().startsWith(ids.card))
+    expect(line).toContain("layout=graph direction=down arrange=ranks gap=64 rankGap=48 padding=0,0,0,160")
+  })
+
   it("names a frame, a line, an icon and a role", () => {
     const frame = read.find((line) => line.includes(more.frame))!
     expect(frame).toContain(`${more.frame} frame`)

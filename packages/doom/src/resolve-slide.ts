@@ -30,7 +30,7 @@ function geometryOf(context: Context, node: Node, box: Box): ResolvedGeometry {
   if (geometry.kind === "preset") return { kind: "preset", name: geometry.name, adjust: geometry.adjust ?? [] }
   if (geometry.kind === "path") return { ...geometry, ...scalePath(geometry.d, box.w, box.h) }
   const parent = (node as { parent?: { id: NodeId } | null }).parent?.id
-  const { from, to, points } = lineRoute(context.doom, context.boxes, parent, geometry)
+  const { from, to, points } = lineRoute(context.doom, context.boxes, parent, geometry, node.id)
   const local = (point: { readonly x: number; readonly y: number }) => ({ x: point.x - box.x, y: point.y - box.y })
   const hasLength = points.some((point) => point.x !== from.x || point.y !== from.y)
   return {

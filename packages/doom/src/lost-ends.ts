@@ -110,7 +110,7 @@ export function freedInFold(before: Doom, after: Doom, writes: readonly Write[])
     const parent = parentOf(after.nodes.get(id))?.id
     const stays = onDeck(before.nodes, id) && parentOf(before.nodes.get(id))?.id === parent
     const from = stays ? before : after
-    const route = lineRoute(from, storedBoxes(from.nodes, [parent, ...dead]), parent, line)
+    const route = lineRoute(from, storedBoxes(from.nodes, [parent, ...dead]), parent, line, id)
     freed.set(id, {
       ...line,
       start: deadIn(after.nodes, line.start) ? route.from : line.start,

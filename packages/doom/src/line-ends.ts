@@ -3,6 +3,7 @@ import type { Box, LayoutBox, Point } from "./resolved.js"
 import type { Doom } from "./doom.js"
 import { propOf } from "./doom-walk.js"
 import { curvePoints, elbowPoints, type RouteEnd, type Side } from "./line-route.js"
+import { graphRoute } from "./graph-routes.js"
 import { distanceToSegment, outlineRings, type Shaped, type Site, siteSpot } from "./preset-geometry.js"
 import type { Props } from "./props.js"
 
@@ -103,12 +104,33 @@ export function endOnShape(
 
 export type LineRoute = { readonly from: Point; readonly to: Point; readonly points: readonly Point[] }
 
-export function lineRoute(
+const withAlong = (end: Line["start"], along: number | undefined): Line["start"] =>
+  "node" in end && end.along === undefined && along !== undefined ? { ...end, along } : end
+
+export function graphLine(
   doom: Doom,
   boxes: ReadonlyMap<NodeId, Box>,
   parent: NodeId | undefined,
   line: Line,
+  id: NodeId | undefined,
+): Line {
+  const routed = parent === undefined || id === undefined ? undefined : graphRoute(doom, boxes, parent, id)
+  if (routed === undefined) return line
+  const start = withAlong(line.start, routed.along[0])
+  const end = withAlong(line.end, routed.along[1])
+  const channels = line.channels ?? routed.channels
+  if (start === line.start && end === line.end && channels === line.channels) return line
+  return { ...line, start, end, ...(channels === undefined ? {} : { channels }) }
+}
+
+export function lineRoute(
+  doom: Doom,
+  boxes: ReadonlyMap<NodeId, Box>,
+  parent: NodeId | undefined,
+  drawn: Line,
+  id?: NodeId,
 ): LineRoute {
+  const line = graphLine(doom, boxes, parent, drawn, id)
   const origin = (parent === undefined ? null : positionOf(doom, boxes, parent, true)) ?? { x: 0, y: 0 }
   const resolve = (end: Line["start"]): RouteEnd => {
     if ("x" in end) return { at: { x: end.x, y: end.y }, side: null, around: null }
