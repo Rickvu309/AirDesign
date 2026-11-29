@@ -1,11 +1,15 @@
 import { resolveVariables, type Theme, themeVariables, type VariableLayer, type Variables } from "@airdesign/doom"
 
 import core from "../files/variables/core.json" with { type: "json" }
+import standard from "../files/variables/formats/standard.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
 import { style, styleOf } from "./styles.js"
 
 export type Format = { readonly name: string; readonly variables: VariableLayer }
-export const formats: readonly Format[] = [{ name: "wide", variables: wide }]
+export const formats: readonly Format[] = [
+  { name: "wide", variables: wide },
+  { name: "standard", variables: standard },
+]
 
 type Size = { readonly w: number; readonly h: number }
 
