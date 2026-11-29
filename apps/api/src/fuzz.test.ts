@@ -591,28 +591,25 @@ describe("hostile input over every route", () => {
 
   it("answers every body over the cap with 413 size, whatever its framing", async () => {
     const wrong: string[] = []
-    const framings = [
-      { size: bodyCap + 1 },
-      { size: bodyCap * 3 },
-      { size: bodyCap + 1, chunked: true as const },
-      { size: bodyCap * 3, chunked: true as const },
-    ]
+    const large = Buffer.alloc(bodyCap * 3, 0x78)
+    const justOver = large.subarray(0, bodyCap + 1)
     for (const route of routes) {
       const good = goods[keyOf(route)]?.[0]
       if (good === undefined || (good.shape !== "json" && good.shape !== "form")) continue
       const type = `content-type: ${good.shape === "json" ? jsonType : formType}`
-      for (const { size, ...framing } of framings) {
-        const answer = await send({
-          method: route.method === "any" ? "POST" : route.method,
-          target: route.path,
-          headers: [...signedHeaders(), type],
-          body: Buffer.alloc(size, 0x78),
-          ...framing,
-        })
-        if (answer.status !== 413 || !answer.text.endsWith('{"ok":false,"refusal":"size"}')) {
-          wrong.push(record(`${keyOf(route)} ${String(size)} ${JSON.stringify(framing)}`, answer))
+      for (const framing of [{}, { chunked: true }] as const)
+        for (const body of [justOver, large]) {
+          const answer = await send({
+            method: route.method === "any" ? "POST" : route.method,
+            target: route.path,
+            headers: [...signedHeaders(), type],
+            body,
+            ...framing,
+          })
+          if (answer.status !== 413 || !answer.text.endsWith('{"ok":false,"refusal":"size"}')) {
+            wrong.push(record(`${keyOf(route)} ${String(body.length)} ${JSON.stringify(framing)}`, answer))
+          }
         }
-      }
     }
     expect(wrong).toEqual([])
   }, 20_000)

@@ -1,16 +1,14 @@
 import { Client } from "pg"
 import { expect, it } from "vitest"
-import { createRole } from "./platform/provision.js"
-import { startEmptyCluster } from "./testing/postgres-setup.js"
+import { unmigratedDatabase } from "./testing/harness.js"
 import { applySchema } from "./platform/schema.js"
 import { migrations } from "./platform/testing/migrations.js"
 
 it("keeps existing accounts optional and asks new accounts for a name", async () => {
-  const cluster = await startEmptyCluster()
-  const db = new Client({ connectionString: `postgres://postgres@127.0.0.1:${String(cluster.port)}/postgres` })
+  const database = await unmigratedDatabase()
+  const db = new Client({ connectionString: database.admin })
   try {
     await db.connect()
-    for (const role of ["session", "deck", "listen"]) await createRole(db, role, "local-test")
     await applySchema(
       db,
       migrations.filter(({ id }) => id < 17),
@@ -34,7 +32,10 @@ it("keeps existing accounts optional and asks new accounts for a name", async ()
       { name: "林" },
     ])
   } finally {
-    await db.end()
-    await cluster.stop()
+    try {
+      await db.end()
+    } finally {
+      await database.drop()
+    }
   }
 })

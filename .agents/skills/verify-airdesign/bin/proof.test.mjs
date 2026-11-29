@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from "node:child_process"
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { expect, it } from "vitest"
@@ -191,9 +191,10 @@ it("keeps what it started only when the work succeeded and it was asked to", asy
   expect(stopped).toEqual(["kept"])
 })
 
-it("stops what it started and ends a launch in flight when interrupted", async () => {
-  const { repo } = repoWithBase()
-  const marker = path.join(mkdtempSync(path.join(tmpdir(), "interrupt-")), "stopped")
+it("stops what it started and ends a launch in flight when interrupted", async ({ onTestFinished }) => {
+  const repo = mkdtempSync(path.join(tmpdir(), "interrupt-"))
+  onTestFinished(() => rmSync(repo, { recursive: true, force: true }))
+  const marker = path.join(repo, "stopped")
   const script = `
     import { spawn } from "node:child_process"
     import { appendFileSync } from "node:fs"
@@ -203,13 +204,15 @@ it("stops what it started and ends a launch in flight when interrupted", async (
     const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { detached: true, stdio: "ignore" })
     const ended = new Promise((resolve) => child.on("close", resolve))
     cleanup.launching.add({ child, ended })
-    appendFileSync(${JSON.stringify(marker)}, "launching " + child.pid + "\\n")
     try {
       await cleaning({
         cleanup,
         runtime: { repo: ${JSON.stringify(repo)} },
         stop: (run, at) => appendFileSync(${JSON.stringify(marker)}, "stopped " + run + " " + at + "\\n"),
-        body: () => new Promise(() => setInterval(() => {}, 1000)),
+        body: () => {
+          appendFileSync(${JSON.stringify(marker)}, "launching " + child.pid + "\\n")
+          return new Promise(() => setInterval(() => {}, 1000))
+        },
       })
     } catch (error) {
       appendFileSync(${JSON.stringify(marker)}, String(error.message) + "\\n")
@@ -220,7 +223,6 @@ it("stops what it started and ends a launch in flight when interrupted", async (
   const closed = new Promise((resolve) => child.on("close", resolve))
   for (let waited = 0; waited < 20_000 && !existsSync(marker); waited += 100)
     await new Promise((resolve) => setTimeout(resolve, 100))
-  await new Promise((resolve) => setTimeout(resolve, 500))
   child.kill("SIGINT")
   expect(await closed).toBe(2)
   const lines = readFileSync(marker, "utf8").trim().split("\n")

@@ -77,24 +77,35 @@ function expectFresh(fold: doom.Doom, fresh: doom.Doom, label: string) {
 }
 
 describe("every block after a style or format switch", () => {
-  for (const from of styles)
-    it(`equals the block placed fresh, and rebuilt, when a deck in ${from.id} switches to any other style`, () => {
-      const deck = placed(from.theme, wide)
-      for (const to of styles.filter((each) => each !== from)) {
-        const after = switched(deck, "theme", to.theme)
-        const fresh = placed(to.theme, wide)
+  const wideDecks = new Map<string, doom.Doom>()
+  const wideDeck = ({ id, theme }: (typeof styles)[number]) => {
+    let deck = wideDecks.get(id)
+    if (deck === undefined) {
+      deck = placed(theme, wide)
+      wideDecks.set(id, deck)
+    }
+    return deck
+  }
+
+  for (const from of styles) {
+    for (const to of styles.filter((each) => each !== from)) {
+      it(`equals the block placed fresh, and rebuilt, after switching from ${from.id} to ${to.id}`, () => {
+        const after = switched(wideDeck(from), "theme", to.theme)
+        const fresh = wideDeck(to)
         expectFresh(after, fresh, `${from.id} to ${to.id}`)
         const again = names.reduce(rebuilt, after)
         expectFresh(again, fresh, `${from.id} to ${to.id}, rebuilt`)
-      }
-    })
+      })
+    }
+  }
 
-  it("equals the block placed fresh, and rebuilt, when a wide deck switches to 4:3 in every style", () => {
-    for (const { id, theme } of styles) {
-      const after = switched(placed(theme, wide), "size", standard)
+  for (const style of styles) {
+    const { id, theme } = style
+    it(`equals the block placed fresh, and rebuilt, after switching ${id} from wide to 4:3`, () => {
+      const after = switched(wideDeck(style), "size", standard)
       const fresh = placed(theme, standard)
       expectFresh(after, fresh, `${id} wide to 4:3`)
       expectFresh(names.reduce(rebuilt, after), fresh, `${id} wide to 4:3, rebuilt`)
-    }
-  })
+    })
+  }
 })

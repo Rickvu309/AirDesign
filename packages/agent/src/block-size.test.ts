@@ -1,14 +1,14 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { blocks, formats, styles } from "@airdesign/taste"
-import { describe, expect, it } from "vitest"
+import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const estimate = doom.measureWith({})
 
-function agent(size: doom.Props["size"], options: object = {}) {
+function agent(size: doom.Props["size"]) {
   const decks = memoryDecks(
     () => doom.doomFromTree({ theme: testTheme, size, slides: [{ name: "Title", children: [] }] }).doom,
   )
@@ -29,7 +29,7 @@ function agent(size: doom.Props["size"], options: object = {}) {
   return {
     execute,
     made: async () => {
-      const { ok, fields } = await execute(`createDeck(${JSON.stringify(options)})`)
+      const { ok, fields } = await execute("createDeck()")
       expect(ok, JSON.stringify(fields)).toBe(true)
       return fields as { deck: string; slides: string[] }
     },
@@ -39,12 +39,21 @@ function agent(size: doom.Props["size"], options: object = {}) {
 describe("a block's size", () => {
   for (const { name: format, size } of formats)
     for (const { id: style } of styles)
-      it(`draws every block with no problems at its minimum box, its own box and half again its own size in ${style} / ${format}`, async () => {
-        const by = agent(size, { format, style })
-        const { deck, slides } = await by.made()
-        for (const { name: block, minimum } of blocks()) {
-          const answer = await by.execute(
-            `
+      describe(`${style} / ${format}`, () => {
+        const by = agent(size)
+        let created: Awaited<ReturnType<typeof by.execute>>
+        beforeAll(async () => {
+          created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)
+        })
+        it("creates a deck for the block fixtures", () => {
+          expect(created.ok, JSON.stringify(created.fields)).toBe(true)
+        })
+        it.each([...blocks()])(
+          "draws $name without problems at its minimum, default and one-and-a-half size",
+          async ({ name: block, minimum }) => {
+            const { deck, slides } = created.fields as { deck: string; slides: string[] }
+            const answer = await by.execute(
+              `
               const v = variables({})
               const at = { x: v["layout.margin.side"], y: 0 }
               const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at })
@@ -58,11 +67,12 @@ describe("a block's size", () => {
                 return problems
               })
             `,
-            deck,
-          )
-          expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-          expect(answer.fields.result, `${block} in ${style}`).toEqual([[], [], []])
-        }
+              deck,
+            )
+            expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+            expect(answer.fields.result, `${block} in ${style}`).toEqual([[], [], []])
+          },
+        )
       })
 
   it("refuses to place or resize a block below the minimum of its layout, naming it and the narrower layout", async () => {

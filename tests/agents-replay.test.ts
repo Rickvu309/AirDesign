@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest"
 import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
 import * as view from "../specs/agents/view.mjs"
 import { dumpTopics } from "./spec-dump.js"
-import { parseDot, type Graph } from "./spec-graph.js"
+import { edgesBySource, parseDot, type Graph } from "./spec-graph.js"
 import { testTheme } from "@airdesign/doom/testing"
 
 type Spec = Graph["states"] extends Map<string, infer State> ? State : never
@@ -143,13 +143,25 @@ function observe(world: World): Spec {
 const refusalOf = (answer: Record<string, unknown>) =>
   answer.ok === true ? undefined : typeof answer.refusal === "string" ? answer.refusal : "unexpected"
 
+const refusals = new WeakMap<World, string>()
+
 function refusedCall(world: World, done: Awaited<ReturnType<typeof call>>, refusal: string): World {
-  expect(doom.propOf(done.server.nodes.get(start.x), "text"), `text after ${refusal}`).toEqual(
-    doom.propOf(world.server.nodes.get(start.x), "text"),
-  )
+  const returned = { ...world, server: done.server, reads: done.reads, calls: done.calls, out: refusal }
+  refusals.set(returned, refusal)
+  return returned
+}
+
+function expectRefusals(world: World, outcomes: readonly World[]) {
   const phases = (fold: doom.Doom) => [...fold.runs].map(([id, run]) => [id, run.phase])
-  expect(phases(done.server), `run phases after ${refusal}`).toEqual(phases(world.server))
-  return { ...world, server: done.server, reads: done.reads, calls: done.calls, out: refusal }
+  for (const outcome of outcomes) {
+    if (outcome === world) continue
+    const refusal = refusals.get(outcome)
+    if (refusal === undefined) continue
+    expect(doom.propOf(outcome.server.nodes.get(start.x), "text"), `text after ${refusal}`).toEqual(
+      doom.propOf(world.server.nodes.get(start.x), "text"),
+    )
+    expect(phases(outcome.server), `run phases after ${refusal}`).toEqual(phases(world.server))
+  }
 }
 
 async function edits(world: World, by: Agent, run?: ModelRun): Promise<World> {
@@ -273,16 +285,23 @@ async function replayed(graph: Graph, failures: string[]) {
   const reached = new Map<string, World>([[first[0], empty]])
   const queued = [first[0]]
   const seen = { edges: 0, landed: 0, fenced: 0, stopped: 0, already: 0, restarted: 0, stale: 0, reread: 0 }
+  const edges = edgesBySource(graph)
   while (queued.length > 0) {
     const from = queued.shift() as string
     const world = reached.get(from) as World
     const source = graph.states.get(from) as Spec
     const found = differences(source, observe(world))
     if (found.length > 0) failures.push(`agents ${view.state(source)}\n  the code holds ${found.join("; ")}`)
-    for (const edge of graph.edges.filter((each) => each.from === from)) {
+    const byAction = new Map<string, readonly World[]>()
+    for (const edge of edges.get(from) ?? []) {
       const target = graph.states.get(edge.to) as Spec
       seen.edges += 1
-      const outcomes = await step(world, edge.action)
+      let outcomes = byAction.get(edge.action)
+      if (outcomes === undefined) {
+        outcomes = await step(world, edge.action)
+        byAction.set(edge.action, outcomes)
+      }
+      expectRefusals(world, outcomes)
       const matching = outcomes.find((outcome) => differences(target, observe(outcome)).length === 0)
       if (matching === undefined) {
         const nearest = outcomes

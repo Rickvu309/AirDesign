@@ -9,10 +9,19 @@ const blank = (): { width: number; height: number; data: Uint8Array } => {
   return { width, height, data: new Uint8Array(width * height * 4).fill(255) }
 }
 
-function paint(picture: ReturnType<typeof blank>, hex: string, covers: (x: number, y: number) => boolean) {
+function paint(
+  picture: ReturnType<typeof blank>,
+  hex: string,
+  box: { x: number; y: number; w: number; h: number },
+  covers: (x: number, y: number) => boolean,
+) {
   const color = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16))
-  for (let row = 0; row < picture.height; row++)
-    for (let column = 0; column < picture.width; column++)
+  const left = Math.max(0, Math.ceil(box.x * scale))
+  const top = Math.max(0, Math.ceil(box.y * scale))
+  const right = Math.min(picture.width - 1, Math.floor((box.x + box.w) * scale))
+  const bottom = Math.min(picture.height - 1, Math.floor((box.y + box.h) * scale))
+  for (let row = top; row <= bottom; row++)
+    for (let column = left; column <= right; column++)
       if (covers(column / scale, row / scale)) picture.data.set(color, (row * picture.width + column) * 4)
 }
 
@@ -20,7 +29,7 @@ const nearFull = (picture: ReturnType<typeof blank>, skip: number | undefined) =
   sweeps.forEach(({ corner, ring }, index) => {
     if (index === skip) return
     const [cx, cy] = [corner[0] + sweepSize / 2, corner[1] + sweepSize / 2]
-    paint(picture, nearFullColor, (x, y) => {
+    paint(picture, nearFullColor, { x: corner[0], y: corner[1], w: sweepSize, h: sweepSize }, (x, y) => {
       const reach = Math.hypot(x - cx, y - cy)
       return reach <= sweepSize / 2 && (!ring || reach >= sweepSize * 0.29)
     })
@@ -42,14 +51,10 @@ describe("path parity measures", () => {
     const drawn = (count: number) => {
       const picture = blank()
       const run = dashed.box.w / (count * 2)
-      paint(picture, ink, (x, y) => {
+      const middle = dashed.box.y + dashed.box.h / 2
+      paint(picture, ink, { x: dashed.box.x, y: middle - 6, w: dashed.box.w, h: 12 }, (x, y) => {
         const along = x - dashed.box.x
-        return (
-          Math.abs(y - (dashed.box.y + dashed.box.h / 2)) < 6 &&
-          along >= 0 &&
-          along < dashed.box.w - 1 &&
-          Math.floor(along / run) % 2 === 0
-        )
+        return Math.abs(y - middle) < 6 && along >= 0 && along < dashed.box.w - 1 && Math.floor(along / run) % 2 === 0
       })
       return picture
     }

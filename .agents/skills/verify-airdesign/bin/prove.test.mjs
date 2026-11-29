@@ -1,4 +1,7 @@
-import { fileURLToPath } from "node:url"
+import { execFileSync } from "node:child_process"
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { proofPlan } from "./prove-plan.mjs"
 import { lookResult, readFacts } from "./prove.mjs"
@@ -173,9 +176,27 @@ describe("proofPlan", () => {
 })
 
 describe("readFacts", () => {
-  it("takes the reads the gate already scanned, so one gate run scans the tests once", async () => {
+  it("takes the reads the gate already scanned, so one gate run scans the tests once", async ({ onTestFinished }) => {
+    const repo = mkdtempSync(path.join(tmpdir(), "proof-facts-"))
+    onTestFinished(() => rmSync(repo, { recursive: true, force: true }))
+    for (const dir of ["apps/web/src", "apps/api", "scripts", "specs"])
+      mkdirSync(path.join(repo, dir), { recursive: true })
+    const testFixtures = path.join(repo, "tests")
+    mkdirSync(path.join(testFixtures, "browser"), { recursive: true })
+    for (const app of ["web", "api"]) writeFileSync(path.join(repo, "apps", app, "package.json"), "{}")
+    copyFileSync(
+      new URL("../../../../scripts/spec-replays.mjs", import.meta.url),
+      path.join(repo, "scripts/spec-replays.mjs"),
+    )
+    writeFileSync(
+      path.join(repo, "scripts/test-reads.mjs"),
+      'export const testReads = () => { throw new Error("already scanned") }',
+    )
+    const git = (...args) => execFileSync("git", args, { cwd: repo, stdio: "pipe" })
+    git("init", "-q")
+    git("-c", "user.name=proof", "-c", "user.email=proof@example.com", "commit", "-qm", "base", "--allow-empty")
     const reads = { "scripts/rule-table.test.mjs": ["AGENTS.md"] }
-    const facts = await readFacts(fileURLToPath(new URL("../../../../", import.meta.url)), "HEAD", { reads })
+    const facts = await readFacts(repo, "HEAD", { reads })
     expect(facts.reads).toBe(reads)
   })
 })

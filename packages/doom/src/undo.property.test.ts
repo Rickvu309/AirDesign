@@ -40,8 +40,7 @@ function sentTo(fold: Doom, edit: Edit) {
   return applyEdit(fold, { ...edit, writes, rev: rev(fold.rev + 1) })
 }
 
-function stepBefore(fold: Doom, before: Doom, step: Landed, by: UndoBy): Composed {
-  const writes = invert(before, fold, step, by.owned)
+function stepBefore(fold: Doom, before: Doom, writes: readonly Write[], by: UndoBy): Composed {
   if (writes.length === 0) return { after: fold, writes }
   const freed = freeLineEnds(fold, writes, by.measure, fold, before)
   const after = shownOn(fold, envelope(by, freed))
@@ -239,11 +238,11 @@ function compare(list: readonly Act[], stripped: boolean, pick: number) {
   const step = world.steps[pick % Math.max(1, world.steps.length)]
   if (step !== undefined) {
     const undone = undo(fold, { step: step.edit, before: step.before }, { ...by, readBase: fold.rev })
-    sameAs(stepBefore(fold, step.before, step.edit, { ...by, readBase: fold.rev }), undone)
+    const inverted = invert(step.before, fold, step.edit, by.owned)
+    sameAs(stepBefore(fold, step.before, inverted, { ...by, readBase: fold.rev }), undone)
     seen.steps += 1
     if (isRefusal(undone)) seen.refused += 1
-    if (!isRefusal(undone) && undone.edit.writes.length > invert(step.before, fold, step.edit, by.owned).length)
-      seen.freed += 1
+    if (!isRefusal(undone) && undone.edit.writes.length > inverted.length) seen.freed += 1
   }
   if (world.runLog.length > 0) {
     const runBy = { ...by, runUndo: { run: "a", undone: true } }

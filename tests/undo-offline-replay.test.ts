@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest"
 import { assertJar, jarPath, topics } from "../scripts/check-specs.mjs"
 import * as view from "../specs/undo-offline/view.mjs"
 import { dumpTopics } from "./spec-dump.js"
-import { parseDot, type Graph } from "./spec-graph.js"
+import { edgesBySource, parseDot, type Graph } from "./spec-graph.js"
 import { starts } from "@airdesign/doom/testing"
 
 type Spec = Graph["states"] extends Map<string, infer State> ? State : never
@@ -197,10 +197,11 @@ async function replayed(graph: Graph, failures: string[]) {
   const paths = new Map<string, readonly Leg[]>(firsts.map((name) => [name, []]))
   const queued = [...firsts]
   const seen = { starts: firsts.length, edges: 0, landedPart: 0, quietlyGone: 0 }
+  const edges = edgesBySource(graph)
   while (queued.length > 0) {
     const from = queued.shift() as string
     const source = graph.states.get(from) as Spec
-    for (const edge of graph.edges.filter((each) => each.from === from)) {
+    for (const edge of edges.get(from) ?? []) {
       const target = graph.states.get(edge.to) as Spec
       const route = [...(paths.get(from) as readonly Leg[]), { action: edge.action, from: source, to: target }]
       seen.edges += 1

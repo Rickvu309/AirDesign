@@ -4,14 +4,14 @@ import { randomBytes } from "node:crypto"
 import { mcpRoutes, readDeckId } from "@airdesign/catalog"
 import { nodeId, readFold } from "@airdesign/doom"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
-import { expect, it } from "vitest"
+import { beforeAll, expect, it } from "vitest"
 
 import { openDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { postgresInfo, serve, signInByCode } from "./testing/harness.js"
 
-it("restores a connector's original free point when undoing one agent run", async () => {
+async function attachedLine() {
   const info = await postgresInfo()
   const session = openPool(info.session, "mcp-undo-session")
   const deck = openPool(info.deck, "mcp-undo-deck")
@@ -29,6 +29,11 @@ it("restores a connector's original free point when undoing one agent run", asyn
       mails.push(mail)
     },
   })
+  const close = async () => {
+    await client.close()
+    await server.close()
+    await Promise.all([session.end(), deck.end(), listen.close()])
+  }
   try {
     const cookie = await signInByCode(server.base, mails, email)
     await client.connect(
@@ -76,16 +81,26 @@ it("restores a connector's original free point when undoing one agent run", asyn
       runId,
       script: scriptOf([{ op: "update", target: line, from: { layer: target, side: "right" } }]),
     })
-    expect((await fold()).nodes.get(line)).toMatchObject({ geometry: { start: { node: target, site: "r" }, end } })
-    await call("undo_run", { deck: id, runId })
-    const after = await fold()
-    expect(after.nodes.get(target)).toMatchObject({ parent: null })
-    expect(after.nodes.get(line)).toMatchObject({ geometry: { start: original, end } })
-  } finally {
-    await client.close()
-    await server.close()
-    await Promise.all([session.end(), deck.end(), listen.close()])
+    return { id, line, target, runId, original, end, call, fold, close }
+  } catch (error) {
+    await close()
+    throw error
   }
+}
+
+let attached: Awaited<ReturnType<typeof attachedLine>>
+beforeAll(async () => {
+  attached = await attachedLine()
+  return attached.close
+})
+
+it("restores a connector's original free point when undoing one agent run", async () => {
+  const { id, line, target, runId, original, end, call, fold } = attached
+  expect((await fold()).nodes.get(line)).toMatchObject({ geometry: { start: { node: target, site: "r" }, end } })
+  await call("undo_run", { deck: id, runId })
+  const after = await fold()
+  expect(after.nodes.get(target)).toMatchObject({ parent: null })
+  expect(after.nodes.get(line)).toMatchObject({ geometry: { start: original, end } })
 })
 
 function addedId(id: unknown) {

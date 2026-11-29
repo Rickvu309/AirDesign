@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { score, suite, type SuiteRow } from "@airdesign/agent/testing/evals"
-import { describe, expect, it } from "vitest"
+import { beforeAll, describe, expect, it } from "vitest"
 
 const recorded = () => {
   const metrics = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "..", "metrics.json"), "utf8"))
@@ -25,11 +25,16 @@ const firstRow = () => {
 }
 
 describe("eval-coverage", () => {
-  it("is recorded as the number of tasks the scorer proves both ways", async () => {
-    const now = await proven(suite)
+  let now: number
+  beforeAll(async () => {
+    now = await proven(suite)
+  })
+
+  it("is recorded as the number of tasks the scorer proves both ways", () => {
+    const recordedCount = recorded().now
     expect(
-      recorded().now,
-      `eval-coverage is ${now} and metrics.json says ${recorded().now}. Record ${now} in metrics.json.`,
+      recordedCount,
+      `eval-coverage is ${now} and metrics.json says ${recordedCount}. Record ${now} in metrics.json.`,
     ).toBe(now)
   })
 

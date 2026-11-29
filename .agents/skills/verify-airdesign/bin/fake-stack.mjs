@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 const pg = `import { execFileSync, spawn } from "node:child_process"
-import { appendFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import { setTimeout as pause } from "node:timers/promises"
 import path from "node:path"
@@ -27,7 +27,11 @@ export async function startOwnedEmptyCluster({ dir, signal }) {
   if (process.env.FAKE_PG_START_MS) await pause(Number(process.env.FAKE_PG_START_MS))
   if (signal.aborted || process.env.FAKE_STACK === "postgres-starting") {
     if (!signal.aborted) await new Promise((resolve) => signal.addEventListener("abort", resolve, { once: true }))
-    if (process.env.FAKE_PG_ABORT_MS) await pause(Number(process.env.FAKE_PG_ABORT_MS))
+    const gate = process.env.FAKE_PG_ABORT_GATE
+    if (gate) {
+      writeFileSync(gate + ".ready", "")
+      while (!existsSync(gate)) await pause(10)
+    }
     await stop()
     signal.throwIfAborted()
   }

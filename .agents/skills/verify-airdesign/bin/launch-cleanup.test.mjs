@@ -180,14 +180,20 @@ function comparison(home, repo, command) {
 
 const commands = ["launch", "before-after", "bench"]
 
-it.concurrent.for(commands.flatMap((command) => [0, 50, 500].map((delay) => [command, delay])))(
+it.for(commands.flatMap((command) => [0, 50, 500].map((delay) => [command, delay])))(
   "stops Postgres during %s startup with repeat SIGINT delay %i ms",
   async ([command, delay], { onTestFinished }) => {
     const home = newHome(onTestFinished)
     const repo = fakeStack(path.join(home, "work"))
     withSite(home, repo)
     const { args, tree } = command === "launch" ? { args: ["launch", "--no-build"] } : comparison(home, repo, command)
-    const child = runIn(home, repo, args, { FAKE_STACK: "postgres-starting", FAKE_PG_ABORT_MS: "1000" })
+    const gate = path.join(home, "finish-abort")
+    const child = runIn(home, repo, args, {
+      FAKE_STACK: "postgres-starting",
+      ...(delay === 0 ? {} : { FAKE_PG_ABORT_GATE: gate }),
+    })
+    let stderr = ""
+    child.stderr.on("data", (chunk) => (stderr += chunk))
     const done = finished(child)
     await until(() => postgresPids(home).length === 1)
     const [pid] = postgresPids(home)
@@ -197,8 +203,14 @@ it.concurrent.for(commands.flatMap((command) => [0, 50, 500].map((delay) => [com
     await until(() => commandLine(pid).includes(dataDir))
     child.kill("SIGINT")
     if (delay !== 0) {
-      await pause(delay)
-      expect(child.kill("SIGINT")).toBe(true)
+      try {
+        await until(() => existsSync(`${gate}.ready`))
+        await pause(delay)
+        expect(child.kill("SIGINT")).toBe(true)
+        await until(() => stderr.includes("cleanup is in progress"))
+      } finally {
+        writeFileSync(gate, "")
+      }
     }
     const result = await done
     expect(result.status, result.stderr).toBe(1)

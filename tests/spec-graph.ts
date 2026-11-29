@@ -39,3 +39,13 @@ export function parseDot(dot: string): Graph {
   }
   return { states, edges }
 }
+
+export function edgesBySource(graph: Graph): ReadonlyMap<string, readonly Graph["edges"][number][]> {
+  const groups = new Map<string, Graph["edges"]>()
+  for (const edge of graph.edges) {
+    const held = groups.get(edge.from)
+    if (held === undefined) groups.set(edge.from, [edge])
+    else held.push(edge)
+  }
+  return groups
+}

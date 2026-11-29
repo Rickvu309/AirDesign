@@ -1,12 +1,16 @@
 import * as doom from "@airdesign/doom"
-import { fallbackFont } from "@airdesign/fonts"
+import { fallbackFont, loadFontLayout } from "@airdesign/fonts"
 import { problemRules } from "@airdesign/taste"
-import { expect, it } from "vitest"
+import { beforeAll, expect, it } from "vitest"
 import { FontMetrics, servedFontMetrics } from "./font-metrics.js"
 import { FontSource } from "./font-source.js"
 import { testTheme } from "@airdesign/doom/testing"
 
 const family = "Liberation Sans Narrow"
+beforeAll(async () => {
+  await loadFontLayout()
+})
+
 const line = "Revenue grew 12% to $48.2M"
 const canvas = { regular: 11.03173828125, bold: 11.39453125, kernAV: -0.06005859375 }
 

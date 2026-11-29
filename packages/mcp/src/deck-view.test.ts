@@ -108,11 +108,12 @@ type ShellDocument = {
 }
 type Shelled = { readonly document: ShellDocument; readonly fetched: readonly string[] }
 
+const jsdom = "jsdom"
+const { JSDOM } = (await import(jsdom)) as {
+  JSDOM: new (html: string, options: { url: string }) => { window: { document: ShellDocument; DOMParser: unknown } }
+}
+
 async function runShell(answer: (url: string) => Promise<Response>): Promise<Shelled> {
-  const module = "jsdom"
-  const { JSDOM } = (await import(module)) as {
-    JSDOM: new (html: string, options: { url: string }) => { window: { document: ShellDocument; DOMParser: unknown } }
-  }
   const html = deckViewShell(origin)
   const { window } = new JSDOM(html, { url: "https://sandbox.example/view" })
   const script = /<script type="module">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? ""
