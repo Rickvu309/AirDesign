@@ -1,0 +1,576 @@
+{
+  "block": "architecture",
+  "definition": "sha256:f6f07602f0ff7170382022ef1a8934b5b415160da3003cea17e6e5191d41e2f8",
+  "checklist": "sha256:c899aa774176f0d407f5501a37b97598085fd2316f17a798341da98396dee84e",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The bottom key shows a solid arrow for calls or data flow, a blue outline for a part on the highlighted path, and a dashed outline for a layer."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "The two client lines end at Orders API, and the two lines started by Orders API each end at one database with a single arrowhead."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Both clients place orders, while Orders API reads and writes orders or records payments, as stated on the four arrows."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Both arrows into Orders API say [HTTPS], and its arrows to Orders DB and Ledger both say [SQL]."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Web shop, Mobile app, Orders API, Orders DB, and Ledger are peer containers, with no modules or tables drawn inside their cards."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The left edges of the three dashed bands carry the names Clients, Services, and Data."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The two Places orders connectors use the same solid slate elbow stroke and filled arrowhead, and the two SQL connectors follow that same convention."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "One dashed Clients rectangle encloses both app cards, Services encloses Orders API, and one Data rectangle encloses both database cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The bold card headings read Web shop, Mobile app, Orders API, Orders DB, and Ledger."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The bracketed lines give Web app, Mobile app, API, Database, and Database as the five card types."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The cards say they show the catalogue and basket, let shoppers reorder, price and book orders, hold orders, or record each payment once."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "React appears on Web shop, Kotlin on Mobile app, Node.js on Orders API, and PostgreSQL on both data cards."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The key's solid blue outline matches the Mobile app, Orders API, and Ledger borders, and its dashed sample matches the surrounding layer boxes."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is a container diagram with app, API, and database cards, so BPMN gateway notation does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All five containers share the same pale fill, and the blue border is applied consistently to Mobile app, Orders API, and Ledger along the right-hand path."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The card copy is dark charcoal on pale blue-gray, and the slate Clients, Services, and Data labels sit on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The calls are directly labeled with actions such as Places orders, and the bottom key explains the blue and dashed outlines that the call labels do not name."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "The HTTPS and SQL labels describe container dependencies, so there is no IBCS data series to name."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "Orders DB and Ledger sit side by side in the Data layer, and the key has no stacked chart segments to order."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three key entries sit directly on the white background below Data, with outlines confined to the symbol samples."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "The key is for architecture notation, and even its longest entry, Part on the path the title follows, fits on one line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A pointed line, a solid rectangular outline, and a dashed rectangular outline match the corresponding marks by shape and stroke pattern."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Call or data flow, the path explanation, and Layer all appear in dark charcoal on the white background."
+      }
+    },
+    "consulting": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The footer maps the gray shaft with a filled arrowhead to call or data flow, the vivid blue box to the highlighted path, and the dashed box to a layer."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Each connector has one downward tip at its destination, twice at Orders API and once each at Orders DB and Ledger."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Places orders describes both app-to-API calls, and Reads and writes orders and Records payments describe the respective API-to-database calls."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Web shop and Mobile app each place orders through [HTTPS], and both outbound API call labels include [SQL]."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The two client apps, Node.js API, and two PostgreSQL databases are shown as whole containers without internal elements."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Clients titles the top rectangle, Services the middle rectangle, and Data the bottom rectangle."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "Left and right client calls share the same gray solid stroke and filled tip, as do the matching connectors below the API."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Both clients share one enclosing dashed band, both databases share another, and the API sits inside the Services band."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Web shop and Mobile app head the client cards, Orders API heads the service, and Orders DB and Ledger head the data cards."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The descriptors explicitly name Web app and Mobile app at the top, API in the middle, and Database on each bottom card."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The bottom line of each card identifies its job, from the Web shop's catalogue and basket to the Ledger recording each payment once."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The brackets label the clients React and Kotlin, the API Node.js, and both stores PostgreSQL."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The blue outlined sample explains why Mobile app, Orders API, and Ledger carry that border, and the dashed sample explains the layer boundaries."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The three bands organize software containers and the arrows show dependencies, so the BPMN gateway rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The same vivid blue treatment follows Mobile app through Orders API to Ledger, while Web shop and Orders DB share the plain gray-card treatment."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy names, stack details, and responsibilities appear on light gray cards, with dark gray layer labels on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The diagram has direct call labels including Records payments, while the separate key supplies the meaning of the vivid blue and dashed borders."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "The three named bands arrange containers and do not represent an IBCS series."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "The key shows an arrow and two outlines below Data, with no stacked chart segments to match."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The gray arrow entry, blue border entry, and dashed Layer entry share an open white row below the bands."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "The three architecture key captions, including Call or data flow: what [how], each stay on one line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The call sample has a filled triangular tip, and the two rectangle samples differ by solid versus dashed edges."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "All three footer captions are dark navy on white, including the long caption beside the blue border."
+      }
+    },
+    "editorial": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The key identifies the brown solid arrow as call or data flow, the rust-colored border as the path highlight, and the dashed brown border as a layer."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "The two client arrows point into Orders API, and each SQL arrow points down from the API into its named data store with one tip."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "The labels describe what the originating node does: each app places orders, and Orders API reads and writes orders or records payments."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The two app connectors show [HTTPS] near the Clients band, and the two data connectors show [SQL] above Data."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The boxes represent complete apps, an API, and databases, with internal detail limited to the short text on each box."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The dashed cream-background bands are named Clients, Services, and Data on the left."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The four connectors use matching solid brown elbow strokes and triangular tips, including both lines entering Data."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "A single dashed outline surrounds the two client apps, another surrounds Orders API, and a third surrounds Orders DB and Ledger together."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The five cards show the names Web shop, Mobile app, Orders API, Orders DB, and Ledger in bold dark text."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Under the bold titles, brackets label Web app, Mobile app, API, and Database on both stores."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The lowest line on each card gives its job, including Lets shoppers reorder on Mobile app and Prices and books orders on Orders API."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The card details specify React for Web shop, Kotlin for Mobile app, Node.js for Orders API, and PostgreSQL for Orders DB and Ledger."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rust-bordered rectangle in the key accounts for the solid card outlines, and the dashed key rectangle accounts for the layer outlines."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The cream cards are software containers linked by HTTPS or SQL, so the BPMN gateway rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The same rust border marks Mobile app, Orders API, and Ledger, and all five cards use the same warm beige fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Names and descriptions are near-black on warm beige cards, while the brown layer names are on a lighter cream background."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Places orders and the SQL actions are labeled at their connectors, while the key explains the rust and dashed outlines used across the diagram."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "The cream slide depicts client, API, and database dependencies, so the IBCS series rule does not apply."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "The bottom key describes notation for arrows and boxes, with no stacked segments anywhere in the three layers."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key runs in an open horizontal row on cream beneath the dashed bottom edge of Data."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "The arrow explanation, the rust outline explanation, and Layer are each intact on one line in the architecture key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The pointed arrow, solid outline, and dashed outline remain distinguishable through shape and stroke pattern."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The text beside each sample, from Call or data flow to Layer, is near-black on cream."
+      }
+    },
+    "midnight": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The footer explains the light gray solid arrow, the bright blue border around path containers, and the light dashed border around layers."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Orders API receives both client arrows, then acts as the source of the two arrows that end at the tops of the database cards."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "The two Places orders labels read from client to API, and the two specific SQL action labels read from API to their stores."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Each client call carries [HTTPS]; Reads and writes orders and Records payments each carry [SQL]."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The navy cards show two apps, one service, and two stores as containers, with no runtime pieces or storage schema shown within them."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Clients, Services, and Data appear in light slate text inside the left ends of the dashed bands."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "All four calls use light gray solid elbow connectors of matching weight, with the same small filled tip."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "The light dashed Clients band contains both app cards, Services contains the API, and the Data band contains both database cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Light bold headings identify Web shop, Mobile app, Orders API, Orders DB, and Ledger."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The lighter bracketed subtitles identify a Web app, a Mobile app, an API, and two Database containers."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each card has a responsibility line, including Shows the catalogue and basket on Web shop and Holds orders on Orders DB."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "React, Kotlin, Node.js, and two PostgreSQL labels are visible in the bracketed lines across the three layers."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The solid blue key swatch matches the outline on Mobile app, Orders API, and Ledger, and the dashed swatch matches the enclosing bands."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The navy rectangles are app, API, and database containers with no BPMN decision flow, so gateway shapes do not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Mobile app, Orders API, and Ledger use the same bright blue accent, with a shared navy fill across all five nodes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white names and descriptions sit on dark navy cards, and even the more muted Data label is light slate against the near-black canvas."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The call text is printed on each connection, while the key explains the bright solid outline and pale dashed outline shared by several marks."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "Mobile app, Orders API, and Ledger form a dependency path, so there is no IBCS data series."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "The two navy database cards and the dashed Data boundary are architecture marks, with no stacked chart segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The light arrow and the two outline entries sit on the open dark background below Data with no frame around the key."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "The key's call, path, and layer captions each occupy a single line along the dark footer."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "An arrowhead, a solid closed rectangle, and a dashed closed rectangle distinguish the three samples even without their colors."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The three key captions are near-white on the dark navy slide background."
+      }
+    },
+    "neutral": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The three samples at the bottom explain the solid gray arrow as call or data flow, the blue frame as the path highlight, and the gray dashed frame as a layer."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Each app starts one arrow into Orders API, and Orders API starts one arrow to Orders DB and one to Ledger, each with a single destination tip."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Places orders is tied to each client, while Reads and writes orders and Records payments sit on the corresponding outgoing API paths."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Both upper connectors explicitly show [HTTPS] and both lower connectors explicitly show [SQL]."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The apps, API, and PostgreSQL stores occupy parallel container cards without smaller components drawn inside them."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Clients, Services, and Data identify all three gray dashed rectangles along the left side."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The four connections have the same gray solid line weight and downward filled triangular tips, including the two matching app calls."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Web shop and Mobile app are enclosed together in Clients, Orders API sits within Services, and the two databases are enclosed together in Data."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The near-black card titles read Web shop, Mobile app, Orders API, Orders DB, and Ledger."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Every bracket line starts with a type, with Web app and Mobile app in Clients, API in Services, and Database twice in Data."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Every card includes a job statement, including the API pricing and booking orders and the Ledger recording each payment once."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The type lines pair the containers with React, Kotlin, Node.js, PostgreSQL, and PostgreSQL in reading order."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The key labels the solid blue frame shared by Mobile app, Orders API, and Ledger and explains the dashed frames around groups."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The diagram uses named container cards in three layers, so BPMN gateway formatting does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The blue accent consistently traces Mobile app through Orders API to Ledger, and the cards share a pale gray fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black card copy sits on pale gray, and the medium-dark gray layer names sit on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The connectors name their actions directly, and the compact key explains the shared blue highlight and gray dashed group notation."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "Web shop, Mobile app, and the other boxes form an architecture diagram with no IBCS data series."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "The adjacent Orders DB and Ledger cards are containers inside Data, with no stacked chart segments to order."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The footer key sits freely on white below the Data band, with each framed symbol acting as its own sample."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each architecture key label stays on one line, including Part on the path the title follows beside the blue sample."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The solid arrow has a pointed tip and the layer rectangle is dashed, so both can be distinguished from the solid path rectangle by form."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The call, path, and Layer captions are near-black against the white footer background."
+      }
+    },
+    "technical": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The bottom row identifies the slate arrow as call or data flow, the dark blue solid border as a part on the path, and the dashed border as a layer."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Each downward route ends in one arrowhead, with Web shop and Mobile app pointing into the API and the API pointing into Orders DB and Ledger."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Both incoming labels say Places orders, and the lower labels identify the API's order reads and writes on the left and its payment recording on the right."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "The labels below Clients give [HTTPS] on both links, and the labels between Services and Data give [SQL] on both links."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The five elements are the two client apps, the service, and two database containers, with no smaller nodes shown inside any card."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The three slate dashed boxes each have a left-side title: Clients, Services, and Data."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The left and right elbows into Orders API and the two elbows beneath it use a matching slate stroke weight and filled triangular arrowhead."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "One dashed boundary encloses both clients, another encloses the service, and the Data boundary surrounds both stores."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The bold names Web shop, Mobile app, Orders API, Orders DB, and Ledger are all visible inside their cards."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The bracketed text explicitly marks the two app types, API, and both Database types."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The cards explain the catalogue and basket, reordering, order pricing and booking, order storage, and recording each payment once."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "React and Kotlin are written on the client cards, Node.js on Orders API, and PostgreSQL on Orders DB and Ledger."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The key explains the dark blue rectangular frame shared by the three path cards and the dashed boxes around the layers."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "There are only app, API, and database nodes with dependency arrows, so no BPMN gateway shape is required."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All five nodes share a pale blue-gray fill, and the same dark blue accent frames Mobile app, Orders API, and Ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The node names and their two detail lines are dark navy against pale blue-gray cards, and the band labels are dark slate on a light canvas."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The HTTPS and SQL relationships are named at the lines, and the key explains the path border and enclosing layer notation."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "The three named bands group software containers, so there is no IBCS data series to title."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "The symbols in the footer identify an arrow and two border treatments, with no stack in the architecture diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three entries run openly across the pale canvas below the Data boundary, with no enclosing rectangle around the row."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Call or data flow: what [how], the path explanation, and Layer all remain on one line each."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The pointed call arrow, solid path outline, and dashed layer outline can each be matched by shape or line pattern."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The footer captions beside the arrow and both box samples are dark navy on the pale blue-gray slide background."
+      }
+    }
+  }
+}
