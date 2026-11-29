@@ -86,7 +86,7 @@ The JavaScript an agent sends to `airdesign_execute`. Everything it changes land
 _Avoid_: program, macro, batch
 
 **operation**:
-One function a script calls inside `airdesign_execute`: any intent, plus `get` and `screenshot`.
+One function `airdesign_execute` gives a script, such as `insert`, `update`, `get` or `screenshot`. Its guide lists them all.
 _Avoid_: verb, action, helper, tool call
 
 **screenshot**:

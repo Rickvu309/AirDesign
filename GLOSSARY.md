@@ -158,7 +158,7 @@ A frame's rule that lays its children out in order, in a row or a column, with a
 _Avoid_: stack
 
 **selection**:
-The layers a person has selected on a slide. A [marquee](docs/words/canvas.md) selects every layer it touches.
+The layers a person has selected on a slide. A [marquee](docs/words/canvas.md) selects layers by dragging.
 _Avoid_: chosen, picked, active element
 
 **link**:

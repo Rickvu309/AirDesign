@@ -26,7 +26,7 @@ V=.agents/skills/verify-airdesign/bin/verify-airdesign.mjs
 
 ## Run the app
 
-`$V launch` builds and starts a private AirDesign: the built `apps/web` and the real `apps/api` behind one origin, on a new PostgreSQL 18 cluster. Keep the `run` it prints, because every other command takes it. Add `--no-build` only when you built this exact checkout already.
+`$V launch` builds and starts a private AirDesign: the built `apps/web` and the real `apps/api` behind one origin, on a new PostgreSQL 18 cluster. Set `AIRDESIGN_POSTGRES_BIN` when Postgres 18 is not in `/usr/lib/postgresql/18/bin` or `~/.local/pgsql-18`. Keep the `run` it prints, because every other command takes it. Add `--no-build` only when you built this exact checkout already.
 
 `$V doctor <run>` proves the stack is yours, serves the app, and runs this checkout's `HEAD`. Run it whenever anything looks off, and gate each drive on it: `$V doctor <run> >/dev/null && $V journey <run> <name>`. Drive only a run you launched whose doctor passes. Stop and launch again after you change code. Doctor checks only the commit.
 
@@ -58,7 +58,7 @@ To prove what no journey covers, write a file that exports `default async functi
 - `expect`: Playwright's, for a scratch journey outside the repo.
 - `repo`: the checkout root, for fixtures and `packages/doom/dist/index.js`.
 
-Stable handles: `[data-editor-ready="<deck>"]` (deck painted), `[data-slide-box]` (canvas), `[data-node="<id>"]` (thumbnails carry it too, so scope it to `[data-slide-box]`), `[data-slide-entry="<n>"]`, `[data-slide-thumb]`, `[data-selection]`, `[data-grip]`, `[data-hover-outline]`, `[data-text-editor]`, `[data-editor-panel]`, `[data-step-mark]`, and roles such as `button "New deck"`. `look/doom-deck.mjs` and `look/doom-canvas.mjs` open a Doom deck with given layers and find a layer's centre.
+Stable handles: `[data-editor-ready="<deck>"]` (deck painted), `[data-slide-box]` (canvas), `[data-node="<id>"]` (thumbnails carry it too, so scope it to `[data-slide-box]`), `[data-slide-entry="<n>"]`, `[data-slide-thumb]`, `[data-selection-outline]` (a selected layer), `[data-selection-frame]` (the frame around a selection), `[data-grip]`, `[data-hover-outline]`, `[data-text-editor]`, `[data-editor-panel]`, `[data-step-mark]`, and roles such as `button "New deck"`. `look/doom-deck.mjs` and `look/doom-canvas.mjs` open a Doom deck with given layers and find a layer's centre.
 
 Without a browser, `$V sign-in <run>` prints a cookie and `$V api <run> <key>` posts a `deckRoutes` entry. Evidence lands in `~/tmp/verify-airdesign/<run>/` and survives `stop`.
 
@@ -85,8 +85,8 @@ Run `pnpm check:pdf` to export the sample deck through the editor and check it w
 For every change a person sees:
 
 1. List the states your change touches with `$V states`. Run `$V look <run> <state>` on each, before and after your change. For a page no state covers, pass its path.
-2. Run `$V compare <run> <state>` to put it beside its design screen.
-3. Read `annotated.png`, `compare.png` and the crops. Write two or three sentences as a designer: what draws the eye, what looks off, how it differs from the design.
+2. When the state has a design screen under `/screens/`, run `$V compare <run> <state>` to put it beside that screen.
+3. Read `annotated.png`, `compare.png` when you ran compare, and the crops. Write two or three sentences as a designer: what draws the eye, what looks off, how it differs from the design.
 4. Fix or explain every finding. An intended finding gets an entry with its reason in `look/allow.json`. A fault you leave gets a `test.fail` in `tests/browser/design-states.spec.ts`. A new reachable state gets one file under `look/states/`.
 5. Put your sentences and finding counts in the PR body, with images as [show-airdesign's annotate.md](../show-airdesign/annotate.md) says.
 

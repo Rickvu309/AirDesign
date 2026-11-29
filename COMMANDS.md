@@ -3,12 +3,12 @@
 When to run each command. Each prints its own usage and says why it stopped. `pnpm rules <word>` prints the rules behind one, each with the `.rule.md` file that has the detail.
 
 - `pnpm gate` is what a push needs. It runs the cheap checks, builds what changed, and runs the tests the change reaches within a 15-second budget. A pass stamps the commit, and `git push` refuses a commit with no stamp. Its last line names what `ci` will also run. Never `--no-verify`.
-- `ci` is the judge before the merge. It runs only the parts the PR's diff can affect. `node scripts/change-map.mjs --paths <file>` prints what a path runs. The merge queue and pushes to `main` run everything.
+- `ci` is the judge before the merge. It runs only the parts the PR's diff can affect. `node scripts/change-map.mjs --paths <file>` prints what a path runs. The merge queue and pushes to `main` select every part, but skip the design scans, and a push to `main` skips journeys.
 - `pnpm check` runs every step on your machine except the browser tests, and a pass stamps the commit too. `--all` keeps going past a failure. Run the browser tests with `pnpm test:browser`. When the machine is busy, `pnpm check` waits its turn in line.
 - `pnpm land --title "<title>" --body-file <file>` opens the PR and follows it to merged. Run it in the branch's worktree after the last edit. `--no-follow` opens or updates the PR without merging, `--watch` follows an open PR, `--status` says where it stands, and `--check` stops after the gate's stamp. It merges once the required checks, `ci` and `bar`, pass, and it never reruns `ci`.
 - `pnpm pr-body <number> <file>` fixes an open PR's body after the checks `bar` runs on a body. Never `gh pr edit` or `gh api`, which skip them.
 - `pnpm check:pdf` exports the sample deck and checks its pages, fonts and text. It needs Poppler.
-- `pnpm sweep` lists finished worktrees, branches and dead Postgres clusters on this machine. `--apply` removes them.
+- `pnpm sweep` lists finished worktrees, branches, old verify evidence and dead Postgres clusters on this machine. `--apply` removes them and can update the main checkout.
 - `pnpm dead-code` lists product code that nothing reaches. `--why=<file>#<name>` prints the chain from a root.
 - `pnpm detach <script> [args]` runs a long command in its own session with a log. `pnpm detach --wait` follows it.
 - `pnpm new:package <name>` creates a workspace package.
@@ -18,10 +18,10 @@ When to run each command. Each prints its own usage and says why it stopped. `pn
 ## When a check fails
 
 - A test that fails beside other work and passes alone has found a race. Fix the race, never the test's wait. Tests never retry.
-- When a required check fails on tests the PR does not edit, `pnpm land` takes one fresh run for that head and says so.
+- When named browser, design or journey tests fail and the PR edits none of their files, `pnpm land` takes one fresh run for that head and says so (`scripts/fresh-run.rule.md`). A unit or script test failure stops it.
 - Rebase only when GitHub reports a conflict, not because `main` moved.
 - `bar` lists what a PR lowers, such as a raised limit or a removed check, and labels it `lowers-the-bar`. That PR needs a countersign from an agent that did not write it: `node scripts/countersign.mjs <pr>` prints what it lowers.
-- When `ci` fails on `main`, the red-main bot reverts the commit that made it red (`scripts/red-main-revert.rule.md`).
+- When `ci` fails on `main`, the red-main bot reverts the commit that made it red, or waits for a second failure, or records a race or an old fault instead (`scripts/red-main-revert.rule.md`).
 
 ## Where things are declared
 
