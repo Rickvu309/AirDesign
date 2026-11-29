@@ -74,3 +74,38 @@ describe("Doom's defaults in a deck are the deck's variables", () => {
     ])
   })
 })
+
+describe("a table's cell gap", () => {
+  const rows = [
+    ["Metric", "Q3", "Q4"],
+    ...Array.from({ length: 8 }, (_, at) => [`Region ${String(at + 1)}`, "4.2", "5.1"]),
+  ]
+  const lands = (rules: doom.PlacementRules, h: number) => {
+    const { deck, slide } = deckIn("consulting")
+    const change = {
+      op: "insert",
+      parent: slide,
+      kind: "frame",
+      rows,
+      box: { x: 120, y: 280, w: 1680, h },
+    } as doom.Intent
+    return !("refused" in doom.intentWrites(deck, [change], { mint, placement: rules, starts: startRules }))
+  }
+  const shortest = (rules: doom.PlacementRules) => {
+    let [low, high] = [100, 1000]
+    while (low < high) {
+      const mid = Math.floor((low + high) / 2)
+      if (lands(rules, mid)) high = mid
+      else low = mid + 1
+    }
+    return low
+  }
+
+  it("lands every table in a box no taller than the gap of 29 before variables needed", () => {
+    const before: doom.PlacementRules = {
+      ...placementRules,
+      defaults: (theme, size) => ({ ...placementRules.defaults(theme, size), cellGap: 29 }),
+    }
+    expect(shortest(placementRules)).toBeLessThanOrEqual(shortest(before))
+  })
+})

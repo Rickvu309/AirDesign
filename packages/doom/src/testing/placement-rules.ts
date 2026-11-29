@@ -2,7 +2,7 @@ import type { Defaults, PlacementRules } from "../placement-rules.js"
 
 export const defaults: Defaults = {
   gap: 24,
-  cellGap: 32,
+  cellGap: 28,
   margin: 120,
   cardRadius: 16,
   iconSide: 96,
