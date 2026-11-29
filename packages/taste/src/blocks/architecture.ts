@@ -16,7 +16,7 @@ import type { Kit } from "../parts/definition.js"
 import { problemRules } from "../problem-rules.js"
 import { defineBlock } from "./definition.js"
 
-const rules = blockRules({ layers: 3, across: 3, elements: 12, links: 12, path: 6, words: 2 })
+const rules = blockRules({ layers: 3, across: 3, elements: 9, links: 12, path: 6, words: 2 })
 
 type Element = Item<"name" | "layer" | "type" | "technology" | "does">
 type Link = Item<"from" | "to" | "says" | "over">
