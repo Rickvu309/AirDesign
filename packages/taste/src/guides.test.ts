@@ -4,7 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
-import { guide, guides } from "./index.js"
+import { blocks, guide, guides } from "./index.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 
@@ -41,9 +41,25 @@ describe("guides", () => {
         const [before, after] = body.split("{{blocks}}")
         expect(each.markdown.startsWith(before!)).toBe(true)
         expect(each.markdown.endsWith(after!)).toBe(true)
-        for (const name of ["kpi", "bar", "column"]) expect(each.markdown).toContain(`- \`${name}\`.`)
+        for (const { name, need, layout } of blocks())
+          expect(each.markdown).toContain(`- \`${name}\` (${layout}). ${need}`)
       } else expect(each.markdown).toBe(body)
     }
+  })
+
+  it("opens each block's details without adding it to the skill listing", () => {
+    const listed = guides().map((each) => each.name)
+    for (const { name, props } of blocks()) {
+      const detail = `kit/${name}`
+      expect(listed).not.toContain(detail)
+      const markdown = guide(detail)?.markdown
+      expect(markdown).toContain("Minimum box")
+      expect(markdown).toContain("Default box")
+      for (const [key, { type, default: value }] of Object.entries(props))
+        expect(markdown).toContain(`- \`${key}\` (${type}). Default \`${JSON.stringify(value)}\`.`)
+    }
+    expect(guide("kit/bar")?.markdown).toContain("Width `layout.region.bar.w`, height `layout.region.body.h`")
+    expect(guide("kit/../bar")).toBeUndefined()
   })
 
   it.each([
@@ -58,9 +74,18 @@ describe("guides", () => {
       expect(each.files[0]?.path).toBe("SKILL.md")
       for (const file of each.files) {
         const bytes = readFileSync(path.join(filesDir, each.name, file.path))
-        expect(file.bytes).toEqual(new Uint8Array(bytes))
-        expect(file.size).toBe(bytes.byteLength)
-        expect(file.digest).toBe(sha256(bytes))
+        if (each.name === "kit" && file.path === "SKILL.md") {
+          expect(new TextDecoder().decode(file.bytes)).toBe(
+            bytes.toString().replace(
+              "{{blocks}}",
+              blocks()
+                .map(({ name, need, layout }) => `- \`${name}\` (${layout}). ${need}`)
+                .join("\n"),
+            ),
+          )
+        } else expect(file.bytes).toEqual(new Uint8Array(bytes))
+        expect(file.size).toBe(file.bytes.byteLength)
+        expect(file.digest).toBe(sha256(file.bytes))
       }
     }
     expect(guide("kit")?.files.map((file) => file.path)).toContain("title-block.json")

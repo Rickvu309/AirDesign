@@ -71,7 +71,9 @@ function leafRow(kit: Kit, { branch, depth }: Placed, levels: number, small: boo
 
 export const issueTree = defineBlock({
   name: "issue-tree",
-  need: "Break one question into two to four branches, each into the hypotheses that would answer it: two or three levels, up to twelve leaves, each proven, disproven or open. Make each split cover its parent whole.",
+  need: "Map hypotheses.",
+  guidance:
+    "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves.",
   layout: "graph",
   props: {
     question: text("Why did operating profit fall 12% in Q3?"),

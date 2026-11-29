@@ -3,7 +3,8 @@ import { defineBlock } from "./definition.js"
 
 export const timeline = defineBlock({
   name: "timeline",
-  need: "Show two to eight dated steps in order along one line, evenly spaced, each with its date, what happens and a note. Set `focus` to the label of the step the title is about.",
+  need: "Order dated steps.",
+  guidance: "Set focus to the label of the step the title is about.",
   layout: "sequence",
   props: {
     steps: items(

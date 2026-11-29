@@ -56,6 +56,45 @@ export function blocks() {
   }))
 }
 
+export function blockGuide(name: string) {
+  const definition = registered.get(name)
+  if (definition === undefined) return undefined
+  const { frame } = definition.build({}, kitFor(definition))
+  const { box: rawBox, sizing: rawSizing } = frame.props ?? {}
+  const box = typeof rawBox === "object" ? rawBox : undefined
+  const sizing = typeof rawSizing === "object" ? rawSizing : undefined
+  const measure = (value: number | string | undefined) =>
+    typeof value === "string" ? `\`${value.slice(1, -1)}\`` : `${String(value ?? 0)} px`
+  const minimum =
+    sizing?.minW === undefined && sizing?.minH === undefined
+      ? "This block has no fixed minimum. Fit the box to the content."
+      : `Width ${measure(sizing?.minW)}, height ${measure(sizing?.minH)}.`
+  const width = sizing?.w === "hug" ? "fits the content" : measure(box?.w)
+  const height = sizing?.h === "hug" ? "fits the content" : measure(box?.h)
+  const properties = Object.entries(definition.props).map(
+    ([key, { type, default: value }]) => `- \`${key}\` (${type}). Default \`${JSON.stringify(value)}\`.`,
+  )
+  const variants = definition.variants.length === 0 ? [] : ["", `Variants: ${definition.variants.join(", ")}.`]
+  const guidance = definition.guidance === undefined ? [] : ["", definition.guidance]
+  return {
+    description: definition.need,
+    markdown: [
+      `# ${name}`,
+      "",
+      `${definition.need} Layout: ${definition.layout}.`,
+      ...guidance,
+      "",
+      `Minimum box. ${minimum}`,
+      `Default box. Width ${width}, height ${height}.`,
+      "",
+      "## Properties",
+      "",
+      ...properties,
+      ...variants,
+    ].join("\n"),
+  }
+}
+
 export function partsOf(name: string): readonly string[] {
   const definition = registered.get(name)
   if (definition === undefined) return []

@@ -8,7 +8,9 @@ const rules = blockRules({ roomySteps: 4 })
 
 export const processFlow = defineBlock({
   name: "process-flow",
-  need: "Show three to six steps in order, left to right, each joined to the next by an arrow, with who does each step and how under it. Name each step with a verb and its object. `focus` is the current step: it takes the accent, and the steps before it read as done.",
+  need: "Connect process steps.",
+  guidance:
+    "Name each step with a verb and its object. Focus marks the current step and the preceding steps read as done.",
   layout: "sequence",
   props: {
     steps: items(

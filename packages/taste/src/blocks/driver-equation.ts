@@ -74,7 +74,9 @@ function placesOf(form: Form, count: number): Places {
 
 export const driverEquation = defineBlock({
   name: "driver-equation",
-  need: "Show what a number is made of: two to four drivers joined by one sign, then the result after the equals sign. Each term names what it counts and gives its value and change in its note. In a narrow box the result moves below the terms, and narrower still the terms stack.",
+  need: "Explain a result's drivers.",
+  guidance:
+    "Name what each term counts and give its value and change in its note. In a narrow box the result moves below the terms. Narrower still, the terms stack.",
   layout: "sequence",
   props: {
     drivers: items(

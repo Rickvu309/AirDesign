@@ -5,7 +5,8 @@ const letters = "ABC"
 
 export const comparison = defineBlock({
   name: "comparison",
-  need: "Set two or three options side by side, each a heading over its points, with the one the title favours marked. Four or more options go in a table.",
+  need: "Compare options.",
+  guidance: "Use two or three options. For four or more, use a table.",
   layout: "grid",
   props: {
     options: items(

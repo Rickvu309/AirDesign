@@ -434,7 +434,7 @@ describe("insert and update a block", () => {
     }
   })
 
-  it("points a former kit copy to insert and lists the block properties in the kit skill", async () => {
+  it("points a former kit copy to insert and reads the block properties on demand", async () => {
     const by = agent()
     const { deck, slides } = await by.made()
     const answer = await by.call("execute", {
@@ -444,7 +444,13 @@ describe("insert and update a block", () => {
     expect(answer.ok).toBe(false)
     expect(answer.fields.note).toContain('insert({ kind: "block", block: "kpi"')
     const kit = await by.call("read_skill", { name: "kit" })
-    for (const name of ["kpi", "value", "label", "reference", "emphasis"])
-      expect(kit.fields.text).toContain(`\`${name}\``)
+    expect(kit.fields.text).toContain("- `kpi` (sequence)")
+    expect(kit.fields.text).not.toContain("`reference`")
+    expect(answer.fields.note).toContain('airdesign_read_skill({ name: "kit/kpi" })')
+    const detail = await by.call("read_skill", { name: "kit/kpi" })
+    expect(detail.ok).toBe(true)
+    for (const name of ["value", "label", "reference", "emphasis"]) expect(detail.fields.text).toContain(`\`${name}\``)
+    expect(detail.fields.text).toContain('Default `"41%"`')
+    expect(detail.fields.text).toContain("Minimum box")
   })
 })

@@ -1,4 +1,4 @@
-import { blocks } from "./blocks/index.js"
+import { blockGuide, blocks } from "./blocks/index.js"
 import { filesDir, fs, nodePath } from "./package-files.js"
 
 type GuideFile = {
@@ -18,22 +18,11 @@ export type Guide = {
 const manifest = "SKILL.md"
 const blockList = "{{blocks}}"
 
-const defaultWords = (value: unknown): string =>
-  Array.isArray(value) && value.length > 1
-    ? `${String(value.length)} items, the first \`${JSON.stringify(value[0])}\``
-    : `\`${JSON.stringify(value)}\``
-
-function listBlocks(): string {
-  return blocks()
-    .map(({ name, need, props, variants }) => {
-      const properties = Object.entries(props).map(
-        ([key, { type, default: value }]) => `  - \`${key}\` (${type}). Default: ${defaultWords(value)}.`,
-      )
-      const kinds = variants.length === 0 ? [] : [`  - Variants: ${variants.join(", ")}.`]
-      return [`- \`${name}\`. ${need}`, ...properties, ...kinds].join("\n")
-    })
+const listBlocks = () =>
+  blocks()
+    .map(({ name, need, layout }) => `- \`${name}\` (${layout}). ${need}`)
     .join("\n")
-}
+
 const frontmatterPattern = /^---\nname: ([a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ("[^\n]*")\n---\n/
 
 function filesUnder(dir: string, prefix = ""): string[] {
@@ -52,12 +41,16 @@ function digestOf(bytes: Uint8Array): string {
   return `sha256:${createHash("sha256").update(bytes).digest("hex")}`
 }
 
+function guideFile(path: string, bytes: Uint8Array): GuideFile {
+  return { path, bytes, digest: digestOf(bytes), size: bytes.byteLength }
+}
+
 function readFolder(root: string, name: string): Guide {
   const dir = nodePath().join(root, name)
   const paths = filesUnder(dir).sort((a, b) => (a === manifest ? -1 : b === manifest ? 1 : a < b ? -1 : 1))
   const files = paths.map((path) => {
     const bytes = new Uint8Array(fs().readFileSync(nodePath().join(dir, path)))
-    return { path, bytes, digest: digestOf(bytes), size: bytes.byteLength }
+    return guideFile(path, bytes)
   })
   const text = new TextDecoder().decode(files[0]!.bytes)
   const folder = name.slice(name.lastIndexOf("/") + 1)
@@ -65,11 +58,13 @@ function readFolder(root: string, name: string): Guide {
   if (matched === null || matched[1] !== folder) {
     throw new Error(`${name}/${manifest} must open with "name: ${folder}" and a quoted description.`)
   }
-  const markdown = text.slice(matched[0].length).trim()
+  const body = text.slice(matched[0].length).trim()
+  const markdown = name === "kit" ? body.replace(blockList, listBlocks) : body
+  if (name === "kit") files[0] = guideFile(manifest, new TextEncoder().encode(matched[0] + "\n" + markdown + "\n"))
   return {
     name,
     description: JSON.parse(matched[2]!) as string,
-    markdown: name === "kit" ? markdown.replace(blockList, listBlocks) : markdown,
+    markdown,
     files,
   }
 }
@@ -83,5 +78,11 @@ export function guides(root = filesDir()): readonly Guide[] {
 }
 
 export function guide(name: string): Guide | undefined {
-  return guides().find((candidate) => candidate.name === name)
+  if (!name.startsWith("kit/")) return guides().find((candidate) => candidate.name === name)
+  const block = name.slice("kit/".length)
+  const detail = blockGuide(block)
+  if (detail === undefined) return undefined
+  const { description, markdown } = detail
+  const text = `---\nname: ${block}\ndescription: ${JSON.stringify(description)}\n---\n\n${markdown}\n`
+  return { name, description, markdown, files: [guideFile(manifest, new TextEncoder().encode(text))] }
 }

@@ -41,7 +41,7 @@ export function readPaste(
   if (name !== undefined && blocks().some((entry) => entry.name === name))
     return refused("field", {
       field: "from",
-      note: `Place ${name} with insert({ kind: "block", block: "${name}", parent, box }). The kit skill lists its properties.`,
+      note: `Place ${name} with insert({ kind: "block", block: "${name}", parent, box }). Read its properties with airdesign_read_skill({ name: "kit/${name}" }).`,
     })
   const found = name === undefined ? undefined : piece(name, variables)
   if (found === undefined)

@@ -3,7 +3,8 @@ import { defineBlock } from "./definition.js"
 
 export const statement = defineBlock({
   name: "statement",
-  need: "Give one message the whole slide: a short lead, the sentence, and the number behind it. Leave the lead or the support empty to drop it.",
+  need: "Feature one message.",
+  guidance: "Leave the lead or support empty to drop it.",
   layout: "sequence",
   props: {
     kicker: text("The ask"),

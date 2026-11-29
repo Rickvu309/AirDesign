@@ -3,7 +3,8 @@ import { defineBlock } from "./definition.js"
 
 export const shareBox = defineBlock({
   name: "share-box",
-  need: "Show one share of a whole as a filled bar, in place of a pie or donut. `share` is the filled part from 0 to 1; write its figure in `label`.",
+  need: "Show part of a whole.",
+  guidance: "Write the share as a figure in the label.",
   layout: "plot",
   props: {
     share: fraction(0.25),
