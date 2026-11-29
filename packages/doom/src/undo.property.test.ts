@@ -223,57 +223,123 @@ function act(world: World, each: Act, index: number, stripped: boolean) {
   world.fold = after
 }
 
-const seen = { steps: 0, runs: 0, presses: 0, freed: 0, refused: 0, stays: 0, ends: 0, trimmed: 0 }
+function compare(list: readonly Act[], stripped: boolean, pick: number) {
+  const seen = { steps: 0, runs: 0, presses: 0, freed: 0, refused: 0, stays: 0, ends: 0, trimmed: 0 }
+  const world: World = {
+    fold: grown.doom,
+    steps: [],
+    runLog: [],
+    started: undefined,
+    turns: new Set(),
+    presses: [],
+  }
+  list.forEach((each, index) => act(world, each, index, stripped))
+  const { fold } = world
+  const by: UndoBy = { author: tab, once: "undo", measure, owned: world.turns }
+  const step = world.steps[pick % Math.max(1, world.steps.length)]
+  if (step !== undefined) {
+    const undone = undo(fold, { step: step.edit, before: step.before }, { ...by, readBase: fold.rev })
+    sameAs(stepBefore(fold, step.before, step.edit, { ...by, readBase: fold.rev }), undone)
+    seen.steps += 1
+    if (isRefusal(undone)) seen.refused += 1
+    if (!isRefusal(undone) && undone.edit.writes.length > invert(step.before, fold, step.edit, by.owned).length)
+      seen.freed += 1
+  }
+  if (world.runLog.length > 0) {
+    const runBy = { ...by, runUndo: { run: "a", undone: true } }
+    const undone = undo(fold, { run: world.runLog, started: world.started }, runBy)
+    sameAs(runBefore(fold, world.runLog, world.started, runBy), undone, true)
+    seen.runs += 1
+    if (isRefusal(undone)) seen.refused += 1
+    if (!isRefusal(undone) && undone.kept.length + undone.left.length + undone.waiting.length > 0) seen.stays += 1
+  }
+  for (const { turn, pressed } of world.presses) {
+    const undone = undo(fold, { pressed: { ...pressed, writes: turn } }, by)
+    sameAs(pressedBefore(fold, turn, pressed, by), undone)
+    seen.presses += 1
+    if (isRefusal(undone)) seen.refused += 1
+    if (!isRefusal(undone) && undone.edit.writes.length < turn.length) seen.trimmed += 1
+    if (!isRefusal(undone) && undone.edit.writes.some((each) => each.prop === "geometry" && !turn.includes(each)))
+      seen.ends += 1
+  }
+  return seen
+}
 
 it("takes back a step, a run or a pressed turn exactly as the editor, the agent and the replay composed it", () => {
+  const added = nodeId("r:0")
+  const addShape: readonly Write[] = [
+    { node: added, prop: "type", value: "shape" },
+    { node: added, prop: "parent", value: into(first) },
+    { node: added, prop: "box", value: spot(400, 300, 100, 50) },
+  ]
+  expect(
+    compare(
+      [
+        { by: "tab", writes: addShape },
+        { by: "other", writes: [{ node: node("l"), prop: "geometry", value: line({ node: added, site: "r" }, 10) }] },
+      ],
+      false,
+      0,
+    ),
+  ).toMatchObject({ steps: 1, freed: 1 })
+
+  expect(
+    compare(
+      [
+        {
+          by: "tab",
+          writes: [
+            { node: added, prop: "type", value: "slide" },
+            { node: added, prop: "parent", value: into(row) },
+          ],
+        },
+        { by: "other", writes: [first, second].map((slide) => ({ node: slide, prop: "parent", value: null })) },
+      ],
+      false,
+      0,
+    ),
+  ).toMatchObject({ refused: 1 })
+
+  expect(
+    compare(
+      [
+        { by: "run", writes: addShape },
+        { by: "other", writes: [{ node: added, prop: "box", value: spot(500, 300, 100, 50) }] },
+      ],
+      false,
+      0,
+    ),
+  ).toMatchObject({ runs: 1, stays: 1 })
+
+  const start = { node: node("u"), site: "l" }
+  expect(
+    compare(
+      [
+        {
+          by: "tab",
+          writes: [
+            { node: node("l"), prop: "geometry", value: line(start, 10) },
+            { node: node("t"), prop: "box", value: spot(400, 300, 100, 50) },
+          ],
+        },
+        { press: true },
+        {
+          by: "other",
+          writes: [
+            { node: node("l"), prop: "geometry", value: line(start, 20) },
+            { node: node("t"), prop: "box", value: spot(500, 300, 100, 50) },
+          ],
+        },
+      ],
+      true,
+      0,
+    ),
+  ).toMatchObject({ presses: 1, ends: 1, trimmed: 1 })
+
   fc.assert(
     fc.property(acts, fc.boolean(), fc.nat(9), (list, stripped, pick) => {
-      const world: World = {
-        fold: grown.doom,
-        steps: [],
-        runLog: [],
-        started: undefined,
-        turns: new Set(),
-        presses: [],
-      }
-      list.forEach((each, index) => act(world, each, index, stripped))
-      const { fold } = world
-      const by: UndoBy = { author: tab, once: "undo", measure, owned: world.turns }
-      const step = world.steps[pick % Math.max(1, world.steps.length)]
-      if (step !== undefined) {
-        const undone = undo(fold, { step: step.edit, before: step.before }, { ...by, readBase: fold.rev })
-        sameAs(stepBefore(fold, step.before, step.edit, { ...by, readBase: fold.rev }), undone)
-        seen.steps += 1
-        if (isRefusal(undone)) seen.refused += 1
-        if (!isRefusal(undone) && undone.edit.writes.length > invert(step.before, fold, step.edit, by.owned).length)
-          seen.freed += 1
-      }
-      if (world.runLog.length > 0) {
-        const runBy = { ...by, runUndo: { run: "a", undone: true } }
-        const undone = undo(fold, { run: world.runLog, started: world.started }, runBy)
-        sameAs(runBefore(fold, world.runLog, world.started, runBy), undone, true)
-        seen.runs += 1
-        if (isRefusal(undone)) seen.refused += 1
-        if (!isRefusal(undone) && undone.kept.length + undone.left.length + undone.waiting.length > 0) seen.stays += 1
-      }
-      for (const { turn, pressed } of world.presses) {
-        const undone = undo(fold, { pressed: { ...pressed, writes: turn } }, by)
-        sameAs(pressedBefore(fold, turn, pressed, by), undone)
-        seen.presses += 1
-        if (isRefusal(undone)) seen.refused += 1
-        if (!isRefusal(undone) && undone.edit.writes.length < turn.length) seen.trimmed += 1
-        if (!isRefusal(undone) && undone.edit.writes.some((each) => each.prop === "geometry" && !turn.includes(each)))
-          seen.ends += 1
-      }
+      compare(list, stripped, pick)
     }),
     { numRuns: 1500 },
   )
-  expect(seen.steps).toBeGreaterThan(0)
-  expect(seen.runs).toBeGreaterThan(0)
-  expect(seen.presses).toBeGreaterThan(0)
-  expect(seen.freed).toBeGreaterThan(0)
-  expect(seen.refused).toBeGreaterThan(0)
-  expect(seen.stays).toBeGreaterThan(0)
-  expect(seen.ends).toBeGreaterThan(0)
-  expect(seen.trimmed).toBeGreaterThan(0)
 })
