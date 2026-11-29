@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { Intent } from "./intent-read.js"
+import { type Intent, readIntent } from "./intent-read.js"
 import { compileIntent } from "./intent-compile.js"
 import { agentDeck, build, lastChild, minter } from "./testing/agent-fixtures.js"
 import { more, richDeck } from "./testing/rich-deck.js"
@@ -150,5 +150,41 @@ describe("a connector's ends", () => {
     ).toMatchObject({
       field: "lane",
     })
+  })
+})
+
+describe("a line's label from an agent", () => {
+  it("writes the words a line carries and where along its route they sit", () => {
+    const made = lastChild(
+      build(agentDeck(), {
+        op: "insert",
+        kind: "line",
+        parent: slide,
+        from: { layer: ids.card },
+        to: { layer: ids.side },
+        route: "elbow",
+        text: "Sends orders [HTTPS]",
+        labelAt: 0.3,
+      } as Intent),
+      slide,
+    )
+    expect(propOf(made, "text")).toMatchObject({
+      chars: "Sends orders [HTTPS]",
+      style: "caption",
+      resize: "widthAndHeight",
+    })
+    expect(propOf(made, "geometry")).toMatchObject({ kind: "line", labelAt: 0.3 })
+  })
+
+  it("changes a line's words, style and place, and refuses a place off the route", () => {
+    const worded = build(richDeck(), set(more.line, { text: "Reads", textStyle: "label", labelAt: 0.7 }))
+    expect(propOf(worded.nodes.get(more.line)!, "text")).toMatchObject({
+      chars: "Reads",
+      style: "label",
+      resize: "widthAndHeight",
+    })
+    expect(propOf(worded.nodes.get(more.line)!, "geometry")).toMatchObject({ labelAt: 0.7 })
+    expect(readIntent(set(more.line, { labelAt: 2 }))).toMatchObject({ field: "labelAt" })
+    expect(refusal(richDeck(), set(ids.card, { labelAt: 0.5 }))).toMatchObject({ field: "labelAt" })
   })
 })

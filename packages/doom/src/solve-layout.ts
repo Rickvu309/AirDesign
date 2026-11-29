@@ -8,6 +8,7 @@ import type { Props, PropName } from "./props.js"
 import type { Box, GroupFit, LayoutBox } from "./resolved.js"
 import { cellsOf, offsetOf, spanOf, tracksOf } from "./grid-cells.js"
 import { graphEdges } from "./graph-routes.js"
+import { plateSize } from "./line-label.js"
 import { type GraphChild, graphBoxes } from "./solve-graph.js"
 import { plotBoxes } from "./solve-plot.js"
 import type { Node, Doom } from "./doom.js"
@@ -345,10 +346,18 @@ function graphPlan(
     return { node, place: prop(node, "graph") ?? { rank: 0 }, fills: { w: mode.w === "fill", h: mode.h === "fill" } }
   })
   const lines = childrenOf(context, container.id).filter(isLine)
+  const plates = new Map(
+    lines.flatMap((line) => {
+      const text = prop(line, "text")
+      if (text === undefined || text.chars === "") return []
+      return [[line.id, plateSize(context.measure(text, context.theme, null, undefined, line.id))] as const]
+    }),
+  )
   const solved = graphBoxes(
     layout,
     children,
     graphEdges(context.doom, container.id, children, lines),
+    plates,
     w,
     h,
     (node, forcedW, forcedH) => sizeOf(context, node, forcedW, forcedH),

@@ -98,5 +98,5 @@ export function flows(doom: Doom, id: NodeId): boolean {
 export function holdsText(doom: Doom, id: NodeId): boolean {
   const node = doom.nodes.get(id)
   const kind = propOf(node, "geometry")?.kind
-  return node?.type === "shape" && kind !== "line" && kind !== "icon"
+  return node?.type === "shape" && kind !== "icon"
 }

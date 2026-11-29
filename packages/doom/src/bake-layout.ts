@@ -4,7 +4,8 @@ import { measureWith, type Measure } from "./measure.js"
 import { unfittedBox } from "./matrix.js"
 import type { Doom, Node, Write } from "./doom.js"
 import { childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf } from "./doom-walk.js"
-import { graphLine } from "./line-ends.js"
+import { graphLine, lineRoute, routeSpots } from "./line-ends.js"
+import { shareAlong } from "./line-label.js"
 import type { Box, LayoutBox } from "./resolved.js"
 import { solveLayout } from "./solve-layout.js"
 
@@ -43,7 +44,13 @@ function routedLines(doom: Doom, frame: Node, slide: NodeId, measure: Measure): 
     const geometry = propOf(child, "geometry")
     if (geometry?.kind !== "line") return []
     const routed = graphLine(doom, boxes, frame.id, geometry, child.id)
-    return routed === geometry ? [] : [{ node: child.id, prop: "geometry", value: routed } satisfies Write]
+    const text = propOf(child, "text")
+    const route = lineRoute(doom, boxes, frame.id, geometry, child.id)
+    const labelled =
+      text === undefined || text.chars === "" || geometry.labelAt !== undefined
+        ? routed
+        : { ...routed, labelAt: shareAlong(routeSpots(route.points, geometry.route === "curve"), route.label) }
+    return labelled === geometry ? [] : [{ node: child.id, prop: "geometry", value: labelled } satisfies Write]
   })
 }
 

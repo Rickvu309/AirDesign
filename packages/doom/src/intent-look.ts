@@ -363,6 +363,12 @@ export function textOfLook(
   return look.alignV === undefined ? text : { ...text, alignV: look.alignV }
 }
 
+export function labelOfLook(look: IntentLook, now: Text | undefined, theme: Theme): Text | undefined {
+  const centred = now === undefined && look.text !== undefined ? { ...look, align: look.align ?? "center" } : look
+  const made = textOfLook(centred, now, "caption", theme)
+  return made === undefined ? undefined : { ...made, resize: "widthAndHeight" }
+}
+
 function weightOn(text: Text, weight: WeightName, askedFont: string | undefined, theme: Theme): Text {
   if (text.chars.length === 0) return text
   const themeFont = textFont(text, theme)

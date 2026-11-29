@@ -43,12 +43,41 @@ const words = [
   "link",
 ] as const satisfies readonly LookField[]
 
+const labelWords = [
+  "text",
+  "textStyle",
+  "language",
+  "align",
+  "color",
+  "size",
+  "font",
+  "weight",
+  "lineHeight",
+  "letterSpacing",
+  "case",
+  "underline",
+  "strike",
+] as const satisfies readonly LookField[]
+
 export const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = {
   slide: ["fill", "name", "hidden", "notes", "skipped", "transition"],
   text: [...common, ...painted, ...words, "shape"],
   shape: [...common, ...painted, ...words, "shape"],
   path: [...common, ...painted, ...words, "d", "fillStroke"],
-  line: [...common, "stroke", "strokeWidth", "dash", "arrow", "startArrow", "from", "to", "route", "lane"],
+  line: [
+    ...common,
+    "stroke",
+    "strokeWidth",
+    "dash",
+    "arrow",
+    "startArrow",
+    "from",
+    "to",
+    "route",
+    "lane",
+    ...labelWords,
+    "labelAt",
+  ],
   frame: [...common, ...painted, "layout", "gap", "padding", "align", "clip"],
   picture: [...common, ...painted, "shape", "fit", "crop"],
   icon: [...common, "icon", "stroke", "strokeWidth"],

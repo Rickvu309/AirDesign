@@ -2,7 +2,17 @@ import type { Intent, IntentLook } from "./intent-read.js"
 import type { LayerKind } from "./kind-fields.js"
 import { shapeGeometry } from "./preset-geometry.js"
 import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.js"
-import { askedArrow, iconName, layoutOf, solid, surfaceOf, textOfLook, turnOf, type Now } from "./intent-look.js"
+import {
+  askedArrow,
+  iconName,
+  labelOfLook,
+  layoutOf,
+  solid,
+  surfaceOf,
+  textOfLook,
+  turnOf,
+  type Now,
+} from "./intent-look.js"
 import type { StartRules } from "./start-rules.js"
 import { type Area, areaFor, defaultsOf, themeOf } from "./intent-place.js"
 import { laneOf, lineEnds, spanOfEnds } from "./intent-line-ends.js"
@@ -160,6 +170,7 @@ function lineGeometry(draft: Draft, parent: Node, box: Box, intent: Add): Extrac
     route: intent.route ?? "straight",
     arrows: [intent.startArrow ?? "none", askedArrow(intent.arrow, "none")],
     ...(intent.lane === undefined ? {} : { channels: laneOf(ends.start, ends.end, intent.lane) }),
+    ...(intent.labelAt === undefined ? {} : { labelAt: intent.labelAt }),
   }
 }
 
@@ -167,6 +178,7 @@ function addLine(draft: Draft, parent: Node, intent: Add): void {
   const spanned = intent.box === undefined ? spanOfEnds(draft, parent, intent) : undefined
   const area = spanned ?? areaFor(draft, parent, intent.box)
   const box = givenBox(intent, area, spanned?.h ?? 0)
+  const label = labelOfLook(intent, undefined, themeOf(draft))
   create(draft, "shape", parent.id, {
     ...surfaced(
       draft,
@@ -176,6 +188,7 @@ function addLine(draft: Draft, parent: Node, intent: Add): void {
     ),
     box,
     geometry: lineGeometry(draft, parent, box, intent),
+    ...(label === undefined ? {} : { text: label }),
   })
 }
 

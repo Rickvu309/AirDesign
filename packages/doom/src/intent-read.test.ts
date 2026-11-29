@@ -167,6 +167,7 @@ describe("the advertised schema", () => {
       "to",
       "route",
       "lane",
+      "labelAt",
       "box",
       "name",
       "hidden",

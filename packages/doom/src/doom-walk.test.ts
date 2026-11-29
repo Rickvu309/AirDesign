@@ -152,12 +152,12 @@ describe("doom tree walks", () => {
     expect(doom.flows(view, doom.nodeId("missing:1"))).toBe(false)
   })
 
-  it("accepts shapes with no words yet as holding text, and rejects frames, icons, lines and missing layers", () => {
+  it("accepts shapes with no words yet and lines as holding text, and rejects frames, icons and missing layers", () => {
     const { doom: view, ids } = sample()
     expect(doom.holdsText(view, ids.card!)).toBe(true)
     expect(doom.holdsText(view, ids.flow!)).toBe(false)
     expect(doom.holdsText(view, ids.icon!)).toBe(false)
-    expect(doom.holdsText(view, ids.rule!)).toBe(false)
+    expect(doom.holdsText(view, ids.rule!)).toBe(true)
     expect(doom.holdsText(view, doom.nodeId("missing:1"))).toBe(false)
   })
 })
