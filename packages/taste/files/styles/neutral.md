@@ -50,4 +50,4 @@ Plain and modern, like a well-made internal document turned into slides. No mood
 - `accent`: the colour for the point that matters. Default `accent1`, blue.
 - `variant`: a change to the whole deck's theme, set with `variables({ style: "neutral", variant })`. Without one, slides hold up to four points in `body`.
   - `calm`: teal for the point and links instead of blue, for a calmer deck about health, money or operations.
-  - `dense`: `body` at 28, `body2` at 24 and `heading` at 36, for a deck read on its own: tables up to ten rows.
+  - `dense`: `body` at 28, `body2` at 26 and `heading` at 36, for a deck read on its own: tables up to ten rows.

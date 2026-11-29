@@ -44,11 +44,11 @@ Someone who reads only the title and the coloured element gets the point.
 
 ## Typography
 
-- Titles in `title`: Source Serif 4 at 64, sentence case, two lines at most.
+- Titles in `title`: Source Serif 4 at 60, sentence case, two lines at most.
 - Body in Source Sans 3: `body` for two to four points, `body2` for tables and dense lists. Nothing under `caption`.
 
 ## Parameters
 
 - `accent`: the colour for the point that matters. Default `accent1`, blue. Use `accent6`, red, when the point is a problem or a risk.
 - `variant`: a change to the whole deck's theme, set with `variables({ style: "consulting", variant })`. Without one, slides hold up to four points in `body`.
-  - `dense`: `body` at 32, `body2` at 24 and `heading` at 36, for a table-heavy slide or a deck read on its own: tables up to ten rows.
+  - `dense`: `body` at 30, `body2` at 26 and `heading` at 36, for a table-heavy slide or a deck read on its own: tables up to ten rows.
