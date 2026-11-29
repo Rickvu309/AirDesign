@@ -8,7 +8,7 @@ A long-form magazine feature. Warm paper, serif headlines, room to breathe. The 
 
 ## Layout
 
-- Asymmetric. Words sit in a column about 900 px wide on the left; evidence or a picture takes the right. Not everything spans the full width.
+- Asymmetric. Words sit in a column about half `layout.region.body.w` wide on the left; evidence or a picture takes the right. Not everything spans the full width.
 - Open the deck, and each new part of the argument, with a statement slide: one sentence in `display`, left-aligned, centred in the body area.
 - A quote or a single number may take a whole slide.
 - Charts are simple: one series, labels on the bars, no legend.
@@ -41,7 +41,7 @@ A long-form magazine feature. Warm paper, serif headlines, room to breathe. The 
 ## Typography
 
 - Headlines in Source Serif 4 SemiBold. Titles in `title` at 56, sentence case, two lines at most.
-- Body in Inter at `body`. Keep text lines under about 60 characters: a column about 900 px wide.
+- Body in Inter at `body`. Keep text lines under about 60 characters.
 - Quotes in the heading font, italic, at `heading`, with the speaker in `caption` below.
 - Nothing under `caption`.
 

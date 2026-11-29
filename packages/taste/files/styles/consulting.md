@@ -30,7 +30,7 @@ The reader is a senior person who has to decide something. The deck reads like t
 
 ## Decoration
 
-- Allowed: hairline rules, corners square or radius 4 at most, a number in a small `accent2` square for a numbered recommendation.
+- Allowed: hairline rules, corners square or `radius.card` at most, a number in a small `accent2` square for a numbered recommendation.
 - Not allowed: shadows or any `effect`, gradients, icons, mood pictures, tinted slide backgrounds, rounded cards, a box taller than its words, more than one highlight colour on a slide.
 
 ## Hierarchy
