@@ -346,7 +346,7 @@ function graphPlan(
     return { node, place: prop(node, "graph") ?? { rank: 0 }, fills: { w: mode.w === "fill", h: mode.h === "fill" } }
   })
   const lines = childrenOf(context, container.id).filter(isLine)
-  const plates = platesOf(lines, (text, id) => context.measure(text, context.theme, null, undefined, id))
+  const plates = platesOf(lines, context.theme, context.measure)
   const solved = graphBoxes(
     layout,
     children,

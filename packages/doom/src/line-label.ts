@@ -66,12 +66,15 @@ export const plateSize = (words: Size): Size => ({ w: words.w + 2 * labelPad, h:
 
 export function platesOf(
   lines: readonly Node[],
-  measure: (text: Text, line: NodeId) => Size,
+  theme: Theme,
+  measure: (text: Text, theme: Theme, width: null, fit: undefined, line: NodeId) => Size,
 ): ReadonlyMap<NodeId, Size> {
   return new Map(
     lines.flatMap((line) => {
       const text = propOf(line, "text")
-      return text === undefined || text.chars === "" ? [] : [[line.id, plateSize(measure(text, line.id))] as const]
+      return text === undefined || text.chars === ""
+        ? []
+        : [[line.id, plateSize(measure(text, theme, null, undefined, line.id))] as const]
     }),
   )
 }
