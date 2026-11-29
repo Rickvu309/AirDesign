@@ -98,6 +98,23 @@ describe("readForAgent", () => {
     expect(plain).toContain("layout=row gap=24")
   })
 
+  it("names a plot's two scales", () => {
+    const plotted = apply(doom, [
+      {
+        node: ids.card,
+        prop: "layout",
+        value: {
+          mode: "plot",
+          x: { kind: "band", count: 6, share: 0.6, max: 64 },
+          y: { kind: "linear", min: -30, max: 412.5 },
+          padding: { t: 72, r: 0, b: 0, l: 0 },
+        },
+      },
+    ])
+    const line = lines(readForAgent(plotted, "all")).find((line) => line.trim().startsWith(ids.card))
+    expect(line).toContain("layout=plot x=band:6 y=linear:-30..412.5 padding=72,0,0,0")
+  })
+
   it("names a frame, a line, an icon and a role", () => {
     const frame = read.find((line) => line.includes(more.frame))!
     expect(frame).toContain(`${more.frame} frame`)

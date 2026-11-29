@@ -3,7 +3,16 @@ import { limits } from "./limits.js"
 import { type OrderKey, readOrderKey } from "./order-key.js"
 import { type Geometry, readGeometry } from "./geometry.js"
 import { type NodeId, readNodeId } from "./ids.js"
-import { type Cell, type Layout, type Sizing, readCell, readLayout, readSizing } from "./layout.js"
+import {
+  type Cell,
+  type Layout,
+  type PlotPlace,
+  type Sizing,
+  readCell,
+  readLayout,
+  readPlotPlace,
+  readSizing,
+} from "./layout.js"
 import {
   type Effect,
   type EffectStyleName,
@@ -60,6 +69,7 @@ export type Props = {
   }
   readonly sizing: Sizing
   readonly cell: Cell
+  readonly plot: PlotPlace
   readonly absolute: boolean
   readonly opacity: number
   readonly fills: readonly Paint[]
@@ -104,6 +114,7 @@ export const accepts = {
     "box",
     "sizing",
     "cell",
+    "plot",
     "absolute",
     "opacity",
     "fills",
@@ -126,6 +137,7 @@ export const accepts = {
     "box",
     "sizing",
     "cell",
+    "plot",
     "absolute",
     "opacity",
     "fills",
@@ -194,6 +206,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   box: spec(readBox),
   sizing: spec(readSizing),
   cell: spec(readCell),
+  plot: spec(readPlotPlace),
   absolute: spec(boolean),
   opacity: spec(finite(0, 1)),
   fills: spec(list(readPaint, 32), "base"),

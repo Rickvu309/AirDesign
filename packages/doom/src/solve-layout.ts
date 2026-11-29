@@ -6,6 +6,7 @@ import { apply, boxMatrix, fitShift, identity, unfittedBox } from "./matrix.js"
 import type { Measure } from "./measure.js"
 import type { Props, PropName } from "./props.js"
 import type { Box, GroupFit, LayoutBox } from "./resolved.js"
+import { plotBoxes } from "./solve-plot.js"
 import type { Node, Doom } from "./doom.js"
 import type { Theme } from "./theme.js"
 
@@ -24,6 +25,7 @@ type Placed = { readonly id: NodeId; readonly box: LayoutBox }
 type Plan = { readonly size: Size; readonly kids: readonly Placed[] }
 type Flow = Extract<Layout, { mode: "row" | "column" }>
 type Grid = Extract<Layout, { mode: "grid" }>
+type Plot = Extract<Layout, { mode: "plot" }>
 
 const nothing: Box = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false }
 const factor = { top: 0, left: 0, center: 0.5, bottom: 1, right: 1 } as const
@@ -297,6 +299,26 @@ function gridPlan(context: Context, layout: Grid, flow: readonly Node[], w: numb
   }
 }
 
+function plotPlan(
+  context: Context,
+  layout: Plot,
+  container: Node,
+  flow: readonly Node[],
+  w: number | null,
+  h: number | null,
+): Plan {
+  const stored = storedBox(container)
+  const size = { w: w ?? stored.w, h: h ?? stored.h }
+  const children = flow.map((node) => {
+    const mode = modes(node)
+    return { node, place: prop(node, "plot") ?? {}, fills: { w: mode.w === "fill", h: mode.h === "fill" } }
+  })
+  const boxes = plotBoxes(layout, children, size.w, size.h, (node, forcedW, forcedH) =>
+    sizeOf(context, node, forcedW, forcedH),
+  )
+  return { size, kids: boxes.map(({ node, x, y, w, h }) => place(node, x, y, { w, h }, true)) }
+}
+
 function groupSize(kids: readonly Placed[], size: Size): Size {
   if (!kids.some(({ box }) => box.rotation % 360 !== 0 || box.fit !== undefined)) return size
   let left = Infinity
@@ -345,7 +367,9 @@ function plan(context: Context, container: Node, w: number | null, h: number | n
       ? { size: { w: 0, h: 0 }, kids: [] as readonly Placed[] }
       : layout.mode === "grid"
         ? gridPlan(context, layout, flowing, w, h)
-        : flowPlan(context, layout, flowing, w, h)
+        : layout.mode === "plot"
+          ? plotPlan(context, layout, container, flowing, w, h)
+          : flowPlan(context, layout, flowing, w, h)
   const extent = (pick: (box: Box) => number) => Math.max(0, ...freed.map(({ box }) => pick(box)))
   const own =
     layout.mode === "none"

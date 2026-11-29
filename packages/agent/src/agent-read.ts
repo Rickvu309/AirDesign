@@ -67,11 +67,21 @@ const sidesWords = (sides: Sides) =>
     ? num(sides.t)
     : `${num(sides.t)},${num(sides.r)},${num(sides.b)},${num(sides.l)}`
 
+const scaleWords = (scale: Extract<Layout, { mode: "plot" }>["x"]) =>
+  scale.kind === "band" ? `band:${String(scale.count)}` : `linear:${num(scale.min)}..${num(scale.max)}`
+
 function layoutWords(layout: Layout): readonly string[] {
   if (layout.mode === "none") return []
   if (layout.mode === "grid")
     return [`layout=grid`, `cols=${layout.columns.length}`, `rows=${layout.rows.length}`, `gap=${num(layout.gap)}`]
   const padding = sidesWords(layout.padding)
+  if (layout.mode === "plot")
+    return [
+      "layout=plot",
+      `x=${scaleWords(layout.x)}`,
+      `y=${scaleWords(layout.y)}`,
+      ...(padding === "0" ? [] : [`padding=${padding}`]),
+    ]
   return [`layout=${layout.mode}`, `gap=${num(layout.gap)}`, ...(padding === "0" ? [] : [`padding=${padding}`])]
 }
 
