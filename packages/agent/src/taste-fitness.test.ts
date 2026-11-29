@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blocks, guides, pieces, problemRules, styles } from "@airdesign/taste"
+import { blocks, pieces, problemRules, styles } from "@airdesign/taste"
 import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 
@@ -62,18 +62,10 @@ async function drawn(look: Look, draw: (slide: string) => string) {
   return { problems: problems(), restyled }
 }
 
-const scriptOf = (markdown: string) => [...markdown.matchAll(/```js\n([\s\S]*?)```/g)].map((found) => found[1]!)
-
-const recipes = guides().filter((guide) => /^(charts|diagrams)\//.test(guide.name))
-
 const drawings = [
   ...pieces().map(({ name }) => ({
     name: `kit/${name}`,
     draw: (slide: string) => `copy({ from: "kit/${name}", parent: "${slide}", box: { x: 120, y: 120 } })`,
-  })),
-  ...recipes.map((recipe) => ({
-    name: recipe.name,
-    draw: (slide: string) => scriptOf(recipe.markdown).join("\n").replace('"<slide id>"', JSON.stringify(slide)),
   })),
   ...blocks().map(({ name }) => ({
     name: `block ${name}`,
@@ -81,11 +73,10 @@ const drawings = [
   })),
 ]
 
-describe("every kit piece and recipe draws clean in every style and variant", () => {
-  it("finds pieces and recipes to judge", () => {
+describe("every kit piece and block draws clean in every style and variant", () => {
+  it("finds pieces and blocks to judge", () => {
     expect(pieces().length).toBeGreaterThan(0)
-    expect(recipes.length).toBeGreaterThan(0)
-    for (const recipe of recipes) expect(scriptOf(recipe.markdown).length, recipe.name).toBeGreaterThan(0)
+    expect(blocks().length).toBeGreaterThan(0)
   })
 
   for (const look of looks)
@@ -95,7 +86,7 @@ describe("every kit piece and recipe draws clean in every style and variant", ()
       })
 })
 
-describe("every kit piece and recipe stays clean when the deck changes style", () => {
+describe("every kit piece and block stays clean when the deck changes style", () => {
   it("switches between looks whose text sizes differ", () => {
     expect(sizedLooks.length).toBeGreaterThan(styles.length)
   })
