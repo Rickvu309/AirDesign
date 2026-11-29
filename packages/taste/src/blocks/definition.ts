@@ -1,3 +1,4 @@
+import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { type Schema, type Values, readProps } from "../block-props.js"
 import { checkLayout, type LayoutFrame, type PartNode } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
@@ -11,6 +12,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly variants: readonly string[]
   readonly forms?: readonly [F, ...F[]]
   readonly build: (props: Values<S>, kit: Kit, form: F) => LayoutFrame | PartNode
+  readonly fit?: (tree: TreeNode, theme: Theme, variables: Variables) => void
 }) {
   const forms: readonly string[] = definition.forms ?? ["default"]
   return {

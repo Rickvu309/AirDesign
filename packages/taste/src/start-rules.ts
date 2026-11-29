@@ -9,19 +9,4 @@ export const startRules: StartRules = {
   subtitleHighShare: 1 / 8,
   titleTopShare: 2 / 27,
   titleOnlyHighShare: 1 / 9,
-  content: {
-    text: [{ op: "insert", kind: "text", textStyle: "body", text: "- First point\n- Second point\n- Third point" }],
-    grid: [
-      {
-        op: "insert",
-        kind: "frame",
-        rows: [
-          ["", "Column one", "Column two", "Column three"],
-          ["Row one", "Text", "Text", "Text"],
-          ["Row two", "Text", "Text", "Text"],
-          ["Row three", "Text", "Text", "Text"],
-        ],
-      },
-    ],
-  },
 }

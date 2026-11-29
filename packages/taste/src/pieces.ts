@@ -1,4 +1,4 @@
-import { type TreeNode, type Variables, categoryOf, misbinding } from "@airdesign/doom"
+import { type TreeNode, type Variables, bindable, misbinding } from "@airdesign/doom"
 
 import { filesDir, fs, nodePath } from "./package-files.js"
 
@@ -51,7 +51,7 @@ function resolveAliases(
     const name = alias.exec(value)?.[1]
     if (name === undefined) return value
     const resolved = named(name, field)
-    if (bound !== undefined && resolved !== value && categoryOf(name) !== undefined) bound[field.join(".")] = name
+    if (bound !== undefined && resolved !== value && bindable(name, field.join("."))) bound[field.join(".")] = name
     return resolved
   }
   if (Array.isArray(value)) return value.map((each, at) => resolveAliases(each, [...field, String(at)], named, bound))

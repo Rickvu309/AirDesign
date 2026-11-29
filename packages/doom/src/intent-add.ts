@@ -3,7 +3,6 @@ import type { LayerKind } from "./kind-fields.js"
 import { shapeGeometry } from "./preset-geometry.js"
 import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.js"
 import { askedArrow, iconName, layoutOf, solid, surfaceOf, textOfLook, turnOf, type Now } from "./intent-look.js"
-import { addGrid } from "./intent-grid.js"
 import type { StartRules } from "./start-rules.js"
 import { type Area, areaFor, defaultsOf, themeOf } from "./intent-place.js"
 import { laneOf, lineEnds, spanOfEnds } from "./intent-line-ends.js"
@@ -181,7 +180,6 @@ function addLine(draft: Draft, parent: Node, intent: Add): void {
 }
 
 function addFrame(draft: Draft, parent: Node, intent: Add): void {
-  if (intent.rows !== undefined) return addGrid(draft, parent, intent)
   if (intent.align === "justify") stop("shape", undefined, "align", "form", { code: "horizontal-align" })
   const area = areaFor(draft, parent, intent.box)
   const layout = layoutOf(intent, undefined, defaultsOf(draft).gap)

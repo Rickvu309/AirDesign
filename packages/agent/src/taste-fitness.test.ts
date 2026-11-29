@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { guides, pieces, problemRules, styles } from "@airdesign/taste"
+import { blocks, guides, pieces, problemRules, styles } from "@airdesign/taste"
 import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 
@@ -74,6 +74,10 @@ const drawings = [
   ...recipes.map((recipe) => ({
     name: recipe.name,
     draw: (slide: string) => scriptOf(recipe.markdown).join("\n").replace('"<slide id>"', JSON.stringify(slide)),
+  })),
+  ...blocks().map(({ name }) => ({
+    name: `block ${name}`,
+    draw: (slide: string) => `insert({ kind: "block", block: "${name}", parent: "${slide}", box: { x: 120, y: 280 } })`,
   })),
 ]
 

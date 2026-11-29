@@ -51,7 +51,7 @@ export { paletteColorVars } from "./paint.js"
 export { type NodeType, type PropName, type Props, type WriteKey, props } from "./props.js"
 export { textFromMarkdown, textToMarkdown } from "./markdown.js"
 export { readEdit } from "./read-write.js"
-export { type Expectation, type GridShortfall, type Refusal, isRefusal } from "./refusal.js"
+export { type Expectation, type Refusal, isRefusal } from "./refusal.js"
 export {
   type Author,
   type Edit,
@@ -101,6 +101,7 @@ export {
   type VariableLayer,
   type Misbinding,
   type Variables,
+  bindable,
   categoryOf,
   colorVariable,
   misbinding,
@@ -131,7 +132,7 @@ export { liveRuns } from "./live-runs.js"
 export { type Face, type FaceNeeds, doomFaces } from "./text-faces.js"
 export { contentAreaOf } from "./intent-place.js"
 export type { PlacementRules } from "./placement-rules.js"
-export type { StartRules } from "./start-rules.js"
+export type { SlideContent, StartRules } from "./start-rules.js"
 export { titleSlideWrites } from "./slide-placeholders.js"
 export { type SlideStart, slideStartWrites, slideStarts } from "./slide-starts.js"
 export { deckNameFollows } from "./deck-name-from-title.js"

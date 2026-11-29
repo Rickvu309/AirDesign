@@ -461,23 +461,6 @@ function landsAgentEdits(start: Doom, batches: readonly (readonly unknown[])[]):
 const found: readonly (readonly [string, number, readonly (readonly unknown[])[]])[] = [
   ["a line break in agent text", 0, [[{ op: "insert", kind: "text", parent: ids.slide, text: "Line one\nLine two" }]]],
   [
-    "a table with words in its cells",
-    0,
-    [
-      [
-        {
-          op: "insert",
-          kind: "frame",
-          parent: ids.slide,
-          rows: [
-            ["Metric", "Q3"],
-            ["Revenue\nnet", "**$4.2M**"],
-          ],
-        },
-      ],
-    ],
-  ],
-  [
     "text on a slide the run added",
     2,
     [[{ op: "insert", kind: "slide" }], [{ op: "insert", kind: "text", parent: "p:1", text: "- one\n- two" }]],

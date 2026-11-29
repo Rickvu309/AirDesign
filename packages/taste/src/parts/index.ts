@@ -6,8 +6,10 @@ import { bigNumber } from "./big-number.js"
 import { branch } from "./branch.js"
 import { caption } from "./caption.js"
 import { card } from "./card.js"
+import { cell } from "./cell.js"
 import type { Group, Kit } from "./definition.js"
 import { header } from "./header.js"
+import { headerRow } from "./header-row.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
 import { listItem } from "./list-item.js"
@@ -17,6 +19,7 @@ import { note } from "./note.js"
 import { operator } from "./operator.js"
 import { progressBar } from "./progress-bar.js"
 import { referenceLine } from "./reference-line.js"
+import { row } from "./row.js"
 import { rule } from "./rule.js"
 import { timeAxis } from "./time-axis.js"
 import { valueLabel } from "./value-label.js"
@@ -37,7 +40,9 @@ export const parts: readonly Part[] = [
   branch,
   caption,
   card,
+  cell,
   header,
+  headerRow,
   kicker,
   label,
   listItem,
@@ -47,6 +52,7 @@ export const parts: readonly Part[] = [
   operator,
   progressBar,
   referenceLine,
+  row,
   rule,
   timeAxis,
   valueLabel,

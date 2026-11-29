@@ -155,13 +155,6 @@ const end = fc.oneof(
   fc.record({ x: numberIn(-200, 2200), y: numberIn(-200, 1300) }),
 )
 
-const cell = fc.oneof(agentText, fc.constantFrom("", "12%", "**Total**", "a\nb", "- x\n- y"))
-
-export const agentRows = rare(
-  fc.array(fc.array(cell, { minLength: 1, maxLength: 5 }), { minLength: 1, maxLength: 5 }),
-  fc.constantFrom([], [[]], [["a"], []]),
-)
-
 const font = rare(fc.constantFrom("Inter", "Roboto Mono", "No Such Font"), fc.constant("Inter\nBold"))
 
 const look = {
@@ -249,7 +242,6 @@ const look = {
   d: fc.constantFrom("M0 0 L1 1 Z", "M0 0 C0.5 0 0.5 1 1 1", "M 0 0 L 1", "Z"),
   fillStroke: fc.boolean(),
   language: rare(fc.constantFrom("en", "vi", "ar", "zh-Hans", "und"), fc.constant("not a language")),
-  rows: agentRows,
 } as const
 
 type LookKey = keyof typeof look
@@ -296,14 +288,6 @@ const add = fc
     ...(kind === "picture" ? { fill: { image: "https://example.com/a.png" } } : {}),
   }))
 
-const table = fc
-  .record({
-    place: fc.nat(40).map((pick) => new Place(pick, false)),
-    rows: agentRows,
-    look: lookOf(["box", "fill", "gap", "padding"], 2),
-  })
-  .map(({ place, rows, look: chosen }) => ({ op: "insert", kind: "frame", place, rows, ...chosen }))
-
 const target = fc.oneof(
   { weight: 6, arbitrary: ref("layer") },
   { weight: 1, arbitrary: ref("slide") },
@@ -319,10 +303,7 @@ const target = fc.oneof(
 const set = fc
   .record({
     target,
-    look: lookOf(
-      allKeys.filter((key) => key !== "rows"),
-      3,
-    ),
+    look: lookOf(allKeys, 3),
   })
   .map(({ target: on, look: chosen }) => ({ op: "update", target: on, ...chosen }))
 
@@ -415,7 +396,6 @@ const deck = fc
 
 export const intent = fc.oneof(
   { weight: 6, arbitrary: add },
-  { weight: 2, arbitrary: table },
   { weight: 5, arbitrary: set },
   { weight: 2, arbitrary: move },
   { weight: 2, arbitrary: structure },

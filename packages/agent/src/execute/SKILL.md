@@ -90,7 +90,7 @@ get({ target: s }).problems
   - `text`: words in markdown. A slide's first layer with `textStyle: "title"` becomes its title. Its height follows its words from the top of its `box`; with `alignV: "center"` or `"bottom"` it keeps the box's height while the words fit, so a badge or cell centres on its row.
   - `shape`: a preset `shape` that can hold text: `rect`, `roundRect`, `ellipse`, `triangle`, `diamond`, `chevron`, `homePlate`, `rightArrow`, `star5` and more.
   - `line`: a line or connector with `from`, `to`, `route`, `arrow`. `path`: SVG commands in `d`, from 0 to 1 across the box.
-  - `frame`: holds layers (`layout`, `gap`, `padding`, `clip`). Given `rows`, a list of rows of cell strings with the header first, it is a grid of words.
+  - `frame`: holds layers (`layout`, `gap`, `padding`, `clip`). A table is the `table` block.
   - `picture`: `fill: { image }` with an https address or an asset hash from this deck. `icon`: a Lucide name in `icon`, such as `trending-up`.
 - `insert({ kind: "slide", after?, group?, ...look })` adds a slide, last unless `after` names a slide, and returns its id. `group` is a slide group id or `"new"`.
 - `update({ target, ...look })` changes a layer or a slide. A `box` with only some of `x`, `y`, `w` and `h` keeps the rest. `target` is an id, `<slide>.title`, `<slide>.subtitle`, `<slide>.body`, or `*.title` for every slide's title.

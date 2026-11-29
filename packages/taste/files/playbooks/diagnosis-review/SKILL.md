@@ -17,8 +17,8 @@ Options, chosen by what the slide must prove. Copy them from `kit`; each recipe 
 - A result over periods: the `column` block from the kit skill. A change in mix under a flat total: `charts/stacked-column`, the breaking period boxed and annotated.
 - What moved a number from one period to the next: `charts/waterfall`.
 - Cause and effect: `charts/line`, the treated group in the accent against a matched control in gray, the intervention marked.
-- Causes laid out: the `issue-tree` block from the kit skill, left to right, the path pursued in the accent and the rest in gray. Causes still open, with the analysis that will test each and its owner: `kit/qa-plan-table`.
-- Segments ranked: the `bar` block from the kit skill. Entities with their metrics: `charts/table`, grouped by segment, the focus rows marked.
+- Causes laid out: the `issue-tree` block from the kit skill, left to right, the path pursued in the accent and the rest in gray. Causes still open, with the analysis that will test each and its owner: the `plan-table` block with the columns Question, Hypothesis, Analysis, Source and Owner.
+- Segments ranked: the `bar` block from the kit skill. Entities with their metrics: the `table` block, grouped by segment, the row the title names as its `focus`.
 - Takeaways tied to one exhibit: `kit/numbered-callout`. Sections: `kit/section-tracker`. Sources: `kit/source-line`.
 
 ## Pause 1: Setup

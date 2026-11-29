@@ -213,7 +213,7 @@ describe("changes in execute", () => {
     expect(plain.fields.problems).toEqual([])
   })
 
-  it("answers only the root of what a grid add created", async () => {
+  it("answers only the root of what a block insert created", async () => {
     const by = agent()
     const { deck, slides } = await created(by)
     const landed = await by.call(
@@ -221,7 +221,8 @@ describe("changes in execute", () => {
       edit(deck, [
         {
           op: "insert",
-          kind: "frame",
+          kind: "block",
+          block: "table",
           parent: slides[0],
           rows: [
             ["Revenue", "$4M"],
@@ -231,7 +232,7 @@ describe("changes in execute", () => {
       ]),
     )
     const fold = by.decks.decks.get(deck as never)!
-    expect(doom.layerKind(fold.nodes.get(landed.fields.result as never)!)).toBe("frame")
+    expect(doom.propOf(fold.nodes.get(landed.fields.result as never)!, "origin")).toMatchObject({ block: "table" })
     expect(fold.nodes.size).toBeGreaterThan(8)
   })
 

@@ -1,20 +1,15 @@
 import type { VariablesOf } from "./bound.js"
-import type { Paint, Px } from "./paint.js"
+import type { Px } from "./paint.js"
 import type { Theme } from "./theme.js"
-
-export type RuleLook = { readonly weight: Px; readonly ink: Paint }
 
 export type Defaults = {
   readonly gap: Px
-  readonly cellGap: Px
   readonly margin: Px
   readonly cardRadius: Px
   readonly iconSide: Px
   readonly lineWeight: Px
   readonly strokeWeight: Px
   readonly shadowOpacity: number
-  readonly headerRule: RuleLook
-  readonly rowRule: RuleLook
 }
 
 export type PlacementRules = {
@@ -25,9 +20,4 @@ export type PlacementRules = {
   readonly freeMarginShare: number
   readonly strokeReachShare: number
   readonly iconStrokeDivisor: number
-  readonly table: {
-    readonly name: string
-    readonly ruleName: string
-    readonly totalRow: RegExp
-  }
 }

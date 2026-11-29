@@ -72,21 +72,6 @@ export function areaFor(draft: Draft, parent: Node, box: Area | undefined): Area
   return parent.type === "slide" ? alignedWithTitle(draft, parent, free) : free
 }
 
-function underTitle(draft: Draft, slide: Node, area: Area): Area {
-  const size = slideSize(draft)
-  const title = descendantsOf(draft.doom, slide.id).find((node) => propOf(node, "role") === "title")
-  const titleBox = title === undefined ? undefined : boxOf(title, draft.reading.boxes)
-  const top = titleBox === undefined ? area.y : Math.max(area.y, titleBox.y + titleBox.h + defaultsOf(draft).gap)
-  const bottom = Math.min(area.y + area.h, bottomLimitOf(size.h, draft.placement))
-  return bottom > top ? { x: area.x, y: top, w: area.w, h: bottom - top } : area
-}
-
-export function gridArea(draft: Draft, parent: Node, box: Area | undefined): Area {
-  if (box !== undefined) return box
-  const free = areaFor(draft, parent, undefined)
-  return parent.type === "slide" ? underTitle(draft, parent, free) : free
-}
-
 export const bottomLimitOf = (height: Px, rules: PlacementRules): Px => height - Math.round(height * rules.edgeShare)
 
 export function contentAreaOf(doom: Doom, parent: NodeId, rules: PlacementRules): Area | undefined {

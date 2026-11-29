@@ -32,6 +32,32 @@ export function text(fallback: string, meaning = "text"): Property<string> {
   }
 }
 
+export const share: Property<number> = {
+  type: "a number from 0.01 to 1000",
+  default: 1,
+  accepts: (value): value is number =>
+    typeof value === "number" && Number.isFinite(value) && value >= 0.01 && value <= 1_000,
+}
+
+export const gridMost = { rows: 64, columns: 24 } as const
+
+export function list<const T extends Value>(
+  item: Property<T>,
+  fallback: readonly T[],
+  most: number,
+  type = `a list of up to ${String(most)} items, each ${item.type}`,
+): Property<readonly T[]> {
+  return {
+    type,
+    default: fallback,
+    accepts: (value): value is readonly T[] =>
+      Array.isArray(value) &&
+      value.length <= most &&
+      value.every((each) => item.accepts(each)) &&
+      bytesOf(JSON.stringify(value)) <= limits.valueBytes,
+  }
+}
+
 export function choice<const T extends string>(options: readonly T[], fallback: T): Property<T> {
   const names: ReadonlySet<string> = new Set(options)
   return {

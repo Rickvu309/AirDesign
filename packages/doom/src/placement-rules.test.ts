@@ -27,58 +27,6 @@ function built(rules: PlacementRules, change: Intent, deck = agentDeck()): Doom 
 const made = (doom: Doom, parent = slide) => childrenOf(doom, parent).at(-1)!
 
 describe("placement follows the defaults of the deck it edits", () => {
-  it("pads a grid's cells by the defaults' cell gap", () => {
-    const cellPadding = (rules: PlacementRules) => {
-      const doom = built(
-        rules,
-        add({
-          kind: "frame",
-          rows: [
-            ["Region", "Q3"],
-            ["North", "4"],
-          ],
-        }),
-      )
-      const cells = childrenOf(doom, made(doom).id).filter((cell) => propOf(cell, "text") !== undefined)
-      return propOf(cells[0]!, "text")!.padding
-    }
-    expect(cellPadding(placement)?.b).toBe(14)
-    expect(cellPadding(given({ cellGap: 40 }))?.b).toBe(20)
-  })
-
-  it("reads a total row by the rules' pattern and draws its rules at the defaults' weights and inks", () => {
-    const rows = [
-      ["", "Q3"],
-      ["North", "4"],
-      ["South", "5"],
-      ["Sum", "9"],
-    ]
-    const rules = (doom: Doom) =>
-      childrenOf(doom, made(doom).id)
-        .filter((cell) => propOf(cell, "name") === "Rule")
-        .map((rule) => ({
-          row: propOf(rule, "cell")!.row,
-          sides: propOf(rule, "stroke")!.sides,
-          ink: propOf(rule, "strokes")![0],
-        }))
-    const header = { kind: "solid", color: { var: "text" } }
-    const row = { kind: "solid", color: { var: "text", tint: 0.85 } }
-    expect(rules(built(placement, add({ kind: "frame", rows })))).toEqual([
-      { row: 0, sides: { b: 2 }, ink: header },
-      { row: 1, sides: { b: 1 }, ink: row },
-      { row: 2, sides: { b: 1 }, ink: row },
-    ])
-    const summed: PlacementRules = {
-      ...given({ headerRule: { ...defaults.headerRule, weight: 3 } }),
-      table: { ...placement.table, totalRow: /^sum\b/iu },
-    }
-    expect(rules(built(summed, add({ kind: "frame", rows })))).toEqual([
-      { row: 0, sides: { b: 3 }, ink: header },
-      { row: 1, sides: { b: 1 }, ink: row },
-      { row: 3, sides: { t: 3 }, ink: header },
-    ])
-  })
-
   it("sizes an icon, floors its stroke and weighs a line by the defaults", () => {
     const rules: PlacementRules = { ...given({ iconSide: 60, lineWeight: 5 }), iconStrokeDivisor: 6 }
     const icon = made(built(rules, add({ kind: "icon", icon: "star" })))

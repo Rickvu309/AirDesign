@@ -468,9 +468,9 @@ describe("where an add lands", () => {
   })
 
   it("refuses a field the kind does not take, naming it", () => {
-    expect(compileIntent(agentDeck(), text({ rows: [["a"]] }), minter(), placement, starts)).toMatchObject({
+    expect(compileIntent(agentDeck(), text({ icon: "star" }), minter(), placement, starts)).toMatchObject({
       refused: "shape",
-      field: "rows",
+      field: "icon",
       change: "insert text",
     })
     expect(

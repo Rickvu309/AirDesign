@@ -1,5 +1,5 @@
 {
-  "name": "data table",
+  "name": "table",
   "kind": "block",
   "layout": "grid",
   "job": "Rows and columns of figures. Use it when the reader needs exact values.",

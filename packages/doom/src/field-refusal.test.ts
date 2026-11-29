@@ -255,9 +255,6 @@ describe("each refused edit names its own path", () => {
       fault: "form",
       expect: { code: "first-in-group" },
     })
-    needs({ op: "insert", kind: "frame", parent: ids.slide, rows: [["H"], ["a"]], layout: "row" }, "layout", {
-      code: "needs-rows",
-    })
     const linked = { at: 0, text: "a", link: "https://example.com" }
     needs(set(ids.caption, { link: "https://example.com" }), "link", { code: "needs-text" })
     needs({ op: "insert", kind: "shape", parent: ids.slide, link: "https://example.com" }, "link", {

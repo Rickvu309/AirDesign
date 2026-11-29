@@ -45,7 +45,6 @@ export type IntentLook = {
   readonly to?: IntentEnd
   readonly route?: "straight" | "elbow" | "curve"
   readonly lane?: Px
-  readonly rows?: readonly (readonly string[])[]
   readonly box?: Partial<IntentBox>
   readonly name?: string
   readonly hidden?: boolean

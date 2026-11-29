@@ -270,7 +270,8 @@ export const suite: readonly SuiteRow[] = [
     "add-word-grid",
     "Add a two by two grid of words to the roadmap slide.",
     {
-      kind: "frame",
+      kind: "block",
+      block: "table",
       rows: [
         ["", "Q1"],
         ["Product", "Beta"],
@@ -295,13 +296,14 @@ export const suite: readonly SuiteRow[] = [
     "compare-options",
     "Compare Build (Slow) and Buy (Fast) in a word grid on the roadmap slide.",
     {
-      kind: "frame",
+      kind: "block",
+      block: "table",
       rows: [
         ["Build", "Buy"],
         ["Slow", "Fast"],
       ],
     },
-    ["layout=grid", 'text="**Build**"', 'text="**Buy**"', 'text="**Slow**"', 'text="Fast"'],
+    ["layout=grid", 'text="Build"', 'text="Buy"', 'text="**Slow**"', 'text="Fast"'],
   ),
   placed(
     "effort-impact",
@@ -555,8 +557,10 @@ function boardAttempt(withChart: boolean): Attempt {
         title(five, "Roadmap"),
         {
           op: "insert",
-          kind: "frame",
+          kind: "block",
+          block: "table",
           parent: five,
+          box: { x: 120, y: 280 },
           rows: [
             ["", "Q1", "Q2"],
             ["Product", "Beta", "Launch"],

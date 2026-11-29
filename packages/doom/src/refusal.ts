@@ -1,6 +1,5 @@
 import type { NodeId } from "./ids.js"
 import type { WriteKey } from "./props.js"
-import type { TextStyleName } from "./text.js"
 
 type ExpectCode =
   | "node-id"
@@ -51,9 +50,6 @@ type ExpectCode =
   | "unique-names"
   | "slide-or-frame"
   | "deck-look"
-  | "grid-rows"
-  | "nonempty-grid"
-  | "needs-rows"
   | "destination-slide"
   | "after-sibling"
   | "same-parent"
@@ -85,20 +81,7 @@ export type Refusal = {
   readonly field?: string
   readonly fault?: "missing" | "unknown" | "form" | "needs"
   readonly expect?: Expectation
-  readonly grid?: GridShortfall
 }
-
-export type GridCell = {
-  readonly row: number
-  readonly col: number
-  readonly word: string
-  readonly needs: number
-  readonly room: number
-}
-
-export type GridShortfall =
-  | { readonly cell: GridCell; readonly more: number; readonly style: TextStyleName }
-  | { readonly rows: number; readonly needs: number; readonly room: number; readonly style: TextStyleName }
 
 export function refuse(refused: Refusal["refused"], node?: NodeId, prop?: WriteKey): Refusal {
   return {

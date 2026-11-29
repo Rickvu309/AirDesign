@@ -62,12 +62,12 @@ describe("guides", () => {
     expect(guide("kit/../bar")).toBeUndefined()
   })
 
-  it.each([
-    ["line", "Before you draw a line chart"],
-    ["table", "Before you draw a table"],
-  ])("leads the charts/%s description with when to read it", (name, trigger) => {
-    expect(guide(`charts/${name}`)?.description.startsWith(trigger)).toBe(true)
-  })
+  it.each([["line", "Before you draw a line chart"]])(
+    "leads the charts/%s description with when to read it",
+    (name, trigger) => {
+      expect(guide(`charts/${name}`)?.description.startsWith(trigger)).toBe(true)
+    },
+  )
 
   it("lists every file of a guide with the digest and size of its bytes", () => {
     for (const each of guides()) {

@@ -6,7 +6,6 @@ import type { Guide, Piece, Style, StyleText } from "./index.js"
 const structuralPieces = [
   { name: "cover", size: { w: 1440, h: 368 } },
   { name: "numbered-callout", size: { w: 720, h: 86 } },
-  { name: "qa-plan-table", size: { w: 1680, h: 368 } },
   { name: "section-tracker", size: { w: 480, h: 41 } },
   { name: "source-line", size: { w: 1680, h: 31 } },
   { name: "title-block", size: { w: 1680, h: 105 } },
@@ -40,6 +39,7 @@ describe("the taste entry", () => {
       "placementRules",
       "problemRules",
       "rebuildOf",
+      "startContent",
       "startRules",
       "style",
       "styleOf",

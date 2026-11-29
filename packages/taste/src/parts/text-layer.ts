@@ -21,6 +21,7 @@ export type TextLook = {
   readonly para?: { readonly list: NonNullable<Para["list"]>; readonly spaceAfter: `{${string}}` }
   readonly alignV?: Text["alignV"]
   readonly inset?: `{${string}}`
+  readonly fill?: boolean
 }
 
 const colors = { default: undefined, emphasised: { var: "accent1" }, muted: { var: "text2" } } as const
@@ -50,7 +51,7 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
     name,
     props: {
       geometry: { kind: "rect" },
-      sizing: hug ? { w: "hug", h: "hug" } : { w: "fill", h: "hug" },
+      sizing: hug ? { w: "hug", h: "hug" } : { w: "fill", h: look.fill === true ? "fill" : "hug" },
       ...(placed === undefined ? {} : { plot: placed.plot }),
       text: {
         ...made,
