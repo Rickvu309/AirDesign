@@ -95,16 +95,16 @@ describe("resizing", () => {
     expect(box.rotation).toBe(90)
   })
 
-  it("makes a hug size fixed on the axis it changed", () => {
+  it("makes a hug size fixed on the axis it changed and keeps its min and max", () => {
     const hug = grow([
       {
         type: "frame",
         name: "card",
-        props: { box: spot(100, 100, 200, 100), fills: paint, sizing: { w: "hug", h: "fixed" } },
+        props: { box: spot(100, 100, 200, 100), fills: paint, sizing: { w: "hug", h: "fixed", minH: 72 } },
       },
     ])
     const moved = transformedBy(input(hug, [hug.ids.card!], "bottom-right", { x: 300, y: 200 }, { x: 340, y: 200 }))
-    expect(moved.writes.find((write) => write.prop === "sizing")?.value).toEqual({ w: "fixed", h: "fixed" })
+    expect(moved.writes.find((write) => write.prop === "sizing")?.value).toEqual({ w: "fixed", h: "fixed", minH: 72 })
   })
 
   it("turns auto-width text into auto height on a side drag and fixed on a corner drag", () => {

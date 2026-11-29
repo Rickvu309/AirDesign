@@ -16,6 +16,7 @@ import type { Theme } from "./theme.js"
 type LayoutMeasure = (...args: [...Parameters<Measure>, NodeId]) => ReturnType<Measure>
 
 type Size = { readonly w: number; readonly h: number; readonly fit?: GroupFit }
+type Range = readonly [least: number, most: number]
 type Mode = Sizing["w"]
 type Context = {
   readonly doom: Doom
@@ -85,18 +86,54 @@ function sizeOf(context: Context, node: Node, forcedW: number | null, forcedH: n
   return size
 }
 
+function rangesOf(node: Node): { readonly w: Range; readonly h: Range } {
+  const sizing = prop(node, "sizing")
+  return { w: [sizing?.minW ?? 0, sizing?.maxW ?? Infinity], h: [sizing?.minH ?? 0, sizing?.maxH ?? Infinity] }
+}
+
+const held = (value: number, [least, most]: Range) => Math.min(Math.max(value, least), most)
+
 function naturalSize(context: Context, node: Node, forcedW: number | null, forcedH: number | null): Size {
   if ((forcedW !== null || forcedH !== null) && freeGroup(node)) return sizeOf(context, node, null, null)
   const mode = modes(node)
   const stored = storedBox(node)
-  const w = forcedW ?? (mode.w === "fixed" ? stored.w : null)
-  const h = forcedH ?? (mode.h === "fixed" ? stored.h : null)
+  const range = rangesOf(node)
+  const pinned = (value: number | null, axis: Range) => (value === null ? null : held(value, axis))
+  const w = pinned(forcedW ?? (mode.w === "fixed" ? stored.w : null), range.w)
+  const h = pinned(forcedH ?? (mode.h === "fixed" ? stored.h : null), range.h)
+  const first = contentSize(context, node, w, h)
+  const wide = held(first.w, range.w)
+  const sized = wide === first.w ? first : contentSize(context, node, wide, h)
+  return { ...sized, h: held(sized.h, range.h) }
+}
+
+function contentSize(context: Context, node: Node, w: number | null, h: number | null): Size {
   if (w !== null && h !== null) return { w, h }
   if (node.type === "frame") return plan(context, node, w, h).size
   const text = prop(node, "text")
+  const stored = storedBox(node)
   if (text === undefined) return { w: w ?? stored.w, h: h ?? stored.h }
   const measured = context.measure(text, context.theme, w, undefined, node.id)
   return { w: w ?? measured.w, h: h ?? measured.h }
+}
+
+function fillShares<T>(fills: readonly T[], room: number, range: (fill: T) => Range): ReadonlyMap<T, number> {
+  const shares = new Map<T, number>()
+  let open = fills
+  let left = room
+  for (;;) {
+    const even = open.length === 0 ? 0 : Math.max(0, left) / open.length
+    const stopped = open.filter((fill) => held(even, range(fill)) !== even)
+    if (stopped.length === 0) {
+      for (const fill of open) shares.set(fill, even)
+      return shares
+    }
+    for (const fill of stopped) {
+      shares.set(fill, held(even, range(fill)))
+      left -= shares.get(fill)!
+    }
+    open = open.filter((fill) => !shares.has(fill))
+  }
 }
 
 function place(node: Node, x: number, y: number, size: Size, flowing = false): Placed {
@@ -152,9 +189,12 @@ function flowPlan(context: Context, layout: Flow, flow: readonly Node[], w: numb
   const sized = lines.map((line) => {
     const fills = line.filter((item) => item.mode === "fill")
     const used = line.reduce((sum, item) => sum + (item.mode === "fill" ? 0 : item.main), 0) + gap * (line.length - 1)
-    const share = innerMain === null || fills.length === 0 ? null : Math.max(0, innerMain - used) / fills.length
+    const shares =
+      innerMain === null
+        ? new Map<Item, number>()
+        : fillShares(fills, innerMain - used, (item) => rangesOf(item.node)[horizontal ? "w" : "h"])
     return line.map((item) => {
-      const main = item.mode === "fill" && share !== null ? share : item.main
+      const main = shares.get(item) ?? item.main
       const natural = sizeOf(context, item.node, horizontal ? main : null, horizontal ? null : main)
       return { item, main, cross: across(natural) }
     })
@@ -258,7 +298,15 @@ function plotPlan(
   const boxes = plotBoxes(layout, children, size.w, size.h, (node, forcedW, forcedH) =>
     sizeOf(context, node, forcedW, forcedH),
   )
-  return { size, kids: boxes.map(({ node, x, y, w, h }) => place(node, x, y, { w, h }, true)) }
+  return {
+    size,
+    kids: boxes.map(({ node, x, y, w, h }) => {
+      const range = rangesOf(node)
+      const kept = { w: held(w, range.w), h: held(h, range.h) }
+      const [across, down] = alignOf(prop(node, "plot")?.align ?? "center-center", true)
+      return place(node, x + (w - kept.w) * across, y + (h - kept.h) * down, kept, true)
+    }),
+  }
 }
 
 function within(context: Context, node: Node, size: Size): (target: NodeId) => Box | undefined {

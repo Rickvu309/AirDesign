@@ -210,6 +210,7 @@ function placedWrites(input: TransformInput, member: Member, next: Tilted): read
   }
   const sizing = doom.propOf(node, "sizing") ?? { w: "fixed" as const, h: "fixed" as const }
   const fixed = {
+    ...sizing,
     w: widthChanged ? "fixed" : sizing.w,
     h: heightChanged ? "fixed" : sizing.h,
   } as const

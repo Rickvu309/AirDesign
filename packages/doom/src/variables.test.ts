@@ -82,6 +82,12 @@ describe("variables", () => {
     expect(misbinding("inset.card", ["text", "padding", "b"])).toBeUndefined()
     expect(misbinding("stroke.thin", ["stroke", "sides", "t"])).toBeUndefined()
     expect(misbinding("sizing.dot", ["box", "h"])).toBeUndefined()
+    expect(misbinding("sizing.marker", ["sizing", "minH"])).toBeUndefined()
+    expect(misbinding("layout.region.body.w", ["sizing", "maxW"])).toBeUndefined()
+    expect(misbinding("space.100", ["sizing", "maxW"])).toEqual({
+      scopes: ["gap", "padding", "position"],
+      scope: "width",
+    })
     expect(misbinding("accent1", ["fills", "color"])).toBeUndefined()
     expect(misbinding("radius.card", ["layout", "gap"])).toEqual({ scopes: ["radius"], scope: "gap" })
     expect(misbinding("opacity.200", ["stroke", "weight"])).toEqual({ scopes: ["opacity"], scope: "strokeWidth" })

@@ -134,6 +134,14 @@ describe("readForAgent", () => {
     expect(line).toContain("layout=graph direction=down arrange=ranks gap=64 rankGap=48 padding=0,0,0,160")
   })
 
+  it("names a layer's min and max size", () => {
+    const limited = apply(doom, [
+      { node: ids.card, prop: "sizing", value: { w: "fill", h: "hug", minH: 72, maxW: 360 } },
+    ])
+    const line = lines(readForAgent(limited, "all")).find((line) => line.trim().startsWith(ids.card))
+    expect(line).toContain("maxW=360 minH=72")
+  })
+
   it("names a frame, a line, an icon and a role", () => {
     const frame = read.find((line) => line.includes(more.frame))!
     expect(frame).toContain(`${more.frame} frame`)

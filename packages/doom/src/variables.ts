@@ -108,6 +108,7 @@ const fieldScopes: FieldScopes = {
   layout: { gap: "gap", padding: "padding" },
   text: { padding: "padding", paras: { spaceAfter: "gap" }, spans: { color: "text", size: "fontSize" } },
   box: { x: "position", y: "position", w: "width", h: "height" },
+  sizing: { minW: "width", maxW: "width", minH: "height", maxH: "height" },
   radius: "radius",
   opacity: "opacity",
   fills: { opacity: "opacity", color: "fill" },

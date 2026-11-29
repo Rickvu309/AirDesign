@@ -4,7 +4,16 @@ import type { NodeId } from "./ids.js"
 import type { Props, WriteKey } from "./props.js"
 
 const handEdits: ReadonlySet<WriteKey> = new Set(["text", "fills", "strokes", "hidden"])
-const rootPlacement: ReadonlySet<WriteKey> = new Set(["box", "sizing", "cell", "graph", "absolute", "name", "locked"])
+const rootPlacement: ReadonlySet<WriteKey> = new Set([
+  "box",
+  "sizing",
+  "cell",
+  "plot",
+  "graph",
+  "absolute",
+  "name",
+  "locked",
+])
 
 export const keptByHand = (prop: WriteKey, root: boolean): boolean =>
   handEdits.has(prop) || (root && rootPlacement.has(prop))
