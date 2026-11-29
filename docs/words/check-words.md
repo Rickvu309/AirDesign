@@ -9,11 +9,11 @@ A mechanical rule that passes or fails without a person or paid model.
 _Avoid_: guard, validation
 
 **gate**:
-The run `pnpm gate` stamps for a push. It runs cheap checks, builds, and unit and script tests selected by the diff.
+The local run that `pnpm gate` stamps on a commit before a push.
 _Avoid_: pre-push check, quick check, fast check
 
 **step**:
-One thing `pnpm check` or ci runs, with a name and a command. Every step has one kind.
+One thing `pnpm check` or ci runs, with a name, a command and one kind.
 _Avoid_: task, job, stage
 
 **rule**:
@@ -55,18 +55,18 @@ To print a step failure and let the run pass.
 _Avoid_: soft fail, advisory, non-blocking
 
 **race**:
-A test that fails beside other work and passes on its own. It has found a fault in the test or the code it covers, and the fix forces the gap: a delay that makes the old code fail every time.
+A test that fails beside other work and passes on its own. It has found a fault in the test or in the code it covers.
 _Avoid_: flake, flaky test, machine load
 
 **fresh run**:
-A new ci run on the same pull request head, started by reopening the pull request or entering the merge queue again. Its run attempt is 1.
+A new ci run on the same pull request head, with run attempt 1.
 
 **green rerun**:
-One failed test of a red push run on `main`, run again alone at the last green commit, the parent of the first red commit, with the fast-check seed and path the red log printed. The revert bot reverts for a unit, script or confirmed browser test only when it passes its green rerun.
+One failed test of a red push run on `main`, run again alone at the last green commit.
 _Avoid_: parent replay, bisect, retry
 
 **old fault**:
-A fault a test finds that the last green commit has too, shown by a green rerun that fails the same way. No commit after that green one caused it, so the bot reverts nothing and files an `Old fault:` issue.
+A fault that the last green commit has too, shown by a green rerun that fails the same way.
 _Avoid_: old bug, pre-existing bug, known bug
 
 **false stop**:
@@ -81,7 +81,7 @@ _Avoid_: broken build, broken main
 
 **metric**:
 A number `pnpm check` prints to track progress.
-_Avoid_: stick, score
+_Avoid_: score
 
 **goal**:
 The value a counted metric should reach.
@@ -92,11 +92,11 @@ The most seconds a timed step may take.
 _Avoid_: budget, ceiling, threshold
 
 **spec seconds**:
-The seconds one browser spec file took, summed over its tests, as `tests/browser/spec-seconds.json` records them. The browser shards split files by them.
+The seconds one browser spec file took, summed over its tests, as `tests/browser/spec-seconds.json` records them.
 _Avoid_: weight, shard weight, timing
 
 **frame time**:
-The milliseconds from one painted frame to the next. At 60 frames a second it is 16.7.
+The milliseconds from one painted frame to the next.
 _Avoid_: fps, frame rate
 
 **input to paint**:
@@ -105,32 +105,32 @@ _Avoid_: input lag, latency
 
 **known failure**:
 A test that is skipped, marked to do, expected to fail, or asserts nothing.
-_Avoid_: known fault, known bug, disabled test
+_Avoid_: known bug, disabled test
 
 **the bar**:
-The checks, goals and limits that CI enforces.
+The checks, goals and limits that ci enforces.
 _Avoid_: quality bar, standard, baseline
 
 **lowers the bar**:
-A pull request lowers the bar when it raises a limit, moves a goal, moves a metric away from its goal, removes a metric, check step, job, spec invariant, skips a test, makes a check step a warning or local, or turns down a lint or type rule.
+A pull request lowers the bar when it raises a limit, moves a goal, moves a metric away from its goal, removes a metric, check step, job or spec invariant, skips a test, makes a check step a warning or local, or turns down a lint or type rule.
 _Avoid_: regresses, weakens, loosens
 
 **changes ci**:
-An edit to a file that decides which checks run or how they judge: a workflow, a check step or check script, test selection, the gate, or lint and type config. Tests, fixtures, specs and docs alone do not change ci.
+An edit to a file that decides which checks run or how they judge: a workflow, a check step or script, test selection, the gate, or lint and type config. Tests, fixtures, specs and docs alone do not change ci.
 _Avoid_: touches infra, tooling change
 
 **countersign**:
-A comment `countersign <head> right: <reason>` on a pull request that lowers the bar, from an agent that did not write it and judged only its diff and the bar's list. The `bar` check fails until one names the current head.
+A comment `countersign <head> right: <reason>` on a pull request that lowers the bar, from an agent that did not write it. The `bar` check fails until one names the current head.
 _Avoid_: approval, sign-off, review
 
 ## How a change is shown to work
 
 **ready**:
-A deck the editor marks with `data-deck-ready`: painted, opened with the server, its fonts and the thumbnails in view loaded, no zoom settling, and no edit painted ahead of the device. A browser test opens and waits for it with the `decks` fixture in `tests/browser/deck-test.ts`, and waits for it again before a reload or a second page, so every edit it made is stored.
+The editor's mark, `data-editor-ready`, that the open slide has painted with its icons loaded. A browser test waits for it before it acts.
 _Avoid_: loaded, a local settled helper
 
 **kept wait**:
-A fixed wait in a browser test that no event can replace, written `keptWait(wait, { why, until, approval })`. The `no-blind-wait` lint counts them per file, and a person approves each one.
+A fixed wait in a browser test that no event can replace, written with `keptWait`. The `no-blind-wait` lint counts them per file.
 _Avoid_: sleep, allowed timeout
 
 **proof**:
@@ -144,9 +144,9 @@ _Avoid_: mutant, planted break, injected bug
 ## How a pull request is named
 
 **title**:
-A pull request or commit's first line. Use an imperative verb and one outcome in at most 72 characters, with no full stop.
+A pull request or commit's first line: an imperative verb and one outcome in at most 72 characters, with no full stop.
 _Avoid_: subject, headline, summary line
 
 **area**:
-The part of AirDesign a pull request touches, named by a label the `bar` check adds from the changed paths in `scripts/areas.json`: `editor`, `aira`, `deck-home`, `sign-in`, `core`, `verify`, `specs` and `tooling`. A pull request may have several.
+The part of AirDesign a pull request touches, a label the `bar` check adds from the changed paths in `scripts/areas.json`: `editor`, `aira`, `deck-home`, `sign-in`, `core`, `verify`, `specs` and `tooling`.
 _Avoid_: component, scope, module
