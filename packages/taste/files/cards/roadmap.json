@@ -1,0 +1,128 @@
+{
+  "name": "roadmap",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Show what will be delivered in each period. Group time spans into workstreams on a shared horizontal timeline and mark important delivery points where dates are known.",
+  "references": [
+    {
+      "title": "BCG Germany, BdB proposal: Time and milestone planning",
+      "url": "https://slideworks-cms.imgix.net/image_308_2391058129.png",
+      "page": 85,
+      "what was measured": "Printed slide 85, published as Slideworks’ BCG Germany example. Nine week columns, five named workstream bands and a separate milestone area. Measured source raster using the workstream label edge and excluding the capacity column at right and milestone lanes below. Content starts at x=133, timeline x=691–1561, dated header y=242–272 and workstream body bottom y=905 (px). Measured timeline width share 60.9% and time header height share 4.5%."
+    },
+    {
+      "title": "Bain, High-level implementation roadmap with priorities",
+      "url": "https://slideworks-cms.imgix.net/image_300_8eeb50fc28.png",
+      "page": "Unnumbered exhibit in Slideworks’ roadmap examples",
+      "what was measured": "Published Bain slide crop with eight quarters, ten workstream bands and a priority key. Measured the source raster and excluded the key below. Original deck page number is unavailable. Content starts at x=20, timeline x=309–1558, dated header y=39–110 and workstream body bottom y=754 (px). Measured timeline width share 81.2% and time header height share 9.9%."
+    },
+    {
+      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
+      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "page": 27,
+      "what was measured": "Exhibit 17 on printed p. 26. A detailed implementation schedule with 24 month columns, two delivery phase bands and two go-live markers. Measured the rendered schedule only. This is the dense end of the sample. Content starts at x=72, timeline x=214–540, dated header y=261–285 and workstream body bottom y=643 (PDF pt). Measured timeline width share 69.7% and time header height share 6.3%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "roadmap-common-time",
+      "rule": "Do all workstreams share one labelled, left-to-right timeline, so a reader can trace the same period vertically through the exhibit?",
+      "source": {
+        "id": "REF-BCG-BDB-ROADMAP",
+        "section": "Printed slide 85, week columns and aligned workstreams. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "roadmap-workstream-membership",
+      "rule": "Can each duration bar be assigned to one named workstream or delivery phase by its row alignment and band boundaries?",
+      "source": {
+        "id": "REF-BAIN-IMPLEMENTATION-ROADMAP",
+        "section": "Unnumbered slide, ten named workstream bands. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "roadmap-parallel-work",
+      "rule": "If activities overlap in time, are their bars in distinct rows or subrows so the overlapping periods are visible?",
+      "source": {
+        "id": "REF-BAIN-IMPLEMENTATION-ROADMAP",
+        "section": "Unnumbered slide, concurrent sales, pricing and procurement activities. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "roadmap-milestone-timing",
+      "rule": "If point milestones are shown, do their symbols align to the periods they mark and read as events distinct from the bars?",
+      "source": {
+        "id": "REF-ORANGE-ERP",
+        "section": "Exhibit 17, go-live stars at their months. Observed in both references that depict point milestones."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "roadmap-period-grouping",
+      "rule": "If the header shows broader periods above smaller periods, do their boundaries line up with the smaller periods they contain?",
+      "source": {
+        "id": "REF-BAIN-IMPLEMENTATION-ROADMAP",
+        "section": "Unnumbered slide, each year covers four aligned quarters. Observed in the dated reference with nested periods."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "roadmap-strategic-ux-scope",
+      "rule": "On a strategic UX roadmap, do the work themes name outcomes or problems the audience can understand at a glance?",
+      "source": {
+        "id": "NNRM",
+        "section": "Roadmaps vs. Similar Concepts / Roadmaps vs. Release Plans"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two workstreams with dates",
+      "expected": "Keep both on the shared timeline and show genuine overlaps. Draw a known single-date event as a point."
+    },
+    {
+      "case": "Twenty activities or workstreams",
+      "expected": "Summarize the activities into a few delivery themes or split by workstream across slides with the same calendar. Keep cross-stream milestones visible where timing matters."
+    },
+    {
+      "case": "Long workstream labels or a bar too short for its label",
+      "expected": "Wrap workstream names in the label area. Place a short activity name beside its bar when required, while keeping both endpoints and its lane unambiguous."
+    },
+    {
+      "case": "Parallel bars and several milestones in the same period",
+      "expected": "Keep each bar on its own subrow and give point labels separate space. Keep the markers at their actual time positions."
+    },
+    {
+      "case": "Uncertain dates, an unknown end, or only Now/Next/Later available",
+      "expected": "Use the supplied planning windows and mark uncertainty. Keep undated work in a labelled planning horizon or separate unscheduled area and avoid drawing an invented end."
+    },
+    {
+      "case": "Different-length periods or an activity across a calendar boundary",
+      "expected": "When time is quantitative, keep position proportional to elapsed time across the boundary. Use labelled horizons when equal-sized columns represent sequence only."
+    }
+  ],
+  "measures": [
+    {
+      "id": "roadmap-timeline-width-share",
+      "what": "Proportion of the main width available for time spans",
+      "how": "Divide the time axis box width by the union width of the time axis, named band labels and workstream body. Exclude right-side metadata columns, separate milestone callouts and keys. Multiply by 100.",
+      "min": 60.9,
+      "max": 81.2,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three dated implementation exhibits. Unnumbered Bain reference is an exhibit crop."
+    },
+    {
+      "id": "roadmap-time-header-height-share",
+      "what": "Proportion of the dated workstream area taken by the time header",
+      "how": "Divide the combined height of all dated header rows by the height from the top of the dated header to the bottom of the last workstream body band. Exclude milestones in separate rows and keys. Multiply by 100.",
+      "min": 4.5,
+      "max": 9.9,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three dated implementation exhibits, including a two-tier header and a dense schedule. Read from visible header and workstream boundaries."
+    }
+  ]
+}

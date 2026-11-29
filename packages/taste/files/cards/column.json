@@ -1,0 +1,152 @@
+{
+  "name": "column",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Vertical bars, one per item or period; grouped as a variant. Use it when comparing a few items or periods.",
+  "references": [
+    {
+      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 5,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Global buyout deal value 2005–2022, 18 columns, the last in accent. Columns 58.4 px wide at a pitch of 87.7 px. Span x=254.7–1802.8 px, tallest column 449.6 px. Fill 66.6%, aspect 3.44."
+    },
+    {
+      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 6,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Left panel, syndicated LBO loan issuance 2012–2022, 11 columns, the last in accent. Columns 46.6 px at a pitch of 69.9 px. Span x=155.3–900.8 px, tallest 420.7 px. Fill 66.7%, aspect 1.77."
+    },
+    {
+      "title": "BCG, The Economic Impact of Ford and the F-Series",
+      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "page": 22,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Revenue of 13 companies ranked largest first, Ford in accent. Columns 78.0 px at a pitch of 124.8 px. Span x=263.3–1716.0 px, tallest 387.4 px. Fill 62.5%, aspect 3.75."
+    },
+    {
+      "title": "NVIDIA, Q3 FY27 Investor Presentation",
+      "url": "https://investor.nvidia.com/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf",
+      "page": 4,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Left panel, Hyperscale revenue, two periods side by side, the current one in accent. Columns 204.3 px at a pitch of 357.5 px. Span x=215.9–777.7 px, tallest 480.2 px. Fill 57.1%, aspect 1.17."
+    }
+  ],
+  "rules": [
+    {
+      "id": "column-time-or-few",
+      "rule": "Are the categories time periods, or a few items with short names? Items with long names go to the bar block.",
+      "source": {
+        "id": "ONS-COLUMN",
+        "section": "Data over time Column chart (warning) and When to use a column chart"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "column-ranked",
+      "rule": "When the columns are not periods, are they ranked by value unless they have a natural order?",
+      "source": {
+        "id": "AF-C",
+        "section": "Bar charts / Ranking"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "column-series",
+      "rule": "Does the chart show one series, or two with the second as a point marker?",
+      "source": {
+        "id": "ONS-COLUMN",
+        "section": "Comparing multiple series"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "column-grouped-time",
+      "rule": "On a general-audience time series with more than one series, are the series drawn as lines or small multiples rather than grouped columns? An IBCS primary-versus-reference scenario pair is the exception.",
+      "source": {
+        "id": "AF-C",
+        "section": "Bar charts / Time series"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "column-gap",
+      "rule": "Is the gap between columns narrower than a column?",
+      "source": {
+        "id": "AF-C",
+        "section": "Formatting bar charts / Gaps between bars"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "column-missing",
+      "rule": "Is a missing period kept as an empty slot with a note, not dropped or drawn as zero?",
+      "source": {
+        "id": "ONS-COLUMN",
+        "section": "Irregular and missing data"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "column-focus",
+      "rule": "If one column has its own colour, is it the column the title talks about?",
+      "source": {
+        "id": "AF-K",
+        "section": "Simple bar charts and Focus charts colour palette"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "column-context",
+      "rule": "Where a target or average matters to the message, is it drawn as a reference line?",
+      "source": {
+        "id": "AF-C",
+        "section": "Formatting bar charts / Context"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two columns",
+      "expected": "Keep the column width the same as in a fuller chart and centre the pair; do not stretch columns to fill the body."
+    },
+    {
+      "case": "Twenty or more periods",
+      "expected": "Keep every period while columns stay wider than their gaps. Past that, use the line block."
+    },
+    {
+      "case": "Negative values",
+      "expected": "Draw them down from the zero line with labels below their ends."
+    },
+    {
+      "case": "A missing period beside a true zero",
+      "expected": "Leave the slot empty with a note, and print 0 for the true zero."
+    },
+    {
+      "case": "Long category names",
+      "expected": "Wrap to two lines under the column; if names still collide, use the bar block."
+    },
+    {
+      "case": "One extreme value",
+      "expected": "Keep zero and honest heights. Label the small columns rather than cropping the axis."
+    }
+  ],
+  "measures": [
+    {
+      "id": "column-fill",
+      "what": "Column width as a share of the column pitch",
+      "how": "Divide a column’s width by the distance between neighbouring column left edges. Multiply by 100.",
+      "min": 57.1,
+      "max": 66.7,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits from three decks (Bain, BCG, NVIDIA). Agrees with AF-C’s gap narrower than a column."
+    },
+    {
+      "id": "column-aspect",
+      "what": "Width of the column run relative to the tallest column",
+      "how": "Divide the x-span from the first column’s left edge to the last column’s right edge by the tallest column height.",
+      "min": 1.17,
+      "max": 3.75,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits. Low values are two-column panels; high values are runs of 11 to 18 columns."
+    }
+  ]
+}

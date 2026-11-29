@@ -1,0 +1,158 @@
+{
+  "name": "stacked column",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Columns split into parts; 100% as a variant. Use it when showing totals and what they are made of.",
+  "references": [
+    {
+      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 7,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Global private capital dry powder 2005–2022, 18 stacks of 9 touching segments, buyout on the baseline in accent, key at the right. Segments 48.0 px wide at a pitch of 72.0 px. Fill 66.7%. Run 1262.0 px, tallest stack 453.2 px, aspect 2.78."
+    },
+    {
+      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 9,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Buyout-backed exit value 2005–2022, 18 stacks of 3 segments, key below. Columns 58–60 px at a pitch of 88.0 px. Fill 68.2%. Run 1560.0 px, tallest 519.2 px, aspect 3.00."
+    },
+    {
+      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 12,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). 100% variant: buyout funds by fundraising outcome 2017–2022, 6 stacks of 3 segments. Columns 132.0 px at a pitch of 198.0 px. Fill 66.7%. Run 1124.0 px, height 573.3 px, aspect 1.96."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations, 2016",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 19,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Outcomes for dogs entering DAS 2011–2016, 6 stacks of 5 segments with totals above and segment shares inside. Columns 108–110 px at a pitch of 176.0 px. Fill 62.5%. Run 986.0 px, tallest 408.0 px, aspect 2.42."
+    },
+    {
+      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "page": 7,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). 100% variant: how pressing sovereign AI is, by region and stakeholder, 9 stacks of 3–5 segments with n above each. Columns 96–102 px at a median pitch of 140.0 px. Fill 72.9%. Run 1406.0 px, height 470.8 px, aspect 2.99."
+    }
+  ],
+  "rules": [
+    {
+      "id": "stack-parts",
+      "rule": "Does every segment stand for a distinct part of its column’s total, never a rate or a value that can be in two parts?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Data type"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "stack-several-totals",
+      "rule": "Does the chart compare two or more columns? A single total’s breakdown goes to a bar, pie or share box.",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Showing a single breakdown"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "stack-segments",
+      "rule": "Does each column have at most four segments (five only when the parts form an ordered scale), with small parts combined into “Other”?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Avoid overcrowding"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "stack-key-on-base",
+      "rule": "Is the part of central interest on the baseline, with the segments in one order in every column?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 1.1 Use appropriate chart types / Stacked column charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "stack-totals-above",
+      "rule": "In the variant with varying totals, is each column’s total printed above it?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 1.1 Use appropriate chart types / Stacked column charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "stack-part-names",
+      "rule": "Are the parts named left of the first column or right of the last, level with their segments, rather than in a separate key?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 1.1 Use appropriate chart types / Stacked column charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "stack-negative",
+      "rule": "If any segment is negative, is it drawn below zero with a point marking the net total?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Displaying positive and negative data"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "stack-hundred",
+      "rule": "In the 100% variant, does every column reach exactly 100%?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Types of stacked bar charts / 100% stacked bar chart"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "One column",
+      "expected": "Refuse the stack; use a bar block or a share box for the breakdown."
+    },
+    {
+      "case": "Twenty columns",
+      "expected": "Keep segments readable; drop in-segment values and keep totals. Past that, show parts over time as small multiples."
+    },
+    {
+      "case": "Eight parts",
+      "expected": "Combine small parts into “Other”, placed last. More than five only where the parts vary little (IBCS); see D12."
+    },
+    {
+      "case": "A segment too thin for its value",
+      "expected": "Place the value outside with a leader line, or omit it and keep the total."
+    },
+    {
+      "case": "A negative part",
+      "expected": "Draw it below zero and mark the net total with a point."
+    },
+    {
+      "case": "100% shares that round to 99 or 101",
+      "expected": "Draw from unrounded data so every column reaches 100%, and add a rounding note."
+    }
+  ],
+  "measures": [
+    {
+      "id": "stack-fill",
+      "what": "Column width as a share of the column pitch",
+      "how": "Divide a column’s width by the median distance between neighbouring column left edges. Multiply by 100.",
+      "min": 62.5,
+      "max": 72.9,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five exhibits from three decks (Bain, BCG, McKinsey), two of them 100% variants."
+    },
+    {
+      "id": "stack-aspect",
+      "what": "Width of the column run relative to the tallest stack",
+      "how": "Divide the x-span from the first stack’s left edge to the last stack’s right edge by the tallest stack height.",
+      "min": 1.96,
+      "max": 3.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five exhibits, 6 to 18 stacks each."
+    }
+  ]
+}

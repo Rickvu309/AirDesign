@@ -8,7 +8,7 @@ export const kpi = defineBlock({
   props: {
     value: text("41%"),
     label: text("Gross margin in the Nordics"),
-    reference: text("vs 35% target and 29% in FY25"),
+    reference: text("+6 pts vs 35% target, +12 pts vs FY25"),
     emphasis,
   },
   variants: emphases,

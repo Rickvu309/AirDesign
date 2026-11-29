@@ -1,0 +1,156 @@
+{
+  "name": "bar",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Compare values across items using horizontal lengths. Long category names fit beside the bars. Group related series to compare them within each category, or stack additive components to show how they make up each total.",
+  "references": [
+    {
+      "title": "BCG, The Economic Impact of Ford and the F-Series",
+      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "page": 23,
+      "what was measured": "Share of vehicles in operation, 24 ranked bars with emphasis on F-Series. PDF vector geometry. Category mark envelope height 9.84 pt, median category pitch 15.76 pt, mark span x=417.12–710.64 pt and leftmost category text x=316.73 pt. Measured category fill 62.4% and mark width share 74.5%."
+    },
+    {
+      "title": "BCG for the Hewlett Foundation, The Open Education Resources Ecosystem",
+      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "page": 21,
+      "what was measured": "Left panel, seven types of open educational resources used. PDF vector geometry. Category mark envelope height 18.74 pt, median category pitch 30 pt, mark span x=163.99–322.22 pt and leftmost category text x=34.27 pt. Measured category fill 62.5% and mark width share 55.0%."
+    },
+    {
+      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
+      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "page": 20,
+      "what was measured": "Left panel, four qualification categories with two bars apiece. Measured each two-bar cluster as one category envelope. PDF vector geometry. Category mark envelope height 31.5 pt, median category pitch 41.25 pt, mark span x=95.63–280.88 pt and leftmost category text x=5.44 pt. Measured category fill 76.4% and mark width share 67.3%."
+    },
+    {
+      "title": "Essex County Council, Corporate Performance Report Summary, January 2025",
+      "url": "https://data.essex.gov.uk/download/2oo95/fv3/Corporate%20Performance%20Report%20Q2%20Scrutiny%2021.01.2025%20%281%29.pdf",
+      "page": 10,
+      "what was measured": "Status against each strategic aim, four stacked bars. PDF geometry for heights and pitch, longest stack end read from the one-pixel-per-point render. Category mark envelope height 26.04 pt, median category pitch 65.08 pt, mark span x=346.91–614.5 pt and leftmost category text x=79.87 pt. Measured category fill 40.0% and mark width share 50.1%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "bar-category-order",
+      "rule": "Do the categories follow their natural order or run from largest to smallest where the chart ranks comparable items?",
+      "source": {
+        "id": "ONS-BAR",
+        "section": "Category order"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bar-flat-marks",
+      "rule": "Do all values use flat horizontal bars whose ends are visible, free of perspective or shadows that change the apparent length?",
+      "source": {
+        "id": "AF-C",
+        "section": "Formatting charts / Keep it simple"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bar-focus",
+      "rule": "If colour singles out one or more bars, does each accent identify a category or finding that the exhibit asks the reader to notice?",
+      "source": {
+        "id": "AF-K",
+        "section": "Simple bar charts and Focus charts colour palette"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bar-grouped-comparison",
+      "rule": "On a grouped chart, are the bars the audience is meant to compare most directly placed inside the same cluster?",
+      "source": {
+        "id": "ONS-CLUSTER-BAR",
+        "section": "Deciding primary and secondary categories"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bar-grouped-spacing",
+      "rule": "On a grouped chart, are gaps between clusters visibly wider than gaps within a cluster?",
+      "source": {
+        "id": "AF-C",
+        "section": "Formatting clustered bar charts / Gaps between bars and clusters"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bar-stack-meaning",
+      "rule": "For a part-to-whole stack, does each segment represent a distinct component of the total stated for its row?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Data type and Primary and secondary categories"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bar-stack-shared-edge",
+      "rule": "When the takeaway compares a single component across stacks, is that component at the common baseline or at the common end of a 100% stack?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / First and last categories within the stack"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bar-stack-normalised-extent",
+      "rule": "For a chart presented as 100% stacked, do all stacks reach the same 100% endpoint?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Types of stacked bar charts / 100% stacked bar chart"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two categories",
+      "expected": "Keep both on the same scale, with enough space for the labels and values. Preserve the natural order when it carries meaning."
+    },
+    {
+      "case": "Twenty categories",
+      "expected": "Keep names readable and rows traceable. Use meaningful groups or split into panels with a shared scale when a single plot would crowd the rows. Retain categories unless the brief calls for a ranked subset."
+    },
+    {
+      "case": "Long category names",
+      "expected": "Give category text a wider gutter and wrap on word boundaries. Align each label to its own row and preserve the full distinction between labels."
+    },
+    {
+      "case": "Positive, negative and zero values",
+      "expected": "Use one zero origin. Positive values extend right and negatives left. Zero has a readable value and no artificial bar length. For mixed-sign additive components, prefer grouped bars unless the field uses diverging stacks. In an ONS-style diverging stack, show the net total with a distinct marker."
+    },
+    {
+      "case": "Missing value next to a true zero",
+      "expected": "Retain the category or series slot and label the missing value explicitly. Draw no length for missing data and keep it distinct from a labelled zero. If a stack total cannot be determined, mark it incomplete and leave its total unspecified."
+    },
+    {
+      "case": "Five or more series in a group or stack",
+      "expected": "Check the field’s series limit and whether a split into aligned panels or a meaningful “Other” category would keep the comparison clear. Keep the same series order across categories."
+    },
+    {
+      "case": "One extreme value alongside close values",
+      "expected": "Preserve honest lengths and zero. Label the close values, or use a different chart type if the takeaway is too hard to see at the common scale."
+    }
+  ],
+  "measures": [
+    {
+      "id": "bar-category-fill",
+      "what": "Share of each category slot occupied by marks",
+      "how": "Take the median height of the union of bar segment or cluster boxes for each drawn category. Divide it by the median distance between adjacent category centres, excluding gaps added between named groups. Multiply by 100.",
+      "min": 40.0,
+      "max": 76.4,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Across two simple, one grouped and one stacked exhibit. The single stacked sample is sparser than the simple and grouped samples."
+    },
+    {
+      "id": "bar-mark-width-share",
+      "what": "Share of the labelled body width occupied by the horizontal extent of marks",
+      "how": "Take the x-span of the union of all bar marks. Divide by the x-span of the union of those marks and their category text boxes. Exclude value, axis and legend text, callouts and panel backgrounds. Multiply by 100.",
+      "min": 50.1,
+      "max": 74.5,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. The examples are positive-only. Treat this range as descriptive when wrapping, signs or unusually long labels alter the layout."
+    }
+  ]
+}

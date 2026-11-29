@@ -1,0 +1,137 @@
+{
+  "name": "node",
+  "kind": "part",
+  "job": "A box, circle or diamond that stands for one thing in a diagram.",
+  "references": [
+    {
+      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
+      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "page": 37,
+      "what was measured": "Diagram node “Evidence”. Source page [780.0, 540.0] pt, fitted at 2 px/pt. label bbox [321.82, 170.768, 383.206, 186.356], node bbox [300.16, 162.704, 404.89, 193.98]. Measured label-width-share=0.586, label-height-share=0.498."
+    },
+    {
+      "title": "Bain, Syracuse University Diagnostic Report",
+      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "page": 18,
+      "what was measured": "Diagram node “Generate resources to support vision”. Source page [720.0, 540.0] pt, fitted at 2 px/pt. label bbox [264.74, 154.475, 457.218, 195.527], node bbox [249.34, 132.409, 466.84, 217.67]. Measured label-width-share=0.885, label-height-share=0.481."
+    },
+    {
+      "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic Final Report Summary",
+      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+      "page": 9,
+      "what was measured": "Diagram node “Admin Support”. Source page [765.875, 585.875] pt, fitted at 1.843 px/pt. label bbox [72.078, 295.838, 222.551, 320.093], node bbox [33.198, 280.457, 261.438, 335.717]. Measured label-width-share=0.659, label-height-share=0.439."
+    }
+  ],
+  "rules": [
+    {
+      "id": "node-name",
+      "rule": "In an architecture diagram, does each node have a visible name?",
+      "source": {
+        "id": "C4C",
+        "section": "Elements"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "node-type",
+      "rule": "In a C4 diagram, is each node’s type explicitly identified?",
+      "source": {
+        "id": "C4N",
+        "section": "Elements"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "node-responsibility",
+      "rule": "In a C4 diagram, does each node explain its main responsibility at a glance?",
+      "source": {
+        "id": "C4N",
+        "section": "Elements"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "node-technology",
+      "rule": "For a C4 container or component, does the node identify its technology?",
+      "source": {
+        "id": "C4N",
+        "section": "Elements"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "node-shape",
+      "rule": "If shape, size or border style carries a meaning in a C4 diagram, can the reader recover it from the diagram key?",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and General"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "node-gateway",
+      "rule": "In a BPMN diagram, is each gateway shown as a diamond with a single thin outline?",
+      "source": {
+        "id": "BPMN",
+        "section": "§10.6 Gateways / Gateway notation"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "node-colour",
+      "rule": "If node colour carries a C4 meaning, is each colour used consistently across nodes?",
+      "source": {
+        "id": "C4N",
+        "section": "Colours"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "node-contrast",
+      "rule": "Does essential text meet WCAG AA against its immediate background, with at least 4.5:1 for normal text and 3:1 for large text?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Success Criterion 1.4.3 and Key Terms / large scale"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "A two-line node name",
+      "expected": "Fit both lines in the node or use a notation that permits a clearly linked external label."
+    },
+    {
+      "case": "A BPMN flow begins, branches and ends",
+      "expected": "Use the event, activity and gateway shapes from BPMN with their corresponding markers."
+    },
+    {
+      "case": "A C4 container with a long technology name",
+      "expected": "Keep the name, type, responsibility and technology legible together."
+    },
+    {
+      "case": "The same fill appears at two ranks",
+      "expected": "Keep its meaning consistent or label the distinction."
+    }
+  ],
+  "measures": [
+    {
+      "id": "label-width-share",
+      "what": "Label width relative to a box node",
+      "how": "Union the node’s internal text line boxes. Divide their union width by the outer shape width.",
+      "min": 0.586,
+      "max": 0.885,
+      "unit": "proportion",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    },
+    {
+      "id": "label-height-share",
+      "what": "Label height relative to a box node",
+      "how": "Union the node’s internal text line boxes. Divide their union height by the outer shape height.",
+      "min": 0.438,
+      "max": 0.499,
+      "unit": "proportion",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    }
+  ]
+}

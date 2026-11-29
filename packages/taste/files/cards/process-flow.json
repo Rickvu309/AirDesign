@@ -1,0 +1,167 @@
+{
+  "name": "process-flow",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Show how something is done as steps in a fixed order, each joined to the next in one direction. Chevrons are a variant. Use it when the order of the steps is the point.",
+  "references": [
+    {
+      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 6,
+      "what was measured": "Printed slide 5, five numbered chevron phases under two grouping bands, with durations and activity boxes below each step. Source page [756.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=55.6–710.2 pt, each 138.0–138.1 pt wide and 40.7 pt high; the detail boxes below share each step's left and right edges. Measured row span 86.6% of the content width, step width ratio 1.000 and step height 81.4 px."
+    },
+    {
+      "title": "Bain, Syracuse University Diagnostic Report",
+      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "page": 4,
+      "what was measured": "Three unnumbered phase chevrons (Diagnostic, Detailed Solution Design, Implementation) with bullets under each and the first phase in the accent colour. Source page [720.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=23.5–710.8 pt; first pentagon 218.6 pt wide, the two chevrons 251.7 pt wide, all 70.3 pt high. Measured row span 95.5%, step width ratio 0.869 and step height 140.6 px."
+    },
+    {
+      "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction Report",
+      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "page": 7,
+      "what was measured": "Four step chevrons (Step 1 to Step 4) under three phase chevrons, with a bulleted column below each step between dashed dividers. Measured the step row only. Source page [720.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=40.5–666.5 pt, widths 156.8, 162.0, 156.8 and 172.7 pt, all 45.0 pt high. Measured row span 86.9%, step width ratio 0.908 and step height 90.0 px."
+    },
+    {
+      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "page": 63,
+      "what was measured": "Printed slide 62, six numbered chevron steps of a spend-cube analysis with bullets under each; the sixth, ongoing step is drawn white with a dashed outline. Source page [780.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=36.0–748.2 pt, each 128.1 pt wide and 42.0 pt high. Measured row span 91.3%, step width ratio 1.000 and step height 84.0 px."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (council deck)",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 34,
+      "what was measured": "Printed slide 32 of the council deck, three next-step chevrons (Assign ownership, Start small, Track progress) with a text column under each. Source page [780.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=36.0–755.2 pt, each 247.5–247.6 pt wide and 42.0 pt high. Measured row span 92.2%, step width ratio 1.000 and step height 84.0 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "process-step-count",
+      "rule": "Does the flow show at least 3 and at most 10 steps?",
+      "source": {
+        "id": "USPL",
+        "section": "Process list / usage: 3 to 10 steps for a high-level process; CPI and USSI give no stepper below three"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "process-fixed-order",
+      "rule": "Must the steps happen in the order shown, rather than in any order or in a number that changes by condition?",
+      "source": {
+        "id": "CPI",
+        "section": "Progress indicator / When not to use"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "process-one-direction",
+      "rule": "Does the whole flow run in one direction, either left to right or top to bottom?",
+      "source": {
+        "id": "BPMN",
+        "section": "§7.6 Flow direction"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "process-parallel-headings",
+      "rule": "Are the step names written in the same grammatical form and short enough to sit on one line where the step width allows?",
+      "source": {
+        "id": "USPL",
+        "section": "Process list / Step headings"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "process-current-step",
+      "rule": "If the flow shows progress, is the current step the most prominent, completed steps marked, and pending steps still legible rather than greyed out as disabled?",
+      "source": {
+        "id": "USSI",
+        "section": "Step indicator / States; CPI agrees"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "process-link-key",
+      "rule": "If links between steps use more than one line or arrow style, is each style explained in a key?",
+      "source": {
+        "id": "C4C",
+        "section": "Relationships / line styles and arrow heads"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "process-shared-row",
+      "rule": "Do all steps sit on one row (or one column when vertical) with the same height, each touching or pointing at the next?",
+      "source": {
+        "id": "REF-BCG-NYCHA",
+        "section": "Printed slide 5, five chevrons on one baseline. Observed in 5 of 5 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "process-detail-column",
+      "rule": "Does each step's detail sit directly under (or beside, when vertical) its own step, within that step's width, so the reader can tell which step it explains?",
+      "source": {
+        "id": "REF-DELOITTE-NMSU",
+        "section": "PDF p. 7, a bulleted column under each step between dividers. Observed in 5 of 5 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two steps",
+      "expected": "Do not draw a process flow below three steps. Show the two states side by side as a comparison or before and after, or a single arrow between two labels."
+    },
+    {
+      "case": "Twelve steps",
+      "expected": "Group the steps into three to five phases with the steps beneath them, as a two-tier flow, or split the process across slides. Above six steps on one row, run the flow top to bottom."
+    },
+    {
+      "case": "A long step name or one step with much more detail",
+      "expected": "Wrap the name to two lines and give every step the same height. Keep the step widths equal and move excess detail into a backup slide rather than widening one step."
+    },
+    {
+      "case": "A decision or a branch inside the process",
+      "expected": "This block is linear. Use a flowchart with a decision node and labelled exits, or a swimlane flow when ownership matters."
+    },
+    {
+      "case": "Steps that repeat or loop back",
+      "expected": "Use the cycle block. Do not draw a back arrow across the row."
+    },
+    {
+      "case": "One step is the focus",
+      "expected": "Emphasise that step with the accent and keep the others in the default look, as in the Bain reference."
+    }
+  ],
+  "measures": [
+    {
+      "id": "process-row-span",
+      "what": "Width of the step row relative to the content canvas",
+      "how": "Union the outer boxes of all step shapes in the first-level row. Divide the union width by the content canvas width, excluding any letterbox, then multiply by 100.",
+      "min": 86.6,
+      "max": 95.5,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five horizontal flows of three to six steps from four client decks and one council deck. Vertical flows are outside this range."
+    },
+    {
+      "id": "process-step-width-ratio",
+      "what": "Narrowest step width over widest step width",
+      "how": "Read the outer box width of every step shape in one row. Divide the smallest by the largest.",
+      "min": 0.869,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five references; the low end is a first pentagon narrower than the chevrons after it, three of five are exactly equal."
+    },
+    {
+      "id": "process-step-height",
+      "what": "Height of one step shape on a 1920 × 1080 canvas",
+      "how": "Read a step shape's outer box height after fitting the slide proportionally to 1920 × 1080.",
+      "min": 81.4,
+      "max": 140.6,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five references, all fitted to height at 2 px/pt; the high end is a three-step flow with two-line names."
+    }
+  ]
+}

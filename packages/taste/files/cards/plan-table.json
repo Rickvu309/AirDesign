@@ -1,0 +1,137 @@
+{
+  "name": "plan-table",
+  "kind": "block",
+  "layout": "grid",
+  "job": "List who does what by when. Each row is one action with its owner, its date or time window and, when it is tracked, its status.",
+  "references": [
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: council deck",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 33,
+      "what was measured": "Council deck slide 31, actions grouped by the body that owns them, owner labels in a filled left column and actions in outlined rows separated by space. Source page [780.0, 540.0] pt, fitted at 2.462 px/pt. Table x=36.0–722.1 pt, owner column 140.2 pt, action column 545.9 pt, six rows. Measured action-width-share=79.6, meta-column-share=20.4 (owner)."
+    },
+    {
+      "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic Final Report Summary",
+      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+      "page": 11,
+      "what was measured": "Options 2 of 4: area, opportunity actions, estimated annual value and estimated timing per row. Page rotated 90 degrees, source [765.9, 585.9] pt as viewed, fitted at 2.507 px/pt. Header boxes as viewed: area x=57–175, opportunity 183.5–517.7, value 525.1–631.7, timing 639.2–745.9 pt. Measured action-width-share=48.5, meta-column-share=15.5 (timing)."
+    },
+    {
+      "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction Report",
+      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "page": 32,
+      "what was measured": "HR key opportunities: number, opportunity name, description, category, timeline with its windows defined in the header, potential impact. Source page [720.0, 540.0] pt, fitted at 2.667 px/pt. Header cells x=7.2–715.2 pt: name 88.6 and description 252.7 pt, timeline 128.8 pt. Measured action-width-share=48.2, meta-column-share=18.2 (timeline)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "plan-row-per-action",
+      "rule": "Does each row hold one action, with its owner and its date or time window readable on that same row?",
+      "source": {
+        "id": "SW-15",
+        "section": "Next steps: best practice what, who and when"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "plan-verb-first",
+      "rule": "Does each action start with a verb?",
+      "source": {
+        "id": "SW-15",
+        "section": "Next steps: action verbs"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "plan-action-count",
+      "rule": "Does one table show at most seven actions, with the rest grouped or moved to a follow-up slide?",
+      "source": {
+        "id": "SW-15",
+        "section": "Next steps: the 3-7 most important actions"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "plan-column-headings",
+      "rule": "Does every column carry a heading that says what it holds, such as action, owner, date or status?",
+      "source": {
+        "id": "AF-T",
+        "section": "Layout / Column headers, row labels and merged cells"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "plan-row-order",
+      "rule": "Are the rows in a visible order, by date, by rank of priority or grouped by owner, rather than arbitrary?",
+      "source": {
+        "id": "AF-T",
+        "section": "Layout / Ordering categories and Ranking categories"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "plan-status-defined",
+      "rule": "If a status column is shown, does every status come from one small set whose meaning or threshold is stated on the slide or in the deck's key?",
+      "source": {
+        "id": "SW-24",
+        "section": "Scorecard row: target, actual, status; rating thresholds defined numerically"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "plan-action-widest",
+      "rule": "Is the action column wider than every owner, date and status column?",
+      "source": {
+        "id": "REF-BCG-DALLAS",
+        "section": "Council deck slide 31, PDF p. 33. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two actions",
+      "expected": "Keep the table with its headings and do not pad it with filler rows."
+    },
+    {
+      "case": "Twenty actions",
+      "expected": "Show the seven that matter most, or group the rows under owner or workstream labels and split them across slides with the same columns."
+    },
+    {
+      "case": "A long action or a long owner name",
+      "expected": "Wrap inside the cell. Keep the owner, date and status columns at their width and never shrink the type to fit."
+    },
+    {
+      "case": "An action with no owner or no date yet",
+      "expected": "Say so in the cell, such as Owner to be agreed. Never leave the cell blank."
+    },
+    {
+      "case": "A status column with several states",
+      "expected": "Use a few status words from one defined set. Give the same status the same look on every row, and do not rely on colour alone."
+    },
+    {
+      "case": "Dates that span more than one year",
+      "expected": "Show the year with every date or window, and order the rows by date."
+    }
+  ],
+  "measures": [
+    {
+      "id": "plan-action-width-share",
+      "what": "Share of the table width given to the action text",
+      "how": "Add the widths of the column boxes that hold the action name and its description. Divide by the union width of all header or cell boxes in the table. Multiply by 100.",
+      "min": 48.2,
+      "max": 79.6,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. The 79.6 high end has only an owner column beside the actions."
+    },
+    {
+      "id": "plan-meta-column-share",
+      "what": "Width of one owner, date or status column relative to the table",
+      "how": "For each owner, date or status column, divide its header or cell box width by the union width of all header or cell boxes in the table. Multiply by 100. Every such column falls in the range.",
+      "min": 15.5,
+      "max": 20.4,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max from 3 measured PDF pages in 3 published decks, one owner or timing column each. Each reference gives the page and sampled geometry. No reference drew a status column."
+    }
+  ]
+}

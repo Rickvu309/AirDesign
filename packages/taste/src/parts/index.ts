@@ -29,7 +29,11 @@ function holding(owner: string, part: Part, node: TemplateNode, { props = {}, ch
   return { ...node, props: { ...node.props, ...props }, children: [...(node.children ?? []), ...children] }
 }
 
-export function kitFor(owner: { readonly name: string; readonly tier?: Part["tier"] }, tuning: PartTuning = {}): Kit {
+export function kitFor(
+  owner: { readonly name: string; readonly tier?: Part["tier"] },
+  tuning: PartTuning = {},
+  used: (part: string) => void = () => {},
+): Kit {
   return {
     part(name, props = {}, content) {
       const part = registered.get(name)
@@ -37,7 +41,8 @@ export function kitFor(owner: { readonly name: string; readonly tier?: Part["tie
       if (owner.tier === "compound" && part.tier !== "simple")
         throw new Error(`${owner.name}: use a simple part in place of ${name}`)
       const settings = { ...part.settings, ...tuning[name] } as never
-      const node = part.build(props, kitFor(part, tuning), settings)
+      used(name)
+      const node = part.build(props, kitFor(part, tuning, used), settings)
       return markPart(content === undefined ? node : holding(owner.name, part, node, content))
     },
   }

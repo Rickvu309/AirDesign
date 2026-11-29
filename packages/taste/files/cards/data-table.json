@@ -1,0 +1,143 @@
+{
+  "name": "data table",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Rows and columns of figures. Use it when the reader needs exact values.",
+  "references": [
+    {
+      "title": "BCG for the City of New York, Evaluating NYC Media Sector Development, 2012",
+      "url": "https://www.nyc.gov/html/film/downloads/pdf/Media_in_NYC_2012.pdf",
+      "page": 7,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). NYC jobs by sector, 2002 and 2011 with change, 7 rows and a shaded total row. Header band with a 3.0 px rule; total band with a 3.0 px rule below. Text 24.0 px, row pitch 61.4 px (2.56 text sizes). Label column 241.9 of 634.3 px (38.1%)."
+    },
+    {
+      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-konsulentrapport-budgetanalyser-af-forsvaret-2017-.pdf",
+      "page": 8,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Net potential by area and year, 2018–2023, with subtotal and total rows and the 2022 column shaded. Figures 19.9 px, row pitch 35.9 px (1.80 figure sizes). Label column x=60.0–595.9 of a table x=60.0–1515.4 (36.8%). Draws vertical rules."
+    },
+    {
+      "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations, 2012",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 45,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Run-rate cost savings by department, baseline and savings columns under two spanners, subtotal and total rows set off by 3.0 px rules. Text 18.0 px, row pitch 41.5 px (2.31 text sizes)."
+    },
+    {
+      "title": "Essex County Council, Corporate Performance Report Summary, January 2025",
+      "url": "https://data.essex.gov.uk/download/2oo95/fv3/Corporate%20Performance%20Report%20Q2%20Scrutiny%2021.01.2025%20%281%29.pdf",
+      "page": 13,
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Strategic measures by quarter with target, the current quarter coloured by status, alternate row tints. Text 22.1 px, rows of one to four lines. Label column 334.9 of 1149.1 px (29.1%)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "table-exact",
+      "rule": "Is the table used for exact values, values of very different size or summary figures, rather than a pattern or trend?",
+      "source": {
+        "id": "AF-T",
+        "section": "Using tables in publications"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "table-compare-down",
+      "rule": "Are the numbers the reader compares placed down a column, not along a row?",
+      "source": {
+        "id": "AF-T",
+        "section": "Layout / Comparing numbers"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "table-order",
+      "rule": "Are rows in their natural order, or ranked by the column the message is about?",
+      "source": {
+        "id": "AF-T",
+        "section": "Layout / Ordering categories and Ranking categories"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "table-totals",
+      "rule": "Are totals after their detail rows or columns and set apart by a rule or weight?",
+      "source": {
+        "id": "AF-T",
+        "section": "Layout / Summary rows and columns"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "table-no-vertical-rules",
+      "rule": "Are columns separated by space, with no vertical rules or only very light ones?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 1.2 Use appropriate table types / Column types"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "table-equal-widths",
+      "rule": "Do columns of one type, such as years or scenarios, share one width regardless of header length?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 1.2 Use appropriate table types / Column types"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "table-units",
+      "rule": "Does each column header state its unit, or the title state the one unit every column shares?",
+      "source": {
+        "id": "AF-T",
+        "section": "Column headers, row labels and merged cells"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Two rows",
+      "expected": "Keep header, rules and type size; consider a KPI or comparison block if there are also few columns."
+    },
+    {
+      "case": "Thirty rows",
+      "expected": "Keep the body type at or above the read-deck floor. Split across slides or move detail to an appendix instead of shrinking type."
+    },
+    {
+      "case": "Twelve columns",
+      "expected": "Group columns under spanners with wider gaps between groups; drop columns the message does not need."
+    },
+    {
+      "case": "Long row labels",
+      "expected": "Wrap labels inside the label column; do not widen the label column past the measured range by default."
+    },
+    {
+      "case": "Negative and missing values",
+      "expected": "Keep one negative format and mark missing values distinctly from zero."
+    },
+    {
+      "case": "Totals that differ from the sum after rounding",
+      "expected": "Keep the true totals and add a rounding note."
+    }
+  ],
+  "measures": [
+    {
+      "id": "table-row-pitch",
+      "what": "Row pitch relative to the body text size",
+      "how": "Take the median distance between the tops of neighbouring single-line body rows. Divide by the body font size.",
+      "min": 1.8,
+      "max": 2.56,
+      "unit": "text sizes",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three BCG exhibits from three projects. The Essex rows wrap to several lines and were not used."
+    },
+    {
+      "id": "table-label-share",
+      "what": "Label column width as a share of table width",
+      "how": "Divide the first column’s width by the table’s full width. Multiply by 100.",
+      "min": 29.1,
+      "max": 38.1,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three exhibits from three sources (two BCG, Essex County Council). Tables with one label and many figure columns."
+    }
+  ]
+}

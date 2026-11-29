@@ -1,0 +1,39 @@
+import * as doom from "@airdesign/doom"
+
+import { block } from "../blocks/index.js"
+import type { Format } from "../variables.js"
+
+export type Layer = {
+  readonly id: string
+  readonly name: string
+  readonly parent: string | undefined
+  readonly box: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+  readonly fontSize?: number
+}
+export type TextLayer = Layer & { readonly fontSize: number }
+
+const estimate = doom.measureWith({})
+
+export const isText = (layer: Layer): layer is TextLayer => layer.fontSize !== undefined
+
+export function layersOf(name: string, theme: doom.Theme, format: Format): readonly Layer[] {
+  const grown = doom.doomFromTree({
+    theme,
+    size: format.size,
+    slides: [{ children: [block(name, {}, { theme, size: format.size })] }],
+  })
+  const flat = (nodes: readonly doom.Resolved[], at: { x: number; y: number }, parent?: string): Layer[] =>
+    nodes.flatMap((node) => {
+      const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      const fontSize = node.text?.lines.flatMap((line) => line.runs).find((run) => run.text.trim() !== "")?.size
+      const layer = {
+        id: node.id,
+        name: doom.propOf(grown.doom.nodes.get(node.id as doom.NodeId), "name") ?? "",
+        parent,
+        box,
+        ...(fontSize === undefined ? {} : { fontSize }),
+      }
+      return [layer, ...flat(node.children, box, node.id)]
+    })
+  return flat(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
+}

@@ -1,0 +1,128 @@
+{
+  "name": "value label",
+  "kind": "part",
+  "job": "A number printed on or beside a mark, with its unit and rounding.",
+  "references": [
+    {
+      "title": "BCG, The Economic Impact of Ford and the F-Series",
+      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "page": 23,
+      "what was measured": "Outside label “5.7” on a positive horizontal bar. Source page [960.0, 540.0] pt, fitted at 2 px/pt. text bbox [713.875, 73.933, 726.853, 86.901], font 9.96 pt, bar bbox [417.12, 75.96, 710.64, 85.8]. Measured type-size=19.920, end-gap=0.249."
+    },
+    {
+      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
+      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "page": 26,
+      "what was measured": "Outside label “0.71%” on a positive vertical bar. Source page [780.0, 540.0] pt, fitted at 2 px/pt. text bbox [103.44, 228.432, 134.566, 239.604], font 10.02 pt, bar bbox [91.085, 241.845, 142.029, 408.245]. Measured type-size=20.040, end-gap=0.201."
+    },
+    {
+      "title": "NVIDIA, Q3 FY27 Investor Presentation",
+      "url": "https://investor.nvidia.com/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf",
+      "page": 4,
+      "what was measured": "Outside label “$60.1B” on a positive vertical bar. Source page [2880.0, 1620.0] pt, fitted at 0.6667 px/pt. text bbox [954.07, 464.95, 1072.474, 507.43], font 36.0 pt, bar bbox [860.1, 514.77, 1166.5, 1235.04]. Measured type-size=24.000, end-gap=0.173."
+    }
+  ],
+  "rules": [
+    {
+      "id": "value-label-exterior-bar",
+      "rule": "For outside labels on horizontal IBCS bars, are positive values to the right and negative values to the left of their bar ends?",
+      "source": {
+        "id": "IBCS",
+        "section": "UN 2.3 Use consistent legends and labels / Bar charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "value-label-exterior-column",
+      "rule": "For outside labels on vertical IBCS columns, are positive values above and negative values below their column ends?",
+      "source": {
+        "id": "IBCS",
+        "section": "UN 2.3 Use consistent legends and labels / Column charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "value-label-variance",
+      "rule": "For an IBCS variance mark with a value label, is the label outside the mark in the direction of the change?",
+      "source": {
+        "id": "IBCS",
+        "section": "UN 4.1 Unify scenario analyses / Absolute and relative variances"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "value-label-selective-line",
+      "rule": "On an IBCS line chart, are point value labels reserved for extremes or values that support the message?",
+      "source": {
+        "id": "IBCS",
+        "section": "SI 5.3 Avoid unnecessary labels"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "value-label-negative-format",
+      "rule": "For an IBCS exhibit, do the labels format all negative values consistently, using a leading minus sign or parentheses?",
+      "source": {
+        "id": "IBCS",
+        "section": "UN 1.2 Unify numbers, units, and dates"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "value-label-number-precision",
+      "rule": "For an IBCS chart, are long numbers scaled and rounded to at most three digits where practical?",
+      "source": {
+        "id": "IBCS",
+        "section": "SI 5.2 Avoid long numbers"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "value-label-contrast",
+      "rule": "Does essential text meet WCAG AA against its immediate background, with at least 4.5:1 for normal text and 3:1 for large text?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Success Criterion 1.4.3 and Key Terms / large scale"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "A negative bar",
+      "expected": "Keep the sign visible. If the label is external, place it beyond the negative end."
+    },
+    {
+      "case": "A tiny stacked segment",
+      "expected": "If its value is essential, place it outside with a clear association. Otherwise omit the label and keep the value available in the accompanying data."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Omit the numeric label. Show a missing-value annotation where the reader could otherwise infer zero."
+    },
+    {
+      "case": "Millions of units with important differences",
+      "expected": "Use a shared unit and enough precision to preserve the intended comparison."
+    }
+  ],
+  "measures": [
+    {
+      "id": "type-size",
+      "what": "Outside value label font size",
+      "how": "Read the text layer font size at 1920 × 1080 after fitting the slide.",
+      "min": 19.92,
+      "max": 24.0,
+      "unit": "px",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    },
+    {
+      "id": "end-gap",
+      "what": "Gap from a positive mark end to an external value label",
+      "how": "Use label left minus bar right for a horizontal bar, or bar top minus label bottom for a column. Divide by the label line box height.",
+      "min": 0.172,
+      "max": 0.25,
+      "unit": "label heights",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
+    }
+  ]
+}

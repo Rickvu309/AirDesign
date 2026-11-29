@@ -1,0 +1,136 @@
+import { block, partsOf } from "../blocks/index.js"
+import { filesDir, fs, nodePath } from "../package-files.js"
+import { styles } from "../styles.js"
+import { formats } from "../variables.js"
+
+export const bases = ["standard", "references", "measured, no published source", "convention"] as const
+const readable = ["full", "summary"]
+
+export type Source = { readonly id: string; readonly read: string }
+export type Rule = {
+  readonly id: string
+  readonly rule: string
+  readonly source: { readonly id: string; readonly section: string }
+  readonly basis: (typeof bases)[number]
+}
+export type Measure = {
+  readonly id: string
+  readonly how: string
+  readonly min: number
+  readonly max: number
+  readonly unit: string
+}
+export type Card = {
+  readonly name: string
+  readonly kind: "block" | "part"
+  readonly references: readonly unknown[]
+  readonly rules: readonly Rule[]
+  readonly measures: readonly Measure[]
+}
+export type Check = { readonly card: string; readonly id: string; readonly rule: string }
+export type Sheet = {
+  readonly block: string
+  readonly format: string
+  readonly styles: readonly string[]
+  readonly definition: string
+  readonly checklist: string
+  readonly rules: readonly Check[]
+}
+
+export class CardError extends Error {}
+
+const registerFile = "register.json"
+const cardsDir = () => nodePath().join(filesDir(), "cards")
+
+const between = (what: string, list: unknown, low: number, high: number) => {
+  if (!Array.isArray(list) || list.length < low || list.length > high)
+    throw new CardError(
+      `${what}: give ${String(low)} to ${String(high)}, not ${String(Array.isArray(list) ? list.length : 0)}`,
+    )
+  return list as readonly unknown[]
+}
+
+export function parseCard(name: string, raw: unknown, register: ReadonlyMap<string, Source>): Card {
+  const card = raw as Partial<Card>
+  if (card.kind !== "block" && card.kind !== "part") throw new CardError(`${name}: kind must be block or part`)
+  between(`${name} references`, card.references, 3, 5)
+  for (const rule of between(`${name} rules`, card.rules, 5, 10) as readonly Partial<Rule>[]) {
+    const source = register.get(rule.source?.id ?? "")
+    if (source === undefined) throw new CardError(`${name} ${String(rule.id)}: cite a source from ${registerFile}`)
+    if (!readable.includes(source.read))
+      throw new CardError(
+        `${name} ${String(rule.id)}: ${source.id} was not read; cite a source read in full or in summary`,
+      )
+    if (!bases.includes(rule.basis as Rule["basis"]))
+      throw new CardError(`${name} ${String(rule.id)}: basis must be one of ${bases.join(", ")}`)
+    if (typeof rule.id !== "string" || typeof rule.rule !== "string")
+      throw new CardError(`${name}: every rule needs an id and a question`)
+  }
+  for (const measure of (card.measures ?? []) as readonly Partial<Measure>[])
+    if (!(typeof measure.min === "number" && typeof measure.max === "number" && measure.min <= measure.max))
+      throw new CardError(`${name} ${String(measure.id)}: min and max must be numbers with min at most max`)
+  return card as Card
+}
+
+export function cards(dir = cardsDir()): ReadonlyMap<string, Card> {
+  const read = (file: string): unknown => JSON.parse(fs().readFileSync(nodePath().join(dir, file), "utf8"))
+  const register = new Map((read(registerFile) as readonly Source[]).map((source) => [source.id, source]))
+  const found = new Map(
+    fs()
+      .readdirSync(dir)
+      .filter((file) => file.endsWith(".json") && file !== registerFile)
+      .sort()
+      .map((file) => {
+        const name = file.slice(0, -".json".length)
+        return [name, parseCard(name, read(file), register)] as const
+      }),
+  )
+  const owners = new Map<string, string>()
+  for (const [name, card] of found)
+    for (const { id } of card.rules) {
+      const owner = owners.get(id)
+      if (owner !== undefined) throw new CardError(`${name} ${id}: ${owner} already has a rule with this id`)
+      owners.set(id, name)
+    }
+  return found
+}
+
+const canonical = (value: unknown): unknown =>
+  Array.isArray(value)
+    ? value.map(canonical)
+    : typeof value === "object" && value !== null
+      ? Object.fromEntries(
+          Object.keys(value)
+            .sort()
+            .map((key) => [key, canonical((value as Record<string, unknown>)[key])]),
+        )
+      : value
+
+export function digest(value: unknown): string {
+  const { createHash } = process.getBuiltinModule("node:crypto")
+  return `sha256:${createHash("sha256")
+    .update(JSON.stringify(canonical(value)))
+    .digest("hex")}`
+}
+
+const judgedFormat = formats[0]!
+
+export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards()): readonly Check[] {
+  if (!all.has(name)) throw new CardError(`${name} has no card in packages/taste/files/cards`)
+  return [name, ...partsOf(name)].flatMap((card) =>
+    (all.get(card)?.rules ?? []).map(({ id, rule }) => ({ card, id, rule })),
+  )
+}
+
+export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()): Sheet {
+  const rules = checklistOf(name, all)
+  const drawings = styles.map(({ id, theme }) => [id, block(name, {}, { theme, size: judgedFormat.size })])
+  return {
+    block: name,
+    format: judgedFormat.name,
+    styles: styles.map(({ id }) => id),
+    definition: digest(drawings),
+    checklist: digest(rules),
+    rules,
+  }
+}

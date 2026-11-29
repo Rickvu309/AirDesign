@@ -202,6 +202,6 @@ flowchart TD
 | `packages/mcp` | service | runtime: packages/mcp/src/index.ts | packages/doom, packages/agent | none |
 | `packages/oauth` | core | src/index.ts | none | none |
 | `packages/render` | model | src/index.ts | packages/doom | none |
-| `packages/taste` | model | runtime: packages/taste/src/index.ts | packages/doom | none |
+| `packages/taste` | model | runtime: packages/taste/src/index.ts; testing: packages/taste/src/testing/index.ts | packages/doom | none |
 | `packages/theme` | core | none | none | none |
 | `packages/usage` | core | src/index.ts | none | none |
