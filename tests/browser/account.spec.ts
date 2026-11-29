@@ -9,7 +9,9 @@ import { usageCopy } from "../../apps/web/src/copy/usage-copy"
 test.use({ reducedMotion: "reduce" })
 
 async function mockApp(page: Page, email = "person@example.com") {
-  await page.route("**/account/profile", (route) => route.fulfill({ json: { ok: true, account: { email, name: "" } } }))
+  await page.route("**/account/profile", (route) =>
+    route.fulfill({ json: { ok: true, account: { email, name: "", format: "wide" } } }),
+  )
   await page.route("**/decks/list", (route) =>
     route.fulfill({
       json: { ok: true, account: { email }, decks: [], trash: [] },
@@ -140,7 +142,7 @@ test("the account menu's delete dialog stays disabled while the email is unknown
 test("the name field has one continuous focus edge in normal and invalid states", async ({ page }) => {
   await mockApp(page)
   await page.route("**/account/profile", (route) =>
-    route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person" } } }),
+    route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person", format: "wide" } } }),
   )
   await page.goto("/settings/account")
   const input = page.getByLabel(accountCopy.name, { exact: true })
@@ -191,7 +193,7 @@ test("the Profile card trims bottom dead space without jumping when the name err
   await page.setViewportSize({ width: 1470, height: 923 })
   await mockApp(page)
   await page.route("**/account/profile", (route) =>
-    route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person" } } }),
+    route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person", format: "wide" } } }),
   )
   await page.goto("/settings/account")
   const input = page.getByLabel(accountCopy.name, { exact: true })

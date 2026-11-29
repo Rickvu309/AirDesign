@@ -55,3 +55,4 @@ export const { textCopy, textWords } = createRequire(import.meta.url)("../../../
 export const { editorCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/editor-copy.ts")
 
 export const { exportCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/export-copy.ts")
+export const { settingsCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/settings-copy.ts")

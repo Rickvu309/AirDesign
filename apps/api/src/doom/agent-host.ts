@@ -151,7 +151,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit"> {
         ...(found.length > limit && last !== undefined ? { next: last.deck } : {}),
       } as const
     }),
-    create: guarded(async (name, theme, once) => {
+    create: guarded(async (name, theme, format, once) => {
       const id = readDeckId(createHash("sha256").update(`${email}\n${once}`).digest("hex").slice(0, 32))
       if (!id.ok) return refusal("deck")
       return opened(
@@ -159,6 +159,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit"> {
         await createDoom(db, { deck: id.deck }, email, {
           ...(name === undefined ? {} : { name }),
           ...(theme === undefined ? {} : { theme }),
+          ...(format === undefined ? {} : { format }),
         }),
       )
     }),

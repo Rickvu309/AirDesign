@@ -10,7 +10,7 @@ function painter() {
     await Promise.resolve()
     painted.push(`${deck}:${String(rev)}`)
     gate.running -= 1
-    return gate.slides ? `<div>${deck}@${String(rev)}</div>` : null
+    return gate.slides ? { markup: `<div>${deck}@${String(rev)}</div>`, size: { width: 1440, height: 1080 } } : null
   }
   return { painted, gate, once: paintedOnce(paint) }
 }
@@ -49,16 +49,16 @@ describe("paintedOnce", () => {
     gate.slides = false
     expect(await once("a", 1)).toBeNull()
     gate.slides = true
-    expect(await once("a", 1)).toBe("<div>a@1</div>")
+    expect((await once("a", 1))?.markup).toBe("<div>a@1</div>")
     expect(painted).toEqual(["a:1", "a:1"])
   })
 
   it("does not stop the line when a paint throws", async () => {
     const once = paintedOnce(async (deck) => {
       if (deck === "a") throw new Error("boom")
-      return "<div/>"
+      return { markup: "<div/>", size: { width: 1920, height: 1080 } }
     })
     expect(await once("a", 1)).toBeNull()
-    expect(await once("b", 1)).toBe("<div/>")
+    expect((await once("b", 1))?.markup).toBe("<div/>")
   })
 })

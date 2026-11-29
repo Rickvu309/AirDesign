@@ -1,3 +1,5 @@
+import { slideFormats } from "@airdesign/catalog"
+import { formats } from "@airdesign/taste"
 import * as doom from "@airdesign/doom"
 import { compileIntents, starts, testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
@@ -64,4 +66,23 @@ describe("an agent's title on a new deck's first slide", () => {
       style: "display",
     })
   })
+})
+
+describe("a new deck in the standard format", () => {
+  const writes = startEdit({ format: "standard" }).writes
+  const value = (node: doom.NodeId, prop: string) =>
+    writes.find((write) => write.node === node && write.prop === prop)?.value as never
+
+  it("is 1440 by 1080, with its title on the 4:3 side margin and body width", () => {
+    expect(value(startIds.deck, "size")).toEqual({ w: 1440, h: 1080 })
+    expect(value(startIds.title, "box")).toMatchObject({ x: 96, w: 1248 })
+  })
+
+  it("leaves a deck with no format at 1920 by 1080", () => {
+    expect(written(startIds.deck, "size")).toEqual({ w: 1920, h: 1080 })
+  })
+})
+
+it("finds a taste format for every slide format a person or agent can pick", () => {
+  expect(formats.map(({ name }) => name)).toEqual([...slideFormats])
 })

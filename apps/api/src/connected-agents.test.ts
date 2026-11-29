@@ -74,12 +74,12 @@ describe("connected agents routes", () => {
     const other = await signIn("name-other@example.com")
     expect((await ask(base, "POST", "/account/profile", {}, cookie)).json).toEqual({
       ok: true,
-      account: { email: "name-owner@example.com", name: null },
+      account: { email: "name-owner@example.com", name: null, format: "wide" },
     })
     expect((await ask(base, "POST", "/account/name", { name: "  Nguyễn Quân  " }, cookie)).status).toBe(200)
     expect((await ask(base, "POST", "/account/profile", {}, cookie)).json).toEqual({
       ok: true,
-      account: { email: "name-owner@example.com", name: "Nguyễn Quân" },
+      account: { email: "name-owner@example.com", name: "Nguyễn Quân", format: "wide" },
     })
     expect((await ask(base, "POST", "/account/profile", {}, other)).json).toMatchObject({ account: { name: null } })
     for (const name of ["", "  ", "x".repeat(101), "Ada\nLovelace"])

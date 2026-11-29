@@ -21,6 +21,8 @@ async function doomAt(deck: string, rev: number): Promise<doom.Doom | null> {
   return opened.deck.view()
 }
 
+export type Thumbnail = { readonly markup: string; readonly size: { readonly width: number; readonly height: number } }
+
 function paintMarkup(shown: doom.Doom, slide: doom.NodeId): Promise<string | null> {
   const host = document.createElement("div")
   const root = createRoot(host)
@@ -47,17 +49,19 @@ function paintMarkup(shown: doom.Doom, slide: doom.NodeId): Promise<string | nul
   })
 }
 
-async function paintOnce(deck: string, rev: number): Promise<string | null> {
+async function paintOnce(deck: string, rev: number): Promise<Thumbnail | null> {
   const shown = await doomAt(deck, rev)
   const slide = shown === null ? undefined : doom.slidesOf(shown)[0]?.id
   if (shown === null || slide === undefined) return null
-  return paintMarkup(shown, slide)
+  const markup = await paintMarkup(shown, slide)
+  const { w, h } = doom.deckOf(shown).size
+  return markup === null ? null : { markup, size: { width: w, height: h } }
 }
 
-export type Paint = (deck: string, rev: number) => Promise<string | null>
+export type Paint = (deck: string, rev: number) => Promise<Thumbnail | null>
 
 export function paintedOnce(paint: Paint): Paint {
-  const held = new Map<string, Promise<string | null>>()
+  const held = new Map<string, Promise<Thumbnail | null>>()
   let queue: Promise<unknown> = Promise.resolve()
   return (deck, rev) => {
     const key = `${deck}:${String(rev)}`
@@ -65,9 +69,9 @@ export function paintedOnce(paint: Paint): Paint {
     if (kept !== undefined) return kept
     const next = queue.then(() => paint(deck, rev)).catch(() => null)
     queue = next
-    const answer = next.then((markup) => {
-      if (markup === null) held.delete(key)
-      return markup
+    const answer = next.then((painted) => {
+      if (painted === null) held.delete(key)
+      return painted
     })
     held.set(key, answer)
     return answer

@@ -153,6 +153,7 @@ describe("database migrations", () => {
       ["sent", full],
     ]
     const deckRights = [
+      ["account_format", noDelete],
       ["doom", full],
       ["doom_agent_read", noDelete],
       ["doom_edit", "INSERT SELECT"],

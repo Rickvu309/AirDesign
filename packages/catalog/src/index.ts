@@ -21,6 +21,7 @@ export {
 export { catalog, projectTools, toolInputSchema, type AgentOp } from "./catalog.js"
 export { readAccountName, accountNameLimit } from "./account-name.js"
 export { readCreateDeck } from "./create-wire.js"
+export { isSlideFormat, readSlideFormat, slideFormats, type SlideFormat } from "./slide-format.js"
 export { readDeckName } from "./deck-name.js"
 
 export { iconNames } from "./icon-names.js"

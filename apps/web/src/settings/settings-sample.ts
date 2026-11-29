@@ -16,12 +16,6 @@ export const settingsCopy = {
   profile: "Profile",
   profileLine: "Ada Lovelace, ada@halden.com",
   edit: "Edit",
-  preferences: "Preferences",
-  language: "Language",
-  english: "English",
-  slideSize: "Slide size",
-  slideSizeBody: "For new decks",
-  slideRatio: "16:9",
   email: "ada@halden.com",
 } as const
 

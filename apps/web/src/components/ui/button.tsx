@@ -58,6 +58,7 @@ const buttonVariants = cva(
         "panel-caption":
           "h-6 gap-1 rounded-[min(var(--radius-md),12px)] px-1.5 text-[length:var(--type-caption)] font-normal text-quiet active:translate-y-0 in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         compact: "h-7 gap-1 px-2.5 text-[length:var(--type-dense)]",
+        segment: "h-7 rounded-[calc(var(--shape-control)-2px)] px-0 text-[length:var(--type-dense)] leading-ui-tight",
         dense:
           "h-8 gap-1.5 px-3 text-[length:var(--type-dense)] has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         "dense-dialog":

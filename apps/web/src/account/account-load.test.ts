@@ -10,12 +10,16 @@ function answering(status: number, body: unknown, seen: Request[] = []): typeof 
 }
 
 describe("loading the signed-in account", () => {
-  it("posts an empty body to the profile route and reads the saved name", async () => {
+  it("posts an empty body to the profile route and reads the saved name and slide format", async () => {
     const seen: Request[] = []
     const loaded = await loadAccount(
-      answering(200, { ok: true, account: { email: "ada@example.com", name: "Ada Lovelace" } }, seen),
+      answering(
+        200,
+        { ok: true, account: { email: "ada@example.com", name: "Ada Lovelace", format: "standard" } },
+        seen,
+      ),
     )
-    expect(loaded).toEqual({ kind: "account", email: "ada@example.com", name: "Ada Lovelace" })
+    expect(loaded).toEqual({ kind: "account", email: "ada@example.com", name: "Ada Lovelace", format: "standard" })
     expect(seen.map((request) => [request.method, new URL(request.url).pathname])).toEqual([
       ["POST", accountRoutes.profile.path],
     ])
@@ -26,6 +30,9 @@ describe("loading the signed-in account", () => {
     expect(await loadAccount(answering(401, { ok: false, refusal: "session" }))).toEqual({ kind: "signed-out" })
     expect(await loadAccount(answering(500, { ok: false, refusal: "server" }))).toEqual({ kind: "unavailable" })
     expect(await loadAccount(answering(200, { ok: true, account: {} }))).toEqual({ kind: "unavailable" })
+    expect(
+      await loadAccount(answering(200, { ok: true, account: { email: "ada@example.com", name: null, format: "4:3" } })),
+    ).toEqual({ kind: "unavailable" })
     const dropped: typeof fetch = async () => {
       throw new TypeError("network")
     }

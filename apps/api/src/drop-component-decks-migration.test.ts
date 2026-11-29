@@ -102,8 +102,9 @@ it("drops decks with linked templates or instances and keeps plain decks", async
       ('plain-media', 'plain', 'plain-hash', 14);
   `)
   const plain = await deckRows(migrator, "plain")
+  const upToDrop = migrations.filter(({ id }) => id <= 32)
 
-  expect(await applySchema(migrator, migrations)).toEqual({ applied: 1, at: 32 })
+  expect(await applySchema(migrator, upToDrop)).toEqual({ applied: 1, at: 32 })
   for (const id of ["template", "placed", "history"]) {
     expect(await deckRows(migrator, id)).toEqual([[], [], [], [], [], []])
   }
@@ -111,5 +112,5 @@ it("drops decks with linked templates or instances and keeps plain decks", async
   expect((await migrator.query("select key, owner from deck.original_delete order by key")).rows).toEqual([
     { key: "linked-media", owner: "owner@example.com" },
   ])
-  expect(await applySchema(migrator, migrations)).toEqual({ applied: 0, at: 32 })
+  expect(await applySchema(migrator, upToDrop)).toEqual({ applied: 0, at: 32 })
 })

@@ -1,6 +1,7 @@
+import type { SlideFormat } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { newDeckTheme, placementRules, startRules } from "@airdesign/taste"
+import { formats, newDeckTheme, placementRules, startRules } from "@airdesign/taste"
 
 export const startIds = {
   deck: doom.nodeId("s:1"),
@@ -12,11 +13,14 @@ export const startIds = {
 
 export const startAuthor: doom.Author = { kind: "person", id: "airdesign" }
 
-const slide = { w: 1920, h: 1080 } as const
+export type DeckStart = { readonly name?: string; readonly theme?: doom.Theme; readonly format?: SlideFormat }
 
-export type DeckStart = { readonly name?: string; readonly theme?: doom.Theme }
-
-export function startEdit({ name = startRules.deckName, theme = newDeckTheme }: DeckStart = {}): doom.Edit {
+export function startEdit({
+  name = startRules.deckName,
+  theme = newDeckTheme,
+  format = "wide",
+}: DeckStart = {}): doom.Edit {
+  const slide = formats.find((known) => known.name === format)!.size
   const first = orderKeyBetween(null, null)
   const create = (node: doom.NodeId, type: string, parent: doom.NodeId | undefined) => [
     { node, prop: "type" as const, value: type },

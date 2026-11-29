@@ -1,4 +1,4 @@
-import { readDeckId, type DeckId, type DoomRefusal } from "@airdesign/catalog"
+import { isSlideFormat, readDeckId, type DeckId, type DoomRefusal, type SlideFormat } from "@airdesign/catalog"
 import { limits } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 
@@ -103,9 +103,10 @@ function* changedNodes(part: doom.Doom, next: doom.Doom): Iterable<doom.NodeId> 
   for (const [id, node] of next.nodes) if (part.nodes.get(id) !== node) yield id
 }
 
-export async function createDoom(db: Sql, parsed: { readonly deck: DeckId }, email: string, start?: DeckStart) {
+export async function createDoom(db: Sql, parsed: { readonly deck: DeckId }, email: string, start: DeckStart = {}) {
   if ((await readStored(db, parsed.deck)) === undefined) {
-    const edit = { ...startEdit(start), rev: doom.rev(1) }
+    const format = start.format ?? (await accountFormat(db, email))
+    const edit = { ...startEdit({ ...start, format }), rev: doom.rev(1) }
     const started = doom.applyEdit(doom.emptyDoom, edit)
     if (doom.isRefusal(started)) throw new Error(`the starting doom was refused: ${started.refused}`)
     const counts = doom.countsOf(started)
@@ -123,6 +124,22 @@ export async function createDoom(db: Sql, parsed: { readonly deck: DeckId }, ema
     ])
   }
   return openDoom(db, parsed, email)
+}
+
+export async function accountFormat(db: Sql, email: string): Promise<SlideFormat> {
+  const { rows } = await db.query<{ format: string }>("select format from deck.account_format where owner = $1", [
+    email,
+  ])
+  const format = rows[0]?.format
+  return isSlideFormat(format) ? format : "wide"
+}
+
+export async function pickFormat(db: Sql, email: string, format: SlideFormat): Promise<void> {
+  await db.query(
+    `insert into deck.account_format (owner, format) values ($1, $2)
+    on conflict (owner) do update set format = excluded.format`,
+    [email, format],
+  )
 }
 
 export async function openDoom(

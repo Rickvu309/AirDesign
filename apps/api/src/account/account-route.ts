@@ -7,12 +7,14 @@ import {
   readGrantId,
   readNoFields,
   readSessionCookie,
+  readSlideFormat,
   signOutRoutes,
 } from "@airdesign/catalog"
 
 import { deleteAccess } from "./account.js"
 import { screenFor } from "../oauth/clients.js"
 import { advance, connectedGrants, readApproval } from "../oauth/grants.js"
+import { accountFormat, pickFormat } from "../doom/doom-deck.js"
 import { drainOriginals } from "../doom/original.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -114,7 +116,20 @@ async function profile<Visit extends AccountVisit>(
           "select email, name from session.account where email = $1",
           [session.email],
         )
-  http.sendJson(visit.res, 200, { ok: true, account: result.rows[0] })
+  const format = await accountFormat(visit.options.deck, session.email)
+  http.sendJson(visit.res, 200, { ok: true, account: { ...result.rows[0], format } })
+}
+
+async function format<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
+  const session = await sessionBody(http, visit)
+  if (session === undefined) return
+  const parsed = readSlideFormat(http.parsedJson(session.body))
+  if (!jsonBody(visit.req) || !parsed.ok) {
+    http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
+    return
+  }
+  await pickFormat(visit.options.deck, session.email, parsed.format)
+  http.sendJson(visit.res, 200, { ok: true, format: parsed.format })
 }
 
 async function listAgents<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
@@ -181,6 +196,7 @@ export function accountRouteList<Visit extends AccountVisit>(http: AccountHttp<V
   return [
     { method: "POST", path: accountRoutes.profile.path, serve: (visit) => profile(http, visit, false) },
     { method: "POST", path: accountRoutes.name.path, serve: (visit) => profile(http, visit, true) },
+    { method: "POST", path: accountRoutes.format.path, serve: (visit) => format(http, visit) },
     { method: "POST", path: accountRoutes.delete.path, serve: (visit) => deleteAccount(http, visit) },
     { method: "POST", path: accountRoutes.agents.path, serve: (visit) => listAgents(http, visit) },
     { method: "POST", path: accountRoutes.revokeAgent.path, serve: (visit) => revokeAgent(http, visit) },

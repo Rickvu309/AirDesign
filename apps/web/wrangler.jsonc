@@ -18,6 +18,7 @@
       "/sign-out",
       "/account/profile",
       "/account/name",
+      "/account/format",
       "/account/delete",
       "/account/agents",
       "/account/agents/revoke",
