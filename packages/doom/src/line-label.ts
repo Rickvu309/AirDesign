@@ -1,4 +1,7 @@
+import type { Node } from "./doom.js"
+import { propOf } from "./doom-walk.js"
 import type { Channel } from "./geometry.js"
+import type { NodeId } from "./ids.js"
 import type { Measure } from "./measure.js"
 import type { Plate, Point, ResolvedText } from "./resolved.js"
 import type { Text, TextStyleName } from "./text.js"
@@ -60,6 +63,18 @@ export function spotCrossing(spots: readonly Point[], guide: Channel): Point | u
 type Size = { readonly w: number; readonly h: number }
 
 export const plateSize = (words: Size): Size => ({ w: words.w + 2 * labelPad, h: words.h + 2 * labelPad })
+
+export function platesOf(
+  lines: readonly Node[],
+  measure: (text: Text, line: NodeId) => Size,
+): ReadonlyMap<NodeId, Size> {
+  return new Map(
+    lines.flatMap((line) => {
+      const text = propOf(line, "text")
+      return text === undefined || text.chars === "" ? [] : [[line.id, plateSize(measure(text, line.id))] as const]
+    }),
+  )
+}
 
 export function plateOf(words: Size, at: Point): Plate {
   const { w, h } = plateSize(words)
