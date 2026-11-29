@@ -1,0 +1,86 @@
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { blocks, formats, styles } from "@airdesign/taste"
+import { describe, expect, it } from "vitest"
+
+import { callTool, type DeckHost, type Session } from "./index.js"
+import { memoryDecks } from "./testing/memory-decks.js"
+
+const estimate = doom.measureWith({})
+
+function agent(size: doom.Props["size"], options: object = {}) {
+  const decks = memoryDecks(
+    () => doom.doomFromTree({ theme: testTheme, size, slides: [{ name: "Title", children: [] }] }).doom,
+  )
+  const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
+  let minted = 0
+  let calls = 0
+  const session: Session = { agent: "aira", mint: () => `minted${String((minted += 1))}` }
+  const execute = async (script: string, deck?: string) => {
+    session.once = `call${String((calls += 1))}`
+    const { ok, fields } = await callTool(
+      "airdesign_execute",
+      { script, ...(deck === undefined ? {} : { deck }) },
+      session,
+      host,
+    )
+    return { ok, fields: fields as Record<string, any> }
+  }
+  return {
+    execute,
+    made: async () => {
+      const { ok, fields } = await execute(`createDeck(${JSON.stringify(options)})`)
+      expect(ok, JSON.stringify(fields)).toBe(true)
+      return fields as { deck: string; slides: string[] }
+    },
+  }
+}
+
+describe("a block's size", () => {
+  for (const { name: format, size } of formats)
+    for (const { id: style } of styles)
+      it(`draws every block with no problems at its minimum box, its own box and half again its own size in ${style} / ${format}`, async () => {
+        const by = agent(size, { format, style })
+        const { deck, slides } = await by.made()
+        for (const { name: block, minimum } of blocks()) {
+          const answer = await by.execute(
+            `
+              const v = variables({})
+              const at = { x: v["layout.margin.side"], y: 0 }
+              const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at })
+              const { w, h } = get({ target: own }).box
+              const large = { ...at, w: Math.min(w * 1.5, v["layout.region.body.w"]), h: h * 1.5 }
+              remove({ target: own })
+              ;[{ ...at, ...${JSON.stringify(minimum)} }, { ...at, w, h }, large].map((box) => {
+                const placed = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box })
+                const { problems } = get({ target: placed })
+                remove({ target: placed })
+                return problems
+              })
+            `,
+            deck,
+          )
+          expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+          expect(answer.fields.result, `${block} in ${style}`).toEqual([[], [], []])
+        }
+      })
+
+  it("refuses to place or resize a block below its minimum box, naming the minimum", async () => {
+    const by = agent(formats[0]!.size)
+    const { deck, slides } = await by.made()
+    const { minimum } = blocks().find(({ name }) => name === "issue-tree")!
+    const narrow = { x: 120, y: 120, w: minimum.w - 1 }
+    const place = (box: object) =>
+      by.execute(
+        `insert({ kind: "block", block: "issue-tree", parent: "${slides[0]}", box: ${JSON.stringify(box)} })`,
+        deck,
+      )
+    const refusal = { field: "box.w", note: expect.stringContaining(`at least ${String(minimum.w)} px wide`) }
+    expect((await place(narrow)).fields).toMatchObject(refusal)
+    const placed = await place({ x: 120, y: 120 })
+    const resize = (w: number) =>
+      by.execute(`update({ target: "${placed.fields.result}", box: { w: ${String(w)} } })`, deck)
+    expect((await resize(narrow.w)).fields).toMatchObject(refusal)
+    expect((await resize(minimum.w)).ok).toBe(true)
+  })
+})

@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { block, BlockPropertyError, placementRules, rebuildOf, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
+import { belowMinimum, resizedBelowMinimum } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { readAnswer, themeValues } from "./deck-read.js"
@@ -240,6 +241,8 @@ async function compile(plan: Plan, op: number, verb: Verb, raw: Readonly<Record<
   const { theme, size } = doom.deckOf(plan.view)
   const read = doom.readIntent({ ...raw, op: verb }, variablesOf(theme, size))
   if ("refused" in read) stopDoom(plan, op, verb, read, raw.kind)
+  const short = resizedBelowMinimum(plan.view, read)
+  if (short !== undefined) stop(plan, op, verb, short)
   const fonts = withCatalogFonts(read)
   if ("fields" in fonts) stop(plan, op, verb, fonts)
   return step(plan, op, verb, await withImages(plan, op, verb, fonts), raw.kind)
@@ -292,6 +295,8 @@ async function insert(plan: Plan, op: number, fields: Readonly<Record<string, un
     const piece = expanded(plan, op, "insert", ({ theme, size }) =>
       block(name, props, { theme, size, room: roomOf(box.box) }),
     )
+    const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box.box)
+    if (short !== undefined) stop(plan, op, "insert", short)
     const into = nodeOf(plan, op, "insert", parent, "parent")
     return roots(plan, await step(plan, op, "insert", { op: "paste", parent: into.id, piece, ...box }))
   }

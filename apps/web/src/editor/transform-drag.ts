@@ -81,7 +81,13 @@ const startBox = (member: Member) => ({
 
 type Resized = { readonly frames: ReadonlyMap<doom.NodeId, Tilted>; readonly bounds: Bounds }
 
+function leastSize(view: doom.Doom, id: doom.NodeId) {
+  const sizing = doom.propOf(view.nodes.get(id), "sizing")
+  return { w: sizing?.minW ?? 0, h: sizing?.minH ?? 0 }
+}
+
 function resized(
+  view: doom.Doom,
   members: readonly Member[],
   grip: ResizeGrip,
   dx: number,
@@ -91,7 +97,7 @@ function resized(
   const frames = new Map<doom.NodeId, Tilted>()
   const [only] = members
   if (members.length === 1 && only !== undefined) {
-    const box = resizeBox(startBox(only), grip, dx, dy, modifiers, only.rotation)
+    const box = resizeBox(startBox(only), grip, dx, dy, modifiers, only.rotation, leastSize(view, only.id))
     frames.set(only.id, {
       center: { x: box.x + box.w / 2, y: box.y + box.h / 2 },
       w: box.w,
@@ -139,7 +145,7 @@ function keepsRatio(input: TransformInput, members: readonly Member[]): boolean 
 
 function snappedResize(input: TransformInput, members: readonly Member[], grip: ResizeGrip, by: Point) {
   const modifiers = { keepRatio: keepsRatio(input, members), fromCenter: input.fromCenter }
-  const base = resized(members, grip, by.x, by.y, modifiers)
+  const base = resized(input.view, members, grip, by.x, by.y, modifiers)
   const upright = members.every((member) => normalizeDegrees(member.rotation) === 0)
   if (!input.snap || modifiers.keepRatio || !upright) return { ...base, guides: [] as readonly Guide[] }
   const { sx, sy } = gripSigns(grip)
@@ -153,13 +159,20 @@ function snappedResize(input: TransformInput, members: readonly Member[], grip: 
     const lines = watching(axis === "x" ? sx : sy)
     const found = nearestLine(base.bounds, targets, axis, lines, reach)
     if (found === null) continue
-    const probe = resized(members, grip, by.x + (axis === "x" ? 1 : 0), by.y + (axis === "y" ? 1 : 0), modifiers)
+    const probe = resized(
+      input.view,
+      members,
+      grip,
+      by.x + (axis === "x" ? 1 : 0),
+      by.y + (axis === "y" ? 1 : 0),
+      modifiers,
+    )
     const slope = lineAt(probe.bounds, axis, found.line) - lineAt(base.bounds, axis, found.line)
     if (slope === 0) continue
     next = { ...next, [axis]: next[axis] + found.offset / slope }
     held[axis].push(found.line)
   }
-  const final = resized(members, grip, next.x, next.y, modifiers)
+  const final = resized(input.view, members, grip, next.x, next.y, modifiers)
   return { ...final, guides: guidesAt(final.bounds, targets, { x: held.x, y: held.y, spacing: false }) }
 }
 

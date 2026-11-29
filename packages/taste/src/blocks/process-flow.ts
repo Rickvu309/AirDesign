@@ -12,6 +12,7 @@ export const processFlow = defineBlock({
   guidance:
     "Name each step with a verb and its object. Focus marks the current step and the preceding steps read as done.",
   layout: "sequence",
+  minimum: blockRules({ w: 624 }),
   props: {
     steps: items(
       ["name", "how"],

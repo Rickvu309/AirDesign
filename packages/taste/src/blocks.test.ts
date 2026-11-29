@@ -23,6 +23,19 @@ describe("blocks and parts", () => {
       }
   })
 
+  it("holds every block's root at its declared minimum, which is no larger than its own box in any format", () => {
+    const { theme } = styles[0]!
+    for (const { name, minimum } of blocks())
+      for (const { name: format, size } of formats) {
+        const { box, sizing } = block(name, {}, { theme, size }).props as Props
+        expect(sizing, `${name} ${format}`).toMatchObject({
+          minW: minimum.w,
+          ...(minimum.h === undefined ? {} : { minH: minimum.h }),
+        })
+        expect(box.w >= minimum.w && box.h >= (minimum.h ?? 0), `${name} ${format}`).toBe(true)
+      }
+  })
+
   it("builds every compound part using only simple parts", () => {
     for (const part of parts) if (part.tier === "compound") expect(() => part.build({}, kitFor(part))).not.toThrow()
   })

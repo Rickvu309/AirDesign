@@ -55,10 +55,11 @@ const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
 )
 
 export function blocks() {
-  return definitions.map(({ name, need, layout, props, variants }) => ({
+  return definitions.map(({ name, need, layout, minimum, props, variants }) => ({
     name,
     need,
     layout,
+    minimum,
     props: Object.fromEntries(
       Object.entries(props).map(([key, { type, default: value }]) => [key, { type, default: value }]),
     ),
