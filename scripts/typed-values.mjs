@@ -8,7 +8,6 @@ const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 
 const kitDir = "packages/taste/files/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
-const recipeDirs = ["packages/taste/files/diagrams"]
 const guideFiles = (root) => [
   "packages/agent/src/execute/SKILL.md",
   ...markdownUnder(root, "packages/taste/files").filter(
@@ -91,42 +90,6 @@ const nodesOf = (node, visit) => {
   }
 }
 
-export function recipeValues(script, where) {
-  const { program, errors } = parseSync("recipe.js", script)
-  if (errors.length > 0) return [{ source: "recipe", where, field: "parse", value: errors[0].message }]
-  let readFrom
-  const blocks = []
-  const counts = new Set()
-  nodesOf(program, (node) => {
-    if (
-      node.type === "CallExpression" &&
-      node.callee.type === "MemberExpression" &&
-      digitCounts.has(node.callee.property?.name)
-    )
-      for (const argument of node.arguments) counts.add(argument.start)
-    if (
-      node.type === "BinaryExpression" &&
-      node.operator === "**" &&
-      node.left.type === "Literal" &&
-      node.left.value === 10
-    )
-      counts.add(node.left.start)
-    if (node.type === "CallExpression" && node.callee.type === "Identifier" && node.callee.name === "variables")
-      readFrom = Math.min(readFrom ?? node.start, node.start)
-    if (node.type === "VariableDeclarator" && node.id.type === "Identifier" && node.id.name === "block" && node.init)
-      blocks.push([node.init.start, node.init.end])
-  })
-  const found = []
-  const lineOf = (at) => script.slice(0, at).split("\n").length
-  nodesOf(program, (node) => {
-    if (node.type !== "Literal" || typeof node.value !== "number") return
-    if (node.start < (readFrom ?? 0) || arithmetic.has(node.value) || counts.has(node.start)) return
-    if (blocks.some(([start, end]) => node.start >= start && node.end <= end)) return
-    found.push({ source: "recipe", where: `${where}:${lineOf(node.start)}`, field: node.raw, value: node.value })
-  })
-  return found
-}
-
 function propertyArguments(program) {
   const constructors = new Set()
   nodesOf(program, (node) => {
@@ -155,14 +118,9 @@ function definitionValues(script, where) {
   return found
 }
 
-const fenced = /```js\n([\s\S]*?)```/g
-
-export function guideValues(markdown, where, { skipCode = false } = {}) {
+export function guideValues(markdown, where) {
   const found = []
-  let inCode = false
   markdown.split("\n").forEach((line, index) => {
-    if (line.startsWith("```")) inCode = !inCode
-    if (inCode && skipCode) return
     for (const match of line.matchAll(prosePixels)) {
       const value = Number(match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[6])
       if (value !== 0) found.push({ source: "guide", where: `${where}:${index + 1}`, field: match[0], value })
@@ -220,17 +178,13 @@ export function typedValues(root) {
           return kitValues(piece, `${kitDir}/${file}`)
         })
     : []
-  const recipeFiles = recipeDirs.flatMap((dir) => markdownUnder(root, dir))
-  const recipes = recipeFiles.flatMap((file) =>
-    [...read(root, file).matchAll(fenced)].flatMap(([, script]) => recipeValues(script, file)),
-  )
   const guides = guideFiles(root)
     .filter((file) => existsSync(path.join(root, file)))
-    .flatMap((file) => guideValues(read(root, file), file, { skipCode: recipeFiles.includes(file) }))
+    .flatMap((file) => guideValues(read(root, file), file))
   const definitions = definitionDirs.flatMap((dir) =>
     filesUnder(root, dir, ".ts").flatMap((file) => definitionValues(read(root, file), file)),
   )
-  return [...kit, ...recipes, ...guides, ...definitions, ...doomValues(root)]
+  return [...kit, ...guides, ...definitions, ...doomValues(root)]
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -239,11 +193,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const each of found) console.log(`${each.source} ${each.where} ${each.field} ${JSON.stringify(each.value)}`)
   const count = (source) => found.filter((each) => each.source === source).length
   console.log(
-    `typed values: ${String(found.length)} (kit ${String(count("kit"))}, recipe ${String(count("recipe"))}, guide ${String(count("guide"))}, definition ${String(count("definition"))}, doom ${String(count("doom"))})`,
+    `typed values: ${String(found.length)} (kit ${String(count("kit"))}, guide ${String(count("guide"))}, definition ${String(count("definition"))}, doom ${String(count("doom"))})`,
   )
   if (found.length > 0) {
     console.log(
-      "Read the value from variables({}) by a name whose category may set that field, or keep block geometry in `const block = {...}` or a piece's parameters for existing recipes and kit pieces.",
+      "Read the value from variables({}) by a name whose category may set that field, or keep a kit piece's geometry in its parameters.",
     )
     process.exitCode = 1
   }
