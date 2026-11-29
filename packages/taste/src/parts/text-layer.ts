@@ -22,6 +22,12 @@ export type TextLook = {
   readonly alignV?: Text["alignV"]
   readonly inset?: `{${string}}`
   readonly fill?: boolean
+  readonly lastWordsTogether?: boolean
+}
+
+const joinLastWords = (paragraph: string) => {
+  const at = paragraph.lastIndexOf(" ")
+  return at > paragraph.indexOf(" ") ? `${paragraph.slice(0, at)}\u00a0${paragraph.slice(at + 1)}` : paragraph
 }
 
 const colors = { default: undefined, emphasised: { var: "accent1" }, muted: { var: "text2" } } as const
@@ -33,7 +39,11 @@ export const textLayer = (words: Words, look: TextLook): TemplateNode => written
 export const textBeside = (words: Words, look: TextLook, placed: Beside): TemplateNode => written(words, look, placed)
 
 function written({ name, text, emphasis, align = "left" }: Words, look: TextLook, placed?: Beside): TemplateNode {
-  const made = textFromMarkdown(text, look.style)
+  const parsed = textFromMarkdown(text, look.style)
+  const made =
+    look.lastWordsTogether === true
+      ? { ...parsed, chars: parsed.chars.split("\n").map(joinLastWords).join("\n") }
+      : parsed
   const ink = colors[emphasis] ?? look.color
   const run = {
     ...(ink === undefined ? {} : { color: ink }),

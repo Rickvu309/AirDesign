@@ -151,6 +151,26 @@ describe("container parts", () => {
   })
 })
 
+describe("words in a part", () => {
+  const kit = kitFor({ name: "sample" })
+  const { theme } = styles[0]!
+  const measure = measureWith({})
+  const lastLines = (node: TemplateNode, widths: readonly number[]) =>
+    widths.map((width) => {
+      const text = (node.props as Props).text
+      const { lines } = measure(text, theme, width)
+      return text.chars.slice(lines.at(-1)!.start).trim()
+    })
+  const widths = Array.from({ length: 120 }, (_, at) => 120 + at * 4)
+  const words = "Fewer customers ordered: active accounts down 9%"
+
+  it("never leaves a note's last word alone on its line", () => {
+    const alone = (line: string) => !/\s/.test(line)
+    expect(lastLines(kit.part("label", { text: words }), widths).some(alone)).toBe(true)
+    expect(lastLines(kit.part("note", { text: words }), widths).filter(alone)).toEqual([])
+  })
+})
+
 describe("part settings", () => {
   const namedIn = (value: unknown, field: string): readonly string[] => {
     if (field === "text.chars") return []

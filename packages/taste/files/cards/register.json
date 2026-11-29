@@ -2147,5 +2147,40 @@
     "url": "https://en.wikipedia.org/wiki/Venn_diagram",
     "tier": 4,
     "read": "summary"
+  },
+  {
+    "id": "REF-BCG-DK-DEFENCE-COST-TREE",
+    "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling Del 2: det understøttende materiel- og IT-område",
+    "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-DK-DEFENCE-NET-POTENTIAL-TREE",
+    "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling Del 2: det understøttende materiel- og IT-område",
+    "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-DK-DEFENCE-TRAVEL-TREE",
+    "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling Del 2: det understøttende materiel- og IT-område",
+    "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-LEBANON-ROE-TREE",
+    "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision, full report",
+    "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-LEBANON-BPO-TREE",
+    "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision, full report",
+    "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+    "tier": 2,
+    "read": "summary"
   }
 ]

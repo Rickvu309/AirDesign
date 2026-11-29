@@ -12,6 +12,6 @@ export const note = definePart({
   build: ({ size, emphasis, ...words }, { styles }) =>
     textLayer(
       { ...words, emphasis: emphasis === "muted" ? "muted" : "default" },
-      { style: styles[size], bold: emphasis === "emphasised" },
+      { style: styles[size], bold: emphasis === "emphasised", lastWordsTogether: true },
     ),
 })
