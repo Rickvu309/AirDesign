@@ -56,11 +56,12 @@ const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
 )
 
 export function blocks() {
-  return definitions.map(({ name, need, layout, minimum, props, variants }) => ({
+  return definitions.map(({ name, need, layout, minimum, minimumOf, forms, props, variants }) => ({
     name,
     need,
     layout,
     minimum,
+    forms: forms.map((form) => ({ form, minimum: minimumOf(form) })),
     props: Object.fromEntries(
       Object.entries(props).map(([key, { type, default: value }]) => [key, { type, default: value }]),
     ),
@@ -77,10 +78,8 @@ export function blockGuide(name: string) {
   const sizing = typeof rawSizing === "object" ? rawSizing : undefined
   const measure = (value: number | string | undefined) =>
     typeof value === "string" ? `\`${value.slice(1, -1)}\`` : `${String(value ?? 0)} px`
-  const minimum =
-    sizing?.minW === undefined && sizing?.minH === undefined
-      ? "This block has no fixed minimum. Fit the box to the content."
-      : `Width ${measure(sizing?.minW)}, height ${measure(sizing?.minH)}.`
+  const { w: least, h: lowest } = definition.minimum
+  const minimum = `Width ${String(least)} px${lowest === undefined ? "" : `, height ${String(lowest)} px`}.`
   const width = sizing?.w === "hug" ? "fits the content" : measure(box?.w)
   const height = sizing?.h === "hug" ? "fits the content" : measure(box?.h)
   const properties = Object.entries(definition.props).map(
@@ -213,13 +212,19 @@ function problemsIn(tree: TreeNode, room: Room, { theme, size }: Deck): number {
   ).length
 }
 
-function fitted(forms: readonly string[], draw: (form: string) => TreeNode, room: Room, deck: Deck): TreeNode {
+function fitted({ forms, minimumOf }: Definition, draw: (form: string) => TreeNode, room: Room, deck: Deck): TreeNode {
   if (forms.length === 1) return draw(forms[0]!)
+  const holds = (form: string, tree: TreeNode) => {
+    const { w, h = 0 } = minimumOf(form)
+    const { box } = tree.props as Settable
+    return (room.w ?? box?.w ?? 0) >= w && (room.h ?? box?.h ?? 0) >= h
+  }
   let best: { readonly tree: TreeNode; readonly problems: number } | undefined
   for (const form of forms) {
     const tree = draw(form)
-    const problems = problemsIn(tree, room, deck)
-    if (best === undefined || problems < best.problems) best = { tree, problems }
+    const problems = holds(form, tree) ? problemsIn(tree, room, deck) : Infinity
+    const narrowest = problems === Infinity && best?.problems === Infinity
+    if (best === undefined || problems < best.problems || narrowest) best = { tree, problems }
     if (problems === 0) break
   }
   return best!.tree
@@ -232,7 +237,7 @@ function checked(definition: Definition, tree: TreeNode, { theme, size }: Deck):
 
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
   const definition = definitionOf(name)
-  return checked(definition, fitted(definition.forms, drawing(definition, raw, deck), room, deck), deck)
+  return checked(definition, fitted(definition, drawing(definition, raw, deck), room, deck), deck)
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
@@ -241,6 +246,6 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   return {
     base: drawing(definition, origin.props, deck)(was),
-    next: checked(definition, fitted(definition.forms, drawing(definition, given, deck), room, deck), deck),
+    next: checked(definition, fitted(definition, drawing(definition, given, deck), room, deck), deck),
   }
 }

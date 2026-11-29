@@ -65,22 +65,28 @@ describe("a block's size", () => {
         }
       })
 
-  it("refuses to place or resize a block below its minimum box, naming the minimum", async () => {
+  it("refuses to place or resize a block below the minimum of its layout, naming it and the narrower layout", async () => {
     const by = agent(formats[0]!.size)
     const { deck, slides } = await by.made()
-    const { minimum } = blocks().find(({ name }) => name === "issue-tree")!
-    const narrow = { x: 120, y: 120, w: minimum.w - 1 }
+    const { minimum, forms } = blocks().find(({ name }) => name === "issue-tree")!
+    const regular = forms[0]!.minimum.w
     const place = (box: object) =>
       by.execute(
         `insert({ kind: "block", block: "issue-tree", parent: "${slides[0]}", box: ${JSON.stringify(box)} })`,
         deck,
       )
-    const refusal = { field: "box.w", note: expect.stringContaining(`at least ${String(minimum.w)} px wide`) }
-    expect((await place(narrow)).fields).toMatchObject(refusal)
+    const refusal = (least: number) => ({
+      field: "box.w",
+      note: expect.stringContaining(`at least ${String(least)} px wide`),
+    })
+    expect((await place({ x: 120, y: 120, w: minimum.w - 1 })).fields).toMatchObject(refusal(minimum.w))
     const placed = await place({ x: 120, y: 120 })
     const resize = (w: number) =>
       by.execute(`update({ target: "${placed.fields.result}", box: { w: ${String(w)} } })`, deck)
-    expect((await resize(narrow.w)).fields).toMatchObject(refusal)
-    expect((await resize(minimum.w)).ok).toBe(true)
+    const shrunk = await resize(regular - 1)
+    expect(shrunk.fields).toMatchObject(refusal(regular))
+    expect(shrunk.fields.note).toContain(`down to ${String(minimum.w)} px wide`)
+    expect((await resize(regular)).ok).toBe(true)
+    expect((await place({ x: 120, y: 600, w: minimum.w })).ok).toBe(true)
   })
 })
