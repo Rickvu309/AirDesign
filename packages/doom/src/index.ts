@@ -100,6 +100,8 @@ export { parseTheme, textFont } from "./theme.js"
 export {
   type VariableLayer,
   type Variables,
+  colorVariable,
+  numberVariable,
   oldVariableNames,
   resolveVariables,
   themeVariables,
@@ -123,7 +125,7 @@ export {
 } from "./doom-walk.js"
 export { liveRuns } from "./live-runs.js"
 export { type Face, type FaceNeeds, doomFaces } from "./text-faces.js"
-export { contentAreaOf, gapFor } from "./intent-place.js"
+export { contentAreaOf } from "./intent-place.js"
 export type { PlacementRules } from "./placement-rules.js"
 export type { StartRules } from "./start-rules.js"
 export { titleSlideWrites } from "./slide-placeholders.js"

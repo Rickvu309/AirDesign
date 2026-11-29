@@ -1,6 +1,6 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { newDeckTheme, startRules } from "@airdesign/taste"
+import { newDeckTheme, placementRules, startRules } from "@airdesign/taste"
 
 export const startIds = {
   deck: doom.nodeId("s:1"),
@@ -37,7 +37,7 @@ export function startEdit({ name = startRules.deckName, theme = newDeckTheme }: 
       ...create(row, "slideRow", deck),
       ...create(first_, "slide", row),
       { node: first_, prop: "name", value: "Title" },
-      ...doom.titleSlideWrites(first_, minter, slide, startRules),
+      ...doom.titleSlideWrites(first_, minter, slide, startRules, placementRules.defaults(theme, slide)),
     ],
   }
 }

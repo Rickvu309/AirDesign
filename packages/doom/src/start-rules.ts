@@ -8,8 +8,6 @@ export type StartRules = {
   readonly deckName: string
   readonly title: Placeholder
   readonly subtitle: Placeholder
-  readonly marginShare: number
-  readonly gapShare: number
   readonly middleShare: number
   readonly titleHighShare: number
   readonly subtitleHighShare: number

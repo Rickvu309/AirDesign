@@ -4,7 +4,7 @@ import { drawIntent, iconIntent, iconSwapIntents, type Drawing } from "./create-
 import { intentWrites } from "./editor-intents"
 import { darkTheme } from "./testing/create-intents-art"
 import { grow, landed } from "./testing/doom-fixtures"
-import { starts, testTheme } from "@airdesign/doom/testing"
+import { defaults, starts, testTheme } from "@airdesign/doom/testing"
 
 const quiet = { var: "background2", tint: -0.06 }
 const ink = { var: "text" }
@@ -196,17 +196,17 @@ describe("inserting", () => {
     let next = 0
     const titled = landed(
       built.view,
-      doom.titleSlideWrites(slide, () => doom.nodeId(`s:${String((next += 1))}`), inside, starts),
+      doom.titleSlideWrites(slide, () => doom.nodeId(`s:${String((next += 1))}`), inside, starts, defaults),
     )
     const after = landed(titled, iconWrites(titled, id, "rocket", inside))
-    expect(after.nodes.get(id)).toMatchObject({ box: { x: 900, y: 808, w: 120, h: 120 } })
+    expect(after.nodes.get(id)).toMatchObject({ box: { x: 900, y: 802, w: 120, h: 120 } })
   })
 
   it("puts an icon beside a block on a title slide", () => {
     let next = 0
     const titled = landed(
       built.view,
-      doom.titleSlideWrites(slide, () => doom.nodeId(`b:${String((next += 1))}`), inside, starts),
+      doom.titleSlideWrites(slide, () => doom.nodeId(`b:${String((next += 1))}`), inside, starts, defaults),
     )
     const block = doom.nodeId("m:7")
     const occupied = landed(titled, [
@@ -229,7 +229,7 @@ describe("inserting", () => {
       { node: frame, prop: "geometry", value: { kind: "rect" } },
     ])
     const after = landed(occupied, iconWrites(occupied, id, "rocket", inside))
-    expect(after.nodes.get(id)).toMatchObject({ box: { x: 1535, y: 480, w: 120, h: 120 } })
+    expect(after.nodes.get(id)).toMatchObject({ box: { x: 1552, y: 480, w: 120, h: 120 } })
   })
 
   function occupied(share: number, idName: string) {
@@ -253,7 +253,7 @@ describe("inserting", () => {
   it("puts an icon in the open half of a 50% fill, inside the content margins", () => {
     const { view } = occupied(0.5, "m:20")
     const after = landed(view, iconWrites(view, id, "rocket", inside))
-    expect(after.nodes.get(id)).toMatchObject({ box: { x: 1315, y: 480, w: 120, h: 120 } })
+    expect(after.nodes.get(id)).toMatchObject({ box: { x: 1332, y: 480, w: 120, h: 120 } })
   })
 
   it("keeps a readable size at an 85% fill, on top at the slide centre, instead of the whole slide", () => {
@@ -266,7 +266,7 @@ describe("inserting", () => {
     const { view } = occupied(0.95, "m:22")
     const selected = { x: 100, y: 200, w: 400, h: 300 }
     const after = landed(view, iconWrites(view, id, "rocket", inside, selected))
-    expect(after.nodes.get(id)).toMatchObject({ box: { x: 129, y: 229, w: 120, h: 120 } })
+    expect(after.nodes.get(id)).toMatchObject({ box: { x: 124, y: 224, w: 120, h: 120 } })
   })
 
   it("refuses the short strip under a block that covers the top 85%, and stays on the slide", () => {

@@ -1,22 +1,28 @@
-import type { PlacementRules } from "../placement-rules.js"
+import type { Defaults, PlacementRules } from "../placement-rules.js"
+
+export const defaults: Defaults = {
+  gap: 24,
+  cellGap: 32,
+  margin: 120,
+  cardRadius: 16,
+  iconSide: 96,
+  lineWeight: 3,
+  strokeWeight: 2,
+  shadowOpacity: 0.3,
+  headerRule: { weight: 2, ink: { kind: "solid", color: { var: "text" } } },
+  rowRule: { weight: 1, ink: { kind: "solid", color: { var: "text", tint: 0.85 } } },
+}
 
 export const placement: PlacementRules = {
-  gapShare: 0.015,
-  padShare: 0.02,
+  defaults: () => defaults,
   smallestFreeShare: { w: 0.1, h: 0.05 },
-  marginShare: 1 / 12,
   edgeShare: 1 / 13.5,
   freeMarginShare: 0.04,
   strokeReachShare: 0.02,
-  iconSide: 96,
   iconStrokeDivisor: 12,
-  lineWeight: 3,
-  strokeWeight: 2,
   table: {
     name: "Grid",
     ruleName: "Rule",
     totalRow: /^(?:grand\s+)?total\b/iu,
-    headerRule: { weight: 2, ink: { kind: "solid", color: { var: "text" } } },
-    rowRule: { weight: 1, ink: { kind: "solid", color: { var: "text", tint: 0.8 } } },
   },
 }
