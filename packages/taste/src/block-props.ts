@@ -194,16 +194,6 @@ export function items<const F extends string>(
   }
 }
 
-export function names(fallback: readonly string[], most: number): Property<readonly string[]> {
-  const words = text("")
-  return {
-    type: `a list of up to ${String(most)} names`,
-    default: fallback,
-    accepts: (value): value is readonly string[] =>
-      Array.isArray(value) && value.length <= most && value.every((each) => words.accepts(each) && each.trim() !== ""),
-  }
-}
-
 export function focusIn(block: string, focus: string, names: readonly string[]): string {
   if (focus === "" || names.includes(focus)) return focus
   const listed = names.map((name) => JSON.stringify(name)).join(", ")

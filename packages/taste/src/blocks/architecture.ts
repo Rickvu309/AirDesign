@@ -159,7 +159,7 @@ export const architecture = defineBlock({
       ],
       { min: 1, max: rules.links },
     ),
-    path: names(["Mobile app", "Orders API", "Ledger"], rules.path),
+    path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: rules.path }),
   },
   variants: [],
   fit: fitSystem,
