@@ -1,0 +1,42 @@
+import type { Doom, Write } from "./doom.js"
+import { isLive, parentOf, propOf } from "./doom-walk.js"
+import type { NodeId } from "./ids.js"
+import type { Props, WriteKey } from "./props.js"
+
+const handEdits: ReadonlySet<WriteKey> = new Set(["text", "fills", "strokes", "hidden"])
+const rootPlacement: ReadonlySet<WriteKey> = new Set(["box", "sizing", "cell", "absolute", "name", "locked"])
+
+export const keptByHand = (prop: WriteKey, root: boolean): boolean =>
+  handEdits.has(prop) || (root && rootPlacement.has(prop))
+
+type Up = (id: NodeId) => NodeId | undefined
+
+function rootsHolding(fold: Doom, from: NodeId | undefined, up: Up): readonly NodeId[] {
+  const roots: NodeId[] = []
+  for (let at = from, hops = 0; at !== undefined && hops <= fold.nodes.size; at = up(at), hops += 1)
+    if (propOf(fold.nodes.get(at), "origin") !== undefined) roots.push(at)
+  return roots
+}
+
+export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly Write[] {
+  const placed = new Map(
+    writes.flatMap((write) => (write.prop === "parent" ? [[write.node, write.value as Props["parent"]] as const] : [])),
+  )
+  const before: Up = (id) => parentOf(fold.nodes.get(id))?.id
+  const after: Up = (id) => (placed.has(id) ? placed.get(id)?.id : before(id))
+  const detached = new Set<NodeId>()
+  for (const write of writes) {
+    if (write.prop === "type") continue
+    if (write.prop === "parent") {
+      for (const root of rootsHolding(fold, before(write.node), before)) detached.add(root)
+      for (const root of rootsHolding(fold, after(write.node), after)) detached.add(root)
+      continue
+    }
+    for (const root of [...rootsHolding(fold, write.node, before), ...rootsHolding(fold, write.node, after)])
+      if (!keptByHand(write.prop, root === write.node)) detached.add(root)
+  }
+  const relinked = new Set(writes.flatMap((write) => (write.prop === "origin" ? [write.node] : [])))
+  return [...detached]
+    .filter((root) => !relinked.has(root) && isLive(fold.nodes.get(root)) && placed.get(root) !== null)
+    .map((node) => ({ node, prop: "origin", value: null }))
+}

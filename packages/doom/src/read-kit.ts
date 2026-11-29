@@ -170,6 +170,24 @@ export const words = (maxBytes: number, minLength = 0): Reader<string> => {
   return read
 }
 
+export type Json = null | boolean | number | string | readonly Json[] | JsonObject
+export type JsonObject = { readonly [key: string]: Json }
+
+const jsonDepth = 16
+
+function readJson(raw: unknown, depth: number): Json {
+  if (depth > jsonDepth) return reject("limit")
+  if (raw === null || typeof raw === "boolean") return raw
+  if (typeof raw === "number") return Number.isFinite(raw) ? asJsonStores(raw) : reject()
+  if (typeof raw === "string") return unsafe.test(raw) ? wrong({ code: "safe-string" }) : raw
+  if (Array.isArray(raw)) return raw.map((each, at) => naming(String(at), () => readJson(each, depth + 1)))
+  return Object.fromEntries(
+    Object.entries(plain(raw)).map(([key, each]) => [key, naming(key, () => readJson(each, depth + 1))]),
+  )
+}
+
+export const jsonObject: Reader<JsonObject> = (raw) => readJson(plain(raw), 0) as JsonObject
+
 export const matching = (pattern: RegExp, maxLength: number, expect?: Expectation): Reader<string> => {
   const read: Reader<string> = (raw) =>
     typeof raw === "string" && raw.length <= maxLength && pattern.test(raw)

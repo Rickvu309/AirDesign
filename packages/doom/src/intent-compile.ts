@@ -5,6 +5,7 @@ import { compileInsertSlide } from "./intent-slide.js"
 import { compileCopy, compilePaste, compileVariables } from "./intent-copy.js"
 import { compileReorder } from "./intent-reorder.js"
 import { compileReplace } from "./intent-replace.js"
+import { compileRebuild } from "./intent-rebuild.js"
 import type { Intent, IntentRefusal } from "./intent-read.js"
 import { type Draft, type Reading, Stop, draftOf } from "./intent-draft.js"
 import type { NodeId } from "./ids.js"
@@ -26,6 +27,7 @@ export function nameOf(intent: Intent): string {
     case "update":
     case "replace":
     case "ungroup":
+    case "rebuild":
       return `${intent.op} ${intent.target}`
     case "copy":
     case "move":
@@ -52,6 +54,8 @@ function compileOne(draft: Draft, intent: Intent, starts: StartRules): void {
       return compileCopy(draft, intent)
     case "paste":
       return compilePaste(draft, intent)
+    case "rebuild":
+      return compileRebuild(draft, intent)
     case "move":
       return compileMove(draft, intent)
     case "reorder":

@@ -9,7 +9,7 @@ import { type Keyed, siblingKeys } from "./sibling-keys.js"
 type Slot = NonNullable<Props["parent"]>
 type Mint = () => NodeId
 
-const skipped = new Set(["id", "rev", "type", "parent", "origin"])
+const skipped = new Set(["id", "rev", "type", "parent"])
 
 export type Copies = {
   readonly writes: readonly Write[]
@@ -45,11 +45,16 @@ function copyTree(view: Doom, root: NodeId, slot: Slot, mint: Mint, map: Map<Nod
   }
 }
 
+export function remappedValue(prop: string, value: unknown, map: ReadonlyMap<NodeId, NodeId>): unknown {
+  const line = value as Geometry
+  if (prop !== "geometry" || line.kind !== "line") return value
+  return { ...line, start: remapped(line.start, map), end: remapped(line.end, map) }
+}
+
 function withRemappedLines(writes: readonly Write[], map: ReadonlyMap<NodeId, NodeId>): readonly Write[] {
   return writes.map((write) => {
-    const value = write.value as Geometry
-    if (write.prop !== "geometry" || value.kind !== "line") return write
-    return { ...write, value: { ...value, start: remapped(value.start, map), end: remapped(value.end, map) } }
+    const value = remappedValue(write.prop, write.value, map)
+    return value === write.value ? write : { ...write, value }
   })
 }
 

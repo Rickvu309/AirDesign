@@ -47,6 +47,8 @@ export const fieldForms = {
   "first-in-group": "A slide id. Name the group and after null to put it first.",
   "copyable-node": "A slide, a frame or a shape.",
   "valid-piece": "A piece whose layers each hold valid fields.",
+  "block-root": "A frame placed as a block, which holds an origin.",
+  "unique-names": "A piece whose layers each have a name no sibling shares.",
   "slide-or-frame": "A slide or a frame.",
   "deck-look": "A name, nameFollows, language, theme, colors or fonts.",
   "grid-rows": "One row or more, each with one cell or more.",
