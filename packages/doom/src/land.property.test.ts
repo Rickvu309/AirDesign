@@ -224,6 +224,24 @@ it("lands an agent's compiled writes as its session composed them", () => {
         [2, [[{ op: "update", target: `${titled.on}.title`, text: "Board update" }]]],
         [3, [[{ op: "remove", targets: [linked.ids.t] }]]],
         [0, [[{ op: "remove", targets: [ids.slide] }]]],
+        [
+          3,
+          [
+            [
+              { op: "ungroup", target: linked.ids.j },
+              { op: "remove", targets: [linked.slides[0]] },
+            ],
+          ],
+        ],
+        [
+          3,
+          [
+            [
+              { op: "remove", targets: [linked.slides[0]] },
+              { op: "move", targets: [linked.ids.j], parent: linked.slides[1] },
+            ],
+          ],
+        ],
       ],
     },
   )

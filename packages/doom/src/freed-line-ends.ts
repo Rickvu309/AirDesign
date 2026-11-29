@@ -104,7 +104,7 @@ function paintedEnds(into: Doom, writes: readonly Write[], measure: Measure): re
     const now = propOf(into.nodes.get(line), "geometry")
     const parent = parentOf(into.nodes.get(line))
     const slide = slideOf(into, line)
-    if (now?.kind !== "line" || parent == null || slide === undefined) continue
+    if (now?.kind !== "line" || parent == null || slide === undefined || !onDeck(into.nodes, line)) continue
     const dead = (end: End) => "node" in end && !onDeck(into.nodes, end.node)
     if (!dead(now.start) && !dead(now.end)) continue
     const route = lineRoute(into, solveLayout(into, slide, measure), parent.id, now, line)

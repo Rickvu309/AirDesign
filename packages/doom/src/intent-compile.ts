@@ -84,7 +84,7 @@ export function compileIntent(
   try {
     compileOne(draft, intent, starts)
     draft.writes.push(...namedWrites(draft, intent))
-    return freeLineEnds(doom, draft.writes, reading.measure ?? estimate)
+    return freeLineEnds(doom, draft.writes, reading.measure ?? estimate, doom, reading.read ?? doom)
   } catch (thrown) {
     if (thrown instanceof Stop) return { ...thrown.refusal, change: nameOf(intent) }
     throw thrown
