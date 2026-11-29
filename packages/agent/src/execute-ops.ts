@@ -290,7 +290,8 @@ async function insert(plan: Plan, op: number, fields: Readonly<Record<string, un
 }
 
 async function copy(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
-  const paste = readPaste(fields)
+  const { theme, size } = doom.deckOf(plan.view)
+  const paste = readPaste(fields, variablesOf(theme, size))
   if (paste === undefined) return roots(plan, await compile(plan, op, "copy", targeted(fields)))
   if ("fields" in paste) stop(plan, op, "copy", paste)
   const parent = nodeOf(plan, op, "copy", fields.parent, "parent")

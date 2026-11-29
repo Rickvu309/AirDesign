@@ -1,4 +1,8 @@
 {
+  "parameters": {
+    "markWidth": 96,
+    "markHeight": 8
+  },
   "type": "frame",
   "name": "Cover",
   "props": {
@@ -17,7 +21,7 @@
     },
     "layout": {
       "mode": "column",
-      "gap": 40,
+      "gap": "{space.500}",
       "padding": {
         "t": 0,
         "r": 0,
@@ -38,8 +42,8 @@
         "box": {
           "x": 0,
           "y": 0,
-          "w": 96,
-          "h": 8,
+          "w": "{parameters.markWidth}",
+          "h": "{parameters.markHeight}",
           "rotation": 0,
           "flipH": false,
           "flipV": false
@@ -89,7 +93,7 @@
         },
         "layout": {
           "mode": "column",
-          "gap": 4,
+          "gap": "{space.050}",
           "padding": {
             "t": 0,
             "r": 0,

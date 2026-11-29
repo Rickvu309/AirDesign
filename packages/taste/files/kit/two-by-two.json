@@ -1,4 +1,10 @@
 {
+  "parameters": {
+    "arrowWidth": 16,
+    "arrowLength": 14,
+    "cornerHeight": 9,
+    "lineOffset": 7
+  },
   "type": "frame",
   "name": "Two by two",
   "props": {
@@ -17,7 +23,7 @@
     },
     "layout": {
       "mode": "column",
-      "gap": 12,
+      "gap": "{gap.related}",
       "padding": {
         "t": 0,
         "r": 0,
@@ -105,7 +111,7 @@
                 "box": {
                   "x": 0,
                   "y": 0,
-                  "w": 16,
+                  "w": "{parameters.arrowWidth}",
                   "h": 100,
                   "rotation": 0,
                   "flipH": false,
@@ -139,8 +145,8 @@
                     "box": {
                       "x": 0,
                       "y": 0,
-                      "w": 16,
-                      "h": 14,
+                      "w": "{parameters.arrowWidth}",
+                      "h": "{parameters.arrowLength}",
                       "rotation": 0,
                       "flipH": false,
                       "flipV": false
@@ -169,7 +175,7 @@
                     "box": {
                       "x": 0,
                       "y": 0,
-                      "w": 2,
+                      "w": "{sizing.rule}",
                       "h": 100,
                       "rotation": 0,
                       "flipH": false,
@@ -210,12 +216,12 @@
                     }
                   ],
                   "rows": ["hug", "hug"],
-                  "gap": 16,
+                  "gap": "{space.200}",
                   "padding": {
-                    "t": 8,
+                    "t": "{space.100}",
                     "r": 0,
-                    "b": 16,
-                    "l": 16
+                    "b": "{space.200}",
+                    "l": "{space.200}"
                   }
                 }
               },
@@ -234,12 +240,12 @@
                     },
                     "layout": {
                       "mode": "column",
-                      "gap": 12,
+                      "gap": "{gap.related}",
                       "padding": {
-                        "t": 32,
-                        "r": 32,
-                        "b": 32,
-                        "l": 32
+                        "t": "{space.400}",
+                        "r": "{space.400}",
+                        "b": "{space.400}",
+                        "l": "{space.400}"
                       },
                       "align": "top-left"
                     },
@@ -260,7 +266,7 @@
                       }
                     ],
                     "stroke": {
-                      "weight": 3,
+                      "weight": "{stroke.regular}",
                       "align": "inside",
                       "dash": "solid"
                     }
@@ -331,12 +337,12 @@
                     },
                     "layout": {
                       "mode": "column",
-                      "gap": 12,
+                      "gap": "{gap.related}",
                       "padding": {
-                        "t": 32,
-                        "r": 32,
-                        "b": 32,
-                        "l": 32
+                        "t": "{space.400}",
+                        "r": "{space.400}",
+                        "b": "{space.400}",
+                        "l": "{space.400}"
                       },
                       "align": "top-left"
                     },
@@ -350,7 +356,7 @@
                     ],
                     "strokes": [],
                     "stroke": {
-                      "weight": 3,
+                      "weight": "{stroke.regular}",
                       "align": "inside",
                       "dash": "solid"
                     }
@@ -421,12 +427,12 @@
                     },
                     "layout": {
                       "mode": "column",
-                      "gap": 12,
+                      "gap": "{gap.related}",
                       "padding": {
-                        "t": 32,
-                        "r": 32,
-                        "b": 32,
-                        "l": 32
+                        "t": "{space.400}",
+                        "r": "{space.400}",
+                        "b": "{space.400}",
+                        "l": "{space.400}"
                       },
                       "align": "top-left"
                     },
@@ -440,7 +446,7 @@
                     ],
                     "strokes": [],
                     "stroke": {
-                      "weight": 3,
+                      "weight": "{stroke.regular}",
                       "align": "inside",
                       "dash": "solid"
                     }
@@ -511,12 +517,12 @@
                     },
                     "layout": {
                       "mode": "column",
-                      "gap": 12,
+                      "gap": "{gap.related}",
                       "padding": {
-                        "t": 32,
-                        "r": 32,
-                        "b": 32,
-                        "l": 32
+                        "t": "{space.400}",
+                        "r": "{space.400}",
+                        "b": "{space.400}",
+                        "l": "{space.400}"
                       },
                       "align": "top-left"
                     },
@@ -530,7 +536,7 @@
                     ],
                     "strokes": [],
                     "stroke": {
-                      "weight": 3,
+                      "weight": "{stroke.regular}",
                       "align": "inside",
                       "dash": "solid"
                     }
@@ -623,8 +629,8 @@
                 "box": {
                   "x": 0,
                   "y": 0,
-                  "w": 16,
-                  "h": 9,
+                  "w": "{parameters.arrowWidth}",
+                  "h": "{parameters.cornerHeight}",
                   "rotation": 0,
                   "flipH": false,
                   "flipV": false
@@ -655,7 +661,7 @@
                   "mode": "column",
                   "gap": 0,
                   "padding": {
-                    "t": 7,
+                    "t": "{parameters.lineOffset}",
                     "r": 0,
                     "b": 0,
                     "l": 0
@@ -675,7 +681,7 @@
                       "x": 0,
                       "y": 0,
                       "w": 100,
-                      "h": 2,
+                      "h": "{sizing.rule}",
                       "rotation": 0,
                       "flipH": false,
                       "flipV": false
@@ -707,8 +713,8 @@
                 "box": {
                   "x": 0,
                   "y": 0,
-                  "w": 14,
-                  "h": 16,
+                  "w": "{parameters.arrowLength}",
+                  "h": "{parameters.arrowWidth}",
                   "rotation": 0,
                   "flipH": false,
                   "flipV": false
