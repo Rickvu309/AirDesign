@@ -114,7 +114,7 @@ One atomic change to a deck: `insert`, `update`, `replace`, `copy`, `paste`, `re
 _Avoid_: agent change, command, patch, verb
 
 **origin**:
-The link from a placed block's root frame to what built it: the block's name and the properties it was built with. Copy and paste keep it. Doom never reads what the block is.
+The link from a placed block's root frame to what built it: the block's name, the properties it was built with and, when the block drew another form for its box, that form. Copy and paste keep it. Doom never reads what the block is.
 _Avoid_: source, template link
 
 **rebuild**:

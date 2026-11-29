@@ -255,7 +255,7 @@ const changed: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   },
 }
 
-const tooNarrowAtHalf: ReadonlySet<string> = new Set(["driver-equation", "two-by-two", "issue-tree standard"])
+const tooNarrowAtHalf: ReadonlySet<string> = new Set(["issue-tree standard"])
 
 describe("insert and update a block", () => {
   for (const { name: format, size } of formats)
@@ -323,6 +323,37 @@ describe("insert and update a block", () => {
           ).toEqual([[], [], []])
         }
       })
+
+  it.each([
+    { block: "driver-equation", w: 840, form: "result below", own: "layout.region.body.w" },
+    { block: "two-by-two", w: 380, form: "compact", own: "layout.region.matrix.w" },
+  ])(
+    "draws a $block placed $w wide as $form, and fits it to its own width when its props update",
+    async ({ block, w, form, own }) => {
+      const by = agent()
+      const { deck, slides } = await by.made()
+      const answer = await by.call("execute", {
+        deck,
+        script: `
+        const wide = { x: 120, y: 120, w: variables({})["${own}"] }
+        const placed = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { ...wide, w: ${String(w)} } })
+        const narrow = get({ target: placed }).origin
+        update({ target: placed, box: { w: wide.w } })
+        update({ target: placed, props: {} })
+        const { problems } = get({ target: placed })
+        remove({ target: placed })
+        const fresh = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: wide })
+        ;[narrow, placed, fresh, problems]
+      `,
+      })
+      expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+      const [narrow, placed, fresh, problems] = answer.fields.result
+      expect(narrow).toMatchObject({ block, form })
+      const fold = by.fold(deck)
+      expect(treeOf(fold, placed)).toEqual(treeOf(fold, fresh))
+      expect(problems).toEqual([])
+    },
+  )
 
   it("fills the share box's bar to its share of the width, live on a resize", async () => {
     const by = agent()

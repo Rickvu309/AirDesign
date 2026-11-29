@@ -1,12 +1,15 @@
+import type { Props } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { checkLayout, type TemplateNode } from "./block-tree.js"
-import { block, blocks, formats, style, styles, variablesOf } from "./index.js"
+import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { kitFor, parts } from "./parts/index.js"
 
 import core from "../files/variables/core.json" with { type: "json" }
 
 const wide = formats[0]!.size
+const standard = formats[1]!.size
+
 describe("blocks and parts", () => {
   it("builds every block using only parts and layout frames, with unique sibling names", () => {
     for (const { name, props, variants } of blocks())
@@ -37,6 +40,36 @@ describe("blocks and parts", () => {
       text: { chars: "{space.100}", spans: [{ color: { var: "accent1" }, figures: "tabular" }] },
     })
     expect(block("kpi", {}, { theme, size: formats[1]!.size }).props).toMatchObject({ box: { w: 400 } })
+  })
+})
+
+describe("the form a block draws for its box", () => {
+  const { theme } = style("neutral")!
+  const originOf = (tree: ReturnType<typeof block>) => (tree.props as { origin: Props["origin"] }).origin
+  const formIn = (name: string, size: Props["size"], room?: { w: number }) =>
+    originOf(block(name, {}, { theme, size, ...(room === undefined ? {} : { room }) })).form
+
+  it("keeps the driver equation in a row, puts the result below at half the wide body, and stacks the terms at half the 4:3 body", () => {
+    expect([formIn("driver-equation", wide), formIn("driver-equation", standard)]).toEqual([undefined, undefined])
+    expect(formIn("driver-equation", wide, { w: 840 })).toBe("result below")
+    expect(formIn("driver-equation", standard, { w: 624 })).toBe("stacked")
+  })
+
+  it("sets the two-by-two's words smaller in a box half its width", () => {
+    expect(formIn("two-by-two", wide)).toBeUndefined()
+    expect(formIn("two-by-two", wide, { w: 380 })).toBe("compact")
+  })
+
+  it("draws every form of every block with parts and layout frames, down to a box too narrow for any", () => {
+    for (const { name } of blocks()) expect(() => block(name, {}, { theme, size: wide, room: { w: 1 } })).not.toThrow()
+  })
+
+  it("rebuilds from the form the block drew, and fits the new drawing to the block's box", () => {
+    const placed = block("two-by-two", {}, { theme, size: wide, room: { w: 380 } })
+    const origin = originOf(placed)
+    const { base, next } = rebuildOf(origin, { focus: "Exit" }, { theme, size: wide, room: { w: 760 } })
+    expect(base).toEqual(placed)
+    expect(originOf(next)).toEqual({ block: "two-by-two", props: { ...origin.props, focus: "Exit" } })
   })
 })
 
