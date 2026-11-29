@@ -51,4 +51,4 @@ A stage. Dark navy, light type, and colour that shines only because everything a
 - `accent`: the colour for the point that matters. Default `accent1`, blue. Use `accent3`, amber, for energy or a warning.
 - `variant`: a change to the whole deck's theme, set with `variables({ style: "midnight", variant })`. Without one, each slide is one beat with three points at most.
   - `growth`: green for the point and blue for the second series, for a deck about growth or health.
-  - `briefing`: `body` at 28, `body2` at 26 and `heading` at 36, for a deck people read on their own: up to four points.
+  - `briefing`: `body` at 28, `body2` at 24 and `heading` at 36, for a deck people read on their own: up to four points.

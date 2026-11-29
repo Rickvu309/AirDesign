@@ -70,6 +70,16 @@ describe("style tokens", () => {
       expect(textStyle.size, name).toBeGreaterThanOrEqual(24)
   })
 
+  it.each(looks)("takes every text size from PowerPoint's size menu and a named weight in $label", ({ theme }) => {
+    const menu = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 54, 60, 66, 72].map(
+      (points) => points * 2,
+    )
+    for (const [name, textStyle] of Object.entries(theme.textStyles)) {
+      expect(menu, `${name} size`).toContain(textStyle.size)
+      expect([400, 500, 600, 700], `${name} weight`).toContain(textStyle.weight)
+    }
+  })
+
   it.each(looks)("meets WCAG AA for every ink in $label on both backgrounds", ({ id, theme }) => {
     const { colors } = theme
     const inks = ["text", "text2", "positive", "negative", "total", "link", ...textAccents(id)] as ColorVar[]
