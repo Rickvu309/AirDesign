@@ -3,6 +3,7 @@ import { arrow } from "./arrow.js"
 import { axis } from "./axis.js"
 import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
+import { boundary } from "./boundary.js"
 import { branch } from "./branch.js"
 import { caption } from "./caption.js"
 import { card } from "./card.js"
@@ -13,6 +14,7 @@ import { header } from "./header.js"
 import { headerRow } from "./header-row.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
+import { legend } from "./legend.js"
 import { line } from "./line.js"
 import { listItem } from "./list-item.js"
 import { milestone } from "./milestone.js"
@@ -42,6 +44,7 @@ export const parts: readonly Part[] = [
   axis,
   bar,
   bigNumber,
+  boundary,
   branch,
   caption,
   card,
@@ -51,6 +54,7 @@ export const parts: readonly Part[] = [
   headerRow,
   kicker,
   label,
+  legend,
   line,
   listItem,
   milestone,

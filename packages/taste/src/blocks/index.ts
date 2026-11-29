@@ -16,6 +16,7 @@ import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
 import { variablesOf } from "../variables.js"
+import { architecture } from "./architecture.js"
 import { bar } from "./bar.js"
 import { column } from "./column.js"
 import { comparison } from "./comparison.js"
@@ -34,6 +35,7 @@ import { twoByTwo } from "./two-by-two.js"
 import { waterfall } from "./waterfall.js"
 
 const definitions = [
+  architecture,
   bar,
   column,
   comparison,

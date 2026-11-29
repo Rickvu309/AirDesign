@@ -1,0 +1,103 @@
+import { BlockPropertyError, emphasis, emphases, items, text } from "../block-props.js"
+import type { TemplateNode } from "../block-tree.js"
+import { definePart } from "./definition.js"
+import { textLayer } from "./text-layer.js"
+
+export const legendMarks = ["part", "line", "path", "group"] as const
+type Mark = (typeof legendMarks)[number]
+type Look = {
+  readonly swatch: `{${string}}`
+  readonly line: `{${string}}`
+  readonly path: `{${string}}`
+  readonly group: `{${string}}`
+}
+
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const isMark = (mark: string): mark is Mark => legendMarks.some((each) => each === mark)
+
+function swatchOf(mark: Mark, name: string, look: Look): readonly TemplateNode[] {
+  const box = { x: 0, y: 0, w: look.swatch, h: 0, rotation: 0, flipH: false, flipV: false }
+  const sized = { box, sizing: { w: "fixed", h: "fill" } } as const
+  if (mark === "part")
+    return [{ type: "shape", name, props: { ...sized, fills: [{ kind: "solid", color: { var: "background2" } }] } }]
+  if (mark === "group")
+    return [
+      {
+        type: "shape",
+        name,
+        props: {
+          ...sized,
+          strokes: [{ kind: "solid", color: { var: "text2" } }],
+          stroke: { weight: look.group, align: "inside", dash: "dash" },
+        },
+      },
+    ]
+  return [
+    { type: "frame", name, props: sized },
+    {
+      type: "shape",
+      name: `${name} line`,
+      props: {
+        strokes: [{ kind: "solid", color: { var: mark === "path" ? "accent1" : "text2" } }],
+        stroke: { weight: mark === "path" ? look.path : look.line, align: "center", dash: "solid" },
+        geometry: {
+          kind: "line",
+          start: { node: name as never, site: "l" },
+          end: { node: name as never, site: "r" },
+          route: "straight",
+          arrows: ["none", "triangle"],
+        },
+      },
+    },
+  ]
+}
+
+export const legend = definePart({
+  name: "legend",
+  group: "annotation",
+  tier: "simple",
+  props: {
+    name: text("Key"),
+    entries: items(["mark", "words"], [{ mark: "line", words: "Call or data flow" }], { min: 1, max: 6 }),
+    emphasis,
+  },
+  variants: emphases,
+  settings: {
+    swatch: "{part.legend.swatch}",
+    gap: "{part.legend.gap}",
+    near: "{part.legend.near}",
+    line: "{part.legend.line}",
+    path: "{part.legend.path}",
+    group: "{part.legend.group}",
+  },
+  build: ({ name, entries }, { gap, near, ...look }) => ({
+    type: "frame",
+    name,
+    props: { layout: { mode: "row", gap, padding: flat, align: "center-left", wrap: true } },
+    children: entries.map(({ mark, words }) => {
+      if (!isMark(mark))
+        throw new BlockPropertyError("entries", `legend: mark must be one of ${legendMarks.join(", ")}, not ${mark}`)
+      const said = textLayer({ name: `${name}: ${words}`, text: words, emphasis: "default" }, { style: "caption" })
+      const text = said.props?.text
+      return {
+        type: "frame",
+        name: `${name}: ${words} entry`,
+        props: {
+          sizing: { w: "hug", h: "hug" },
+          layout: { mode: "row", gap: near, padding: flat, align: "center-left" },
+        },
+        children: [
+          ...swatchOf(mark, `${name}: ${words} swatch`, look),
+          {
+            ...said,
+            props: {
+              ...said.props,
+              sizing: { w: "hug", h: "hug" },
+              ...(typeof text === "object" ? { text: { ...text, resize: "widthAndHeight" } } : {}),
+            },
+          },
+        ],
+      }
+    }),
+  }),
+})
