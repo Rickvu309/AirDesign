@@ -110,8 +110,10 @@ export function categoryOf(name: string): VariableCategory | undefined {
 
 type FieldScopes = { readonly [key: string]: VariableScope | FieldScopes }
 
+const bandScope: FieldScopes = { share: "chart", max: "chart" }
+
 const fieldScopes: FieldScopes = {
-  layout: { gap: "gap", padding: "padding" },
+  layout: { gap: "gap", padding: "padding", x: bandScope, y: bandScope },
   text: { padding: "padding", paras: { spaceAfter: "gap" }, spans: { color: "text", size: "fontSize" } },
   box: { x: "position", y: "position", w: "width", h: "height" },
   sizing: { minW: "width", maxW: "width", minH: "height", maxH: "height" },

@@ -14,11 +14,11 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 Options, chosen by what the slide must prove. Copy them from `kit`; each recipe is a script you run.
 
 - Results against target: the `kpi` block from the kit skill, the target beside each actual.
-- A result over periods: `charts/column`. A change in mix under a flat total: `charts/stacked-column`, the breaking period boxed and annotated.
+- A result over periods: the `column` block from the kit skill. A change in mix under a flat total: `charts/stacked-column`, the breaking period boxed and annotated.
 - What moved a number from one period to the next: `charts/waterfall`.
 - Cause and effect: `charts/line`, the treated group in the accent against a matched control in gray, the intervention marked.
 - Causes laid out: `diagrams/issue-tree`, left to right, the path pursued in the accent and the rest in gray. Causes still open, with the analysis that will test each and its owner: `kit/qa-plan-table`.
-- Segments ranked: `charts/bar`. Entities with their metrics: `charts/table`, grouped by segment, the focus rows marked.
+- Segments ranked: the `bar` block from the kit skill. Entities with their metrics: `charts/table`, grouped by segment, the focus rows marked.
 - Takeaways tied to one exhibit: `kit/numbered-callout`. Sections: `kit/section-tracker`. Sources: `kit/source-line`.
 
 ## Pause 1: Setup

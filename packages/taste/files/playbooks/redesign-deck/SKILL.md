@@ -14,9 +14,9 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 Options, chosen by the form each old slide should take. Copy them from `kit`; each recipe is a script you run.
 
 - Titles in one place on every slide: `kit/title-block`.
-- A pie, a donut or nested circles becomes sorted bars: `charts/bar`, or one share bar: the `share-box` block from the kit skill.
+- A pie, a donut or nested circles becomes sorted bars: the `bar` block from the kit skill, or one share bar: the `share-box` block from the kit skill.
 - A gridded or banded table becomes a minimal one: `charts/table`.
-- Periods: `charts/column` or `charts/line`.
+- Periods: the `column` block from the kit skill or `charts/line`.
 - A run of highlight slides over one exhibit becomes one slide: `kit/numbered-callout`.
 - Boxes and arrows drawn by hand become a recipe: `diagrams/process-flow` or `diagrams/architecture`.
 - Sources: `kit/source-line`.

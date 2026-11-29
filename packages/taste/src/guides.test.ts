@@ -41,14 +41,12 @@ describe("guides", () => {
         const [before, after] = body.split("{{blocks}}")
         expect(each.markdown.startsWith(before!)).toBe(true)
         expect(each.markdown.endsWith(after!)).toBe(true)
-        expect(each.markdown).toContain("- `kpi`.")
+        for (const name of ["kpi", "bar", "column"]) expect(each.markdown).toContain(`- \`${name}\`.`)
       } else expect(each.markdown).toBe(body)
     }
   })
 
   it.each([
-    ["bar", "Before you draw a bar chart"],
-    ["column", "Before you draw a column chart"],
     ["line", "Before you draw a line chart"],
     ["table", "Before you draw a table"],
   ])("leads the charts/%s description with when to read it", (name, trigger) => {

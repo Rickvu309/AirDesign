@@ -115,5 +115,11 @@
   "part.rule.faded": "{opacity.200}",
   "part.time-axis.height": "{sizing.marker.small}",
   "part.time-axis.weight": "{sizing.rule}",
-  "part.time-axis.faded": "{opacity.200}"
+  "part.time-axis.faded": "{opacity.200}",
+  "part.bar.faded": "{opacity.200}",
+  "part.label.gap": "{space.250}",
+  "part.reference-line.weight": "{sizing.rule}",
+  "part.reference-line.faded.default": "{opacity.400}",
+  "part.reference-line.faded.muted": "{opacity.200}",
+  "part.value-label.gap": "{space.100}"
 }

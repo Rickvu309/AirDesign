@@ -9,7 +9,7 @@ One or a few series over many periods: a trend, a share over time, our number ag
 
 ## When
 
-- A number over 6 periods or more, in time order. With fewer, draw a `charts/column`.
+- A number over 6 periods or more, in time order. With fewer, place the `column` block from the kit skill.
 - 1 to 3 series. With more, keep ours and the one comparison the title needs, or make two slides.
 - A claim that a change caused a lift: draw the test group and a matched control that did not get the change, and mark the date the change started. Without a control, the title says the number rose, not that the change raised it.
 

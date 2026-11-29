@@ -106,6 +106,18 @@ describe("variables", () => {
     expect(misbinding("part.ribbon.thickness", ["fills", "0", "color"])?.scope).toBe("fill")
   })
 
+  it("lets a plot's band share and thickest mark take chart variables, and nothing else", () => {
+    for (const axis of ["x", "y"]) {
+      expect(misbinding("chart.barShare", ["layout", axis, "share"])).toBeUndefined()
+      expect(misbinding("chart.barMax", ["layout", axis, "max"])).toBeUndefined()
+      expect(misbinding("space.100", ["layout", axis, "max"])).toEqual({
+        scopes: ["gap", "padding", "position"],
+        scope: "chart",
+      })
+    }
+    expect(misbinding("chart.barShare", ["opacity"])).toEqual({ scopes: ["chart"], scope: "opacity" })
+  })
+
   it("gives every category at least one scope", () => {
     expect(variableCategories.filter((category) => category.scopes.length === 0)).toEqual([])
   })

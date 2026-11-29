@@ -1,0 +1,87 @@
+import { choice, type Emphasis, focusIn, type Row } from "../block-props.js"
+import type { LayoutFrame } from "../block-tree.js"
+import type { Kit } from "../parts/definition.js"
+
+export const order = (fallback: "ranked" | "given") => choice(["ranked", "given"], fallback)
+export const titleMeaning = "what the reader should see, in bold"
+export const subtitleMeaning = "the reporting unit, measure, scope, period and unit, muted under the title"
+export const focusMeaning = 'the row the title is about, or "" to paint every row in the accent'
+export const suffixMeaning = "text after every value, such as %"
+
+const isOther = ([name]: Row) => Number(name === "Other")
+const isMissing = ([, value]: Row) => Number(value === null)
+
+export function ordered(rows: readonly Row[], order: "ranked" | "given"): readonly Row[] {
+  if (order === "given") return rows
+  return rows.toSorted((a, b) => isOther(a) - isOther(b) || isMissing(a) - isMissing(b) || (b[1] ?? 0) - (a[1] ?? 0))
+}
+
+export function valueScale(rows: readonly Row[]) {
+  const values = rows.flatMap(([, value]) => (value === null ? [] : [value]))
+  const min = Math.min(0, ...values)
+  const max = Math.max(0, ...values)
+  return { kind: "linear", min, max: max > min ? max : min + 1 } as const
+}
+
+const minus = "−"
+const places = (value: number) => String(Math.abs(value)).split(".")[1]?.length ?? 0
+
+export function printed(rows: readonly Row[], suffix: string): readonly string[] {
+  const digits = Math.max(0, ...rows.map(([, value]) => (value === null ? 0 : places(value))))
+  return rows.map(([, value]) =>
+    value === null ? "No data" : `${value < 0 ? minus : ""}${Math.abs(value).toFixed(digits)}${suffix}`,
+  )
+}
+
+export function lit(block: string, rows: readonly Row[], focus: string) {
+  focusIn(
+    block,
+    focus,
+    rows.map(([name]) => name),
+  )
+  return {
+    mark: (name: string): Emphasis => (focus === "" ? "default" : name === focus ? "emphasised" : "muted"),
+    value: ([name, value]: Row): Emphasis => (name === focus ? "emphasised" : value === null ? "muted" : "default"),
+  }
+}
+
+export function chartFrame(
+  name: string,
+  width: `{${string}}`,
+  header: { readonly title: string; readonly subtitle: string },
+  plot: LayoutFrame,
+  kit: Kit,
+): LayoutFrame {
+  return {
+    type: "frame",
+    name,
+    props: {
+      box: {
+        x: "{layout.margin.side}",
+        y: "{layout.region.body.y}",
+        w: width,
+        h: "{layout.region.body.h}",
+        rotation: 0,
+        flipH: false,
+        flipV: false,
+      },
+      sizing: { w: "fixed", h: "fixed" },
+      layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+    },
+    children: [
+      {
+        type: "frame",
+        name: "Header",
+        props: {
+          sizing: { w: "fill", h: "hug" },
+          layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+        },
+        children: [
+          ...(header.title === "" ? [] : [kit.part("header", { name: "Title", text: header.title, size: "small" })]),
+          ...(header.subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: header.subtitle })]),
+        ],
+      },
+      plot,
+    ],
+  }
+}

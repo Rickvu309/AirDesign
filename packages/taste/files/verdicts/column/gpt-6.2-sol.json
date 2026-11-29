@@ -1,0 +1,768 @@
+{
+  "block": "column",
+  "definition": "sha256:5a3c9861437b86900ca81fc4c1e5ce57750f8200395e2bf83a79384a32d53b3f",
+  "checklist": "sha256:ecda858560370a332029f90db4065830c88c5625e79f021fa7b63b00e232c4bf",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "The categories are eight quarters spanning Q1 25 through Q4 26."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "The columns follow the natural chronological order from Q1 25 to Q4 26."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "There is one group revenue value and one column per quarter."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a single quarterly revenue series."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Adjacent columns are about 90 pixels apart and about 120 pixels wide."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight consecutive quarters from Q1 25 to Q4 26 have a column."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The blue accent singles out Q4 26, the quarter tied to $59M in the headline."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The headline describes quarter-by-quarter growth to $59M and makes no target or average comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The chart uses vertical columns throughout."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All eight positive value labels sit above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The columns label quarterly totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a column chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All eight plotted values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales revenue to $M and all eight values use two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 14.42:1 against the white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter is centered under its column and its value is centered above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The last column is labeled Q4 26, just as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The quarter names and the numbers above the columns read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category is a short quarter label such as Q1 25."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The quarter labels sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The quarter labels are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis uses the same Q4 26 notation as the headline and the subtitle calls the periods quarters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 6.37:1 against the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the plot reads “Revenue rose every quarter to $59M in Q4 26.”"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every successive column rises, ending at 59 in Q4 26 as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Revenue rose every quarter to $59M in Q4 26” has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the finding that revenue rose every quarter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group revenue by quarter in $M from Q1 25 through Q4 26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows quarterly revenue columns, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue in $M from Q1 25 through Q4 26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the headline measures 14.42:1 and the subtitle measures 6.37:1."
+      }
+    },
+    "consulting": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "The categories are eight quarters spanning Q1 25 through Q4 26."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "The columns follow the natural chronological order from Q1 25 to Q4 26."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "There is one group revenue value and one column per quarter."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a single quarterly revenue series."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Adjacent columns are about 90 pixels apart and about 120 pixels wide."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight consecutive quarters from Q1 25 to Q4 26 have a column."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The vivid blue accent singles out Q4 26, the quarter tied to $59M in the headline."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The headline describes quarter-by-quarter growth to $59M and makes no target or average comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The chart uses vertical columns throughout."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All eight positive value labels sit above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The columns label quarterly totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a column chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All eight plotted values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales revenue to $M and all eight values use two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 17.37:1 against the white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter is centered under its column and its value is centered above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The last column is labeled Q4 26, just as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The quarter names and the numbers above the columns read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category is a short quarter label such as Q1 25."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The quarter labels sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The quarter labels are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis uses the same Q4 26 notation as the headline and the subtitle calls the periods quarters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 5.83:1 against the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the plot reads “Revenue rose every quarter to $59M in Q4 26.”"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every successive column rises, ending at 59 in Q4 26 as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Revenue rose every quarter to $59M in Q4 26” has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the finding that revenue rose every quarter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group revenue by quarter in $M from Q1 25 through Q4 26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows quarterly revenue columns, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue in $M from Q1 25 through Q4 26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the headline measures 17.37:1 and the subtitle measures 5.83:1."
+      }
+    },
+    "editorial": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "The categories are eight quarters spanning Q1 25 through Q4 26."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "The columns follow the natural chronological order from Q1 25 to Q4 26."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "There is one group revenue value and one column per quarter."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a single quarterly revenue series."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Adjacent columns are about 90 pixels apart and about 120 pixels wide."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight consecutive quarters from Q1 25 to Q4 26 have a column."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The rust accent singles out Q4 26, the quarter tied to $59M in the headline."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The headline describes quarter-by-quarter growth to $59M and makes no target or average comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The chart uses vertical columns throughout."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All eight positive value labels sit above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The columns label quarterly totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a column chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All eight plotted values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales revenue to $M and all eight values use two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 15.44:1 against the warm off-white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter is centered under its column and its value is centered above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The last column is labeled Q4 26, just as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The quarter names and the numbers above the columns read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category is a short quarter label such as Q1 25."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The quarter labels sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The quarter labels are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis uses the same Q4 26 notation as the headline and the subtitle calls the periods quarters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 5.98:1 against the warm off-white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the plot reads “Revenue rose every quarter to $59M in Q4 26.”"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every successive column rises, ending at 59 in Q4 26 as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Revenue rose every quarter to $59M in Q4 26” has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the finding that revenue rose every quarter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group revenue by quarter in $M from Q1 25 through Q4 26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows quarterly revenue columns, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue in $M from Q1 25 through Q4 26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the warm off-white background, the headline measures 15.44:1 and the subtitle measures 5.98:1."
+      }
+    },
+    "midnight": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "The categories are eight quarters spanning Q1 25 through Q4 26."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "The columns follow the natural chronological order from Q1 25 to Q4 26."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "There is one group revenue value and one column per quarter."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a single quarterly revenue series."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Adjacent columns are about 90 pixels apart and about 120 pixels wide."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight consecutive quarters from Q1 25 to Q4 26 have a column."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The light blue accent singles out Q4 26, the quarter tied to $59M in the headline."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The headline describes quarter-by-quarter growth to $59M and makes no target or average comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The chart uses vertical columns throughout."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All eight positive value labels sit above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The columns label quarterly totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a column chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All eight plotted values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales revenue to $M and all eight values use two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 16.71:1 against the dark navy background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter is centered under its column and its value is centered above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The last column is labeled Q4 26, just as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The quarter names and the numbers above the columns read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category is a short quarter label such as Q1 25."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The quarter labels sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The quarter labels are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis uses the same Q4 26 notation as the headline and the subtitle calls the periods quarters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 7.35:1 against the dark navy background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the plot reads “Revenue rose every quarter to $59M in Q4 26.”"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every successive column rises, ending at 59 in Q4 26 as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Revenue rose every quarter to $59M in Q4 26” has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the finding that revenue rose every quarter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group revenue by quarter in $M from Q1 25 through Q4 26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows quarterly revenue columns, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue in $M from Q1 25 through Q4 26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the dark navy background, the headline measures 16.71:1 and the subtitle measures 7.35:1."
+      }
+    },
+    "neutral": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "The categories are eight quarters spanning Q1 25 through Q4 26."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "The columns follow the natural chronological order from Q1 25 to Q4 26."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "There is one group revenue value and one column per quarter."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a single quarterly revenue series."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Adjacent columns are about 90 pixels apart and about 120 pixels wide."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight consecutive quarters from Q1 25 to Q4 26 have a column."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The blue accent singles out Q4 26, the quarter tied to $59M in the headline."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The headline describes quarter-by-quarter growth to $59M and makes no target or average comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The chart uses vertical columns throughout."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All eight positive value labels sit above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The columns label quarterly totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a column chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All eight plotted values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales revenue to $M and all eight values use two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 17.63:1 against the white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter is centered under its column and its value is centered above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The last column is labeled Q4 26, just as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The quarter names and the numbers above the columns read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category is a short quarter label such as Q1 25."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The quarter labels sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The quarter labels are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis uses the same Q4 26 notation as the headline and the subtitle calls the periods quarters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 5.96:1 against the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the plot reads “Revenue rose every quarter to $59M in Q4 26.”"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every successive column rises, ending at 59 in Q4 26 as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Revenue rose every quarter to $59M in Q4 26” has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the finding that revenue rose every quarter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group revenue by quarter in $M from Q1 25 through Q4 26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows quarterly revenue columns, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue in $M from Q1 25 through Q4 26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the headline measures 17.63:1 and the subtitle measures 5.96:1."
+      }
+    },
+    "technical": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "The categories are eight quarters spanning Q1 25 through Q4 26."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "The columns follow the natural chronological order from Q1 25 to Q4 26."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "There is one group revenue value and one column per quarter."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a single quarterly revenue series."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Adjacent columns are about 90 pixels apart and about 120 pixels wide."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight consecutive quarters from Q1 25 to Q4 26 have a column."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "The deep blue accent singles out Q4 26, the quarter tied to $59M in the headline."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The headline describes quarter-by-quarter growth to $59M and makes no target or average comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The chart uses vertical columns throughout."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All eight positive value labels sit above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The columns label quarterly totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a column chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All eight plotted values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales revenue to $M and all eight values use two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 15.91:1 against the pale blue-gray background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter is centered under its column and its value is centered above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The last column is labeled Q4 26, just as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The quarter names and the numbers above the columns read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category is a short quarter label such as Q1 25."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The quarter labels sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The quarter labels are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis uses the same Q4 26 notation as the headline and the subtitle calls the periods quarters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 7.22:1 against the pale blue-gray background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the plot reads “Revenue rose every quarter to $59M in Q4 26.”"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Every successive column rises, ending at 59 in Q4 26 as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Revenue rose every quarter to $59M in Q4 26” has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the finding that revenue rose every quarter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group revenue by quarter in $M from Q1 25 through Q4 26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows quarterly revenue columns, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue in $M from Q1 25 through Q4 26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the pale blue-gray background, the headline measures 15.91:1 and the subtitle measures 7.22:1."
+      }
+    }
+  }
+}

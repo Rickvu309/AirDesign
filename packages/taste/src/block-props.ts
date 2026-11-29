@@ -6,6 +6,7 @@ type Property<T extends Value> = {
   readonly type: string
   readonly default: T
   readonly accepts: (value: unknown) => value is T
+  readonly options?: readonly T[]
 }
 
 export type Schema = Readonly<Record<string, Property<Value>>>
@@ -20,9 +21,9 @@ export class BlockPropertyError extends Error {
   }
 }
 
-export function text(fallback: string): Property<string> {
+export function text(fallback: string, meaning = "text"): Property<string> {
   return {
-    type: "text",
+    type: meaning,
     default: fallback,
     accepts: (value): value is string =>
       typeof value === "string" &&
@@ -37,6 +38,28 @@ export function choice<const T extends string>(options: readonly T[], fallback: 
     type: options.join(", "),
     default: fallback,
     accepts: (value): value is T => typeof value === "string" && names.has(value),
+    options,
+  }
+}
+
+export type Row = readonly [name: string, value: number | null]
+
+export function rows(fallback: readonly Row[]): Property<readonly Row[]> {
+  const name = text("")
+  const isRow = (value: unknown): value is Row =>
+    Array.isArray(value) &&
+    value.length === 2 &&
+    name.accepts(value[0]) &&
+    value[0].trim() !== "" &&
+    (value[1] === null || (typeof value[1] === "number" && Number.isFinite(value[1])))
+  return {
+    type: "a list of [name, value] rows with different names, value a number or null when there is no data",
+    default: fallback,
+    accepts: (value): value is readonly Row[] =>
+      Array.isArray(value) &&
+      value.length > 0 &&
+      value.every(isRow) &&
+      new Set(value.map(([each]) => each)).size === value.length,
   }
 }
 

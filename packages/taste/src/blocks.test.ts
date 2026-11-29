@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest"
 
-import { emphases } from "./block-props.js"
 import { checkLayout, type TemplateNode } from "./block-tree.js"
 import { block, blocks, formats, style, styles, variablesOf } from "./index.js"
 import { kitFor, parts } from "./parts/index.js"
@@ -8,7 +7,6 @@ import { kitFor, parts } from "./parts/index.js"
 import core from "../files/variables/core.json" with { type: "json" }
 
 const wide = formats[0]!.size
-
 describe("blocks and parts", () => {
   it("builds every block using only parts and layout frames, with unique sibling names", () => {
     for (const { name, props, variants } of blocks())
@@ -70,6 +68,13 @@ describe("container parts", () => {
     expect(() => checkLayout(held)).not.toThrow()
   })
 
+  it("places a simple part in its parent's layout beside the anchor the part sets for itself", () => {
+    const value = kit.part("value-label", { text: "412" }, { plot: { x: 412, y: 0 } })
+    expect(value.props).toMatchObject({ plot: { x: 412, y: 0, align: "center-left" } })
+    const moved = kit.part("value-label", {}, { plot: { x: 0, align: "top-left" } })
+    expect(moved.props).toMatchObject({ plot: { x: 0, align: "top-left" } })
+  })
+
   it("refuses content in a part that holds none, and drawing in the content it holds", () => {
     expect(() => kit.part("caption", {}, { children: [label] })).toThrow("sample: caption holds no content")
     expect(() => kit.part("rule", {}, { fills: [], children: [] } as never)).toThrow("rule: draw fills with a part")
@@ -89,9 +94,11 @@ describe("part settings", () => {
     ...(node.children ?? []).flatMap(namedBy),
   ]
   const kit = kitFor({ name: "sample" })
-  const named = parts.map(({ name }) => ({
+  const choices = (props: (typeof parts)[number]["props"]) =>
+    Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
+  const named = parts.map(({ name, props }) => ({
     part: name,
-    names: [...new Set(emphases.flatMap((emphasis) => namedBy(kit.part(name, { emphasis }))))],
+    names: [...new Set([{}, ...choices(props)].flatMap((choice) => namedBy(kit.part(name, choice))))],
   }))
 
   it("draws each part with only its own settings, so a style can tune every one of them", () => {

@@ -1,0 +1,768 @@
+{
+  "block": "column",
+  "definition": "sha256:5a3c9861437b86900ca81fc4c1e5ce57750f8200395e2bf83a79384a32d53b3f",
+  "checklist": "sha256:ecda858560370a332029f90db4065830c88c5625e79f021fa7b63b00e232c4bf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Eight columns are quarters, Q1 25 to Q4 26, in time order."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "Columns are time periods in chronological order, so a natural order applies."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One series of group revenue, one column per quarter, with no second series."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "Only one series is shown and there are no grouped columns."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Columns are about 120 px wide with gaps of about 90 px, so gaps are narrower than columns."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight quarters are present; no period is missing, dropped or drawn as zero."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "Only Q4 26 is strong blue with bold 59, matching the title's '$59M in Q4 26'."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The message is a rise every quarter, not a comparison to a target or average, so no reference line is needed."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Chart uses vertical columns, not horizontal bars, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All values (38 to 59) are positive and sit just above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two-digit integers in $M, within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark slate text on white background, clearly above 4.5:1; the 59 is bold."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter label (Q1 25 to Q4 26) is centred directly under its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis labels use the same Q1 25 to Q4 26 quarter terms as the subtitle and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Quarter labels and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short ('Q1 25'), so nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Columns are vertical, with no labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Quarter labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'Q1 25' style labels reuse the quarter terms in the subtitle and title; no new abbreviation is introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis labels are a mid-to-dark grey on white background, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says revenue rose every quarter to $59M, and the columns climb 38 to 59 with no dip."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the subject and finding, 'Revenue rose every quarter', then the endpoint."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives measure, period and unit; no geography applies to group revenue."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (Q1 25-Q4 26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is dark slate text and the slate-grey subtitle is large text on white background, both above the AA threshold."
+      }
+    },
+    "consulting": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Eight columns are quarters, Q1 25 to Q4 26, in time order."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "Columns are time periods in chronological order, so a natural order applies."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One series of group revenue, one column per quarter, with no second series."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "Only one series is shown and there are no grouped columns."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Columns are about 120 px wide with gaps of about 90 px, so gaps are narrower than columns."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight quarters are present; no period is missing, dropped or drawn as zero."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "Only Q4 26 is bright blue with bold 59, matching the title's '$59M in Q4 26'."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The message is a rise every quarter, not a comparison to a target or average, so no reference line is needed."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Chart uses vertical columns, not horizontal bars, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All values (38 to 59) are positive and sit just above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two-digit integers in $M, within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black navy text on white background, clearly above 4.5:1; the 59 is bold."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter label (Q1 25 to Q4 26) is centred directly under its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis labels use the same Q1 25 to Q4 26 quarter terms as the subtitle and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Quarter labels and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short ('Q1 25'), so nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Columns are vertical, with no labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Quarter labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'Q1 25' style labels reuse the quarter terms in the subtitle and title; no new abbreviation is introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis labels are a mid-to-dark grey on white background, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says revenue rose every quarter to $59M, and the columns climb 38 to 59 with no dip."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the subject and finding, 'Revenue rose every quarter', then the endpoint."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives measure, period and unit; no geography applies to group revenue."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (Q1 25-Q4 26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black navy text and the mid-grey subtitle is large text on white background, both above the AA threshold."
+      }
+    },
+    "editorial": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Eight columns are quarters, Q1 25 to Q4 26, in time order."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "Columns are time periods in chronological order, so a natural order applies."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One series of group revenue, one column per quarter, with no second series."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "Only one series is shown and there are no grouped columns."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Columns are about 120 px wide with gaps of about 90 px, so gaps are narrower than columns."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight quarters are present; no period is missing, dropped or drawn as zero."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "Only Q4 26 is rust-orange with bold 59, matching the title's '$59M in Q4 26'."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The message is a rise every quarter, not a comparison to a target or average, so no reference line is needed."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Chart uses vertical columns, not horizontal bars, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All values (38 to 59) are positive and sit just above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two-digit integers in $M, within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black text on cream background, clearly above 4.5:1; the 59 is bold."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter label (Q1 25 to Q4 26) is centred directly under its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis labels use the same Q1 25 to Q4 26 quarter terms as the subtitle and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Quarter labels and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short ('Q1 25'), so nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Columns are vertical, with no labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Quarter labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'Q1 25' style labels reuse the quarter terms in the subtitle and title; no new abbreviation is introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis labels are a mid-to-dark grey on cream background, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says revenue rose every quarter to $59M, and the columns climb 38 to 59 with no dip."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the subject and finding, 'Revenue rose every quarter', then the endpoint."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives measure, period and unit; no geography applies to group revenue."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (Q1 25-Q4 26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black text and the warm-grey subtitle is large text on cream background, both above the AA threshold."
+      }
+    },
+    "midnight": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Eight columns are quarters, Q1 25 to Q4 26, in time order."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "Columns are time periods in chronological order, so a natural order applies."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One series of group revenue, one column per quarter, with no second series."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "Only one series is shown and there are no grouped columns."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Columns are about 120 px wide with gaps of about 90 px, so gaps are narrower than columns."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight quarters are present; no period is missing, dropped or drawn as zero."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "Only Q4 26 is light blue with bold 59, matching the title's '$59M in Q4 26'."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The message is a rise every quarter, not a comparison to a target or average, so no reference line is needed."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Chart uses vertical columns, not horizontal bars, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All values (38 to 59) are positive and sit just above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two-digit integers in $M, within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are white text on dark navy background, clearly above 4.5:1; the 59 is bold."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter label (Q1 25 to Q4 26) is centred directly under its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis labels use the same Q1 25 to Q4 26 quarter terms as the subtitle and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Quarter labels and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short ('Q1 25'), so nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Columns are vertical, with no labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Quarter labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'Q1 25' style labels reuse the quarter terms in the subtitle and title; no new abbreviation is introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis labels are light grey-blue on dark navy, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says revenue rose every quarter to $59M, and the columns climb 38 to 59 with no dip."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the subject and finding, 'Revenue rose every quarter', then the endpoint."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives measure, period and unit; no geography applies to group revenue."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (Q1 25-Q4 26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is white text and the light grey-blue subtitle is large text on dark navy background, both above the AA threshold."
+      }
+    },
+    "neutral": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Eight columns are quarters, Q1 25 to Q4 26, in time order."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "Columns are time periods in chronological order, so a natural order applies."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One series of group revenue, one column per quarter, with no second series."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "Only one series is shown and there are no grouped columns."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Columns are about 120 px wide with gaps of about 90 px, so gaps are narrower than columns."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight quarters are present; no period is missing, dropped or drawn as zero."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "Only Q4 26 is royal blue with bold 59, matching the title's '$59M in Q4 26'."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The message is a rise every quarter, not a comparison to a target or average, so no reference line is needed."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Chart uses vertical columns, not horizontal bars, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All values (38 to 59) are positive and sit just above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two-digit integers in $M, within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black text on white background, clearly above 4.5:1; the 59 is bold."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter label (Q1 25 to Q4 26) is centred directly under its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis labels use the same Q1 25 to Q4 26 quarter terms as the subtitle and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Quarter labels and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short ('Q1 25'), so nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Columns are vertical, with no labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Quarter labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'Q1 25' style labels reuse the quarter terms in the subtitle and title; no new abbreviation is introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis labels are a mid-to-dark grey on white background, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says revenue rose every quarter to $59M, and the columns climb 38 to 59 with no dip."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the subject and finding, 'Revenue rose every quarter', then the endpoint."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives measure, period and unit; no geography applies to group revenue."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (Q1 25-Q4 26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black text and the mid-grey subtitle is large text on white background, both above the AA threshold."
+      }
+    },
+    "technical": {
+      "column-time-or-few": {
+        "answer": "yes",
+        "evidence": "Eight columns are quarters, Q1 25 to Q4 26, in time order."
+      },
+      "column-ranked": {
+        "answer": "yes",
+        "evidence": "Columns are time periods in chronological order, so a natural order applies."
+      },
+      "column-series": {
+        "answer": "yes",
+        "evidence": "One series of group revenue, one column per quarter, with no second series."
+      },
+      "column-grouped-time": {
+        "answer": "yes",
+        "evidence": "Only one series is shown and there are no grouped columns."
+      },
+      "column-gap": {
+        "answer": "yes",
+        "evidence": "Columns are about 120 px wide with gaps of about 90 px, so gaps are narrower than columns."
+      },
+      "column-missing": {
+        "answer": "yes",
+        "evidence": "All eight quarters are present; no period is missing, dropped or drawn as zero."
+      },
+      "column-focus": {
+        "answer": "yes",
+        "evidence": "Only Q4 26 is deep navy-blue with bold 59, matching the title's '$59M in Q4 26'."
+      },
+      "column-context": {
+        "answer": "yes",
+        "evidence": "The message is a rise every quarter, not a comparison to a target or average, so no reference line is needed."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Chart uses vertical columns, not horizontal bars, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All values (38 to 59) are positive and sit just above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two-digit integers in $M, within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark navy text on pale blue-white background, clearly above 4.5:1; the 59 is bold."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each quarter label (Q1 25 to Q4 26) is centred directly under its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis labels use the same Q1 25 to Q4 26 quarter terms as the subtitle and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Quarter labels and value labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short ('Q1 25'), so nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Columns are vertical, with no labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Quarter labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'Q1 25' style labels reuse the quarter terms in the subtitle and title; no new abbreviation is introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis labels are a mid-to-dark grey on pale blue-white background, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Revenue rose every quarter to $59M in Q4 26' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says revenue rose every quarter to $59M, and the columns climb 38 to 59 with no dip."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the subject and finding, 'Revenue rose every quarter', then the endpoint."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by quarter, Q1 25-Q4 26, $M' gives measure, period and unit; no geography applies to group revenue."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (Q1 25-Q4 26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is dark navy text and the slate subtitle is large text on pale blue-white background, both above the AA threshold."
+      }
+    }
+  }
+}

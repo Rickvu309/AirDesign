@@ -1,0 +1,768 @@
+{
+  "block": "bar",
+  "definition": "sha256:db86629e0beb87491816b9fcd3d2e678c083b746eecc21b3a8dcb88069e463f1",
+  "checklist": "sha256:a6bb71bc99015b529e89b583e2b4982b82a21ca2336ea966cbb3d76805e68f43",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The blue accent singles out Germany, the revenue leader named in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each market has one bar, so there are no clusters to arrange."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The chart has one bar per row and no grouped bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each market has one solid revenue bar with no segments."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The marks are individual bars with no stacked components."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Germany is spelled the same in the row label and the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The market names and the bar-end numbers all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is the longest category name and fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The market names share a right edge just to the left of the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The market names are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The market names are written out in full, including United Kingdom."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 14.42:1 against the white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All six positive numbers sit just to the right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart uses horizontal bars throughout."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The marks show market revenue totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a horizontal bar chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All six displayed values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 14.42:1 against the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Germany brings in the most revenue” has six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the headline measures 14.42:1 and the subtitle measures 6.37:1."
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The vivid blue accent singles out Germany, the revenue leader named in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each market has one bar, so there are no clusters to arrange."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The chart has one bar per row and no grouped bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each market has one solid revenue bar with no segments."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The marks are individual bars with no stacked components."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Germany is spelled the same in the row label and the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The market names and the bar-end numbers all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is the longest category name and fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The market names share a right edge just to the left of the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The market names are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The market names are written out in full, including United Kingdom."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 17.37:1 against the white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All six positive numbers sit just to the right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart uses horizontal bars throughout."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The marks show market revenue totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a horizontal bar chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All six displayed values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 17.37:1 against the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Germany brings in the most revenue” has six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the headline measures 17.37:1 and the subtitle measures 5.83:1."
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The rust accent singles out Germany, the revenue leader named in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each market has one bar, so there are no clusters to arrange."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The chart has one bar per row and no grouped bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each market has one solid revenue bar with no segments."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The marks are individual bars with no stacked components."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Germany is spelled the same in the row label and the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The market names and the bar-end numbers all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is the longest category name and fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The market names share a right edge just to the left of the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The market names are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The market names are written out in full, including United Kingdom."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 15.44:1 against the warm off-white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All six positive numbers sit just to the right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart uses horizontal bars throughout."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The marks show market revenue totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a horizontal bar chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All six displayed values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 15.44:1 against the warm off-white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Germany brings in the most revenue” has six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the warm off-white background, the headline measures 15.44:1 and the subtitle measures 5.98:1."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The light blue accent singles out Germany, the revenue leader named in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each market has one bar, so there are no clusters to arrange."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The chart has one bar per row and no grouped bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each market has one solid revenue bar with no segments."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The marks are individual bars with no stacked components."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Germany is spelled the same in the row label and the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The market names and the bar-end numbers all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is the longest category name and fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The market names share a right edge just to the left of the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The market names are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The market names are written out in full, including United Kingdom."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 16.71:1 against the dark navy background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All six positive numbers sit just to the right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart uses horizontal bars throughout."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The marks show market revenue totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a horizontal bar chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All six displayed values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 16.71:1 against the dark navy background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Germany brings in the most revenue” has six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the dark navy background, the headline measures 16.71:1 and the subtitle measures 7.35:1."
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The blue accent singles out Germany, the revenue leader named in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each market has one bar, so there are no clusters to arrange."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The chart has one bar per row and no grouped bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each market has one solid revenue bar with no segments."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The marks are individual bars with no stacked components."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Germany is spelled the same in the row label and the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The market names and the bar-end numbers all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is the longest category name and fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The market names share a right edge just to the left of the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The market names are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The market names are written out in full, including United Kingdom."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 17.63:1 against the white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All six positive numbers sit just to the right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart uses horizontal bars throughout."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The marks show market revenue totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a horizontal bar chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All six displayed values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 17.63:1 against the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Germany brings in the most revenue” has six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the white background, the headline measures 17.63:1 and the subtitle measures 5.96:1."
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The deep blue accent singles out Germany, the revenue leader named in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Each market has one bar, so there are no clusters to arrange."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The chart has one bar per row and no grouped bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each market has one solid revenue bar with no segments."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The marks are individual bars with no stacked components."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Germany is spelled the same in the row label and the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The market names and the bar-end numbers all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is the longest category name and fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The market names share a right edge just to the left of the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The market names are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The market names are written out in full, including United Kingdom."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled category text measures 15.91:1 against the pale blue-gray background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All six positive numbers sit just to the right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart uses horizontal bars throughout."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The marks show market revenue totals, with no variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit is a horizontal bar chart with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All six displayed values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled regular and bold values each measure 15.91:1 against the pale blue-gray background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline “Germany brings in the most revenue” has six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the pale blue-gray background, the headline measures 15.91:1 and the subtitle measures 7.22:1."
+      }
+    }
+  }
+}

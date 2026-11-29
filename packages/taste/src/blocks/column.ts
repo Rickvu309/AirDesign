@@ -1,0 +1,97 @@
+import { rows, text } from "../block-props.js"
+import {
+  chartFrame,
+  focusMeaning,
+  lit,
+  order,
+  ordered,
+  printed,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+  valueScale,
+} from "./chart.js"
+import { defineBlock } from "./definition.js"
+
+const half = 1 / 2
+
+export const column = defineBlock({
+  name: "column",
+  need: "Show one number over periods in time order, with the period the title is about in the accent.",
+  layout: "plot",
+  props: {
+    title: text("Revenue rose every quarter to $59M in Q4 26", titleMeaning),
+    subtitle: text("Group revenue by quarter, Q1 25–Q4 26, $M", subtitleMeaning),
+    rows: rows([
+      ["Q1 25", 38],
+      ["Q2 25", 41],
+      ["Q3 25", 43],
+      ["Q4 25", 46],
+      ["Q1 26", 48],
+      ["Q2 26", 52],
+      ["Q3 26", 55],
+      ["Q4 26", 59],
+    ]),
+    focus: text("Q4 26", focusMeaning),
+    order: order("given"),
+    suffix: text("", suffixMeaning),
+  },
+  variants: [],
+  build: ({ title, subtitle, rows: given, focus, order, suffix }, kit) => {
+    const emphasis = lit("column", given, focus)
+    const shown = ordered(given, order)
+    const values = printed(shown, suffix)
+    return chartFrame(
+      "Column chart",
+      "{layout.region.body.w}",
+      { title, subtitle },
+      {
+        type: "frame",
+        name: "Plot",
+        props: {
+          sizing: { w: "fill", h: "fill" },
+          layout: {
+            mode: "plot",
+            x: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.columnMax}" },
+            y: valueScale(shown),
+            padding: { t: 0, r: 0, b: 0, l: 0 },
+          },
+        },
+        children: [
+          ...shown.flatMap((row, i) => {
+            const [name, value] = row
+            const at = i + 1
+            const down = value !== null && value < 0
+            return [
+              ...(value === null || value === 0
+                ? []
+                : [
+                    kit.part(
+                      "bar",
+                      { name: `Column ${at}`, emphasis: emphasis.mark(name), orientation: "vertical" },
+                      { plot: { x: i, y: [0, value] } },
+                    ),
+                  ]),
+              kit.part(
+                "value-label",
+                { name: `Value ${at}`, text: values[i], emphasis: emphasis.value(row), side: down ? "below" : "above" },
+                { plot: { x: i, y: value ?? 0 } },
+              ),
+              kit.part(
+                "label",
+                { name: `Name ${at}`, text: name, emphasis: "muted", size: "caption", side: down ? "above" : "below" },
+                { plot: { x: [i - half, i + half], y: 0 } },
+              ),
+            ]
+          }),
+          kit.part(
+            "reference-line",
+            { name: "Zero line", orientation: "horizontal" },
+            { plot: { y: 0, align: "top-center" } },
+          ),
+        ],
+      },
+      kit,
+    )
+  },
+})

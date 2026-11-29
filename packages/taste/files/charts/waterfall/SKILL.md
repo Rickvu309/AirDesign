@@ -10,7 +10,7 @@ A bridge from a starting total to an ending total through the steps that moved i
 ## When
 
 - One total that changed, and 3 to 10 named drivers that explain the change.
-- Each driver is one signed number in the total's unit. Values that are not parts of one change go on a `charts/bar`.
+- Each driver is one signed number in the total's unit. Values that are not parts of one change go on the `bar` block from the kit skill.
 
 ## The rules
 

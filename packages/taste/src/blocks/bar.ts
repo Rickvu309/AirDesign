@@ -1,0 +1,93 @@
+import { rows, text } from "../block-props.js"
+import {
+  chartFrame,
+  focusMeaning,
+  lit,
+  order,
+  ordered,
+  printed,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+  valueScale,
+} from "./chart.js"
+import { defineBlock } from "./definition.js"
+
+export const bar = defineBlock({
+  name: "bar",
+  need: "Rank items that are not time by one number, with the item the title is about in the accent.",
+  layout: "plot",
+  props: {
+    title: text("Germany brings in the most revenue", titleMeaning),
+    subtitle: text("Group revenue by market, Europe, FY26, $M", subtitleMeaning),
+    rows: rows([
+      ["France", 268],
+      ["Germany", 412],
+      ["Spain", 164],
+      ["United Kingdom", 231],
+      ["Italy", 120],
+      ["Other", 96],
+    ]),
+    focus: text("Germany", focusMeaning),
+    order: order("ranked"),
+    suffix: text("", suffixMeaning),
+  },
+  variants: [],
+  build: ({ title, subtitle, rows: given, focus, order, suffix }, kit) => {
+    const emphasis = lit("bar", given, focus)
+    const shown = ordered(given, order)
+    const values = printed(shown, suffix)
+    return chartFrame(
+      "Bar chart",
+      "{layout.region.bar.w}",
+      { title, subtitle },
+      {
+        type: "frame",
+        name: "Plot",
+        props: {
+          sizing: { w: "fill", h: "fill" },
+          layout: {
+            mode: "plot",
+            x: valueScale(shown),
+            y: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.barMax}" },
+            padding: { t: 0, r: 0, b: 0, l: 0 },
+          },
+        },
+        children: [
+          ...shown.flatMap((row, i) => {
+            const [name, value] = row
+            const at = i + 1
+            const left = value !== null && value < 0
+            return [
+              kit.part(
+                "label",
+                { name: `Name ${at}`, text: name, size: "caption", side: left ? "right" : "left" },
+                { plot: { x: 0, y: i }, sizing: { w: "hug", h: "hug", maxW: "{layout.region.barNames.w}" } },
+              ),
+              ...(value === null || value === 0
+                ? []
+                : [
+                    kit.part(
+                      "bar",
+                      { name: `Bar ${at}`, emphasis: emphasis.mark(name), orientation: "horizontal" },
+                      { plot: { x: [0, value], y: i } },
+                    ),
+                  ]),
+              kit.part(
+                "value-label",
+                { name: `Value ${at}`, text: values[i], emphasis: emphasis.value(row), side: left ? "left" : "right" },
+                { plot: { x: value ?? 0, y: i } },
+              ),
+            ]
+          }),
+          kit.part(
+            "reference-line",
+            { name: "Zero line", orientation: "vertical" },
+            { plot: { x: 0, align: "center-right" } },
+          ),
+        ],
+      },
+      kit,
+    )
+  },
+})

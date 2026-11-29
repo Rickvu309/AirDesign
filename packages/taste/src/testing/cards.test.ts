@@ -80,6 +80,12 @@ describe("a block's checklist", () => {
     expect(new Set(checklist.map(({ card }) => card))).toEqual(new Set(["kpi", "label"]))
   })
 
+  it("takes a part's rules only from a part card, so a part named like a block adds none of that block's rules", () => {
+    const checklist = checklistOf("column")
+    expect(new Set(checklist.map(({ card }) => card))).toEqual(new Set(["column", "header", "label", "value-label"]))
+    expect(checklistOf("bar").filter(({ card }) => card === "bar")).toHaveLength(cards().get("bar")!.rules.length)
+  })
+
   it("refuses a block with no card", () => {
     expect(() => checklistOf("kpi", new Map())).toThrow(CardError)
   })

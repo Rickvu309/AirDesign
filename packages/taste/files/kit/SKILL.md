@@ -51,10 +51,13 @@ Exhibits:
 
 ## Charts, tables and diagrams
 
-A chart, table or diagram has a recipe skill instead of a piece: a script that draws it from your data, with the arithmetic done and every arrow attached to its boxes. Read the recipe, change its first lines to your data and run it in one `airdesign_execute` call.
+Bar and column charts are blocks. Give one your `rows`, set `focus` to the row the chart is about, `title` to what the reader should see and `subtitle` to the measure, period and unit. On a slide whose title already states the finding, leave the block `title` empty. The block lays out names, bars, values and the zero line from the deck's variables, and lays out again when it is resized or restyled. A long name widens the name column, so keep names to a few words. A bar chart lands at the left of the body, `layout.region.bar.w` wide, where its bars run about three times the width of the names as in expert exhibits: put the takeaway or a second exhibit beside it. A column chart fills the body. Place a source line below the chart at `layout.region.source.y`.
 
-- Ranked items that are not time: `charts/bar`.
-- One number over periods: `charts/column`, or `charts/line` for many periods or a few series.
+- Ranked items that are not time: the `bar` block.
+- One number over periods: the `column` block, or `charts/line` for many periods or a few series.
+
+Other charts, tables and diagrams have a recipe skill: a script that draws one from your data, with the arithmetic done and every arrow attached to its boxes. Read the recipe, change its first lines to your data and run it in one `airdesign_execute` call.
+
 - Exact numbers across rows and columns: `charts/table`.
 - Steps in order: `diagrams/process-flow`.
 - A system's parts and how they connect: `diagrams/architecture`.
