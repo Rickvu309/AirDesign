@@ -19,16 +19,15 @@ Columns over periods, each split into the parts that make its total: revenue by 
 - Height = value / largest total × plot height, so each column is exactly as tall as its total and the segments add up to it.
 - Label the data: each segment's value sits inside it when it fits, and each column's total sits above it. No value axis, no gridlines.
 - Name the parts once, beside the latest column, level with their segments. No legend.
-- One part in `accent1`, the one the title talks about, named in bold. The other parts are `text` at falling opacity, lighter towards the top, split by a 2 px gap, so they stay grey in a light or a dark style. Values sit on the part in `text`, or `background` on the accent.
+- One part in `accent1`, the one the title talks about, named in bold. The other parts are `text` at falling opacity, lighter towards the top, split by a `space.025` gap, so they stay grey in a light or a dark style. Values sit on the part in `text`, or `background` on the accent.
 - The unit lives once, in the header above the chart: "Revenue by product line, $M". Values are bare numbers at one precision, and each total equals the sum of its parts as shown.
 
 ## The script
 
-Change the seven values at the top: the slide, the chart's box on the slide, the header, the periods, the parts with their value per period, the part to accent and how a value reads.
+Change the six values at the top: the slide, the header, the periods, the parts with their value per period, the part to accent and how a value reads. The rest reads the deck's variables and does the arithmetic. The chart fills the slide's body region; to place it elsewhere, change `box`.
 
 ```js
 const slide = "<slide id>"
-const box = { x: 120, y: 300, w: 1680, h: 620 }
 const header = "**Revenue by product line**, $M"
 const periods = ["2022", "2023", "2024", "2025", "2026E"]
 const parts = [
@@ -40,9 +39,21 @@ const parts = [
 const accent = "Cloud"
 const shown = (value) => `${value}`
 
-const { sizes } = variables({})
-const wide = (words, size) => Math.ceil(words.replaceAll("*", "").length * size * 0.56)
-const shades = [0.38, 0.28, 0.19, 0.1]
+const v = variables({})
+const box = {
+  x: v["layout.margin.side"],
+  y: v["layout.region.body.y"],
+  w: v["layout.region.body.w"],
+  h: v["layout.region.body.h"],
+}
+const block = { textWidth: 0.56 }
+const body2 = v["text.body2"].fontSize
+const caption = v["text.caption"].fontSize
+const lineH = Math.ceil(body2 * v["leading.body2"])
+const rule = v["sizing.rule"]
+const inset = v["space.050"]
+const wide = (words, size) => Math.ceil(words.replaceAll("*", "").length * size * block.textWidth)
+const shades = [v["opacity.400"], v["opacity.300"], v["opacity.200"], v["opacity.100"]]
 const stack = parts
   .toSorted((a, b) => (b[0] === accent) - (a[0] === accent))
   .map(([name, values], k, all) => {
@@ -51,17 +62,20 @@ const stack = parts
     return { name, values, look, ink: name === accent ? "background" : "text" }
   })
 const totals = periods.map((_, i) => stack.reduce((sum, part) => sum + part.values[i], 0))
-const lineH = Math.ceil(sizes.body2 * 1.4)
-const partW = Math.min(Math.round(box.w * 0.25), Math.max(...stack.map(({ name }) => wide(`**${name}**`, sizes.body2))))
-const plotW = box.w - partW - 24
+const partW = Math.min(
+  Math.round(box.w * v["chart.partLabelShare"]),
+  Math.max(...stack.map(({ name }) => wide(`**${name}**`, body2))),
+)
+const plotW = box.w - partW - v["gap.group"]
 const slot = plotW / periods.length
-const lines = periods.some((name) => wide(name, sizes.body2) > slot - 8) ? 2 : 1
+const lines = periods.some((name) => wide(name, body2) > slot - 2 * inset) ? 2 : 1
 const nameH = lines * lineH
-const base = box.h - nameH - 16
-const plotTop = 64 + lineH + 12
+const base = box.h - nameH - v["chart.labelGap"]
+const plotTop = v["space.800"] + lineH + v["gap.related"]
 const scale = (base - plotTop) / Math.max(...totals)
-const thick = Math.min(140, Math.round(slot * 0.6))
-const fits = (words, w, h) => h >= Math.ceil(sizes.caption * 1.4) && wide(words, sizes.caption) <= w - 8
+const thick = Math.min(v["chart.stackMax"], Math.round(slot * v["chart.barShare"]))
+const fits = (words, w, h) =>
+  h >= Math.ceil(caption * v["leading.caption"]) && wide(words, caption) <= w - v["space.100"]
 
 const chart = insert({ parent: slide, kind: "frame", layout: "none", name: "Stacked column chart", box })
 const lastRight = Math.round((periods.length - 1) * slot) + Math.round((slot + thick) / 2)
@@ -75,7 +89,8 @@ const cells = periods.map((_, i) => {
     const below = base - Math.round(sum * scale)
     sum += part.values[i]
     const top = base - Math.round(sum * scale)
-    return { x, y: top, w: thick, h: Math.max(1, below - top - (k === 0 ? 0 : 2)), mid: Math.round((top + below) / 2) }
+    const h = Math.max(1, below - top - (k === 0 ? 0 : v["space.025"]))
+    return { x, y: top, w: thick, h, mid: Math.round((top + below) / 2) }
   })
 })
 stack.forEach((part, k) => {
@@ -91,7 +106,7 @@ insert({
   name: "Header",
   textStyle: "body2",
   text: header,
-  box: { x: 0, y: 0, w: box.w, h: 40 },
+  box: { x: 0, y: 0, w: box.w, h: lineH },
 })
 periods.forEach((period, i) => {
   const left = Math.round(i * slot)
@@ -120,19 +135,19 @@ periods.forEach((period, i) => {
     textStyle: "body2",
     text: shown(totals[i]),
     align: "center",
-    box: { x: left, y: cells[i].at(-1).y - 8 - lineH, w, h: lineH },
+    box: { x: left, y: cells[i].at(-1).y - v["space.100"] - lineH, w, h: lineH },
   })
   insert({
     parent: chart,
     kind: "text",
     name: "Name",
-    padding: { t: 0, r: 4, b: 0, l: 4 },
+    padding: { t: 0, r: inset, b: 0, l: inset },
     textStyle: "body2",
     color: "text2",
     text: period,
     align: "center",
     alignV: "top",
-    box: { x: left, y: base + 16, w, h: nameH },
+    box: { x: left, y: base + v["chart.labelGap"], w, h: nameH },
   })
 })
 const mids = cells.at(-1).map(({ mid }) => mid)
@@ -150,7 +165,7 @@ stack
       textStyle: "body2",
       text: name === accent ? `**${name}**` : name,
       align: "left",
-      box: { x: lastRight + 24, y: at, w: box.w - lastRight - 24, h: lineH },
+      box: { x: lastRight + v["gap.group"], y: at, w: box.w - lastRight - v["gap.group"], h: lineH },
     })
   })
 insert({
@@ -160,8 +175,8 @@ insert({
   name: "Zero line",
   radius: 0,
   fill: "text",
-  opacity: 0.4,
-  box: { x: 0, y: base, w: plotW, h: 2 },
+  opacity: v["chart.axisOpacity"],
+  box: { x: 0, y: base, w: plotW, h: rule },
 })
 get({ target: chart }).problems
 ```
@@ -170,4 +185,4 @@ get({ target: chart }).problems
 
 - `problems` is empty, or a part's or period's name needs fewer words.
 - Read the title again: the accented part is the one it talks about, and it sits on the zero line.
-- A source line sits below the chart, at y 990.
+- A source line sits below the chart, at `layout.region.source.y`.

@@ -21,15 +21,14 @@ Exact numbers the reader looks up or compares across rows and columns. `insert` 
 - Order the rows on purpose: by size, or in the groups the story uses. Never alphabetically by default.
 - One focus row, the one the title talks about, named by its first cell: its words turn `accent1`. Nothing else in the table takes a colour. Leave `focus` as `null` when the title talks about the whole table.
 - One precision per column. Every cell holds a value; write "n/a" rather than leave one empty.
-- About 68 px a row: the script sizes the table's box from its rows, so the cells take `body` or `body2`. When a long name breaks badly, it tries 60 and then 52 px a row, a size smaller each time. Place what explains the table below it, or a takeaway beside it.
+- Rows start at the first of `block.rowHeights`: the script sizes the table's box from its rows, so the cells take `body` or `body2`. When a long name breaks badly, it tries the next height, a size smaller each time. Place what explains the table below it, or a takeaway beside it.
 
 ## The script
 
-Change the four values at the top: the slide, the box (its height is the most the table may take), the rows with the header first, and the first cell of the focus row.
+Change the three values at the top: the slide, the rows with the header first, and the first cell of the focus row. The table fills the slide's body region at most; to place it elsewhere, change `box`, whose height is the most the table may take.
 
 ```js
 const slide = "<slide id>"
-const box = { x: 120, y: 300, w: 1680, h: 620 }
 const rows = [
   ["Segment", "FY25, $M", "FY26, $M", "Growth"],
   ["Enterprise", "15.8", "18.6", "18%"],
@@ -42,8 +41,16 @@ const rows = [
 ]
 const focus = "Online"
 
+const v = variables({})
+const box = {
+  x: v["layout.margin.side"],
+  y: v["layout.region.body.y"],
+  w: v["layout.region.body.w"],
+  h: v["layout.region.body.h"],
+}
+const block = { rowHeights: [68, 60, 52] }
 let table
-for (const rowH of [68, 60, 52]) {
+for (const rowH of block.rowHeights) {
   if (table !== undefined) remove({ target: table })
   table = insert({
     parent: slide,
@@ -68,4 +75,4 @@ get({ target: table }).problems
 - `problems` is empty, or a cell needs fewer words.
 - The total row equals the sum above it, column by column.
 - The focus row is the one the title names.
-- A source line sits below the table, at y 990.
+- A source line sits below the table, at `layout.region.source.y`.

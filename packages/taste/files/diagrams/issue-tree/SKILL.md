@@ -23,11 +23,10 @@ A question on the left splits into 2 to 4 branches, and each branch into the hyp
 
 ## The script
 
-Change the values at the top: the slide, the tree's box on the slide, the question and the tree. The rest measures the words and places every layer.
+Change the values at the top: the slide, the question and the tree. The tree fills the slide's body region; to place it elsewhere, change `box`. The rest measures the words and places every layer.
 
 ```js
 const slide = "<slide id>"
-const box = { x: 120, y: 280, w: 1680, h: 680 }
 const question = "Why do so few managers open the sales dashboard?"
 const tree = [
   {
@@ -79,16 +78,24 @@ if (levels < 2 || levels > 3) throw new Error(`The tree has ${levels} levels und
 if (leaves.length > 12)
   throw new Error(`The tree has ${leaves.length} leaves: keep 12 at most, or give each branch its own slide.`)
 
-const gap = levels === 2 ? 56 : 48
-const statusW = 170
-const widths = levels === 2 ? [280, 300] : [240, 240, 240]
+const v = variables({})
+const box = {
+  x: v["layout.margin.side"],
+  y: v["layout.region.body.y"],
+  w: v["layout.region.body.w"],
+  h: v["layout.region.body.h"],
+}
+const block = { statusWidth: 170, levelWidths: levels === 2 ? [280, 300] : [240, 240, 240], bodyLeaves: 8 }
+const gap = levels === 2 ? v["space.700"] : v["space.600"]
 const colX = [0]
-widths.forEach((w, d) => colX.push(colX[d] + w + gap))
-const leafRight = box.w - statusW - 24
-const widthOf = (node) => (node.kids.length === 0 ? leafRight - colX[node.depth] : widths[node.depth])
+block.levelWidths.forEach((w, d) => colX.push(colX[d] + w + gap))
+const leafRight = box.w - block.statusWidth - v["gap.group"]
+const widthOf = (node) => (node.kids.length === 0 ? leafRight - colX[node.depth] : block.levelWidths[node.depth])
 const lit = (node) => (node.kids.length === 0 ? node.status === "proven" : node.kids.some(lit))
-const space = (node) => (node.depth === 0 ? 24 : node.kids.every((kid) => kid.kids.length === 0) ? 8 : 16)
+const space = (node) =>
+  node.depth === 0 ? v["gap.group"] : node.kids.every((kid) => kid.kids.length === 0) ? v["space.100"] : v["space.200"]
 const inner = nodes.filter((node) => node.kids.length > 0)
+const leafPad = { t: v["space.050"], r: v["gap.related"], b: v["space.050"], l: v["gap.related"] }
 
 const frame = insert({ parent: slide, kind: "frame", layout: "none", name: "Issue tree", box })
 const tall = (id) => get({ target: id }).box.h
@@ -100,18 +107,19 @@ const draw = (node, textStyle) =>
     text: node.kids.length > 0 || node.status === "proven" ? `**${node.text}**` : node.text,
     textStyle,
     alignV: "top",
-    padding: node.kids.length === 0 ? { t: 5, r: 12, b: 5, l: 12 } : 14,
+    padding: node.kids.length === 0 ? leafPad : v["inset.text"],
     fill: node.kids.length > 0 ? "background2" : "none",
     color: node.status === "disproven" ? "text2" : "text",
     stroke: node.kids.length > 0 && lit(node) ? "accent1" : "none",
-    strokeWidth: 3,
-    box: { x: colX[node.depth], y: 0, w: widthOf(node), h: 40 },
+    strokeWidth: v["stroke.regular"],
+    box: { x: colX[node.depth], y: 0, w: widthOf(node), h: 1 },
   }))
-for (const leaf of leaves) draw(leaf, leaves.length <= 8 ? "body2" : "caption")
+for (const leaf of leaves) draw(leaf, leaves.length <= block.bodyLeaves ? "body2" : "caption")
 const least = () =>
   leaves.reduce((sum, leaf) => sum + tall(leaf.id), 0) +
   inner.reduce((sum, node) => sum + space(node) * (node.kids.length - 1), 0)
-if (least() > box.h && leaves.length <= 8) for (const leaf of leaves) update({ target: leaf.id, textStyle: "caption" })
+if (least() > box.h && leaves.length <= block.bodyLeaves)
+  for (const leaf of leaves) update({ target: leaf.id, textStyle: "caption" })
 
 const build = (node) => {
   if (node.kids.length === 0) {
@@ -127,7 +135,7 @@ const build = (node) => {
       align: "left",
       alignV: "center",
       padding: 0,
-      box: { x: leafRight + 24, y: 0, w: statusW, h: tall(node.id) },
+      box: { x: leafRight + v["gap.group"], y: 0, w: block.statusWidth, h: tall(node.id) },
     })
     return (node.group = group({ targets: [node.id, status] }))
   }
@@ -157,9 +165,9 @@ for (const node of nodes.filter((node) => node.parent !== null).toSorted((p, q) 
     route: "elbow",
     from: { layer: node.parent.id, side: "right" },
     to: { layer: node.id, side: "left" },
-    lane: colX[node.parent.depth] + widths[node.parent.depth] + gap / 2,
+    lane: colX[node.parent.depth] + block.levelWidths[node.parent.depth] + gap / 2,
     stroke: lit(node) ? "accent1" : "text2",
-    strokeWidth: lit(node) ? 3 : 2,
+    strokeWidth: lit(node) ? v["stroke.regular"] : v["stroke.thin"],
   })
 get({ target: frame }).problems
 ```
@@ -174,5 +182,5 @@ get({ target: frame }).problems
 ## How the layout works
 
 - Columns: the question, then one column a level, joined by elbow lines that leave a parent's right side and meet each child's left side. A leaf above the last level stretches to the leaves' right edge, so every status lines up in one column.
-- Rows: each node is as tall as its words and grows with them when the deck changes style. Each parent's children stack in a column that pushes the rows below down, so nothing overlaps. A parent sits level with the middle of its children, and branches of the question sit 24 px apart.
+- Rows: each node is as tall as its words and grows with them when the deck changes style. Each parent's children stack in a column that pushes the rows below down, so nothing overlaps. A parent sits level with the middle of its children, and branches of the question sit `gap.group` apart.
 - Type: nodes in `body2`, the question and branches in bold. With more than 8 leaves, or when the tree runs out of height, leaves drop to `caption`.
