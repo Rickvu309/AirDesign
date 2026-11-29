@@ -51,6 +51,10 @@ const seen: Readonly<Record<string, Seen>> = {
     declined:
       "agent-only by the owner's lean workspace direction (2026-11-24): diagram scripts place an elbow's middle leg",
   },
+  labelAt: {
+    declined:
+      "agent-only by the owner's lean workspace direction (2026-11-24): diagram blocks place a line's label on its route",
+  },
   box: { person: ["gesture:move", "gesture:resize", "panel:box.align"] },
   name: { person: ["panel:name"] },
   hidden: { person: ["gesture:hide", "panel:show-hidden"] },
