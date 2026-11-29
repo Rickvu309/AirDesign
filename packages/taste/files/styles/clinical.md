@@ -50,3 +50,4 @@ Calm and exact, like a well-run ward's handover sheet turned into slides. No moo
 - `accent`: the colour for the point that matters. Default `accent1`, blue.
 - `variant`: a change to the whole deck's theme, set with `variables({ style: "clinical", variant })`. Without one, slides hold up to four points in `body`.
   - `dense`: `body` at 28, `body2` at 24 and `heading` at 36, for a deck read on its own: tables up to ten rows.
+  - `contrast`: near-black text, darker secondary text and a deeper blue, with stronger hairlines (`color.rule` text+60) and muted series (text+55), for a ward screen, a washed-out projector or readers with low vision.
