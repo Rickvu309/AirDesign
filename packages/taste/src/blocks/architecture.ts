@@ -68,13 +68,12 @@ function checkLinks(links: readonly Link[], rankOf: ReadonlyMap<string, number>)
   }
 }
 
-function pathLinks(path: readonly string[], links: readonly Link[]): ReadonlySet<string> {
+function checkPath(path: readonly string[], links: readonly Link[]): void {
   const steps = path.slice(1).map((name, at) => `${path[at]!} to ${name}`)
   const linked = new Set(links.map(({ from, to }) => `${from} to ${to}`))
   const missing = steps.find((step) => !linked.has(step))
   if (missing !== undefined)
     refuse("path", `the path takes ${missing}, which no link joins: add the link, or fix the path`)
-  return new Set(steps)
 }
 
 const estimate = measureWith({})
@@ -108,7 +107,7 @@ function fitSystem(tree: TreeNode, theme: Theme, variables: Variables): void {
 function keyOf(kit: Kit, path: boolean): Child {
   const entries = [
     { mark: "line", words: "Call or data flow: what [how]" },
-    ...(path ? [{ mark: "path", words: "Path the title follows" }] : []),
+    ...(path ? [{ mark: "path", words: "Part on the path the title follows" }] : []),
     { mark: "group", words: "Layer" },
   ]
   return kit.part("legend", { name: "Key", entries }, { sizing: { w: "fill", h: "hug" } })
@@ -168,7 +167,7 @@ export const architecture = defineBlock({
     const layers = layersOf(elements)
     const rankOf = new Map(elements.map(({ name, layer }) => [name, layers.indexOf(layer.trim())]))
     checkLinks(links, rankOf)
-    const lit = pathLinks(path, links)
+    checkPath(path, links)
     const bands = layers.map((layer, rank) =>
       kit.part(
         "boundary",
@@ -197,19 +196,15 @@ export const architecture = defineBlock({
         },
       ),
     )
-    const lines = links
-      .map(({ from, to, says, over }) => ({ from, to, label: `${says.trim()} [${over.trim()}]` }))
-      .toSorted((one, two) => Number(lit.has(`${one.from} to ${one.to}`)) - Number(lit.has(`${two.from} to ${two.to}`)))
-      .map(({ from, to, label }) =>
-        kit.part("arrow", {
-          name: `${from} to ${to}`,
-          from,
-          to,
-          label,
-          direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
-          emphasis: lit.has(`${from} to ${to}`) ? "emphasised" : "default",
-        }),
-      )
+    const lines = links.map(({ from, to, says, over }) =>
+      kit.part("arrow", {
+        name: `${from} to ${to}`,
+        from,
+        to,
+        label: `${says.trim()} [${over.trim()}]`,
+        direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
+      }),
+    )
     return {
       type: "frame",
       name: "Architecture",
