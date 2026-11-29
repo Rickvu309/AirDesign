@@ -1,5 +1,5 @@
 import { isCjk } from "./line-breaks.js"
-import { paintsBold } from "./painted-face.js"
+import { paintedWeight, weightOf } from "./painted-face.js"
 import type { Px } from "./paint.js"
 import type { Text } from "./text.js"
 import type { Theme } from "./theme.js"
@@ -18,7 +18,7 @@ const letterWidths: readonly (readonly [RegExp, number])[] = [
 const bulletIndent = 0.9
 const levelIndent = 1
 const bulletGap = 0.35
-const boldWidening = 1.07
+const wideningPerWeight = 0.07 / 300
 
 export function estimateAdvance(char: string): number {
   return isCjk(char) ? 1 : (letterWidths.find(([kind]) => kind.test(char))?.[1] ?? 0.9)
@@ -48,8 +48,12 @@ export function wrappedLines(chars: string, room: number, upper: boolean): numbe
   return lines
 }
 
-const emOf = (style: Theme["textStyles"][Text["style"]]) =>
-  style.size * (paintsBold(style.weight) ? boldWidening : 1) + style.tracking
+type Style = Theme["textStyles"][Text["style"]]
+
+const emOf = (style: Style, bold = false) => {
+  const weight = weightOf[paintedWeight(style.weight, bold || undefined)]
+  return style.size * (1 + Math.max(0, weight - weightOf.Regular) * wideningPerWeight) + style.tracking
+}
 
 export function textHeight(text: Text, theme: Theme, width: Px): Px {
   const style = theme.textStyles[text.style]
@@ -74,7 +78,7 @@ export function widestLine(chars: readonly string[], theme: Theme, style: Text["
 export function widestWord(chars: readonly string[], theme: Theme, style: Text["style"], bold = false): Px {
   const look = theme.textStyles[style]
   const upper = look.case === "upper"
-  const em = emOf(look) * (bold && !paintsBold(look.weight) ? boldWidening : 1)
+  const em = emOf(look, bold)
   const words = chars.flatMap((each) => each.split(/\s+/).filter((word) => word.length > 0))
   return Math.max(0, ...words.map((word) => wordWidth(word, upper) * em))
 }

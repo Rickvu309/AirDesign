@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises"
 import {
   holdsWeight,
   namedFace,
+  pickServedFace,
+  weightRange,
   fontFaces,
   fontRevision,
   fontRoutes,
@@ -10,6 +12,13 @@ import {
   type FontFile,
 } from "@airdesign/fonts"
 import type { OriginalStore } from "./original-store.js"
+
+function nearestHeldWeight(faces: readonly FontFile[], weight: number): number | undefined {
+  const nearest = pickServedFace(faces, weight, false)
+  if (nearest === undefined) return undefined
+  const [low, high] = weightRange(nearest)
+  return Math.max(low, Math.min(high, weight))
+}
 
 export type FontStore = Pick<OriginalStore, "read" | "write">
 
@@ -99,12 +108,13 @@ export class FontSource {
     const url = (file: string) =>
       `${fontRoutes.file.path}?family=${encodeURIComponent(family.family)}&file=${encodeURIComponent(file)}&v=${fontRevision}`
     const named = namedFace(name)
+    const weight = named === undefined ? undefined : nearestHeldWeight(faces, named.weight)
     const chosen =
-      named === undefined
+      weight === undefined
         ? faces
         : faces
-            .filter((face) => holdsWeight(face, named.weight))
-            .map((face) => ({ ...face, weight: face.weight.includes(" ") ? String(named.weight) : "400" }))
+            .filter((face) => holdsWeight(face, weight))
+            .map((face) => ({ ...face, weight: face.weight.includes(" ") ? String(weight) : "400" }))
     if (chosen.length === 0) return { ok: false, refusal: "unknown", family: name } as const
     return {
       ok: true,

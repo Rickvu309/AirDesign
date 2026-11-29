@@ -57,8 +57,11 @@ describe("copy from the kit", () => {
       const { colors, fonts } = style(styleName)!.theme
       const painted = flat(doom.resolveSlide(fold, s as doom.NodeId, estimate))
       expect(doom.propOf(fold.nodes.get(block as doom.NodeId), "box")).toMatchObject({ x: 160, y: 120, w: 1680 })
-      expect(firstRun(painted, lines[0]!)).toMatchObject({ font: fonts.heading, color: colors.text })
-      expect(firstRun(painted, lines[1]!)).toMatchObject({ font: fonts.body, color: colors.text2 })
+      const [title, subtitle] = [firstRun(painted, lines[0]!), firstRun(painted, lines[1]!)]
+      expect(doom.familyOf(title?.font ?? "")).toBe(doom.familyOf(fonts.heading))
+      expect(doom.familyOf(subtitle?.font ?? "")).toBe(doom.familyOf(fonts.body))
+      expect(title).toMatchObject({ color: colors.text })
+      expect(subtitle).toMatchObject({ color: colors.text2 })
     }
   })
 

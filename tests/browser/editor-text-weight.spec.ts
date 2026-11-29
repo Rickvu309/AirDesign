@@ -80,7 +80,7 @@ test("Ctrl+B on a template heading toggles SemiBold and Bold, and the painted wi
   expect(bold.width).toBeGreaterThan(before.width + 2)
 })
 
-test("Ctrl+B on a label whose style weight is 600 on a plain family toggles Bold and Regular, in step with the canvas", async ({
+test("Ctrl+B on a label whose style weight is 600 on a plain family paints SemiBold, toggles Bold and returns to SemiBold", async ({
   page,
   context,
   stack,
@@ -120,17 +120,16 @@ test("Ctrl+B on a label whose style weight is 600 on a plain family toggles Bold
       .then((text) => text.replace(/[^A-Za-z]/g, "").replace(/Weight/g, ""))
 
   const resting = await painted()
-  const restingName = resting.weight === "700" ? shortcutCopy.gestures.bold : textCopy.regular
-  await expect.poll(weightName).toBe(restingName)
+  expect(resting.weight).toBe("600")
+  await expect.poll(weightName).toBe("SemiBold")
 
   await page.keyboard.press("ControlOrMeta+b")
-  await expect.poll(async () => (await painted()).weight).not.toBe(resting.weight)
-  const flipped = await painted()
-  await expect.poll(weightName).toBe(flipped.weight === "700" ? shortcutCopy.gestures.bold : textCopy.regular)
-  expect(flipped.width).not.toBeCloseTo(resting.width, 0)
+  await expect.poll(async () => (await painted()).weight).toBe("700")
+  await expect.poll(weightName).toBe(shortcutCopy.gestures.bold)
+  expect((await painted()).width).toBeGreaterThan(resting.width + 2)
 
   await page.keyboard.press("ControlOrMeta+b")
-  await expect.poll(async () => (await painted()).weight).toBe(resting.weight)
-  await expect.poll(weightName).toBe(restingName)
+  await expect.poll(async () => (await painted()).weight).toBe("600")
+  await expect.poll(weightName).toBe("SemiBold")
   await expect.poll(async () => Math.abs((await painted()).width - resting.width)).toBeLessThan(1)
 })

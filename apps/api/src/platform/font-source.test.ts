@@ -46,9 +46,20 @@ it("serves a static named face under its own typeface with independent italic", 
       { file: "Lato-LightItalic.ttf", weight: "400", style: "italic" },
     ],
   })
+  expect(await source.family("Lato SemiBold")).toMatchObject({
+    ok: true,
+    family: "Lato SemiBold",
+    faces: [{ file: "Lato-Regular.ttf", weight: "400", style: "normal" }],
+  })
+  expect(await source.family("Lato ExtraLight")).toMatchObject({
+    faces: [
+      { file: "Lato-Light.ttf", weight: "400", style: "normal" },
+      { file: "Lato-LightItalic.ttf", weight: "400", style: "italic" },
+    ],
+  })
 })
 
-it("serves a variable family's named face pinned to its weight and refuses a weight the family lacks", async () => {
+it("serves a variable family's named face pinned to its weight, or to the nearest weight the family holds", async () => {
   const network: typeof fetch = async (input) => {
     if (String(input).endsWith("METADATA.pb"))
       return new Response(
@@ -65,5 +76,12 @@ it("serves a variable family's named face pinned to its weight and refuses a wei
       { file: "Inter-Italic[opsz,wght].ttf", weight: "600", style: "italic" },
     ],
   })
-  expect(await source.family("Inter Black")).toEqual({ ok: false, refusal: "unknown", family: "Inter Black" })
+  expect(await source.family("Inter Black")).toMatchObject({
+    ok: true,
+    family: "Inter Black",
+    faces: [
+      { file: "Inter[opsz,wght].ttf", weight: "600", style: "normal" },
+      { file: "Inter-Italic[opsz,wght].ttf", weight: "600", style: "italic" },
+    ],
+  })
 })

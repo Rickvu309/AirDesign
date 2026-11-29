@@ -69,11 +69,12 @@ type Look = Omit<ResolvedRun, "text">
 type Cased = "upper" | "lower" | "title" | null
 
 type CasedLook = Look & { readonly case: Cased }
-type Base = CasedLook & { readonly lineHeight: number; readonly styleWeight: number }
+type Base = CasedLook & { readonly lineHeight: number; readonly styleWeight: number; readonly styleFont: string }
 
 const baseLook = (text: Text, theme: Theme): Base => {
   const style = theme.textStyles[text.style]
-  const painted = paintedFace(textFont(text, theme), style.weight, undefined)
+  const styleFont = textFont(text, theme)
+  const painted = paintedFace(styleFont, style.weight, undefined)
   return {
     size: style.size,
     font: painted.font,
@@ -86,13 +87,14 @@ const baseLook = (text: Text, theme: Theme): Base => {
     case: style.case ?? null,
     lineHeight: style.lineHeight,
     styleWeight: style.weight,
+    styleFont,
   }
 }
 
 function lookOf(span: Span | undefined, base: Base, theme: Theme): CasedLook {
-  const { lineHeight: _lineHeight, styleWeight, ...look } = base
+  const { lineHeight: _lineHeight, styleWeight, styleFont, ...look } = base
   if (span === undefined) return look
-  const painted = paintedFace(span.font ?? look.font, styleWeight, span.bold)
+  const painted = paintedFace(span.font ?? styleFont, styleWeight, span.bold)
   return {
     ...look,
     bold: painted.bold,

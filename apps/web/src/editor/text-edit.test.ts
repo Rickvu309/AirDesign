@@ -272,8 +272,22 @@ describe("bold as the canvas paints it", () => {
     return doom.paintedFace(shown.fonts[style.font], style.weight, text.spans[0]?.bold).bold
   }
 
-  it("reads a style weight of 600 on a plain family as Bold, and turns it off by writing bold:false", () => {
+  it("reads a style weight of 600 on a plain family as not bold, and returns to it after Bold", () => {
     const shown = theme(600)
+    const base = baseOf(labelText(), shown)
+    const text = labelText()
+    expect(painted(text, shown)).toBe(false)
+    expect(markOn(text, 0, 5, "bold", base)).toBe(false)
+    const on = valid(toggleMark(text, 0, 5, "bold", base))
+    expect(on.spans).toEqual([{ end: 5, bold: true }])
+    expect(painted(on, shown)).toBe(true)
+    const off = valid(toggleMark(on, 0, 5, "bold", base))
+    expect(off.spans).toEqual([])
+    expect(markOn(off, 0, 5, "bold", base)).toBe(false)
+  })
+
+  it("reads a style weight of 700 on a plain family as Bold, and turns it off by writing bold:false", () => {
+    const shown = theme(700)
     const base = baseOf(labelText(), shown)
     const text = labelText()
     expect(painted(text, shown)).toBe(true)
