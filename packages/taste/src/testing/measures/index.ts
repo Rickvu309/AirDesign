@@ -1,4 +1,5 @@
 import type { Layer } from "../layers.js"
+import { architecture } from "./architecture.js"
 import { bar } from "./bar.js"
 import { column } from "./column.js"
 import { comparison } from "./comparison.js"
@@ -21,6 +22,7 @@ export type MeasureOf = (
 ) => readonly number[]
 
 export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf>>>> = {
+  architecture,
   bar,
   column,
   comparison,
