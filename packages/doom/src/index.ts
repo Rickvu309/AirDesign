@@ -92,7 +92,8 @@ export {
   textArea,
 } from "./preset-geometry.js"
 export { readLinkAddress } from "./link.js"
-export { routeDistance } from "./line-ends.js"
+export { routeDistance, routeSpots } from "./line-ends.js"
+export { labelStyle, spotAlong } from "./line-label.js"
 export { freedEnds, freeLineEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
 export { leavingRoots, returningRoots } from "./lost-ends.js"
 export { holdsLineEnd } from "./line-end-holder.js"

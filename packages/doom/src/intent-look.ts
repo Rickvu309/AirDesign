@@ -1,4 +1,5 @@
 import type { IntentColor, IntentFill, IntentLook } from "./intent-read.js"
+import { labelStyle } from "./line-label.js"
 import type { Arrow } from "./geometry.js"
 import { shapeGeometry } from "./preset-geometry.js"
 import { namedColor, sameColor as samePaint } from "./color.js"
@@ -365,7 +366,7 @@ export function textOfLook(
 
 export function labelOfLook(look: IntentLook, now: Text | undefined, theme: Theme): Text | undefined {
   const centred = now === undefined && look.text !== undefined ? { ...look, align: look.align ?? "center" } : look
-  const made = textOfLook(centred, now, "caption", theme)
+  const made = textOfLook(centred, now, labelStyle, theme)
   return made === undefined ? undefined : { ...made, resize: "widthAndHeight" }
 }
 

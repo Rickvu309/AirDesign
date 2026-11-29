@@ -299,10 +299,10 @@ describe("changes in execute", () => {
       "execute",
       edit(deck, [
         { op: "insert", kind: "text", parent: slides[0], text: "A" },
-        { op: "insert", kind: "line", parent: slides[0], text: "no" },
+        { op: "insert", kind: "line", parent: slides[0], fill: "accent1" },
       ]),
     )
-    expect(refused.fields).toMatchObject({ ok: false, refusal: "field", refused: "shape", op: 2, field: "text" })
+    expect(refused.fields).toMatchObject({ ok: false, refusal: "field", refused: "shape", op: 2, field: "fill" })
   })
 
   it("names the operation whose form cannot be read", async () => {

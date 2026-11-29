@@ -2,7 +2,7 @@ import { type OrderKey } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { propOf } from "@airdesign/doom"
-import { blankTextFor, draftWrites, holdsPaint, leaveWrites } from "./text-leave"
+import { blankTextOf, draftWrites, holdsPaint, leaveWrites } from "./text-leave"
 import {
   insertSlice,
   linkedWords,
@@ -200,7 +200,7 @@ export function useTextSession(client: EditorClient, view: doom.Doom, measure: d
 
   function begin(node: doom.NodeId, entry: Entry) {
     const keeps = holdsPaint(viewRef.current, node)
-    const text = propOf(viewRef.current.nodes.get(node), "text") ?? blankTextFor(keeps)
+    const text = propOf(viewRef.current.nodes.get(node), "text") ?? blankTextOf(viewRef.current, node)
     pushed.current = JSON.stringify(text)
     step.current = `text:${String((sessions += 1))}`
     history.current = noHistory

@@ -9,7 +9,7 @@ it("orders each kind's sections", () => {
   expect(panelSections("text")).toEqual(["alignment", "text", "link", "textFill"])
   expect(panelSections("shape")).toEqual(["alignment", "fills", "border", "selectionColors", "geometry"])
   expect(panelSections("picture")).toEqual(["alignment", "pictureFill", "border"])
-  expect(panelSections("connector")).toEqual(["alignment", "border"])
+  expect(panelSections("connector")).toEqual(["alignment", "text", "border"])
   expect(panelSections("many")).toEqual(["alignment", "text", "textFill", "fills", "link", "border", "selectionColors"])
   expect(panelSections("slide")).toEqual(["theme", "background", "selectionColors"])
 })

@@ -340,6 +340,22 @@ describe("picture, icon, frame and line", () => {
     expect(find(line, "border", "border").desc).toEqual({ kind: "choice", options: ["solid", "dash", "dot"] })
     expect(find(line, "border", "color").value).toEqual(hexes.red)
     expect(() => find(line, "fills", "paint")).toThrow()
+    expect(() => find(line, "text", "style")).toThrow()
+  })
+
+  it("shows a labelled line's words and writes their style", () => {
+    const labelled = landed(view, [
+      {
+        node: id("rule"),
+        prop: "text",
+        value: { ...doom.textFromMarkdown("Reads", "caption"), resize: "widthAndHeight" },
+      },
+    ])
+    const line = modelOf("rule", labelled)
+    expect(line.sections.map((section) => section.trait)).toEqual(["alignment", "text", "border"])
+    expect(find(line, "text", "style").value).toBe("caption")
+    const restyled = write(["rule"], find(line, "text", "style"), "label", labelled)
+    expect(prop(restyled, "rule", "text")?.style).toBe("label")
   })
 })
 

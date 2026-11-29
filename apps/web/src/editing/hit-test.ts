@@ -9,12 +9,17 @@ function paints(node: doom.Resolved): boolean {
   return node.text !== null || node.geometry?.kind === "icon"
 }
 
+const within = (plate: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }, at: Point) =>
+  at.x >= plate.x && at.y >= plate.y && at.x <= plate.x + plate.w && at.y <= plate.y + plate.h
+
 function bodyHit(placed: Placed, local: Point, reach: number): boolean {
   const { node } = placed
   const { w, h } = node.box
   const { geometry } = node
   if (geometry?.kind === "line") {
     const weight = node.stroke?.weight ?? 1
+    const plate = geometry.label
+    if (plate !== undefined && within(plate, local)) return true
     return (
       doom.routeDistance(geometry.points, geometry.route === "curve", local) <= Math.max(reach, weight / 2 + reach / 2)
     )

@@ -1,10 +1,11 @@
 import type { Channel } from "./geometry.js"
 import type { Measure } from "./measure.js"
 import type { Plate, Point, ResolvedText } from "./resolved.js"
-import type { Text } from "./text.js"
+import type { Text, TextStyleName } from "./text.js"
 import type { Theme } from "./theme.js"
 
 export const labelPad = 4
+export const labelStyle: TextStyleName = "caption"
 
 const lengthOf = (from: Point, to: Point) => Math.hypot(to.x - from.x, to.y - from.y)
 
