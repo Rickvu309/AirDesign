@@ -68,7 +68,7 @@ A layout that places its children in ranks, running `right` or `down`, and reads
 _Avoid_: diagram layout, flowchart
 
 **sizing**:
-How a layer's width and height are set on each axis: `fixed`, `hug` its content or `fill` its frame, kept between an optional `minW` and `maxW`, `minH` and `maxH`. Doom holds the limits in every layout: hugging words wrap at the max, and filling children that reach a limit leave the rest to the others.
+How a layer's width and height are set on each axis: `fixed`, `hug` its content or `fill` its frame, kept between an optional `minW` and `maxW`, `minH` and `maxH`. Doom holds the limits in every layout: hugging words wrap at the max, and filling children that reach a limit leave the rest to the others. A resize on the canvas stops at the min, and an agent given a box below it is refused, with the min named.
 _Avoid_: size constraints, resizing (for this)
 
 **placement**:
@@ -134,7 +134,7 @@ The visual and layout choices an intent names for a slide or layer, such as its 
 _Avoid_: style, traits, fields
 
 **problem**:
-A code that `layoutProblems` measures on a slide (`overflow`, `overlap`, `line-crosses-text`, `rule-crosses-text`, `off-slide`, `small-text`, `lone-word`, `low-contrast`) or `themeProblems` finds in an edit (`off-scale`, `off-palette`, `off-font`), with the layer and its numbers. Taste sets the limits as `ProblemRules`, and `packages/agent/src/problem-words.ts` words each one.
+A code that `layoutProblems` measures on a slide (`overflow`, `overlap`, `line-crosses-text`, `rule-crosses-text`, `off-slide`, `small-text`, `lone-word`, `broken-word`, `low-contrast`) or `themeProblems` finds in an edit (`off-scale`, `off-palette`, `off-font`), with the layer and its numbers. Taste sets the limits as `ProblemRules`, and `packages/agent/src/problem-words.ts` words each one.
 _Avoid_: finding, note, warning
 
 **slide start**:
