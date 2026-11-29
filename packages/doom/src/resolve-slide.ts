@@ -8,7 +8,8 @@ import type { StrokeStyle } from "./paint.js"
 import type { PropName, Props } from "./props.js"
 import { resolveEffects, resolvePaints, resolveRadius } from "./resolve-paint.js"
 import { resolveText } from "./resolve-text.js"
-import type { Box, LayoutBox, Resolved, ResolvedGeometry, ResolvedPaint } from "./resolved.js"
+import { labelText, plateOf } from "./line-label.js"
+import type { Box, LayoutBox, Resolved, ResolvedGeometry, ResolvedPaint, ResolvedText } from "./resolved.js"
 import type { Node, Doom } from "./doom.js"
 import { solveLayout } from "./solve-layout.js"
 import type { Theme } from "./theme.js"
@@ -23,24 +24,45 @@ type Context = {
 const prop = <K extends PropName>(node: Node, key: K): Props[K] | undefined => (node as Partial<Props>)[key]
 const plainStroke: StrokeStyle = { weight: 1, align: "inside", dash: "solid" }
 
-function geometryOf(context: Context, node: Node, box: Box): ResolvedGeometry {
+type Drawn = { readonly geometry: ResolvedGeometry; readonly text: ResolvedText | null }
+
+function drawnOf(context: Context, node: Node, box: Box): Drawn {
+  const text = prop(node, "text")
+  const words = text === undefined || text.chars === "" ? undefined : text
   const geometry = prop(node, "geometry")
+  if (geometry?.kind !== "line")
+    return {
+      geometry: shapeGeometry(geometry, box),
+      text:
+        words === undefined
+          ? null
+          : resolveText(words, context.theme, textArea(geometry, box.w, box.h), context.measure),
+    }
+  const parent = (node as { parent?: { id: NodeId } | null }).parent?.id
+  const { from, to, points, label } = lineRoute(context.doom, context.boxes, parent, geometry, node.id)
+  const local = (point: { readonly x: number; readonly y: number }) => ({ x: point.x - box.x, y: point.y - box.y })
+  const hasLength = points.some((point) => point.x !== from.x || point.y !== from.y)
+  const plate = words === undefined ? undefined : plateOf(context.measure(words, context.theme, null), local(label))
+  return {
+    geometry: {
+      kind: "line",
+      from: local(from),
+      to: local(to),
+      points: points.map(local),
+      route: geometry.route,
+      arrows: hasLength ? geometry.arrows : ["none", "none"],
+      ...(plate === undefined ? {} : { label: plate }),
+    },
+    text: words === undefined || plate === undefined ? null : labelText(words, context.theme, plate, context.measure),
+  }
+}
+
+function shapeGeometry(geometry: Props["geometry"], box: Box): ResolvedGeometry {
   if (geometry === undefined || geometry.kind === "rect" || geometry.kind === "ellipse" || geometry.kind === "icon")
     return geometry ?? { kind: "rect" }
   if (geometry.kind === "preset") return { kind: "preset", name: geometry.name, adjust: geometry.adjust ?? [] }
   if (geometry.kind === "path") return { ...geometry, ...scalePath(geometry.d, box.w, box.h) }
-  const parent = (node as { parent?: { id: NodeId } | null }).parent?.id
-  const { from, to, points } = lineRoute(context.doom, context.boxes, parent, geometry, node.id)
-  const local = (point: { readonly x: number; readonly y: number }) => ({ x: point.x - box.x, y: point.y - box.y })
-  const hasLength = points.some((point) => point.x !== from.x || point.y !== from.y)
-  return {
-    kind: "line",
-    from: local(from),
-    to: local(to),
-    points: points.map(local),
-    route: geometry.route,
-    arrows: hasLength ? geometry.arrows : ["none", "none"],
-  }
+  return { kind: "rect" }
 }
 
 type Kept = {
@@ -92,7 +114,7 @@ function resolveNode(context: Context, node: Node, box: LayoutBox): Resolved {
 function resolveFresh(context: Context, node: Node, box: LayoutBox, children: readonly Resolved[]): Resolved {
   const { theme } = context
   const strokes = resolvePaints(prop(node, "strokes"), theme)
-  const text = node.type === "shape" ? prop(node, "text") : undefined
+  const drawn = node.type === "shape" ? drawnOf(context, node, box) : null
   return {
     id: node.id,
     type: node.type === "frame" ? "frame" : "shape",
@@ -103,11 +125,8 @@ function resolveFresh(context: Context, node: Node, box: LayoutBox, children: re
     stroke: strokes.length === 0 ? null : (prop(node, "stroke") ?? plainStroke),
     radius: resolveRadius(prop(node, "radius")),
     effects: resolveEffects(prop(node, "effects"), theme),
-    geometry: node.type === "shape" ? geometryOf(context, node, box) : null,
-    text:
-      text === undefined || text.chars === ""
-        ? null
-        : resolveText(text, theme, textArea(prop(node, "geometry"), box.w, box.h), context.measure),
+    geometry: drawn?.geometry ?? null,
+    text: drawn?.text ?? null,
     clip: prop(node, "clip") ?? false,
     mask: prop(node, "mask") ?? false,
     children,

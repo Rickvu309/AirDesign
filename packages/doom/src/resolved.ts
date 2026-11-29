@@ -5,6 +5,7 @@ import type { Props } from "./props.js"
 
 export type Box = Props["box"]
 export type Point = { readonly x: Px; readonly y: Px }
+export type Plate = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }
 export type LayoutBox = Box & { readonly fit?: GroupFit }
 export type GroupFit = {
   readonly origin: Point
@@ -92,6 +93,7 @@ export type ResolvedGeometry =
       readonly points: readonly Point[]
       readonly route: "straight" | "elbow" | "curve"
       readonly arrows: readonly [Arrow, Arrow]
+      readonly label?: Plate
     }
 
 export type Resolved = {
