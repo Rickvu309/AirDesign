@@ -76,3 +76,15 @@ describe("variables", () => {
     expect(categoryOf("layout.margin.side")?.name).toBe("layout")
   })
 })
+
+describe("retired names", () => {
+  it("forwards a retired name to the name that replaced it, given as data", () => {
+    const { variables, problems } = resolveVariables(
+      [{ "chart.barRatio": 0.6, "chart.labelGap": "{chart.barShare}" }],
+      { "chart.barShare": "chart.barRatio" },
+    )
+    expect(problems).toEqual([])
+    expect(variables["chart.barShare"]).toBe(0.6)
+    expect(variables["chart.labelGap"]).toBe(0.6)
+  })
+})
