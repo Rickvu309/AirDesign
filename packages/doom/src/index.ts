@@ -46,7 +46,7 @@ export { type LandBy, type Landing, land } from "./land.js"
 export { type Pressed, type Undoable, type UndoBy, type Undoing, undo } from "./undo.js"
 export { type Replaced, type RunEdit, type Undone, readRunEdit, replacedBy } from "./invert-run.js"
 export type { Align9, Layout } from "./layout.js"
-export type { Color, ColorVar, Hex, ImagePaint, Paint, Sides, StrokeStyle } from "./paint.js"
+export type { Color, ColorVar, Effect, Hex, ImagePaint, Paint, Sides, StrokeStyle } from "./paint.js"
 export { paletteColorVars } from "./paint.js"
 export { type NodeType, type PropName, type Props, type WriteKey, props } from "./props.js"
 export { textFromMarkdown, textToMarkdown } from "./markdown.js"
@@ -68,7 +68,7 @@ export { notesText } from "./notes-text.js"
 export { type TextPatch, lookWrite, paraWrite, styleWrite } from "./text-writes.js"
 export type { Theme } from "./theme.js"
 export { onTop, viewOf } from "./view-of.js"
-export { readColor, resolveColor, sameColor, tinted } from "./color.js"
+export { namedColor, readColor, resolveColor, sameColor, tinted } from "./color.js"
 export {
   type Measure,
   type MeasureLayout,
@@ -100,6 +100,7 @@ export { parseTheme, textFont } from "./theme.js"
 export {
   type VariableLayer,
   type Variables,
+  categoryOf,
   colorVariable,
   numberVariable,
   oldVariableNames,

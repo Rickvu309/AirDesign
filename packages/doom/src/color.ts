@@ -57,7 +57,7 @@ export function readColor(raw: unknown): Color | undefined {
   }
 }
 
-export function namedColor(raw: string): Color | undefined {
+export function namedColor(raw: string): Exclude<Color, Hex> | undefined {
   const [, name, step] = /^([a-z0-9]+)([+-](?:100|[1-9][0-9]?))?$/.exec(raw) ?? []
   const base = colorVars.find((entry) => entry === name)
   if (base === undefined) return undefined

@@ -48,6 +48,8 @@ describe("the taste entry", () => {
       "styleOf",
       "styleText",
       "styles",
+      "tokenLayerOf",
+      "tokensOf",
       "variableLayersOf",
       "variablesOf",
     ])
