@@ -42,7 +42,7 @@ export function kitValues(piece, where) {
       for (const [key, each] of Object.entries(value)) misused(each, [...field, key])
     else {
       const name = typeof value === "string" ? alias.exec(value)?.[1] : undefined
-      const problem = name === undefined || name.startsWith("parameters.") ? undefined : bindingProblem(name, field)
+      const problem = name === undefined ? undefined : bindingProblem(name, field)
       if (problem !== undefined) found.push({ source: "kit", where, field: field.join("."), value: problem })
     }
   }
@@ -173,10 +173,7 @@ export function typedValues(root) {
     ? readdirSync(path.join(root, kitDir))
         .filter((file) => file.endsWith(".json"))
         .toSorted()
-        .flatMap((file) => {
-          const { parameters: _parameters, ...piece } = JSON.parse(read(root, `${kitDir}/${file}`))
-          return kitValues(piece, `${kitDir}/${file}`)
-        })
+        .flatMap((file) => kitValues(JSON.parse(read(root, `${kitDir}/${file}`)), `${kitDir}/${file}`))
     : []
   const guides = guideFiles(root)
     .filter((file) => existsSync(path.join(root, file)))
@@ -196,9 +193,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     `typed values: ${String(found.length)} (kit ${String(count("kit"))}, guide ${String(count("guide"))}, definition ${String(count("definition"))}, doom ${String(count("doom"))})`,
   )
   if (found.length > 0) {
-    console.log(
-      "Read the value from variables({}) by a name whose category may set that field, or keep a kit piece's geometry in its parameters.",
-    )
+    console.log("Read the value from variables({}) by a name whose category may set that field.")
     process.exitCode = 1
   }
 }
