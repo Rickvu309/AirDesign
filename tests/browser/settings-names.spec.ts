@@ -1,11 +1,18 @@
 import { expect } from "@playwright/test"
 import { test } from "./deck-test"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
+import { settingsCopy } from "../../apps/web/src/copy/settings-copy"
 
-test("each Account preference names its choice by its row", async ({ page }) => {
+test("the slide size preference names its segments by its row and marks the chosen one", async ({ page }) => {
   await page.goto("/screens/s81-03-settings-settings-account-tab")
-  await expect(page.getByRole("combobox", { name: "Language" })).toMatchAriaSnapshot('- combobox "Language": English')
-  await expect(page.getByRole("combobox", { name: "Slide size" })).toMatchAriaSnapshot('- combobox "Slide size": 16:9')
+  const sizes = page.getByRole("group", { name: settingsCopy.slideSize })
+  await expect(sizes.getByRole("button")).toHaveText([
+    settingsCopy.slideFormats.wide,
+    settingsCopy.slideFormats.standard,
+  ])
+  await expect(sizes.getByRole("button", { pressed: true })).toHaveText(settingsCopy.slideFormats.wide)
+  await sizes.getByRole("button", { name: settingsCopy.slideFormats.standard }).click()
+  await expect(sizes.getByRole("button", { pressed: true })).toHaveText(settingsCopy.slideFormats.standard)
 })
 
 test("the warning dialog's Close sits at the same inset as its warning tile", async ({ page }) => {

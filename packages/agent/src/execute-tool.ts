@@ -1,4 +1,4 @@
-import { readCreateDeck, readExecute, readNamedDeck } from "@airdesign/catalog"
+import { readCreateDeck, readExecute, readNamedDeck, type SlideFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { style, styles } from "@airdesign/taste"
 
@@ -153,7 +153,13 @@ function lastEditedSlide(plan: Plan, { after, edit }: doom.IntentEdit): doom.Nod
 }
 
 async function createFromScript(script: string, once: string, host: DeckHost): Promise<Answer> {
-  let creation: { readonly name: string | undefined; readonly theme: doom.Theme | undefined } | undefined
+  let creation:
+    | {
+        readonly name: string | undefined
+        readonly theme: doom.Theme | undefined
+        readonly format: SlideFormat | undefined
+      }
+    | undefined
   let failure: Answer | undefined
   let ops = 0
   const operation = async (verb: string, fields: unknown): Promise<OpAnswer> => {
@@ -170,7 +176,7 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
       } else {
         const chosen = style(parsed.style)
         if (parsed.style === undefined || chosen !== undefined) {
-          creation = { name: parsed.name, theme: chosen?.theme }
+          creation = { name: parsed.name, theme: chosen?.theme, format: parsed.format }
           return { ok: true, value: undefined }
         }
         failure = refused("field", { field: "style", fault: "form", form: styles.map(({ id }) => id).join(", ") })
@@ -188,7 +194,7 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   if (creation === undefined) return refused("field", { note: "Use createDeck({ name, style }) or send a deck id." })
   const refusal = await unadmitted(host, "deck")
   if (refusal !== undefined) return refusal
-  const made = await host.create(creation.name, creation.theme, once)
+  const made = await host.create(creation.name, creation.theme, creation.format, once)
   if (!made.ok) return hostRefused(made)
   const result = readAnswer(made, {})
   return told(result.ok, {

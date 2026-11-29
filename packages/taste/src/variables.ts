@@ -5,16 +5,19 @@ import standard from "../files/variables/formats/standard.json" with { type: "js
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
 import { style, styleOf } from "./styles.js"
 
-export type Format = { readonly name: string; readonly variables: VariableLayer }
-export const formats: readonly Format[] = [
-  { name: "wide", variables: wide },
-  { name: "standard", variables: standard },
-]
-
 type Size = { readonly w: number; readonly h: number }
 
-const formatOf = ({ w, h }: Size) =>
-  formats.find(({ variables }) => variables["layout.slide.w"] === w && variables["layout.slide.h"] === h) ?? formats[0]!
+export type Format = { readonly name: string; readonly size: Size; readonly variables: VariableLayer }
+
+const format = (name: string, variables: typeof wide): Format => ({
+  name,
+  size: { w: variables["layout.slide.w"], h: variables["layout.slide.h"] },
+  variables,
+})
+
+export const formats: readonly Format[] = [format("wide", wide), format("standard", standard)]
+
+const formatOf = ({ w, h }: Size) => formats.find(({ size }) => size.w === w && size.h === h) ?? formats[0]!
 
 const fallback = style("neutral")!
 

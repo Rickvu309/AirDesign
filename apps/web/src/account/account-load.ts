@@ -1,7 +1,7 @@
-import { accountRoutes } from "@airdesign/catalog"
+import { accountRoutes, isSlideFormat, type SlideFormat } from "@airdesign/catalog"
 
 export type AccountLoad =
-  | { readonly kind: "account"; readonly email: string; readonly name: string | null }
+  | { readonly kind: "account"; readonly email: string; readonly name: string | null; readonly format: SlideFormat }
   | { readonly kind: "signed-out" }
   | { readonly kind: "unavailable" }
 
@@ -20,10 +20,11 @@ export async function loadAccount(send: typeof fetch = fetch): Promise<AccountLo
     if (response.status !== 200 || !("account" in body) || typeof body.account !== "object" || body.account === null)
       return unavailable
     const account = body.account
-    if (!("email" in account) || typeof account.email !== "string" || !("name" in account)) return unavailable
-    const { email, name } = account
-    if (name !== null && typeof name !== "string") return unavailable
-    return { kind: "account", email, name }
+    if (!("email" in account) || typeof account.email !== "string" || !("name" in account) || !("format" in account))
+      return unavailable
+    const { email, name, format } = account
+    if ((name !== null && typeof name !== "string") || !isSlideFormat(format)) return unavailable
+    return { kind: "account", email, name, format }
   } catch {
     return unavailable
   }

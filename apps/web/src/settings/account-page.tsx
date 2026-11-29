@@ -8,6 +8,7 @@ import { productCopy } from "@/copy/product-copy"
 import { DeleteAccountDialog } from "@/decks/delete-account"
 import { loadAccount, type AccountLoad } from "@/account/account-load"
 import { AccountCard } from "@/settings/account-card"
+import { SlideSizeRow } from "@/settings/slide-size-row"
 import { SettingsPage } from "@/settings/settings-page"
 import { signOut } from "@/account/sign-out"
 import { settingsCopy } from "@/copy/settings-copy"
@@ -55,6 +56,16 @@ export function AccountPage({
           />
         )}
       </Card>
+      {loaded?.kind === "account" && (
+        <Card title={settingsCopy.preferences}>
+          <SlideSizeRow
+            format={loaded.format}
+            onSaved={(format) =>
+              setLoaded((current) => (current?.kind === "account" ? { ...current, format } : current))
+            }
+          />
+        </Card>
+      )}
       {loaded?.kind === "unavailable" ? (
         <Card title={settingsCopy.account}>
           <div role="alert" className="flex items-center justify-between gap-4">

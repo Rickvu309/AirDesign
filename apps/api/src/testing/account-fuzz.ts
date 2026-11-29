@@ -1,6 +1,7 @@
 export const accountFuzzGood = {
   "POST /account/profile": [{ shape: "json", answers: 200, fields: {} }],
   "POST /account/name": [{ shape: "json", answers: 200, fields: { name: "Ada Lovelace" } }],
+  "POST /account/format": [{ shape: "json", answers: 200, fields: { format: "standard" } }],
   "POST /account/agents": [{ shape: "json", answers: 200, says: '"ok":true', fields: {} }],
   "POST /account/agents/revoke": [
     { shape: "json", answers: 403, says: '"refusal":"owner"', fields: { id: "missing" } },

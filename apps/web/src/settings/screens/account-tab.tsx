@@ -1,38 +1,17 @@
-import { useId } from "react"
+import { slideFormats, type SlideFormat } from "@airdesign/catalog"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { settingsAction } from "@/settings/settings-action"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { AccountCard } from "@/settings/account-card"
-import { ModuleRow } from "@/settings/module-row"
+import { PreferenceRow } from "@/settings/preference-row"
 import { SettingsFrame } from "@/settings/settings-frame"
 import { settingsCopy } from "@/settings/settings-sample"
 
-const settingsChoice =
-  "h-8 w-30 border-0 bg-background px-2.5 text-[length:var(--type-dense)] leading-ui-tight shadow-[inset_0_0_0_1px_var(--field-edge)] hover:bg-background"
-
-function PreferenceRow({ title, status, value }: { title: string; status?: string; value: string }) {
-  const titleId = useId()
-  return (
-    <ModuleRow
-      title={title}
-      titleId={titleId}
-      status={status}
-      action={
-        <Select defaultValue={value}>
-          <SelectTrigger aria-labelledby={titleId} className={settingsChoice}>
-            <SelectValue>{(selected: string | null) => selected ?? value}</SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={value}>{value}</SelectItem>
-          </SelectContent>
-        </Select>
-      }
-    />
-  )
-}
+const sizes = slideFormats.map((format) => ({ value: format, label: settingsCopy.slideFormats[format] }))
 
 export function AccountTab() {
+  const [format, setFormat] = useState<SlideFormat>("wide")
   return (
     <SettingsFrame tab="account">
       <Card
@@ -51,14 +30,13 @@ export function AccountTab() {
         }
       />
       <Card title={settingsCopy.preferences}>
-        <div className="flex flex-col gap-3.5">
-          <PreferenceRow title={settingsCopy.language} value={settingsCopy.english} />
-          <PreferenceRow
-            title={settingsCopy.slideSize}
-            status={settingsCopy.slideSizeBody}
-            value={settingsCopy.slideRatio}
-          />
-        </div>
+        <PreferenceRow
+          title={settingsCopy.slideSize}
+          status={settingsCopy.slideSizeBody}
+          value={format}
+          choices={sizes}
+          onPick={setFormat}
+        />
       </Card>
       <AccountCard email={settingsCopy.email} />
     </SettingsFrame>

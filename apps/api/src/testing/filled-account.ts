@@ -1,6 +1,7 @@
 import { scriptOf } from "@airdesign/agent/testing/evals"
 import { createHash, randomBytes } from "node:crypto"
 import {
+  accountRoutes,
   airaRoutes,
   countryHeader,
   deckRoutes,
@@ -98,6 +99,7 @@ async function connected(
 
 export async function fillAccount(served: Served, sql: Sql, email: string): Promise<Filled> {
   const cookie = await signIn(served, email)
+  await posted(served, accountRoutes.format.path, { format: "standard" }, cookie)
   const decks = [await storedDeck(served, cookie), await storedDeck(served, cookie)]
   await posted(served, deckRoutes.trash.path, { deck: decks[1] }, cookie)
   const oauth = await connected(served, cookie)
@@ -128,6 +130,7 @@ export const accountTables = [
   ["session.agent_turn", "email = $1", "email"],
   ["session.credits", "email = $1", "email"],
   ["session.credit_history", "email = $1", "email"],
+  ["deck.account_format", "owner = $1", "email"],
   ["deck.doom", "owner = $1", "email"],
   ["deck.doom_agent_read", "deck = any($1::text[])", "decks"],
   ["deck.doom_edit", "deck in (select id from deck.doom where owner = $1)", "email"],

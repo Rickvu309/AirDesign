@@ -1,12 +1,10 @@
 import { Filmstrip } from "@airdesign/render"
 import { useEffect, useState } from "react"
 import { DeckInitial } from "@/decks/deck-card"
-import { fittedWidth, usePreviewBox, type Size } from "@/decks/deck-preview"
-import { deckThumbnail, thumbnailWidth } from "@/decks/thumbnail-paint"
+import { fittedSlide, usePreviewBox, type Size } from "@/decks/deck-preview"
+import { deckThumbnail, thumbnailWidth, type Thumbnail } from "@/decks/thumbnail-paint"
 import { hairlineShadow } from "@/components/ui/shadows"
 import { cn } from "@/lib/class-names"
-
-const slideRatio = 1080 / 1920
 
 function ThumbnailPaint({
   deck,
@@ -21,28 +19,28 @@ function ThumbnailPaint({
   box: Size
   inset: number
 }) {
-  const [markup, setMarkup] = useState<string | null | undefined>(undefined)
+  const [thumbnail, setThumbnail] = useState<Thumbnail | null | undefined>(undefined)
   useEffect(() => {
     let live = true
     void deckThumbnail(deck, rev).then((painted) => {
-      if (live) setMarkup(painted)
+      if (live) setThumbnail(painted)
     })
     return () => {
       live = false
     }
   }, [deck, rev])
-  if (markup === undefined) return null
-  if (markup === null) return <DeckInitial name={name} />
-  const width = fittedWidth(box, { width: 1920, height: 1080 }, inset)
+  if (thumbnail === undefined) return null
+  if (thumbnail === null) return <DeckInitial name={name} />
+  const { width, height } = fittedSlide(box, thumbnail.size, inset)
   return (
     <div
       data-deck-thumbnail=""
       className={cn("shrink-0 overflow-hidden rounded-xs", hairlineShadow)}
-      style={{ width, height: width * slideRatio }}
+      style={{ width, height }}
     >
       <div
         style={{ width: thumbnailWidth, transform: `scale(${String(width / thumbnailWidth)})`, transformOrigin: "0 0" }}
-        dangerouslySetInnerHTML={{ __html: markup }}
+        dangerouslySetInnerHTML={{ __html: thumbnail.markup }}
       />
     </div>
   )

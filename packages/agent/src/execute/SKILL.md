@@ -11,7 +11,7 @@ description: "How to read and change a deck with `airdesign_execute`: the script
 
 Start with `airdesign_get_app_state` to find your decks, an open deck and its selection when available. Use `cursor: next` to see more decks.
 
-To start a new deck, omit `deck` and `runId` and send the script `createDeck({ name: "Quarterly review", style: "neutral" })`. Both fields are optional. Use one `createDeck` call per script. The answer gives you the new deck id and its first slide id. Use that deck id in later calls to fill the deck. Read the `slides` guide before designing.
+To start a new deck, omit `deck` and `runId` and send the script `createDeck({ name: "Quarterly review", style: "neutral" })`, once per script. Fields are optional; `format` is `"standard"` for 4:3 or `"wide"` for 16:9, and defaults to the person's slide size. The answer gives the new deck id and its first slide id for later calls. Read the `slides` guide before designing.
 
 ## The script
 

@@ -85,7 +85,7 @@ test("error notices match their white pill with a light close button and give th
   const longName = "Quarterly Pricing Strategy Review for Regional Enterprise Leads"
   await page.setViewportSize({ width: 1470, height: 923 })
   await page.route("**/account/profile", (route) =>
-    route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person" } } }),
+    route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person", format: "wide" } } }),
   )
   await page.route("**/decks/list", (route) =>
     route.fulfill({
@@ -162,7 +162,7 @@ test("error notices match their white pill with a light close button and give th
 test("status toasts size to their words within a sensible maximum and stay centered over main", async ({ page }) => {
   await page.setViewportSize({ width: 1470, height: 923 })
   await page.route("**/account/profile", (route) =>
-    route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person" } } }),
+    route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person", format: "wide" } } }),
   )
   await page.route("**/aira/usage", (route) =>
     route.fulfill({

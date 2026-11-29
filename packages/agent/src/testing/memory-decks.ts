@@ -71,7 +71,7 @@ export function memoryDecks(start: () => doom.Doom, initial: ReadonlyMap<string,
       ok: true,
       decks: [...decks].map(([deck, fold]) => ({ deck, name: doom.deckName(fold), rev: fold.rev })),
     }),
-    create: async (asked, theme, once) => {
+    create: async (asked, theme, _format, once) => {
       const name = asked ?? starts.deckName
       const read = readDeckId(`d${shortHash(once)}`)
       if (!read.ok) return refusal("deck")

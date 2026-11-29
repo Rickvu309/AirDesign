@@ -12,4 +12,9 @@ export const settingsCopy = {
   signedIn: "Signed in with email",
   signOut: "Sign out",
   deleteAccount: "Delete account",
+  preferences: "Preferences",
+  slideSize: "Slide size",
+  slideSizeBody: "For new decks",
+  slideFormats: { wide: "16:9", standard: "4:3" },
+  slideSizeFailed: "Unable to save your slide size. Check your connection and try again.",
 } as const

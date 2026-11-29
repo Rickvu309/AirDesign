@@ -1,4 +1,4 @@
-import type { DeckId, DoomRefusal, TabSelection } from "@airdesign/catalog"
+import type { DeckId, DoomRefusal, SlideFormat, TabSelection } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { NamedImages } from "./named-image.js"
@@ -51,6 +51,7 @@ export type DeckHost = {
   readonly create: (
     name: string | undefined,
     theme: doom.Theme | undefined,
+    format: SlideFormat | undefined,
     once: string,
   ) => Promise<Opened | DoomRefusal>
   readonly open: (deck: DeckId) => Promise<Opened | DoomRefusal>
