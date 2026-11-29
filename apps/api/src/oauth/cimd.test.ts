@@ -201,6 +201,32 @@ describe("fetching a client's metadata document", () => {
     }
   })
 
+  it("takes ChatGPT's document, which prefers a private key but also signs in without one", async () => {
+    const chatgpt = "https://chatgpt.com/oauth/client.json"
+    const served = servedDocuments({ "chatgpt.com": ["104.18.32.47"] })
+    served.pages.set(chatgpt, {
+      status: 200,
+      body: documentBytes({
+        client_id: chatgpt,
+        client_uri: "https://chatgpt.com/",
+        redirect_uris: ["https://chatgpt.com/connector_platform_oauth_redirect"],
+        token_endpoint_auth_method: "private_key_jwt",
+        token_endpoint_auth_methods_supported: ["none", "private_key_jwt"],
+        grant_types: ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:jwt-bearer"],
+        response_types: ["code"],
+        client_name: "ChatGPT",
+        logo_uri: "https://persistent.oaistatic.com/sonic/misc/openai-logo.png",
+        token_endpoint_auth_signing_alg: "RS256",
+        jwks_uri: "https://chatgpt.com/oauth/jwks.json",
+      }),
+    })
+    expect(await fetchClientDocument(chatgpt, served.net)).toEqual({
+      ok: true,
+      name: "ChatGPT",
+      redirectUris: ["https://chatgpt.com/connector_platform_oauth_redirect"],
+    })
+  })
+
   it("takes a document that leaves its sign-in method, grants and responses to the defaults", async () => {
     const bare = { client_id: id, client_name: "Agent", redirect_uris: ["https://agent.example.com/callback"] }
     expect(await fetchClientDocument(id, serving(bare).net)).toMatchObject({ ok: true })
