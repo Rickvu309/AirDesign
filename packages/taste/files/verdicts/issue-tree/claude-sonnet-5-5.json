@@ -1,0 +1,576 @@
+{
+  "block": "issue-tree",
+  "definition": "sha256:d66fe1769e63123b1742406548fd1e0a09dccacea1eda896387cf68651df2f30",
+  "checklist": "sha256:5a915ca551b145c85a993421d125e0582f4c19ca34f787519d84dd0ca89c07ab",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The left box asks Why did operating profit fall 12% in Q3? and sits alone as the root."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell vs Costs rose, Prices fell vs Volume fell, Fewer customers vs Each customer ordered less, Cost of goods vs Operating costs are each distinct."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit is revenue minus costs, revenue splits into price and volume, volume into customers and basket size, costs into goods and operating; each split covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Branches go from a profit question to revenue or costs, then to price, volume, customers, basket size, cost of goods and operating costs, each more investigable."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node hangs off one bracket from one parent, so each traces to the root by one chain."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are two peer boxes in one column, with the root alone in the column to their left."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Elbow connectors run in the gaps between columns; no link passes through another node or crosses another branch."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box and leaf has a visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no C4 meaning; boxes are plain rectangles and the outline only marks the proven path."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways appear."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the accent colour marks the proven path consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Muted text and Disproven measure about 6.4:1, Proven about 6.4:1, and the bold text is higher, all above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each Proven, Disproven or Open label sits in the right column on the same row as the leaf it judges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Revenue fell, Prices fell, Volume fell, Costs rose and Cost of goods rose are used the same way in box and leaf text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label, Fewer customers ordered: active accounts down 9%, fits on one line with its meaning intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 and $41M appear, both ordinary and not coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted leaves and verdict labels measure about 6.4:1 and Proven about 6.4:1, all above 4.5:1."
+      }
+    },
+    "consulting": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The left box asks Why did operating profit fall 12% in Q3? and sits alone as the root."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell vs Costs rose, Prices fell vs Volume fell, Fewer customers vs Each customer ordered less, Cost of goods vs Operating costs are each distinct."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit is revenue minus costs, revenue splits into price and volume, volume into customers and basket size, costs into goods and operating; each split covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Branches go from a profit question to revenue or costs, then to price, volume, customers, basket size, cost of goods and operating costs, each more investigable."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node hangs off one bracket from one parent, so each traces to the root by one chain."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are two peer boxes in one column, with the root alone in the column to their left."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Elbow connectors run in the gaps between columns; no link passes through another node or crosses another branch."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box and leaf has a visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no C4 meaning; boxes are plain rectangles and the outline only marks the proven path."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways appear."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the accent colour marks the proven path consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Muted text and Disproven measure about 5.8:1, Proven about 5.7:1, and the bold text is higher, all above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each Proven, Disproven or Open label sits in the right column on the same row as the leaf it judges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Revenue fell, Prices fell, Volume fell, Costs rose and Cost of goods rose are used the same way in box and leaf text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label, Fewer customers ordered: active accounts down 9%, fits on one line with its meaning intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 and $41M appear, both ordinary and not coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted leaves and verdict labels measure about 5.8:1 and Proven about 5.7:1, all above 4.5:1."
+      }
+    },
+    "editorial": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The left box asks Why did operating profit fall 12% in Q3? and sits alone as the root."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell vs Costs rose, Prices fell vs Volume fell, Fewer customers vs Each customer ordered less, Cost of goods vs Operating costs are each distinct."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit is revenue minus costs, revenue splits into price and volume, volume into customers and basket size, costs into goods and operating; each split covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Branches go from a profit question to revenue or costs, then to price, volume, customers, basket size, cost of goods and operating costs, each more investigable."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node hangs off one bracket from one parent, so each traces to the root by one chain."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are two peer boxes in one column, with the root alone in the column to their left."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Elbow connectors run in the gaps between columns; no link passes through another node or crosses another branch."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box and leaf has a visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no C4 meaning; boxes are plain rectangles and the outline only marks the proven path."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways appear."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the accent colour marks the proven path consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Muted text and Disproven measure about 6.0:1, Proven about 5.3:1, and the bold text is higher, all above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each Proven, Disproven or Open label sits in the right column on the same row as the leaf it judges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Revenue fell, Prices fell, Volume fell, Costs rose and Cost of goods rose are used the same way in box and leaf text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Fewer customers ordered: active accounts down 9% wraps to a second line leaving 9% alone, but nothing is cut and the meaning is intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 and $41M appear, both ordinary and not coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted leaves and verdict labels measure about 6.0:1 and Proven about 5.3:1, all above 4.5:1."
+      }
+    },
+    "midnight": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The left box asks Why did operating profit fall 12% in Q3? and sits alone as the root."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell vs Costs rose, Prices fell vs Volume fell, Fewer customers vs Each customer ordered less, Cost of goods vs Operating costs are each distinct."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit is revenue minus costs, revenue splits into price and volume, volume into customers and basket size, costs into goods and operating; each split covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Branches go from a profit question to revenue or costs, then to price, volume, customers, basket size, cost of goods and operating costs, each more investigable."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node hangs off one bracket from one parent, so each traces to the root by one chain."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are two peer boxes in one column, with the root alone in the column to their left."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Elbow connectors run in the gaps between columns; no link passes through another node or crosses another branch."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box and leaf has a visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no C4 meaning; boxes are plain rectangles and the outline only marks the proven path."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways appear."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the accent colour marks the proven path consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Muted text and Disproven measure about 7.4:1, Proven about 6.7:1, and the bold text is higher, all above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each Proven, Disproven or Open label sits in the right column on the same row as the leaf it judges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Revenue fell, Prices fell, Volume fell, Costs rose and Cost of goods rose are used the same way in box and leaf text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Fewer customers ordered: active accounts down 9% wraps to a second line leaving 9% alone, but nothing is cut and the meaning is intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 and $41M appear, both ordinary and not coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted leaves and verdict labels measure about 7.4:1 and Proven about 6.7:1, all above 4.5:1."
+      }
+    },
+    "neutral": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The left box asks Why did operating profit fall 12% in Q3? and sits alone as the root."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell vs Costs rose, Prices fell vs Volume fell, Fewer customers vs Each customer ordered less, Cost of goods vs Operating costs are each distinct."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit is revenue minus costs, revenue splits into price and volume, volume into customers and basket size, costs into goods and operating; each split covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Branches go from a profit question to revenue or costs, then to price, volume, customers, basket size, cost of goods and operating costs, each more investigable."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node hangs off one bracket from one parent, so each traces to the root by one chain."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are two peer boxes in one column, with the root alone in the column to their left."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Elbow connectors run in the gaps between columns; no link passes through another node or crosses another branch."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box and leaf has a visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no C4 meaning; boxes are plain rectangles and the outline only marks the proven path."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways appear."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the accent colour marks the proven path consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Muted text and Disproven measure about 6.0:1, Proven about 5.9:1, and the bold text is higher, all above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each Proven, Disproven or Open label sits in the right column on the same row as the leaf it judges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Revenue fell, Prices fell, Volume fell, Costs rose and Cost of goods rose are used the same way in box and leaf text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Fewer customers ordered: active accounts down 9% wraps to a second line leaving 9% alone, but nothing is cut and the meaning is intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 and $41M appear, both ordinary and not coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted leaves and verdict labels measure about 6.0:1 and Proven about 5.9:1, all above 4.5:1."
+      }
+    },
+    "technical": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The left box asks Why did operating profit fall 12% in Q3? and sits alone as the root."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell vs Costs rose, Prices fell vs Volume fell, Fewer customers vs Each customer ordered less, Cost of goods vs Operating costs are each distinct."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit is revenue minus costs, revenue splits into price and volume, volume into customers and basket size, costs into goods and operating; each split covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Branches go from a profit question to revenue or costs, then to price, volume, customers, basket size, cost of goods and operating costs, each more investigable."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node hangs off one bracket from one parent, so each traces to the root by one chain."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose are two peer boxes in one column, with the root alone in the column to their left."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Elbow connectors run in the gaps between columns; no link passes through another node or crosses another branch."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box and leaf has a visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no C4 meaning; boxes are plain rectangles and the outline only marks the proven path."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways appear."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the accent colour marks the proven path consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Muted text and Disproven measure about 7.2:1, Proven about 7.5:1, and the bold text is higher, all above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each Proven, Disproven or Open label sits in the right column on the same row as the leaf it judges."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Revenue fell, Prices fell, Volume fell, Costs rose and Cost of goods rose are used the same way in box and leaf text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Fewer customers ordered: active accounts down 9% wraps to a second line leaving 9% alone, but nothing is cut and the meaning is intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 and $41M appear, both ordinary and not coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted leaves and verdict labels measure about 7.2:1 and Proven about 7.5:1, all above 4.5:1."
+      }
+    }
+  }
+}

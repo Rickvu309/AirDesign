@@ -14,7 +14,7 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 Options, chosen by what the slide must explain. Copy them from `kit`; each recipe is a script you run.
 
 - A system's parts and how they connect: `diagrams/architecture`.
-- Steps in order, a request path, a pipeline: `diagrams/process-flow`.
+- Steps in order, a request path, a pipeline: the `process-flow` block from the kit skill.
 - Options against criteria: `charts/table`, the chosen row marked, or the `comparison` block from the kit skill for two or three.
 - A canary, rollout or experiment: `charts/line`, the changed group in the accent against the unchanged baseline in gray, the change marked.
 - A measurement over versions or time: `charts/line` or the `column` block from the kit skill. Ranked costs or latencies: the `bar` block from the kit skill.

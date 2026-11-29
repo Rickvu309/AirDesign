@@ -57,6 +57,13 @@ export const sample = (name: string, value: string): any => {
 export const withData = (name: string, data: Readonly<Record<string, unknown>>) =>
   Object.entries(data).reduce((script, [field, value]) => given(script, field, value), recipe(name))
 
+export const blockScript = (name: string, props: Readonly<Record<string, unknown>> = {}) =>
+  [
+    `const slide = "<slide id>"`,
+    `const v = variables({})`,
+    `insert({ kind: "block", block: ${JSON.stringify(name)}, parent: slide, box: { x: v["layout.margin.side"], y: v["layout.region.body.y"] }, ...${JSON.stringify(props)} })`,
+  ].join("\n")
+
 export type Layer = {
   readonly id: string
   readonly name: string
@@ -80,6 +87,19 @@ export function picture(fold: doom.Doom, frame: doom.NodeId) {
   }
   const top = flat(doom.resolveSlide(fold, slide, estimate)).find((each) => each.id === frame)!
   walk(top, 0, 0)
+  const frames = new Map(
+    placed.flatMap(({ node, x, y }) => {
+      const stored = fold.nodes.get(node.id as doom.NodeId)!
+      return stored.type === "frame"
+        ? [
+            [
+              doom.propOf(stored, "name") ?? "",
+              { id: node.id, box: { x: x + node.box.x, y: y + node.box.y, w: node.box.w, h: node.box.h } },
+            ] as const,
+          ]
+        : []
+    }),
+  )
   const layers = placed.flatMap(({ node, x, y }): Layer[] => {
     const stored = fold.nodes.get(node.id as doom.NodeId)!
     if (stored.type === "frame") return []
@@ -111,7 +131,12 @@ export function picture(fold: doom.Doom, frame: doom.NodeId) {
     expect(found, name).toHaveLength(1)
     return found[0]!
   }
-  return { layers, lines, named }
+  const framed = (name: string) => {
+    const found = frames.get(name)
+    expect(found, name).toBeDefined()
+    return found!
+  }
+  return { layers, lines, named, framed }
 }
 
 const flat = (all: readonly doom.Resolved[]): readonly doom.Resolved[] =>

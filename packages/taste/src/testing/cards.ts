@@ -96,16 +96,20 @@ export function cards(dir = cardsDir()): ReadonlyMap<string, Card> {
   return found
 }
 
+const layerNames = new Proxy({}, { get: (_, name) => name })
+
 const canonical = (value: unknown): unknown =>
-  Array.isArray(value)
-    ? value.map(canonical)
-    : typeof value === "object" && value !== null
-      ? Object.fromEntries(
-          Object.keys(value)
-            .sort()
-            .map((key) => [key, canonical((value as Record<string, unknown>)[key])]),
-        )
-      : value
+  typeof value === "function"
+    ? canonical(value(layerNames))
+    : Array.isArray(value)
+      ? value.map(canonical)
+      : typeof value === "object" && value !== null
+        ? Object.fromEntries(
+            Object.keys(value)
+              .sort()
+              .map((key) => [key, canonical((value as Record<string, unknown>)[key])]),
+          )
+        : value
 
 export function digest(value: unknown): string {
   const { createHash } = process.getBuiltinModule("node:crypto")

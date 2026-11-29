@@ -1,0 +1,164 @@
+import { type Branch, BlockPropertyError, type Finding, branches, blockRules, text } from "../block-props.js"
+import type { Child } from "../block-tree.js"
+import type { Kit } from "../parts/definition.js"
+import { defineBlock } from "./definition.js"
+
+type Placed = { readonly branch: Branch; readonly depth: number; readonly parent: string | undefined }
+
+const rules = blockRules({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, leafShare: 4 })
+
+const statusWords: Readonly<Record<Finding, string>> = { proven: "Proven", disproven: "Disproven", open: "Open" }
+const tones = { proven: "emphasised", disproven: "muted", open: "default" } as const
+
+const refuse = (note: string): never => {
+  throw new BlockPropertyError("branches", `issue-tree: ${note}`)
+}
+
+function placed(question: string, tree: readonly Branch[]): readonly Placed[] {
+  const all: Placed[] = []
+  const walk = (branch: Branch, depth: number, parent: string | undefined) => {
+    const kids = branch.children ?? []
+    if (kids.length === 1 || kids.length > rules.split)
+      refuse(`"${branch.text}" splits into ${String(kids.length)}; a split takes 2 to ${String(rules.split)} parts`)
+    if (kids.length > 0 && branch.status !== undefined)
+      refuse(`"${branch.text}" has children, so they carry its status; remove its status`)
+    if (kids.length === 0 && branch.status === undefined)
+      refuse(`"${branch.text}" needs a status: proven, disproven or open`)
+    all.push({ branch, depth, parent })
+    for (const kid of kids) walk(kid, depth + 1, branch.text)
+  }
+  walk({ text: question, children: tree }, 0, undefined)
+  const said = all.map(({ branch }) => branch.text)
+  const twice = said.find((each, at) => said.indexOf(each) !== at)
+  if (twice !== undefined) refuse(`"${twice}" appears twice; each node in a tree says something different`)
+  return all
+}
+
+const isLeaf = ({ branch }: Placed) => (branch.children ?? []).length === 0
+const lit = (branch: Branch): boolean =>
+  (branch.children ?? []).length === 0 ? branch.status === "proven" : (branch.children ?? []).some(lit)
+
+function leafRow(kit: Kit, { branch, depth }: Placed, levels: number, small: boolean): Child {
+  const status = branch.status ?? "open"
+  return {
+    type: "frame",
+    name: `${branch.text} row`,
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      graph: { rank: depth, span: levels - depth + 1 },
+      layout: {
+        mode: "row",
+        gap: "{gap.group}",
+        padding: { t: "{space.050}", r: 0, b: "{space.050}", l: "{gap.related}" },
+        align: "center-left",
+      },
+    },
+    children: [
+      kit.part("note", {
+        name: branch.text,
+        text: branch.text,
+        emphasis: tones[status],
+        size: small ? "small" : "regular",
+      }),
+      kit.part(
+        "label",
+        { name: `${branch.text} status`, text: statusWords[status], size: "small", emphasis: tones[status] },
+        { sizing: { w: "hug", h: "hug", minW: "{sizing.status}" } },
+      ),
+    ],
+  }
+}
+
+export const issueTree = defineBlock({
+  name: "issue-tree",
+  need: "Break one question into two to four branches, each into the hypotheses that would answer it: two or three levels, up to twelve leaves, each proven, disproven or open. Make each split cover its parent whole.",
+  layout: "graph",
+  props: {
+    question: text("Why did operating profit fall 12% in Q3?"),
+    branches: branches(
+      [
+        {
+          text: "Revenue fell",
+          children: [
+            { text: "Prices fell: list prices and discounts held", status: "disproven" },
+            {
+              text: "Volume fell",
+              children: [
+                { text: "Fewer customers ordered: active accounts down 9%", status: "proven" },
+                { text: "Each customer ordered less: basket size flat", status: "disproven" },
+              ],
+            },
+          ],
+        },
+        {
+          text: "Costs rose",
+          children: [
+            { text: "Cost of goods rose: supplier invoices due in October", status: "open" },
+            { text: "Operating costs rose: flat at $41M", status: "disproven" },
+          ],
+        },
+      ],
+      rules.levels,
+    ),
+  },
+  variants: [],
+  build: ({ question, branches: tree }, kit) => {
+    if (question.trim() === "")
+      throw new BlockPropertyError("question", "issue-tree: ask the question the tree answers")
+    if (tree.length < 2 || tree.length > rules.split)
+      refuse(`the question splits into ${String(tree.length)}; a split takes 2 to ${String(rules.split)} branches`)
+    const all = placed(question, tree)
+    const leaves = all.filter(isLeaf)
+    const levels = Math.max(...leaves.map(({ depth }) => depth))
+    if (levels < 2)
+      refuse(`give every branch its hypotheses: a tree takes 2 to ${String(rules.levels)} levels under the question`)
+    if (leaves.length > rules.leaves)
+      refuse(
+        `the tree has ${String(leaves.length)} leaves; keep ${String(rules.leaves)} at most, or give each branch its own slide`,
+      )
+    const small = leaves.length > rules.fullSizeLeaves
+    const nodes = all.map((each) =>
+      isLeaf(each)
+        ? leafRow(kit, each, levels, small)
+        : kit.part(
+            "node",
+            {
+              name: each.branch.text,
+              text: each.branch.text,
+              emphasis: lit(each.branch) ? "emphasised" : "default",
+              size: "small",
+            },
+            { sizing: { w: "fill", h: "hug" }, graph: { rank: each.depth } },
+          ),
+    )
+    const lines = all
+      .filter(({ parent }) => parent !== undefined)
+      .toSorted((one, two) => Number(lit(one.branch)) - Number(lit(two.branch)))
+      .map((each) =>
+        kit.part("branch", {
+          name: `${each.parent!} to ${each.branch.text}`,
+          from: each.parent!,
+          to: isLeaf(each) ? `${each.branch.text} row` : each.branch.text,
+          emphasis: lit(each.branch) ? "emphasised" : "default",
+        }),
+      )
+    return {
+      type: "frame",
+      name: "Issue tree",
+      props: {
+        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        layout: {
+          mode: "graph",
+          direction: "right",
+          arrange: "tree",
+          ranks: [...Array.from({ length: levels }, () => ({ fr: 1 })), { fr: rules.leafShare }],
+          rankGap: levels === 2 ? "{space.700}" : "{space.600}",
+          gap: "{space.100}",
+          padding: { t: 0, r: 0, b: 0, l: 0 },
+        },
+      },
+      children: [...nodes, ...lines],
+    }
+  },
+})

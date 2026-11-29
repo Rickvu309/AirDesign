@@ -1,0 +1,408 @@
+{
+  "block": "process-flow",
+  "definition": "sha256:503dbe86829cb98f417873eabdb9f1fe29fae4d639553fd92b6a51449cf6fc8f",
+  "checklist": "sha256:1de30f62b356fa52bc1c4510ea7b0fc7ea01447aaf9a19a610c8c3810fd941a0",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Four boxes show Take the order, Pick and pack, Hand to carrier, and Deliver."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The order enters the queue before packing, then moves to carrier handoff and delivery on one unbranched chain."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All three arrowheads point right along the same horizontal axis."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Take, Pick and pack, Hand, and Deliver are imperative verbs, and each heading fits on one line."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "The blue outline makes Pick and pack most prominent, the light blue fill marks Take the order as completed, and both pale gray pending boxes have legible headings."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "All three connectors use the same solid shaft and triangular arrowhead."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The four equal-height boxes share a top and bottom edge, and arrows bridge the gaps."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "The queue, warehouse, pickup, and delivery details each sit directly beneath their own box and stay within its width."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This order-fulfillment flow gives all four action boxes visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes name fulfillment steps in a process flow with no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The diagram shows fulfillment actions and their details, with no C4 nodes."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes are order-fulfillment steps with no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rectangles show fulfillment steps and use an outline to call out the current step."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The fulfillment path links four rectangles in sequence, with no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The fills distinguish progress states in a fulfillment flow with no C4 node colors."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The four headings and their details have a lowest sampled text-to-background contrast of 6.37:1."
+      }
+    },
+    "consulting": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Four boxes show Take the order, Pick and pack, Hand to carrier, and Deliver."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The order enters the queue before packing, then moves to carrier handoff and delivery on one unbranched chain."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All three arrowheads point right along the same horizontal axis."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Take, Pick and pack, Hand, and Deliver are imperative verbs, and each heading fits on one line."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "The bright blue outline makes Pick and pack most prominent, the periwinkle fill marks Take the order as completed, and both pale gray pending boxes have legible headings."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "All three connectors use the same solid shaft and triangular arrowhead."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The four equal-height boxes share a top and bottom edge, and arrows bridge the gaps."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "The queue, warehouse, pickup, and delivery details each sit directly beneath their own box and stay within its width."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This order-fulfillment flow gives all four action boxes visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes name fulfillment steps in a process flow with no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The diagram shows fulfillment actions and their details, with no C4 nodes."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes are order-fulfillment steps with no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rectangles show fulfillment steps and use an outline to call out the current step."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The fulfillment path links four rectangles in sequence, with no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The fills distinguish progress states in a fulfillment flow with no C4 node colors."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The four headings and their details have a lowest sampled text-to-background contrast of 5.83:1."
+      }
+    },
+    "editorial": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Four boxes show Take the order, Pick and pack, Hand to carrier, and Deliver."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The order enters the queue before packing, then moves to carrier handoff and delivery on one unbranched chain."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All three arrowheads point right along the same horizontal axis."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Take, Pick and pack, Hand, and Deliver are imperative verbs, and each heading fits on one line."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "The rust outline makes Pick and pack most prominent, the warm tan fill marks Take the order as completed, and both pale beige pending boxes have legible headings."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "All three connectors use the same solid shaft and triangular arrowhead."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The four equal-height boxes share a top and bottom edge, and arrows bridge the gaps."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "The queue, warehouse, pickup, and delivery details each sit directly beneath their own box and stay within its width."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This order-fulfillment flow gives all four action boxes visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes name fulfillment steps in a process flow with no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The diagram shows fulfillment actions and their details, with no C4 nodes."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes are order-fulfillment steps with no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rectangles show fulfillment steps and use an outline to call out the current step."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The fulfillment path links four rectangles in sequence, with no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The fills distinguish progress states in a fulfillment flow with no C4 node colors."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The four headings and their details have a lowest sampled text-to-background contrast of 5.98:1."
+      }
+    },
+    "midnight": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Four boxes show Take the order, Pick and pack, Hand to carrier, and Deliver."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The order enters the queue before packing, then moves to carrier handoff and delivery on one unbranched chain."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All three arrowheads point right along the same horizontal axis."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Take, Pick and pack, Hand, and Deliver are imperative verbs, and each heading fits on one line."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "The light blue outline makes Pick and pack most prominent, the medium blue fill marks Take the order as completed, and both dark slate pending boxes have legible headings."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "All three connectors use the same solid shaft and triangular arrowhead."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The four equal-height boxes share a top and bottom edge, and arrows bridge the gaps."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "The queue, warehouse, pickup, and delivery details each sit directly beneath their own box and stay within its width."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This order-fulfillment flow gives all four action boxes visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes name fulfillment steps in a process flow with no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The diagram shows fulfillment actions and their details, with no C4 nodes."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes are order-fulfillment steps with no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rectangles show fulfillment steps and use an outline to call out the current step."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The fulfillment path links four rectangles in sequence, with no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The fills distinguish progress states in a fulfillment flow with no C4 node colors."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The four headings and their details have a lowest sampled text-to-background contrast of 7.35:1."
+      }
+    },
+    "neutral": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Four boxes show Take the order, Pick and pack, Hand to carrier, and Deliver."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The order enters the queue before packing, then moves to carrier handoff and delivery on one unbranched chain."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All three arrowheads point right along the same horizontal axis."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Take, Pick and pack, Hand, and Deliver are imperative verbs, and each heading fits on one line."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "The blue outline makes Pick and pack most prominent, the muted blue fill marks Take the order as completed, and both pale gray pending boxes have legible headings."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "All three connectors use the same solid shaft and triangular arrowhead."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The four equal-height boxes share a top and bottom edge, and arrows bridge the gaps."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "The queue, warehouse, pickup, and delivery details each sit directly beneath their own box and stay within its width."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This order-fulfillment flow gives all four action boxes visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes name fulfillment steps in a process flow with no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The diagram shows fulfillment actions and their details, with no C4 nodes."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes are order-fulfillment steps with no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rectangles show fulfillment steps and use an outline to call out the current step."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The fulfillment path links four rectangles in sequence, with no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The fills distinguish progress states in a fulfillment flow with no C4 node colors."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The four headings and their details have a lowest sampled text-to-background contrast of 5.96:1."
+      }
+    },
+    "technical": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Four boxes show Take the order, Pick and pack, Hand to carrier, and Deliver."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "The order enters the queue before packing, then moves to carrier handoff and delivery on one unbranched chain."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "All three arrowheads point right along the same horizontal axis."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Take, Pick and pack, Hand, and Deliver are imperative verbs, and each heading fits on one line."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "The dark blue outline makes Pick and pack most prominent, the slate blue fill marks Take the order as completed, and both pale blue-gray pending boxes have legible headings."
+      },
+      "process-link-key": {
+        "answer": "yes",
+        "evidence": "All three connectors use the same solid shaft and triangular arrowhead."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "The four equal-height boxes share a top and bottom edge, and arrows bridge the gaps."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "The queue, warehouse, pickup, and delivery details each sit directly beneath their own box and stay within its width."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This order-fulfillment flow gives all four action boxes visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes name fulfillment steps in a process flow with no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The diagram shows fulfillment actions and their details, with no C4 nodes."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes are order-fulfillment steps with no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rectangles show fulfillment steps and use an outline to call out the current step."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The fulfillment path links four rectangles in sequence, with no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The fills distinguish progress states in a fulfillment flow with no C4 node colors."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The four headings and their details have a lowest sampled text-to-background contrast of 7.22:1."
+      }
+    }
+  }
+}

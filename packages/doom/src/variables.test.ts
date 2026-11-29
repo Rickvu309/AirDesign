@@ -79,6 +79,7 @@ describe("variables", () => {
   it("lets a name set only the fields its category is scoped to", () => {
     expect(misbinding("radius.card", ["radius"])).toBeUndefined()
     expect(misbinding("gap.group", ["layout", "gap"])).toBeUndefined()
+    expect(misbinding("space.600", ["layout", "rankGap"])).toBeUndefined()
     expect(misbinding("inset.card", ["text", "padding", "b"])).toBeUndefined()
     expect(misbinding("stroke.thin", ["stroke", "sides", "t"])).toBeUndefined()
     expect(misbinding("sizing.dot", ["box", "h"])).toBeUndefined()

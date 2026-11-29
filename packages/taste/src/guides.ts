@@ -18,11 +18,16 @@ export type Guide = {
 const manifest = "SKILL.md"
 const blockList = "{{blocks}}"
 
+const defaultWords = (value: unknown): string =>
+  Array.isArray(value) && value.length > 1
+    ? `${String(value.length)} items, the first \`${JSON.stringify(value[0])}\``
+    : `\`${JSON.stringify(value)}\``
+
 function listBlocks(): string {
   return blocks()
     .map(({ name, need, props, variants }) => {
       const properties = Object.entries(props).map(
-        ([key, { type, default: value }]) => `  - \`${key}\` (${type}). Default: \`${JSON.stringify(value)}\`.`,
+        ([key, { type, default: value }]) => `  - \`${key}\` (${type}). Default: ${defaultWords(value)}.`,
       )
       const kinds = variants.length === 0 ? [] : [`  - Variants: ${variants.join(", ")}.`]
       return [`- \`${name}\`. ${need}`, ...properties, ...kinds].join("\n")

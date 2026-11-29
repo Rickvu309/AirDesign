@@ -1,0 +1,21 @@
+import { choice, emphasis, emphases, text } from "../block-props.js"
+import { definePart } from "./definition.js"
+import { directions, lineLayer } from "./line-layer.js"
+
+export const arrow = definePart({
+  name: "arrow",
+  group: "connector",
+  tier: "simple",
+  props: { name: text("Arrow"), from: text(""), to: text(""), direction: choice(directions, "right"), emphasis },
+  variants: emphases,
+  settings: {
+    colors: { default: "text2", emphasised: "accent1", muted: "text2" },
+    weights: {
+      default: "{part.arrow.weight.default}",
+      emphasised: "{part.arrow.weight.emphasised}",
+      muted: "{part.arrow.weight.muted}",
+    },
+    head: "triangle",
+  },
+  build: lineLayer,
+})

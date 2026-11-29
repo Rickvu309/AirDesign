@@ -1,0 +1,576 @@
+{
+  "block": "issue-tree",
+  "definition": "sha256:d66fe1769e63123b1742406548fd1e0a09dccacea1eda896387cf68651df2f30",
+  "checklist": "sha256:5a915ca551b145c85a993421d125e0582f4c19ca34f787519d84dd0ca89c07ab",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The single leftmost box asks why operating profit fell 12% in Q3."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "The splits distinguish revenue from costs, price from volume, customer count from amount per customer, and cost of goods from operating costs."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and costs account for operating profit, with price and volume, buyer count and amount ordered per buyer, and the two cost buckets covering the visible subquestions."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "The revenue branch narrows from the profit drop to volume, then to fewer customers ordering and a 9% decline in active accounts."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf traces through one connector fork and one parent chain to the profit question."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose share one column immediately to the right of the stand-alone root column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "The elbow connectors run through the gaps between columns and meet only at their own branch junctions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The exhibit is a profit issue tree, and each box and leaf has a visible label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The tree branches into financial hypotheses and contains no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes state possible causes of the profit drop, with no C4 elements."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The diagram shows financial hypotheses and contains no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Box outlines highlight a path through the financial hypotheses in the issue tree."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The forks connect financial hypotheses in an issue tree with no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The accent color traces the proven branch in the issue tree."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The box headings and hypothesis text stand out on their immediate backgrounds, with at least 6.37:1 in the sampled node text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each hypothesis sits at a branch endpoint, and each status aligns with the corresponding hypothesis row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The branch labels use the same financial vocabulary as the root and leaf evidence, including costs and prices."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All node, hypothesis, and status labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The issue tree contains hypothesis labels and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram has branches and status labels, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This profit issue tree uses sans-serif labels and has no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The financial labels use ordinary quarter and currency notation, Q3 and $41M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The hypothesis text and status labels, including the blue Proven label, have a lowest sampled contrast of 6.37:1."
+      }
+    },
+    "consulting": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The single leftmost box asks why operating profit fell 12% in Q3."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "The splits distinguish revenue from costs, price from volume, customer count from amount per customer, and cost of goods from operating costs."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and costs account for operating profit, with price and volume, buyer count and amount ordered per buyer, and the two cost buckets covering the visible subquestions."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "The revenue branch narrows from the profit drop to volume, then to fewer customers ordering and a 9% decline in active accounts."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf traces through one connector fork and one parent chain to the profit question."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose share one column immediately to the right of the stand-alone root column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "The elbow connectors run through the gaps between columns and meet only at their own branch junctions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The exhibit is a profit issue tree, and each box and leaf has a visible label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The tree branches into financial hypotheses and contains no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes state possible causes of the profit drop, with no C4 elements."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The diagram shows financial hypotheses and contains no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Box outlines highlight a path through the financial hypotheses in the issue tree."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The forks connect financial hypotheses in an issue tree with no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The accent color traces the proven branch in the issue tree."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The box headings and hypothesis text stand out on their immediate backgrounds, with at least 5.83:1 in the sampled node text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each hypothesis sits at a branch endpoint, and each status aligns with the corresponding hypothesis row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The branch labels use the same financial vocabulary as the root and leaf evidence, including costs and prices."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All node, hypothesis, and status labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The issue tree contains hypothesis labels and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram has branches and status labels, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This profit issue tree uses sans-serif labels and has no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The financial labels use ordinary quarter and currency notation, Q3 and $41M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The hypothesis text and status labels, including the bright blue Proven label, have a lowest sampled contrast of 5.69:1."
+      }
+    },
+    "editorial": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The single leftmost box asks why operating profit fell 12% in Q3."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "The splits distinguish revenue from costs, price from volume, customer count from amount per customer, and cost of goods from operating costs."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and costs account for operating profit, with price and volume, buyer count and amount ordered per buyer, and the two cost buckets covering the visible subquestions."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "The revenue branch narrows from the profit drop to volume, then to fewer customers ordering and a 9% decline in active accounts."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf traces through one connector fork and one parent chain to the profit question."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose share one column immediately to the right of the stand-alone root column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "The elbow connectors run through the gaps between columns and meet only at their own branch junctions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The exhibit is a profit issue tree, and each box and leaf has a visible label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The tree branches into financial hypotheses and contains no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes state possible causes of the profit drop, with no C4 elements."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The diagram shows financial hypotheses and contains no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Box outlines highlight a path through the financial hypotheses in the issue tree."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The forks connect financial hypotheses in an issue tree with no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The accent color traces the proven branch in the issue tree."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The box headings and hypothesis text stand out on their immediate backgrounds, with at least 5.98:1 in the sampled node text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each hypothesis sits at a branch endpoint, and each status aligns with the corresponding hypothesis row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The branch labels use the same financial vocabulary as the root and leaf evidence, including costs and prices."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All node, hypothesis, and status labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The issue tree contains hypothesis labels and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram has branches and status labels, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This profit issue tree uses sans-serif labels and has no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The financial labels use ordinary quarter and currency notation, Q3 and $41M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The hypothesis text and status labels, including the rust Proven label, have a lowest sampled contrast of 5.31:1."
+      }
+    },
+    "midnight": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The single leftmost box asks why operating profit fell 12% in Q3."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "The splits distinguish revenue from costs, price from volume, customer count from amount per customer, and cost of goods from operating costs."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and costs account for operating profit, with price and volume, buyer count and amount ordered per buyer, and the two cost buckets covering the visible subquestions."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "The revenue branch narrows from the profit drop to volume, then to fewer customers ordering and a 9% decline in active accounts."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf traces through one connector fork and one parent chain to the profit question."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose share one column immediately to the right of the stand-alone root column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "The elbow connectors run through the gaps between columns and meet only at their own branch junctions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The exhibit is a profit issue tree, and each box and leaf has a visible label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The tree branches into financial hypotheses and contains no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes state possible causes of the profit drop, with no C4 elements."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The diagram shows financial hypotheses and contains no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Box outlines highlight a path through the financial hypotheses in the issue tree."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The forks connect financial hypotheses in an issue tree with no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The accent color traces the proven branch in the issue tree."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The box headings and hypothesis text stand out on their immediate backgrounds, with at least 7.35:1 in the sampled node text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each hypothesis sits at a branch endpoint, and each status aligns with the corresponding hypothesis row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The branch labels use the same financial vocabulary as the root and leaf evidence, including costs and prices."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All node, hypothesis, and status labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The issue tree contains hypothesis labels and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram has branches and status labels, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This profit issue tree uses sans-serif labels and has no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The financial labels use ordinary quarter and currency notation, Q3 and $41M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The hypothesis text and status labels, including the light blue Proven label, have a lowest sampled contrast of 6.68:1."
+      }
+    },
+    "neutral": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The single leftmost box asks why operating profit fell 12% in Q3."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "The splits distinguish revenue from costs, price from volume, customer count from amount per customer, and cost of goods from operating costs."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and costs account for operating profit, with price and volume, buyer count and amount ordered per buyer, and the two cost buckets covering the visible subquestions."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "The revenue branch narrows from the profit drop to volume, then to fewer customers ordering and a 9% decline in active accounts."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf traces through one connector fork and one parent chain to the profit question."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose share one column immediately to the right of the stand-alone root column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "The elbow connectors run through the gaps between columns and meet only at their own branch junctions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The exhibit is a profit issue tree, and each box and leaf has a visible label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The tree branches into financial hypotheses and contains no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes state possible causes of the profit drop, with no C4 elements."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The diagram shows financial hypotheses and contains no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Box outlines highlight a path through the financial hypotheses in the issue tree."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The forks connect financial hypotheses in an issue tree with no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The accent color traces the proven branch in the issue tree."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The box headings and hypothesis text stand out on their immediate backgrounds, with at least 5.90:1 in the sampled node text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each hypothesis sits at a branch endpoint, and each status aligns with the corresponding hypothesis row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The branch labels use the same financial vocabulary as the root and leaf evidence, including costs and prices."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All node, hypothesis, and status labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The issue tree contains hypothesis labels and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram has branches and status labels, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This profit issue tree uses sans-serif labels and has no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The financial labels use ordinary quarter and currency notation, Q3 and $41M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The hypothesis text and status labels, including the blue Proven label, have a lowest sampled contrast of 5.90:1."
+      }
+    },
+    "technical": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "The single leftmost box asks why operating profit fell 12% in Q3."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "The splits distinguish revenue from costs, price from volume, customer count from amount per customer, and cost of goods from operating costs."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and costs account for operating profit, with price and volume, buyer count and amount ordered per buyer, and the two cost buckets covering the visible subquestions."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "The revenue branch narrows from the profit drop to volume, then to fewer customers ordering and a 9% decline in active accounts."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf traces through one connector fork and one parent chain to the profit question."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose share one column immediately to the right of the stand-alone root column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "The elbow connectors run through the gaps between columns and meet only at their own branch junctions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The exhibit is a profit issue tree, and each box and leaf has a visible label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The tree branches into financial hypotheses and contains no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes state possible causes of the profit drop, with no C4 elements."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The diagram shows financial hypotheses and contains no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Box outlines highlight a path through the financial hypotheses in the issue tree."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The forks connect financial hypotheses in an issue tree with no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The accent color traces the proven branch in the issue tree."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The box headings and hypothesis text stand out on their immediate backgrounds, with at least 7.22:1 in the sampled node text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each hypothesis sits at a branch endpoint, and each status aligns with the corresponding hypothesis row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The branch labels use the same financial vocabulary as the root and leaf evidence, including costs and prices."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All node, hypothesis, and status labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The issue tree contains hypothesis labels and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram has branches and status labels, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This profit issue tree uses sans-serif labels and has no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The financial labels use ordinary quarter and currency notation, Q3 and $41M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The hypothesis text and status labels, including the dark blue Proven label, have a lowest sampled contrast of 7.22:1."
+      }
+    }
+  }
+}

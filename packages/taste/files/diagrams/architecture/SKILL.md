@@ -10,7 +10,7 @@ Which part of a system calls which, in layers from its users to its data, for bu
 ## When
 
 - 2 to 4 layers of 1 to 4 boxes. With more, split over two slides: the whole at low detail, then the part the title is about.
-- Steps in order with no branches are a `diagrams/process-flow`.
+- Steps in order with no branches are the `process-flow` block.
 
 ## The rules
 
