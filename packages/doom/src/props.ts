@@ -2,7 +2,7 @@ import { readLanguage } from "./language.js"
 import { limits } from "./limits.js"
 import { type OrderKey, readOrderKey } from "./order-key.js"
 import { type Geometry, readGeometry } from "./geometry.js"
-import { type NodeId, type Rev, readNodeId, readRev } from "./ids.js"
+import { type NodeId, readNodeId } from "./ids.js"
 import { type Cell, type Layout, type Sizing, readCell, readLayout, readSizing } from "./layout.js"
 import {
   type Effect,
@@ -22,6 +22,8 @@ import {
   boolean,
   finite,
   integer,
+  type JsonObject,
+  jsonObject,
   list,
   literal,
   object,
@@ -39,12 +41,7 @@ import { type Theme, type ThemeKey, readTheme } from "./theme.js"
 export const nodeTypes = ["deck", "slideRow", "slide", "frame", "shape"] as const
 export type NodeType = (typeof nodeTypes)[number]
 
-export type Origin = {
-  readonly part: string
-  readonly index: number
-  readonly rev: Rev
-  readonly refs: readonly NodeId[]
-}
+export type Origin = { readonly block: string; readonly props: JsonObject }
 
 export type Props = {
   readonly type: NodeType
@@ -141,7 +138,6 @@ export const accepts = {
     "link",
     "mask",
     "role",
-    "origin",
   ],
 } as const satisfies Readonly<Record<NodeType, readonly PropName[]>>
 
@@ -184,12 +180,7 @@ const readBox = object({
   flipH: boolean,
   flipV: boolean,
 })
-const readOrigin = object({
-  part: words(500, 1),
-  index: integer(0, 1_000_000),
-  rev: (raw) => readRev(raw) ?? reject(),
-  refs: list(readId, 400),
-})
+const readOrigin = object({ block: words(limits.name, 1), props: jsonObject })
 
 export const props: { readonly [K in PropName]: PropSpec<K> } = {
   type: spec(literal(nodeTypes)),

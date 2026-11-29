@@ -47,6 +47,8 @@ type ExpectCode =
   | "first-in-group"
   | "copyable-node"
   | "valid-piece"
+  | "block-root"
+  | "unique-names"
   | "slide-or-frame"
   | "deck-look"
   | "grid-rows"

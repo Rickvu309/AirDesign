@@ -1,0 +1,210 @@
+import { describe, expect, it } from "vitest"
+import { compileIntent } from "./intent-compile.js"
+import type { Intent } from "./intent-read.js"
+import { agentDeck, build, compiled, lastChild, minter } from "./testing/agent-fixtures.js"
+import { type KpiProps, kpi, solid } from "./testing/kpi-block.js"
+import { measure, spot, words } from "./testing/doom-fixtures-art.js"
+import { placement } from "./testing/placement-rules.js"
+import { starts } from "./testing/start-rules.js"
+import { childrenOf, propOf } from "./doom-walk.js"
+import type { TreeNode } from "./doom-tree.js"
+import type { Doom, Write } from "./doom.js"
+import type { NodeId } from "./ids.js"
+import { land } from "./land.js"
+import { isRefusal } from "./refusal.js"
+import { ids, person } from "./sample-deck.js"
+import { undo } from "./undo.js"
+
+const spotAt = { x: 300, y: 200 }
+
+function placed(props: KpiProps) {
+  const doom = build(agentDeck(), { op: "paste", piece: kpi(props), parent: ids.slide, box: spotAt })
+  return { doom, root: lastChild(doom, ids.slide).id }
+}
+
+const rebuild = (target: NodeId, base: KpiProps, next: KpiProps): Intent => ({
+  op: "rebuild",
+  target,
+  base: kpi(base),
+  next: kpi(next),
+})
+
+function layer(doom: Doom, root: NodeId, ...names: readonly string[]): NodeId {
+  let at = root
+  for (const name of names) {
+    const found = childrenOf(doom, at).find((child) => propOf(child, "name") === name)
+    if (found === undefined) throw new Error(`no layer ${names.join("/")}`)
+    at = found.id
+  }
+  return at
+}
+
+type Shape = { readonly [prop: string]: unknown }
+
+function shapeOf(doom: Doom, id: NodeId): Shape {
+  const { id: _id, rev: _rev, parent: _parent, ...props } = doom.nodes.get(id) as unknown as Shape
+  return { ...props, children: childrenOf(doom, id).map((child) => shapeOf(doom, child.id)) }
+}
+
+let edits = 0
+
+function landed(doom: Doom, writes: readonly Write[]) {
+  const landing = land(doom, writes, { author: person, once: `edit-${String((edits += 1))}`, measure, starts })
+  if (isRefusal(landing)) throw new Error(JSON.stringify(landing))
+  return landing
+}
+
+const edited = (doom: Doom, writes: readonly Write[]) => landed(doom, writes).after
+const redraw = (doom: Doom, intent: Intent, mint = minter("r")) => edited(doom, compiled(doom, intent, mint))
+
+const textOf = (doom: Doom, id: NodeId) => propOf(doom.nodes.get(id), "text")?.chars
+const refusedBy = (doom: Doom, intent: Intent) => compileIntent(doom, intent, minter("r"), placement, starts)
+
+const first: KpiProps = { value: "42", label: "Revenue" }
+const second: KpiProps = { value: "57", label: "Sales", delta: "+12%" }
+
+describe("rebuild redraws a placed block from its definition", () => {
+  it("draws the same layers a fresh paste of the new properties draws, when nothing was edited by hand", () => {
+    for (const [base, next] of [
+      [first, second],
+      [second, first],
+    ] as const) {
+      const { doom, root } = placed(base)
+      const rebuilt = redraw(doom, rebuild(root, base, next))
+      const fresh = placed(next)
+      expect(shapeOf(rebuilt, root)).toEqual(shapeOf(fresh.doom, fresh.root))
+    }
+  })
+
+  it("keeps the ids of layers both trees hold, creates the new ones and deletes the dropped ones", () => {
+    const { doom, root } = placed(first)
+    const value = layer(doom, root, "Figures", "Value")
+    const grown = redraw(doom, rebuild(root, first, second))
+    expect(layer(grown, root, "Figures", "Value")).toBe(value)
+    const delta = layer(grown, root, "Delta")
+    const shrunk = redraw(grown, rebuild(root, second, first))
+    expect(childrenOf(shrunk, root).map((child) => propOf(child, "name"))).toEqual(["Figures"])
+    expect(shrunk.nodes.get(delta)).toMatchObject({ parent: null })
+    expect(propOf(shrunk.nodes.get(root), "origin")).toEqual({ block: "kpi", props: first })
+  })
+
+  it("keeps text a person typed over the data", () => {
+    const { doom, root } = placed(first)
+    const label = layer(doom, root, "Figures", "Label")
+    const typed = edited(doom, [{ node: label, prop: "text", value: words("Net revenue") }])
+    const rebuilt = redraw(typed, rebuild(root, first, second))
+    expect(textOf(rebuilt, label)).toBe("Net revenue")
+    expect(textOf(rebuilt, layer(rebuilt, root, "Figures", "Value"))).toBe("57")
+  })
+
+  it("keeps a layer a person hid hidden, and still updates its text", () => {
+    const { doom, root } = placed(second)
+    const delta = layer(doom, root, "Delta")
+    const hid = edited(doom, [{ node: delta, prop: "hidden", value: true }])
+    const rebuilt = redraw(hid, rebuild(root, second, { ...second, delta: "-3%" }))
+    expect(propOf(rebuilt.nodes.get(delta), "hidden")).toBe(true)
+    expect(textOf(rebuilt, delta)).toBe("-3%")
+  })
+
+  it("keeps fill and border colours a person picked", () => {
+    const { doom, root } = placed(first)
+    const value = layer(doom, root, "Figures", "Value")
+    const recoloured = edited(doom, [
+      { node: value, prop: "fills", value: solid("accent3") },
+      { node: value, prop: "strokes", value: solid("accent2") },
+      { node: root, prop: "fills", value: solid("accent4") },
+    ])
+    const rebuilt = redraw(recoloured, rebuild(root, first, second))
+    expect(propOf(rebuilt.nodes.get(value), "fills")).toEqual(solid("accent3"))
+    expect(propOf(rebuilt.nodes.get(value), "strokes")).toEqual(solid("accent2"))
+    expect(propOf(rebuilt.nodes.get(root), "fills")).toEqual(solid("accent4"))
+    expect(textOf(rebuilt, value)).toBe("57")
+  })
+
+  it("keeps where the block sits and any size a person gave it, and takes the new size otherwise", () => {
+    const { doom, root } = placed(first)
+    const grown = redraw(doom, rebuild(root, first, second))
+    expect(propOf(grown.nodes.get(root), "box")).toEqual(spot(300, 200, 400, 260))
+    const widened = edited(doom, [{ node: root, prop: "box", value: spot(300, 200, 520, 200) }])
+    const rebuilt = redraw(widened, rebuild(root, first, second))
+    expect(propOf(rebuilt.nodes.get(root), "box")).toEqual(spot(300, 200, 520, 260))
+  })
+
+  it("points a line drawn between two layers at the layers it keeps", () => {
+    const linked = (props: KpiProps): TreeNode => {
+      const piece = kpi(props)
+      const link: TreeNode = {
+        type: "shape",
+        name: "Link",
+        props: (made) => ({
+          box: spot(0, 0, 10, 10),
+          geometry: {
+            kind: "line",
+            start: { node: made.Value!, site: "b" },
+            end: { node: made.Label!, site: "t" },
+            route: "straight",
+            arrows: ["none", "arrow"],
+          },
+        }),
+      }
+      return { ...piece, children: [...(piece.children ?? []), link] }
+    }
+    const doom = build(agentDeck(), { op: "paste", piece: linked(first), parent: ids.slide })
+    const root = lastChild(doom, ids.slide).id
+    const redrawn = redraw(doom, { op: "rebuild", target: root, base: linked(first), next: linked(second) })
+    const line = propOf(redrawn.nodes.get(layer(redrawn, root, "Link")), "geometry")
+    expect(line).toMatchObject({
+      start: { node: layer(redrawn, root, "Figures", "Value") },
+      end: { node: layer(redrawn, root, "Figures", "Label") },
+    })
+  })
+
+  it("is taken back in one undo step", () => {
+    const { doom, root } = placed(first)
+    const typed = edited(doom, [{ node: layer(doom, root, "Figures", "Label"), prop: "text", value: words("Net") }])
+    const { edit, after } = landed(typed, compiled(typed, rebuild(root, first, second), minter("r")))
+    const step = { ...edit, rev: after.rev }
+    const undone = undo(after, { step, before: typed }, { author: person, once: "undo", measure, owned: new Set() })
+    if (isRefusal(undone)) throw new Error(JSON.stringify(undone))
+    expect(undone.edit.writes.length).toBeGreaterThan(0)
+    expect(shapeOf(undone.after, root)).toEqual(shapeOf(typed, root))
+  })
+})
+
+describe("rebuild refuses", () => {
+  const { doom, root } = placed(first)
+
+  it("a target that holds no origin", () => {
+    expect(refusedBy(doom, { op: "rebuild", target: ids.card, base: kpi(first), next: kpi(second) })).toMatchObject({
+      refused: "shape",
+      node: ids.card,
+      field: "target",
+      expect: { code: "block-root" },
+    })
+  })
+
+  it("a new tree whose root holds no origin", () => {
+    const { origin: _origin, ...bare } = kpi(second).props as Record<string, unknown>
+    const next = { ...kpi(second), props: bare }
+    expect(refusedBy(doom, { op: "rebuild", target: root, base: kpi(first), next })).toMatchObject({
+      refused: "shape",
+      field: "next",
+      expect: { code: "block-root" },
+    })
+  })
+
+  it("a tree where two sibling layers share a name or a layer has none", () => {
+    const piece = kpi(second)
+    const twin: TreeNode = { ...piece, children: [...(piece.children ?? []), { type: "shape", name: "Delta" }] }
+    const unnamed: TreeNode = { ...piece, children: [...(piece.children ?? []), { type: "shape" }] }
+    for (const [field, tree] of [
+      ["next", { base: kpi(first), next: twin }],
+      ["base", { base: unnamed, next: kpi(second) }],
+    ] as const)
+      expect(refusedBy(doom, { op: "rebuild", target: root, ...tree })).toMatchObject({
+        refused: "shape",
+        field,
+        expect: { code: "unique-names" },
+      })
+  })
+})

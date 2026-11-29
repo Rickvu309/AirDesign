@@ -81,6 +81,7 @@ export type Intent =
       readonly parent: NodeId
       readonly box?: { readonly x: Px; readonly y: Px; readonly w?: Px; readonly h?: Px }
     }
+  | { readonly op: "rebuild"; readonly target: NodeId; readonly base: TreeNode; readonly next: TreeNode }
   | ({
       readonly op: "move"
       readonly parent?: NodeId

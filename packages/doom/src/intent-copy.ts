@@ -2,7 +2,7 @@ import type { Intent } from "./intent-read.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import { duplicateWrites, pasteWrites } from "./copy-writes.js"
 import { childrenOf, deckOf, propOf } from "./doom-walk.js"
-import { type Grown, doomFromTree } from "./doom-tree.js"
+import { type Grown, type TreeNode, doomFromTree } from "./doom-tree.js"
 import type { Write } from "./doom.js"
 import { deckOf as deckLookOf } from "./deck-of.js"
 
@@ -15,11 +15,11 @@ export function compileCopy(draft: Draft, intent: Extract<Intent, { op: "copy" }
   draft.writes.push(...duplicateWrites(draft.doom, intent.targets, draft.mint).writes)
 }
 
-function grownPiece(draft: Draft, intent: Extract<Intent, { op: "paste" }>): Grown {
+export function grownPiece(draft: Draft, piece: TreeNode, field: string): Grown {
   try {
-    return doomFromTree({ theme: deckLookOf(draft.doom).theme, slides: [{ children: [intent.piece] }] })
+    return doomFromTree({ theme: deckLookOf(draft.doom).theme, slides: [{ children: [piece] }] })
   } catch {
-    return stop("shape", undefined, "piece", "form", { code: "valid-piece" })
+    return stop("shape", undefined, field, "form", { code: "valid-piece" })
   }
 }
 
@@ -27,7 +27,7 @@ export function compilePaste(draft: Draft, intent: Extract<Intent, { op: "paste"
   const into = living(draft, intent.parent, "parent")
   if (into.type !== "slide" && into.type !== "frame")
     stop("shape", into.id, "parent", "form", { code: "slide-or-frame" })
-  const grown = grownPiece(draft, intent)
+  const grown = grownPiece(draft, intent.piece, "piece")
   const root = childrenOf(grown.doom, grown.slides[0]!)[0]!
   const copies = pasteWrites({ view: grown.doom, roots: [root.id] }, draft.doom, into.id, draft.mint)
   const copy = copies.made.get(root.id)

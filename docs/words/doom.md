@@ -98,8 +98,20 @@ A device painter's hold on a deck, from an open editor tab or deck view, while i
 _Avoid_: watcher, open tab
 
 **intent**:
-One atomic change to a deck: `insert`, `update`, `replace`, `copy`, `paste`, `move`, `reorder`, `remove`, `group`, `ungroup` or `variables`. Doom compiles each into writes or refuses it whole.
+One atomic change to a deck: `insert`, `update`, `replace`, `copy`, `paste`, `rebuild`, `move`, `reorder`, `remove`, `group`, `ungroup` or `variables`. Doom compiles each into writes or refuses it whole.
 _Avoid_: agent change, command, patch, verb
+
+**origin**:
+The link from a placed block's root frame to what built it: the block's name and the properties it was built with. Copy and paste keep it. Doom never reads what the block is.
+_Avoid_: source, template link
+
+**rebuild**:
+The intent that redraws a block from new properties. It merges by layer name: text, fill and border colours and hidden that a person changed are kept, the rest follows the new properties.
+_Avoid_: refresh, regenerate
+
+**detach**:
+What a structural edit inside a block does: it clears the root's origin in the same edit. Only text, fill and border colours and hidden on a layer, and moving, resizing or renaming the block itself, keep the link.
+_Avoid_: unlink
 
 **look**:
 The visual and layout choices an intent names for a slide or layer, such as its fill, text style, radius or box. Which choices each kind takes is its entry in `kindFields`.
