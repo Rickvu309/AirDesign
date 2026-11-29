@@ -119,6 +119,7 @@ export const architecture = defineBlock({
   guidance:
     "Give each part a type, a technology and its job. Label each link with what it does in two words or more and how it travels. A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.",
   layout: "graph",
+  minimum: blockRules({ w: 960 }),
   props: {
     elements: items(
       ["name", "layer", "type", "technology", "does"],
