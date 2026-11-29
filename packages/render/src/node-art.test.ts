@@ -41,6 +41,37 @@ function painted(
 }
 
 describe("NodeArt", () => {
+  it("paints a line's label, stops the stroke under it and keeps the arrowhead whole", () => {
+    const line = (text?: string) =>
+      shape("Sends", {
+        box: spot(0, 0, 1, 1),
+        strokes: [solid({ var: "accent1" })],
+        stroke: { weight: 3, align: "center", dash: "solid" },
+        geometry: {
+          kind: "line",
+          start: { x: 100, y: 50 },
+          end: { x: 500, y: 50 },
+          route: "straight",
+          arrows: ["none", "triangle"],
+        },
+        ...(text === undefined ? {} : { text: { ...doom.textFromMarkdown(text, "body"), resize: "widthAndHeight" } }),
+      })
+    const plain = painted([line()])
+    expect(plain).not.toContain("<mask")
+    const labelled = painted([line("Sends")])
+    expect(labelled).toContain(">Sends</span>")
+    const grown = doom.doomFromTree({ theme: testTheme, slides: [{ children: [line("Sends")] }] })
+    const resolved = doom.resolveSlide(grown.doom, grown.slides[0]!, doom.measureWith({}))[0]!
+    const plate = resolved.geometry?.kind === "line" ? resolved.geometry.label! : null
+    expect(labelled).toContain(
+      `<rect x="${String(plate!.x)}" y="${String(plate!.y)}" width="${String(plate!.w)}" height="${String(plate!.h)}" fill="black"></rect>`,
+    )
+    expect(labelled).toMatch(/<g mask="url\(#[^)]*-label\)"><path [^>]*stroke="#/)
+    const paths = [...labelled.matchAll(/<path d="M[^"]*" fill="none"[^>]*>/g)].map(([tag]) => tag)
+    expect(paths.filter((tag) => tag.includes('stroke="#'))).toEqual([expect.not.stringContaining("marker-end")])
+    expect(paths.filter((tag) => tag.includes('stroke="none"'))).toEqual([expect.stringContaining("marker-end")])
+  })
+
   it("extends the fill of a path when its own paint is opaque, including inside a faded group", () => {
     const path = (opacity = 1, alpha = 1) =>
       shape("wedge", {

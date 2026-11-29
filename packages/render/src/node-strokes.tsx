@@ -44,6 +44,17 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
     ...(arrows[0] === "none" ? {} : { markerStart: `url(#${id}-start)` }),
     ...(arrows[1] === "none" ? {} : { markerEnd: `url(#${id}-end)` }),
   }
+  const plate = geometry?.kind === "line" ? geometry.label : undefined
+  const reach = stroke.weight * 4
+  const around =
+    plate === undefined
+      ? undefined
+      : {
+          x: Math.min(0, plate.x) - reach,
+          y: Math.min(0, plate.y) - reach,
+          w: Math.max(w, plate.x + plate.w) - Math.min(0, plate.x) + 2 * reach,
+          h: Math.max(h, plate.y + plate.h) - Math.min(0, plate.y) + 2 * reach,
+        }
   if (sides !== undefined && first?.kind === "solid")
     return (
       <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
@@ -96,6 +107,19 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
             <path d={shape} fill="black" />
           </mask>
         ) : null}
+        {plate === undefined || around === undefined ? null : (
+          <mask
+            id={`${id}-label`}
+            maskUnits="userSpaceOnUse"
+            x={around.x}
+            y={around.y}
+            width={around.w}
+            height={around.h}
+          >
+            <rect x={around.x} y={around.y} width={around.w} height={around.h} fill="white" />
+            <rect x={plate.x} y={plate.y} width={plate.w} height={plate.h} fill="black" />
+          </mask>
+        )}
         {arrows[0] === "none" ? null : (
           <ArrowMarker id={`${id}-start`} kind={arrows[0]} color={lineColor} weight={stroke.weight} />
         )}
@@ -104,11 +128,13 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
         )}
       </defs>
       <g
-        {...(align === "inside"
-          ? { clipPath: `url(#${id}-clip)` }
-          : align === "outside"
-            ? { mask: `url(#${id}-mask)` }
-            : {})}
+        {...(plate !== undefined
+          ? { mask: `url(#${id}-label)` }
+          : align === "inside"
+            ? { clipPath: `url(#${id}-clip)` }
+            : align === "outside"
+              ? { mask: `url(#${id}-mask)` }
+              : {})}
       >
         {paints.flatMap((paint, at) =>
           outline.stroke.map((d, index) => (
@@ -121,11 +147,14 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
               strokeWidth={weight}
               strokeDasharray={dash.length === 0 ? undefined : dash.join(" ")}
               {...round}
-              {...markers}
+              {...(plate === undefined ? markers : {})}
             />
           )),
         )}
       </g>
+      {plate === undefined
+        ? null
+        : outline.stroke.map((d, index) => <path key={index} d={d} fill="none" stroke="none" {...markers} />)}
     </svg>
   )
 }
