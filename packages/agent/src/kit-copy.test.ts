@@ -202,7 +202,7 @@ describe("insert and update a block", () => {
 
   it.each([
     { block: "driver-equation", w: 840, form: "result below", own: "layout.region.body.w" },
-    { block: "two-by-two", w: 380, form: "compact", own: "layout.region.matrix.w" },
+    { block: "two-by-two", w: 392, form: "compact", own: "layout.region.matrix.w" },
   ])(
     "draws a $block placed $w wide as $form, and fits it to its own width when its props update",
     async ({ block, w, form, own }) => {

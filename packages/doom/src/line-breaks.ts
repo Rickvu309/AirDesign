@@ -47,6 +47,13 @@ export function isCjk(char: string): boolean {
   return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(char)
 }
 
+export function splitsWord(chars: string, at: number): boolean {
+  const before = chars[at - 1]
+  const after = chars[at]
+  if (before === undefined || after === undefined || after.trim() === "" || isCjk(before) || isCjk(after)) return false
+  return !breaksAfter([chars[at - 2] ?? "", before, after], 1)
+}
+
 export function wordBoundary(char: string, next: string): boolean {
   return char === "\u00ad" || (char === space ? next !== space : isCjk(char) && isCjk(next))
 }

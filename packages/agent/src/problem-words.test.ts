@@ -95,6 +95,11 @@ describe("the agent words each problem Doom measures", () => {
       "t:6: Shorten the text to keep the last word with the rest.",
     ],
     [
+      "a word broken across lines",
+      { code: "broken-word", node: id, word: "operating" },
+      't:6: "operating" breaks across two lines; give the box room for its longest word or use fewer words.',
+    ],
+    [
       "a size off the scale",
       { code: "off-scale", node: id, size: 72, style: "bigNumber", to: 80 },
       "t:6: size 72 is off the deck's type scale; the nearest text style is bigNumber (80).",

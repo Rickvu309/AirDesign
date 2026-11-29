@@ -1,3 +1,4 @@
+import { splitsWord } from "./line-breaks.js"
 import { charsByFace } from "./measure.js"
 import { deckOf } from "./deck-of.js"
 import type { Doom, Write } from "./doom.js"
@@ -25,6 +26,7 @@ export type LayoutProblem = { readonly node: NodeId } & (
   | { readonly code: "off-slide"; readonly past: number; readonly whole: boolean }
   | { readonly code: "small-text"; readonly size: number; readonly min: number }
   | { readonly code: "lone-word"; readonly extra: number }
+  | { readonly code: "broken-word"; readonly word: string }
   | { readonly code: "low-contrast"; readonly ratio: number; readonly min: number }
 )
 
@@ -275,6 +277,14 @@ function judgeLastLine(slide: Slide, id: NodeId, text: Text, lines: readonly Res
   slide.found.push({ code: "lone-word", node: id, extra })
 }
 
+function judgeBrokenWord(slide: Slide, id: NodeId, { chars }: Text, lines: readonly ResolvedLine[]): void {
+  const split = lines.find((line, index) => index > 0 && splitsWord(chars, line.start))
+  if (split === undefined) return
+  const from = Math.max(chars.lastIndexOf(" ", split.start), chars.lastIndexOf("\n", split.start)) + 1
+  const ends = [" ", "\n"].map((each) => chars.indexOf(each, split.start)).filter((at) => at >= 0)
+  slide.found.push({ code: "broken-word", node: id, word: chars.slice(from, Math.min(chars.length, ...ends)) })
+}
+
 function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): void {
   const stored = slide.doom.nodes.get(node.id as NodeId)
   const text = stored === undefined ? undefined : propOf(stored, "text")
@@ -297,6 +307,7 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
   if (measured && node.text.sourceLines === undefined) {
     const width = propOf(stored, "geometry")?.kind === "preset" ? Infinity : box.w
     judgeLastLine(slide, stored.id, text, node.text.lines, width)
+    judgeBrokenWord(slide, stored.id, text, node.text.lines)
   }
   const sizes = node.text.lines.flatMap((line) =>
     line.runs.filter((run) => run.text.trim() !== "").map((run) => run.size),

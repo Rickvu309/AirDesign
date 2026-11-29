@@ -19,6 +19,7 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "off-slide",
   "small-text",
   "lone-word",
+  "broken-word",
   "line-crosses-text",
   "rule-crosses-text",
   "low-contrast",

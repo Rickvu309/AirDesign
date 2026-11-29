@@ -6,7 +6,7 @@ export const timeline = defineBlock({
   need: "Order dated steps.",
   guidance: "Set focus to the label of the step the title is about.",
   layout: "sequence",
-  minimum: blockRules({ w: 624 }),
+  minimum: blockRules({ w: 1168 }),
   props: {
     steps: items(
       ["date", "label", "note"],
