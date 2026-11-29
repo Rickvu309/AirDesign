@@ -138,6 +138,18 @@
           "size": 24
         }
       }
+    },
+    "contrast": {
+      "colors": {
+        "text": "#0b0c0c",
+        "text2": "#3d4f5c",
+        "accent1": "#00468c",
+        "link": "#00468c"
+      },
+      "variables": {
+        "color.rule": "text+60",
+        "color.series.muted": "text+55"
+      }
     }
   },
   "powerPoint": {

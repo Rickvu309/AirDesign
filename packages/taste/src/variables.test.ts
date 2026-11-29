@@ -138,6 +138,17 @@ describe("variables", () => {
     expect(variables.body).toMatchObject({ fontSize: theme.textStyles.body.size })
   })
 
+  it("lets a mode change a variable without adding a name", () => {
+    const clinical = styles.find((style) => style.id === "clinical")!
+    const contrast = clinical.variants.find((variant) => variant.name === "contrast")!
+    const wide = { w: 1920, h: 1080 }
+    expect(variablesOf(clinical.theme, wide)["color.rule"]).toBe("text+85")
+    expect(variablesOf(contrast.theme, wide)["color.rule"]).toBe("text+60")
+    expect(Object.keys(variablesOf(contrast.theme, wide)).sort()).toEqual(
+      Object.keys(variablesOf(clinical.theme, wide)).sort(),
+    )
+  })
+
   it("gives each style its own card corner", () => {
     const card = (id: string) =>
       variablesOf(styles.find((style) => style.id === id)!.theme, { w: 1920, h: 1080 })["radius.card"]
