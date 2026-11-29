@@ -31,11 +31,15 @@ type Composed = { readonly after: Doom; readonly writes: readonly Write[] } | "u
 function personBefore(fold: Doom, asked: readonly Write[], once: string): Composed {
   const given = changingWrites(fold, asked)
   if (given.length === 0) return "unchanged"
-  const derived = nameFromTitleWrites(fold, given, starts)
-  const writes = freeLineEnds(fold, [...given, ...derived], measure)
-  const edit: Edit = { once, author: person, writes }
-  const after = applyEdit(fold, { ...onTop(fold, edit), rev: rev(fold.rev + 1) })
-  return isRefusal(after) ? after : { after, writes }
+  const compose = (writes: readonly Write[]) => {
+    const edit = onTop(fold, { once, author: person, writes })
+    const after = applyEdit(fold, { ...edit, rev: rev(fold.rev + 1) })
+    return isRefusal(after) ? after : { after, writes }
+  }
+  const own = compose(freeLineEnds(fold, given, measure))
+  if (isRefusal(own)) return own
+  const derived = nameFromTitleWrites(fold, asked, starts, own.after)
+  return derived.length === 0 ? own : compose(freeLineEnds(fold, [...given, ...derived], measure))
 }
 
 function agentBefore(fold: Doom, asked: readonly Write[], view: Doom, once: string, phase?: "start"): Composed {
@@ -128,8 +132,41 @@ const sentByEditor = (fold: Doom, write: Write) =>
   !((write.prop === "name" || write.prop === "text") && holds(fold, write))
 
 it("lands a person's writes as the editor composed them: what changes, the name that follows the title, freed line ends", () => {
-  const decks = [lineDeck(starts.deckName), lineDeck("Board pack")]
-  const seen = { named: 0, freed: 0, refused: 0 }
+  const untitled = lineDeck(starts.deckName)
+  const decks = [untitled, lineDeck("Board pack")]
+  const compare = (initial: Doom, batches: readonly (readonly Write[])[]) => {
+    let fold = initial
+    const seen = { named: 0, freed: 0, refused: 0 }
+    for (const [index, batch] of batches.entries()) {
+      const asked = batch.filter((write) => sentByEditor(fold, write))
+      const once = `p-${index}`
+      const before = personBefore(fold, asked, once)
+      const landing = land(fold, asked, { author: person, once, measure, starts })
+      sameAs(before, landing)
+      if (isRefusal(landing)) seen.refused += 1
+      else {
+        if (landing.named.length > 0) seen.named += 1
+        if (landing.edit.writes.some((write) => write.prop === "geometry")) seen.freed += 1
+        fold = landing.after
+      }
+    }
+    return seen
+  }
+
+  const target = untitled.ids.t!
+  const [first, second] = untitled.slides
+  expect(
+    compare(untitled.doom, [
+      [{ node: target, prop: "parent", value: null }],
+      [
+        { node: target, prop: "box", value: spot(400, 300, 100, 50) },
+        { node: target, prop: "parent", value: { id: second!, at: orderKeyBetween(null, null) } },
+        { node: first!, prop: "parent", value: null },
+      ],
+      [{ node: second!, prop: "parent", value: null }],
+    ]),
+  ).toEqual({ named: 1, freed: 1, refused: 1 })
+
   fc.assert(
     fc.property(
       fc
@@ -138,26 +175,10 @@ it("lands a person's writes as the editor composed them: what changes, the name 
           fc.tuple(fc.constant(decks[at]!), fc.array(personWrites(decks[at]!), { minLength: 1, maxLength: 3 })),
         ),
       ([grown, batches]) => {
-        let fold = grown.doom
-        for (const [index, batch] of batches.entries()) {
-          const asked = batch.filter((write) => sentByEditor(fold, write))
-          const once = `p-${index}`
-          const before = personBefore(fold, asked, once)
-          const landing = land(fold, asked, { author: person, once, measure, starts })
-          sameAs(before, landing)
-          if (isRefusal(landing)) seen.refused += 1
-          else {
-            if (landing.named.length > 0) seen.named += 1
-            if (landing.edit.writes.some((write) => write.prop === "geometry")) seen.freed += 1
-            fold = landing.after
-          }
-        }
+        compare(grown.doom, batches)
       },
     ),
   )
-  expect(seen.named).toBeGreaterThan(0)
-  expect(seen.freed).toBeGreaterThan(0)
-  expect(seen.refused).toBeGreaterThan(0)
 })
 
 function agentWrites(
