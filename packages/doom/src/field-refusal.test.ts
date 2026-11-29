@@ -241,7 +241,7 @@ describe("each refused edit names its own path", () => {
     unfit(set(ids.title, { startArrow: "arrow" }), "startArrow", "text")
     unfit(set(ids.title, { fit: "fill" }), "fit", "text")
     unfit(set(ids.card, { crop: { left: 10 } }), "crop", "frame")
-    unfit({ op: "insert", kind: "line", parent: ids.slide, text: "Go" }, "text", "line")
+    unfit({ op: "insert", kind: "line", parent: ids.slide, padding: 8 }, "padding", "line")
     unfit({ op: "insert", kind: "slide", textStyle: "title" }, "textStyle", "slide")
     unfit({ op: "group", targets: [ids.title], text: "Go" }, "text", "frame")
     needs(set(ids.card, { gap: 16 }), "gap", { code: "needs-layout" })

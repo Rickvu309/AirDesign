@@ -7,7 +7,16 @@ import type { Geometry } from "./geometry.js"
 import type { NodeId } from "./ids.js"
 import type { Resolved } from "./resolved.js"
 import { laneRoom } from "./graph-routes.js"
-import { column, label, measure, padding, plainTheme, row, spot } from "./testing/doom-fixtures-art.js"
+import {
+  column,
+  label,
+  measure,
+  padding,
+  plainTheme,
+  row,
+  spot,
+  words as textWords,
+} from "./testing/doom-fixtures-art.js"
 import { rules } from "./testing/problem-rules.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -34,12 +43,15 @@ const edge = (
   from: string,
   to: string,
   sites: readonly [Site, Site],
-  own: { readonly along?: number; readonly lane?: number } = {},
+  own: { readonly along?: number; readonly lane?: number; readonly text?: string } = {},
 ): TreeNode => ({
   type: "shape",
   name: `${from} to ${to}`,
   props: (ids) => ({
     box: spot(0, 0, 1, 1),
+    strokes: [{ kind: "solid", color: { var: "text2" } }],
+    stroke: { weight: 3, align: "center", dash: "solid" },
+    ...(own.text === undefined ? {} : { text: textWords(own.text, { resize: "widthAndHeight" }) }),
     geometry: {
       kind: "line",
       start: { node: ids[from]!, site: sites[0], ...(own.along === undefined ? {} : { along: own.along }) },
@@ -259,7 +271,10 @@ const links = [
   ["Accounts", "Users DB"],
 ] as const
 
-const system = (sizing?: { readonly w: "fixed"; readonly h: "hug" }): TreeNode => {
+const system = (
+  sizing?: { readonly w: "fixed"; readonly h: "hug" },
+  says?: (from: string, to: string) => string,
+): TreeNode => {
   const drawn = frame(
     graph({ direction: "down", arrange: "ranks", gap: 64, padding: padding(0, 0, 0, 160) }),
     [
@@ -271,7 +286,7 @@ const system = (sizing?: { readonly w: "fixed"; readonly h: "hug" }): TreeNode =
         }),
         ...boxes.map((name) => words(name, name, { sizing: { w: "fill", h: "fill" }, graph: { rank } })),
       ]),
-      ...links.map(([from, to]) => edge(from, to, ["b", "t"])),
+      ...links.map(([from, to]) => edge(from, to, ["b", "t"], says === undefined ? {} : { text: says(from, to) })),
     ],
     spot(0, 0, 1176, 680),
   )
@@ -343,6 +358,85 @@ describe("a graph laid out in ranks", () => {
   })
 })
 
+type Plate = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+function plates(tree: ReturnType<typeof solved>): ReadonlyMap<string, Plate> {
+  const found = new Map<string, Plate>()
+  const walk = (list: readonly Resolved[], x: number, y: number) => {
+    for (const each of list) {
+      if (each.geometry?.kind === "line" && each.geometry.label !== undefined) {
+        const name = Object.entries(tree.ids).find(([, value]) => value === each.id)![0]
+        const { label: plate } = each.geometry
+        found.set(name, { ...plate, x: x + each.box.x + plate.x, y: y + each.box.y + plate.y })
+      }
+      walk(each.children, x + each.box.x, y + each.box.y)
+    }
+  }
+  walk(resolveSlide(tree.doom, tree.slide, measure), 0, 0)
+  return found
+}
+
+const rankOf = (name: string) => layers.findIndex(([, boxes]) => (boxes as readonly string[]).includes(name))
+const says = (from: string, to: string) => `${from.split(" ")[0]!} calls ${to.split(" ")[0]!}`
+
+describe("a graph whose lines carry labels", () => {
+  it("puts every label in the gap between its two ranks, on its own line, with no problems", () => {
+    for (const sizing of [undefined, { w: "fixed", h: "hug" } as const]) {
+      const drawn = solved(system(sizing, says))
+      const found = plates(drawn)
+      expect(found.size).toBe(links.length)
+      for (const [from, to] of links) {
+        const plate = found.get(`${from} to ${to}`)!
+        const above = bottom(drawn.at(from))
+        const below = drawn.at(to).y
+        expect(rankOf(to) - rankOf(from)).toBe(1)
+        expect(plate.y).toBeGreaterThan(above)
+        expect(plate.y + plate.h).toBeLessThan(below)
+        const route = drawn.route(`${from} to ${to}`)
+        const middle = { x: plate.x + plate.w / 2, y: plate.y + plate.h / 2 }
+        expect(
+          route.slice(1).some((point, at) => {
+            const start = route[at]!
+            return (
+              start.x === point.x &&
+              Math.abs(start.x - middle.x) < 0.5 &&
+              middle.y > Math.min(start.y, point.y) &&
+              middle.y < Math.max(start.y, point.y)
+            )
+          }),
+        ).toBe(true)
+      }
+      expect(drawn.problems).toEqual([])
+    }
+  })
+
+  it("keeps the labels of lines that share a side apart by putting them at the other end", () => {
+    const drawn = solved(system(undefined, says))
+    const found = plates(drawn)
+    const into = ["Web app", "Mobile app"].map((name) => found.get(`${name} to API gateway`)!)
+    expect(into.every((plate) => plate.y < drawn.at("API gateway").y - plate.h)).toBe(true)
+    expect(into[0]!.x + into[0]!.w).toBeLessThan(into[1]!.x)
+    const out = ["Orders", "Payments", "Accounts"].map((name) => found.get(`API gateway to ${name}`)!)
+    for (const [at, plate] of out.entries())
+      expect(plate.x + plate.w / 2).toBeCloseTo(centre(drawn.at(["Orders", "Payments", "Accounts"][at]!)))
+  })
+
+  it("keeps room between ranks for the labels as well as the lanes", () => {
+    const plain = solved(system({ w: "fixed", h: "hug" }))
+    const labelled = solved(system({ w: "fixed", h: "hug" }, says))
+    const gapAfter = (tree: typeof plain, above: string, below: string) => tree.at(below).y - bottom(tree.at(above))
+    const tallest = Math.max(...[...plates(labelled).values()].map((plate) => plate.h))
+    for (const [above, below] of [
+      ["Web app", "API gateway"],
+      ["API gateway", "Orders"],
+      ["Orders", "Orders DB"],
+    ] as const)
+      expect(gapAfter(labelled, above, below)).toBeGreaterThanOrEqual(
+        Math.max(gapAfter(plain, above, below), tallest + 24),
+      )
+  })
+})
+
 describe("baking a graph", () => {
   it("keeps every box and every line where the graph drew them", () => {
     const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [system()] }] })
@@ -352,5 +446,18 @@ describe("baking a graph", () => {
     expect(propOf(baked.nodes.get(grown.ids["API gateway"]!), "graph")).toBeUndefined()
     for (const name of ["Web app", "API gateway", "Orders", "Users DB"]) expect(after.at(name)).toEqual(before.at(name))
     for (const [from, to] of links) expect(after.route(`${from} to ${to}`)).toEqual(before.route(`${from} to ${to}`))
+  })
+
+  it("keeps every label where the graph put it", () => {
+    const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [system(undefined, says)] }] })
+    const before = plates(laidOut(grown.doom, grown.slides[0]!, grown.ids))
+    const baked = land(grown.doom, bakeLayout(grown.doom, grown.ids.graph!, measure))
+    const after = plates(laidOut(baked, grown.slides[0]!, grown.ids))
+    for (const [from, to] of links) {
+      const was = before.get(`${from} to ${to}`)!
+      const now = after.get(`${from} to ${to}`)!
+      expect(now.x).toBeCloseTo(was.x)
+      expect(now.y).toBeCloseTo(was.y)
+    }
   })
 })

@@ -56,9 +56,12 @@ export function spotCrossing(spots: readonly Point[], guide: Channel): Point | u
   return undefined
 }
 
-export function plateOf(size: { readonly w: number; readonly h: number }, at: Point): Plate {
-  const w = size.w + 2 * labelPad
-  const h = size.h + 2 * labelPad
+type Size = { readonly w: number; readonly h: number }
+
+export const plateSize = (words: Size): Size => ({ w: words.w + 2 * labelPad, h: words.h + 2 * labelPad })
+
+export function plateOf(words: Size, at: Point): Plate {
+  const { w, h } = plateSize(words)
   return { x: at.x - w / 2, y: at.y - h / 2, w, h }
 }
 

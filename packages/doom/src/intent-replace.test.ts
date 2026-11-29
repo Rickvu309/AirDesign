@@ -43,9 +43,9 @@ describe("replace", () => {
       refused: "shape",
       field: "target",
     })
-    expect(compiled(replace({ op: "replace", target: ids.side, kind: "line", text: "x" }))).toMatchObject({
+    expect(compiled(replace({ op: "replace", target: ids.side, kind: "line", fill: "accent1" }))).toMatchObject({
       refused: "shape",
-      field: "text",
+      field: "fill",
       fault: "unknown",
       kind: "line",
     })

@@ -57,7 +57,7 @@ function drawnOf(context: Context, node: Node, box: Box): Drawn {
   }
 }
 
-function shapeGeometry(geometry: Props["geometry"], box: Box): ResolvedGeometry {
+function shapeGeometry(geometry: Props["geometry"] | undefined, box: Box): ResolvedGeometry {
   if (geometry === undefined || geometry.kind === "rect" || geometry.kind === "ellipse" || geometry.kind === "icon")
     return geometry ?? { kind: "rect" }
   if (geometry.kind === "preset") return { kind: "preset", name: geometry.name, adjust: geometry.adjust ?? [] }

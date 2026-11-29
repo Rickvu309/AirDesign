@@ -3,7 +3,7 @@ import { type Draft, type Values, fitKind, living, put, stop } from "./intent-dr
 import { kindOf } from "./layer-kind.js"
 import type { NodeKind } from "./kind-fields.js"
 import { insertLinkedRun } from "./intent-insert.js"
-import { askedArrow, iconName, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
+import { askedArrow, iconName, labelOfLook, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
 import { laneOf, lineEnds } from "./intent-line-ends.js"
 import { defaultsOf, themeOf } from "./intent-place.js"
 import { notesText } from "./notes-text.js"
@@ -52,7 +52,7 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
     }
   }
   if (geometry?.kind !== "line") return undefined
-  const lined = (["startArrow", "arrow", "from", "to", "route", "lane"] as const).some(
+  const lined = (["startArrow", "arrow", "from", "to", "route", "lane", "labelAt"] as const).some(
     (field) => intent[field] !== undefined,
   )
   const box = intent.box === undefined ? undefined : { ...boxOf(node, draft.reading.boxes), ...intent.box }
@@ -69,6 +69,7 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
     ...(intent.route === undefined ? {} : { route: intent.route }),
     arrows: [intent.startArrow ?? geometry.arrows[0], askedArrow(intent.arrow, geometry.arrows[1])],
     ...(intent.lane === undefined ? {} : { channels: laneOf(ends.start, ends.end, intent.lane) }),
+    ...(intent.labelAt === undefined ? {} : { labelAt: intent.labelAt }),
   }
 }
 
@@ -106,7 +107,12 @@ export function compileSet(draft: Draft, intent: SetIntent): void {
       : insertLinkedRun(current, intent.insert.at, intent.insert.text, intent.insert.link)
   if (node.type === "shape" && intent.padding !== undefined && held === undefined && intent.text === undefined)
     stop("shape", node.id, "padding", "needs", { code: "needs-text" })
-  const worded = node.type === "shape" ? textOfLook(intent, held, "body", themeOf(draft)) : undefined
+  const worded =
+    node.type !== "shape"
+      ? undefined
+      : geometry?.kind === "line"
+        ? labelOfLook(intent, held, themeOf(draft))
+        : textOfLook(intent, held, "body", themeOf(draft))
   const written = worded ?? (intent.insert === undefined ? undefined : held)
   const text = resizedBy(written ?? now.text, intent.box, now.box) ?? written
   const layout = node.type === "frame" ? layoutOf(intent, now.layout, defaultsOf(draft).gap) : undefined

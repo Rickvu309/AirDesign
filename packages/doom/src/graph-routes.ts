@@ -16,7 +16,12 @@ export type GraphEnd = {
   readonly site: Site
   readonly along: number | undefined
 }
-export type GraphEdge = { readonly line: NodeId; readonly ends: readonly [GraphEnd, GraphEnd]; readonly laned: boolean }
+export type GraphEdge = {
+  readonly line: NodeId
+  readonly ends: readonly [GraphEnd, GraphEnd]
+  readonly laned: boolean
+  readonly labelled: boolean
+}
 export type GraphRoute = {
   readonly along: readonly [number | undefined, number | undefined]
   readonly channels?: readonly Channel[]
@@ -34,6 +39,10 @@ export const sum = (values: readonly number[]) => values.reduce((total, value) =
 const laneSpacing = (layout: Graph) => layout.rankGap / 4
 export const laneRoom = (layout: Graph, bends: number): number =>
   bends === 0 ? layout.rankGap : layout.rankGap + (bends + 1) * laneSpacing(layout)
+const lanesBeside = (layout: Graph, bends: number): number =>
+  layout.arrange === "tree" ? layout.rankGap : bends === 0 ? 0 : layout.rankGap / 2 + (bends + 1) * laneSpacing(layout)
+export const labelRoom = (layout: Graph, bends: number, plate: number): number =>
+  Math.max(laneRoom(layout, bends), lanesBeside(layout, bends) + plate + 2 * laneSpacing(layout))
 
 export function axesOf(direction: Graph["direction"]) {
   const right = direction === "right"
@@ -92,7 +101,15 @@ export function graphEdges(
     const from = endOf(geometry.start)
     const to = endOf(geometry.end)
     if (from === undefined || to === undefined || from.child === to.child) return []
-    return [{ line: line.id, ends: [from, to], laned: geometry.channels !== undefined }]
+    const text = propOf(line, "text")
+    return [
+      {
+        line: line.id,
+        ends: [from, to],
+        laned: geometry.channels !== undefined,
+        labelled: text !== undefined && text.chars !== "",
+      },
+    ]
   })
 }
 
@@ -170,6 +187,17 @@ export function routesOf(
   }
   const routes = new Map<NodeId, GraphRoute>()
   const channels = new Map<number, number>()
+  const labels = new Map<number, Channel>()
+  type Spanning = { readonly at: number; readonly up: number; readonly low: number }
+  const apartAt = (all: readonly Spanning[], labelled: readonly Spanning[], side: "up" | "low") =>
+    Math.min(
+      Infinity,
+      ...labelled.flatMap((one) =>
+        all
+          .filter((other) => other.at !== one.at)
+          .map((other) => Math.abs(crossPort(one.at, one[side]) - crossPort(other.at, other[side]))),
+      ),
+    )
   const ranks = Math.max(0, ...laid.map(({ place }) => place.rank + 1))
   const bounds = trackBounds(laid, axes.mainAt, axes.main)
   const bends: number[] = []
@@ -200,12 +228,24 @@ export function routesOf(
     const before = bounds.get(gap)
     const after = bounds.get(gap + 1)
     if (before === undefined || after === undefined) continue
+    const length = after.start - before.end
+    const labelled = spanning.filter(({ at }) => placed[at]!.edge.labelled)
+    const band = labelled.length === 0 ? 0 : Math.max(0, length - lanesBeside(layout, bent.length))
+    const lower = band > 0 && apartAt(spanning, labelled, "low") >= apartAt(spanning, labelled, "up")
+    const lanes = { start: lower ? before.end : before.end + band, end: lower ? after.start - band : after.start }
+    for (const { at } of labelled)
+      if (band > 0) labels.set(at, { axis: axes.lane, at: lower ? after.start - band / 2 : before.end + band / 2 })
     if (layout.arrange === "tree") {
-      for (const { edge } of bent) channels.set(edge, (before.end + after.start) / 2)
+      for (const { edge } of bent) channels.set(edge, (lanes.start + lanes.end) / 2)
       continue
     }
     const margin = layout.rankGap / 2
-    const room = after.start - before.end - 2 * margin
+    if (band > 0) {
+      const first = lower ? lanes.start + margin : lanes.end - margin - (bent.length + 1) * laneSpacing(layout)
+      cheapest(bent).forEach(({ edge }, k) => channels.set(edge, first + (k + 1) * laneSpacing(layout)))
+      continue
+    }
+    const room = length - 2 * margin
     cheapest(bent).forEach(({ edge }, k, order) =>
       channels.set(edge, before.end + margin + (room * (k + 1)) / (order.length + 1)),
     )
@@ -216,9 +256,11 @@ export function routesOf(
       number | undefined,
       number | undefined,
     ]
+    const label = labels.get(at)
     routes.set(edge.line, {
       along: assigned,
       ...(lane === undefined ? {} : { channels: [{ axis: axes.lane, at: lane }] }),
+      ...(label === undefined ? {} : { label }),
     })
   })
   return { routes, bends }

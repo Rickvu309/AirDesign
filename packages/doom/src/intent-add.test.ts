@@ -474,9 +474,15 @@ describe("where an add lands", () => {
       change: "insert text",
     })
     expect(
-      compileIntent(agentDeck(), { op: "insert", kind: "line", parent: slide, text: "x" }, minter(), placement, starts),
+      compileIntent(
+        agentDeck(),
+        { op: "insert", kind: "line", parent: slide, fill: "accent1" },
+        minter(),
+        placement,
+        starts,
+      ),
     ).toMatchObject({
-      field: "text",
+      field: "fill",
     })
   })
 

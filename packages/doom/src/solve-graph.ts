@@ -10,6 +10,7 @@ import {
   type Size,
   axesOf,
   isHeading,
+  labelRoom,
   laneRoom,
   routesOf,
   spanOf,
@@ -145,6 +146,7 @@ export function graphBoxes(
   layout: Graph,
   children: readonly GraphChild[],
   edges: readonly GraphEdge[],
+  plates: ReadonlyMap<NodeId, Size>,
   w: number | null,
   h: number | null,
   sizeOf: Sizer,
@@ -192,9 +194,21 @@ export function graphBoxes(
       return inner === undefined ? undefined : { ...inner, x: box.x + inner.x, y: box.y + inner.y }
     }
   }
+  const plateIn = new Map<number, number>()
+  for (const { line, ends } of edges) {
+    const plate = plates.get(line)
+    const ranks = ends.map((end) => children[end.child]!.place.rank)
+    if (plate === undefined || Math.abs(ranks[0]! - ranks[1]!) !== 1) continue
+    const gap = Math.min(ranks[0]!, ranks[1]!)
+    plateIn.set(gap, Math.max(plateIn.get(gap) ?? 0, axes.main(plate)))
+  }
+  const roomFor = (gap: number, bends: number) => {
+    const plate = plateIn.get(gap)
+    return plate === undefined ? laneRoom(layout, bends) : labelRoom(layout, bends, plate)
+  }
   const leastGaps =
     layout.arrange === "tree"
-      ? Array.from({ length: count - 1 }, () => layout.rankGap)
+      ? Array.from({ length: count - 1 }, (_, gap) => roomFor(gap, 0))
       : (() => {
           const rows = rowsCross(children, (at) => axes.cross(natural[at]!), gap)
           const laid = children.map(({ place }, at) => ({
@@ -202,7 +216,7 @@ export function graphBoxes(
             box: axes.rect(0, rows.offsets.get(at) ?? 0, natural[at]!),
           }))
           const { bends } = routesOf(layout, laid, edges, targetIn(laid, natural))
-          return Array.from({ length: count - 1 }, (_, gap) => laneRoom(layout, bends[gap] ?? 0))
+          return Array.from({ length: count - 1 }, (_, gap) => roomFor(gap, bends[gap] ?? 0))
         })()
   const frs = sum(tracks.map((track) => (track !== "hug" && "fr" in track ? track.fr : 0)))
   const left = innerMain === null ? 0 : Math.max(0, innerMain - sum(fixed.map((size) => size ?? 0)) - sum(leastGaps))
