@@ -1,0 +1,33 @@
+import { emphasis, emphases, text } from "../block-props.js"
+import { definePart } from "./definition.js"
+
+export const timeAxis = definePart({
+  name: "time-axis",
+  group: "container",
+  tier: "simple",
+  props: { name: text("Track"), emphasis },
+  variants: emphases,
+  settings: { height: "{sizing.marker.small}", weight: "{sizing.rule}", color: "text", faded: "{opacity.200}" },
+  build: ({ name }, { height, weight, color, faded }, content) => ({
+    type: "frame",
+    name,
+    props: {
+      box: { x: 0, y: 0, w: 0, h: height, rotation: 0, flipH: false, flipV: false },
+      sizing: { w: "fill", h: "fixed" },
+      layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
+    },
+    children: [
+      ...content,
+      {
+        type: "shape",
+        name: "Line",
+        props: {
+          geometry: { kind: "rect" },
+          box: { x: 0, y: 0, w: 0, h: weight, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fill", h: "fixed" },
+          fills: [{ kind: "solid", color: { var: color }, opacity: faded }],
+        },
+      },
+    ],
+  }),
+})

@@ -1,0 +1,384 @@
+{
+  "block": "share-box",
+  "definition": "sha256:05a6cf68a598a396cbb96f10f22a9763a9eeea991e6af8ca78a27b09798b0148",
+  "checklist": "sha256:07b518b2358f754bf25507e6efdae8b0a741d3dce359e41b4ae617a2419c340b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal bar."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "Fill against the rest of the bar measures about 6.4:1, above 3:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both category names are short; nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Right label measures about 6.4:1 against the background and left label about 14:1, above 4.5:1."
+      }
+    },
+    "consulting": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal bar."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "Fill against the rest of the bar measures about 5.7:1, above 3:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both category names are short; nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Right label measures about 5.8:1 against the background and left label about 17:1, above 4.5:1."
+      }
+    },
+    "editorial": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal bar."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "Fill against the rest of the bar measures about 5.3:1, above 3:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both category names are short; nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Right label measures about 6.0:1 against the background and left label about 15:1, above 4.5:1."
+      }
+    },
+    "midnight": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal bar."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "Fill against the rest of the bar measures about 6.7:1, above 3:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both category names are short; nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Right label measures about 7.4:1 against the background and left label about 16:1, above 4.5:1."
+      }
+    },
+    "neutral": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal bar."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "Fill against the rest of the bar measures about 5.9:1, above 3:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both category names are short; nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Right label measures about 6.0:1 against the background and left label about 17:1, above 4.5:1."
+      }
+    },
+    "technical": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "\"$5M\" is a part of one total, the \"$20M\" addressable market; it is not a rate or score."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "Track runs x=120 to 1800 (1680px) and the fill runs 120 to 540 (420px), exactly 25% of the full bar."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "One share is singled out against the rest of the whole; the bar has just two parts."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal bar."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "\"Addressable market: $20M\" under the right end of the track names the whole."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "\"Our share: 25%, $5M\" is printed directly under the filled part."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "Fill against the rest of the bar measures about 7.5:1, above 3:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "\"Our share\" sits under the fill and \"Addressable market\" under the track end, so each names its part."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms \"Our share\" and \"Addressable market\" are used, with no competing wording on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both category names are short; nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "One single bar with labels beneath it, not a set of labels beside horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans-serif face (and this is not a UK government chart)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only \"$5M\" and \"$20M\" are used; no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Right label measures about 7.2:1 against the background and left label about 15:1, above 4.5:1."
+      }
+    }
+  }
+}

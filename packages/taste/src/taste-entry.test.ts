@@ -4,18 +4,12 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import type { Guide, Piece, Style, StyleText } from "./index.js"
 
 const structuralPieces = [
-  { name: "comparison", size: { w: 1680, h: 254 } },
   { name: "cover", size: { w: 1440, h: 368 } },
-  { name: "driver-equation", size: { w: 1680, h: 188 } },
   { name: "numbered-callout", size: { w: 720, h: 86 } },
   { name: "qa-plan-table", size: { w: 1680, h: 368 } },
   { name: "section-tracker", size: { w: 480, h: 41 } },
-  { name: "share-box", size: { w: 1680, h: 131 } },
   { name: "source-line", size: { w: 1680, h: 31 } },
-  { name: "statement", size: { w: 1440, h: 318 } },
-  { name: "timeline-step", size: { w: 420, h: 212 } },
   { name: "title-block", size: { w: 1680, h: 105 } },
-  { name: "two-by-two", size: { w: 1680, h: 499 } },
 ]
 
 const refused = (name: string) => () => {
@@ -57,7 +51,7 @@ describe("the taste entry", () => {
     ])
     const named: readonly [Guide | undefined, Piece | undefined, Style | undefined, StyleText | undefined] = [
       taste.guide("slides"),
-      taste.piece("comparison", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080 })),
+      taste.piece("title-block", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080 })),
       taste.style("neutral"),
       taste.styleText("neutral"),
     ]

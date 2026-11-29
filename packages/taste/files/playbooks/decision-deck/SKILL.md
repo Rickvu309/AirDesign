@@ -13,10 +13,10 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 
 Options, chosen by what the slide must prove. Copy them from `kit`; each recipe is a script you run.
 
-- The answer up front: `kit/statement`, or `kit/title-block` over the evidence.
-- The thesis as a product of its drivers, each with its state and its implication: `kit/driver-equation`.
-- A recommendation that holds only under conditions: `kit/two-by-two`, quadrants named by the action each implies.
-- Options side by side: `kit/comparison` for two or three, `charts/table` with the recommended row boxed for more attributes.
+- The answer up front: the `statement` block from the kit skill, or `kit/title-block` over the evidence.
+- The thesis as a product of its drivers, each with its state and its implication: the `driver-equation` block from the kit skill.
+- A recommendation that holds only under conditions: the `two-by-two` block from the kit skill, quadrants named by the action each implies.
+- Options side by side: the `comparison` block from the kit skill for two or three, `charts/table` with the recommended row boxed for more attributes.
 - Money from a start to an end: `charts/waterfall`. Ranked items: `charts/bar`. Periods: `charts/column` or `charts/stacked-column`.
 - Proof that an action caused a result: `charts/line`, the treated group in the accent against a matched control in gray, the start marked.
 - The open questions behind the recommendation, each with its hypothesis, the analysis that tests it and its owner: `kit/qa-plan-table`.

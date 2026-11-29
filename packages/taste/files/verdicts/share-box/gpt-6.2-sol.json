@@ -1,0 +1,384 @@
+{
+  "block": "share-box",
+  "definition": "sha256:05a6cf68a598a396cbb96f10f22a9763a9eeea991e6af8ca78a27b09798b0148",
+  "checklist": "sha256:07b518b2358f754bf25507e6efdae8b0a741d3dce359e41b4ae617a2419c340b",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "The $5M share is one quarter of the $20M addressable market."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "The fill occupies one quarter of the full track, matching the printed 25%."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "Only our share is filled, and the rest is a single unfilled segment."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal rectangle."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "The right-hand label names the whole as the $20M addressable market."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "The 25% figure appears directly below the filled segment."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "The fill and remainder of the track have a measured contrast ratio of 5.76:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The share label is beneath the fill and the market total aligns with the end of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Our share” and “Addressable market” directly name the part and the whole."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels beneath the bar are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two labels are short and fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There is one bar with labels below it, so there is no column of bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both labels use sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use words for the part and whole, with standard $M notation for their amounts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The share and market-total labels have sampled contrast of at least 6.37:1 against their backgrounds."
+      }
+    },
+    "consulting": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "The $5M share is one quarter of the $20M addressable market."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "The fill occupies one quarter of the full track, matching the printed 25%."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "Only our share is filled, and the rest is a single unfilled segment."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal rectangle."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "The right-hand label names the whole as the $20M addressable market."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "The 25% figure appears directly below the filled segment."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "The fill and remainder of the track have a measured contrast ratio of 5.00:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The share label is beneath the fill and the market total aligns with the end of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Our share” and “Addressable market” directly name the part and the whole."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels beneath the bar are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two labels are short and fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There is one bar with labels below it, so there is no column of bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both labels use sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use words for the part and whole, with standard $M notation for their amounts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The share and market-total labels have sampled contrast of at least 5.83:1 against their backgrounds."
+      }
+    },
+    "editorial": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "The $5M share is one quarter of the $20M addressable market."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "The fill occupies one quarter of the full track, matching the printed 25%."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "Only our share is filled, and the rest is a single unfilled segment."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal rectangle."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "The right-hand label names the whole as the $20M addressable market."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "The 25% figure appears directly below the filled segment."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "The fill and remainder of the track have a measured contrast ratio of 4.62:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The share label is beneath the fill and the market total aligns with the end of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Our share” and “Addressable market” directly name the part and the whole."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels beneath the bar are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two labels are short and fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There is one bar with labels below it, so there is no column of bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both labels use sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use words for the part and whole, with standard $M notation for their amounts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The share and market-total labels have sampled contrast of at least 5.98:1 against their backgrounds."
+      }
+    },
+    "midnight": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "The $5M share is one quarter of the $20M addressable market."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "The fill occupies one quarter of the full track, matching the printed 25%."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "Only our share is filled, and the rest is a single unfilled segment."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal rectangle."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "The right-hand label names the whole as the $20M addressable market."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "The 25% figure appears directly below the filled segment."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "The fill and remainder of the track have a measured contrast ratio of 5.73:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The share label is beneath the fill and the market total aligns with the end of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Our share” and “Addressable market” directly name the part and the whole."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels beneath the bar are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two labels are short and fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There is one bar with labels below it, so there is no column of bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both labels use sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use words for the part and whole, with standard $M notation for their amounts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The share and market-total labels have sampled contrast of at least 7.35:1 against their backgrounds."
+      }
+    },
+    "neutral": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "The $5M share is one quarter of the $20M addressable market."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "The fill occupies one quarter of the full track, matching the printed 25%."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "Only our share is filled, and the rest is a single unfilled segment."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal rectangle."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "The right-hand label names the whole as the $20M addressable market."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "The 25% figure appears directly below the filled segment."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "The fill and remainder of the track have a measured contrast ratio of 5.36:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The share label is beneath the fill and the market total aligns with the end of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Our share” and “Addressable market” directly name the part and the whole."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels beneath the bar are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two labels are short and fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There is one bar with labels below it, so there is no column of bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both labels use sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use words for the part and whole, with standard $M notation for their amounts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The share and market-total labels have sampled contrast of at least 5.96:1 against their backgrounds."
+      }
+    },
+    "technical": {
+      "share-part-of-total": {
+        "answer": "yes",
+        "evidence": "The $5M share is one quarter of the $20M addressable market."
+      },
+      "share-full-track": {
+        "answer": "yes",
+        "evidence": "The fill occupies one quarter of the full track, matching the printed 25%."
+      },
+      "share-one-share": {
+        "answer": "yes",
+        "evidence": "Only our share is filled, and the rest is a single unfilled segment."
+      },
+      "share-straight": {
+        "answer": "yes",
+        "evidence": "The share is drawn as a straight horizontal rectangle."
+      },
+      "share-names-whole": {
+        "answer": "yes",
+        "evidence": "The right-hand label names the whole as the $20M addressable market."
+      },
+      "share-figure": {
+        "answer": "yes",
+        "evidence": "The 25% figure appears directly below the filled segment."
+      },
+      "share-contrast": {
+        "answer": "yes",
+        "evidence": "The fill and remainder of the track have a measured contrast ratio of 6.94:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The share label is beneath the fill and the market total aligns with the end of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Our share” and “Addressable market” directly name the part and the whole."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both labels beneath the bar are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two labels are short and fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There is one bar with labels below it, so there is no column of bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both labels use sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use words for the part and whole, with standard $M notation for their amounts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The share and market-total labels have sampled contrast of at least 7.22:1 against their backgrounds."
+      }
+    }
+  }
+}

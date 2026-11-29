@@ -1,0 +1,600 @@
+{
+  "block": "statement",
+  "definition": "sha256:d777b59e9fa30d3f575c0affff8a1dff20c1a4c4c14519f0e77f4e32acad6df4",
+  "checklist": "sha256:eeb7bfb3460646c4fa42fcf1e9ee524d49e3e6d17d6736a3758f02cab9e9e3b1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Only a lead, one two-line statement and one support line; no bullets, chart or table"
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Reads 'We need $14M to open 40 stores in Benelux by the end of Q3 2027', one full declarative sentence"
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Two short lines in large type; the ask is clear in about two seconds"
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Statement is by far the largest and darkest element (bold sans-serif in dark slate on white) with wide empty space above, below and right"
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is large and very heavy bold, not thin or light"
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "'The ask' is a short name above the statement, set apart by blue colour and smaller semibold size"
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly under the statement in smaller, lighter grey-blue type"
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, both statement lines and support line start on the same left edge near x=120, not centred"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text passes WCAG AA: dark slate heading, blue lead and grey-blue support all read about 5:1 or better on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Small lead and support text pass WCAG AA: dark slate heading, blue lead and grey-blue support all read about 5:1 or better on white"
+      }
+    },
+    "consulting": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Only a lead, one two-line statement and one support line; no bullets, chart or table"
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Reads 'We need $14M to open 40 stores in Benelux by the end of Q3 2027', one full declarative sentence"
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Two short lines in large type; the ask is clear in about two seconds"
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Statement is by far the largest and darkest element (semibold serif in dark navy on white) with wide empty space above, below and right"
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is large and solid semibold serif, not thin or light"
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "'The ask' is a short name above the statement, set apart by bright blue colour and smaller semibold size"
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly under the statement in smaller, lighter mid grey type"
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, both statement lines and support line start on the same left edge near x=120, not centred"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text passes WCAG AA: navy heading, bright blue lead (about 5.8:1) and mid grey support (about 5.5:1) on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Small lead and support text pass WCAG AA: navy heading, bright blue lead (about 5.8:1) and mid grey support (about 5.5:1) on white"
+      }
+    },
+    "editorial": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Only a lead, one two-line statement and one support line; no bullets, chart or table"
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Reads 'We need $14M to open 40 stores in Benelux by the end of Q3 2027', one full declarative sentence"
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Two short lines in large type; the ask is clear in about two seconds"
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Statement is by far the largest and darkest element (semibold serif in near-black on cream) with wide empty space above, below and right"
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is large and solid semibold serif, not thin or light"
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "'The ask' is a short name above the statement, set apart by rust orange colour and smaller semibold size"
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly under the statement in smaller, lighter warm grey-brown type"
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, both statement lines and support line start on the same left edge near x=120, not centred"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text passes WCAG AA: near-black heading, rust lead and warm grey-brown support (about 4.6:1 or more) on cream"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Small lead and support text pass WCAG AA: near-black heading, rust lead and warm grey-brown support (about 4.6:1 or more) on cream"
+      }
+    },
+    "midnight": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Only a lead, one two-line statement and one support line; no bullets, chart or table"
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Reads 'We need $14M to open 40 stores in Benelux by the end of Q3 2027', one full declarative sentence"
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Two short lines in large type; the ask is clear in about two seconds"
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Statement is by far the largest and darkest element (medium-weight near-white sans-serif on dark navy) with wide empty space above, below and right"
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is large and solid medium-weight sans, not thin or light"
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "'The ask' is a short name above the statement, set apart by light blue colour and smaller semibold size"
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly under the statement in smaller, lighter light grey-blue type"
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, both statement lines and support line start on the same left edge near x=120, not centred"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text passes WCAG AA: near-white heading, light blue lead (about 5.6:1) and light grey-blue support on dark navy"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Small lead and support text pass WCAG AA: near-white heading, light blue lead (about 5.6:1) and light grey-blue support on dark navy"
+      }
+    },
+    "neutral": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Only a lead, one two-line statement and one support line; no bullets, chart or table"
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Reads 'We need $14M to open 40 stores in Benelux by the end of Q3 2027', one full declarative sentence"
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Two short lines in large type; the ask is clear in about two seconds"
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Statement is by far the largest and darkest element (semibold near-black sans-serif on white) with wide empty space above, below and right"
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is large and solid semibold sans, not thin or light"
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "'The ask' is a short name above the statement, set apart by blue colour and smaller semibold size"
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly under the statement in smaller, lighter grey type"
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, both statement lines and support line start on the same left edge near x=120, not centred"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text passes WCAG AA: near-black heading, blue lead (about 5.5:1) and grey support (about 5:1) on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Small lead and support text pass WCAG AA: near-black heading, blue lead (about 5.5:1) and grey support (about 5:1) on white"
+      }
+    },
+    "technical": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Only a lead, one two-line statement and one support line; no bullets, chart or table"
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Reads 'We need $14M to open 40 stores in Benelux by the end of Q3 2027', one full declarative sentence"
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Two short lines in large type; the ask is clear in about two seconds"
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "Statement is by far the largest and darkest element (heavy bold navy sans-serif on very pale blue) with wide empty space above, below and right"
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "Statement is large and very heavy bold, not thin or light"
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "'The ask' is a short name above the statement, set apart by blue colour and smaller semibold size"
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly under the statement in smaller, lighter slate type"
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, both statement lines and support line start on the same left edge near x=120, not centred"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Slide shows only a statement, no chart, diagram or exhibit, so this header rule does not apply"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text passes WCAG AA: navy heading, blue lead and slate support all read about 6:1 or better on pale blue"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Slide has no chart labels, so this label rule does not apply"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Small lead and support text pass WCAG AA: navy heading, blue lead and slate support all read about 6:1 or better on pale blue"
+      }
+    }
+  }
+}

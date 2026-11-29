@@ -127,12 +127,28 @@ export function recipeValues(script, where) {
   return found
 }
 
+function propertyArguments(program) {
+  const constructors = new Set()
+  nodesOf(program, (node) => {
+    if (node.type === "ImportDeclaration" && node.source.value.endsWith("/block-props.js"))
+      for (const specifier of node.specifiers) constructors.add(specifier.local.name)
+  })
+  const spans = []
+  nodesOf(program, (node) => {
+    if (node.type === "CallExpression" && node.callee.type === "Identifier" && constructors.has(node.callee.name))
+      spans.push([node.start, node.end])
+  })
+  return spans
+}
+
 function definitionValues(script, where) {
   const { program, errors } = parseSync(where, script)
   if (errors.length > 0) return [{ source: "definition", where, field: "parse", value: errors[0].message }]
   const found = []
+  const properties = propertyArguments(program)
   nodesOf(program, (node) => {
     if (node.type !== "Literal" || typeof node.value !== "number" || arithmetic.has(node.value)) return
+    if (properties.some(([start, end]) => node.start >= start && node.end <= end)) return
     const line = script.slice(0, node.start).split("\n").length
     found.push({ source: "definition", where: `${where}:${line}`, field: node.raw, value: node.value })
   })

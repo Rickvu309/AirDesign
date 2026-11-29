@@ -69,6 +69,8 @@
   "sizing.marker": 44,
   "sizing.icon": 96,
   "sizing.rule": 2,
+  "sizing.progress": 72,
+  "sizing.operator": 64,
   "radius.none": 0,
   "radius.small": 4,
   "radius.medium": 8,

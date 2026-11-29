@@ -1,0 +1,408 @@
+{
+  "block": "driver-equation",
+  "definition": "sha256:a5629bac99a342fde502d75dc1c42f767dc6dd122a0a11324398e0329b255ddb",
+  "checklist": "sha256:fb5e3838e3ec87f6d952c8f4c8155d971f3f5e5786c0d118e652ad2c9c24cd93",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "de-single-result": {
+        "answer": "yes",
+        "evidence": "One equals sign leads from Spend to the single Revenue result."
+      },
+      "de-arithmetic-signs": {
+        "answer": "yes",
+        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+      },
+      "de-sign-in-band": {
+        "answer": "yes",
+        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+      },
+      "de-result-after": {
+        "answer": "yes",
+        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+      },
+      "de-term-same-form": {
+        "answer": "yes",
+        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+      },
+      "de-term-named": {
+        "answer": "yes",
+        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+      },
+      "de-computes": {
+        "answer": "yes",
+        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide contains an equation with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The lowest sampled contrast is 5.75:1 for the smaller values against their cards."
+      }
+    },
+    "consulting": {
+      "de-single-result": {
+        "answer": "yes",
+        "evidence": "One equals sign leads from Spend to the single Revenue result."
+      },
+      "de-arithmetic-signs": {
+        "answer": "yes",
+        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+      },
+      "de-sign-in-band": {
+        "answer": "yes",
+        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+      },
+      "de-result-after": {
+        "answer": "yes",
+        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+      },
+      "de-term-same-form": {
+        "answer": "yes",
+        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+      },
+      "de-term-named": {
+        "answer": "yes",
+        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+      },
+      "de-computes": {
+        "answer": "yes",
+        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide contains an equation with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The lowest sampled contrast is 5.11:1 for the smaller values against their cards."
+      }
+    },
+    "editorial": {
+      "de-single-result": {
+        "answer": "yes",
+        "evidence": "One equals sign leads from Spend to the single Revenue result."
+      },
+      "de-arithmetic-signs": {
+        "answer": "yes",
+        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+      },
+      "de-sign-in-band": {
+        "answer": "yes",
+        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+      },
+      "de-result-after": {
+        "answer": "yes",
+        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+      },
+      "de-term-same-form": {
+        "answer": "yes",
+        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+      },
+      "de-term-named": {
+        "answer": "yes",
+        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+      },
+      "de-computes": {
+        "answer": "yes",
+        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide contains an equation with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The lowest sampled contrast is 5.21:1 for the smaller values against their cards."
+      }
+    },
+    "midnight": {
+      "de-single-result": {
+        "answer": "yes",
+        "evidence": "One equals sign leads from Spend to the single Revenue result."
+      },
+      "de-arithmetic-signs": {
+        "answer": "yes",
+        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+      },
+      "de-sign-in-band": {
+        "answer": "yes",
+        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+      },
+      "de-result-after": {
+        "answer": "yes",
+        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+      },
+      "de-term-same-form": {
+        "answer": "yes",
+        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+      },
+      "de-term-named": {
+        "answer": "yes",
+        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+      },
+      "de-computes": {
+        "answer": "yes",
+        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide contains an equation with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The lowest sampled contrast is 6.31:1 for the smaller values against their cards."
+      }
+    },
+    "neutral": {
+      "de-single-result": {
+        "answer": "yes",
+        "evidence": "One equals sign leads from Spend to the single Revenue result."
+      },
+      "de-arithmetic-signs": {
+        "answer": "yes",
+        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+      },
+      "de-sign-in-band": {
+        "answer": "yes",
+        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+      },
+      "de-result-after": {
+        "answer": "yes",
+        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+      },
+      "de-term-same-form": {
+        "answer": "yes",
+        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+      },
+      "de-term-named": {
+        "answer": "yes",
+        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+      },
+      "de-computes": {
+        "answer": "yes",
+        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide contains an equation with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The lowest sampled contrast is 5.41:1 for the smaller values against their cards."
+      }
+    },
+    "technical": {
+      "de-single-result": {
+        "answer": "yes",
+        "evidence": "One equals sign leads from Spend to the single Revenue result."
+      },
+      "de-arithmetic-signs": {
+        "answer": "yes",
+        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+      },
+      "de-sign-in-band": {
+        "answer": "yes",
+        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+      },
+      "de-result-after": {
+        "answer": "yes",
+        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+      },
+      "de-term-same-form": {
+        "answer": "yes",
+        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+      },
+      "de-term-named": {
+        "answer": "yes",
+        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+      },
+      "de-rounding-stated": {
+        "answer": "yes",
+        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+      },
+      "de-computes": {
+        "answer": "yes",
+        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide contains an equation with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The lowest sampled contrast is 6.71:1 for the smaller values against their cards."
+      }
+    }
+  }
+}

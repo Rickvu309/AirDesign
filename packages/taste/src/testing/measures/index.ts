@@ -1,6 +1,23 @@
 import type { Layer } from "../layers.js"
+import { comparison } from "./comparison.js"
+import { driverEquation } from "./driver-equation.js"
 import { kpi } from "./kpi.js"
+import { shareBox } from "./share-box.js"
+import { statement } from "./statement.js"
+import { timeline } from "./timeline.js"
+import { twoByTwo } from "./two-by-two.js"
 
-export type MeasureOf = (layers: readonly Layer[]) => readonly number[]
+export type MeasureOf = (
+  layers: readonly Layer[],
+  slide: { readonly w: number; readonly h: number },
+) => readonly number[]
 
-export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf>>>> = { kpi }
+export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf>>>> = {
+  comparison,
+  "driver-equation": driverEquation,
+  kpi,
+  "share-box": shareBox,
+  statement,
+  timeline,
+  "two-by-two": twoByTwo,
+}

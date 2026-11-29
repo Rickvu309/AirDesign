@@ -59,7 +59,7 @@ describe("container parts", () => {
   })
 
   it("holds a block's layout and parts inside a container part's own frame", () => {
-    const held = kit.part("rule", { name: "KPI" }, { props: { layout: column }, children: [label] })
+    const held = kit.part("rule", { name: "KPI" }, { layout: column, children: [label] })
     expect(held).toMatchObject({
       type: "frame",
       name: "KPI",
@@ -71,9 +71,8 @@ describe("container parts", () => {
 
   it("refuses content in a part that holds none, and drawing in the content it holds", () => {
     expect(() => kit.part("caption", {}, { children: [label] })).toThrow("sample: caption holds no content")
-    expect(() => kit.part("rule", {}, { props: { fills: [] } as never, children: [] })).toThrow(
-      "Rule: draw fills with a part",
-    )
+    expect(() => kit.part("rule", {}, { fills: [], children: [] } as never)).toThrow("rule: draw fills with a part")
+    expect(() => kit.part("caption", {}, { layout: column })).toThrow("sample: caption holds no content")
   })
 })
 
@@ -90,7 +89,7 @@ describe("part settings a style tunes", () => {
   }
 
   it("draws a part with the setting its deck's style tunes, and every other style keeps the part's own", async () => {
-    const taste = await tuned({ rule: { weight: "{stroke.heavy}" } })
+    const taste = await tuned({ rule: { weights: { default: "{stroke.heavy}" } } })
     const kpiIn = (id: string) => taste.block("kpi", {}, { theme: taste.style(id)!.theme, size: wide }).props
     expect(kpiIn("midnight")).toMatchObject({ stroke: { weight: 4, sides: { t: 4 } } })
     expect(kpiIn("neutral")).toMatchObject({ stroke: { weight: 2, sides: { t: 2 } } })
@@ -99,7 +98,7 @@ describe("part settings a style tunes", () => {
   it.each([
     {
       fault: "an unknown part",
-      parts: { ribbon: { weight: "{stroke.heavy}" } },
+      parts: { ribbon: { weights: { default: "{stroke.heavy}" } } },
       note: /midnight\.json: no part ribbon/,
     },
     {
@@ -109,8 +108,8 @@ describe("part settings a style tunes", () => {
     },
     {
       fault: "a typed number where the part names a variable",
-      parts: { rule: { weight: 4 } },
-      note: /midnight\.json: rule weight must be shaped like "\{stroke\.thin\}"/,
+      parts: { rule: { weights: { default: 4 } } },
+      note: /midnight\.json: rule weights must be shaped like \{"default":"\{stroke\.thin\}"/,
     },
   ])("refuses $fault and names the style, part and setting", async ({ parts, note }) => {
     await expect(tuned(parts)).rejects.toThrow(note)

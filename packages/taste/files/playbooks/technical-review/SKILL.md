@@ -15,11 +15,11 @@ Options, chosen by what the slide must explain. Copy them from `kit`; each recip
 
 - A system's parts and how they connect: `diagrams/architecture`.
 - Steps in order, a request path, a pipeline: `diagrams/process-flow`.
-- Options against criteria: `charts/table`, the chosen row marked, or `kit/comparison` for two or three.
+- Options against criteria: `charts/table`, the chosen row marked, or the `comparison` block from the kit skill for two or three.
 - A canary, rollout or experiment: `charts/line`, the changed group in the accent against the unchanged baseline in gray, the change marked.
 - A measurement over versions or time: `charts/line` or `charts/column`. Ranked costs or latencies: `charts/bar`.
 - Labels that tie a diagram to its explanation: `kit/numbered-callout`.
-- Milestones: `kit/timeline-step`. Sources and benchmark setups: `kit/source-line`.
+- Milestones: the `timeline` block from the kit skill. Sources and benchmark setups: `kit/source-line`.
 
 ## Pause 1: Setup
 

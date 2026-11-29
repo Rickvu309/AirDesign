@@ -9,8 +9,10 @@ export type Layer = {
   readonly parent: string | undefined
   readonly box: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
   readonly fontSize?: number
+  readonly chars?: string
+  readonly lines?: number
 }
-export type TextLayer = Layer & { readonly fontSize: number }
+export type TextLayer = Layer & { readonly fontSize: number; readonly chars: string; readonly lines: number }
 
 const estimate = doom.measureWith({})
 
@@ -25,14 +27,13 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
   const flat = (nodes: readonly doom.Resolved[], at: { x: number; y: number }, parent?: string): Layer[] =>
     nodes.flatMap((node) => {
       const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      const stored = grown.doom.nodes.get(node.id as doom.NodeId)
       const fontSize = node.text?.lines.flatMap((line) => line.runs).find((run) => run.text.trim() !== "")?.size
-      const layer = {
-        id: node.id,
-        name: doom.propOf(grown.doom.nodes.get(node.id as doom.NodeId), "name") ?? "",
-        parent,
-        box,
-        ...(fontSize === undefined ? {} : { fontSize }),
-      }
+      const words =
+        fontSize === undefined || node.text === undefined || node.text === null
+          ? {}
+          : { fontSize, chars: doom.propOf(stored, "text")?.chars ?? "", lines: node.text.lines.length }
+      const layer = { id: node.id, name: doom.propOf(stored, "name") ?? "", parent, box, ...words }
       return [layer, ...flat(node.children, box, node.id)]
     })
   return flat(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })

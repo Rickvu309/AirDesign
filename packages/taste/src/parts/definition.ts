@@ -1,12 +1,19 @@
 import { type emphasis, type Schema, type Values, readProps } from "../block-props.js"
-import { checkLayout, type Content, type LayoutFrame, type PartNode, type TemplateNode } from "../block-tree.js"
+import {
+  checkLayout,
+  type Child,
+  type LayoutFrame,
+  type PartNode,
+  type Place,
+  type TemplateNode,
+} from "../block-tree.js"
 
 type PartSchema = Schema & { readonly emphasis: typeof emphasis }
 
 export type Group = "text" | "container" | "mark" | "scale" | "connector" | "annotation" | "wayfinding" | "media"
 
 export type Kit = {
-  readonly part: (name: string, props?: Readonly<Record<string, unknown>>, content?: Content) => PartNode
+  readonly part: (name: string, props?: Readonly<Record<string, unknown>>, place?: Place) => PartNode
 }
 
 type Details<S extends PartSchema, Settings> = {
@@ -19,7 +26,7 @@ type Details<S extends PartSchema, Settings> = {
 
 type Simple<S extends PartSchema, Settings> = Details<S, Settings> & {
   readonly tier: "simple"
-  readonly build: (props: Values<S>, settings: Settings) => TemplateNode
+  readonly build: (props: Values<S>, settings: Settings, content: readonly Child[]) => TemplateNode
 }
 
 type Compound<S extends PartSchema, Settings> = Details<S, Settings> & {
@@ -32,9 +39,9 @@ export function definePart<const S extends PartSchema, const Settings>(
 ) {
   return {
     ...definition,
-    build(raw: unknown, kit: Kit, settings: Settings = definition.settings): TemplateNode {
+    build(raw: unknown, kit: Kit, settings: Settings = definition.settings, content: readonly Child[] = []) {
       const props = readProps(definition.name, definition.props, raw)
-      if (definition.tier === "simple") return definition.build(props, settings)
+      if (definition.tier === "simple") return definition.build(props, settings, content)
       const tree = definition.build(props, settings, kit)
       checkLayout(tree)
       return tree

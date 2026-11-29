@@ -58,3 +58,41 @@ export function readProps<S extends Schema>(name: string, schema: S, props: unkn
     }),
   ) as Values<S>
 }
+
+export function fraction(fallback: number): Property<number> {
+  return {
+    type: "a number from 0 to 1",
+    default: fallback,
+    accepts: (value): value is number => typeof value === "number" && value >= 0 && value <= 1,
+  }
+}
+
+export type Item<F extends string> = { readonly [K in F]: string }
+
+export function items<const F extends string>(
+  fields: readonly F[],
+  fallback: readonly Item<F>[],
+  count: { readonly min: number; readonly max: number },
+): Property<readonly Item<F>[]> {
+  const words = text("")
+  const allowed: ReadonlySet<string> = new Set(fields)
+  const isItem = (item: unknown): item is Item<F> =>
+    typeof item === "object" &&
+    item !== null &&
+    !Array.isArray(item) &&
+    Object.keys(item).every((key) => allowed.has(key)) &&
+    fields.every((key) => words.accepts((item as Record<string, unknown>)[key]))
+  const many = count.min === count.max ? String(count.min) : `${String(count.min)} to ${String(count.max)}`
+  return {
+    type: `a list of ${many} items, each { ${fields.join(", ")} } in text`,
+    default: fallback,
+    accepts: (value): value is readonly Item<F>[] =>
+      Array.isArray(value) && value.length >= count.min && value.length <= count.max && value.every(isItem),
+  }
+}
+
+export function focusIn(block: string, focus: string, names: readonly string[]): string {
+  if (focus === "" || names.includes(focus)) return focus
+  const listed = names.map((name) => JSON.stringify(name)).join(", ")
+  throw new BlockPropertyError("focus", `${block}: focus must be "" or one of ${listed}`)
+}
