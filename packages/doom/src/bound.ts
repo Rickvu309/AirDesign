@@ -6,7 +6,7 @@ import type { NodeId } from "./ids.js"
 import { type Bound, type PropName, props } from "./props.js"
 import { isRefusal } from "./refusal.js"
 import type { Theme } from "./theme.js"
-import type { Variables } from "./variables.js"
+import { boundValue, type Variables } from "./variables.js"
 
 export type VariablesOf = (theme: Theme, size: { readonly w: number; readonly h: number }) => Variables
 
@@ -50,7 +50,7 @@ export function staleBindings(doom: Doom, variables: Variables): readonly StaleB
   return placedNodes(doom).flatMap((node) =>
     Object.entries(boundOf(node)).flatMap(([field, name]) => {
       const value = fieldValue(node, field)
-      const wanted = variables[name]
+      const wanted = boundValue(variables, name, field)
       return sameValue(value, wanted) ? [] : [{ node: node.id, field, name, value, wanted }]
     }),
   )
@@ -86,7 +86,11 @@ export function reboundAfter(
   const rebinding = new Set(writes.flatMap((write) => (write.prop === "bound" ? [write.node] : [])))
   if (!restyled && rebinding.size === 0) return []
   const { theme, size } = deckOf(after)
-  return reboundWrites(after, variablesOf(theme, size), restyled ? undefined : rebinding)
+  return reboundWrites(after, variablesOf(theme, size), restyled ? undefined : rebinding).map((write) => {
+    const base =
+      props[write.prop as PropName].conflict === "base" ? fold.revs.get(write.node)?.get(write.prop) : undefined
+    return base === undefined ? write : { ...write, base }
+  })
 }
 
 export function unboundWrites(fold: Doom, writes: readonly Write[]): readonly Write[] {

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest"
 import { testTheme } from "./testing/theme.js"
-import { categoryOf, misbinding, resolveVariables, themeVariables, variableCategories } from "./variables.js"
+import {
+  bindable,
+  boundValue,
+  categoryOf,
+  misbinding,
+  resolveVariables,
+  themeVariables,
+  variableCategories,
+} from "./variables.js"
 
 describe("variables", () => {
   it("resolves a name through the names it points at", () => {
@@ -96,15 +104,36 @@ describe("variables", () => {
     expect(misbinding("motion.fast", ["layout", "gap"])).toEqual({ scopes: [], scope: "gap" })
   })
 
-  it("takes any part's own setting without knowing the part", () => {
+  it("takes any part's own setting, a number or a theme colour, without knowing the part", () => {
     const { variables, problems } = resolveVariables([
-      { "stroke.heavy": 4, "part.ribbon.thickness": "{stroke.heavy}", "part.ribbon.label": "bold" },
+      {
+        "stroke.heavy": 4,
+        "color.rule": "text+85",
+        "part.ribbon.thickness": "{stroke.heavy}",
+        "part.ribbon.ink": "{color.rule}",
+        "part.ribbon.edge": "background2+12",
+        "part.ribbon.label": "bold",
+      },
     ])
-    expect(problems).toEqual(["part.ribbon.label: part.ribbon.label is not a number"])
-    expect(variables["part.ribbon.thickness"]).toBe(4)
+    expect(problems).toEqual(["part.ribbon.label: part.ribbon.label is not a number or color"])
+    expect([variables["part.ribbon.thickness"], variables["part.ribbon.ink"]]).toEqual([4, "text+85"])
     for (const field of [["stroke", "weight"], ["box", "h"], ["layout", "padding", "t"], ["radius"], ["opacity"]])
       expect(misbinding("part.ribbon.thickness", field), field.join(".")).toBeUndefined()
-    expect(misbinding("part.ribbon.thickness", ["fills", "0", "color"])?.scope).toBe("fill")
+    for (const field of [
+      ["fills", "0", "color"],
+      ["strokes", "0", "color"],
+      ["text", "spans", "0", "color"],
+    ])
+      expect(misbinding("part.ribbon.edge", field), field.join(".")).toBeUndefined()
+  })
+
+  it("binds a colour field only to a part's setting, and gives the field the variable's colour", () => {
+    expect(bindable("part.ribbon.edge", "strokes.0.color")).toBe(true)
+    expect(bindable("color.rule", "strokes.0.color")).toBe(false)
+    expect(bindable("accent1", "fills.0.color")).toBe(false)
+    const variables = { "part.ribbon.edge": "background2+12", "part.ribbon.thickness": 4 }
+    expect(boundValue(variables, "part.ribbon.edge", "strokes.0.color")).toEqual({ var: "background2", tint: 0.12 })
+    expect(boundValue(variables, "part.ribbon.thickness", "stroke.weight")).toBe(4)
   })
 
   it("lets a plot's band share and thickest mark take chart variables, and nothing else", () => {

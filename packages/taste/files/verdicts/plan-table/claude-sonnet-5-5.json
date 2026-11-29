@@ -1,6 +1,6 @@
 {
   "block": "plan-table",
-  "definition": "sha256:1a610b3266af3269505011d7e40a77e66f45a7d9081de9b2fb9754757407fd20",
+  "definition": "sha256:e4be0e567531eb77d7260ddfe2799a80b0161b4bfeb5ac19dd55bb65d9f16c13",
   "checklist": "sha256:0657e327a00e1891d20287108bf85664a8e6b392928b6b554efdfeb9e56860f7",
   "judge": {
     "vendor": "anthropic",
@@ -11,349 +11,349 @@
     "clinical": {
       "plan-row-per-action": {
         "answer": "yes",
-        "evidence": "Each of the four rows holds one action with owner (Jonas/Ana/Lea/Ana) and due date (15 Jan ... 26 Feb) on the same line."
+        "evidence": "Four rows, each with one action (e.g. 'Price the first ten store leases') and its owner (Lea) and due date (12 Feb) on the same line."
       },
       "plan-verb-first": {
         "answer": "yes",
-        "evidence": "Actions start with Sign, Size, Price and Bring, all verbs."
+        "evidence": "Actions begin with Sign, Size, Price and Bring, all verbs."
       },
       "plan-action-count": {
         "answer": "yes",
-        "evidence": "Four actions in the table, under the limit of seven."
+        "evidence": "Only four actions are listed, below the limit of seven."
       },
       "plan-column-headings": {
         "answer": "yes",
-        "evidence": "Columns are headed 'Action', 'Owner' and 'Due, 2027'."
+        "evidence": "The header row reads Action, Owner and Due, 2027, each naming what its column holds."
       },
       "plan-row-order": {
         "answer": "yes",
-        "evidence": "Rows run by due date: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+        "evidence": "Rows run by due date: 15 Jan, 29 Jan, 12 Feb, 26 Feb, ascending."
       },
       "plan-status-defined": {
         "answer": "yes",
-        "evidence": "There is no status column, so nothing needs defining."
+        "evidence": "There is no status column on the slide, so no undefined statuses appear."
       },
       "plan-action-widest": {
         "answer": "yes",
-        "evidence": "Action column spans x 120 to about 1122; Owner and Due columns are each about 350 px or less."
+        "evidence": "The action column spans x=120 to about 1122, much wider than the Owner column (about 350px) and the Due column."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No purely numeric column; the dates are text cells that share one left edge under 'Due, 2027'."
+        "evidence": "The only numerals are in the Due column's dates (15 Jan, 29 Jan, 12 Feb, 26 Feb), which are left-aligned on x=1475 like text and are not a numeric measure column."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Action, owner and date text cells are all left-aligned at their column edge."
+        "evidence": "Bold actions and the owner names Jonas, Ana, Lea, Ana all start at their column's left edge."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No decimals appear in the table."
+        "evidence": "No decimal figures appear; the numbers are day numbers in dates only."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimals appear, so no leading zero is missing."
+        "evidence": "No decimals below one are present in the table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and padding only; no empty spacer rows or columns."
+        "evidence": "Rows are separated by thin rules and padding, with no empty row or column between them."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every row has an action, owner and date."
+        "evidence": "Every action has an owner and a date, so no cell is empty."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: slate-blue header text on white and near-black body text, all well above 4.5:1."
+        "evidence": "Dark charcoal text on white, and a slate-blue header, are both clear to read."
       }
     },
     "consulting": {
       "plan-row-per-action": {
         "answer": "yes",
-        "evidence": "Each of the four rows holds one action with owner (Jonas/Ana/Lea/Ana) and due date (15 Jan ... 26 Feb) on the same line."
+        "evidence": "Each of the four rows pairs one action with a single owner and a single due date, e.g. 'Sign the two Benelux staffing agencies', Jonas, 15 Jan."
       },
       "plan-verb-first": {
         "answer": "yes",
-        "evidence": "Actions start with Sign, Size, Price and Bring, all verbs."
+        "evidence": "Rows start with Sign, Size, Price and Bring; each is an action verb."
       },
       "plan-action-count": {
         "answer": "yes",
-        "evidence": "Four actions in the table, under the limit of seven."
+        "evidence": "There are four actions in the table, under seven."
       },
       "plan-column-headings": {
         "answer": "yes",
-        "evidence": "Columns are headed 'Action', 'Owner' and 'Due, 2027'."
+        "evidence": "Grey headers say Action, Owner and Due, 2027 above a navy rule."
       },
       "plan-row-order": {
         "answer": "yes",
-        "evidence": "Rows run by due date: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+        "evidence": "Dates ascend down the table: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
       },
       "plan-status-defined": {
         "answer": "yes",
-        "evidence": "There is no status column, so nothing needs defining."
+        "evidence": "No status column is shown on this slide, so the rule has nothing to break."
       },
       "plan-action-widest": {
         "answer": "yes",
-        "evidence": "Action column spans x 120 to about 1122; Owner and Due columns are each about 350 px or less."
+        "evidence": "Action takes the left two-thirds of the table (x=120 to about 1122), far wider than the Owner and Due columns."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No purely numeric column; the dates are text cells that share one left edge under 'Due, 2027'."
+        "evidence": "Only dates carry numbers; they are in a text-style date column left-aligned at x=1475, not a column of measures."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Action, owner and date text cells are all left-aligned at their column edge."
+        "evidence": "Action text and owner names are flush left in their columns at x=120 and x=1122."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No decimals appear in the table."
+        "evidence": "The table has no decimal values to compare."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimals appear, so no leading zero is missing."
+        "evidence": "No decimals appear at all, so nothing lacks a leading zero."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and padding only; no empty spacer rows or columns."
+        "evidence": "Hairlines and row padding separate the rows; there are no blank rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every row has an action, owner and date."
+        "evidence": "All four rows have owner and date filled in; no missing cells."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: grey header text on white and near-black navy body text, all well above 4.5:1."
+        "evidence": "Near-black navy bold actions and owner names on white are high contrast, and the grey headers are dark enough on white."
       }
     },
     "editorial": {
       "plan-row-per-action": {
         "answer": "yes",
-        "evidence": "Each of the four rows holds one action with owner (Jonas/Ana/Lea/Ana) and due date (15 Jan ... 26 Feb) on the same line."
+        "evidence": "On a cream slide, each row holds one action with its owner and date, e.g. 'Bring the launch plan to the board', Ana, 26 Feb."
       },
       "plan-verb-first": {
         "answer": "yes",
-        "evidence": "Actions start with Sign, Size, Price and Bring, all verbs."
+        "evidence": "Actions start with the verbs Sign, Size, Price and Bring."
       },
       "plan-action-count": {
         "answer": "yes",
-        "evidence": "Four actions in the table, under the limit of seven."
+        "evidence": "The table shows only four rows, well within seven."
       },
       "plan-column-headings": {
         "answer": "yes",
-        "evidence": "Columns are headed 'Action', 'Owner' and 'Due, 2027'."
+        "evidence": "Brown headers label every column: Action, Owner, Due, 2027."
       },
       "plan-row-order": {
         "answer": "yes",
-        "evidence": "Rows run by due date: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+        "evidence": "Rows are in date order, 15 Jan then 29 Jan then 12 Feb then 26 Feb."
       },
       "plan-status-defined": {
         "answer": "yes",
-        "evidence": "There is no status column, so nothing needs defining."
+        "evidence": "There is no status column here, so no status needs a definition."
       },
       "plan-action-widest": {
         "answer": "yes",
-        "evidence": "Action column spans x 120 to about 1122; Owner and Due columns are each about 350 px or less."
+        "evidence": "The action column runs from x=120 to about 1122, wider than the Owner and Due columns that follow."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No purely numeric column; the dates are text cells that share one left edge under 'Due, 2027'."
+        "evidence": "The Due column holds dates (15 Jan, 29 Jan, 12 Feb, 26 Feb) that start on one left edge at x=1475; there is no measure column of numbers."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Action, owner and date text cells are all left-aligned at their column edge."
+        "evidence": "The bold actions and the owner names Jonas, Ana, Lea and Ana are all left-aligned in their columns."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No decimals appear in the table."
+        "evidence": "No decimal numbers appear in the table."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimals appear, so no leading zero is missing."
+        "evidence": "There are no decimals, so no missing leading zero."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and padding only; no empty spacer rows or columns."
+        "evidence": "Thin rules and padding set rows apart, with no empty spacer row or column."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every row has an action, owner and date."
+        "evidence": "No cell is blank; each row has action, owner and date."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: brown-grey header text on cream and near-black body text, all well above 4.5:1."
+        "evidence": "Dark brown-black text on cream is strong, and the brown header text is dark enough against the pale background."
       }
     },
     "midnight": {
       "plan-row-per-action": {
         "answer": "yes",
-        "evidence": "Each of the four rows holds one action with owner (Jonas/Ana/Lea/Ana) and due date (15 Jan ... 26 Feb) on the same line."
+        "evidence": "On the dark navy slide each row has one action, one owner and one date, e.g. 'Size demand by city and income band', Ana, 29 Jan."
       },
       "plan-verb-first": {
         "answer": "yes",
-        "evidence": "Actions start with Sign, Size, Price and Bring, all verbs."
+        "evidence": "Every action starts with a verb: Sign, Size, Price, Bring."
       },
       "plan-action-count": {
         "answer": "yes",
-        "evidence": "Four actions in the table, under the limit of seven."
+        "evidence": "Four actions are listed in total, fewer than seven."
       },
       "plan-column-headings": {
         "answer": "yes",
-        "evidence": "Columns are headed 'Action', 'Owner' and 'Due, 2027'."
+        "evidence": "Grey-blue headers name each column: Action, Owner, Due, 2027."
       },
       "plan-row-order": {
         "answer": "yes",
-        "evidence": "Rows run by due date: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+        "evidence": "The due dates increase down the rows: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
       },
       "plan-status-defined": {
         "answer": "yes",
-        "evidence": "There is no status column, so nothing needs defining."
+        "evidence": "No status column appears, so no undefined status values are shown."
       },
       "plan-action-widest": {
         "answer": "yes",
-        "evidence": "Action column spans x 120 to about 1122; Owner and Due columns are each about 350 px or less."
+        "evidence": "The Action column fills x=120 to about 1122 while Owner and Due are much narrower."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No purely numeric column; the dates are text cells that share one left edge under 'Due, 2027'."
+        "evidence": "The only numerals are day numbers within the dates, in a left-aligned Due column at x=1475, not a numeric measure column."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Action, owner and date text cells are all left-aligned at their column edge."
+        "evidence": "White bold actions and light owner names are flush left in their columns."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No decimals appear in the table."
+        "evidence": "No decimals are shown, so precision cannot differ."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimals appear, so no leading zero is missing."
+        "evidence": "The table holds no decimal numbers, so no leading zero is lacking."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and padding only; no empty spacer rows or columns."
+        "evidence": "Faint row hairlines and padding separate rows; no empty rows or columns are inserted."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every row has an action, owner and date."
+        "evidence": "Each of the four rows has all three fields filled."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: light grey-blue header text on dark navy and white body text, all well above 4.5:1."
+        "evidence": "White text on near-black navy is high contrast, and the light grey-blue headers remain clearly readable on the dark background."
       }
     },
     "neutral": {
       "plan-row-per-action": {
         "answer": "yes",
-        "evidence": "Each of the four rows holds one action with owner (Jonas/Ana/Lea/Ana) and due date (15 Jan ... 26 Feb) on the same line."
+        "evidence": "White slide, four rows, each a single action with owner and date on the same line, e.g. 'Price the first ten store leases', Lea, 12 Feb."
       },
       "plan-verb-first": {
         "answer": "yes",
-        "evidence": "Actions start with Sign, Size, Price and Bring, all verbs."
+        "evidence": "Each action opens with a verb: Sign, Size, Price, Bring."
       },
       "plan-action-count": {
         "answer": "yes",
-        "evidence": "Four actions in the table, under the limit of seven."
+        "evidence": "The table shows four actions, under the seven limit."
       },
       "plan-column-headings": {
         "answer": "yes",
-        "evidence": "Columns are headed 'Action', 'Owner' and 'Due, 2027'."
+        "evidence": "Grey headers read Action, Owner and Due, 2027, one per column."
       },
       "plan-row-order": {
         "answer": "yes",
-        "evidence": "Rows run by due date: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+        "evidence": "Rows go by date from 15 Jan through 29 Jan and 12 Feb to 26 Feb."
       },
       "plan-status-defined": {
         "answer": "yes",
-        "evidence": "There is no status column, so nothing needs defining."
+        "evidence": "No status column is present, so nothing is left undefined."
       },
       "plan-action-widest": {
         "answer": "yes",
-        "evidence": "Action column spans x 120 to about 1122; Owner and Due columns are each about 350 px or less."
+        "evidence": "The action column is about 1000px wide, from x=120 to about 1122, against roughly 350px for Owner and the Due column."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No purely numeric column; the dates are text cells that share one left edge under 'Due, 2027'."
+        "evidence": "Numbers occur only inside dates in the Due column, which start at x=1475 on a shared left edge; no numeric measure column exists."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Action, owner and date text cells are all left-aligned at their column edge."
+        "evidence": "Actions and owners (Jonas, Ana, Lea, Ana) are all left-aligned at their column starts."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No decimals appear in the table."
+        "evidence": "No decimal numbers are in this table."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimals appear, so no leading zero is missing."
+        "evidence": "There are no decimal values, so no leading zero is absent."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and padding only; no empty spacer rows or columns."
+        "evidence": "Rows are split by thin lines and padding, with no empty row or column inserted."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every row has an action, owner and date."
+        "evidence": "All cells are filled for the four rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: mid-grey header text on white and near-black body text, all well above 4.5:1."
+        "evidence": "Near-black text on white is strong and the mid-grey header text is readable on white."
       }
     },
     "technical": {
       "plan-row-per-action": {
         "answer": "yes",
-        "evidence": "Each of the four rows holds one action with owner (Jonas/Ana/Lea/Ana) and due date (15 Jan ... 26 Feb) on the same line."
+        "evidence": "Pale blue-white slide with four rows, each holding one action plus its owner and date, e.g. 'Sign the two Benelux staffing agencies', Jonas, 15 Jan."
       },
       "plan-verb-first": {
         "answer": "yes",
-        "evidence": "Actions start with Sign, Size, Price and Bring, all verbs."
+        "evidence": "The four actions begin with Sign, Size, Price and Bring."
       },
       "plan-action-count": {
         "answer": "yes",
-        "evidence": "Four actions in the table, under the limit of seven."
+        "evidence": "Four rows only, so the table stays within seven actions."
       },
       "plan-column-headings": {
         "answer": "yes",
-        "evidence": "Columns are headed 'Action', 'Owner' and 'Due, 2027'."
+        "evidence": "Slate-blue headers say Action, Owner and Due, 2027 above a dark rule."
       },
       "plan-row-order": {
         "answer": "yes",
-        "evidence": "Rows run by due date: 15 Jan, 29 Jan, 12 Feb, 26 Feb."
+        "evidence": "The rows are dated 15 Jan, 29 Jan, 12 Feb, 26 Feb, which is chronological."
       },
       "plan-status-defined": {
         "answer": "yes",
-        "evidence": "There is no status column, so nothing needs defining."
+        "evidence": "No status column is on the slide, so the rule does not apply."
       },
       "plan-action-widest": {
         "answer": "yes",
-        "evidence": "Action column spans x 120 to about 1122; Owner and Due columns are each about 350 px or less."
+        "evidence": "The Action column takes x=120 to about 1122, wider than the Owner and Due columns."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No purely numeric column; the dates are text cells that share one left edge under 'Due, 2027'."
+        "evidence": "Due holds dates left-aligned at x=1475 and is not a column of measures; no right-edge numeric column exists to misalign."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Action, owner and date text cells are all left-aligned at their column edge."
+        "evidence": "Bold actions and the owner names are flush left in their own columns."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No decimals appear in the table."
+        "evidence": "There are no decimal figures to compare."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimals appear, so no leading zero is missing."
+        "evidence": "No decimals below one appear in the table."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by hairlines and padding only; no empty spacer rows or columns."
+        "evidence": "Hairlines and padding separate the rows; no spacer rows or columns are inserted."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every row has an action, owner and date."
+        "evidence": "Every row has an owner and a date; nothing is blank."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: slate header text on pale blue-white and dark navy body text, all well above 4.5:1."
+        "evidence": "Dark navy text on near-white tint is high contrast, and the slate headers are dark enough to read clearly."
       }
     }
   }

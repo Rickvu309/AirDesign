@@ -56,7 +56,7 @@ function boundDeck(theme: doom.Theme): {
   const grown = doom.doomFromTree({
     theme,
     size: wide,
-    slides: [{ children: [card, block("kpi", {}, { theme, size: wide })] }],
+    slides: [{ children: [card, block("kpi", {}, { theme, size: wide }), block("table", {}, { theme, size: wide })] }],
   })
   const [placedCard, placedKpi] = doom.childrenOf(grown.doom, grown.slides[0]!)
   return { fold: grown.doom, card: placedCard!.id, kpi: placedKpi!.id }
@@ -152,6 +152,43 @@ describe("a part setting one style tunes", () => {
       vi.resetModules()
     }
   }
+
+  it("restyles a table's row rules in the colour the style gives the row part, after a switch between every pair of styles", async () => {
+    const { taste, core } = await tunedByMidnight({ "part.row.color": "accent1-40" })
+    const ruleOf = (fold: doom.Doom) => {
+      const row = [...fold.nodes.values()].find((node) => node.name === "Enterprise")
+      return core.propOf(row, "strokes")
+    }
+    const wanted = (id: string) =>
+      core.namedColor(String(taste.variablesOf(taste.style(id)!.theme, wide)["part.row.color"]))
+    expect(["midnight", "technical", "neutral"].map(wanted)).toEqual([
+      { var: "accent1", tint: -0.4 },
+      { var: "text", tint: 0.8 },
+      { var: "text", tint: 0.85 },
+    ])
+    for (const from of taste.styles) {
+      const fold = core.doomFromTree({
+        theme: from.theme,
+        size: wide,
+        slides: [{ children: [taste.block("table", {}, { theme: from.theme, size: wide })] }],
+      }).doom
+      expect(ruleOf(fold), from.id).toEqual([{ kind: "solid", color: wanted(from.id) }])
+      for (const to of taste.styles.filter((each) => each !== from)) {
+        const deck = [...fold.nodes.values()].find((node) => node.type === "deck")!.id
+        const landing = core.land(fold, [{ node: deck, prop: "theme", value: to.theme }], {
+          author: { kind: "person", id: "quan" },
+          once: `rule-${from.id}-${to.id}`,
+          measure,
+          starts: taste.startRules,
+          variables: taste.variablesOf,
+        } as doom.LandBy)
+        if (core.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+        const { theme, size } = core.deckOf(landing.after)
+        expect(core.staleBindings(landing.after, taste.variablesOf(theme, size)), `${from.id} to ${to.id}`).toEqual([])
+        expect(ruleOf(landing.after), `${from.id} to ${to.id}`).toEqual([{ kind: "solid", color: wanted(to.id) }])
+      }
+    }
+  })
 
   it("follows a switch between every pair of styles and leaves no old value", async () => {
     const { taste, core } = await tunedByMidnight({ "part.rule.weight.default": "{stroke.heavy}" })

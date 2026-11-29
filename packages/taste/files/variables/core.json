@@ -119,6 +119,7 @@
   "part.rule.weight.muted": "{stroke.thin}",
   "part.rule.faded": "{opacity.200}",
   "part.row.weight": "{stroke.hairline}",
+  "part.row.color": "{color.rule}",
   "part.row.faded": "{opacity.200}",
   "part.header-row.weight": "{stroke.thin}",
   "part.time-axis.height": "{sizing.marker.small}",

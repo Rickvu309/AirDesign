@@ -103,6 +103,7 @@ export {
   type Misbinding,
   type Variables,
   bindable,
+  boundValue,
   categoryOf,
   colorVariable,
   misbinding,

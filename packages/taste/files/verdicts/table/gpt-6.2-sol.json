@@ -1,6 +1,6 @@
 {
   "block": "table",
-  "definition": "sha256:93f648d5613f962cb6d03171e8f1872406cbf61bdc6b30f40a80ba25276cdccf",
+  "definition": "sha256:942bee325d679520e7d9640b2f9624b28c4e70642b7159cdb864b34819a66614",
   "checklist": "sha256:2b90dcfc0b19857760b213df76564cbceaa3ba19164a499c9636fa8b9549541d",
   "judge": {
     "vendor": "openai",
@@ -11,349 +11,349 @@
     "clinical": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The table lists precise FY26 figures by segment, including $18.6M for Enterprise and $49.9M overall."
+        "evidence": "The table gives exact segment figures such as Enterprise revenue of 18.6 and a revenue total of 49.9."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Revenue, share and growth each stack the six segment values vertically in their own column."
+        "evidence": "Enterprise's 18.6 and Mid-market's 14.9 appear one below the other under FY26 revenue."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The segment rows descend by FY26 revenue from Enterprise at 18.6 to Online at 2.6."
+        "evidence": "Revenue descends from Enterprise at 18.6 to Online at 2.6 before the total."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The bold Total row comes after Online and has a heavier horizontal rule above it."
+        "evidence": "The bold Total row sits after Online and has a dark rule above it."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Open space separates the columns and all visible rules run horizontally."
+        "evidence": "Whitespace separates Segment, FY26 revenue, Share and Growth, and the visible rules run horizontally."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns have evenly spaced right edges despite the longer revenue heading."
+        "evidence": "The right edges of FY26 revenue, Share and Growth sit at evenly spaced positions."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Revenue is labeled $M, share and growth are labeled %, and Segment contains category names."
+        "evidence": "FY26 revenue specifies $M, Share and Growth specify %, and Segment labels categories."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Figures share a right edge within each numeric column, including the one-digit and signed growth values."
+        "evidence": "Under Growth, 18, 4 and −6 end at the same right edge."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names from Enterprise to Online start at the same left edge."
+        "evidence": "Enterprise, Mid-market and SMB all start at the same left edge."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue uses one decimal place throughout, including 3.0, and share and growth use whole percentages."
+        "evidence": "Revenue shows one decimal throughout, including 3.0, and the percentage columns show integers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "All displayed decimals are at least 2.6, so no leading zero is needed."
+        "evidence": "The smallest displayed revenue is 2.6, and there are no fractional values below one."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "All rows and columns contain data, with padding and horizontal rules providing separation."
+        "evidence": "The gap between Partners and Public sector comes from row padding, and every row and column contains data."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Every segment and the Total row have a value in each of the three numeric columns."
+        "evidence": "All three measures are present for each segment, including the negative Growth value for Partners."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Header and body text sampled against the slide background measure 6.4:1 and 14.4:1, respectively."
+        "evidence": "Dark slate figures and blue-gray headers are clearly legible against white."
       }
     },
     "consulting": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The table lists precise FY26 figures by segment, including $18.6M for Enterprise and $49.9M overall."
+        "evidence": "Public sector's revenue of 2.9, share of 6 and growth of 21 can each be read directly."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Revenue, share and growth each stack the six segment values vertically in their own column."
+        "evidence": "Share values 37, 30 and 16 appear down the same column for Enterprise, Mid-market and SMB."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The segment rows descend by FY26 revenue from Enterprise at 18.6 to Online at 2.6."
+        "evidence": "The rows place SMB at 7.9 ahead of Partners at 3.0 and Public sector at 2.9 in descending revenue order."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The bold Total row comes after Online and has a heavier horizontal rule above it."
+        "evidence": "Bold 49.9, 100 and 13 appear below the dark rule after Online."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Open space separates the columns and all visible rules run horizontally."
+        "evidence": "There is open space between the Share and Growth columns, with only horizontal lines crossing the table."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns have evenly spaced right edges despite the longer revenue heading."
+        "evidence": "Share and Growth have equal spacing from the preceding numeric column despite their shorter headings."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Revenue is labeled $M, share and growth are labeled %, and Segment contains category names."
+        "evidence": "The headings show FY26 revenue in $M and both Share and Growth in %, alongside the Segment label."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Figures share a right edge within each numeric column, including the one-digit and signed growth values."
+        "evidence": "The Share entries 37, 6 and 100 line up on their final digits."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names from Enterprise to Online start at the same left edge."
+        "evidence": "Public sector and Online begin on the same left margin as the other segment names."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue uses one decimal place throughout, including 3.0, and share and growth use whole percentages."
+        "evidence": "Revenue includes the trailing zero in 3.0, matching the one decimal in 2.9, and Growth and Share use whole numbers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "All displayed decimals are at least 2.6, so no leading zero is needed."
+        "evidence": "Values such as 2.6 and 3.0 have whole parts above zero, and no decimal smaller than one is shown."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "All rows and columns contain data, with padding and horizontal rules providing separation."
+        "evidence": "Thin rules and padding separate SMB and Partners, and there is no blank row or column."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Every segment and the Total row have a value in each of the three numeric columns."
+        "evidence": "The Online row contains 2.6, 5 and 37, and the remaining rows likewise have all three entries."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Header and body text sampled against the slide background measure 5.8:1 and 17.4:1, respectively."
+        "evidence": "Navy body text and dark gray column labels stand out against the white field."
       }
     },
     "editorial": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The table lists precise FY26 figures by segment, including $18.6M for Enterprise and $49.9M overall."
+        "evidence": "The table preserves exact figures, including Partners revenue of 3.0 and growth of −6."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Revenue, share and growth each stack the six segment values vertically in their own column."
+        "evidence": "The Growth column stacks Public sector's 21 over Online's 37 for vertical comparison."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The segment rows descend by FY26 revenue from Enterprise at 18.6 to Online at 2.6."
+        "evidence": "The FY26 revenue values run 18.6, 14.9, 7.9, 3.0, 2.9 and 2.6 before Total."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The bold Total row comes after Online and has a heavier horizontal rule above it."
+        "evidence": "A dark horizontal line separates the bottom Total row from Online, and the total figures are heavier."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Open space separates the columns and all visible rules run horizontally."
+        "evidence": "The cream field is open between FY26 revenue and Share, with fine horizontal dividers between rows."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns have evenly spaced right edges despite the longer revenue heading."
+        "evidence": "The numeric columns run on a regular grid visible in the evenly spaced right edges for 18.6, 37 and 18."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Revenue is labeled $M, share and growth are labeled %, and Segment contains category names."
+        "evidence": "The longer FY26 revenue heading ends with $M and each of the two percentage headings ends with %."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Figures share a right edge within each numeric column, including the one-digit and signed growth values."
+        "evidence": "In FY26 revenue, 18.6, 7.9 and 49.9 end along the same vertical line."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names from Enterprise to Online start at the same left edge."
+        "evidence": "The left edges of the short SMB label and the longer Public sector label coincide."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue uses one decimal place throughout, including 3.0, and share and growth use whole percentages."
+        "evidence": "Online's 2.6 and the total of 49.9 each have one decimal, while all Share and Growth figures have zero decimals."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "All displayed decimals are at least 2.6, so no leading zero is needed."
+        "evidence": "All printed decimals appear in FY26 revenue, where even the lowest value, 2.6, exceeds one."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "All rows and columns contain data, with padding and horizontal rules providing separation."
+        "evidence": "Every horizontal band between the header and total contains a named segment, with whitespace built into the populated cells."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Every segment and the Total row have a value in each of the three numeric columns."
+        "evidence": "Partners has all three numeric cells filled, as do the other segments and the total."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Header and body text sampled against the slide background measure 6.0:1 and 15.4:1, respectively."
+        "evidence": "The dark brown-gray header and near-black figures are distinct against the pale warm background."
       }
     },
     "midnight": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The table lists precise FY26 figures by segment, including $18.6M for Enterprise and $49.9M overall."
+        "evidence": "The white numerals expose the exact FY26 figures, including 7.9 for SMB and 49.9 for Total."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Revenue, share and growth each stack the six segment values vertically in their own column."
+        "evidence": "Growth readings of 18, 14 and 4 are stacked vertically beneath a single heading."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The segment rows descend by FY26 revenue from Enterprise at 18.6 to Online at 2.6."
+        "evidence": "Enterprise and Mid-market lead the revenue ranking, while Public sector and Online are the last detail rows at 2.9 and 2.6."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The bold Total row comes after Online and has a heavier horizontal rule above it."
+        "evidence": "A bright rule runs immediately above the bold Total row at the bottom of the slide's table."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Open space separates the columns and all visible rules run horizontally."
+        "evidence": "The navy gaps between the numeric columns are unobstructed, and the dividers extend horizontally."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns have evenly spaced right edges despite the longer revenue heading."
+        "evidence": "The three numeric right edges are equally spaced even though FY26 revenue has the longest header."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Revenue is labeled $M, share and growth are labeled %, and Segment contains category names."
+        "evidence": "The blue-gray headings provide $M for revenue and % for both Share and Growth, with Segment identifying the row labels."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Figures share a right edge within each numeric column, including the one-digit and signed growth values."
+        "evidence": "The final digits of Growth values 18, −6 and 13 align along the far right."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names from Enterprise to Online start at the same left edge."
+        "evidence": "Partners and Public sector start flush left under Segment."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue uses one decimal place throughout, including 3.0, and share and growth use whole percentages."
+        "evidence": "All revenue entries use tenths, including the visible zero in 3.0, while Share and Growth use integers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "All displayed decimals are at least 2.6, so no leading zero is needed."
+        "evidence": "The decimal entries in the revenue column range from 2.6 to 49.9, leaving no fraction below one to format."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "All rows and columns contain data, with padding and horizontal rules providing separation."
+        "evidence": "The faint line and padding between Mid-market and SMB separate consecutive filled rows, and all four columns are populated."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Every segment and the Total row have a value in each of the three numeric columns."
+        "evidence": "SMB shows 7.9, 16 and 4, and every other segment also has three visible measure values."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Header and body text sampled against the slide background measure 7.4:1 and 16.7:1, respectively."
+        "evidence": "Light blue-gray headings and near-white body text both stand out on the dark navy fill."
       }
     },
     "neutral": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The table lists precise FY26 figures by segment, including $18.6M for Enterprise and $49.9M overall."
+        "evidence": "The row for Online gives precise values of 2.6, 5 and 37, and the table ends with aggregate figures."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Revenue, share and growth each stack the six segment values vertically in their own column."
+        "evidence": "Partners and Public sector each show 6 directly beneath the same Share heading, making the tie visible."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The segment rows descend by FY26 revenue from Enterprise at 18.6 to Online at 2.6."
+        "evidence": "The adjacent Partners, Public sector and Online rows step down through 3.0, 2.9 and 2.6 in revenue."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The bold Total row comes after Online and has a heavier horizontal rule above it."
+        "evidence": "A heavier black line below Online precedes a bold Total label and three bold aggregate figures."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Open space separates the columns and all visible rules run horizontally."
+        "evidence": "The blank white intervals on either side of Share separate the columns without upright dividers."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns have evenly spaced right edges despite the longer revenue heading."
+        "evidence": "The positions of the right-aligned totals 49.9, 100 and 13 show the regular spacing of the measure columns."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Revenue is labeled $M, share and growth are labeled %, and Segment contains category names."
+        "evidence": "The header row reads Segment, FY26 revenue, $M, Share, % and Growth, %, specifying the units wherever numbers appear."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Figures share a right edge within each numeric column, including the one-digit and signed growth values."
+        "evidence": "The Share column aligns single-digit 5 with two-digit 37 and three-digit 100 at the right edge."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names from Enterprise to Online start at the same left edge."
+        "evidence": "Online begins at the same left coordinate as Enterprise and Mid-market."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue uses one decimal place throughout, including 3.0, and share and growth use whole percentages."
+        "evidence": "The first two revenue figures, 18.6 and 14.9, use the same tenths format as the remaining revenue entries, and both percentage columns use whole numbers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "All displayed decimals are at least 2.6, so no leading zero is needed."
+        "evidence": "Every decimal in the table has a whole part of at least 2, as seen in 2.6 and 2.9."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "All rows and columns contain data, with padding and horizontal rules providing separation."
+        "evidence": "Fine horizontal lines and in-cell whitespace provide separation, with every band between the lines occupied."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Every segment and the Total row have a value in each of the three numeric columns."
+        "evidence": "The Mid-market row shows 14.9, 30 and 14 and there are no empty measure cells elsewhere in the table."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Header and body text sampled against the slide background measure 6.0:1 and 17.6:1, respectively."
+        "evidence": "Near-black text in the body and charcoal-gray headings sit on a white background."
       }
     },
     "technical": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "The table lists precise FY26 figures by segment, including $18.6M for Enterprise and $49.9M overall."
+        "evidence": "The table prints exact values such as SMB revenue of 7.9 and Public sector growth of 21, plus the aggregate row."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Revenue, share and growth each stack the six segment values vertically in their own column."
+        "evidence": "The first, second and third entries under FY26 revenue are 18.6, 14.9 and 7.9 in a vertical stack."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "The segment rows descend by FY26 revenue from Enterprise at 18.6 to Online at 2.6."
+        "evidence": "The segment sequence follows decreasing FY26 revenue, with Enterprise first and Online last among the detail rows."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "The bold Total row comes after Online and has a heavier horizontal rule above it."
+        "evidence": "Total is the last row and uses bold type beneath a navy rule spanning all four columns."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Open space separates the columns and all visible rules run horizontally."
+        "evidence": "The pale blue spaces separate the measure columns, and the thin grid marks only separate rows."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns have evenly spaced right edges despite the longer revenue heading."
+        "evidence": "The numeric grid places the Growth right edge as far from Share as Share is from FY26 revenue."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Revenue is labeled $M, share and growth are labeled %, and Segment contains category names."
+        "evidence": "$M is printed beside FY26 revenue, % is printed beside each rate heading, and Segment identifies the category."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Figures share a right edge within each numeric column, including the one-digit and signed growth values."
+        "evidence": "The rightmost digits of 18.6 and 2.6 align in FY26 revenue, and the two rate columns use the same edge alignment."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names from Enterprise to Online start at the same left edge."
+        "evidence": "The S in SMB and P in Partners are flush with the left edge of the Segment column."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue uses one decimal place throughout, including 3.0, and share and growth use whole percentages."
+        "evidence": "Partners shows 3.0 with one decimal like every revenue value, while even the totals in Share and Growth are integers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "All displayed decimals are at least 2.6, so no leading zero is needed."
+        "evidence": "The bottom detail entry in the decimal column is 2.6, and all other visible decimals are greater."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "All rows and columns contain data, with padding and horizontal rules providing separation."
+        "evidence": "The spaces around Public sector and around Online sit within their filled rows, and all column slots carry content."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Every segment and the Total row have a value in each of the three numeric columns."
+        "evidence": "Even the Partners Growth cell has a printed number, −6, and every measure cell is filled."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Header and body text sampled against the slide background measure 7.2:1 and 15.9:1, respectively."
+        "evidence": "Dark navy body text and slate headings have clear contrast on the very light blue-gray slide."
       }
     }
   }

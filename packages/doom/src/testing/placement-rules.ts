@@ -20,6 +20,7 @@ export const variables: VariablesOf = (theme, size) => {
     "gap.group": restyled ? 32 : 24,
     "stroke.thin": restyled ? 3 : 2,
     "opacity.200": restyled ? 0.3 : 0.2,
+    "part.card.rule": restyled ? "background2+12" : "text+85",
     "radius.small": 4,
     "layout.margin.side": size.w === 1920 ? 120 : 96,
     "layout.region.body.w": size.w === 1920 ? 1680 : 1248,

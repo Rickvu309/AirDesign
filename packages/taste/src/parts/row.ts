@@ -9,14 +9,17 @@ export const row = definePart({
   variants: emphases,
   settings: {
     weight: "{part.row.weight}",
-    faded: "{part.row.faded}",
-    colors: { default: "text", emphasised: "accent1", muted: "text2" },
+    inks: {
+      default: { color: "{part.row.color}" },
+      emphasised: { color: { var: "accent1" } },
+      muted: { color: "{part.row.color}", opacity: "{part.row.faded}" },
+    },
   },
-  build: ({ name, emphasis }, { weight, faded, colors }, content) => ({
+  build: ({ name, emphasis }, { weight, inks }, content) => ({
     type: "frame",
     name,
     props: {
-      strokes: [{ kind: "solid", color: { var: colors[emphasis] }, opacity: faded }],
+      strokes: [{ kind: "solid", ...inks[emphasis] }],
       stroke: { weight, align: "inside", dash: "solid", sides: { b: weight } },
     },
     children: content,

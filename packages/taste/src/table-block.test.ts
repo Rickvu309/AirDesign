@@ -66,15 +66,20 @@ describe("the table blocks", () => {
     expect(rules).toEqual([{ b: 2 }, { b: 1 }, { b: 1 }, { b: 1 }, { b: 1 }, { b: 1 }, undefined, { t: 2 }])
   })
 
-  it.each(["consulting", "midnight"])(
-    "rules the header in text and the rows of a %s table as a faded hairline a style can tune",
-    (look) => {
-      const { rows } = drawn("table", {}, look)
-      expect(doom.propOf(rows[0]!, "strokes")).toEqual([{ kind: "solid", color: { var: "text" } }])
-      expect(doom.propOf(rows[1]!, "strokes")).toEqual([{ kind: "solid", color: { var: "text" }, opacity: 0.2 }])
-      expect(doom.propOf(rows[1]!, "bound")).toMatchObject({ "stroke.weight": "part.row.weight" })
-    },
-  )
+  it.each([
+    ["consulting", { var: "text", tint: 0.85 }],
+    ["technical", { var: "text", tint: 0.8 }],
+    ["editorial", { var: "text", tint: 0.8 }],
+    ["midnight", { var: "background2", tint: 0.12 }],
+  ])("rules the header in text and the rows of a %s table as a hairline in the style's rule colour", (look, rule) => {
+    const { rows } = drawn("table", {}, look)
+    expect(doom.propOf(rows[0]!, "strokes")).toEqual([{ kind: "solid", color: { var: "text" } }])
+    expect(doom.propOf(rows[1]!, "strokes")).toEqual([{ kind: "solid", color: rule }])
+    expect(doom.propOf(rows[1]!, "bound")).toMatchObject({
+      "stroke.weight": "part.row.weight",
+      "strokes.0.color": "part.row.color",
+    })
+  })
 
   it("marks the focus row, or the focus column, in the accent and nothing else", () => {
     const accent = (cell: doom.Node) => text(cell).spans[0]?.color as { var?: string } | undefined
