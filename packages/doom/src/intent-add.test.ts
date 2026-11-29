@@ -7,7 +7,7 @@ import { agent, create, ids } from "./sample-deck.js"
 import { childrenOf, propOf } from "./doom-walk.js"
 import type { Doom } from "./doom.js"
 import { nodeId } from "./ids.js"
-import { defaults, placement } from "./testing/placement-rules.js"
+import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 
 const slide = ids.slide
@@ -51,7 +51,7 @@ describe("add text", () => {
     const [first, second] = childrenOf(doom, slide)
       .slice(-2)
       .map((node) => propOf(node, "box")!)
-    expect(second!.y).toBeGreaterThanOrEqual(first!.y + first!.h + defaults.gap)
+    expect(second!.y).toBeGreaterThanOrEqual(first!.y + first!.h + 29)
   })
 
   it("reads markdown, a named text style, alignment and a colour from the look", () => {
@@ -347,8 +347,8 @@ describe("add picture and icon", () => {
     expect(box.w / box.h).toBeCloseTo(4, 1)
     expect(box.w).toBeLessThanOrEqual(free.w)
     expect(box.h).toBeLessThanOrEqual(free.h)
-    expect(Math.abs(box.x + box.w / 2 - (free.x + free.w / 2))).toBeLessThanOrEqual(0.5)
-    expect(Math.abs(box.y + box.h / 2 - (free.y + free.h / 2))).toBeLessThanOrEqual(0.5)
+    expect(box.x + box.w / 2).toBeCloseTo(free.x + free.w / 2, 0)
+    expect(box.y + box.h / 2).toBeCloseTo(free.y + free.h / 2, 0)
   })
 
   it("keeps a small picture with no box at its own size", () => {

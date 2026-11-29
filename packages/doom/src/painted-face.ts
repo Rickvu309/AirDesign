@@ -20,20 +20,21 @@ export type PaintedFace = {
   readonly bold: boolean
 }
 
-const weightOf: Readonly<Record<WeightName, number>> = {
-  Thin: 100,
-  ExtraLight: 200,
-  Light: 300,
-  Regular: 400,
-  Medium: 500,
-  SemiBold: 600,
-  Bold: 700,
-  ExtraBold: 800,
-  Black: 900,
-}
+const weights: readonly { readonly name: WeightName; readonly weight: number }[] = [
+  { name: "Thin", weight: 100 },
+  { name: "ExtraLight", weight: 200 },
+  { name: "Light", weight: 300 },
+  { name: "Regular", weight: 400 },
+  { name: "Medium", weight: 500 },
+  { name: "SemiBold", weight: 600 },
+  { name: "Bold", weight: 700 },
+  { name: "ExtraBold", weight: 800 },
+  { name: "Black", weight: 900 },
+]
 
-export const paintsBold = (styleWeight: number): boolean => styleWeight >= weightOf.SemiBold
-
+const regularWeight = 400
+const boldWeight = 700
+const boldFromStyleWeight = 600
 const wholeFamilies = new Set(["Archivo Black", "Love Light", "Shadows Into Light"])
 const faceSuffix = / (thin|extra ?light|light|medium|semi ?bold|extra ?bold|black)$/i
 
@@ -44,10 +45,10 @@ function namedWeight(
   const found = faceSuffix.exec(font)
   if (found === null) return undefined
   const word = (found[1] ?? "").replace(" ", "").toLowerCase()
-  const name = weightNames.find((each) => each.toLowerCase() === word)
-  if (name === undefined) return undefined
+  const match = weights.find((each) => each.name.toLowerCase() === word)
+  if (match === undefined) return undefined
   const family = font.slice(0, found.index)
-  return family.length === 0 ? undefined : { family, name, weight: weightOf[name] }
+  return family.length === 0 ? undefined : { family, name: match.name, weight: match.weight }
 }
 
 export function familyOf(font: string): string {
@@ -58,19 +59,20 @@ export function paintedFace(font: string, styleWeight: number, bold: boolean | u
   const named = namedWeight(font)
   const family = named?.family ?? font
   if (bold !== true && named !== undefined) return { family, font, weight: named.weight, name: named.name, bold: false }
-  const flagged = bold ?? paintsBold(styleWeight)
+  const flagged = bold ?? styleWeight >= boldFromStyleWeight
   return flagged
-    ? { family, font: family, weight: weightOf.Bold, name: "Bold", bold: true }
-    : { family, font: family, weight: weightOf.Regular, name: "Regular", bold: false }
+    ? { family, font: family, weight: boldWeight, name: "Bold", bold: true }
+    : { family, font: family, weight: regularWeight, name: "Regular", bold: false }
 }
 
 export function storedFace(
   family: string,
   weight: WeightName | number,
 ): { readonly font: string; readonly bold: boolean } {
-  const value = typeof weight === "number" ? weight : weightOf[weight]
-  if (value === weightOf.Bold) return { font: family, bold: true }
-  const name = typeof weight === "string" ? weight : weightNames.find((each) => weightOf[each] === value)
-  if (name === undefined || value === weightOf.Regular) return { font: family, bold: false }
+  const value =
+    typeof weight === "number" ? weight : (weights.find((each) => each.name === weight)?.weight ?? regularWeight)
+  if (value === boldWeight) return { font: family, bold: true }
+  const name = typeof weight === "string" ? weight : weights.find((each) => each.weight === value)?.name
+  if (name === undefined || value === regularWeight) return { font: family, bold: false }
   return { font: `${family} ${name}`, bold: false }
 }

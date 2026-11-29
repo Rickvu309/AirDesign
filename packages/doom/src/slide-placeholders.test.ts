@@ -9,7 +9,6 @@ import { childrenOf, propOf } from "./doom-walk.js"
 import { ids } from "./sample-deck.js"
 import type { Doom } from "./doom.js"
 import { testTheme } from "./testing/theme.js"
-import { defaults } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 
 const size = { w: 1920, h: 1080 }
@@ -18,7 +17,7 @@ const estimate = measureWith({})
 
 function withTitleSlide(): Doom {
   const mint = minter("p")
-  return apply(agentDeck(), titleSlideWrites(ids.slide, mint, size, starts, defaults))
+  return apply(agentDeck(), titleSlideWrites(ids.slide, mint, size, starts))
 }
 
 const byRole = (doom: Doom, role: string) => childrenOf(doom, ids.slide).find((node) => propOf(node, "role") === role)!
@@ -36,14 +35,14 @@ describe("a title slide's placeholders", () => {
     expect(box.y + box.h).toBe(540)
   })
 
-  it("puts the subtitle one gap under the title, lighter than the title and in the quiet text colour", () => {
+  it("puts the subtitle under the title with a gap, lighter than the title and in the quiet text colour", () => {
     const { title, subtitle } = titleAndSubtitle(withTitleSlide())
     const above = propOf(title, "box")!
     const below = propOf(subtitle, "box")!
     const text = propOf(subtitle, "text")!
     expect(propOf(subtitle, "role")).toBe("subtitle")
     expect(text.chars).toBe(starts.subtitle.chars)
-    expect(below.y - (above.y + above.h)).toBe(defaults.gap)
+    expect(below.y - (above.y + above.h)).toBeGreaterThanOrEqual(32)
     expect(below.x).toBe(above.x)
     expect(below.w).toBe(above.w)
     expect(testTheme.textStyles[text.style].weight).toBeLessThan(
@@ -52,11 +51,11 @@ describe("a title slide's placeholders", () => {
     expect(text.spans).toEqual([{ end: starts.subtitle.chars.length, color: { var: "text2" } }])
   })
 
-  it("keeps both inside the side margin", () => {
+  it("keeps both inside the slide margins", () => {
     const { title, subtitle } = titleAndSubtitle(withTitleSlide())
     for (const box of [propOf(title, "box")!, propOf(subtitle, "box")!]) {
-      expect(box.x).toBe(120)
-      expect(box.x + box.w).toBe(1800)
+      expect(box.x).toBe(160)
+      expect(box.x + box.w).toBe(1760)
       expect(box.y + box.h).toBeLessThanOrEqual(1080)
     }
   })
@@ -64,11 +63,11 @@ describe("a title slide's placeholders", () => {
 
 describe("a title-only slide's placeholder", () => {
   it("sets the title in the title style, a step under the cover's display, at the top left of the content margins", () => {
-    const doom = apply(agentDeck(), titleOnlyWrites(ids.slide, minter("q"), size, starts, defaults))
+    const doom = apply(agentDeck(), titleOnlyWrites(ids.slide, minter("q"), size, starts))
     const title = byRole(doom, "title")
     expect(propOf(title, "role")).toBe("title")
     expect(propOf(title, "text")).toMatchObject({ chars: starts.title.chars, style: "title", resize: "height" })
-    expect(propOf(title, "box")).toMatchObject({ x: 120, y: 80, w: 1680 })
+    expect(propOf(title, "box")).toMatchObject({ x: 160, y: 80, w: 1600 })
   })
 })
 

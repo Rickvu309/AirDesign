@@ -4,6 +4,8 @@ import type { Props } from "./props.js"
 import type { ResolvedEffect, ResolvedPaint } from "./resolved.js"
 import type { Theme } from "./theme.js"
 
+const shadowOpacity = 0.25
+
 export function resolvePaints(paints: readonly Paint[] | undefined, theme: Theme): readonly ResolvedPaint[] {
   return (paints ?? []).flatMap((paint): ResolvedPaint[] => {
     if (paint.visible === false) return []
@@ -30,7 +32,7 @@ const resolveEffect = (effect: Effect, theme: Theme): ResolvedEffect =>
     : {
         kind: effect.kind,
         color: resolveColor(effect.color, theme),
-        opacity: effect.opacity ?? 1,
+        opacity: effect.opacity ?? shadowOpacity,
         x: effect.x,
         y: effect.y,
         blur: effect.blur,

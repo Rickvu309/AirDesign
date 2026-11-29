@@ -6,7 +6,7 @@ import { moveSlides, removeSlide } from "./intent-slide.js"
 import { moveToSlide, slidePlace } from "./move-to-slide.js"
 import { isRefusal } from "./refusal.js"
 import { sidesOf } from "./intent-look.js"
-import { defaultsOf } from "./intent-place.js"
+import { gapFor, slideSize } from "./intent-place.js"
 import type { NodeId } from "./ids.js"
 import type { Layout } from "./layout.js"
 import type { Node } from "./doom.js"
@@ -197,7 +197,7 @@ function wrap(
     wrapLayout === "row" || wrapLayout === "column"
       ? {
           mode: wrapLayout,
-          gap: defaultsOf(draft).gap,
+          gap: gapFor(slideSize(draft).w, draft.placement),
           padding: sidesOf(0),
           align: "top-left",
         }

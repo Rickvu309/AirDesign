@@ -5,7 +5,7 @@ import type { NodeKind } from "./kind-fields.js"
 import { insertLinkedRun } from "./intent-insert.js"
 import { askedArrow, iconName, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
 import { laneOf, lineEnds } from "./intent-line-ends.js"
-import { defaultsOf, themeOf } from "./intent-place.js"
+import { gapFor, slideSize, themeOf } from "./intent-place.js"
 import { notesText } from "./notes-text.js"
 import { resizedBy } from "./intent-resize.js"
 import { bakeLayout } from "./bake-layout.js"
@@ -109,7 +109,8 @@ export function compileSet(draft: Draft, intent: SetIntent): void {
   const worded = node.type === "shape" ? textOfLook(intent, held, "body", themeOf(draft)) : undefined
   const written = worded ?? (intent.insert === undefined ? undefined : held)
   const text = resizedBy(written ?? now.text, intent.box, now.box) ?? written
-  const layout = node.type === "frame" ? layoutOf(intent, now.layout, defaultsOf(draft).gap) : undefined
+  const layout =
+    node.type === "frame" ? layoutOf(intent, now.layout, gapFor(slideSize(draft).w, draft.placement)) : undefined
   const asked = (["layout", "gap", "padding", "align"] as const).find(
     (field) => node.type === "frame" && intent[field] !== undefined,
   )
@@ -118,7 +119,7 @@ export function compileSet(draft: Draft, intent: SetIntent): void {
   const values: Values = {
     ...surfaceOf(
       intent,
-      defaultsOf(draft),
+      draft.placement.strokeWeight,
       now,
       stroked,
       intent.effectOpacity === undefined && intent.blur === undefined && intent.innerShadow === undefined

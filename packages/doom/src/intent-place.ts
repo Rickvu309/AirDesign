@@ -4,7 +4,7 @@ import type { NodeId } from "./ids.js"
 import type { Px } from "./paint.js"
 import type { Doom, Node } from "./doom.js"
 import { boxOf, childrenOf, deckOf, descendantsOf, isLaidOut, propOf } from "./doom-walk.js"
-import type { Defaults, PlacementRules } from "./placement-rules.js"
+import type { PlacementRules } from "./placement-rules.js"
 import type { Theme } from "./theme.js"
 
 export type Area = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }
@@ -19,7 +19,9 @@ export function slideSize(draft: Draft): { readonly w: Px; readonly h: Px } {
   return (deck === undefined ? undefined : propOf(deck, "size")) ?? stop("missing")
 }
 
-export const defaultsOf = (draft: Draft): Defaults => draft.placement.defaults(themeOf(draft), slideSize(draft))
+export const gapFor = (width: Px, rules: PlacementRules): Px => Math.round(width * rules.gapShare)
+export const padFor = (width: Px, rules: PlacementRules): Px => Math.round(width * rules.padShare)
+export const cardRadiusFor = (width: Px, rules: PlacementRules): Px => Math.round(padFor(width, rules) / 2)
 
 export function sizeOf(draft: Draft, parent: Node): { readonly w: Px; readonly h: Px } {
   if (parent.type === "slide") return slideSize(draft)
@@ -35,7 +37,7 @@ export function freeArea(draft: Draft, parent: Node, natural?: Natural): Area | 
   if (w <= 0 || h <= 0) return undefined
   if (isLaidOut(parent)) return { x: 0, y: 0, w, h }
   const rules = draft.placement
-  const clear = defaultsOf(draft).gap
+  const clear = gapFor(slideSize(draft).w, rules)
   const children = childrenOf(draft.doom, parent.id).filter((child) => propOf(child, "hidden") !== true)
   const free = (underTitles: boolean): Area | undefined => {
     const taken = children
@@ -76,7 +78,8 @@ function underTitle(draft: Draft, slide: Node, area: Area): Area {
   const size = slideSize(draft)
   const title = descendantsOf(draft.doom, slide.id).find((node) => propOf(node, "role") === "title")
   const titleBox = title === undefined ? undefined : boxOf(title, draft.reading.boxes)
-  const top = titleBox === undefined ? area.y : Math.max(area.y, titleBox.y + titleBox.h + defaultsOf(draft).gap)
+  const top =
+    titleBox === undefined ? area.y : Math.max(area.y, titleBox.y + titleBox.h + gapFor(size.w, draft.placement))
   const bottom = Math.min(area.y + area.h, bottomLimitOf(size.h, draft.placement))
   return bottom > top ? { x: area.x, y: top, w: area.w, h: bottom - top } : area
 }
@@ -97,7 +100,7 @@ export function contentAreaOf(doom: Doom, parent: NodeId, rules: PlacementRules)
     const area = areaFor(draft, node, undefined)
     if (node.type !== "slide") return area
     const { w, h } = slideSize(draft)
-    const side = defaultsOf(draft).margin
+    const side = Math.round(w * rules.marginShare)
     const edge = Math.round(h * rules.edgeShare)
     const left = Math.max(area.x, side)
     const top = Math.max(area.y, edge)

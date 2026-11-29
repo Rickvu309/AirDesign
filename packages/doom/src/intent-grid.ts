@@ -14,11 +14,11 @@ import {
 } from "./intent-block.js"
 import { type Draft, Stop, stop } from "./intent-draft.js"
 import { sidesOf, surfaceOf, turnOf } from "./intent-look.js"
-import { defaultsOf, gridArea, themeOf } from "./intent-place.js"
+import { gapFor, gridArea, slideSize, themeOf } from "./intent-place.js"
 import type { Node } from "./doom.js"
 import { isBlankValue, isDataValue, numberValue } from "./number-values.js"
 import type { Sides } from "./paint.js"
-import type { Defaults } from "./placement-rules.js"
+import type { PlacementRules } from "./placement-rules.js"
 import type { GridShortfall } from "./refusal.js"
 import type { Text, TextStyleName } from "./text.js"
 import { widestWord } from "./text-estimate.js"
@@ -50,14 +50,8 @@ function cellText(part: Part, look: CellLook): Part {
   return { ...part, text, block: { ...part.block, values: { ...values, text } } }
 }
 
-function ruleOf(
-  row: number,
-  last: number,
-  total: boolean,
-  columns: number,
-  name: string,
-  { headerRule, rowRule }: Defaults,
-): Block[] {
+function ruleOf(row: number, last: number, total: boolean, columns: number, table: PlacementRules["table"]): Block[] {
+  const { headerRule, rowRule } = table
   const side =
     row === 0 && last > 0
       ? { sides: { b: headerRule.weight }, rule: headerRule }
@@ -71,7 +65,7 @@ function ruleOf(
     {
       type: "shape",
       values: {
-        name,
+        name: table.ruleName,
         geometry: { kind: "rect" },
         sizing: { w: "fill", h: "fill" },
         cell: { row, col: 0, colSpan: columns },
@@ -96,8 +90,7 @@ export function addGrid(draft: Draft, parent: Node, intent: Add): void {
   if (intent.layout !== undefined) stop("shape", undefined, "layout", "needs", { code: "needs-rows" })
   const area = gridArea(draft, parent, intent.box)
   const theme = themeOf(draft)
-  const defaults = defaultsOf(draft)
-  const gap = defaults.cellGap
+  const gap = gapFor(slideSize(draft).w, draft.placement)
   const columns = Math.max(...rows.map((row) => row.length))
   const last = rows.length - 1
   const plain = rows.map((row) => row.map((cell) => (cell === "" ? "" : partOf(cell, "body", theme).text.chars)))
@@ -142,7 +135,7 @@ export function addGrid(draft: Draft, parent: Node, intent: Add): void {
     if (tall > area.h) return undefined
     return frameOf(
       {
-        ...surfaceOf(intent, defaults),
+        ...surfaceOf(intent, draft.placement.strokeWeight),
         name: intent.name ?? draft.placement.table.name,
         box: { ...boxIn(area, intent.box !== undefined ? area.h : tall), ...turnOf(intent) },
         layout: {
@@ -154,7 +147,7 @@ export function addGrid(draft: Draft, parent: Node, intent: Add): void {
         },
       },
       cells.flatMap((row, r) => [
-        ...ruleOf(r, last, total, columns, draft.placement.table.ruleName, defaults),
+        ...ruleOf(r, last, total, columns, draft.placement.table),
         ...row.flatMap((part, c): Block[] => {
           if (part === undefined) return []
           const values = part.block.values

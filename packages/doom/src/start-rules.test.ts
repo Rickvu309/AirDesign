@@ -18,6 +18,7 @@ const french: StartRules = {
   deckName: "Présentation vide",
   title: { name: "Titre", chars: "Sans titre" },
   subtitle: { name: "Sous-titre", chars: "Sous-titre" },
+  marginShare: 1 / 10,
   content: {
     text: [{ op: "insert", kind: "text", textStyle: "body", text: "- Premier point" }],
     grid: [
@@ -53,6 +54,7 @@ describe("a new slide follows the start rules it is given", () => {
   it("names and words its title slide placeholders from the rules", () => {
     const { doom, slide } = started(french, "title")
     expect(wordsOn(doom, slide)).toEqual(["Titre", "Sans titre", "Sous-titre", "Sous-titre"])
+    expect(propOf(childrenOf(doom, slide)[0]!, "box")?.x).toBe(192)
   })
 
   it("fills a start's content from the rules", () => {

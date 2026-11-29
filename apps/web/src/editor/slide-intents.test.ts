@@ -65,7 +65,7 @@ describe("add slide", () => {
     expect(after.nodes.get(title!)).toMatchObject({
       type: "shape",
       role: "title",
-      box: { x: 120, y: 80, w: 1680, h: 120 },
+      box: { x: 160, y: 80, w: 1600, h: 120 },
       text: { chars: starts.title.chars, style: "title" },
     })
   })

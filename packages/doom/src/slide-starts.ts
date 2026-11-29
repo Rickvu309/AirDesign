@@ -1,7 +1,7 @@
 import type { Intent } from "./intent-read.js"
 import { compileIntents } from "./intent-edit.js"
 import { applyEdit } from "./apply-edit.js"
-import { type DeckLook, deckOf } from "./deck-of.js"
+import { deckOf } from "./deck-of.js"
 import type { Author, Doom, Write } from "./doom.js"
 import { type NodeId, rev } from "./ids.js"
 import { isRefusal } from "./refusal.js"
@@ -24,15 +24,11 @@ function placeholdersOf(
   start: SlideStart,
   slide: NodeId,
   mint: () => NodeId,
-  { theme, size }: DeckLook,
-  placement: PlacementRules,
+  size: { w: number; h: number },
   starts: StartRules,
 ) {
   if (start === "blank") return []
-  const defaults = placement.defaults(theme, size)
-  return start === "title"
-    ? titleSlideWrites(slide, mint, size, starts, defaults)
-    : titleOnlyWrites(slide, mint, size, starts, defaults)
+  return start === "title" ? titleSlideWrites(slide, mint, size, starts) : titleOnlyWrites(slide, mint, size, starts)
 }
 
 export function slideStartWrites(
@@ -44,7 +40,7 @@ export function slideStartWrites(
   starts: StartRules,
   measure?: Measure,
 ): readonly Write[] {
-  const placeholders = placeholdersOf(start, slide, mint, deckOf(doom), placement, starts)
+  const placeholders = placeholdersOf(start, slide, mint, deckOf(doom).size, starts)
   const placed = applyEdit(doom, { once: "slide-start", author, writes: placeholders, rev: rev(doom.rev + 1) })
   if (isRefusal(placed)) return placeholders
   const intents = contentOf(start, slide, starts)

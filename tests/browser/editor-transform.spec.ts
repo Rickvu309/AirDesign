@@ -192,7 +192,7 @@ test("Alt-drag leaves the layer where it is and drags a copy above it, and one u
   const [copy] = await selectedIds(page)
   expect(copy).toBeTruthy()
   expect(copy).not.toBe("t:1")
-  await expect.poll(async () => (await savedNode(stack, opened, copy!))?.box).toMatchObject({ x: 300, y: 723 })
+  await expect.poll(async () => (await savedNode(stack, opened, copy!))?.box).toMatchObject({ x: 300, y: 725 })
   expect((await savedNode(stack, opened, "t:1"))?.box).toMatchObject(spot(200, 600, 300, 150))
 
   await page.keyboard.press("ControlOrMeta+z")

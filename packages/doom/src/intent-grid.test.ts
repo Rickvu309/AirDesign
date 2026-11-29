@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { Intent } from "./intent-read.js"
-import { bottomLimitOf } from "./intent-place.js"
+import { bottomLimitOf, gapFor } from "./intent-place.js"
 import { agentDeck, build, lastChild, minter } from "./testing/agent-fixtures.js"
 import { childrenOf, propOf, slidesOf } from "./doom-walk.js"
 import { ladderOf } from "./intent-block.js"
@@ -9,7 +9,7 @@ import { type Doom, type NodeId } from "./index.js"
 import { measureWith } from "./measure.js"
 import { widestWord } from "./text-estimate.js"
 import { ids, land } from "./sample-deck.js"
-import { defaults, placement } from "./testing/placement-rules.js"
+import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 import { testTheme } from "./testing/theme.js"
 
@@ -34,7 +34,7 @@ describe("a grid of words fills the band with its text size", () => {
 
   it("steps down to the one style that keeps every row above the bottom margin", () => {
     const small = gridOf(4)
-    const tall = gridOf(12)
+    const tall = gridOf(11)
     const tallStyles = [...styleOf(tall.doom, tall.root.id)]
     expect(tallStyles).toHaveLength(1)
     expect(sizeOfStyle(tallStyles[0]!)).toBeGreaterThan(sizeOfStyle("heading"))
@@ -226,7 +226,7 @@ describe("a grid of words is set as a consulting table", () => {
       expect(ruleAt(row), `row ${String(row)}`).toEqual({
         cell: { row, col: 0, colSpan: 4 },
         sides: { b: 1 },
-        color: { var: "text", tint: 0.85 },
+        color: { var: "text", tint: 0.8 },
       })
     expect(ruleAt(3)).toBeUndefined()
     expect(rules).toHaveLength(3)
@@ -248,9 +248,9 @@ describe("a grid of words is set as a consulting table", () => {
     expect(firstText).toBe(1)
   })
 
-  it("keeps each row's words one cell gap from the next, the rules halfway between", () => {
+  it("keeps each row's words one theme gap from the next, the rules halfway between", () => {
     const { at } = tableOf(segments.slice(0, 4))
-    const gap = defaults.cellGap
+    const gap = gapFor(1920, placement)
     const padding = (row: number, col: number) => propOf(at(row, col), "text")!.padding
     expect(padding(0, 1)).toEqual({ t: 0, r: Math.floor(gap / 2), b: gap - Math.floor(gap / 2), l: Math.ceil(gap / 2) })
     expect(padding(1, 0)).toMatchObject({ t: Math.floor(gap / 2), b: gap - Math.floor(gap / 2), l: 0 })

@@ -17,7 +17,6 @@ import {
   effectStyleNames,
   readHex,
 } from "./paint.js"
-import type { Defaults } from "./placement-rules.js"
 import { type Theme, textFont } from "./theme.js"
 import type { Box } from "./doom-walk.js"
 import { zeroBox } from "./doom-walk.js"
@@ -117,10 +116,9 @@ const heldEffects = (
   now: Now["effects"],
 ): readonly Effect[] | EffectStyleName | undefined => (produced !== undefined ? produced : now)
 
-function effectsOf(
+export function effectsOf(
   look: IntentLook,
   now: Now["effects"],
-  shadowOpacity: number,
   theme?: Theme,
 ): readonly Effect[] | EffectStyleName | undefined {
   let current = writtenEffects(look, now, theme)
@@ -150,14 +148,14 @@ function effectsOf(
       y: shadow.y,
       blur: shadow.blur,
       spread: shadow.spread,
-      opacity: shadow.opacity ?? shadowOpacity,
+      ...(shadow.opacity === undefined ? {} : { opacity: shadow.opacity }),
     },
   ]
 }
 
 export function surfaceOf(
   look: IntentLook,
-  { strokeWeight, shadowOpacity }: Defaults,
+  drawnWeight: number,
   now: Now = {},
   align: StrokeStyle["align"] = "inside",
   theme?: Theme,
@@ -165,12 +163,12 @@ export function surfaceOf(
   const drawn = (look.stroke !== undefined && look.stroke !== "none") || look.dash !== undefined
   const weight =
     look.strokeWidth ??
-    (drawn && now.stroke === undefined ? strokeWeight : look.dash === undefined ? undefined : now.stroke?.weight)
+    (drawn && now.stroke === undefined ? drawnWeight : look.dash === undefined ? undefined : now.stroke?.weight)
   const fills = look.fill === undefined ? now.fills : paintsOf(look.fill)
   const fitting = look.fit !== undefined || look.crop !== undefined
   const painted = !fitting || fills === undefined ? fills : fitted(fills, look)
   const dash = look.dash === undefined ? {} : { dash: look.dash }
-  const effects = effectsOf(look, now.effects, shadowOpacity, theme)
+  const effects = effectsOf(look, now.effects, theme)
   return {
     ...(look.fill === undefined && !fitting ? {} : { fills: painted ?? [] }),
     ...(look.stroke === undefined ? {} : { strokes: look.stroke === "none" ? [] : [solid(look.stroke)] }),

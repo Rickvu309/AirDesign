@@ -18,7 +18,7 @@ describe("an inner shadow", () => {
     const doom = build(lifted, set(ids.card, { innerShadow: shadow }))
     expect(propOf(doom.nodes.get(ids.card)!, "effects")).toEqual([
       ...theme().effectStyles.lifted,
-      { kind: "innerShadow", color: { var: "accent1" }, x: 0, y: 2, blur: 4, spread: 0, opacity: 0.3 },
+      { kind: "innerShadow", color: { var: "accent1" }, x: 0, y: 2, blur: 4, spread: 0 },
     ])
     const cleared = build(doom, set(ids.card, { innerShadow: "none" }))
     expect(propOf(cleared.nodes.get(ids.card)!, "effects")).toEqual(theme().effectStyles.lifted)

@@ -1,7 +1,6 @@
 import { orderKeyBetween } from "./order-key.js"
 import type { Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
-import type { Defaults } from "./placement-rules.js"
 import type { Placeholder, StartRules } from "./start-rules.js"
 import type { Text } from "./text.js"
 
@@ -46,14 +45,10 @@ function placeholder(
   ]
 }
 
-export function titleSlideWrites(
-  slide: NodeId,
-  mint: () => NodeId,
-  size: Size,
-  starts: StartRules,
-  { margin: x, gap }: Defaults,
-): readonly Write[] {
+export function titleSlideWrites(slide: NodeId, mint: () => NodeId, size: Size, starts: StartRules): readonly Write[] {
+  const x = Math.round(size.w * starts.marginShare)
   const w = size.w - 2 * x
+  const gap = Math.round(size.w * starts.gapShare)
   const bottom = Math.round(size.h * starts.middleShare)
   const high = Math.round(size.h * starts.titleHighShare)
   const first = orderKeyBetween(null, null)
@@ -79,13 +74,8 @@ export function titleSlideWrites(
   ]
 }
 
-export function titleOnlyWrites(
-  slide: NodeId,
-  mint: () => NodeId,
-  size: Size,
-  starts: StartRules,
-  { margin: x }: Defaults,
-): readonly Write[] {
+export function titleOnlyWrites(slide: NodeId, mint: () => NodeId, size: Size, starts: StartRules): readonly Write[] {
+  const x = Math.round(size.w * starts.marginShare)
   return placeholder(
     mint(),
     slide,

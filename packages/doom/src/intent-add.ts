@@ -5,7 +5,7 @@ import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.j
 import { askedArrow, iconName, layoutOf, solid, surfaceOf, textOfLook, turnOf, type Now } from "./intent-look.js"
 import { addGrid } from "./intent-grid.js"
 import type { StartRules } from "./start-rules.js"
-import { type Area, areaFor, defaultsOf, themeOf } from "./intent-place.js"
+import { type Area, areaFor, cardRadiusFor, gapFor, slideSize, themeOf } from "./intent-place.js"
 import { laneOf, lineEnds, spanOfEnds } from "./intent-line-ends.js"
 import { pictureFit } from "./picture-fit.js"
 import type { StrokeStyle } from "./paint.js"
@@ -21,7 +21,7 @@ type Add = Extract<Intent, { op: "insert"; kind: LayerKind }>
 const titleStyles: ReadonlySet<Text["style"]> = new Set(["display", "title"])
 function surfaced(draft: Draft, look: IntentLook, now: Now = {}, align: StrokeStyle["align"] = "inside") {
   const themed = look.effectOpacity !== undefined || look.blur !== undefined || look.innerShadow !== undefined
-  return surfaceOf(look, defaultsOf(draft), now, align, themed ? themeOf(draft) : undefined)
+  return surfaceOf(look, draft.placement.strokeWeight, now, align, themed ? themeOf(draft) : undefined)
 }
 
 const givenBox = (look: IntentLook, area: Area, h: number = area.h, grows = false): Box => ({
@@ -125,7 +125,9 @@ function addWords(
     !descendantsOf(draft.doom, slide.id).some((node) => propOf(node, "role") === "title")
   create(draft, "shape", parent.id, {
     ...surfaced(draft, intent, {}, kind === "path" ? "center" : "inside"),
-    ...(kind === "shape" && intent.radius === undefined ? { radius: defaultsOf(draft).cardRadius } : {}),
+    ...(kind === "shape" && intent.radius === undefined
+      ? { radius: cardRadiusFor(slideSize(draft).w, draft.placement) }
+      : {}),
     ...(filled ? { fills: [solid("accent1")] } : {}),
     box: givenBox(intent, area, high, grows),
     geometry,
@@ -171,7 +173,7 @@ function addLine(draft: Draft, parent: Node, intent: Add): void {
   create(draft, "shape", parent.id, {
     ...surfaced(
       draft,
-      { ...intent, stroke: intent.stroke ?? "text2", strokeWidth: intent.strokeWidth ?? defaultsOf(draft).lineWeight },
+      { ...intent, stroke: intent.stroke ?? "text2", strokeWidth: intent.strokeWidth ?? draft.placement.lineWeight },
       {},
       "center",
     ),
@@ -184,7 +186,7 @@ function addFrame(draft: Draft, parent: Node, intent: Add): void {
   if (intent.rows !== undefined) return addGrid(draft, parent, intent)
   if (intent.align === "justify") stop("shape", undefined, "align", "form", { code: "horizontal-align" })
   const area = areaFor(draft, parent, intent.box)
-  const layout = layoutOf(intent, undefined, defaultsOf(draft).gap)
+  const layout = layoutOf(intent, undefined, gapFor(slideSize(draft).w, draft.placement))
   create(draft, "frame", parent.id, {
     ...surfaced(draft, intent),
     box: givenBox(intent, area),
@@ -215,10 +217,9 @@ function addPicture(draft: Draft, parent: Node, intent: Add): void {
 function addIcon(draft: Draft, parent: Node, intent: Add): void {
   if (intent.icon === undefined) stop("shape", undefined, "icon", "missing", { code: "named-icon" })
   const area = areaFor(draft, parent, intent.box)
-  const { iconSide, strokeWeight } = defaultsOf(draft)
-  const side = Math.min(iconSide, area.w, area.h)
+  const side = Math.min(draft.placement.iconSide, area.w, area.h)
   const box = givenBox(intent, { ...area, w: side }, side)
-  const weight = Math.max(strokeWeight, Math.round(Math.min(box.w, box.h) / draft.placement.iconStrokeDivisor))
+  const weight = Math.max(2, Math.round(Math.min(box.w, box.h) / draft.placement.iconStrokeDivisor))
   create(draft, "shape", parent.id, {
     ...surfaced(
       draft,

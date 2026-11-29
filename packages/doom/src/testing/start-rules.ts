@@ -4,6 +4,8 @@ export const starts: StartRules = {
   deckName: "Blank deck",
   title: { name: "Title", chars: "Untitled" },
   subtitle: { name: "Subtitle", chars: "Subtitle" },
+  marginShare: 1 / 12,
+  gapShare: 1 / 60,
   middleShare: 1 / 2,
   titleHighShare: 11 / 125,
   subtitleHighShare: 1 / 8,

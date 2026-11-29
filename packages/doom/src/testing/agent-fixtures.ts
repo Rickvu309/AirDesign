@@ -6,7 +6,7 @@ import { agent, once, sampleDeck } from "../sample-deck.js"
 import { childrenOf, slidesOf } from "../doom-walk.js"
 import { doomFromTree } from "../doom-tree.js"
 import { titleOnlyWrites } from "../slide-placeholders.js"
-import { defaults, placement } from "./placement-rules.js"
+import { placement } from "./placement-rules.js"
 import { starts } from "./start-rules.js"
 import { testTheme } from "./theme.js"
 
@@ -60,7 +60,7 @@ export function titledSlide(size: { readonly w: number; readonly h: number } = {
   const next = applyEdit(grown.doom, {
     once: "title",
     author: { kind: "person", id: "test" },
-    writes: titleOnlyWrites(on, minter("t"), size, starts, defaults),
+    writes: titleOnlyWrites(on, minter("t"), size, starts),
     rev: rev(grown.doom.rev + 1),
   })
   if (isRefusal(next)) throw new Error(JSON.stringify(next))

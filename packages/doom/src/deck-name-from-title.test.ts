@@ -10,7 +10,7 @@ import { invert } from "./invert.js"
 import { childrenOf, propOf, slidesOf } from "./doom-walk.js"
 import { deckName } from "./deck-of.js"
 import { limits } from "./limits.js"
-import { defaults, placement } from "./testing/placement-rules.js"
+import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
 import type { StartRules } from "./start-rules.js"
 
@@ -21,7 +21,7 @@ function titled(name: string, following?: boolean): Doom {
   return apply(agentDeck(), [
     named(name),
     ...(following === undefined ? [] : [follows(following)]),
-    ...titleSlideWrites(ids.slide, minter("p"), { w: 1920, h: 1080 }, starts, defaults),
+    ...titleSlideWrites(ids.slide, minter("p"), { w: 1920, h: 1080 }, starts),
   ])
 }
 
@@ -44,7 +44,7 @@ function twoSlides(first: string, second: string): { readonly doom: Doom; readon
   const one = apply(start, [based(start, retitle(start, first)), named(first)])
   const added = build(one, { op: "insert", kind: "slide" }, minter("n"))
   const slide = slidesOf(added)[1]!.id
-  const withTitle = apply(added, titleSlideWrites(slide, minter("u"), { w: 1920, h: 1080 }, starts, defaults))
+  const withTitle = apply(added, titleSlideWrites(slide, minter("u"), { w: 1920, h: 1080 }, starts))
   const doom = apply(withTitle, [based(withTitle, typed(withTitle, titleOn(withTitle, slide), second))])
   return { doom, second: slide }
 }
@@ -240,7 +240,7 @@ describe("a deck whose name follows its first title", () => {
     const doom = titled(starts.deckName, true)
     const added = build(doom, { op: "insert", kind: "slide" }, minter("n"))
     const slide = slidesOf(added)[1]!.id
-    const writes = titleSlideWrites(slide, minter("u"), { w: 1920, h: 1080 }, starts, defaults)
+    const writes = titleSlideWrites(slide, minter("u"), { w: 1920, h: 1080 }, starts)
     expect(nameFromTitleWrites(added, writes, starts)).toEqual([])
   })
 
