@@ -12,6 +12,7 @@ import type { NodeId } from "./ids.js"
 import type { Write } from "./doom.js"
 import type { Doom } from "./doom.js"
 import { freeLineEnds } from "./freed-line-ends.js"
+import { namedWrites } from "./intent-named.js"
 import { measureWith } from "./measure.js"
 import type { PlacementRules } from "./placement-rules.js"
 import type { StartRules } from "./start-rules.js"
@@ -82,6 +83,7 @@ export function compileIntent(
   const draft = draftOf(doom, mint, placement, reading)
   try {
     compileOne(draft, intent, starts)
+    draft.writes.push(...namedWrites(draft, intent))
     return freeLineEnds(doom, draft.writes, reading.measure ?? estimate)
   } catch (thrown) {
     if (thrown instanceof Stop) return { ...thrown.refusal, change: nameOf(intent) }

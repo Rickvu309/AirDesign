@@ -116,6 +116,7 @@ Sizes are pixels on a 1920 by 1080 slide. Name the deck's own colours and text s
 - Colours: `text`, `background`, `text2`, `background2`, `accent1` to `accent6`, `link`. Add `+1` to `+100` to lighten or `-1` to `-100` to darken (`accent1+40`), or give `#rrggbb` when the person asks for it.
 - `fill`: a colour, `"none"`, `{ image }`, or `{ gradient: [colours], angle?, radial? }`. Text takes `color` instead.
 - `stroke` (a colour or `"none"`), `strokeWidth`, `dash` (`solid`, `dash`, `dot`), `radius`, `opacity` (0 to 1), `effect` (`soft`, `lifted`, `glow`, `none`), `effectOpacity`, `innerShadow`, `blur`, `mask`, `hidden`, `locked`, `name`.
+- Bind `radius`, `gap`, `padding`, `strokeWidth`, `opacity` or `box` sides by name, as `gap: "{gap.group}"`, to follow style changes.
 - `text`: markdown: `**bold**`, `*italic*`, `++underline++`, `~~strike~~`, `[label](url)`, `- ` bullets, `1. ` lists, a blank line between paragraphs. `insert: { at, text, link }` adds linked words without replacing the rest.
 - `textStyle`: `display`, `bigNumber`, `title`, `heading`, `body`, `body2`, `caption`, `label`. It sets size, font, weight and spacing together. Only when the person asks: `size`, `font`, `weight` (`Thin` to `Black`), `lineHeight`, `letterSpacing`, `case`, `underline`, `strike`.
 - Text placement: `align` (`left`, `center`, `right`, `justify`), `alignV` (`top`, `center`, `bottom`), `padding` (a number or `{ t, r, b, l }`), `spaceBefore`, `spaceAfter`.

@@ -5,7 +5,7 @@ import renamed from "../files/variables/renamed.json" with { type: "json" }
 import standard from "../files/variables/formats/standard.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
 import type { PartTuning } from "./parts/index.js"
-import { style, styleOf } from "./styles.js"
+import { style, styleMadeFrom, styleOf } from "./styles.js"
 
 type Size = { readonly w: number; readonly h: number }
 
@@ -23,8 +23,10 @@ const formatOf = ({ w, h }: Size) => formats.find(({ size }) => size.w === w && 
 
 const fallback = style("neutral")!
 
+const styleBehind = (theme: Theme) => styleOf(theme) ?? styleMadeFrom(theme)
+
 export function variableLayersOf(theme: Theme, size: Size): readonly VariableLayer[] {
-  const found = styleOf(theme)
+  const found = styleBehind(theme)
   const variant = found?.style.variants.find(({ name }) => name === found.variant)
   return [
     core,
@@ -36,7 +38,7 @@ export function variableLayersOf(theme: Theme, size: Size): readonly VariableLay
 }
 
 export function partTuningOf(theme: Theme): PartTuning {
-  return (styleOf(theme)?.style ?? fallback).parts
+  return (styleBehind(theme)?.style ?? fallback).parts
 }
 
 const resolved = new WeakMap<Theme, Map<string, Variables>>()

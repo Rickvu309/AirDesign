@@ -23,7 +23,7 @@ it("hands other packs only the Doom names they import", () => {
     Landed Landing LayerPositions Layout LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType Misbinding MissingGlyphs
     Node NodeId NodeKind NodeType OrderKey Paint Para PlacedBox PlacementRules Point Pressed ProblemRules PropName Props Refusal Replaced
     Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Sides Site
-    SlideStart Span StartRules StrokeStyle Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeSlide UndoBy
+    SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeSlide UndoBy
     Undoable Undoing Undone VariableLayer Variables Write WriteKey adjustDefaults applyEdit applyMatrix artMatrix bakeLayout bakeTextLayers
     boxMatrix bytesOf categoryOf charsByFace childrenOf colorVariable contentAreaOf contentMatrix copiedMove countsOf coverCrop cropSides deckName
     deckNameFollows deckOf deckTexts descendantsOf doomFaces doomFromTree duplicateWrites emptyDoom familyOf fitShift
@@ -35,7 +35,7 @@ it("hands other packs only the Doom names they import", () => {
     presetHolds presetOutline propOf props readColor readEdit readFold readIntent readLanded readLinkAddress readNodeId
     readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance
     runsToJson sameColor sameValue shapeNames siteSpot slideBackground slideGroups slideKeyText slideOf
-    slideStartWrites slideStarts slidesOf solveLayout storedFace strokeDash styleWrite
+    slideStartWrites slideStarts slidesOf solveLayout staleBindings storedFace strokeDash styleWrite
     textArea textFont textFromMarkdown textLimits textToMarkdown themeVariables tinted titleSlideWrites touchedSlides undo unfittedBox
     uniformAlign uniformColor unmeasuredTexts variableCategories viewOf wrapDegrees wrapRotation`.split(/\s+/),
   )

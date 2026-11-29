@@ -1,5 +1,6 @@
 import { readNamedDeck, readRun, runUndoStays, undoStaysNote } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { variablesOf } from "@airdesign/taste"
 
 import { answered, doomRefused, hostRefused, refused, type Answer } from "./answer.js"
 import type { DeckHost, RunLog, UndoHost } from "./deck-host.js"
@@ -108,6 +109,7 @@ async function turnRun(
     measure: estimate,
     owned,
     runUndo: { run: runId, undone: true },
+    variables: variablesOf,
   }
   const estimated = doom.undo(opened.fold, undoable, by)
   const measured =

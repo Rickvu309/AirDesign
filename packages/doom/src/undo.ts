@@ -1,3 +1,4 @@
+import { type VariablesOf, reboundAfter } from "./bound.js"
 import type { Author, Doom, Edit, Landed, RunUndo, Write } from "./doom.js"
 import { propOf } from "./doom-walk.js"
 import { freeLineEnds } from "./freed-line-ends.js"
@@ -29,6 +30,7 @@ export type UndoBy = {
   readonly owned: ReadonlySet<Rev>
   readonly readBase?: Rev
   readonly runUndo?: RunUndo
+  readonly variables?: VariablesOf
 }
 
 export type Undoing = { readonly after: Doom; readonly edit: Edit } & Omit<Undone, "writes">
@@ -70,5 +72,10 @@ export function undo(fold: Doom, undoable: Undoable, by: UndoBy): Undoing | Refu
   }
   if (edit.writes.length === 0) return { after: fold, edit, ...stays }
   const after = landOn(fold, edit)
-  return isRefusal(after) ? after : { after, edit, ...stays }
+  if (isRefusal(after)) return after
+  const rebound = by.variables === undefined ? [] : reboundAfter(fold, edit.writes, after, by.variables)
+  if (rebound.length === 0) return { after, edit, ...stays }
+  const restyled = { ...edit, writes: [...edit.writes, ...rebound] }
+  const again = landOn(fold, restyled)
+  return isRefusal(again) ? again : { after: again, edit: restyled, ...stays }
 }

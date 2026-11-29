@@ -4,6 +4,7 @@ import { duplicateWrites, pasteWrites } from "./copy-writes.js"
 import { childrenOf, deckOf, propOf } from "./doom-walk.js"
 import { type Grown, type TreeNode, doomFromTree } from "./doom-tree.js"
 import type { Write } from "./doom.js"
+import type { Bound } from "./props.js"
 import { deckOf as deckLookOf } from "./deck-of.js"
 
 export function compileCopy(draft: Draft, intent: Extract<Intent, { op: "copy" }>): void {
@@ -32,11 +33,15 @@ export function compilePaste(draft: Draft, intent: Extract<Intent, { op: "paste"
   const copies = pasteWrites({ view: grown.doom, roots: [root.id] }, draft.doom, into.id, draft.mint)
   const copy = copies.made.get(root.id)
   const held = propOf(root, "box")
-  const placed = (write: Write): Write =>
-    write.node === copy && write.prop === "box" && held !== undefined && intent.box !== undefined
-      ? { ...write, value: { ...held, ...intent.box } }
-      : write
-  draft.writes.push(...copies.writes.map(placed))
+  const placedBy = Object.keys(intent.box ?? {}).map((side) => `box.${side}`)
+  const placed = (write: Write): readonly Write[] => {
+    if (write.node !== copy || intent.box === undefined) return [write]
+    if (write.prop === "box" && held !== undefined) return [{ ...write, value: { ...held, ...intent.box } }]
+    if (write.prop !== "bound") return [write]
+    const kept = Object.entries(write.value as Bound).filter(([field]) => !placedBy.includes(field))
+    return kept.length === 0 ? [] : [{ ...write, value: Object.fromEntries(kept) }]
+  }
+  draft.writes.push(...copies.writes.flatMap(placed))
 }
 
 export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "variables" }>): void {

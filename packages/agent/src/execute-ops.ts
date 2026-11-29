@@ -237,7 +237,8 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
 }
 
 async function compile(plan: Plan, op: number, verb: Verb, raw: Readonly<Record<string, unknown>>) {
-  const read = doom.readIntent({ ...raw, op: verb })
+  const { theme, size } = doom.deckOf(plan.view)
+  const read = doom.readIntent({ ...raw, op: verb }, variablesOf(theme, size))
   if ("refused" in read) stopDoom(plan, op, verb, read, raw.kind)
   const fonts = withCatalogFonts(read)
   if ("fields" in fonts) stop(plan, op, verb, fonts)

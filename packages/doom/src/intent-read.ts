@@ -47,6 +47,8 @@ import { type Theme, readTheme } from "./theme.js"
 import { pathLimit, readPathData } from "./geometry.js"
 import { shapeNames } from "./preset-geometry.js"
 import { cropField } from "./intent-crop.js"
+import { type NamedLook, namedValues } from "./intent-named.js"
+import type { Variables } from "./variables.js"
 
 export type { IntentBox, IntentColor, IntentFill, IntentGradient, IntentLook } from "./intent-look-types.js"
 
@@ -62,18 +64,20 @@ export type SlideGroup = NodeId | "new"
 export type Direction = (typeof directions)[number]
 type Targets = { readonly targets: readonly NodeId[] }
 
+type Named = { readonly named?: NamedLook }
+
 export type Intent =
   | ({ readonly op: "insert"; readonly kind: LayerKind; readonly parent: NodeId } & Omit<IntentLook, "box"> & {
         readonly box?: IntentBox
-      })
+      } & Named)
   | ({
       readonly op: "insert"
       readonly kind: "slide"
       readonly after?: NodeId | null
       readonly group?: SlideGroup
     } & IntentLook)
-  | ({ readonly op: "update"; readonly target: string } & IntentLook)
-  | ({ readonly op: "replace"; readonly target: NodeId; readonly kind: LayerKind } & IntentLook)
+  | ({ readonly op: "update"; readonly target: string } & IntentLook & Named)
+  | ({ readonly op: "replace"; readonly target: NodeId; readonly kind: LayerKind } & IntentLook & Named)
   | ({ readonly op: "copy" } & Targets)
   | {
       readonly op: "paste"
@@ -92,7 +96,7 @@ export type Intent =
     } & Targets)
   | ({ readonly op: "reorder"; readonly direction: Direction } & Targets)
   | ({ readonly op: "remove" } & Targets)
-  | ({ readonly op: "group" } & Targets & IntentLook)
+  | ({ readonly op: "group" } & Targets & IntentLook & Named)
   | { readonly op: "ungroup"; readonly target: NodeId }
   | ({ readonly op: "variables" } & DeckLook)
 
@@ -349,9 +353,12 @@ export const intentOps = [
   "variables",
 ] as const
 
-export function readIntent(raw: unknown): Intent | (Refusal & { readonly field?: string }) {
+export function readIntent(raw: unknown, variables?: Variables): Intent | (Refusal & { readonly field?: string }) {
+  const valued = namedValues(raw, variables)
+  if ("refused" in valued) return valued
   try {
-    return read(raw) as Intent
+    const intent = read(valued.raw) as Intent
+    return valued.named === undefined ? intent : ({ ...intent, named: valued.named } as Intent)
   } catch (thrown) {
     return detailOf(thrown)
   }

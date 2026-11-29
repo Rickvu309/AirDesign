@@ -197,7 +197,9 @@ it("lands an agent's compiled writes as its session composed them", () => {
       let fold = decks[start]!
       const mint = minter("p")
       for (const [index, batch] of batches.entries()) {
-        const read = (JSON.parse(JSON.stringify(resolveRefs(fold, batch))) as readonly unknown[]).map(readIntent)
+        const read = (JSON.parse(JSON.stringify(resolveRefs(fold, batch))) as readonly unknown[]).map((raw) =>
+          readIntent(raw),
+        )
         const changes = read.filter((each): each is Intent => !("refused" in each))
         if (changes.length === 0 || changes.length < read.length) continue
         const once = `p-${index}`

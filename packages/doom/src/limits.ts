@@ -15,6 +15,7 @@ export const limits = {
   clientName: 200,
   address: 2_000,
   row: 65_536,
+  bound: 64,
 } as const
 
 const outsideAscii = /[^\u0000-\u007f]/

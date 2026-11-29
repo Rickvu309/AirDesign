@@ -121,6 +121,10 @@ _Avoid_: refresh, regenerate
 What a structural edit inside a block does: it clears the root's origin in the same edit. Only text, fill and border colours and hidden on a layer, and moving, resizing or renaming the block itself, keep the link.
 _Avoid_: unlink
 
+**binding**:
+A property field that holds a variable's value and names that variable in the layer's `bound`, such as `radius` from `radius.card`. When the deck's theme or slide size changes, the same edit rewrites every bound field. A plain write to the field drops its binding.
+_Avoid_: token link, variable reference
+
 **look**:
 The visual and layout choices an intent names for a slide or layer, such as its fill, text style, radius or box. Which choices each kind takes is its entry in `kindFields`.
 _Avoid_: style, traits, fields

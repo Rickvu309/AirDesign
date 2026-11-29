@@ -101,6 +101,17 @@ export function styleOf(theme: Theme): { readonly style: Style; readonly variant
   return undefined
 }
 
+export function styleMadeFrom(theme: Theme): { readonly style: Style; readonly variant?: string } | undefined {
+  const alike = (each: Theme) =>
+    sameValue(each.textStyles, theme.textStyles) && sameValue(each.effectStyles, theme.effectStyles)
+  for (const each of styles) {
+    if (alike(each.theme)) return { style: each }
+    const variant = each.variants.find((candidate) => alike(candidate.theme))
+    if (variant !== undefined) return { style: each, variant: variant.name }
+  }
+  return undefined
+}
+
 export type StyleText = {
   readonly summary: string
   readonly markdown: string

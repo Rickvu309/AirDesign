@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { variablesOf } from "@airdesign/taste"
 import { queueEditOn, releaseBases, releasedBases, shownAfter, type Queued } from "./doom-queue.js"
 
 const setAside: ReadonlySet<doom.Refusal["refused"]> = new Set(["shape", "limit", "person", "run-fenced", "last-slide"])
@@ -69,7 +70,7 @@ export async function onStanding(
   const rebuilt = doom.undo(
     server,
     { pressed: { ...pressed, writes: head.edit.writes } },
-    { ...head.edit, measure, owned: headOwned },
+    { ...head.edit, measure, owned: headOwned, variables: variablesOf },
   )
   if (!doom.isRefusal(rebuilt) && JSON.stringify(rebuilt.edit.writes) === JSON.stringify(head.edit.writes))
     return undefined
@@ -125,7 +126,7 @@ export async function onStanding(
         const undone = doom.undo(
           view,
           { step: { ...prior.edit, author: each.edit.author, rev }, before: prior.before },
-          { ...each.edit, measure, owned: mine },
+          { ...each.edit, measure, owned: mine, variables: variablesOf },
         )
         for (const at of extra) mine.delete(at)
         const writes = landing(name, undone)
