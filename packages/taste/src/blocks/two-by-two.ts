@@ -13,7 +13,7 @@ export const twoByTwo = defineBlock({
   guidance:
     "Name each quadrant by the action it calls for. Give quadrants in reading order and put the priority action at top right. A narrow box uses smaller type.",
   layout: "grid",
-  minimum: blockRules({ w: 392, h: 404 }),
+  minimum: { regular: blockRules({ w: 488, h: 432 }), compact: blockRules({ w: 392, h: 404 }) },
   props: {
     yAxis: text("Market growth"),
     xAxis: text("Our share today"),
