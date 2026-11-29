@@ -9,7 +9,7 @@ export const placementRules: PlacementRules = {
     const ink = (name: string) => ({ kind: "solid" as const, color: colorVariable(variables, name) })
     return {
       gap: number("gap.group"),
-      cellGap: number("space.400"),
+      cellGap: number("space.350"),
       margin: number("layout.margin.side"),
       cardRadius: number("radius.card"),
       iconSide: number("sizing.icon"),

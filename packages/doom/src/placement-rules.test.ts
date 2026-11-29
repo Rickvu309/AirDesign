@@ -42,7 +42,7 @@ describe("placement follows the defaults of the deck it edits", () => {
       const cells = childrenOf(doom, made(doom).id).filter((cell) => propOf(cell, "text") !== undefined)
       return propOf(cells[0]!, "text")!.padding
     }
-    expect(cellPadding(placement)?.b).toBe(16)
+    expect(cellPadding(placement)?.b).toBe(14)
     expect(cellPadding(given({ cellGap: 40 }))?.b).toBe(20)
   })
 
