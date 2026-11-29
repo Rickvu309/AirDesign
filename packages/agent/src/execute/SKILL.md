@@ -16,20 +16,24 @@ To start a new deck, omit `deck` and `runId` and send the script `createDeck({ n
 ## The script
 
 - Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide, fill it, measure it and fix it.
-- Use variables, loops and arithmetic. Compute sizes and positions from the numbers, such as a bar's width from its value or an even spacing from a count, instead of guessing.
+- Use constants, loops and arithmetic. Compute sizes and positions from the numbers, such as a bar's width from its value or an even spacing from a count, instead of guessing. Take margins, regions, gaps, corners and strokes from `variables({})` by name instead of typing pixels.
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters.
 - A refused operation throws an Error whose message names the operation by its number and says what to fix. Uncaught, nothing lands and the answer gives the line. In a deck edit script, you can catch the error and continue. If any operation fails in a creation script, no deck is created.
 - If Execute refuses an edit as `stale`, read the changed property with `get` in a separate call before revising your edit.
 - The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 100 changes. Split bigger work over several calls.
 
 ```js
+const v = variables({})
+const left = v["layout.margin.side"]
+const width = v["layout.region.body.w"]
+const lineH = (style) => Math.ceil(v[`text.${style}`].fontSize * v[`text.${style}`].lineHeight)
 const s = insert({ kind: "slide" })
 insert({
   parent: s,
   kind: "text",
   textStyle: "title",
   text: "Enterprise drove most of the growth",
-  box: { x: 120, y: 80, w: 1680, h: 140 },
+  box: { x: left, y: v["layout.region.title.y"], w: width, h: lineH("title") * 2 },
 })
 const rows = [
   ["Enterprise", 18.6],
@@ -37,23 +41,28 @@ const rows = [
   ["SMB", 7.9],
 ]
 const most = Math.max(...rows.map(([, value]) => value))
+const gap = v["gap.group"]
+const inset = v["space.600"]
+const labelW = Math.round(width / 5)
+const rowH = Math.round(v["layout.region.body.h"] / 4)
+const track = width - 2 * (labelW + gap)
 rows.forEach(([label, value], i) => {
-  const y = 320 + i * 160
-  const w = Math.round((1100 * value) / most)
+  const y = v["layout.region.body.y"] + i * rowH
+  const w = Math.round((track * value) / most)
   insert({
     parent: s,
     kind: "text",
     textStyle: "body",
     text: label,
     alignV: "center",
-    box: { x: 120, y, w: 300, h: 112 },
+    box: { x: left, y, w: labelW, h: rowH },
   })
   insert({
     parent: s,
     kind: "shape",
     shape: "rect",
     fill: i === 0 ? "accent1" : "background2",
-    box: { x: 440, y: y + 20, w, h: 72 },
+    box: { x: left + labelW + gap, y: y + inset, w, h: rowH - 2 * inset },
   })
   insert({
     parent: s,
@@ -61,7 +70,7 @@ rows.forEach(([label, value], i) => {
     textStyle: "body",
     text: `$${value}M`,
     alignV: "center",
-    box: { x: 460 + w, y, w: 240, h: 112 },
+    box: { x: left + labelW + 2 * gap + w, y, w: labelW, h: rowH },
   })
 })
 insert({
@@ -69,7 +78,7 @@ insert({
   kind: "text",
   textStyle: "caption",
   text: "Source: FY26 segment report",
-  box: { x: 120, y: 960, w: 1200, h: 48 },
+  box: { x: left, y: v["layout.region.source.y"], w: width, h: lineH("caption") },
 })
 screenshot({ target: s })
 get({ target: s }).problems
