@@ -72,6 +72,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "step",
     "step.small",
     "status",
+    "node",
   ]),
   layout: [
     ...each("layout.slide", ["w", "h"]),
@@ -117,7 +118,7 @@ const looks = styles.flatMap((style) =>
 describe("variables", () => {
   it("lists 161 names in 17 categories and each part's settings in the part category", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(161 + partSettings.length)
+    expect(Object.values(namesByCategory).flat()).toHaveLength(162 + partSettings.length)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {
