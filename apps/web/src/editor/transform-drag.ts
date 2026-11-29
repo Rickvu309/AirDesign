@@ -1,16 +1,18 @@
 import * as doom from "@airdesign/doom"
 import { guidesAt, lineAt, nearestLine, reachOf, type Guide, type Line, type SnapTargets } from "./snapping"
 import {
+  anchorOf,
   normalizeDegrees,
   resizeBox,
   resizeSelection,
   rotatedAngle,
+  turned,
   type ResizeGrip,
   type RotateGrip,
   type TransformGrip,
 } from "./transform-math"
 import { croppedPaint } from "./crop-drag"
-import { isGroup, scaledChildren } from "./group-scale"
+import { isGroup, limitsOf, scaledChildren, type Scaling } from "./group-scale"
 import { memberOf, type Member } from "./selection-frame"
 import { apply, invert, type Bounds, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 
@@ -81,11 +83,6 @@ const startBox = (member: Member) => ({
 
 type Resized = { readonly frames: ReadonlyMap<doom.NodeId, Tilted>; readonly bounds: Bounds }
 
-function leastSize(view: doom.Doom, id: doom.NodeId) {
-  const sizing = doom.propOf(view.nodes.get(id), "sizing")
-  return { w: sizing?.minW ?? 0, h: sizing?.minH ?? 0 }
-}
-
 function resized(
   view: doom.Doom,
   members: readonly Member[],
@@ -97,7 +94,7 @@ function resized(
   const frames = new Map<doom.NodeId, Tilted>()
   const [only] = members
   if (members.length === 1 && only !== undefined) {
-    const box = resizeBox(startBox(only), grip, dx, dy, modifiers, only.rotation, leastSize(view, only.id))
+    const box = resizeBox(startBox(only), grip, dx, dy, modifiers, only.rotation, limitsOf(view, only.id))
     frames.set(only.id, {
       center: { x: box.x + box.w / 2, y: box.y + box.h / 2 },
       w: box.w,
@@ -105,7 +102,12 @@ function resized(
       rotation: only.rotation,
     })
   } else {
-    const starts = new Map(members.map((member) => [member.id, { box: startBox(member), rotation: member.rotation }]))
+    const starts = new Map(
+      members.map((member) => [
+        member.id,
+        { box: startBox(member), rotation: member.rotation, limits: limitsOf(view, member.id) },
+      ]),
+    )
     for (const [id, box] of resizeSelection(starts, grip, dx, dy, modifiers).boxes) {
       const member = members.find((each) => each.id === id)!
       frames.set(id, {
@@ -188,7 +190,7 @@ function textResize(
   return heightChanged || widthChanged ? "fixed" : text.resize
 }
 
-function placedWrites(input: TransformInput, member: Member, next: Tilted): readonly doom.Write[] {
+function placedWrites(input: TransformInput, member: Member, next: Tilted, scaling: Scaling): readonly doom.Write[] {
   const { view, geometry, grip } = input
   const placed = geometry.byId.get(member.id) as Placed
   const node = view.nodes.get(member.id)!
@@ -218,7 +220,7 @@ function placedWrites(input: TransformInput, member: Member, next: Tilted): read
   const heightChanged = h !== Math.round(member.h)
   const writes: doom.Write[] = [{ node: member.id, prop: "box", value: box }]
   if (isGroup(view, member.id)) {
-    if (widthChanged || heightChanged) writes.push(...scaledChildren(view, geometry, member.id, across, down))
+    if (widthChanged || heightChanged) writes.push(...scaledChildren(view, geometry, member.id, across, down, scaling))
     return writes
   }
   const sizing = doom.propOf(node, "sizing") ?? { w: "fixed" as const, h: "fixed" as const }
@@ -277,13 +279,19 @@ export function transformedBy(input: TransformInput): Transformed {
   if (members.length === 0) return nothing
   if (isRotateGrip(input.grip)) {
     const { frames, shown } = rotated(members, input)
-    const writes = members.flatMap((member) => placedWrites(input, member, frames.get(member.id)!))
+    const still = { keepRatio: false, anchor: { x: 0, y: 0 } }
+    const writes = members.flatMap((member) => placedWrites(input, member, frames.get(member.id)!, still))
     return { writes, guides: [], label: `${String(doom.wrapRotation(shown))}°` }
   }
   const grip = input.grip as ResizeGrip
   const by = { x: input.at.x - input.origin.x, y: input.at.y - input.origin.y }
   const moved = snappedResize(input, members, grip, by)
-  const writes = members.flatMap((member) => placedWrites(input, member, moved.frames.get(member.id)!))
+  const anchor = anchorOf(grip, input.fromCenter)
+  const scaling = (member: Member): Scaling => ({
+    keepRatio: keepsRatio(input, members),
+    anchor: members.length === 1 ? anchor : turned(anchor, -member.rotation),
+  })
+  const writes = members.flatMap((member) => placedWrites(input, member, moved.frames.get(member.id)!, scaling(member)))
   const w = Math.round(moved.bounds.right - moved.bounds.left)
   const h = Math.round(moved.bounds.bottom - moved.bounds.top)
   return { writes, guides: moved.guides, label: `${String(w)} × ${String(h)}` }
