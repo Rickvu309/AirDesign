@@ -35,6 +35,7 @@ export type FromScript =
 const quickjs = await newQuickJSWASMModuleFromVariant(import("@jitl/quickjs-wasmfile-release-sync"))
 
 const shown = (value: unknown) => (typeof value === "string" ? value : (JSON.stringify(value) ?? String(value)))
+const replyTries = 1000
 
 function lineOf(stack: unknown): number | undefined {
   const found = /script\.js:(\d+)/.exec(typeof stack === "string" ? stack : "")
@@ -99,7 +100,11 @@ function sandbox(start: ScriptStart): Sandbox {
       while (Atomics.load(job.flag, 0) === 0 && performance.now() < until);
       Atomics.wait(job.flag, 0, 0)
       Atomics.store(job.flag, 0, 0)
-      const reply = receiveMessageOnPort(job.port)?.message as OpReply | undefined
+      let reply = receiveMessageOnPort(job.port)?.message as OpReply | undefined
+      for (let tries = replyTries; reply === undefined && tries > 0; tries -= 1) {
+        Atomics.wait(job.flag, 0, 0, 1)
+        reply = receiveMessageOnPort(job.port)?.message as OpReply | undefined
+      }
       if (reply === undefined) throw new Error(`${verb} got no answer.`)
       if (!reply.ok) throw new Error(reply.message)
       return intoScript(reply)
