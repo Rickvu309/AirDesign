@@ -4,9 +4,15 @@ import type { TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
 import { partTuningOf, variablesOf } from "../variables.js"
+import { comparison } from "./comparison.js"
+import { driverEquation } from "./driver-equation.js"
 import { kpi } from "./kpi.js"
+import { shareBox } from "./share-box.js"
+import { statement } from "./statement.js"
+import { timeline } from "./timeline.js"
+import { twoByTwo } from "./two-by-two.js"
 
-const definitions = [kpi]
+const definitions = [comparison, driverEquation, kpi, shareBox, statement, timeline, twoByTwo]
 const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
   definitions.map((definition) => [definition.name, definition]),
 )

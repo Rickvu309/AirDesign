@@ -1,0 +1,28 @@
+import { text } from "../block-props.js"
+import { defineBlock } from "./definition.js"
+
+export const statement = defineBlock({
+  name: "statement",
+  need: "Give one message the whole slide: a short lead, the sentence, and the number behind it. Leave the lead or the support empty to drop it.",
+  layout: "sequence",
+  props: {
+    kicker: text("The ask"),
+    statement: text("We need $14M to open 40 stores in Benelux by the end of Q3 2027"),
+    support: text("Payback in 26 months at today's Nordic store margins"),
+  },
+  variants: [],
+  build: ({ kicker, statement, support }, kit) => ({
+    type: "frame",
+    name: "Statement",
+    props: {
+      box: { x: 0, y: 0, w: "{layout.region.statement.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+      sizing: { w: "fixed", h: "hug" },
+      layout: { mode: "column", gap: "{space.350}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+    },
+    children: [
+      ...(kicker === "" ? [] : [kit.part("kicker", { name: "Kicker", text: kicker })]),
+      kit.part("header", { name: "Statement", text: statement, size: "large" }),
+      ...(support === "" ? [] : [kit.part("label", { name: "Support", text: support, emphasis: "muted" })]),
+    ],
+  }),
+})

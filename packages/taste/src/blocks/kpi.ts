@@ -17,15 +17,13 @@ export const kpi = defineBlock({
       "rule",
       { name: "KPI" },
       {
-        props: {
-          box: { x: 0, y: 0, w: "{layout.region.kpi.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-          sizing: { w: "fixed", h: "hug" },
-          layout: {
-            mode: "column",
-            gap: "{space.100}",
-            padding: { t: "{inset.card}", r: 0, b: 0, l: 0 },
-            align: "top-left",
-          },
+        box: { x: 0, y: 0, w: "{layout.region.kpi.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        layout: {
+          mode: "column",
+          gap: "{space.100}",
+          padding: { t: "{inset.card}", r: 0, b: 0, l: 0 },
+          align: "top-left",
         },
         children: [
           kit.part("big-number", { name: "Number", text: value, emphasis }),

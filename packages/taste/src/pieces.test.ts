@@ -66,14 +66,16 @@ describe("kit pieces", () => {
 
   it("refuses a name set outside its scope, naming the piece, field and name", () => {
     const tree = { props: { box: { w: 0, h: 0 }, layout: { gap: "{radius.card}" } } }
-    expect(() => pieceFromFile("comparison", tree, neutral)).toThrow(
-      "kit/comparison layout.gap: radius.card may set radius, not gap",
+    expect(() => pieceFromFile("title-block", tree, neutral)).toThrow(
+      "kit/title-block layout.gap: radius.card may set radius, not gap",
     )
   })
 
   it("refuses a piece that names a variable the deck does not have", () => {
     const tree = { props: { box: { w: 0, h: 0 }, layout: { gap: "{space.100}" } } }
-    expect(() => pieceFromFile("comparison", tree, {})).toThrow("kit/comparison names space.100, which is not defined")
+    expect(() => pieceFromFile("title-block", tree, {})).toThrow(
+      "kit/title-block names space.100, which is not defined",
+    )
   })
 
   it("names only theme colours and text styles, so a piece follows any deck's theme", () => {
@@ -90,18 +92,12 @@ describe("kit pieces", () => {
       return named === null ? [] : [{ name: named[1]!, line }]
     })
     expect(lines.map((each) => each.name).sort()).toEqual([
-      "comparison",
       "cover",
-      "driver-equation",
       "numbered-callout",
       "qa-plan-table",
       "section-tracker",
-      "share-box",
       "source-line",
-      "statement",
-      "timeline-step",
       "title-block",
-      "two-by-two",
     ])
     expect(files).toEqual(lines.map((each) => each.name).sort())
     for (const { name, line } of lines) {
@@ -124,16 +120,10 @@ describe("kit pieces", () => {
 
 const placed: Readonly<Record<string, readonly Spot[]>> = {
   "title-block": [{ x: 120, y: 80 }],
-  comparison: [{ x: 120, y: 320 }],
-  "timeline-step": [0, 1, 2, 3].map((at) => ({ x: 120 + at * 420, y: 360 })),
   "source-line": [{ x: 120, y: 990 }],
   cover: [{ x: 120, y: 320 }],
-  statement: [{ x: 120, y: 320 }],
-  "two-by-two": [{ x: 120, y: 260 }],
-  "driver-equation": [{ x: 120, y: 420 }],
   "numbered-callout": [0, 1, 2].map((at) => ({ x: 1080, y: 300 + at * 200 })),
   "qa-plan-table": [{ x: 120, y: 280 }],
-  "share-box": [{ x: 120, y: 470 }],
   "section-tracker": [{ x: 1320, y: 80 }],
 }
 

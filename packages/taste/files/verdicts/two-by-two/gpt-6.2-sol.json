@@ -1,0 +1,744 @@
+{
+  "block": "two-by-two",
+  "definition": "sha256:5dab525c316f7c07675a8a7dbee82657aec0719a3900f9622b4c209340dd5a0d",
+  "checklist": "sha256:c5010b401ad7633a9190d473befeefabe8236eca9df0fd21d5ff15790a06508d",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "two-by-two-two-criteria": {
+        "answer": "yes",
+        "evidence": "The axes are Market growth and Our share today."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The outline emphasizes the Invest cell and the markets are sorted solely by their position on the two axes."
+      },
+      "two-by-two-action-corner": {
+        "answer": "yes",
+        "evidence": "The top-right Invest cell highlights Nordics and Benelux."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "Only one matrix appears on the slide."
+      },
+      "two-by-two-axis-direction": {
+        "answer": "yes",
+        "evidence": "Market growth has an upward arrow and Our share today has a rightward arrow."
+      },
+      "two-by-two-equal-cells": {
+        "answer": "yes",
+        "evidence": "The four cells have equal widths and heights."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four quadrants are drawn and each contains at least one market."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis names sit next to their arrow tips and each market name sits within its action cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axes and cells use ordinary words such as “Market growth” and “Invest.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both axis names and all cell text are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All market names and action labels are short and visible in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The matrix contains quadrants and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit is a market strategy matrix, with no UK government chart styling indicated."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis, action, and market labels are all written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 5.75:1 against their backgrounds."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "The visual is a quadrant matrix with no bars, columns, or filled data areas."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "There is one matrix and no comparable panels with numeric scales."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Both axes use arrows and have no numeric ticks."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "The axes encode market growth and present share, with no timeline."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "There are no tick labels, and the two axis names are horizontal."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "The visual shows qualitative quadrants, with no research measurement scale."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The Market growth and Our share today axis labels have a contrast ratio of 6.37:1 against the slide background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix, with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart headline on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart title on the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no exhibit title presented in IBCS format."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 5.75:1 against their backgrounds."
+      }
+    },
+    "consulting": {
+      "two-by-two-two-criteria": {
+        "answer": "yes",
+        "evidence": "The axes are Market growth and Our share today."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The outline emphasizes the Invest cell and the markets are sorted solely by their position on the two axes."
+      },
+      "two-by-two-action-corner": {
+        "answer": "yes",
+        "evidence": "The top-right Invest cell highlights Nordics and Benelux."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "Only one matrix appears on the slide."
+      },
+      "two-by-two-axis-direction": {
+        "answer": "yes",
+        "evidence": "Market growth has an upward arrow and Our share today has a rightward arrow."
+      },
+      "two-by-two-equal-cells": {
+        "answer": "yes",
+        "evidence": "The four cells have equal widths and heights."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four quadrants are drawn and each contains at least one market."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis names sit next to their arrow tips and each market name sits within its action cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axes and cells use ordinary words such as “Market growth” and “Invest.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both axis names and all cell text are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All market names and action labels are short and visible in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The matrix contains quadrants and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit is a market strategy matrix, with no UK government chart styling indicated."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis, action, and market labels are all written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 5.11:1 against their backgrounds."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "The visual is a quadrant matrix with no bars, columns, or filled data areas."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "There is one matrix and no comparable panels with numeric scales."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Both axes use arrows and have no numeric ticks."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "The axes encode market growth and present share, with no timeline."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "There are no tick labels, and the two axis names are horizontal."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "The visual shows qualitative quadrants, with no research measurement scale."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The Market growth and Our share today axis labels have a contrast ratio of 5.83:1 against the slide background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix, with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart headline on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart title on the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no exhibit title presented in IBCS format."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 5.11:1 against their backgrounds."
+      }
+    },
+    "editorial": {
+      "two-by-two-two-criteria": {
+        "answer": "yes",
+        "evidence": "The axes are Market growth and Our share today."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The outline emphasizes the Invest cell and the markets are sorted solely by their position on the two axes."
+      },
+      "two-by-two-action-corner": {
+        "answer": "yes",
+        "evidence": "The top-right Invest cell highlights Nordics and Benelux."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "Only one matrix appears on the slide."
+      },
+      "two-by-two-axis-direction": {
+        "answer": "yes",
+        "evidence": "Market growth has an upward arrow and Our share today has a rightward arrow."
+      },
+      "two-by-two-equal-cells": {
+        "answer": "yes",
+        "evidence": "The four cells have equal widths and heights."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four quadrants are drawn and each contains at least one market."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis names sit next to their arrow tips and each market name sits within its action cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axes and cells use ordinary words such as “Market growth” and “Invest.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both axis names and all cell text are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All market names and action labels are short and visible in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The matrix contains quadrants and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit is a market strategy matrix, with no UK government chart styling indicated."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis, action, and market labels are all written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 5.21:1 against their backgrounds."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "The visual is a quadrant matrix with no bars, columns, or filled data areas."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "There is one matrix and no comparable panels with numeric scales."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Both axes use arrows and have no numeric ticks."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "The axes encode market growth and present share, with no timeline."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "There are no tick labels, and the two axis names are horizontal."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "The visual shows qualitative quadrants, with no research measurement scale."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The Market growth and Our share today axis labels have a contrast ratio of 5.98:1 against the slide background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix, with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart headline on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart title on the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no exhibit title presented in IBCS format."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 5.21:1 against their backgrounds."
+      }
+    },
+    "midnight": {
+      "two-by-two-two-criteria": {
+        "answer": "yes",
+        "evidence": "The axes are Market growth and Our share today."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The outline emphasizes the Invest cell and the markets are sorted solely by their position on the two axes."
+      },
+      "two-by-two-action-corner": {
+        "answer": "yes",
+        "evidence": "The top-right Invest cell highlights Nordics and Benelux."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "Only one matrix appears on the slide."
+      },
+      "two-by-two-axis-direction": {
+        "answer": "yes",
+        "evidence": "Market growth has an upward arrow and Our share today has a rightward arrow."
+      },
+      "two-by-two-equal-cells": {
+        "answer": "yes",
+        "evidence": "The four cells have equal widths and heights."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four quadrants are drawn and each contains at least one market."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis names sit next to their arrow tips and each market name sits within its action cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axes and cells use ordinary words such as “Market growth” and “Invest.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both axis names and all cell text are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All market names and action labels are short and visible in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The matrix contains quadrants and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit is a market strategy matrix, with no UK government chart styling indicated."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis, action, and market labels are all written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 6.31:1 against their backgrounds."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "The visual is a quadrant matrix with no bars, columns, or filled data areas."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "There is one matrix and no comparable panels with numeric scales."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Both axes use arrows and have no numeric ticks."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "The axes encode market growth and present share, with no timeline."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "There are no tick labels, and the two axis names are horizontal."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "The visual shows qualitative quadrants, with no research measurement scale."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The Market growth and Our share today axis labels have a contrast ratio of 7.35:1 against the slide background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix, with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart headline on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart title on the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no exhibit title presented in IBCS format."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 6.31:1 against their backgrounds."
+      }
+    },
+    "neutral": {
+      "two-by-two-two-criteria": {
+        "answer": "yes",
+        "evidence": "The axes are Market growth and Our share today."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The outline emphasizes the Invest cell and the markets are sorted solely by their position on the two axes."
+      },
+      "two-by-two-action-corner": {
+        "answer": "yes",
+        "evidence": "The top-right Invest cell highlights Nordics and Benelux."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "Only one matrix appears on the slide."
+      },
+      "two-by-two-axis-direction": {
+        "answer": "yes",
+        "evidence": "Market growth has an upward arrow and Our share today has a rightward arrow."
+      },
+      "two-by-two-equal-cells": {
+        "answer": "yes",
+        "evidence": "The four cells have equal widths and heights."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four quadrants are drawn and each contains at least one market."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis names sit next to their arrow tips and each market name sits within its action cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axes and cells use ordinary words such as “Market growth” and “Invest.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both axis names and all cell text are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All market names and action labels are short and visible in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The matrix contains quadrants and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit is a market strategy matrix, with no UK government chart styling indicated."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis, action, and market labels are all written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 5.41:1 against their backgrounds."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "The visual is a quadrant matrix with no bars, columns, or filled data areas."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "There is one matrix and no comparable panels with numeric scales."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Both axes use arrows and have no numeric ticks."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "The axes encode market growth and present share, with no timeline."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "There are no tick labels, and the two axis names are horizontal."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "The visual shows qualitative quadrants, with no research measurement scale."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The Market growth and Our share today axis labels have a contrast ratio of 5.96:1 against the slide background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix, with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart headline on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart title on the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no exhibit title presented in IBCS format."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 5.41:1 against their backgrounds."
+      }
+    },
+    "technical": {
+      "two-by-two-two-criteria": {
+        "answer": "yes",
+        "evidence": "The axes are Market growth and Our share today."
+      },
+      "two-by-two-split-extra-criteria": {
+        "answer": "yes",
+        "evidence": "The outline emphasizes the Invest cell and the markets are sorted solely by their position on the two axes."
+      },
+      "two-by-two-action-corner": {
+        "answer": "yes",
+        "evidence": "The top-right Invest cell highlights Nordics and Benelux."
+      },
+      "two-by-two-same-orientation": {
+        "answer": "yes",
+        "evidence": "Only one matrix appears on the slide."
+      },
+      "two-by-two-axis-direction": {
+        "answer": "yes",
+        "evidence": "Market growth has an upward arrow and Our share today has a rightward arrow."
+      },
+      "two-by-two-equal-cells": {
+        "answer": "yes",
+        "evidence": "The four cells have equal widths and heights."
+      },
+      "two-by-two-empty-quadrant": {
+        "answer": "yes",
+        "evidence": "All four quadrants are drawn and each contains at least one market."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Axis names sit next to their arrow tips and each market name sits within its action cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axes and cells use ordinary words such as “Market growth” and “Invest.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both axis names and all cell text are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All market names and action labels are short and visible in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The matrix contains quadrants and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit is a market strategy matrix, with no UK government chart styling indicated."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis, action, and market labels are all written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 6.71:1 against their backgrounds."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "The visual is a quadrant matrix with no bars, columns, or filled data areas."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "There is one matrix and no comparable panels with numeric scales."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "Both axes use arrows and have no numeric ticks."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "The axes encode market growth and present share, with no timeline."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "There are no tick labels, and the two axis names are horizontal."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "The visual shows qualitative quadrants, with no research measurement scale."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "The Market growth and Our share today axis labels have a contrast ratio of 7.22:1 against the slide background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide shows a qualitative market strategy matrix, with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart headline on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart title on the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no exhibit title presented in IBCS format."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The axis names, cell headings, and market names have sampled contrast of at least 6.71:1 against their backgrounds."
+      }
+    }
+  }
+}

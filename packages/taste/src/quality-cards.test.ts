@@ -32,7 +32,7 @@ describe("every block passes its quality card", () => {
             ]
           return styles.flatMap(({ id: style, theme }) =>
             formats.flatMap((format) => {
-              const values = measure(layersOf(name, theme, format))
+              const values = measure(layersOf(name, theme, format), format.size)
               if (values.length === 0) return [`${id} measured nothing in ${style} ${format.name}`]
               return values
                 .filter((value) => !(value >= min && value <= max))

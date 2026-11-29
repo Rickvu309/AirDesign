@@ -1,0 +1,110 @@
+import { focusIn, items, text } from "../block-props.js"
+import { defineBlock } from "./definition.js"
+
+const quadrants = ["Top left", "Top right", "Bottom left", "Bottom right"]
+
+export const twoByTwo = defineBlock({
+  name: "two-by-two",
+  need: "Sort options on the two criteria that decide them, each quadrant named by the action it calls for. Give the quadrants in reading order, top left first, and put the one that calls for action first at top right.",
+  layout: "grid",
+  props: {
+    yAxis: text("Market growth"),
+    xAxis: text("Our share today"),
+    quadrants: items(
+      ["action", "members"],
+      [
+        { action: "Partner", members: "Poland" },
+        { action: "Invest", members: "Nordics\nBenelux" },
+        { action: "Exit", members: "Baltics" },
+        { action: "Harvest", members: "Germany" },
+      ],
+      { min: 4, max: 4 },
+    ),
+    focus: text("Invest"),
+  },
+  variants: [],
+  build: ({ yAxis, xAxis, quadrants: given, focus }, kit) => {
+    const lit = focusIn(
+      "two-by-two",
+      focus,
+      given.map(({ action }) => action),
+    )
+    return {
+      type: "frame",
+      name: "Two by two",
+      props: {
+        box: {
+          x: 0,
+          y: 0,
+          w: "{layout.region.matrix.w}",
+          h: "{layout.region.body.h}",
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "fixed" },
+        layout: { mode: "column", gap: "{gap.related}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+      },
+      children: [
+        kit.part("label", { name: "Y name", text: yAxis, size: "small", emphasis: "muted" }),
+        {
+          type: "frame",
+          name: "Chart",
+          props: {
+            sizing: { w: "fill", h: "fill" },
+            layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+          },
+          children: [
+            {
+              type: "frame",
+              name: "Upper",
+              props: {
+                sizing: { w: "fill", h: "fill" },
+                layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+              },
+              children: [
+                kit.part("axis", { name: "Y axis", direction: "up" }),
+                {
+                  type: "frame",
+                  name: "Quadrants",
+                  props: {
+                    sizing: { w: "fill", h: "fill" },
+                    layout: {
+                      mode: "grid",
+                      columns: [{ fr: 1 }, { fr: 1 }],
+                      rows: [{ fr: 1 }, { fr: 1 }],
+                      gap: "{space.200}",
+                      padding: { t: "{space.100}", r: 0, b: "{space.200}", l: "{space.200}" },
+                    },
+                  },
+                  children: given.map(({ action, members }, at) =>
+                    kit.part(
+                      "card",
+                      { name: quadrants[at] ?? "", emphasis: action === lit ? "emphasised" : "default" },
+                      {
+                        sizing: { w: "fill", h: "fill" },
+                        cell: { row: Math.floor(at / 2), col: at % 2 },
+                        layout: {
+                          mode: "column",
+                          gap: "{gap.related}",
+                          padding: { t: "{space.400}", r: "{space.400}", b: "{space.400}", l: "{space.400}" },
+                          align: "top-left",
+                        },
+                        children: [
+                          kit.part("header", { name: "Action", text: action }),
+                          kit.part("caption", { name: "Members", text: members }),
+                        ],
+                      },
+                    ),
+                  ),
+                },
+              ],
+            },
+            kit.part("axis", { name: "X axis", direction: "right" }),
+          ],
+        },
+        kit.part("label", { name: "X name", text: xAxis, size: "small", emphasis: "muted", align: "right" }),
+      ],
+    }
+  },
+})

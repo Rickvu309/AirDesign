@@ -25,12 +25,16 @@ const placing: ReadonlySet<string> = new Set(layoutFields)
 
 export type LayoutProps = Pick<TemplateProps, (typeof layoutFields)[number]>
 
-export type Content = {
+export type Child = LayoutFrame | PartNode
+
+export type LayoutFrame = {
+  readonly type: "frame"
+  readonly name: string
   readonly props?: LayoutProps
-  readonly children: readonly (LayoutFrame | PartNode)[]
+  readonly children: readonly Child[]
 }
 
-export type LayoutFrame = Content & { readonly type: "frame"; readonly name: string }
+export type Place = LayoutProps & { readonly children?: readonly Child[] }
 
 export function markPart(node: TemplateNode): PartNode {
   return { ...node, [partNode]: true }

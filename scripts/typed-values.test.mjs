@@ -142,6 +142,10 @@ it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
   write("packages/agent/src/execute/SKILL.md", "Use `x: 120`.\n")
   write("packages/taste/src/parts/sample.ts", "const weights = [0, 1, 2, 3] as const")
   write("packages/taste/src/blocks/sample.ts", "const width = 44")
+  write(
+    "packages/taste/src/blocks/sampled.ts",
+    'import { fraction, items } from "../block-props.js"\nconst props = { share: fraction(0.25), steps: items([], [], { min: 2, max: 8 }) }\nconst gap = 12',
+  )
   write("packages/doom/src/painted-face.ts", "const boldWeight = 700\n")
   same(
     what,
@@ -152,6 +156,7 @@ it("reads a repo's kit, recipes, guides and Doom forms together", (what) => {
       ["guide", 120],
       ["definition", 3],
       ["definition", 44],
+      ["definition", 12],
       ["doom", "const boldWeight = 700"],
     ],
   )

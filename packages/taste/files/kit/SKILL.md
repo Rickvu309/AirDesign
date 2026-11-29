@@ -26,7 +26,7 @@ update({ target: caption, text: "Revenue by region, FY25 and FY26, $M" })
 
 ## Blocks
 
-Place a linked block with `insert({ kind: "block", block, parent, box?, ...props })` in `airdesign_execute`. The result is the root layer id. Change its data with `update({ target, props })`. Use `get({ target }).origin` to read its block name and saved properties. You can edit text and colours on its layers. Structural edits inside the block detach it.
+Place a linked block with `insert({ kind: "block", block, parent, box?, ...props })` in `airdesign_execute`. The result is the root layer id. An exhibit goes at `layout.margin.side` and `layout.region.body.y`. Text properties take markdown, such as `**bold**`. Change its data with `update({ target, props })`. Use `get({ target }).origin` to read its block name and saved properties. You can edit text and colours on its layers. Structural edits inside the block detach it.
 
 {{blocks}}
 
@@ -43,20 +43,11 @@ Every slide:
 Openers:
 
 - `kit/cover` (1440 by 368): the first slide: the deck's answer as its title, who it is for and the date. Place it at `layout.margin.side` and `layout.region.body.y`. Change `Title`, `Audience` and `Date`.
-- `kit/statement` (1440 by 318): one assertion set large, for a section opener or the closing ask. Place it at `layout.margin.side` and `layout.region.body.y`. `Kicker` names the section or the ask, `Statement` makes the claim, and `Support` gives the number behind it.
-
-Numbers:
-
-- `kit/share-box` (1680 by 131): a share of one whole as a bar, in place of a pie or donut. Set the width of `Share` to the share times 1680 (25% is 420), then change `Share label` and `Whole label`.
-- `kit/driver-equation` (1680 by 188): a result as the product of its drivers, `Result` = `Driver 1` × `Driver 2` × `Driver 3`, at `layout.margin.side` in the body region. Change each part's `Name` and `Note`, its value and change. For two drivers remove `Times 2` and `Driver 3`; for four, copy `Driver 3`, then copy `Times 2` and move that copy after `Driver 3`, and keep each name to two short words.
 
 Exhibits:
 
-- `kit/two-by-two` (1680 by 499): options on the two dimensions that decide them, each quadrant named by the action it calls for. Place it at `layout.margin.side` and `layout.region.body.y`. Change the axes `Y name` and `X name`, high at the arrow, and the `Action` and `Members` in `Top left`, `Top right`, `Bottom left` and `Bottom right`.
 - `kit/numbered-callout` (720 by 86): a numbered marker beside the one claim it makes about an exhibit. Stack copies `space.500` apart beside or under the exhibit. Every copy arrives with `Marker` reading 1: give each copy its own number, setting the text of `Marker` to 1, 2, 3 in order, and change `Claim` to the finding. To pin a number on the exhibit, copy its `Marker` and move the copy onto the spot with `move({ target, parent: slide, box: { x, y } })`.
 - `kit/qa-plan-table` (1680 by 368): the work plan, one question per row with its hypothesis, the analysis that tests it, the source and the owner. Place it at `layout.margin.side` and `layout.region.body.y`. Cells are named by column and row, from `Question 1` and `Hypothesis 1` to `Owner 3`; for two questions remove the row 3 cells and `Rule 2`.
-- `kit/comparison` (1680 by 254): two options side by side, each a heading over two to four points. The first column's rule is the accent and marks the option the title favours. Change each column's `Heading` and `Points` (markdown bullets). For a third option, copy the second column with `copy({ targets: [column] })`: the three share the width.
-- `kit/timeline-step` (420 by 212): one step of a timeline: a marker on a line, a date, what happens and a note. Copies placed edge to edge make one continuous line: four from `layout.margin.side`, each at the right edge of the one before. Change `Date`, `Label` and `Note` in `Words`. Give the step the title is about `fill: "accent1"` on its `Marker`, and remove the last step's `Line`.
 
 ## Charts, tables and diagrams
 
