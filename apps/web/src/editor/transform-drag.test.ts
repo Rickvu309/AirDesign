@@ -112,6 +112,101 @@ describe("resizing", () => {
     expect(moved.label).toBe("300 × 150")
   })
 
+  it("stops a resize at the layer's max size and keeps the far sides in place", () => {
+    const held = grow([
+      {
+        type: "frame",
+        name: "block",
+        props: {
+          box: spot(100, 100, 400, 200),
+          fills: paint,
+          sizing: { w: "fixed", h: "fixed", maxW: 500, maxH: 260 },
+        },
+      },
+    ])
+    const moved = transformedBy(input(held, [held.ids.block!], "top-left", { x: 100, y: 100 }, { x: -300, y: -300 }))
+    expect(boxOf(moved.writes, held.ids.block!)).toEqual(spot(0, 40, 500, 260))
+  })
+
+  it("keeps the proportions of a Shift resize that reaches the layer's max", () => {
+    const held = grow([
+      {
+        type: "frame",
+        name: "block",
+        props: { box: spot(100, 100, 400, 200), fills: paint, sizing: { w: "fixed", h: "fixed", maxH: 250 } },
+      },
+    ])
+    const moved = transformedBy(
+      input(held, [held.ids.block!], "bottom-right", { x: 500, y: 300 }, { x: 900, y: 500 }, { keepRatio: true }),
+    )
+    expect(boxOf(moved.writes, held.ids.block!)).toEqual(spot(100, 100, 500, 250))
+  })
+
+  describe("a selection with limits", () => {
+    const pair = grow([
+      {
+        type: "frame",
+        name: "block",
+        props: { box: spot(100, 100, 400, 200), fills: paint, sizing: { w: "fixed", h: "fixed", minW: 300 } },
+      },
+      {
+        type: "frame",
+        name: "panel",
+        props: { box: spot(700, 100, 400, 200), fills: paint, sizing: { w: "fixed", h: "fixed", maxW: 500 } },
+      },
+    ])
+    const { block, panel } = pair.ids
+
+    it("holds a layer at its min, keeps its far side, and still shrinks the others", () => {
+      const moved = transformedBy(input(pair, [block!, panel!], "left", { x: 100, y: 200 }, { x: 600, y: 200 }))
+      expect(boxOf(moved.writes, block!)).toEqual(spot(500, 100, 300, 200))
+      expect(boxOf(moved.writes, panel!)).toEqual(spot(900, 100, 200, 200))
+    })
+
+    it("holds a layer at its max, keeps its near side, and still grows the others", () => {
+      const moved = transformedBy(input(pair, [block!, panel!], "right", { x: 1100, y: 200 }, { x: 2100, y: 200 }))
+      expect(boxOf(moved.writes, block!)).toEqual(spot(100, 100, 800, 200))
+      expect(boxOf(moved.writes, panel!)).toEqual(spot(1300, 100, 500, 200))
+    })
+
+    it("keeps a held layer's proportions on a Shift resize", () => {
+      const moved = transformedBy(
+        input(pair, [block!, panel!], "bottom-right", { x: 1100, y: 300 }, { x: 600, y: 200 }, { keepRatio: true }),
+      )
+      expect(boxOf(moved.writes, block!)).toEqual(spot(100, 100, 300, 150))
+      expect(boxOf(moved.writes, panel!)).toEqual(spot(400, 100, 200, 100))
+    })
+
+    it("holds both from the centre with Alt", () => {
+      const moved = transformedBy(
+        input(pair, [block!, panel!], "right", { x: 1100, y: 200 }, { x: 850, y: 200 }, { fromCenter: true }),
+      )
+      expect(boxOf(moved.writes, block!)).toEqual(spot(300, 100, 300, 200))
+      expect(boxOf(moved.writes, panel!)).toEqual(spot(650, 100, 200, 200))
+    })
+  })
+
+  it("holds a layer inside a group at its min while the group scales", () => {
+    const group = grow([
+      {
+        type: "frame",
+        name: "group",
+        props: { box: spot(100, 100, 1000, 200), sizing: { w: "hug", h: "hug" } },
+        children: [
+          {
+            type: "frame",
+            name: "block",
+            props: { box: spot(0, 0, 400, 200), fills: paint, sizing: { w: "fixed", h: "fixed", minW: 300 } },
+          },
+          { type: "shape", name: "dot", props: { box: spot(600, 0, 400, 200), fills: paint } },
+        ],
+      },
+    ])
+    const moved = transformedBy(input(group, [group.ids.group!], "left", { x: 100, y: 200 }, { x: 600, y: 200 }))
+    expect(boxOf(moved.writes, group.ids.block!)).toMatchObject({ x: -100, w: 300 })
+    expect(boxOf(moved.writes, group.ids.dot!)).toMatchObject({ x: 300, w: 200 })
+  })
+
   it("makes a hug size fixed on the axis it changed and keeps its min and max", () => {
     const hug = grow([
       {
