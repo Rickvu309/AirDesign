@@ -32,10 +32,8 @@ function readDocument(raw: unknown, id: string): Registration | null {
   const body = raw as Record<string, unknown>
   if (body.client_id !== id || typeof body.client_name !== "string") return null
   if ("client_secret" in body || "client_secret_expires_at" in body) return null
-  const method = body.token_endpoint_auth_method
-  if ((method !== undefined && method !== "none") || !allows(body.token_endpoint_auth_methods_supported, "none")) {
-    return null
-  }
+  const methods = body.token_endpoint_auth_methods_supported ?? [body.token_endpoint_auth_method ?? "none"]
+  if (!allows(methods, "none")) return null
   if (!allows(body.grant_types, "authorization_code") || !allows(body.response_types, "code")) return null
   const registration = readRegistration(body)
   return registration.ok ? registration : null
