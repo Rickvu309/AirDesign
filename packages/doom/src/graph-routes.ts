@@ -20,6 +20,7 @@ export type GraphEdge = { readonly line: NodeId; readonly ends: readonly [GraphE
 export type GraphRoute = {
   readonly along: readonly [number | undefined, number | undefined]
   readonly channels?: readonly Channel[]
+  readonly label?: Channel
 }
 
 export type Laid = { readonly place: GraphPlace; readonly box: Rect }

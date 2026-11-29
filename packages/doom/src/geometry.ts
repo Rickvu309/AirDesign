@@ -41,6 +41,7 @@ export type Geometry =
       readonly route: "straight" | "elbow" | "curve"
       readonly arrows: readonly [Arrow, Arrow]
       readonly channels?: readonly Channel[]
+      readonly labelAt?: number
     }
 
 const readEnd: Reader<End> = oneOf<End>(
@@ -66,6 +67,6 @@ export const readGeometry: Reader<Geometry> = variant("kind", {
       route: literal(["straight", "elbow", "curve"]),
       arrows: pair(readArrow),
     },
-    { channels: list(readChannel, 8, 1) },
+    { channels: list(readChannel, 8, 1), labelAt: finite(0, 1) },
   ),
 })
