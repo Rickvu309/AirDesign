@@ -290,11 +290,11 @@ describe("an agent binds a look field by giving it a variable name", () => {
     expect(readIntent({ op: "update", target: ids.card, radius: "{gap.group}" }, names)).toMatchObject({
       refused: "shape",
       field: "radius",
-      expect: { code: "one-of", options: ["{radius.*}"] },
+      expect: { code: "one-of", options: ["{radius.*}", "{part.*}"] },
     })
     expect(readIntent({ op: "update", target: ids.card, gap: "{nothing.here}" }, names)).toMatchObject({
       field: "gap",
-      expect: { code: "one-of", options: ["{space.*}", "{gap.*}", "{inset.*}"] },
+      expect: { code: "one-of", options: ["{space.*}", "{gap.*}", "{inset.*}", "{part.*}"] },
     })
   })
 })

@@ -7,7 +7,7 @@ export const milestone = definePart({
   tier: "simple",
   props: { name: text("Marker"), emphasis },
   variants: emphases,
-  settings: { size: "{sizing.marker.small}", fills: { default: "text", emphasised: "accent1", muted: "text2" } },
+  settings: { size: "{part.milestone.size}", fills: { default: "text", emphasised: "accent1", muted: "text2" } },
   build: ({ name, emphasis }, { size, fills }) => ({
     type: "shape",
     name,

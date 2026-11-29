@@ -1,7 +1,9 @@
 import * as doom from "@airdesign/doom"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { block, formats, startRules, styles, variablesOf } from "./index.js"
+
+import midnight from "../files/styles/midnight.json" with { type: "json" }
 
 const wide = formats.find((format) => format.name === "wide")!.size
 const standard = formats.find((format) => format.name === "standard")!.size
@@ -94,9 +96,9 @@ describe("bound layers follow a switch between any two styles and formats", () =
       "box.w": "layout.region.kpi.w",
       "layout.gap": "space.100",
       "layout.padding.t": "inset.card",
-      "strokes.0.opacity": "opacity.200",
-      "stroke.weight": "stroke.thin",
-      "stroke.sides.t": "stroke.thin",
+      "strokes.0.opacity": "part.rule.faded",
+      "stroke.weight": "part.rule.weight.default",
+      "stroke.sides.t": "part.rule.weight.default",
     })
   })
 
@@ -133,6 +135,62 @@ describe("bound layers follow a switch between any two styles and formats", () =
       expect(doom.propOf(narrow.nodes.get(kpi), "box")?.w).toBe(variablesOf(theme, standard)["layout.region.kpi.w"])
       const back = landed(narrow, [{ node: deckNode(fold), prop: "size", value: wide }])
       expect(lookOf(back, card)).toEqual(wanted(theme, wide))
+    }
+  })
+})
+
+describe("a part setting one style tunes", () => {
+  const tunedByMidnight = async (variables: Readonly<Record<string, string>>) => {
+    vi.resetModules()
+    vi.doMock("../files/styles/midnight.json", () => ({
+      default: { ...midnight, variables: { ...midnight.variables, ...variables } },
+    }))
+    try {
+      return { taste: await import("./index.js"), core: await import("@airdesign/doom") }
+    } finally {
+      vi.doUnmock("../files/styles/midnight.json")
+      vi.resetModules()
+    }
+  }
+
+  it("follows a switch between every pair of styles and leaves no old value", async () => {
+    const { taste, core } = await tunedByMidnight({ "part.rule.weight.default": "{stroke.heavy}" })
+    const ruleOf = (fold: doom.Doom) => {
+      const kpi = [...fold.nodes.values()].find((node) => node.name === "KPI")
+      return core.propOf(kpi, "stroke")
+    }
+    const wanted = (id: string) => {
+      const variables = taste.variablesOf(taste.style(id)!.theme, wide)
+      return id === "midnight" ? variables["stroke.heavy"] : variables["stroke.thin"]
+    }
+    expect([wanted("midnight"), wanted("neutral")]).toEqual([4, 2])
+    for (const from of taste.styles) {
+      const fold = core.doomFromTree({
+        theme: from.theme,
+        size: wide,
+        slides: [{ children: [taste.block("kpi", {}, { theme: from.theme, size: wide })] }],
+      }).doom
+      expect(ruleOf(fold), from.id).toMatchObject({ weight: wanted(from.id), sides: { t: wanted(from.id) } })
+      for (const to of taste.styles.filter((each) => each !== from)) {
+        const by = {
+          author: { kind: "person", id: "quan" },
+          once: `${from.id}-${to.id}`,
+          measure,
+          starts: taste.startRules,
+        }
+        const deck = [...fold.nodes.values()].find((node) => node.type === "deck")!.id
+        const landing = core.land(fold, [{ node: deck, prop: "theme", value: to.theme }], {
+          ...by,
+          variables: taste.variablesOf,
+        } as doom.LandBy)
+        if (core.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+        const { theme, size } = core.deckOf(landing.after)
+        expect(core.staleBindings(landing.after, taste.variablesOf(theme, size)), `${from.id} to ${to.id}`).toEqual([])
+        expect(ruleOf(landing.after), `${from.id} to ${to.id}`).toMatchObject({
+          weight: wanted(to.id),
+          sides: { t: wanted(to.id) },
+        })
+      }
     }
   })
 })

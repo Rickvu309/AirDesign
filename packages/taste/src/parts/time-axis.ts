@@ -7,7 +7,12 @@ export const timeAxis = definePart({
   tier: "simple",
   props: { name: text("Track"), emphasis },
   variants: emphases,
-  settings: { height: "{sizing.marker.small}", weight: "{sizing.rule}", color: "text", faded: "{opacity.200}" },
+  settings: {
+    height: "{part.time-axis.height}",
+    weight: "{part.time-axis.weight}",
+    color: "text",
+    faded: "{part.time-axis.faded}",
+  },
   build: ({ name }, { height, weight, color, faded }, content) => ({
     type: "frame",
     name,

@@ -7,7 +7,7 @@ export const card = definePart({
   tier: "simple",
   props: { name: text("Card"), emphasis },
   variants: emphases,
-  settings: { fill: "background2", outline: "accent1", weight: "{stroke.regular}" },
+  settings: { fill: "background2", outline: "accent1", weight: "{part.card.weight}" },
   build: ({ name, emphasis }, { fill, outline, weight }, content) => ({
     type: "frame",
     name,

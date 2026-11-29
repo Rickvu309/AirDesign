@@ -19,7 +19,7 @@ export const axis = definePart({
   tier: "simple",
   props: { name: text("Axis"), direction: choice(["up", "right"], "right"), emphasis },
   variants: emphases,
-  settings: { arrow: "{sizing.dot}", weight: "{sizing.rule}", color: "text2" },
+  settings: { arrow: "{part.axis.arrow}", weight: "{part.axis.weight}", color: "text2" },
   build: ({ name, direction }, { arrow, weight, color }): TemplateNode => {
     const fills = [{ kind: "solid" as const, color: { var: color } }]
     const head = (letter: string, d: string) => ({

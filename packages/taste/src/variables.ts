@@ -4,7 +4,6 @@ import core from "../files/variables/core.json" with { type: "json" }
 import renamed from "../files/variables/renamed.json" with { type: "json" }
 import standard from "../files/variables/formats/standard.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
-import type { PartTuning } from "./parts/index.js"
 import { style, styleMadeFrom, styleOf } from "./styles.js"
 
 type Size = { readonly w: number; readonly h: number }
@@ -35,10 +34,6 @@ export function variableLayersOf(theme: Theme, size: Size): readonly VariableLay
     variant?.variables ?? {},
     themeVariables(theme),
   ]
-}
-
-export function partTuningOf(theme: Theme): PartTuning {
-  return (styleBehind(theme)?.style ?? fallback).parts
 }
 
 const resolved = new WeakMap<Theme, Map<string, Variables>>()

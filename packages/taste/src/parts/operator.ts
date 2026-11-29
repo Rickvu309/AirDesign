@@ -10,7 +10,7 @@ export const operator = definePart({
   tier: "simple",
   props: { name: text("Operator"), sign: choice(signs, "="), emphasis },
   variants: emphases,
-  settings: { width: "{sizing.operator}", style: "title", color: { var: "text2" } },
+  settings: { width: "{part.operator.width}", style: "title", color: { var: "text2" } },
   build: ({ name, sign, emphasis }, { width, ...look }) => {
     const layer = textLayer({ name, text: sign, emphasis, align: "center" }, { ...look, alignV: "center" })
     return {
