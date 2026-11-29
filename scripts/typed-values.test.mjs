@@ -103,9 +103,10 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
     mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
     writeFileSync(path.join(root, file), text)
   }
+  const step = { type: "shape", name: "Step", props: { box: { x: 0, y: 0, w: "{parameters.stepWidth}", h: 40 } } }
   write(
     "packages/taste/files/kit/sample.json",
-    JSON.stringify({ ...piece({ radius: 4 }), parameters: { stepWidth: 420 } }),
+    JSON.stringify({ ...piece({ radius: 4 }, [step]), parameters: { stepWidth: 420 } }),
   )
   write("packages/agent/src/execute/SKILL.md", "Use `x: 120`.\n")
   write("packages/taste/src/parts/sample.ts", "const weights = [0, 1, 2, 3] as const")
@@ -120,6 +121,7 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
     typedValues(root).map(({ source, value }) => [source, value]),
     [
       ["kit", 4],
+      ["kit", "parameters.stepWidth belongs to no category"],
       ["guide", 120],
       ["definition", 3],
       ["definition", 44],

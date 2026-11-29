@@ -5,7 +5,6 @@ import { filesDir, fs, nodePath } from "./package-files.js"
 const piecesDir = () => nodePath().join(filesDir(), "kit")
 const pieceName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const alias = /^\{([^{}]+)\}$/
-const parameterPrefix = "parameters."
 
 type Size = { readonly w: number; readonly h: number }
 
@@ -17,7 +16,6 @@ export type Piece = {
 
 type PieceFile = Readonly<Record<string, unknown>> & {
   readonly props?: { readonly box?: Size }
-  readonly parameters?: Readonly<Record<string, number>>
 }
 
 function fileOf(name: string): PieceFile | undefined {
@@ -71,16 +69,14 @@ export function resolveProps(props: unknown, named: Named): object {
 }
 
 export function pieceFromFile(name: string, file: PieceFile, variables: Variables): Piece {
-  const { parameters = {}, ...tree } = file
   const named = (key: string, field: readonly string[]) => {
-    const parameter = key.startsWith(parameterPrefix)
-    const problem = parameter ? undefined : bindingProblem(key, field)
+    const problem = bindingProblem(key, field)
     if (problem !== undefined) throw new Error(`kit/${name} ${field.join(".")}: ${problem}`)
-    const value = parameter ? parameters[key.slice(parameterPrefix.length)] : variables[key]
+    const value = variables[key]
     if (value === undefined) throw new Error(`kit/${name} names ${key}, which is not defined`)
     return value
   }
-  return { name, size: sizeOf(file), tree: resolveAliases(tree, [], named) as TreeNode }
+  return { name, size: sizeOf(file), tree: resolveAliases(file, [], named) as TreeNode }
 }
 
 export function piece(name: string, variables: Variables): Piece | undefined {

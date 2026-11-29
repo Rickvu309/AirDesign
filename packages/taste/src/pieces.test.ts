@@ -71,6 +71,22 @@ describe("kit pieces", () => {
     )
   })
 
+  it("refuses a number kept in the piece's own parameters, since every number lives in a variable", () => {
+    const mark = { type: "shape", name: "Mark", props: { box: { w: "{parameters.markWidth}" } } }
+    const tree = { parameters: { markWidth: 96 }, props: { box: { w: 0, h: 0 } }, children: [mark] }
+    expect(() => pieceFromFile("cover", tree, neutral)).toThrow(
+      "kit/cover box.w: parameters.markWidth belongs to no category",
+    )
+  })
+
+  it("binds the cover's accent mark to its sizing names, so a style switch can resize it", () => {
+    const mark = piece("cover", neutral)!.tree.children![0]!.props as Partial<doom.Props>
+    expect(mark).toMatchObject({
+      box: { w: neutral["sizing.accent.w"], h: neutral["sizing.accent.h"] },
+      bound: { "box.w": "sizing.accent.w", "box.h": "sizing.accent.h" },
+    })
+  })
+
   it("refuses a piece that names a variable the deck does not have", () => {
     const tree = { props: { box: { w: 0, h: 0 }, layout: { gap: "{space.100}" } } }
     expect(() => pieceFromFile("title-block", tree, {})).toThrow(

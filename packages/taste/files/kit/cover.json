@@ -1,8 +1,4 @@
 {
-  "parameters": {
-    "markWidth": 96,
-    "markHeight": 8
-  },
   "type": "frame",
   "name": "Cover",
   "props": {
@@ -42,8 +38,8 @@
         "box": {
           "x": 0,
           "y": 0,
-          "w": "{parameters.markWidth}",
-          "h": "{parameters.markHeight}",
+          "w": "{sizing.accent.w}",
+          "h": "{sizing.accent.h}",
           "rotation": 0,
           "flipH": false,
           "flipV": false
