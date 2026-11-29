@@ -99,9 +99,11 @@ export { holdsLineEnd } from "./line-end-holder.js"
 export { parseTheme, textFont } from "./theme.js"
 export {
   type VariableLayer,
+  type Misbinding,
   type Variables,
   categoryOf,
   colorVariable,
+  misbinding,
   numberVariable,
   oldVariableNames,
   resolveVariables,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { testTheme } from "./testing/theme.js"
-import { categoryOf, resolveVariables, themeVariables, variableCategories } from "./variables.js"
+import { categoryOf, misbinding, resolveVariables, themeVariables, variableCategories } from "./variables.js"
 
 describe("variables", () => {
   it("resolves a name through the names it points at", () => {
@@ -74,6 +74,23 @@ describe("variables", () => {
     const groups = variableCategories.flatMap((category) => category.groups)
     expect(new Set(groups).size).toBe(groups.length)
     expect(categoryOf("layout.margin.side")?.name).toBe("layout")
+  })
+
+  it("lets a name set only the fields its category is scoped to", () => {
+    expect(misbinding("radius.card", ["radius"])).toBeUndefined()
+    expect(misbinding("gap.group", ["layout", "gap"])).toBeUndefined()
+    expect(misbinding("inset.card", ["text", "padding", "b"])).toBeUndefined()
+    expect(misbinding("stroke.thin", ["stroke", "sides", "t"])).toBeUndefined()
+    expect(misbinding("sizing.dot", ["box", "h"])).toBeUndefined()
+    expect(misbinding("accent1", ["fills", "color"])).toBeUndefined()
+    expect(misbinding("radius.card", ["layout", "gap"])).toEqual({ scopes: ["radius"], scope: "gap" })
+    expect(misbinding("opacity.200", ["stroke", "weight"])).toEqual({ scopes: ["opacity"], scope: "strokeWidth" })
+    expect(misbinding("space.100", ["name"])).toEqual({ scopes: ["gap", "padding", "position"], scope: undefined })
+    expect(misbinding("motion.fast", ["layout", "gap"])).toEqual({ scopes: [], scope: "gap" })
+  })
+
+  it("gives every category at least one scope", () => {
+    expect(variableCategories.filter((category) => category.scopes.length === 0)).toEqual([])
   })
 })
 

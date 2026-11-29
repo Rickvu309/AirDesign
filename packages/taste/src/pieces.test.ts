@@ -4,6 +4,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { guides, piece, pieces, problemRules, style, styles, variablesOf } from "./index.js"
+import { pieceFromFile } from "./pieces.js"
 import { testTheme } from "@airdesign/doom/testing"
 
 type Text = { readonly chars: string; readonly spans: readonly { readonly end: number }[] }
@@ -55,7 +56,7 @@ describe("kit pieces", () => {
       ).not.toThrow()
   })
 
-  it("holds names that every style resolves when the piece is copied", () => {
+  it("holds names that every style resolves, each set only in its scope, when the piece is copied", () => {
     for (const { theme } of styles)
       for (const { name } of pieces()) {
         const tree = JSON.stringify(piece(name, variablesOf(theme, wide))!.tree)
@@ -66,6 +67,16 @@ describe("kit pieces", () => {
       strokes: [{ opacity: 0.2 }],
       stroke: { weight: 2, sides: { t: 2 } },
     })
+  })
+
+  it("refuses a name set outside its scope, naming the piece, field and name", () => {
+    const kpi = JSON.parse(readFileSync(`${piecesDir}/kpi.json`, "utf8")) as {
+      props: { box: { w: number; h: number }; layout: object }
+    }
+    const misused = { ...kpi, props: { ...kpi.props, layout: { ...kpi.props.layout, gap: "{radius.card}" } } }
+    expect(() => pieceFromFile("kpi", misused, neutral)).toThrow(
+      "kit/kpi layout.gap: radius.card may set radius, not gap",
+    )
   })
 
   it("refuses a piece that names a variable the deck does not have", () => {

@@ -47,6 +47,29 @@ it("finds a typed gap, stroke and hex colour in a kit piece and passes names", (
   )
 })
 
+it("finds a name set outside its scope in a kit piece and passes names in scope", (what) => {
+  const child = {
+    type: "shape",
+    name: "Label",
+    props: { text: { padding: { t: "{inset.card}", b: "{stroke.thin}" } } },
+  }
+  const found = kitValues(
+    piece(
+      { layout: { mode: "column", gap: "{radius.card}", padding: { t: "{space.350}" } }, radius: "{radius.card}" },
+      [child],
+    ),
+    "kpi.json",
+  )
+  same(
+    what,
+    found.map(({ field, value }) => [field, value]),
+    [
+      ["layout.gap", "radius.card may set radius, not gap"],
+      ["text.padding.b", "stroke.thin may set strokeWidth, not padding"],
+    ],
+  )
+})
+
 it("finds a fixed child's typed size and an absolute child's position, but not the piece's own box", (what) => {
   const child = {
     type: "shape",

@@ -15,30 +15,53 @@ type Kind =
   | "fraction"
   | "numbers"
 
+export type VariableScope =
+  | "fill"
+  | "stroke"
+  | "text"
+  | "effect"
+  | "fontFamily"
+  | "fontSize"
+  | "fontWeight"
+  | "lineHeight"
+  | "letterSpacing"
+  | "textStyle"
+  | "gap"
+  | "padding"
+  | "position"
+  | "width"
+  | "height"
+  | "radius"
+  | "strokeWidth"
+  | "dash"
+  | "opacity"
+  | "chart"
+
 export type VariableCategory = {
   readonly name: string
   readonly groups: readonly string[]
   readonly kinds: readonly Kind[]
+  readonly scopes: readonly VariableScope[]
 }
 
 export const variableCategories: readonly VariableCategory[] = [
-  { name: "color", groups: ["color"], kinds: ["color"] },
-  { name: "fontFamily", groups: ["font"], kinds: ["fontFamily"] },
-  { name: "fontSize", groups: ["size"], kinds: ["number"] },
-  { name: "fontWeight", groups: ["weight"], kinds: ["fontWeight"] },
-  { name: "lineHeight", groups: ["leading"], kinds: ["number"] },
-  { name: "letterSpacing", groups: ["tracking"], kinds: ["number"] },
-  { name: "textStyle", groups: ["text"], kinds: ["textStyle"] },
-  { name: "spacing", groups: ["space", "gap", "inset"], kinds: ["number"] },
-  { name: "sizing", groups: ["sizing"], kinds: ["number"] },
-  { name: "layout", groups: ["layout"], kinds: ["number"] },
-  { name: "radius", groups: ["radius"], kinds: ["number"] },
-  { name: "strokeWidth", groups: ["stroke"], kinds: ["number"] },
-  { name: "strokeStyle", groups: ["line"], kinds: ["strokeStyle"] },
-  { name: "shadow", groups: ["shadow"], kinds: ["shadow"] },
-  { name: "opacity", groups: ["opacity"], kinds: ["fraction"] },
-  { name: "chart", groups: ["chart"], kinds: ["number", "numbers"] },
-  { name: "blur", groups: ["blur"], kinds: ["number"] },
+  { name: "color", groups: ["color"], kinds: ["color"], scopes: ["fill", "stroke", "text", "effect"] },
+  { name: "fontFamily", groups: ["font"], kinds: ["fontFamily"], scopes: ["fontFamily"] },
+  { name: "fontSize", groups: ["size"], kinds: ["number"], scopes: ["fontSize"] },
+  { name: "fontWeight", groups: ["weight"], kinds: ["fontWeight"], scopes: ["fontWeight"] },
+  { name: "lineHeight", groups: ["leading"], kinds: ["number"], scopes: ["lineHeight"] },
+  { name: "letterSpacing", groups: ["tracking"], kinds: ["number"], scopes: ["letterSpacing"] },
+  { name: "textStyle", groups: ["text"], kinds: ["textStyle"], scopes: ["textStyle"] },
+  { name: "spacing", groups: ["space", "gap", "inset"], kinds: ["number"], scopes: ["gap", "padding", "position"] },
+  { name: "sizing", groups: ["sizing"], kinds: ["number"], scopes: ["width", "height"] },
+  { name: "layout", groups: ["layout"], kinds: ["number"], scopes: ["position", "width", "height"] },
+  { name: "radius", groups: ["radius"], kinds: ["number"], scopes: ["radius"] },
+  { name: "strokeWidth", groups: ["stroke"], kinds: ["number"], scopes: ["strokeWidth"] },
+  { name: "strokeStyle", groups: ["line"], kinds: ["strokeStyle"], scopes: ["dash"] },
+  { name: "shadow", groups: ["shadow"], kinds: ["shadow"], scopes: ["effect"] },
+  { name: "opacity", groups: ["opacity"], kinds: ["fraction"], scopes: ["opacity"] },
+  { name: "chart", groups: ["chart"], kinds: ["number", "numbers"], scopes: ["chart"] },
+  { name: "blur", groups: ["blur"], kinds: ["number"], scopes: ["effect"] },
 ]
 
 export type VariableValue = string | number | readonly number[] | Readonly<Record<string, unknown>> | readonly unknown[]
@@ -77,6 +100,40 @@ export const oldVariableNames: Readonly<Record<string, string>> = Object.fromEnt
 export function categoryOf(name: string): VariableCategory | undefined {
   const group = name.split(".")[0]
   return variableCategories.find((category) => category.groups.some((each) => each === group))
+}
+
+type FieldScopes = { readonly [key: string]: VariableScope | FieldScopes }
+
+const fieldScopes: FieldScopes = {
+  layout: { gap: "gap", padding: "padding" },
+  text: { padding: "padding", paras: { spaceAfter: "gap" }, spans: { color: "text", size: "fontSize" } },
+  box: { x: "position", y: "position", w: "width", h: "height" },
+  radius: "radius",
+  opacity: "opacity",
+  fills: { opacity: "opacity", color: "fill" },
+  strokes: { opacity: "opacity", color: "stroke" },
+  stroke: { weight: "strokeWidth", sides: "strokeWidth", dash: "dash" },
+}
+
+function scopeOfField(
+  field: readonly string[],
+  scopes: FieldScopes | VariableScope = fieldScopes,
+): VariableScope | undefined {
+  if (typeof scopes === "string") return scopes
+  const [first, ...rest] = field
+  const inner = first !== undefined && Object.hasOwn(scopes, first) ? scopes[first] : undefined
+  return inner === undefined ? undefined : scopeOfField(rest, inner)
+}
+
+export type Misbinding = {
+  readonly scopes: readonly VariableScope[]
+  readonly scope: VariableScope | undefined
+}
+
+export function misbinding(name: string, field: readonly string[]): Misbinding | undefined {
+  const scopes = categoryOf(oldVariableNames[name] ?? name)?.scopes ?? []
+  const scope = scopeOfField(field)
+  return scope !== undefined && scopes.includes(scope) ? undefined : { scopes, scope }
 }
 
 const aliasOf = (value: unknown) =>
