@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blocks, pieces, problemRules, styles } from "@airdesign/taste"
+import { blocks, formats, pieces, problemRules, styles } from "@airdesign/taste"
 import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 
@@ -7,7 +7,9 @@ import { callTool, type DeckHost, type Session } from "./index.js"
 import { worded } from "./problem-words.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const start = () => doom.doomFromTree({ theme: testTheme, slides: [{ name: "Title", children: [] }] }).doom
+const [wide, standard] = formats.map(({ size }) => size) as [doom.Props["size"], doom.Props["size"]]
+const start = (size: doom.Props["size"]) => () =>
+  doom.doomFromTree({ theme: testTheme, size, slides: [{ name: "Title", children: [] }] }).doom
 const estimate = doom.measureWith({})
 
 type Look = { readonly label: string; readonly style: string; readonly variant?: string }
@@ -27,8 +29,8 @@ const sizedLooks: readonly Look[] = styles.flatMap((style) => [
 const lookOf = (look: Look) =>
   `variables(${JSON.stringify(look.variant === undefined ? { style: look.style } : { style: look.style, variant: look.variant })})`
 
-async function drawn(look: Look, draw: (slide: string) => string) {
-  const decks = memoryDecks(start)
+async function drawn(look: Look, draw: (slide: string) => string, size = wide) {
+  const decks = memoryDecks(start(size))
   const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
   let minted = 0
   let calls = 0
@@ -83,6 +85,14 @@ describe("every kit piece and block draws clean in every style and variant", () 
     for (const { name, draw } of drawings)
       it(`${name} in ${look.label}`, async () => {
         expect((await drawn(look, draw)).problems).toEqual([])
+      })
+})
+
+describe("every kit piece draws clean on a 4:3 slide in every style and variant", () => {
+  for (const look of looks)
+    for (const { name, draw } of drawings.filter(({ name }) => name.startsWith("kit/")))
+      it(`${name} in ${look.label}`, async () => {
+        expect((await drawn(look, draw, standard)).problems).toEqual([])
       })
 })
 

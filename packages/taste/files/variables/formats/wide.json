@@ -11,6 +11,8 @@
   "layout.region.statement.w": 1440,
   "layout.region.matrix.w": 760,
   "layout.region.kpi.w": 480,
+  "layout.region.callout.w": 720,
+  "layout.region.tracker.w": 480,
   "layout.region.body.h": 680,
   "layout.region.source.y": 990,
   "layout.grid.columns": 12,

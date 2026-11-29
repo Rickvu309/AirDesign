@@ -5,7 +5,7 @@
     "box": {
       "x": 0,
       "y": 0,
-      "w": 1680,
+      "w": "{layout.region.body.w}",
       "h": 105,
       "rotation": 0,
       "flipH": false,
@@ -40,7 +40,7 @@
           "h": "hug"
         },
         "text": {
-          "chars": "Two new markets lifted revenue 18% in FY26",
+          "chars": "New markets lifted FY26 revenue 18%",
           "spans": [],
           "paras": [{}],
           "style": "title",
