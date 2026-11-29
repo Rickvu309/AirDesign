@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest"
+import { testTheme } from "./testing/theme.js"
+import { categoryOf, resolveVariables, themeVariables, variableCategories } from "./variables.js"
+
+describe("variables", () => {
+  it("resolves a name through the names it points at", () => {
+    const { variables, problems } = resolveVariables([{ "space.300": 24, "gap.group": "{space.300}" }])
+    expect(problems).toEqual([])
+    expect(variables["gap.group"]).toBe(24)
+  })
+
+  it("lets a later layer change a value without adding a name", () => {
+    const { variables } = resolveVariables([
+      { "space.300": 24, "space.200": 16, "gap.group": "{space.300}" },
+      { "gap.group": "{space.200}" },
+    ])
+    expect(variables["gap.group"]).toBe(16)
+  })
+
+  it("keeps every old theme name pointing at its new name", () => {
+    const { variables, problems } = resolveVariables([themeVariables(testTheme)])
+    expect(problems).toEqual([])
+    expect(variables.accent1).toBe(testTheme.colors.accent1)
+    expect(variables.accent1).toBe(variables["color.palette.accent1"])
+    expect(variables.body).toEqual(variables["text.body"])
+    expect(variables.soft).toEqual(testTheme.effectStyles.soft)
+    expect(
+      resolveVariables([themeVariables(testTheme), { "color.emphasis": "{accent1}" }]).variables["color.emphasis"],
+    ).toBe(testTheme.colors.accent1)
+  })
+
+  it("builds each text style from the theme's font, size, weight, leading and tracking in em", () => {
+    const { variables } = resolveVariables([themeVariables(testTheme)])
+    const body = testTheme.textStyles.body
+    expect(variables["text.body"]).toEqual({
+      fontFamily: testTheme.fonts[body.font],
+      fontSize: body.size,
+      fontWeight: body.weight,
+      lineHeight: body.lineHeight,
+      letterSpacing: Math.round((body.tracking / body.size) * 10_000) / 10_000,
+    })
+  })
+
+  it("refuses a name that points back at itself and still resolves the rest", () => {
+    const { variables, problems } = resolveVariables([
+      { "space.100": "{space.200}", "space.200": "{space.100}", "space.300": 24 },
+    ])
+    expect(problems).toEqual([
+      "space.100: refers to itself: space.100 -> space.200 -> space.100",
+      "space.200: refers to itself: space.200 -> space.100 -> space.200",
+    ])
+    expect(variables["space.300"]).toBe(24)
+  })
+
+  it("refuses a value of the wrong kind, a missing name and a name in no category", () => {
+    const { problems } = resolveVariables([
+      {
+        "radius.card": "large",
+        "opacity.100": 1.5,
+        "gap.group": "{space.300}",
+        "motion.fast": 200,
+        "color.rule": "text+85",
+      },
+    ])
+    expect(problems).toEqual([
+      "radius.card: radius.card is not a number",
+      "opacity.100: opacity.100 is not a fraction",
+      "gap.group: refers to space.300, which is not defined",
+      "motion.fast: motion.fast belongs to no category",
+    ])
+  })
+
+  it("gives every group to exactly one category", () => {
+    const groups = variableCategories.flatMap((category) => category.groups)
+    expect(new Set(groups).size).toBe(groups.length)
+    expect(variableCategories).toHaveLength(16)
+    expect(categoryOf("layout.margin.side")?.name).toBe("layout")
+  })
+})

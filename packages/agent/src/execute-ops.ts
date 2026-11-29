@@ -1,6 +1,6 @@
 import { readForAgent } from "./agent-read.js"
 import * as doom from "@airdesign/doom"
-import { placementRules, startRules } from "@airdesign/taste"
+import { placementRules, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { imagesPerCall } from "./budget.js"
@@ -303,7 +303,8 @@ async function variables(plan: Plan, op: number, fields: Readonly<Record<string,
   if ("refusal" in chosen) stop(plan, op, "variables", chosen.refusal)
   if (Object.keys(fields).length > 0)
     await compile(plan, op, "variables", { ...look, ...(chosen.theme === undefined ? {} : { theme: chosen.theme }) })
-  return themeValues(doom.deckOf(plan.view).theme)
+  const { theme, size } = doom.deckOf(plan.view)
+  return { ...themeValues(theme), ...variablesOf(theme, size) }
 }
 
 function viewed(plan: Plan): Opened {

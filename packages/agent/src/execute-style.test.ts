@@ -111,3 +111,22 @@ it("refuses a variant sent without its style", async () => {
   expect(changed.fields).toMatchObject({ ok: false, refusal: "field", field: "style", fault: "missing" })
   expect((await by.execute("get()", deck)).fields).toMatchObject({ rev })
 })
+
+it("answers every variable by name, and the old theme names beside them", async () => {
+  const by = agent()
+  const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+  const read = await by.execute(
+    'const v = variables({}); [v["radius.card"], v["gap.group"], v["layout.margin.side"], v["color.rule"], v.accent1, v["text.body"].fontSize, v.sizes.body]',
+    deck,
+  )
+  const consulting = styles.find((style) => style.id === "consulting")!.theme
+  expect(read.fields.result).toEqual([
+    4,
+    24,
+    120,
+    "text+85",
+    consulting.colors.accent1,
+    consulting.textStyles.body.size,
+    consulting.textStyles.body.size,
+  ])
+})

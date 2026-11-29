@@ -1,4 +1,4 @@
-import { isRefusal, parseTheme, sameValue, type Theme } from "@airdesign/doom"
+import { isRefusal, parseTheme, sameValue, type Theme, type VariableLayer } from "@airdesign/doom"
 
 import { filesDir, fs, nodePath } from "./package-files.js"
 
@@ -11,20 +11,23 @@ import technical from "../files/styles/technical.json" with { type: "json" }
 type ThemePatch = {
   readonly colors?: Readonly<Record<string, string>>
   readonly textStyles?: Readonly<Record<string, object>>
+  readonly variables?: VariableLayer
 }
 
-export type StyleVariant = { readonly name: string; readonly theme: Theme }
+export type StyleVariant = { readonly name: string; readonly theme: Theme; readonly variables: VariableLayer }
 export type Style = {
   readonly id: string
   readonly name: string
   readonly theme: Theme
+  readonly variables: VariableLayer
   readonly variants: readonly StyleVariant[]
 }
 
 type StyleFile = {
   readonly id: string
   readonly name: string
-  readonly powerPoint: { readonly map: string; readonly followedLink: string }
+  readonly powerPoint: { readonly map: string }
+  readonly variables: VariableLayer
   readonly colors: unknown
   readonly fonts: unknown
   readonly textStyles: unknown
@@ -38,9 +41,13 @@ function parsed(raw: unknown, where: string): Theme {
   return theme
 }
 
-function patched(theme: Theme, { colors, textStyles = {}, ...rest }: ThemePatch, where: string): Theme {
+function patched(
+  theme: Theme,
+  { colors, textStyles = {}, variables: _variables, ...rest }: ThemePatch,
+  where: string,
+): Theme {
   if (Object.keys(rest).length > 0)
-    throw new Error(`Invalid style ${where}: a variant holds only colors and textStyles`)
+    throw new Error(`Invalid style ${where}: a variant holds only colors, textStyles and variables`)
   const base: Readonly<Record<string, object>> = theme.textStyles
   const changed = Object.entries(textStyles).map(([name, value]) => [name, { ...base[name], ...value }])
   return parsed(
@@ -53,15 +60,17 @@ function patched(theme: Theme, { colors, textStyles = {}, ...rest }: ThemePatch,
   )
 }
 
-function readStyle({ id, name, powerPoint: _powerPoint, variants, ...values }: StyleFile): Style {
+function readStyle({ id, name, powerPoint: _powerPoint, variables, variants, ...values }: StyleFile): Style {
   const theme = parsed(values, `${id}.json`)
   return {
     id,
     name,
     theme,
+    variables,
     variants: Object.entries(variants).map(([variant, patch]) => ({
       name: variant,
       theme: patched(theme, patch, `${id}.json variant ${variant}`),
+      variables: patch.variables ?? {},
     })),
   }
 }

@@ -120,6 +120,11 @@
       }
     ]
   },
+  "variables": {
+    "color.palette.followedLink": "#7a5af8",
+    "radius.card": "{radius.large}",
+    "font.mono": "JetBrains Mono"
+  },
   "variants": {
     "calm": {
       "colors": {
@@ -143,7 +148,6 @@
     }
   },
   "powerPoint": {
-    "map": "light",
-    "followedLink": "#7a5af8"
+    "map": "light"
   }
 }

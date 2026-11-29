@@ -35,6 +35,7 @@ describe("the taste entry", () => {
   it("lists with a plural, reads with a singular and looks back with Of, and nothing else", async () => {
     const taste = await import("./index.js")
     expect(Object.keys(taste).sort()).toEqual([
+      "formats",
       "guide",
       "guides",
       "newDeckTheme",
@@ -47,6 +48,8 @@ describe("the taste entry", () => {
       "styleOf",
       "styleText",
       "styles",
+      "variableLayersOf",
+      "variablesOf",
     ])
     const named: readonly [Guide | undefined, Piece | undefined, Style | undefined, StyleText | undefined] = [
       taste.guide("slides"),
