@@ -32,8 +32,24 @@ function swatchOf(mark: Mark, name: string, look: Look): readonly TemplateNode[]
         },
       },
     ]
+  const outlined: readonly TemplateNode[] =
+    mark === "path"
+      ? [
+          {
+            type: "shape",
+            name: `${name} part`,
+            props: {
+              ...sized,
+              fills: [{ kind: "solid", color: { var: "background2" } }],
+              strokes: [{ kind: "solid", color: { var: "accent1" } }],
+              stroke: { weight: look.path, align: "inside", dash: "solid" },
+            },
+          },
+        ]
+      : []
   return [
     { type: "frame", name, props: sized },
+    ...outlined,
     {
       type: "shape",
       name: `${name} line`,
@@ -58,7 +74,16 @@ export const legend = definePart({
   tier: "simple",
   props: {
     name: text("Key"),
-    entries: items(["mark", "words"], [{ mark: "line", words: "Call or data flow" }], { min: 1, max: 6 }),
+    entries: items(
+      ["mark", "words"],
+      [
+        { mark: "part", words: "Part" },
+        { mark: "line", words: "Call" },
+        { mark: "path", words: "Path" },
+        { mark: "group", words: "Group" },
+      ],
+      { min: 1, max: 6 },
+    ),
     emphasis,
   },
   variants: emphases,
