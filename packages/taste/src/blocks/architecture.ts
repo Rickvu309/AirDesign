@@ -1,9 +1,22 @@
+import {
+  type NodeId,
+  type Theme,
+  type TreeNode,
+  type Variables,
+  doomFromTree,
+  layoutProblems,
+  measureWith,
+  propOf,
+  resolveSlide,
+} from "@airdesign/doom"
+
 import { BlockPropertyError, type Item, blockRules, items, names } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
+import { problemRules } from "../problem-rules.js"
 import { defineBlock } from "./definition.js"
 
-const rules = blockRules({ layers: 4, across: 3, elements: 12, links: 12, path: 6, words: 2 })
+const rules = blockRules({ layers: 3, across: 3, elements: 12, links: 12, path: 6, words: 2 })
 
 type Element = Item<"name" | "layer" | "type" | "technology" | "does">
 type Link = Item<"from" | "to" | "says" | "over">
@@ -34,8 +47,15 @@ function layersOf(elements: readonly Element[]): readonly string[] {
 }
 
 function checkLinks(links: readonly Link[], rankOf: ReadonlyMap<string, number>): void {
-  const repeated = twice(links.map(({ from, to }) => `${from} to ${to}`))
+  const joined = links.map(({ from, to }) => `${from} to ${to}`)
+  const repeated = twice(joined)
   if (repeated !== undefined) refuse("links", `${repeated} is linked twice: say both in one label`)
+  const both = links.find(({ from, to }) => joined.includes(`${to} to ${from}`))
+  if (both !== undefined)
+    refuse(
+      "links",
+      `${both.from} and ${both.to} link both ways: keep the link from the part that calls, and say the reply in its label, such as "Charges cards, gets receipts"`,
+    )
   for (const { from, to, says, over } of links) {
     const ranks = [rankOf.get(from), rankOf.get(to)]
     const unknown = [from, to].find((_, at) => ranks[at] === undefined)
@@ -57,9 +77,36 @@ function pathLinks(path: readonly string[], links: readonly Link[]): ReadonlySet
   return new Set(steps)
 }
 
+const estimate = measureWith({})
+
+function fitSystem(tree: TreeNode, theme: Theme, variables: Variables): void {
+  const props = typeof tree.props === "object" ? tree.props : {}
+  const room = Number(variables["layout.region.body.h"])
+  const placed: TreeNode = {
+    ...tree,
+    props: { ...props, ...(props.box === undefined ? {} : { box: { ...props.box, x: 0, y: 0 } }) },
+  }
+  const grown = doomFromTree({ theme, size: { w: props.box?.w ?? 0, h: room }, slides: [{ children: [placed] }] })
+  const [drawn] = resolveSlide(grown.doom, grown.slides[0]!, estimate)
+  const nameOf = (id: NodeId | undefined) => (id === undefined ? undefined : propOf(grown.doom.nodes.get(id), "name"))
+  const isLink = (id: NodeId | undefined) => propOf(grown.doom.nodes.get(id as NodeId), "geometry")?.kind === "line"
+  const clash = layoutProblems(grown.doom, grown.slides, estimate, problemRules).find(
+    (problem) => isLink(problem.node) || ("with" in problem && isLink(problem.with)),
+  )
+  if (clash !== undefined)
+    refuse(
+      "links",
+      `the labels of ${[clash.node, "with" in clash ? clash.with : undefined].map(nameOf).filter(Boolean).join(" and ")} collide: let fewer links leave or reach one part, or split the system over two slides`,
+    )
+  if (drawn !== undefined && drawn.box.h > room)
+    refuse(
+      "elements",
+      `the system needs ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(room))} px: shorten the jobs, or split the system over two slides`,
+    )
+}
+
 function keyOf(kit: Kit, path: boolean): Child {
   const entries = [
-    { mark: "part", words: "Part: name, [type: technology], job" },
     { mark: "line", words: "Call or data flow: what [how]" },
     ...(path ? [{ mark: "path", words: "Path the title follows" }] : []),
     { mark: "group", words: "Layer" },
@@ -116,6 +163,7 @@ export const architecture = defineBlock({
     path: names(["Mobile app", "Orders API", "Ledger"], rules.path),
   },
   variants: [],
+  fit: fitSystem,
   build: ({ elements, links, path }, kit) => {
     const layers = layersOf(elements)
     const rankOf = new Map(elements.map(({ name, layer }) => [name, layers.indexOf(layer.trim())]))
@@ -180,7 +228,7 @@ export const architecture = defineBlock({
               mode: "graph",
               direction: "down",
               arrange: "ranks",
-              rankGap: "{space.400}",
+              rankGap: "{space.350}",
               gap: "{gap.group}",
               padding: flat,
             },

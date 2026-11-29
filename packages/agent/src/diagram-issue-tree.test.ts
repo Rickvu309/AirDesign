@@ -199,12 +199,11 @@ describe("the issue tree block", () => {
 })
 
 describe("the diagram guides", () => {
-  it("send agents to the issue tree and process flow blocks, and keep the architecture recipe", () => {
+  it("send agents to the issue tree, process flow and architecture blocks, and keep no diagram recipe", () => {
     const names = guides().map((skill) => skill.name)
     const kit = guide("kit")?.markdown ?? ""
-    expect(names).toContain("diagrams/architecture")
-    expect(kit).toContain("`diagrams/architecture`")
-    for (const name of ["process-flow", "issue-tree"]) {
+    expect(names.filter((name) => name.startsWith("diagrams/"))).toEqual([])
+    for (const name of ["process-flow", "issue-tree", "architecture"]) {
       expect(names).not.toContain(`diagrams/${name}`)
       expect(kit).toContain(`\`${name}\``)
     }
