@@ -305,7 +305,8 @@ async function variables(plan: Plan, op: number, fields: Readonly<Record<string,
   if (Object.keys(fields).length > 0)
     await compile(plan, op, "variables", { ...look, ...(chosen.theme === undefined ? {} : { theme: chosen.theme }) })
   const { theme, size } = doom.deckOf(plan.view)
-  return { ...themeValues(theme), ...variablesOf(theme, size) }
+  const named = Object.entries(variablesOf(theme, size)).filter(([name]) => !(name in doom.oldVariableNames))
+  return { ...themeValues(theme), ...Object.fromEntries(named) }
 }
 
 function viewed(plan: Plan): Opened {
