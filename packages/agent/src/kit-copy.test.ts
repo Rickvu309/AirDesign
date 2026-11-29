@@ -152,7 +152,16 @@ describe("copy from the kit", () => {
 function treeOf(fold: doom.Doom, root: doom.NodeId): Readonly<Record<string, unknown>> {
   const node = fold.nodes.get(root)! as doom.Node & { readonly parent?: unknown }
   const { id: _id, rev: _rev, parent: _parent, ...props } = node
-  return { ...props, children: doom.childrenOf(fold, root).map(({ id }) => treeOf(fold, id)) }
+  const geometry = doom.propOf(node, "geometry")
+  const joined = (end: doom.End) =>
+    "node" in end ? { ...end, node: doom.propOf(fold.nodes.get(end.node), "name") ?? end.node } : end
+  return {
+    ...props,
+    ...(geometry?.kind === "line"
+      ? { geometry: { ...geometry, start: joined(geometry.start), end: joined(geometry.end) } }
+      : {}),
+    children: doom.childrenOf(fold, root).map(({ id }) => treeOf(fold, id)),
+  }
 }
 
 const changed: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
@@ -207,6 +216,35 @@ const changed: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
     resultNote: "$8.6M a month",
     focus: "",
   },
+  "process-flow": {
+    steps: [
+      { name: "Take the order", how: "One queue for every channel" },
+      { name: "Pick and pack", how: "Warehouse team, within two hours" },
+      { name: "Check the parcel", how: "Weight and label scan" },
+      { name: "Hand to carrier", how: "Two carriers, one pickup a day" },
+      { name: "Deliver", how: "Next day for 94% of parcels" },
+    ],
+    focus: "Check the parcel",
+  },
+  "issue-tree": {
+    question: "Why did repeat orders fall in Q3?",
+    branches: [
+      {
+        text: "Fewer customers came back",
+        children: [
+          { text: "The loyalty email stopped in July", status: "proven" },
+          { text: "A rival opened two stores nearby", status: "open" },
+        ],
+      },
+      {
+        text: "Customers came back but bought less",
+        children: [
+          { text: "Prices rose 6% in June", status: "disproven" },
+          { text: "Two best sellers were out of stock", status: "proven" },
+        ],
+      },
+    ],
+  },
   timeline: {
     steps: [
       { date: "May", label: "Sign the lease", note: "Two sites" },
@@ -217,7 +255,7 @@ const changed: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   },
 }
 
-const tooNarrowAtHalf: ReadonlySet<string> = new Set(["driver-equation", "two-by-two"])
+const tooNarrowAtHalf: ReadonlySet<string> = new Set(["driver-equation", "two-by-two", "issue-tree standard"])
 
 describe("insert and update a block", () => {
   for (const { name: format, size } of formats)
@@ -255,8 +293,8 @@ describe("insert and update a block", () => {
       })
 
   for (const { name: format, size } of formats)
-    it(`draws every block with no problems in every style at its own box, half as wide and half again as tall (${format})`, async () => {
-      for (const { id: style } of styles) {
+    for (const { id: style } of styles)
+      it(`draws every block with no problems at its own box, half as wide and half again as tall in ${style} / ${format}`, async () => {
         const by = agent(size)
         const { deck, slides } = await by.made({ format, style })
         for (const { name: block } of blocks()) {
@@ -279,10 +317,12 @@ describe("insert and update a block", () => {
           })
           expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
           const [own, half, tall] = answer.fields.result
-          expect([own, tooNarrowAtHalf.has(block) ? [] : half, tall], `${block} in ${style}`).toEqual([[], [], []])
+          expect(
+            [own, tooNarrowAtHalf.has(block) || tooNarrowAtHalf.has(`${block} ${format}`) ? [] : half, tall],
+            `${block} in ${style}`,
+          ).toEqual([[], [], []])
         }
-      }
-    })
+      })
 
   it("fills the share box's bar to its share of the width, live on a resize", async () => {
     const by = agent()

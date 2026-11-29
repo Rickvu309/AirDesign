@@ -20,6 +20,7 @@ export type TextLook = {
   readonly bold?: boolean
   readonly para?: { readonly list: NonNullable<Para["list"]>; readonly spaceAfter: `{${string}}` }
   readonly alignV?: Text["alignV"]
+  readonly inset?: `{${string}}`
 }
 
 const colors = { default: undefined, emphasised: { var: "accent1" }, muted: { var: "text2" } } as const
@@ -58,6 +59,9 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
         ...(look.alignV === undefined ? {} : { alignV: look.alignV }),
         ...(hug ? { resize: "widthAndHeight" } : {}),
         ...(placed === undefined ? {} : { wrap: "words", padding: placed.padding }),
+        ...(look.inset === undefined
+          ? {}
+          : { padding: { t: look.inset, r: look.inset, b: look.inset, l: look.inset } }),
       },
     },
   }

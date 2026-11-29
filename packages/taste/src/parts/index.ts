@@ -1,7 +1,9 @@
 import { type Child, checkLayout, markPart, type TemplateNode } from "../block-tree.js"
+import { arrow } from "./arrow.js"
 import { axis } from "./axis.js"
 import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
+import { branch } from "./branch.js"
 import { caption } from "./caption.js"
 import { card } from "./card.js"
 import type { Group, Kit } from "./definition.js"
@@ -10,6 +12,8 @@ import { kicker } from "./kicker.js"
 import { label } from "./label.js"
 import { listItem } from "./list-item.js"
 import { milestone } from "./milestone.js"
+import { node } from "./node.js"
+import { note } from "./note.js"
 import { operator } from "./operator.js"
 import { progressBar } from "./progress-bar.js"
 import { referenceLine } from "./reference-line.js"
@@ -26,9 +30,11 @@ type Part = {
 }
 
 export const parts: readonly Part[] = [
+  arrow,
   axis,
   bar,
   bigNumber,
+  branch,
   caption,
   card,
   header,
@@ -36,6 +42,8 @@ export const parts: readonly Part[] = [
   label,
   listItem,
   milestone,
+  node,
+  note,
   operator,
   progressBar,
   referenceLine,

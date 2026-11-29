@@ -108,26 +108,11 @@
     {
       "case": "An unresolved or unresearched branch",
       "expected": "Retain the visible subquestion and mark the open point where it affects the analysis. Leave it as a leaf until its subquestions are known."
-    }
-  ],
-  "measures": [
-    {
-      "id": "issue-root-span",
-      "what": "Root width relative to the spread of the tree",
-      "how": "For a top-down tree, divide the root node box width by the x-span of the union of all node boxes, excluding lines and the diagram frame. Multiply by 100.",
-      "min": 26.9,
-      "max": 54.5,
-      "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three public diagnostic exhibits drawn top-down, all derived from HRV. This sample supplies no calibrated horizontal-tree range."
     },
     {
-      "id": "issue-first-rank-gap",
-      "what": "Open space between the root and first rank relative to root height",
-      "how": "For a top-down tree, subtract the root box bottom from the nearest first-level child box top. Divide by the root box height, then multiply by 100.",
-      "min": 38.2,
-      "max": 46.4,
-      "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three top-down diagnostic exhibits. Rounded raster measurements from PDF renders."
+      "case": "A top-down tree",
+      "expected": "Keep the root 26.9% to 54.5% of the width the nodes span, and leave 38.2% to 46.4% of the root's height open between the root and the first rank. Measured on three top-down diagnostic exhibits; there is no calibrated range for a tree that runs left to right, which is how the issue tree block draws."
     }
-  ]
+  ],
+  "measures": []
 }

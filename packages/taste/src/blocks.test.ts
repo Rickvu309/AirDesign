@@ -101,7 +101,7 @@ describe("part settings", () => {
     names: [...new Set([{}, ...choices(props)].flatMap((choice) => namedBy(kit.part(name, choice))))],
   }))
 
-  it("draws each part with only its own settings, so a style can tune every one of them", () => {
+  it("draws each part, in every choice it offers, with only its own settings, so a style can tune every one of them", () => {
     expect(named.flatMap(({ part, names }) => names.filter((name) => !name.startsWith(`part.${part}.`)))).toEqual([])
   })
 

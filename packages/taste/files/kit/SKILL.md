@@ -59,6 +59,4 @@ Bar and column charts are blocks. Give one your `rows`, set `focus` to the row t
 Other charts, tables and diagrams have a recipe skill: a script that draws one from your data, with the arithmetic done and every arrow attached to its boxes. Read the recipe, change its first lines to your data and run it in one `airdesign_execute` call.
 
 - Exact numbers across rows and columns: `charts/table`.
-- Steps in order: `diagrams/process-flow`.
 - A system's parts and how they connect: `diagrams/architecture`.
-- A question broken into causes or options, each proven, disproven or open: `diagrams/issue-tree`.

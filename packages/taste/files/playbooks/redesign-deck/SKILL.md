@@ -18,7 +18,7 @@ Options, chosen by the form each old slide should take. Copy them from `kit`; ea
 - A gridded or banded table becomes a minimal one: `charts/table`.
 - Periods: the `column` block from the kit skill or `charts/line`.
 - A run of highlight slides over one exhibit becomes one slide: `kit/numbered-callout`.
-- Boxes and arrows drawn by hand become a recipe: `diagrams/process-flow` or `diagrams/architecture`.
+- Boxes and arrows drawn by hand become the `process-flow` block from the kit skill, or the `diagrams/architecture` recipe.
 - Sources: `kit/source-line`.
 
 ## Pause 1: Setup
