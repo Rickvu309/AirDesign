@@ -25,21 +25,21 @@
     "display": {
       "size": 80,
       "font": "heading",
-      "weight": 650,
+      "weight": 700,
       "lineHeight": 1.04,
       "tracking": -2.2
     },
     "bigNumber": {
       "size": 72,
       "font": "heading",
-      "weight": 650,
+      "weight": 700,
       "lineHeight": 1,
       "tracking": -1.5
     },
     "title": {
       "size": 56,
       "font": "heading",
-      "weight": 650,
+      "weight": 700,
       "lineHeight": 1.08,
       "tracking": -1.2
     },
@@ -51,14 +51,14 @@
       "tracking": -0.45
     },
     "body": {
-      "size": 30,
+      "size": 32,
       "font": "body",
       "weight": 400,
       "lineHeight": 1.28,
       "tracking": 0
     },
     "body2": {
-      "size": 27,
+      "size": 28,
       "font": "body",
       "weight": 400,
       "lineHeight": 1.25,
@@ -127,10 +127,10 @@
           "size": 32
         },
         "body": {
-          "size": 27
+          "size": 28
         },
         "body2": {
-          "size": 25
+          "size": 24
         }
       }
     }

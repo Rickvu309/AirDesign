@@ -23,42 +23,42 @@
   },
   "textStyles": {
     "display": {
-      "size": 90,
+      "size": 88,
       "font": "heading",
       "weight": 600,
       "lineHeight": 1.02,
       "tracking": -2
     },
     "bigNumber": {
-      "size": 84,
+      "size": 88,
       "font": "heading",
       "weight": 600,
       "lineHeight": 1,
       "tracking": -1.5
     },
     "title": {
-      "size": 60,
+      "size": 64,
       "font": "heading",
       "weight": 600,
       "lineHeight": 1.08,
       "tracking": -1
     },
     "heading": {
-      "size": 39,
+      "size": 40,
       "font": "heading",
       "weight": 600,
       "lineHeight": 1.13,
       "tracking": -0.25
     },
     "body": {
-      "size": 34,
+      "size": 36,
       "font": "body",
       "weight": 400,
       "lineHeight": 1.4,
       "tracking": 0
     },
     "body2": {
-      "size": 30,
+      "size": 28,
       "font": "body",
       "weight": 400,
       "lineHeight": 1.38,
@@ -72,7 +72,7 @@
       "tracking": 0
     },
     "label": {
-      "size": 25,
+      "size": 24,
       "font": "body",
       "weight": 600,
       "lineHeight": 1.2,
@@ -127,11 +127,11 @@
           "size": 36
         },
         "body": {
-          "size": 30,
+          "size": 32,
           "lineHeight": 1.35
         },
         "body2": {
-          "size": 26,
+          "size": 24,
           "lineHeight": 1.35
         }
       }
