@@ -1,6 +1,7 @@
 import { oldVariableNames, resolveVariables, variableCategories } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
+import renamed from "../files/variables/renamed.json" with { type: "json" }
 import { formats, styles, variableLayersOf, variablesOf } from "./index.js"
 
 const each = (prefix: string, names: readonly (string | number)[]) => names.map((name) => `${prefix}.${String(name)}`)
@@ -109,7 +110,7 @@ describe("variables", () => {
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {
     const { variables, problems } = resolveVariables(variableLayersOf(theme, size))
     expect(problems).toEqual([])
-    const old = new Set(Object.keys(oldVariableNames))
+    const old = new Set([...Object.keys(oldVariableNames), ...Object.keys(renamed)])
     expect(
       Object.keys(variables)
         .filter((name) => !old.has(name))

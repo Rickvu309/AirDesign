@@ -1,6 +1,7 @@
 import { resolveVariables, type Theme, themeVariables, type VariableLayer, type Variables } from "@airdesign/doom"
 
 import core from "../files/variables/core.json" with { type: "json" }
+import renamed from "../files/variables/renamed.json" with { type: "json" }
 import standard from "../files/variables/formats/standard.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
 import { style, styleOf } from "./styles.js"
@@ -38,7 +39,7 @@ export function variablesOf(theme: Theme, size: Size): Variables {
   const key = `${String(size.w)}x${String(size.h)}`
   const known = bySize.get(key)
   if (known !== undefined) return known
-  const { variables } = resolveVariables(variableLayersOf(theme, size))
+  const { variables } = resolveVariables(variableLayersOf(theme, size), renamed)
   bySize.set(key, variables)
   return variables
 }

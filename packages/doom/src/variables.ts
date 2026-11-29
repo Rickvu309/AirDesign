@@ -93,17 +93,21 @@ const fitsKind = (value: unknown, kinds: readonly Kind[]) =>
     }
   })
 
-export function resolveVariables(layers: readonly VariableLayer[]): {
+export function resolveVariables(
+  layers: readonly VariableLayer[],
+  renamed: Readonly<Record<string, string>> = {},
+): {
   readonly variables: Variables
   readonly problems: readonly string[]
 } {
   const given: Record<string, unknown> = Object.assign({}, ...layers)
+  const forwards: Readonly<Record<string, string>> = { ...oldVariableNames, ...renamed }
   const resolved: Record<string, VariableValue> = {}
   const problems: string[] = []
 
   const valueOf = (raw: unknown, trail: readonly string[]): unknown => {
     const alias = aliasOf(raw)
-    if (alias !== undefined) return nameOf(oldVariableNames[alias] ?? alias, trail)
+    if (alias !== undefined) return nameOf(forwards[alias] ?? alias, trail)
     if (Array.isArray(raw)) return raw.map((each) => valueOf(each, trail))
     if (typeof raw === "object" && raw !== null)
       return Object.fromEntries(Object.entries(raw).map(([key, each]) => [key, valueOf(each, trail)]))
@@ -129,7 +133,7 @@ export function resolveVariables(layers: readonly VariableLayer[]): {
       problems.push(`${name}: ${thrown.message}`)
     }
   }
-  for (const [old, now] of Object.entries(oldVariableNames)) if (now in resolved) resolved[old] = resolved[now]!
+  for (const [old, now] of Object.entries(forwards)) if (now in resolved) resolved[old] = resolved[now]!
   return { variables: resolved, problems }
 }
 
