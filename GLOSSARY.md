@@ -168,6 +168,10 @@ A click destination, a URL or a slide, that a layer or a run of text holds as `l
 A line whose ends attach to sites on other layers, so it follows them as they move. An agent sets its ends with `from` and `to`.
 _Avoid_: link, edge, arrow (an arrow is a line's end)
 
+**line label**:
+The words a connector carries on its route, which the line stops under. Doom keeps them as the line's `text`, and where along the route as `labelAt`, from 0 at its start to 1 at its end.
+_Avoid_: caption, edge label
+
 **site**:
 The side or centre of a layer where a connector's end attaches. Doom stores it as the end's `site`, one of `t`, `r`, `b`, `l` or `c`; an agent sends `side`.
 _Avoid_: anchor, port, handle, connection point
