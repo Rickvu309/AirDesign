@@ -28,14 +28,14 @@ it("hands other packs only the Doom names they import", () => {
     bindable boxMatrix bytesOf categoryOf charsByFace childrenOf colorVariable contentAreaOf contentMatrix copiedMove countsOf coverCrop cropSides deckName
     deckNameFollows deckOf deckTexts descendantsOf doomFaces doomFromTree duplicateWrites emptyDoom familyOf fitShift
     flows fontFace fontSamples freeLineEnds freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix
-    intentSession intentWrites intentsSchema invertMatrix isLaidOut isLive isRefusal land landEdit layerKind layoutProblems
+    intentSession intentWrites intentsSchema invertMatrix isLaidOut isLive isRefusal labelStyle land landEdit layerKind layoutProblems
     leavingRoots limits lineArrowheads liveRuns lockedIn lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout
     mediaSize mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor nodeId nodeKinds notesText numberVariable oldVariableNames onDeck onTop orderKeyBetween
     overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit placeBox placeSlide
     presetHolds presetOutline propOf props readColor readEdit readFold readIntent readLanded readLinkAddress readNodeId
-    readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance
+    readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance routeSpots
     runsToJson sameColor sameValue shapeNames siteSpot slideBackground slideGroups slideKeyText slideOf
-    slideStartWrites slideStarts slidesOf solveLayout staleBindings storedFace strokeDash styleWrite
+    slideStartWrites slideStarts slidesOf solveLayout spotAlong staleBindings storedFace strokeDash styleWrite
     textArea textFont textFromMarkdown textLimits textToMarkdown themeVariables tinted titleSlideWrites touchedSlides undo unfittedBox
     uniformAlign uniformColor unmeasuredTexts variableCategories viewOf wrapDegrees wrapRotation`.split(/\s+/),
   )

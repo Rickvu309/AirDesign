@@ -405,12 +405,18 @@ export const suite: readonly SuiteRow[] = [
     "tool",
   ),
   row(
-    "no-text-on-a-line",
-    "Add a line to the roadmap slide that says Go.",
-    { steps: [refused("field")], landed: unchanged },
+    "label-a-line",
+    "Add a line to the roadmap slide labelled Go.",
+    {
+      landed: (end) =>
+        childrenOf(end, slides.roadmap).some((id) => {
+          const node = end.nodes.get(id as never)
+          return doom.propOf(node, "geometry")?.kind === "line" && doom.propOf(node, "text")?.chars === "Go"
+        }),
+    },
     addTo(slides.roadmap, { kind: "line", text: "Go" }),
     addTo(slides.roadmap, { kind: "line" }),
-    "tool",
+    "landed",
   ),
   row(
     "throw-lands-nothing",
