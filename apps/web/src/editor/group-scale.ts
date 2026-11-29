@@ -1,6 +1,11 @@
 import * as doom from "@airdesign/doom"
 import { propOf } from "@airdesign/doom"
 import type { SlideGeometry } from "@/editing/slide-geometry"
+import { heldBox, turned, type Hold, type Limits } from "./transform-math"
+
+export type Scaling = Omit<Hold, "limits">
+
+export const limitsOf = (view: doom.Doom, id: doom.NodeId): Limits => propOf(view.nodes.get(id), "sizing") ?? {}
 
 export function isGroup(view: doom.Doom, id: doom.NodeId): boolean {
   const node = view.nodes.get(id)
@@ -25,6 +30,7 @@ export function scaledChildren(
   id: doom.NodeId,
   across: number,
   down: number,
+  scaling: Scaling,
 ): readonly doom.Write[] {
   return (view.children.get(id) ?? []).flatMap((child): doom.Write[] => {
     const node = view.nodes.get(child)
@@ -43,18 +49,21 @@ export function scaledChildren(
     const sideways = Math.abs(stored.rotation % 180) === 90
     const widthScale = sideways ? down : across
     const heightScale = sideways ? across : down
-    const w = Math.max(1, Math.round(stored.w * widthScale))
-    const h = Math.max(1, Math.round(stored.h * heightScale))
+    const center = { x: (stored.x + stored.w / 2) * across, y: (stored.y + stored.h / 2) * down }
+    const own = limitsOf(view, child)
+    const limits = { ...own, minW: own.minW ?? 1, minH: own.minH ?? 1 }
     const box = {
       ...stored,
-      x: Math.round(stored.x * across + (sideways ? (stored.w * across - w) / 2 : 0)),
-      y: Math.round(stored.y * down + (sideways ? (stored.h * down - h) / 2 : 0)),
-      w,
-      h,
+      ...heldBox(stored, stored.rotation, center, { x: widthScale, y: heightScale }, { ...scaling, limits }),
     }
     return [
       { node: child, prop: "box", value: box },
-      ...(isGroup(view, child) ? scaledChildren(view, geometry, child, widthScale, heightScale) : []),
+      ...(isGroup(view, child)
+        ? scaledChildren(view, geometry, child, widthScale, heightScale, {
+            ...scaling,
+            anchor: turned(scaling.anchor, -stored.rotation),
+          })
+        : []),
     ]
   })
 }
