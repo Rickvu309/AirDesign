@@ -1,3 +1,4 @@
+import { blocks } from "./blocks/index.js"
 import { filesDir, fs, nodePath } from "./package-files.js"
 
 type GuideFile = {
@@ -15,6 +16,18 @@ export type Guide = {
 }
 
 const manifest = "SKILL.md"
+const blockList = "{{blocks}}"
+
+function listBlocks(): string {
+  return blocks()
+    .map(({ name, need, props, variants }) => {
+      const properties = Object.entries(props).map(
+        ([key, { type, default: value }]) => `  - \`${key}\` (${type}). Default: \`${JSON.stringify(value)}\`.`,
+      )
+      return [`- \`${name}\`. ${need}`, ...properties, `  - Variants: ${variants.join(", ")}.`].join("\n")
+    })
+    .join("\n")
+}
 const frontmatterPattern = /^---\nname: ([a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ("[^\n]*")\n---\n/
 
 function filesUnder(dir: string, prefix = ""): string[] {
@@ -46,10 +59,11 @@ function readFolder(root: string, name: string): Guide {
   if (matched === null || matched[1] !== folder) {
     throw new Error(`${name}/${manifest} must open with "name: ${folder}" and a quoted description.`)
   }
+  const markdown = text.slice(matched[0].length).trim()
   return {
     name,
     description: JSON.parse(matched[2]!) as string,
-    markdown: text.slice(matched[0].length).trim(),
+    markdown: name === "kit" ? markdown.replace(blockList, listBlocks) : markdown,
     files,
   }
 }

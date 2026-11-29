@@ -1,6 +1,6 @@
 ---
 name: kit
-description: "Ready slide pieces drawn from plain layers that you copy into a slide and own. Read it before you draw a piece from scratch."
+description: "Ready slide blocks and pieces. Read it before you draw an exhibit from scratch."
 ---
 
 # Kit
@@ -24,6 +24,12 @@ update({ target: caption, text: "Revenue by region, FY25 and FY26, $M" })
 - A piece names only the deck's theme colours and text styles, so it takes the deck's look and follows a later theme change.
 - Read the piece's layers with `get({ target })` before you change them.
 
+## Blocks
+
+Place a linked block with `insert({ kind: "block", block, parent, box?, ...props })` in `airdesign_execute`. The result is the root layer id. Change its data with `update({ target, props })`. Use `get({ target }).origin` to read its block name and saved properties. You can edit text and colours on its layers. Structural edits inside the block detach it.
+
+{{blocks}}
+
 ## Pieces
 
 Sizes are pixels on a 1920 by 1080 slide, in the neutral theme. Each frame grows with its words, so change the words freely and read the box again with `get` before you place what comes below. Paint only the one item the title talks about in `accent1`; to move the accent, give the new item `stroke: "accent1"` and the old one `stroke: "none"`. Panels land with square corners: give them `radius.card`, the corner your style names.
@@ -41,7 +47,6 @@ Openers:
 
 Numbers:
 
-- `kit/kpi` (480 by 205): one number, what it measures, and the reference that gives it meaning. Three side by side make a row: spread them across `layout.region.body.w` from `layout.margin.side` with equal gaps. Change `Number`, `Measure` and `Reference`, a target, prior period or peer such as "vs 35% target"; give `Number` `color: "accent1"` when it is the number the title is about.
 - `kit/share-box` (1680 by 131): a share of one whole as a bar, in place of a pie or donut. Set the width of `Share` to the share times 1680 (25% is 420), then change `Share label` and `Whole label`.
 - `kit/driver-equation` (1680 by 188): a result as the product of its drivers, `Result` = `Driver 1` × `Driver 2` × `Driver 3`, at `layout.margin.side` in the body region. Change each part's `Name` and `Note`, its value and change. For two drivers remove `Times 2` and `Driver 3`; for four, copy `Driver 3`, then copy `Times 2` and move that copy after `Driver 3`, and keep each name to two short words.
 

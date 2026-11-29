@@ -1,19 +1,20 @@
 import * as doom from "@airdesign/doom"
-import { guide, guides, piece, pieces, style, variablesOf } from "@airdesign/taste"
+import { formats, guide, guides, piece, pieces, style, styles, variablesOf } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 import { testTheme } from "@airdesign/doom/testing"
 
-const start = () => doom.doomFromTree({ theme: testTheme, slides: [{ name: "Title", children: [] }] }).doom
+const start = (size: doom.Props["size"]) =>
+  doom.doomFromTree({ theme: testTheme, size, slides: [{ name: "Title", children: [] }] }).doom
 const estimate = doom.measureWith({})
 const neutral = variablesOf(style("neutral")!.theme, { w: 1920, h: 1080 })
 
 type Answer = Record<string, any>
 
-function agent() {
-  const decks = memoryDecks(start)
+function agent(size = formats[0]!.size) {
+  const decks = memoryDecks(() => start(size))
   const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
   let minted = 0
   let calls = 0
@@ -23,8 +24,8 @@ function agent() {
     const result = await callTool(`airdesign_${name}`, args, session, host)
     return { ...result, fields: result.fields as Answer }
   }
-  const made = async () => {
-    const { ok, fields } = await call("execute", { script: "createDeck()" })
+  const made = async (options = {}) => {
+    const { ok, fields } = await call("execute", { script: `createDeck(${JSON.stringify(options)})` })
     expect(ok, JSON.stringify(fields)).toBe(true)
     return fields as { deck: string; slides: string[] }
   }
@@ -63,20 +64,6 @@ describe("copy from the kit", () => {
       expect(title).toMatchObject({ color: colors.text })
       expect(subtitle).toMatchObject({ color: colors.text2 })
     }
-  })
-
-  it("copies a piece with the spacing, strokes and opacity its names read in the deck", async () => {
-    const by = agent()
-    const { deck, slides } = await by.made()
-    const answer = await by.call("execute", {
-      deck,
-      script: `copy({ from: "kit/kpi", parent: "${slides[0]}", box: { x: 120, y: 320 } })[0]`,
-    })
-    expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-    const kpi = by.fold(deck).nodes.get(answer.fields.result as doom.NodeId)
-    expect(doom.propOf(kpi, "layout")).toMatchObject({ gap: 8, padding: { t: 28 } })
-    expect(doom.propOf(kpi, "stroke")).toMatchObject({ weight: 2, sides: { t: 2 } })
-    expect(doom.propOf(kpi, "strokes")).toMatchObject([{ opacity: 0.2 }])
   })
 
   it("lands plain owned layers: editing the copy never touches the piece", async () => {
@@ -176,5 +163,96 @@ describe("copy from the kit", () => {
     const kit = guide("kit")?.markdown ?? ""
     for (const each of pieces())
       expect(kit).toContain(`\`kit/${each.name}\` (${String(each.size.w)} by ${String(each.size.h)})`)
+  })
+})
+
+function treeOf(fold: doom.Doom, root: doom.NodeId): Readonly<Record<string, unknown>> {
+  const node = fold.nodes.get(root)! as doom.Node & { readonly parent?: unknown }
+  const { id: _id, rev: _rev, parent: _parent, ...props } = node
+  return { ...props, children: doom.childrenOf(fold, root).map(({ id }) => treeOf(fold, id)) }
+}
+
+describe("insert and update a block", () => {
+  for (const { name: format, size } of formats)
+    for (const { id: style } of styles)
+      it(`rebuilds to the freshly placed KPI in ${style} / ${format}`, async () => {
+        const by = agent(size)
+        const { deck, slides } = await by.made({ format, style })
+        const placed = await by.call("execute", {
+          deck,
+          script: `insert({ kind: "block", block: "kpi", parent: "${slides[0]}", box: { x: 120, y: 120 } })`,
+        })
+        expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
+        expect(doom.deckOf(by.fold(deck)).size).toEqual(size)
+        const answer = await by.call("execute", {
+          deck,
+          script: `
+            const parent = "${slides[0]}"
+            const props = { value: "53%", label: "Operating margin", reference: "vs 48% target" }
+            const rebuilt = "${placed.fields.result}"
+            update({ target: rebuilt, props })
+            const fresh = insert({ kind: "block", block: "kpi", parent, box: { x: 120, y: 480 }, ...props })
+            ;[rebuilt, fresh, get({ target: rebuilt }).origin, get({ target: fresh }).problems]
+          `,
+        })
+        expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+        const [rebuilt, fresh, origin, problems] = answer.fields.result
+        expect(origin).toMatchObject({
+          block: "kpi",
+          props: { value: "53%", label: "Operating margin", reference: "vs 48% target" },
+        })
+        const fold = by.fold(deck)
+        expect(treeOf(fold, fresh)).toEqual({
+          ...treeOf(fold, rebuilt),
+          box: { ...doom.propOf(fold.nodes.get(rebuilt), "box"), y: 480 },
+        })
+        expect(problems).toEqual([])
+      })
+
+  it("keeps hand-edited number text while updating the label", async () => {
+    const by = agent()
+    const { deck, slides } = await by.made()
+    const answer = await by.call("execute", {
+      deck,
+      script: `
+        const block = insert({ kind: "block", block: "kpi", parent: "${slides[0]}" })
+        const [number, label] = get({ target: block }).children
+        update({ target: number, text: "45%" })
+        update({ target: block, props: { value: "53%", label: "Operating margin" } })
+        ;[number, label]
+      `,
+    })
+    expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+    const [number, label] = answer.fields.result
+    expect(doom.propOf(by.fold(deck).nodes.get(number), "text")?.chars).toBe("45%")
+    expect(doom.propOf(by.fold(deck).nodes.get(label), "text")?.chars).toBe("Operating margin")
+  })
+
+  it("names the invalid property on insert and update", async () => {
+    const by = agent()
+    const { deck, slides } = await by.made()
+    const place = `insert({ kind: "block", block: "kpi", parent: "${slides[0]}"`
+    for (const script of [
+      `${place}, value: 53 })`,
+      `const target = ${place} }); update({ target, props: { value: 53 } })`,
+    ]) {
+      const answer = await by.call("execute", { deck, script })
+      expect(answer.ok).toBe(false)
+      expect(answer.fields).toMatchObject({ field: "value", note: expect.stringContaining("kpi: value must be text") })
+    }
+  })
+
+  it("points a former kit copy to insert and lists the block properties in the kit skill", async () => {
+    const by = agent()
+    const { deck, slides } = await by.made()
+    const answer = await by.call("execute", {
+      deck,
+      script: `copy({ from: "kit/kpi", parent: "${slides[0]}" })`,
+    })
+    expect(answer.ok).toBe(false)
+    expect(answer.fields.note).toContain('insert({ kind: "block", block: "kpi"')
+    const kit = await by.call("read_skill", { name: "kit" })
+    for (const name of ["kpi", "value", "label", "reference", "emphasis"])
+      expect(kit.fields.text).toContain(`\`${name}\``)
   })
 })

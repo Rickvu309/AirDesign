@@ -14,7 +14,7 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 Options, chosen by the moment in the talk. Copy them from `kit`; each recipe is a script you run.
 
 - The opening: `kit/cover`. One line the room must keep: `kit/statement`.
-- One number the room remembers: `kit/kpi` or a lone `bigNumber`, with what it compares to.
+- One number the room remembers: the `kpi` block from the kit skill or a lone `bigNumber`, with what it compares to.
 - A share of a market or a whole: `kit/share-box`, one bar in place of a pie.
 - Growth over time: `charts/column` or `charts/line`. Ranked items: `charts/bar`.
 - What comes next: `kit/timeline-step`. Where the talk is: `kit/section-tracker`.

@@ -62,25 +62,18 @@ describe("kit pieces", () => {
         const tree = JSON.stringify(piece(name, variablesOf(theme, wide))!.tree)
         expect(tree, name).not.toMatch(/"\{[^{}"]+\}"/)
       }
-    expect(piece("kpi", neutral)!.tree.props).toMatchObject({
-      layout: { gap: 8, padding: { t: 28 } },
-      strokes: [{ opacity: 0.2 }],
-      stroke: { weight: 2, sides: { t: 2 } },
-    })
   })
 
   it("refuses a name set outside its scope, naming the piece, field and name", () => {
-    const kpi = JSON.parse(readFileSync(`${piecesDir}/kpi.json`, "utf8")) as {
-      props: { box: { w: number; h: number }; layout: object }
-    }
-    const misused = { ...kpi, props: { ...kpi.props, layout: { ...kpi.props.layout, gap: "{radius.card}" } } }
-    expect(() => pieceFromFile("kpi", misused, neutral)).toThrow(
-      "kit/kpi layout.gap: radius.card may set radius, not gap",
+    const tree = { props: { box: { w: 0, h: 0 }, layout: { gap: "{radius.card}" } } }
+    expect(() => pieceFromFile("comparison", tree, neutral)).toThrow(
+      "kit/comparison layout.gap: radius.card may set radius, not gap",
     )
   })
 
   it("refuses a piece that names a variable the deck does not have", () => {
-    expect(() => piece("kpi", {})).toThrow("kit/kpi names space.100, which is not defined")
+    const tree = { props: { box: { w: 0, h: 0 }, layout: { gap: "{space.100}" } } }
+    expect(() => pieceFromFile("comparison", tree, {})).toThrow("kit/comparison names space.100, which is not defined")
   })
 
   it("names only theme colours and text styles, so a piece follows any deck's theme", () => {
@@ -100,7 +93,6 @@ describe("kit pieces", () => {
       "comparison",
       "cover",
       "driver-equation",
-      "kpi",
       "numbered-callout",
       "qa-plan-table",
       "section-tracker",
@@ -132,7 +124,6 @@ describe("kit pieces", () => {
 
 const placed: Readonly<Record<string, readonly Spot[]>> = {
   "title-block": [{ x: 120, y: 80 }],
-  kpi: [0, 1, 2].map((at) => ({ x: 120 + at * 600, y: 320 })),
   comparison: [{ x: 120, y: 320 }],
   "timeline-step": [0, 1, 2, 3].map((at) => ({ x: 120 + at * 420, y: 360 })),
   "source-line": [{ x: 120, y: 990 }],

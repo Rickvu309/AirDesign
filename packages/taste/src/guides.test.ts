@@ -32,12 +32,17 @@ describe("guides", () => {
     }
   })
 
-  it("gives each guide its SKILL.md text after the frontmatter, byte for byte", () => {
+  it("reads each guide body and fills the kit’s block list", () => {
     for (const each of guides()) {
       const raw = readFileSync(path.join(filesDir, each.name, "SKILL.md"), "utf8")
       const body = raw.slice(raw.indexOf("\n---\n", 4) + 5).trim()
       expect(guide(each.name)).toEqual(each)
-      expect(each.markdown).toBe(body)
+      if (each.name === "kit") {
+        const [before, after] = body.split("{{blocks}}")
+        expect(each.markdown.startsWith(before!)).toBe(true)
+        expect(each.markdown.endsWith(after!)).toBe(true)
+        expect(each.markdown).toContain("- `kpi`.")
+      } else expect(each.markdown).toBe(body)
     }
   })
 
@@ -60,7 +65,7 @@ describe("guides", () => {
         expect(file.digest).toBe(sha256(bytes))
       }
     }
-    expect(guide("kit")?.files.map((file) => file.path)).toContain("kpi.json")
+    expect(guide("kit")?.files.map((file) => file.path)).toContain("title-block.json")
   })
 
   it("holds no share circle and no standalone avoid or review guide", () => {

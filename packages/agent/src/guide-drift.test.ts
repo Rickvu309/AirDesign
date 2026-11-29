@@ -77,7 +77,8 @@ it("keeps every guide's tool, operation, input and answer references on the agen
       deck: created.fields.deck,
       script: `
         const slide = insert({ kind: "slide" })
-        const layer = insert({ kind: "text", parent: slide, name: "Title", text: "Hello" })
+        insert({ kind: "text", parent: slide, name: "Title", text: "Hello" })
+        const layer = insert({ kind: "block", block: "kpi", parent: slide, box: { x: 120, y: 240 } })
         screenshot({ target: slide })
         print("done")
         ;[Object.keys(get()), Object.keys(get({ target: layer }))]

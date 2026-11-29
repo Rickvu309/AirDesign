@@ -63,7 +63,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
   layout: [
     ...each("layout.slide", ["w", "h"]),
     "layout.margin.side",
-    ...each("layout.region", ["title.y", "body.y", "body.w", "body.h", "source.y"]),
+    ...each("layout.region", ["title.y", "body.y", "body.w", "body.h", "kpi.w", "source.y"]),
     ...each("layout.grid", ["columns", "gutter"]),
   ],
   radius: each("radius", ["none", "small", "medium", "large", "xlarge", "full", "card"]),
@@ -102,9 +102,9 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("variables", () => {
-  it("lists 157 names in the 17 categories", () => {
+  it("lists 158 names in the 17 categories", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(157)
+    expect(Object.values(namesByCategory).flat()).toHaveLength(158)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {

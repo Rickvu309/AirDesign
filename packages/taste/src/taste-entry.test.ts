@@ -7,7 +7,6 @@ const structuralPieces = [
   { name: "comparison", size: { w: 1680, h: 254 } },
   { name: "cover", size: { w: 1440, h: 368 } },
   { name: "driver-equation", size: { w: 1680, h: 188 } },
-  { name: "kpi", size: { w: 480, h: 205 } },
   { name: "numbered-callout", size: { w: 720, h: 86 } },
   { name: "qa-plan-table", size: { w: 1680, h: 368 } },
   { name: "section-tracker", size: { w: 480, h: 41 } },
@@ -35,6 +34,9 @@ describe("the taste entry", () => {
   it("lists with a plural, reads with a singular and looks back with Of, and nothing else", async () => {
     const taste = await import("./index.js")
     expect(Object.keys(taste).sort()).toEqual([
+      "BlockPropertyError",
+      "block",
+      "blocks",
       "formats",
       "guide",
       "guides",
@@ -55,7 +57,7 @@ describe("the taste entry", () => {
     ])
     const named: readonly [Guide | undefined, Piece | undefined, Style | undefined, StyleText | undefined] = [
       taste.guide("slides"),
-      taste.piece("kpi", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080 })),
+      taste.piece("comparison", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080 })),
       taste.style("neutral"),
       taste.styleText("neutral"),
     ]

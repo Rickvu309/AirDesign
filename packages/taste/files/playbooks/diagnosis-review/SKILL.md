@@ -13,7 +13,7 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 
 Options, chosen by what the slide must prove. Copy them from `kit`; each recipe is a script you run.
 
-- Results against target: `kit/kpi`, the target beside each actual.
+- Results against target: the `kpi` block from the kit skill, the target beside each actual.
 - A result over periods: `charts/column`. A change in mix under a flat total: `charts/stacked-column`, the breaking period boxed and annotated.
 - What moved a number from one period to the next: `charts/waterfall`.
 - Cause and effect: `charts/line`, the treated group in the accent against a matched control in gray, the intervention marked.
