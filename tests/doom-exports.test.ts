@@ -20,7 +20,7 @@ it("hands other packs only the Doom names they import", () => {
   expect(exportedNames("packages/doom/src/index.ts")).toEqual(
     `Align9 Author Bake Bounds Box Clipboard Color ColorVar Copies Corners Direction Doom Edit Effect End Expectation Face FaceNeeds FontFace FontWidths
     Geometry GridShortfall Grown Hex ImageCrop ImagePaint Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy
-    Landed Landing LayerPositions Layout LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType MissingGlyphs
+    Landed Landing LayerPositions Layout LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType Misbinding MissingGlyphs
     Node NodeId NodeKind NodeType OrderKey Paint Para PlacedBox PlacementRules Point Pressed ProblemRules PropName Props Refusal Replaced
     Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Sides Site
     SlideStart Span StartRules StrokeStyle Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeSlide UndoBy
@@ -30,7 +30,7 @@ it("hands other packs only the Doom names they import", () => {
     flows fontFace fontSamples freeLineEnds freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix
     intentSession intentWrites intentsSchema invertMatrix isLaidOut isLive isRefusal land landEdit layerKind layoutProblems
     leavingRoots limits lineArrowheads liveRuns lockedIn lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout
-    mediaSize mediaTypeOf mediaTypes missingGlyphsIn moveToSlide namedColor nodeId nodeKinds notesText numberVariable oldVariableNames onDeck onTop orderKeyBetween
+    mediaSize mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor nodeId nodeKinds notesText numberVariable oldVariableNames onDeck onTop orderKeyBetween
     overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit placeBox placeSlide
     presetHolds presetOutline propOf props readColor readEdit readFold readIntent readLanded readLinkAddress readNodeId
     readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance

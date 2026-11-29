@@ -3,6 +3,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
 
+await import("../apps/api/src/source-hooks.ts")
+const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
+
 const kitDir = "packages/taste/files/kit"
 const recipeDirs = ["packages/taste/files/charts", "packages/taste/files/diagrams"]
 const guideFiles = (root) => [
@@ -12,6 +15,7 @@ const guideFiles = (root) => [
   ),
 ]
 const hexColor = /^#[0-9a-f]{3,8}$/i
+const alias = /^\{([^{}]+)\}$/
 const arithmetic = new Set([0, 1, 2])
 const digitCounts = new Set(["toFixed", "toPrecision"])
 const prosePixels = /(?<![\w.])(?:([xywh]):\s*(\d+)|(\d+) px|y (\d{3,4})|(\d+) apart|radius (\d+))\b/g
@@ -32,8 +36,19 @@ export function kitValues(piece, where) {
     if ((typeof value === "number" && value !== 0) || (typeof value === "string" && hexColor.test(value)))
       found.push({ source: "kit", where, field, value })
   }
+  const misused = (value, field) => {
+    if (Array.isArray(value)) for (const each of value) misused(each, field)
+    else if (typeof value === "object" && value !== null)
+      for (const [key, each] of Object.entries(value)) misused(each, [...field, key])
+    else {
+      const name = typeof value === "string" ? alias.exec(value)?.[1] : undefined
+      const problem = name === undefined || name.startsWith("parameters.") ? undefined : bindingProblem(name, field)
+      if (problem !== undefined) found.push({ source: "kit", where, field: field.join("."), value: problem })
+    }
+  }
   const walk = (node, depth, inFlow) => {
     const props = node.props ?? {}
+    misused(props, [])
     typed(props.layout, "gap", "layout.gap")
     for (const side of Object.keys(props.layout?.padding ?? {})) typed(props.layout.padding, side, "layout.padding")
     for (const side of Object.keys(props.text?.padding ?? {})) typed(props.text.padding, side, "text.padding")
@@ -194,7 +209,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   )
   if (found.length > 0) {
     console.log(
-      "Read the value from variables({}) by its name, or keep block geometry in `const block = {...}` or a piece's parameters.",
+      "Read the value from variables({}) by a name whose category may set that field, or keep block geometry in `const block = {...}` or a piece's parameters.",
     )
     process.exitCode = 1
   }
