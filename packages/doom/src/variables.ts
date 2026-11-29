@@ -121,6 +121,7 @@ function scopeOfField(
 ): VariableScope | undefined {
   if (typeof scopes === "string") return scopes
   const [first, ...rest] = field
+  if (first !== undefined && /^[0-9]+$/.test(first)) return scopeOfField(rest, scopes)
   const inner = first !== undefined && Object.hasOwn(scopes, first) ? scopes[first] : undefined
   return inner === undefined ? undefined : scopeOfField(rest, inner)
 }
@@ -134,6 +135,20 @@ export function misbinding(name: string, field: readonly string[]): Misbinding |
   const scopes = categoryOf(oldVariableNames[name] ?? name)?.scopes ?? []
   const scope = scopeOfField(field)
   return scope !== undefined && scopes.includes(scope) ? undefined : { scopes, scope }
+}
+
+const themeScopes: ReadonlySet<VariableScope> = new Set(["fill", "stroke", "text", "effect"])
+
+export const bindable = (name: string, field: string): boolean => {
+  const path = field.split(".")
+  return misbinding(name, path) === undefined && !themeScopes.has(scopeOfField(path)!)
+}
+
+export const bindingGroups = (field: string): readonly string[] => {
+  const scope = scopeOfField(field.split("."))
+  return variableCategories.flatMap((category) =>
+    scope !== undefined && category.scopes.includes(scope) ? category.groups.map((group) => `{${group}.*}`) : [],
+  )
 }
 
 const aliasOf = (value: unknown) =>

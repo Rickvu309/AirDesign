@@ -140,6 +140,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       once: by.once,
       measure,
       starts: by.starts,
+      variables: by.placement.variables,
       ...(by.phase === undefined ? {} : { phase: by.phase }),
     })
     if (isRefusal(landing) && landing.refused === "last-slide")

@@ -1,4 +1,4 @@
-import { type TreeNode, type Variables, misbinding } from "@airdesign/doom"
+import { type TreeNode, type Variables, categoryOf, misbinding } from "@airdesign/doom"
 
 import { filesDir, fs, nodePath } from "./package-files.js"
 
@@ -39,24 +39,35 @@ export function bindingProblem(name: string, field: readonly string[]): string |
   return `${name} may set ${wrong.scopes.join(" or ")}, not ${wrong.scope}`
 }
 
-export function resolveAliases(
+type Named = (name: string, field: readonly string[]) => unknown
+
+function resolveAliases(
   value: unknown,
   field: readonly string[],
-  named: (name: string, field: readonly string[]) => unknown,
+  named: Named,
+  bound?: Record<string, string>,
 ): unknown {
   if (typeof value === "string") {
     const name = alias.exec(value)?.[1]
-    return name === undefined ? value : named(name, field)
+    if (name === undefined) return value
+    const resolved = named(name, field)
+    if (bound !== undefined && resolved !== value && categoryOf(name) !== undefined) bound[field.join(".")] = name
+    return resolved
   }
-  if (Array.isArray(value)) return value.map((each) => resolveAliases(each, field, named))
-  if (typeof value === "object" && value !== null)
-    return Object.fromEntries(
-      Object.entries(value).map(([key, each]) => [
-        key,
-        resolveAliases(each, key === "props" ? [] : [...field, key], named),
-      ]),
-    )
-  return value
+  if (Array.isArray(value)) return value.map((each, at) => resolveAliases(each, [...field, String(at)], named, bound))
+  if (typeof value !== "object" || value === null) return value
+  return Object.fromEntries(
+    Object.entries(value).map(([key, each]) => [
+      key,
+      key === "props" ? resolveProps(each, named) : resolveAliases(each, [...field, key], named, bound),
+    ]),
+  )
+}
+
+export function resolveProps(props: unknown, named: Named): object {
+  const bound: Record<string, string> = {}
+  const resolved = resolveAliases(props, [], named, bound) as object
+  return Object.keys(bound).length === 0 ? resolved : { ...resolved, bound }
 }
 
 export function pieceFromFile(name: string, file: PieceFile, variables: Variables): Piece {

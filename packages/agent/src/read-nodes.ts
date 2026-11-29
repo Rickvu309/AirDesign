@@ -20,6 +20,7 @@ export type ReadNode = {
   readonly textStyle?: string
   readonly fill?: string
   readonly color?: string
+  readonly bound?: Readonly<Record<string, string>>
   readonly children: readonly doom.NodeId[]
 }
 
@@ -29,6 +30,7 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]): ReadN
   const text = doom.propOf(node, "text")
   const fill = paintWords(doom.propOf(node, "fills") ?? [])
   const color = text === undefined ? undefined : doom.uniformColor(text)
+  const bound = doom.propOf(node, "bound")
   return {
     id: node.id,
     kind: doom.layerKind(node),
@@ -38,6 +40,7 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]): ReadN
     ...(text === undefined ? {} : { text: doom.textToMarkdown(text), textStyle: text.style }),
     ...(fill === "" ? {} : { fill }),
     ...(color === undefined ? {} : { color: colorWords(color) }),
+    ...(bound === undefined ? {} : { bound }),
     children: doom.childrenOf(view, node.id).map((child) => child.id),
   }
 }

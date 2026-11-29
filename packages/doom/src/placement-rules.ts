@@ -1,3 +1,4 @@
+import type { VariablesOf } from "./bound.js"
 import type { Paint, Px } from "./paint.js"
 import type { Theme } from "./theme.js"
 
@@ -18,6 +19,7 @@ export type Defaults = {
 
 export type PlacementRules = {
   readonly defaults: (theme: Theme, size: { readonly w: Px; readonly h: Px }) => Defaults
+  readonly variables: VariablesOf
   readonly smallestFreeShare: { readonly w: number; readonly h: number }
   readonly edgeShare: number
   readonly freeMarginShare: number

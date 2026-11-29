@@ -428,7 +428,9 @@ function landsAgentEdits(start: Doom, batches: readonly (readonly unknown[])[]):
   let accepted = 0
   const mint = minter("p")
   for (const [index, batch] of batches.entries()) {
-    const read = (JSON.parse(JSON.stringify(resolveRefs(doom, batch))) as readonly unknown[]).map(readIntent)
+    const read = (JSON.parse(JSON.stringify(resolveRefs(doom, batch))) as readonly unknown[]).map((raw) =>
+      readIntent(raw),
+    )
     const changes = read.filter((each): each is Intent => !("refused" in each))
     if (changes.length === 0 || changes.length < read.length) continue
     const result = compileIntents(doom, changes, {

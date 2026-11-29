@@ -110,6 +110,7 @@ export {
   themeVariables,
   variableCategories,
 } from "./variables.js"
+export { type StaleBinding, staleBindings } from "./bound.js"
 export { type Grown, type TreeNode, type TreeSlide, doomFromTree } from "./doom-tree.js"
 export { deckName, deckOf } from "./deck-of.js"
 export {

@@ -1,4 +1,5 @@
 import { applyEdit } from "./apply-edit.js"
+import { type VariablesOf, reboundAfter, unboundWrites } from "./bound.js"
 import { changingWrites } from "./changing-writes.js"
 import { nameFromTitleWrites } from "./deck-name-from-title.js"
 import type { Author, Doom, Edit, Write } from "./doom.js"
@@ -18,6 +19,7 @@ export type LandBy = {
   readonly readBase?: Rev
   readonly phase?: "start" | "stop"
   readonly seen?: Doom
+  readonly variables?: VariablesOf
 }
 
 export type Landing = { readonly after: Doom; readonly edit: Edit; readonly named: readonly Write[] }
@@ -38,15 +40,16 @@ export function land(fold: Doom, asked: readonly Write[], by: LandBy): Landing |
   })
   const settled = (writes: readonly Write[]) => {
     const freed = freeLineEnds(fold, writes, by.measure, by.seen)
-    return [...freed, ...detachingWrites(fold, freed)]
+    return [...freed, ...detachingWrites(fold, freed), ...unboundWrites(fold, freed)]
   }
   const given = changingWrites(fold, asked)
   const own = given.length === 0 ? given : settled(given)
   const first = own.length === 0 && by.phase === undefined ? fold : landOn(fold, edit(own))
   if (isRefusal(first)) return first
   const named = nameFromTitleWrites(fold, asked, by.starts, first)
-  if (named.length === 0) return { after: first, edit: edit(own), named }
-  const writes = settled([...given, ...named])
+  const rebound = by.variables === undefined ? [] : reboundAfter(fold, own, first, by.variables)
+  if (named.length === 0 && rebound.length === 0) return { after: first, edit: edit(own), named }
+  const writes = [...(named.length === 0 ? own : settled([...given, ...named])), ...rebound]
   const after = landOn(fold, edit(writes))
   return isRefusal(after) ? after : { after, edit: edit(writes), named }
 }

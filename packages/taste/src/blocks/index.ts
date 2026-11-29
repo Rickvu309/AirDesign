@@ -2,7 +2,7 @@ import type { Props, Theme, TreeNode } from "@airdesign/doom"
 import { BlockPropertyError } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
-import { bindingProblem, resolveAliases } from "../pieces.js"
+import { bindingProblem, resolveProps } from "../pieces.js"
 import { partTuningOf, variablesOf } from "../variables.js"
 import { kpi } from "./kpi.js"
 
@@ -41,7 +41,7 @@ function resolved(node: TemplateNode, bind: (name: string, field: readonly strin
   return {
     type: node.type,
     name: node.name,
-    props: resolveAliases(node.props ?? {}, [], bind) as NonNullable<TreeNode["props"]>,
+    props: resolveProps(node.props ?? {}, bind) as NonNullable<TreeNode["props"]>,
     ...(node.children === undefined ? {} : { children: children.map((child) => resolved(child, bind)) }),
   }
 }

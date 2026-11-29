@@ -1,6 +1,6 @@
 import { readDeckId, runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { startRules } from "@airdesign/taste"
+import { startRules, variablesOf } from "@airdesign/taste"
 import {
   acceptedWithoutRow,
   appliedOn,
@@ -332,6 +332,7 @@ function connected(
         once: nextOnce(),
         measure: measure(),
         owned: ownedRevs([...turned.keys(), ...step.onces]),
+        variables: variablesOf,
         ...(step.run === undefined ? {} : { runUndo: { run: step.run, undone: to === redoSteps } }),
         ...(guarded ? { readBase: now.rev } : {}),
       },
@@ -372,7 +373,14 @@ function connected(
     const undone = doom.undo(
       now,
       { run: edits, started },
-      { author, once: nextOnce(), measure: measure(), owned: ownedRevs(turned.keys()), runUndo: { run, undone: true } },
+      {
+        author,
+        once: nextOnce(),
+        measure: measure(),
+        owned: ownedRevs(turned.keys()),
+        runUndo: { run, undone: true },
+        variables: variablesOf,
+      },
     )
     if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
     const stays = runUndoStays(edits, undone)
@@ -402,6 +410,7 @@ function connected(
       once: nextOnce(),
       measure: measure(),
       starts: startRules,
+      variables: variablesOf,
       ...(read === undefined ? {} : { readBase: read.rev }),
       ...(pushing?.seen === undefined ? {} : { seen: pushing.seen }),
     })

@@ -1,3 +1,4 @@
+import type { TreeNode } from "@airdesign/doom"
 import { block, partsOf } from "../blocks/index.js"
 import { filesDir, fs, nodePath } from "../package-files.js"
 import { styles } from "../styles.js"
@@ -115,6 +116,11 @@ export function digest(value: unknown): string {
 
 const judgedFormat = formats[0]!
 
+function drawn({ props, children, ...node }: TreeNode): TreeNode {
+  const { bound: _bound, ...shown } = (props ?? {}) as Readonly<Record<string, unknown>>
+  return { ...node, props: shown, ...(children === undefined ? {} : { children: children.map(drawn) }) }
+}
+
 export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards()): readonly Check[] {
   if (!all.has(name)) throw new CardError(`${name} has no card in packages/taste/files/cards`)
   return [name, ...partsOf(name)].flatMap((card) =>
@@ -124,7 +130,7 @@ export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards
 
 export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()): Sheet {
   const rules = checklistOf(name, all)
-  const drawings = styles.map(({ id, theme }) => [id, block(name, {}, { theme, size: judgedFormat.size })])
+  const drawings = styles.map(({ id, theme }) => [id, drawn(block(name, {}, { theme, size: judgedFormat.size }))])
   return {
     block: name,
     format: judgedFormat.name,

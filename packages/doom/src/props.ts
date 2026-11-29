@@ -48,11 +48,13 @@ import { readLink } from "./link.js"
 import type { Refusal } from "./refusal.js"
 import { type Text, readText } from "./text.js"
 import { type Theme, type ThemeKey, readTheme } from "./theme.js"
+import { bindable } from "./variables.js"
 
 export const nodeTypes = ["deck", "slideRow", "slide", "frame", "shape"] as const
 export type NodeType = (typeof nodeTypes)[number]
 
 export type Origin = { readonly block: string; readonly props: JsonObject }
+export type Bound = Readonly<Record<string, string>>
 
 export type Props = {
   readonly type: NodeType
@@ -95,6 +97,7 @@ export type Props = {
   readonly nameFollows: boolean
   readonly language: string
   readonly origin: Origin
+  readonly bound: Bound
 }
 export type PropName = keyof Props
 export type WriteKey = PropName | ThemeKey
@@ -131,6 +134,7 @@ export const accepts = {
     "mask",
     "link",
     "origin",
+    "bound",
   ],
   shape: [
     "type",
@@ -155,6 +159,7 @@ export const accepts = {
     "link",
     "mask",
     "role",
+    "bound",
   ],
 } as const satisfies Readonly<Record<NodeType, readonly PropName[]>>
 
@@ -198,6 +203,16 @@ const readBox = object({
   flipV: boolean,
 })
 const readOrigin = object({ block: words(limits.name, 1), props: jsonObject })
+const fieldPath = /^[a-z][A-Za-z]*(\.[A-Za-z0-9]+){0,7}$/
+const readBound: Reader<Bound> = (raw) => {
+  const given = jsonObject(raw)
+  const entries = Object.entries(given)
+  if (entries.length > limits.bound) return reject("limit")
+  for (const [field, name] of entries)
+    if (typeof name !== "string" || field.length > limits.name || !fieldPath.test(field) || !bindable(name, field))
+      return reject()
+  return given as Bound
+}
 
 export const props: { readonly [K in PropName]: PropSpec<K> } = {
   type: spec(literal(nodeTypes)),
@@ -235,4 +250,5 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   nameFollows: spec(boolean),
   language: spec(readLanguage),
   origin: spec(readOrigin),
+  bound: spec(readBound),
 }

@@ -1,3 +1,4 @@
+import { fieldValue } from "./bound.js"
 import { sameValue } from "./changing-writes.js"
 import { remappedValue } from "./copy-writes.js"
 import { childrenOf, parentOf, propOf } from "./doom-walk.js"
@@ -8,7 +9,7 @@ import { grownPiece } from "./intent-copy.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { keptByHand } from "./linked-block.js"
-import type { PropName, Props } from "./props.js"
+import type { Bound, PropName, Props } from "./props.js"
 
 type Tree = { readonly doom: Doom; readonly root: Node }
 type Pair = { readonly current: Node | undefined; readonly base: Node | undefined; readonly next: Node }
@@ -35,7 +36,24 @@ function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
 const mergedBox = (now: Box, was: Box, wanted: Box): Box =>
   Object.fromEntries(boxKeys.map((key) => [key, now[key] === was[key] ? wanted[key] : now[key]])) as Box
 
+function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): Bound | undefined {
+  const next = propOf(pair.next, "bound") ?? {}
+  const now = propOf(pair.current, "bound") ?? {}
+  const handSet = (field: string) => {
+    const prop = field.split(".")[0] as PropName
+    const merged = { [prop]: mergedValue(prop, pair, root, ids) }
+    return keptByHand(prop, root) && !sameValue(fieldValue(merged, field), fieldValue(pair.next, field))
+  }
+  const fields = [...new Set([...Object.keys(next), ...Object.keys(now)])]
+  const kept = fields.flatMap((field) => {
+    const name = (handSet(field) ? now : next)[field]
+    return name === undefined ? [] : [[field, name] as const]
+  })
+  return kept.length === 0 ? undefined : Object.fromEntries(kept)
+}
+
 function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): unknown {
+  if (prop === "bound") return mergedBound(pair, root, ids)
   const wanted = remappedValue(prop, propOf(pair.next, prop), ids)
   if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
   const now = propOf(pair.current, prop)

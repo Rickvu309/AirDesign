@@ -21,7 +21,7 @@ const estimate = measureWith({})
 
 const roleTarget = /^([a-z0-9]{1,16}:[0-9]{1,12})\.(title|subtitle|body)$/
 
-function targetNode(draft: Draft, target: string): Node {
+export function targetNode(draft: Draft, target: string): Node {
   const role = roleTarget.exec(target)
   if (role === null)
     return living(draft, readNodeId(target) ?? stop("shape", undefined, "target", "form", { code: "target" }), "target")
