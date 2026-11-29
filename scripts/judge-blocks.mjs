@@ -40,6 +40,8 @@ You check slide images against yes-or-no rules. This folder holds:
 
 Read only this file, \`images.json\` and the images.
 
+View every image yourself and write every answer and its evidence yourself: no script may produce answers or templated evidence.
+
 ## What to do
 
 1. Look at one image at a time and judge it on its own. Any image may break no rule, one rule or several.

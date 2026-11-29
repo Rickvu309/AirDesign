@@ -4,13 +4,16 @@ import { column } from "./column.js"
 import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
 import { kpi } from "./kpi.js"
+import { line } from "./line.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
 import { shareBox } from "./share-box.js"
+import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
 import { table } from "./table.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
+import { waterfall } from "./waterfall.js"
 
 export type MeasureOf = (
   layers: readonly Layer[],
@@ -23,11 +26,14 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   comparison,
   "driver-equation": driverEquation,
   kpi,
+  line,
   "plan-table": planTable,
   "process-flow": processFlow,
   "share-box": shareBox,
+  "stacked-column": stackedColumn,
   statement,
   table,
   timeline,
   "two-by-two": twoByTwo,
+  waterfall,
 }

@@ -8,7 +8,7 @@ const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 
 const kitDir = "packages/taste/files/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
-const recipeDirs = ["packages/taste/files/charts", "packages/taste/files/diagrams"]
+const recipeDirs = ["packages/taste/files/diagrams"]
 const guideFiles = (root) => [
   "packages/agent/src/execute/SKILL.md",
   ...markdownUnder(root, "packages/taste/files").filter(

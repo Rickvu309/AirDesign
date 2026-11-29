@@ -13,9 +13,9 @@
     "accent5": "#4d4d4d",
     "accent6": "#d51f31",
     "link": "#2251ff",
-    "positive": "#1230a3",
+    "positive": "#08402a",
     "negative": "#d51f31",
-    "total": "#051c2c"
+    "total": "#4d4d4d"
   },
   "fonts": {
     "heading": "Source Serif 4",

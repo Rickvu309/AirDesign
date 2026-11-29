@@ -8,10 +8,12 @@ import { caption } from "./caption.js"
 import { card } from "./card.js"
 import { cell } from "./cell.js"
 import type { Group, Kit } from "./definition.js"
+import { gridline } from "./gridline.js"
 import { header } from "./header.js"
 import { headerRow } from "./header-row.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
+import { line } from "./line.js"
 import { listItem } from "./list-item.js"
 import { milestone } from "./milestone.js"
 import { node } from "./node.js"
@@ -21,6 +23,9 @@ import { progressBar } from "./progress-bar.js"
 import { referenceLine } from "./reference-line.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
+import { segment } from "./segment.js"
+import { stepLine } from "./step-line.js"
+import { thresholdLabel } from "./threshold-label.js"
 import { timeAxis } from "./time-axis.js"
 import { valueLabel } from "./value-label.js"
 
@@ -41,10 +46,12 @@ export const parts: readonly Part[] = [
   caption,
   card,
   cell,
+  gridline,
   header,
   headerRow,
   kicker,
   label,
+  line,
   listItem,
   milestone,
   node,
@@ -54,6 +61,9 @@ export const parts: readonly Part[] = [
   referenceLine,
   row,
   rule,
+  segment,
+  stepLine,
+  thresholdLabel,
   timeAxis,
   valueLabel,
 ]

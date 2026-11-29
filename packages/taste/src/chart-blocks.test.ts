@@ -1,41 +1,6 @@
-import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, formats, problemRules, styles } from "./index.js"
-
-type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
-
-const estimate = doom.measureWith({})
-const right = (box: Box) => box.x + box.w
-const bottom = (box: Box) => box.y + box.h
-const middle = (box: Box) => box.y + box.h / 2
-const centre = (box: Box) => box.x + box.w / 2
-
-function drawn(name: string, props: object, style = "consulting") {
-  const { theme } = styles.find(({ id }) => id === style)!
-  const { size } = formats[0]!
-  const grown = doom.doomFromTree({
-    theme,
-    size,
-    slides: [{ children: [block(name, props, { theme, size })] }],
-  })
-  const slide = grown.slides[0]!
-  const boxes = doom.solveLayout(grown.doom, slide, estimate)
-  const plot = grown.ids.Plot!
-  const node = (layer: string) => grown.doom.nodes.get(grown.ids[layer]!)
-  return {
-    has: (layer: string) => grown.ids[layer] !== undefined,
-    at: (layer: string): Box => boxes.get(grown.ids[layer]!)!,
-    plot: () => boxes.get(plot)!,
-    text: (layer: string) => doom.propOf(node(layer)!, "text")!,
-    fill: (layer: string) => doom.propOf(node(layer)!, "fills")?.[0],
-    opacity: (layer: string) => doom.propOf(node(layer)!, "opacity"),
-    problems: () => doom.layoutProblems(grown.doom, [slide], estimate, problemRules),
-  }
-}
-
-const bold = (text: doom.Text) => text.spans.some((span) => span.bold === true)
-const accent = { kind: "solid", color: { var: "accent1" } }
+import { accent, bold, bottom, centre, drawn, middle, right } from "./testing/drawn-chart.js"
 
 describe("the bar block", () => {
   it("ranks the bars largest first with Other last, each from the zero line in proportion", () => {

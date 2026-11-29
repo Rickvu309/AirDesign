@@ -1,0 +1,768 @@
+{
+  "block": "stacked-column",
+  "definition": "sha256:7da983eebf6a9116ad59a582bde6c848f76592d57deb99372541a1a3ed867f93",
+  "checklist": "sha256:dedc1c93f6bc068e0aac8a881988497f5f29b418840686366658f2129e91d109",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The 2022 revenue stack splits 80 into Cloud 12, Licences 41, Services 18 and Support 9."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Five columns compare 2022, 2023, 2024, 2025 and 2026E."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each column contains one blue Cloud segment and three gray segments."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Blue Cloud sits on the baseline in all five years, with Licences, Services and Support above in that order."
+      },
+      "stack-totals-above": {
+        "answer": "yes",
+        "evidence": "80, 89, 99, 110 and 122 are centered above their respective stacks."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Support, Services, Licences and Cloud sit just right of 2026E, level with 11, 22, 29 and 60."
+      },
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "All the visible segment values are positive, ranging from 9 to 60."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The uneven columns represent totals in millions, with 80 at the left and 122 at the right."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All five stacks are vertical, and their totals sit above them."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The positive total labels 80 through 122 appear above the tops of the columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The values inside the stacks are revenue components and the values above are yearly totals."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Values such as 12 and 60 are on the two end columns' Cloud segments."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The declining Licences amounts are still positive values, from 41 down to 29."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales the values to $M and 122 is the longest total at three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White values sit on deep blue Cloud, and charcoal values sit on light grays or white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 2026E Cloud label aligns with the blue 60 band, and each gray band has its own adjacent name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's Cloud and licences wording is carried into the segment names Cloud and Licences."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The 2026E year label, segment names and all the numbers read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Support, Services, Licences and Cloud are short and displayed in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The years appear below vertical stacks and product names appear next to the rightmost stack."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slate years and dark product names use sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle explicitly defines E as estimate for the 2026E label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate year labels and charcoal product names contrast with their white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold Cloud grows to half of revenue line serves as the title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cloud reaches 60 of 122 while Licences falls from 41 to 29, supporting the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline from Cloud through shrink contains nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title states Cloud's share first, followed by the decline in licences."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group revenue by product line, the period 2022–2026E and $M, and explains the estimate."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a five-year statistical breakdown of revenue."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group is the reporting scope, and the subtitle gives revenue by product line in $M for 2022–2026E."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The charcoal heading and slate subtitle are clearly separated from white."
+      }
+    },
+    "consulting": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The four product amounts in 2026E, 60, 29, 22 and 11, add to the printed 122."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The white-backed plot compares five revenue columns from 2022 to 2026E."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack has four blocks, with bright blue Cloud and three cool grays."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Bright blue Cloud anchors every year, with Licences, Services and Support consistently stacked above it."
+      },
+      "stack-totals-above": {
+        "answer": "yes",
+        "evidence": "Each year has a dark total above its top block, from 80 in 2022 to 122 in 2026E."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "The right-hand Cloud name is level with the blue 60, and Licences, Services and Support line up with their gray bands."
+      },
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "Even the smallest visible contribution, Support at 9 in 2022, is positive."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the totals as $M and the stacks rise from 80 to 122."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The plot shows vertical yearly stacks with totals set on top."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The positive totals sit directly above their column ends, including 110 over 2025."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The blue values 12, 21, 33, 46 and 60 label actual stack components."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The numbers sit on and above vertical revenue stacks."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All the dollar-million labels, including the fall from 41 to 29 in Licences, are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The subtitle scales the amounts to $M and the labels use one to three digits, from 9 to 122."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bright blue segments carry white figures, and the gray segments carry dark navy figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The year labels center under their stacks, and Support aligns with the last stack's top 11."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Licences and Cloud use the same terms in the headline and in the right-hand names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The gray 2022–2026E labels and navy part names all run left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest product names, Licences and Services, fit without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The years sit under vertical columns and the product names sit along the final stack."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category and year labels use sans-serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The E in the final year is explained by E: estimate in the gray subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy product names and medium-dark gray year labels have clear contrast on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold navy title states that Cloud grows to half of revenue."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cloud grows from 12 to 60 of 122 while Licences declines from 41 to 29."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The navy headline about Cloud and licences has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cloud grows to half of revenue forms the leading clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue by product line in $M, years 2022–2026E and the estimate notation."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The five product-line stacks show revenue statistics for the group."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies Group revenue, $M, and 2022–2026E with E identified as estimate."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both the bold navy title and gray subtitle stand out on white."
+      }
+    },
+    "editorial": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The four 2025 product lines contribute 46, 32, 21 and 11 to the total of 110."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The cream-backed plot places five yearly stacks side by side."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Every year shows one rust block and three warm gray blocks for the four product lines."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Rust Cloud touches the baseline every year and the gray bands preserve the Licences, Services, Support order."
+      },
+      "stack-totals-above": {
+        "answer": "yes",
+        "evidence": "The cream space above the stacks holds 80, 89, 99, 110 and 122."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "The names are aligned beside the last stack, from Support at the light cap to bold Cloud at the rust base."
+      },
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "All bands start on or above the baseline and all their printed values are positive."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The dollar-million totals have varying heights, reaching 122 in 2026E."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The cream exhibit uses upright columns for all five years."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Each outside total is above a positive column, including 99 over the 2024 gray cap."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The values 12 and 60 in rust show Cloud revenue levels in the first and last years."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The values are printed in stacked revenue columns and above their caps."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Licences shrinks across the plot but every segment label remains a positive amount."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The chart uses $M, with 80, 89, 99, 110 and 122 all within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White values stand out in rust and the warm gray bands carry near-black values."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The right-hand Services label aligns with the 22 band, and the four names align with their bands the same way."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cloud and Licences in the product names repeat the headline terminology."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The cream chart's year labels, black names and numeric labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All four product names fit in full beside the rightmost stack."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels accompany vertical columns, with 2026E below the final one."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The warm gray year labels and the dark product names use sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle expands the E suffix next to the stated 2022–2026E period."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-gray year labels and dark names remain distinct on the cream field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold near-black Cloud finding appears above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rust Cloud band reaches 60 out of 122 while Licences drops from 41 to 29."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The near-black headline reads as nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with Cloud's growth to half of revenue."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The cream-backed subtitle gives group revenue by product line in $M over 2022–2026E and defines E."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The warm gray and rust exhibit is a statistical breakdown of group revenue."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group revenue is shown in $M for 2022 to the 2026 estimate."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title text and brown-gray subtitle text clearly contrast with cream."
+      }
+    },
+    "midnight": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The 2024 stack combines Cloud 33, Licences 36, Services 20 and Support 10 for its total of 99."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Five distinct stacks on navy are labeled 2022 through 2026E."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "There are four bands per stack, one periwinkle and three gray."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The periwinkle Cloud band touches the baseline, and Licences, Services and Support follow in order in each stack."
+      },
+      "stack-totals-above": {
+        "answer": "yes",
+        "evidence": "The white totals appear above all five stacks, including 110 and 122 above the last two."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "The white labels sit beside the 2026E segments, with Cloud level with 60 and Support level with 11."
+      },
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "The amounts in every band are positive, including the smallest gray value of 9."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The subtitle says $M and the white totals show the actual variation from 80 to 122."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The navy plot has vertical columns and their totals are above."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The white 80, 89, 99, 110 and 122 totals are all above the positive stacks."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The dark numbers in blue give Cloud revenue levels and the white numbers overhead give totals."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "12 through 60 are values on the blue bands of the five revenue stacks."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Neither the printed totals nor the values in the gray and blue bands are negative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Amounts are scaled to $M and the longest total is 122."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white 29 on gray is about 4.60:1, and dark Cloud values and white totals have higher contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The white Licences name is level with 29 in the final stack, and the year labels center below each stack."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cloud and Licences in the white direct labels match the terms in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The white product names, pale year labels and segment values are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four short product names appear in full beside 2026E."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The baseline holds upright revenue stacks, with years below and series names on the right."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The pale headline and the names Cloud and Support use sans serif, as do the year labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The pale subtitle defines 2026E with E: estimate."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The pale slate years and white names stand out against dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold white Cloud grows headline is prominent above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue band grows to 60 of 122 and the Licences band falls from 41 to 29."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline about the Cloud and Licences trends is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The white title puts Cloud's share of revenue before the shrinking Licences clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue by product line, $M, and the 2022–2026E window with estimate defined."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The navy exhibit shows five years of revenue statistics split by product."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group revenue in $M, 2022–2026E, appears immediately below the headline."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white title and light slate subtitle both contrast clearly against navy."
+      }
+    },
+    "neutral": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The 2023 stack consists of Cloud 21, Licences 39, Services 19 and Support 10, adding to 89."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Five years of revenue are compared in separate stacks from 2022 to 2026E."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each stack splits into four segments, the blue bottom band plus three gray bands."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "The royal blue Cloud band is consistently lowest, followed by Licences, Services and Support."
+      },
+      "stack-totals-above": {
+        "answer": "yes",
+        "evidence": "Each stack has a total printed above it, rising from 80 to 89, 99, 110 and 122."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "The product names on the right align with their bands in 2026E, including Licences level with 29."
+      },
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "All the bands lie above the baseline and have positive labeled amounts."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The different stack heights correspond to group revenue in $M, with the highest total at 122."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The white plot shows only upright revenue stacks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The positive 110 and 122 totals sit above the final two columns, consistent with the preceding three."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The five blue labels record Cloud amounts for individual years, and each column has a separate total."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The slide places its value labels inside the bands and above the columns."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Values such as 41 and 29 are positive Licences amounts despite the decline."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All monetary labels are in $M and use at most three digits, including the 122 total."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White figures contrast with royal blue Cloud, and near-black figures contrast with light gray bands and white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cloud is beside its blue 60 segment, while the other names align with their gray segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cloud and Licences appear in both the heading and the direct labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The year labels, product names and numeric labels are all oriented horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four product labels use complete short names, including Services and Support."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The year ticks sit below their upright stacks and the product names alongside the last stack."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The gray 2022–2026E labels and black product names are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "E: estimate defines the E used on the last year label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray year text and near-black product names contrast with white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold near-black Cloud headline is set above the gray subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue 60 is roughly half the 122 total and Licences falls from 41 to 29."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title beginning Cloud grows and ending licences shrink is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening clause states the Cloud share finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies group revenue in $M, the product-line breakdown and 2022–2026E."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The chart shows measured and estimated revenue amounts by product line."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the Group scope, revenue in $M and the years through the 2026 estimate."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark gray subtitle are clearly legible on white."
+      }
+    },
+    "technical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "The last stack contains four named revenue components, with 60, 29, 22 and 11 totaling 122."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "The pale blue-gray plot compares five revenue totals for 2022–2026E."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each year contains four bands in deep blue and three cool grays."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Deep blue Cloud rests on the baseline in each stack and the gray parts follow in a fixed order."
+      },
+      "stack-totals-above": {
+        "answer": "yes",
+        "evidence": "The navy totals 80, 89, 99, 110 and 122 sit above the corresponding tops."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Support, Services, Licences and Cloud are level with the centers of their final-column segments."
+      },
+      "stack-negative": {
+        "answer": "yes",
+        "evidence": "The cool gray and blue bands contain only positive figures and all are above the baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "The five column heights represent $M and reach different totals."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "This plot uses upright columns, with a year beneath each one."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Each positive total appears above its stack, with 122 above the 2026E Support cap."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Labels such as 21 in Services and 32 in Licences are 2025 levels within the stack."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The dollar labels belong to the blue and gray bands and their column totals."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Both the totals and the printed values in the four product bands are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The plotted values use millions, and the largest printed number, 122, has three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White Cloud values sit on deep blue, and navy numerals sit on lighter cool grays or the pale field."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 2026E stack names align with the 11, 22, 29 and 60 segments in order."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The product names Cloud and Licences are the same words used in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The blue-gray years, navy product names and all amounts read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Support, Services, Licences and Cloud are all shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The five stacks are vertical, with year labels below their bases."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The product names and year labels are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The E on 2026E is explicitly defined as estimate in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy category text and dark slate year text stand out against the pale blue-gray background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large navy Cloud finding is set above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "By 2026E Cloud is 60 out of 122 and Licences has fallen to 29 from 41."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title about Cloud reaching half of revenue uses nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cloud's rise to half of revenue is stated at the start of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives group revenue, product-line scope, $M, years 2022–2026E and the meaning of E."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The five-year exhibit shows statistical revenue totals and their components."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle names Group revenue as the measure and supplies $M, 2022–2026E and estimate status."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and slate subtitle show clear contrast on the pale blue-gray field."
+      }
+    }
+  }
+}

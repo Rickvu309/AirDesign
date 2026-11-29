@@ -1,0 +1,576 @@
+{
+  "block": "line",
+  "definition": "sha256:01db63c35fefa0148cc127c5669ccd6435410b908efba1861208f628abed75c7",
+  "checklist": "sha256:4d3080fafa97f7e6fe1253836c44e9bdb07c91175e64d132e5773b7175a282b1",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The blue and gray traces each cover eight weekly positions, W1 to W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "There are two series, a deep blue pilot line and a light gray control line."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "4.5 Pilot stores and 3.3 Control stores sit directly right of the W8 endpoints."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Both groups show a trace through every week from W1 to W8, with no visible missing observation."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "The blue rise at W4 and the gray dip at W6 are drawn without point symbols."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "The blue and gray weekly traces are both solid."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "The subtitle describes conversion measured by week, with W4 marked as a pilot start event."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The W4 guide carries Pilot starts, and the +1.2 pts label sits beside the W8 bracket."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Pilot stores and Control stores repeat the group names in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The week ticks, the Pilot starts annotation and the W8 labels all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Pilot stores and Control stores are short and fit in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart shows Pilot stores and Control stores as traces with endpoint labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The W1–W8 tick labels use sans-serif forms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle establishes weeks and the title spells out points for the W and pts notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate ticks, dark endpoint names and the deep blue +1.2 pts label stand out against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold Pilot stores convert headline is above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the 1.2-point lead that the W8 values of 4.5 and 3.3 show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline beginning Pilot stores convert is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Pilot stores and the 1.2-point difference lead the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives conversion rate in percent, the pilot and control store groups and W1–W8."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The W1–W8 exhibit is a statistical line plot."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and subtitle identify the store groups, conversion rate in percent and weeks W1–W8."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark charcoal headline and slate subtitle have clear contrast on white."
+      }
+    },
+    "consulting": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The vivid blue and gray lines run across eight equally spaced week ticks."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "One vivid blue pilot series and one cool gray control series are plotted."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "At the right margin the blue trace meets 4.5 Pilot stores and the gray trace meets 3.3 Control stores."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Every labeled week from W1 through W8 is traversed by both lines, with no visible missing week."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "The blue line turns at W2, W3 and W4 without dots."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "The bright blue series and the lower gray series use unbroken strokes."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "The plotted percentages are weekly store conversion observations, and the W4 marker dates the pilot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Pilot starts text centers on the W4 guide and the blue +1.2 pts sits at the endpoint comparison."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The endpoint names Pilot stores and Control stores match the two groups in the conversion subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The W1 and W8 ticks, scale numerals and 4.5 Pilot stores text read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Control stores fits comfortably to the right of the plot."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The names on the right are attached to two weekly lines."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The gray week ticks and both store names are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headline supplies points for +1.2 pts, and by week explains the W ticks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy endpoint text, gray ticks and saturated blue comparison text are clearly visible on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent bold navy line above the subtitle gives the pilot conversion finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 1.2-point headline agrees with the blue bracket spanning 4.5 and 3.3."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Pilot stores convert through since the pilot takes 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The pilot conversion lead comes before the timing phrase since the pilot."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The gray subtitle specifies store conversion in percent for pilot and control stores over W1–W8."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The two lines show weekly store conversions as a statistical exhibit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading identifies pilot and control stores, and the subtitle supplies the conversion percentage and W1–W8 interval."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline and medium-dark gray subtitle both stand out against the white field."
+      }
+    },
+    "editorial": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The rust and warm gray paths both span the eight positions labeled W1–W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "There are two lines, rust for the pilot and gray for the control."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "The rust path ends beside 4.5 Pilot stores and the gray path beside 3.3 Control stores."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "The rust line and the gray line are present throughout all eight shown weeks."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "The rust line's dip at W2 and upward turn at W3 have bare vertices."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "Both the rust pilot series and warm gray control series use solid strokes."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "The warm-toned plot describes observed store conversion by week, with the pilot start called out at W4."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The rust +1.2 pts sits midway along the right-hand bracket, between the names aligned to each trace."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The cream-backed subtitle and the line ends both call the groups pilot and control stores."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The Pilot starts callout, W ticks and line-end text are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both store group names are brief and visible in full on the cream background."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The two store groups are labeled beside lines on the cream plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The warm gray W1–W8 labels have sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The rust pts shorthand corresponds to points in the headline, and W denotes week as described below it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray ticks, near-black names and rust +1.2 pts all stand out on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black pilot conversion headline sits above the chart on cream."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline cites the 1.2-point pilot advantage shown by the 4.5 and 3.3 endpoints."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The cream-backed headline has 11 words from Pilot through pilot."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first phrase names pilot stores and immediately gives their conversion advantage."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies weekly store conversion rate for the two store groups and prints W1–W8 and percent."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The rust and gray traces visualize conversion statistics over time."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading identifies the pilot and control cohorts, percent conversion and the W1–W8 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title text and brown-gray subtitle text contrast clearly with the warm cream background."
+      }
+    },
+    "midnight": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The pale blue pilot trace and gray control trace both run from W1 through W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "The midnight plot contains two series, periwinkle blue and gray."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "White 4.5 Pilot stores and 3.3 Control stores labels align with the two W8 ends."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Both traces show values across the eight visible weeks without an evident omitted observation."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "The pale blue corner near W4 and gray corner near W6 have no dots or other point marks."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "The pale blue and gray time-series strokes are solid against navy."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "The subtitle describes a weekly measured conversion rate, and the vertical W4 line marks the pilot event."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The light blue +1.2 pts lies alongside its W8 bracket and the W4 guide sits under Pilot starts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white line-end labels say Pilot stores and Control stores, the same groups named in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The pale week ticks and the white line-end names read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full Control stores name fits to the right of the lower line on the navy field."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The navy plot carries two store series drawn as lines."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The pale W1 through W8 labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The +1.2 pts annotation echoes points in the headline and W8 follows the subtitle's week convention."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White endpoint names and light blue and slate annotations are legible against the very dark navy ground."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white Pilot stores convert headline sits at the upper left of the navy exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The +1.2 pts bracket on the right shows the same difference called out by the white headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold white headline uses 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Pilot stores convert 1.2 points more opens the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle specifies the store cohorts, conversion in percent and W1–W8."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The dark exhibit plots pilot and control measurements by week."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header identifies the participating store groups, the percentage measure and the eight-week range."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline text and light slate subtitle text contrast with the dark navy slide."
+      }
+    },
+    "neutral": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The royal blue pilot trace and light gray control trace both span eight week positions."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "The royal blue pilot series and gray control series make two lines."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "The right-hand labels name Pilot stores at 4.5 and Control stores at 3.3 beside their ends."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "The visible traces cover W1, W2, W3, W4, W5, W6, W7 and W8 without an indicated missing value."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "The royal blue trace is bare at the W2 dip, W4 rise and W8 endpoint."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "The blue and light gray series are solid throughout the white plot."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "The measure is weekly conversion, with a separate Pilot starts guide at W4."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The blue +1.2 pts text aligns with the bracket between the two named endpoints."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Pilot stores and Control stores in the endpoint labels preserve the subtitle's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The gray tick labels and black store names are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The short Pilot stores and Control stores labels both fit completely outside the plot."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The store names label blue and gray lines."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The W ticks and store names use sans-serif characters."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The heading spells out points and by week, which give context to pts and W1–W8."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Gray axis labels, black series names and royal blue comparison text contrast clearly on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold near-black text above the subtitle gives the pilot result."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rise in the blue series ends at 4.5 versus 3.3, the 1.2-point difference in the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The dark headline about pilot stores and control is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with the pilot stores' 1.2-point conversion advantage."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The gray subtitle identifies the conversion percentage, the two store cohorts and the W1–W8 window."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The white-background exhibit charts weekly conversions for two cohorts."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header gives pilot and control stores, conversion rate in percent and W1–W8."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and dark gray subtitle are clearly visible on white."
+      }
+    },
+    "technical": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The deep blue line and cool gray line each cover the eight weekly positions W1–W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "The pale blue-gray panel displays two traces, one deep blue and one gray."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "4.5 Pilot stores and 3.3 Control stores are set immediately to the right of the last plotted week."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Both traces pass each shown week from W1 through W8 with no visible missing observation."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "The blue rise between W3 and W4 and the gray changes later in the series are rendered as plain strokes."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "The deep blue and gray time-series paths contain no dashes or dots."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "The subtitle describes observed weekly conversion percentages, and the W4 guide flags the start event."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The dark blue +1.2 pts sits beside the vertical comparison at W8, between the two named ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Both endpoint labels preserve the subtitle's pilot and control store terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The scale numbers, W ticks and Pilot starts annotation all read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Pilot stores and Control stores fit in full at the right margin of the blue-gray panel."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart uses directly labeled time-series traces for both store cohorts."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The blue-gray W1–W8 ticks are rendered in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headline says points and the subtitle says by week, providing expansions for pts and the W ticks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate ticks, navy endpoint names and deep blue +1.2 pts text stand out on the pale blue-gray field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The conversion finding is presented as a large bold navy line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 4.5 and 3.3 endpoint values substantiate the headline's 1.2-point pilot advantage."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The navy headline beginning Pilot stores convert contains 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Pilot stores and the size of their conversion advantage appear before the timing clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names store conversion rate in percent, the pilot and control cohorts and W1–W8."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The plot displays statistical measurements by week for two store cohorts."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and subtitle specify pilot and control stores, conversion percentage and the W1–W8 range."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy title and slate subtitle have clear contrast on the pale blue-gray background."
+      }
+    }
+  }
+}

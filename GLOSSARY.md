@@ -212,7 +212,7 @@ _Avoid_: agent change, command, patch, verb
 The design knowledge AirDesign gives an agent as data: its guides, styles and pieces.
 
 **guide**:
-A how-to an agent reads before it designs, such as slides or charts/line.
+A how-to an agent reads before it designs, such as slides or kit.
 _Avoid_: skill, except in the MCP Skills extension and the `airdesign_read_skill` tool that serve a guide
 
 **style**:

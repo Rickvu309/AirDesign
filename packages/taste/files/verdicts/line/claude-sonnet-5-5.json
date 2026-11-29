@@ -1,0 +1,576 @@
+{
+  "block": "line",
+  "definition": "sha256:01db63c35fefa0148cc127c5669ccd6435410b908efba1861208f628abed75c7",
+  "checklist": "sha256:4d3080fafa97f7e6fe1253836c44e9bdb07c91175e64d132e5773b7175a282b1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "Both the blue Pilot line and the grey Control line run through eight weekly points, W1 to W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "Two lines only: Pilot stores in strong blue and Control stores in light grey."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "'4.5 Pilot stores' and '3.3 Control stores' sit at the right end of each line beside W8, with a bracket marking +1.2 pts."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Both lines are continuous from W1 to W8; no value is missing so nothing is joined across a gap."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "No dots on the eight weekly points of either line; they are plain strokes."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "No dashed or dotted series; the thin vertical 'Pilot starts' rule at W4 is solid and is an event marker, not a value line."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "Conversion rate is a measured weekly value (3.0 to 4.5), not a rate or cap set at fixed moments, so straight segments are right."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each end label names its series ('Pilot stores', 'Control stores') right beside the line end, and the bracket '+1.2 pts' sits between them."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels say 'Pilot stores' and 'Control stores', matching the headline's 'Pilot stores' and 'control' and the subtitle's 'pilot and control stores'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "End labels, W1-W8 axis labels, the 0-6 scale and 'Pilot starts' are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; the longest label is 'Control stores', which is not shortened and needs no shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars in this line chart, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All chart text is a humanist sans serif on white."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'pts' (standard short form of the headline's 'points') and W1-W8, which the subtitle explains as weeks; nothing invented to make a label fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate end labels and mid slate-blue axis numbers and W labels on white are well above 4.5:1; blue '+1.2 pts' is also well above."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Pilot stores convert 1.2 points more than control since the pilot' with a subtitle above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the finding visible in the chart: blue line ends at 4.5 against 3.3 for control, a 1.2 point gap."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is 11 words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key information, 'Pilot stores convert 1.2 points more than control'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Store conversion rate by week, pilot and control stores, W1-W8, %' names the measure, groups, period and unit; no region is stated or needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a line chart, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not a financial IBCS exhibit; the title and subtitle still give the subject (store conversion rate), unit (%) and period (W1-W8)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate-blue subtitle on white meet 4.5:1 comfortably."
+      }
+    },
+    "consulting": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "Both lines have eight points, W1 to W8, so more than five."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "Two lines: Pilot stores in vivid royal blue, Control stores in muted grey."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "'4.5 Pilot stores' and '3.3 Control stores' are written at the right ends of the lines, with '+1.2 pts' between them on a bracket."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Both lines run unbroken across all eight weeks; there are no missing values."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "No point markers on the blue or grey line, only plain strokes."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "No dashed or dotted lines; the 'Pilot starts' rule at W4 is a solid thin vertical."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "Weekly conversion rate is a measured value that drifts, drawn with sloped segments; it is not a price cap or policy rate held between set dates."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Series names sit directly at the line ends and the bracket labelled '+1.2 pts' shows which gap they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Pilot stores' and 'Control stores' reuse the words of the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, including axis weeks and the 'Pilot starts' note, are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names appear; 'Control stores' is short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so this does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is a clean sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'pts' is the standard short form of 'points' in the headline, and W1-W8 are explained as weeks in the subtitle; no new abbreviation was invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black end labels and mid-grey axis text on white pass 4.5:1; the bright blue '+1.2 pts' is about 5.7:1 on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark-navy title 'Pilot stores convert 1.2 points more than control since the pilot' with a grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the gap the chart shows: pilot ends at 4.5, control at 3.3, a 1.2 point difference."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Pilot stores convert 1.2 points more than control' comes first, with the timing at the end."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (store conversion rate), groups (pilot and control stores), period (W1-W8) and unit (%); no geography is given or needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the subtitle still names the measure, unit % and period W1-W8."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy title and mid-grey subtitle on white are above 4.5:1."
+      }
+    },
+    "editorial": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "Rust Pilot line and warm-grey Control line each carry eight points from W1 to W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "Two lines: Pilot stores in rust orange, Control stores in grey."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "'4.5 Pilot stores' and '3.3 Control stores' are printed at the right end of each line with a rust bracket '+1.2 pts' between."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Both lines are unbroken from W1 to W8 with no missing week."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "The eight points on each line carry no dots or markers."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "No dashed or dotted lines; the vertical 'Pilot starts' rule at W4 is solid."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "The weekly rate varies continuously (3.0 up to 4.5) and is drawn with sloped segments, which suits a measured value."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Pilot stores' and 'Control stores' stand next to the line ends, and the bracket '+1.2 pts' links the two."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "End labels use 'Pilot stores' and 'Control stores' exactly as the headline and subtitle do."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, including the 0-6 scale and W1-W8, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; labels are two words at most."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on this slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a grotesque sans serif on the cream background."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'pts' abbreviates the headline's 'points' in the standard way and W1-W8 are explained by the subtitle; nothing new is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black end labels and warm grey-brown axis labels on cream are about 5:1 or better; rust '+1.2 pts' on cream is about 5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Pilot stores convert 1.2 points more than control since the pilot' above a grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the visible result: rust line at 4.5 versus control at 3.3, a 1.2 point gap."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key claim, 'Pilot stores convert 1.2 points more than control', opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure (conversion rate), groups, period W1-W8 and unit %; no geography stated or needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the subtitle still names measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream and brown-grey subtitle on cream meet 4.5:1."
+      }
+    },
+    "midnight": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "Light-blue Pilot line and grey Control line each run through eight points, W1 to W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "Two lines on the navy background: Pilot stores in bright light blue, Control stores in dim grey."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "'4.5 Pilot stores' and '3.3 Control stores' in white sit at the right line ends, with '+1.2 pts' in blue on the bracket between."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Neither line breaks; all eight weeks have a value and the strokes are continuous."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "No markers on the points of either line."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "No dashed or dotted series; the 'Pilot starts' rule at W4 is a solid thin grey vertical."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "Conversion rate is a weekly measurement shown with sloped segments, not a value held between set dates."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names 'Pilot stores' and 'Control stores' are placed right at the two line ends, and the bracket reads '+1.2 pts'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Pilot stores' and 'Control stores' use the same words as the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, from end labels to W1-W8 and 0-6 scale, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names; the longest label is 'Control stores' and it is intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'pts' is the usual short form of the headline's 'points' and W1-W8 are explained as weeks in the subtitle; nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White end labels and grey-blue axis labels on dark navy exceed 4.5:1; light blue '+1.2 pts' on navy is well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title 'Pilot stores convert 1.2 points more than control since the pilot' with a grey subtitle on navy."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names the gap the chart shows, light-blue line at 4.5 against grey at 3.3."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with the main point, 'Pilot stores convert 1.2 points more than control'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle covers the measure (store conversion rate), pilot and control groups, period W1-W8 and unit %."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the subtitle still names measure, unit % and period W1-W8."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on dark navy are far above 4.5:1."
+      }
+    },
+    "neutral": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The mid-blue and light-grey lines each run through eight weekly points, W1 to W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "Two lines: Pilot stores in mid blue and Control stores in light grey."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "'4.5 Pilot stores' and '3.3 Control stores' are written at the right ends, with a blue bracket reading '+1.2 pts'."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Both lines are continuous with no missing weeks to bridge."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "No point markers on either series."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "No dashed or dotted lines; the vertical 'Pilot starts' line at W4 is solid."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "Conversion rate is drawn as sloped segments between weekly readings, appropriate for a measured value rather than a set-moment rate."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The names 'Pilot stores' and 'Control stores' stand next to the line ends, and '+1.2 pts' is tied to them by the bracket."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "End labels match the wording of the headline ('Pilot stores', 'control') and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal, including the y scale 0-6 and weeks W1-W8."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names to shorten; labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is set in a neutral grotesque sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'pts' abbreviates the headline's 'points' in the standard way and W1-W8 are defined in the subtitle as weeks; nothing is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black end labels and grey axis text on white pass 4.5:1; blue '+1.2 pts' is about 5.9:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Pilot stores convert 1.2 points more than control since the pilot' with a grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the main finding visible in the chart, pilot 4.5 versus control 3.3, a 1.2 point gap."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key result is at the start of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle states measure (store conversion rate), the two store groups, period W1-W8 and unit %."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the subtitle still gives the measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and mid-grey subtitle on white clear 4.5:1."
+      }
+    },
+    "technical": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The deep-blue Pilot line and grey Control line both have eight points, W1 to W8."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "Two lines only: Pilot stores in deep blue, Control stores in light grey."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "'4.5 Pilot stores' and '3.3 Control stores' are placed at the right line ends, with '+1.2 pts' on a bracket between them."
+      },
+      "line-gaps": {
+        "answer": "yes",
+        "evidence": "Both strokes are unbroken across all eight weeks; no missing data."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "No markers are drawn on the weekly points."
+      },
+      "line-dashes": {
+        "answer": "yes",
+        "evidence": "No dashed or dotted lines; the 'Pilot starts' vertical rule at W4 is solid."
+      },
+      "line-stepped": {
+        "answer": "yes",
+        "evidence": "Weekly conversion rate is a measured series drawn with sloped segments, not a rate fixed at set moments."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Pilot stores' and 'Control stores' are named beside the line ends and the bracket reads '+1.2 pts'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse the headline's and subtitle's terms 'Pilot stores' and 'control stores'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal, including the 0-6 scale and W1-W8."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names appear on this chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a geometric sans serif on the pale blue-white background."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'pts' is the standard short form of 'points' from the headline and W1-W8 are explained in the subtitle; no new abbreviation was coined."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy end labels and slate axis labels on near-white clear 4.5:1; the dark blue '+1.2 pts' is also well above it."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Pilot stores convert 1.2 points more than control since the pilot' above a slate subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the gap visible in the chart: 4.5 for pilot against 3.3 for control."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with 'Pilot stores convert 1.2 points more than control'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure (conversion rate), the two groups, W1-W8 period and the % unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the subtitle still names measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on the pale background are well above 4.5:1."
+      }
+    }
+  }
+}

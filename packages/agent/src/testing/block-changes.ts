@@ -1,0 +1,120 @@
+export const blockChanges: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  kpi: { value: "53%", label: "Operating margin", reference: "vs 48% target" },
+  bar: {
+    rows: [
+      ["Nordics", 120],
+      ["Benelux", -40],
+      ["Iberia", 0],
+      ["Baltics", null],
+    ],
+    focus: "Benelux",
+    suffix: "%",
+  },
+  column: {
+    rows: [
+      ["2024", 12.5],
+      ["2025", -8],
+      ["2026E", 20],
+    ],
+    focus: "2026E",
+    order: "ranked",
+    title: "",
+  },
+  line: {
+    periods: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    series: [
+      ["Orders", [12, 14, null, 15, 18, 21]],
+      ["Returns", [3, 4, 4, 5, 5, 6]],
+    ],
+    focus: "Returns",
+    marker: "",
+    suffix: "k",
+  },
+  "stacked-column": {
+    periods: ["2025", "2026"],
+    parts: [
+      ["Other", [5, 6]],
+      ["Retail", [40, 42]],
+      ["Online", [20, 30]],
+    ],
+    focus: "Online",
+    title: "",
+  },
+  waterfall: {
+    start: ["FY25", 200],
+    steps: [
+      ["Price", 30],
+      ["Mix", 0],
+      ["Costs", -45],
+    ],
+    end: "FY26",
+    suffix: "%",
+  },
+  statement: { kicker: "", statement: "Close the Leeds plant by June", support: "Saves $3.1M a year" },
+  comparison: {
+    options: [
+      { heading: "Lease", points: "No capital outlay\nHigher cost after year four" },
+      { heading: "Buy", points: "$2.4M up front\nAsset on our books" },
+      { heading: "Wait a year", points: "Prices may fall\nCapacity short in Q3" },
+    ],
+    focus: "Buy",
+  },
+  "share-box": { share: 0.6, label: "Online: **60%**, $1.2B", whole: "Total sales: $2B" },
+  "two-by-two": {
+    yAxis: "Impact",
+    xAxis: "Ease",
+    quadrants: [
+      { action: "Plan", members: "New pricing" },
+      { action: "Do now", members: "Self checkout\nLocal ranges" },
+      { action: "Drop", members: "Loyalty app" },
+      { action: "Batch", members: "Shelf labels" },
+    ],
+    focus: "Do now",
+  },
+  "driver-equation": {
+    drivers: [
+      { name: "Users", note: "2.1M a month" },
+      { name: "Revenue per user", note: "$4.10, up 8%" },
+    ],
+    result: "Revenue",
+    resultNote: "$8.6M a month",
+    focus: "",
+  },
+  "process-flow": {
+    steps: [
+      { name: "Take the order", how: "One queue for every channel" },
+      { name: "Pick and pack", how: "Warehouse team, within two hours" },
+      { name: "Check the parcel", how: "Weight and label scan" },
+      { name: "Hand to carrier", how: "Two carriers, one pickup a day" },
+      { name: "Deliver", how: "Next day for 94% of parcels" },
+    ],
+    focus: "Check the parcel",
+  },
+  "issue-tree": {
+    question: "Why did repeat orders fall in Q3?",
+    branches: [
+      {
+        text: "Fewer customers came back",
+        children: [
+          { text: "The loyalty email stopped in July", status: "proven" },
+          { text: "A rival opened two stores nearby", status: "open" },
+        ],
+      },
+      {
+        text: "Customers came back but bought less",
+        children: [
+          { text: "Prices rose 6% in June", status: "disproven" },
+          { text: "Two best sellers were out of stock", status: "proven" },
+        ],
+      },
+    ],
+  },
+  timeline: {
+    steps: [
+      { date: "May", label: "Sign the lease", note: "Two sites" },
+      { date: "July", label: "Fit out", note: "Eight weeks" },
+      { date: "September", label: "Open", note: "Both sites" },
+    ],
+    focus: "Open",
+  },
+}

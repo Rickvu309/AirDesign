@@ -3,6 +3,7 @@ import { blocks, formats, guide, guides, piece, pieces, style, styles, variables
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
+import { blockChanges } from "./testing/block-changes.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 import { testTheme } from "@airdesign/doom/testing"
 
@@ -164,97 +165,6 @@ function treeOf(fold: doom.Doom, root: doom.NodeId): Readonly<Record<string, unk
   }
 }
 
-const changed: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
-  kpi: { value: "53%", label: "Operating margin", reference: "vs 48% target" },
-  bar: {
-    rows: [
-      ["Nordics", 120],
-      ["Benelux", -40],
-      ["Iberia", 0],
-      ["Baltics", null],
-    ],
-    focus: "Benelux",
-    suffix: "%",
-  },
-  column: {
-    rows: [
-      ["2024", 12.5],
-      ["2025", -8],
-      ["2026E", 20],
-    ],
-    focus: "2026E",
-    order: "ranked",
-    title: "",
-  },
-  statement: { kicker: "", statement: "Close the Leeds plant by June", support: "Saves $3.1M a year" },
-  comparison: {
-    options: [
-      { heading: "Lease", points: "No capital outlay\nHigher cost after year four" },
-      { heading: "Buy", points: "$2.4M up front\nAsset on our books" },
-      { heading: "Wait a year", points: "Prices may fall\nCapacity short in Q3" },
-    ],
-    focus: "Buy",
-  },
-  "share-box": { share: 0.6, label: "Online: **60%**, $1.2B", whole: "Total sales: $2B" },
-  "two-by-two": {
-    yAxis: "Impact",
-    xAxis: "Ease",
-    quadrants: [
-      { action: "Plan", members: "New pricing" },
-      { action: "Do now", members: "Self checkout\nLocal ranges" },
-      { action: "Drop", members: "Loyalty app" },
-      { action: "Batch", members: "Shelf labels" },
-    ],
-    focus: "Do now",
-  },
-  "driver-equation": {
-    drivers: [
-      { name: "Users", note: "2.1M a month" },
-      { name: "Revenue per user", note: "$4.10, up 8%" },
-    ],
-    result: "Revenue",
-    resultNote: "$8.6M a month",
-    focus: "",
-  },
-  "process-flow": {
-    steps: [
-      { name: "Take the order", how: "One queue for every channel" },
-      { name: "Pick and pack", how: "Warehouse team, within two hours" },
-      { name: "Check the parcel", how: "Weight and label scan" },
-      { name: "Hand to carrier", how: "Two carriers, one pickup a day" },
-      { name: "Deliver", how: "Next day for 94% of parcels" },
-    ],
-    focus: "Check the parcel",
-  },
-  "issue-tree": {
-    question: "Why did repeat orders fall in Q3?",
-    branches: [
-      {
-        text: "Fewer customers came back",
-        children: [
-          { text: "The loyalty email stopped in July", status: "proven" },
-          { text: "A rival opened two stores nearby", status: "open" },
-        ],
-      },
-      {
-        text: "Customers came back but bought less",
-        children: [
-          { text: "Prices rose 6% in June", status: "disproven" },
-          { text: "Two best sellers were out of stock", status: "proven" },
-        ],
-      },
-    ],
-  },
-  timeline: {
-    steps: [
-      { date: "May", label: "Sign the lease", note: "Two sites" },
-      { date: "July", label: "Fit out", note: "Eight weeks" },
-      { date: "September", label: "Open", note: "Both sites" },
-    ],
-    focus: "Open",
-  },
-}
-
 const tooNarrowAtHalf: ReadonlySet<string> = new Set(["issue-tree standard"])
 
 describe("insert and update a block", () => {
@@ -264,7 +174,7 @@ describe("insert and update a block", () => {
         const by = agent(size)
         const { deck, slides } = await by.made({ format, style })
         for (const { name: block } of blocks()) {
-          const props = changed[block] ?? {}
+          const props = blockChanges[block] ?? {}
           const placed = await by.call("execute", {
             deck,
             script: `insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { x: 120, y: 120 } })`,
@@ -381,7 +291,7 @@ describe("insert and update a block", () => {
     const answer = await by.call("execute", {
       deck,
       script: `
-        const pair = insert({ kind: "block", block: "comparison", parent: "${slides[0]}", box: { x: 120, y: 320 }, ...${JSON.stringify(changed.comparison)} })
+        const pair = insert({ kind: "block", block: "comparison", parent: "${slides[0]}", box: { x: 120, y: 320 }, ...${JSON.stringify(blockChanges.comparison)} })
         get({ target: pair }).children.map((column) => get({ target: column }).box.w)
       `,
     })

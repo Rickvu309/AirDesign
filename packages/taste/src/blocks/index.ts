@@ -21,13 +21,16 @@ import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
 import { issueTree } from "./issue-tree.js"
 import { kpi } from "./kpi.js"
+import { line } from "./line.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
 import { shareBox } from "./share-box.js"
+import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
 import { table } from "./table.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
+import { waterfall } from "./waterfall.js"
 
 const definitions = [
   bar,
@@ -36,13 +39,16 @@ const definitions = [
   driverEquation,
   issueTree,
   kpi,
+  line,
   planTable,
   processFlow,
   shareBox,
+  stackedColumn,
   statement,
   table,
   timeline,
   twoByTwo,
+  waterfall,
 ]
 const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
   definitions.map((definition) => [definition.name, definition]),

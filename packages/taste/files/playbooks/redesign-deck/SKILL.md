@@ -16,7 +16,7 @@ Options, chosen by the form each old slide should take. Copy them from `kit`; ea
 - Titles in one place on every slide: `kit/title-block`.
 - A pie, a donut or nested circles becomes sorted bars: the `bar` block from the kit skill, or one share bar: the `share-box` block from the kit skill.
 - A gridded or banded table becomes a minimal one: the `table` block.
-- Periods: the `column` block from the kit skill or `charts/line`.
+- Periods: the `column` or `line` block from the kit skill.
 - A run of highlight slides over one exhibit becomes one slide: `kit/numbered-callout`.
 - Boxes and arrows drawn by hand become the `process-flow` block from the kit skill, or the `diagrams/architecture` recipe.
 - Sources: `kit/source-line`.
