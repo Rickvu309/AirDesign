@@ -1,8 +1,8 @@
 import { doomFromTree, measureWith, resolveSlide, type Theme, type TreeNode, type Variables } from "@airdesign/doom"
-import { BlockPropertyError, gridMost, list, share, text, type Values } from "../block-props.js"
+import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock, type Minimum } from "./definition.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 
 const tableProps = (rows: readonly (readonly string[])[]) => ({
@@ -141,6 +141,7 @@ export function tableBlock(definition: {
   readonly root: string
   readonly need: string
   readonly guidance: string
+  readonly minimum: Minimum
   readonly rows: readonly (readonly string[])[]
 }) {
   return defineBlock({
@@ -148,6 +149,7 @@ export function tableBlock(definition: {
     need: definition.need,
     guidance: definition.guidance,
     layout: "grid",
+    minimum: definition.minimum,
     props: tableProps(definition.rows),
     variants: [],
     build: (props, kit) => tableFrame(definition.name, definition.root, props, kit),
@@ -159,6 +161,7 @@ export const table = tableBlock({
   name: "table",
   root: "Table",
   need: "Look up exact values.",
+  minimum: blockRules({ w: 624 }),
   guidance:
     "Put the numbers the reader compares down a column. The first row is the header with each column's unit, the first column names the rows, and a last row starting Total becomes the total under a rule. More rows than a slide's body holds are refused: total the rest or split the slide.",
   rows: [

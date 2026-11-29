@@ -1,9 +1,10 @@
-import type { Props } from "@airdesign/doom"
+import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { checkLayout, type TemplateNode } from "./block-tree.js"
 import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { kitFor, parts } from "./parts/index.js"
+import { problemRules } from "./problem-rules.js"
 
 import core from "../files/variables/core.json" with { type: "json" }
 
@@ -23,17 +24,39 @@ describe("blocks and parts", () => {
       }
   })
 
-  it("holds every block's root at its declared minimum, which is no larger than its own box in any format", () => {
+  it("holds every block's root at the minimum of the layout it draws, no larger than its own box", () => {
     const { theme } = styles[0]!
-    for (const { name, minimum } of blocks())
+    for (const { name, forms } of blocks())
       for (const { name: format, size } of formats) {
-        const { box, sizing } = block(name, {}, { theme, size }).props as Props
+        const { box, sizing, origin } = block(name, {}, { theme, size }).props as Props
+        const { minimum } = forms.find(({ form }) => form === (origin.form ?? forms[0]!.form))!
         expect(sizing, `${name} ${format}`).toMatchObject({
           minW: minimum.w,
           ...(minimum.h === undefined ? {} : { minH: minimum.h }),
         })
         expect(box.w >= minimum.w && box.h >= (minimum.h ?? 0), `${name} ${format}`).toBe(true)
       }
+  })
+
+  it("draws every layout of every block with no problems when a person shrinks it to that layout's minimum", () => {
+    const estimate = measureWith({})
+    for (const { name, forms } of blocks())
+      for (const { form, minimum } of forms)
+        for (const { name: format, size } of formats)
+          for (const { id, theme } of styles) {
+            const { origin } = block(name, {}, { theme, size }).props as Props
+            const { base } = rebuildOf({ ...origin, form }, {}, { theme, size, room: {} })
+            const props = base.props as Props
+            const shrunk = { ...base, props: { ...props, box: { ...props.box, x: 0, y: 0, ...minimum } } }
+            const { doom } = doomFromTree({ theme, size, slides: [{ children: [shrunk] }] })
+            const problems = layoutProblems(
+              doom,
+              slidesOf(doom).map((slide) => slide.id),
+              estimate,
+              problemRules,
+            )
+            expect(problems, `${name} ${form} in ${id} / ${format}`).toEqual([])
+          }
   })
 
   it("builds every compound part using only simple parts", () => {
