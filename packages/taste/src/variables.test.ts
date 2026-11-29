@@ -84,6 +84,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "labelGap",
     "niceSteps",
   ]),
+  blur: each("blur", ["soft", "strong"]),
 }
 
 const looks = styles.flatMap((style) =>
@@ -100,9 +101,9 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("variables", () => {
-  it("lists 155 names in the 16 categories", () => {
+  it("lists 157 names in the 17 categories", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(155)
+    expect(Object.values(namesByCategory).flat()).toHaveLength(157)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {

@@ -86,6 +86,8 @@
   "opacity.200": 0.2,
   "opacity.300": 0.3,
   "opacity.400": 0.4,
+  "blur.soft": 8,
+  "blur.strong": 24,
   "chart.barShare": 0.6,
   "chart.tickTarget": 4,
   "chart.nameShare": 0.4,
