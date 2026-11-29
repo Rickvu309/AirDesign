@@ -1,3 +1,4 @@
+import * as doom from "@airdesign/doom"
 import { describe, expect, it, vi } from "vitest"
 import { hitChain } from "@/editing/hit-test"
 import { grow, paint, spot } from "./testing/doom-fixtures"
@@ -93,6 +94,31 @@ describe("what a click reaches", () => {
     ])
     expect(hitChain(lined.geometry.roots, { x: 200, y: 3 }, 4)).not.toBeNull()
     expect(hitChain(lined.geometry.roots, { x: 200, y: 30 }, 4)).toBeNull()
+  })
+
+  it("selects a line from anywhere on its label", () => {
+    const labelled = grow([
+      {
+        type: "shape",
+        name: "line",
+        props: {
+          strokes: paint,
+          stroke: { weight: 2, align: "center", dash: "solid" },
+          text: { ...doom.textFromMarkdown("Sends orders over HTTPS", "body"), resize: "widthAndHeight" },
+          geometry: {
+            kind: "line",
+            start: { x: 0, y: 100 },
+            end: { x: 800, y: 100 },
+            route: "straight",
+            arrows: ["none", "none"],
+          },
+        },
+      },
+    ])
+    expect(hitChain(labelled.geometry.roots, { x: 400, y: 118 }, 4)?.map((each) => each.id)).toEqual([
+      labelled.ids.line,
+    ])
+    expect(hitChain(labelled.geometry.roots, { x: 400, y: 160 }, 4)).toBeNull()
   })
 
   it("checks the painted stroke within the padded path bounds and skips it beyond them", () => {

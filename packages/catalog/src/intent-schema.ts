@@ -64,6 +64,8 @@ const descriptions: Readonly<Record<string, string>> = {
   "$defs.change.properties.route": "How a line runs between its ends.",
   "$defs.change.properties.lane":
     "Where an elbow line's middle leg runs: a y when its start leaves a top or bottom side, else an x.",
+  "$defs.change.properties.labelAt":
+    "Where a line's text sits along its route, 0 at its start to 1 at its end. Left out: the middle, or the gap its graph keeps.",
   "$defs.change.properties.box":
     "x, y, w, h in pixels on the slide, or inside the frame you add into. update, replace and move keep what you leave out. insert takes all four, or none for the largest free area.",
   "$defs.change.properties.name": "Layer name, or with variables the deck's name. Never empty.",

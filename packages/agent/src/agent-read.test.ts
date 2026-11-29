@@ -190,6 +190,13 @@ describe("readForAgent of a line", () => {
     expect(line).toContain(`from=${ids.card}:bottom route=elbow lane=300`)
   })
 
+  it("reads a line's label and where it sits back as the fields that set them", () => {
+    const doom = build(richDeck(), change({ op: "update", target: more.line, text: "Sends orders", labelAt: 0.3 }))
+    const line = lines(readForAgent(doom, "all")).find((each) => each.includes(more.line))
+    expect(line).toContain("labelAt=0.3")
+    expect(line).toContain('text="Sends orders"')
+  })
+
   it("rounds fractional attachments and omits a centered attachment", () => {
     const doom = apply(richDeck(), [
       {

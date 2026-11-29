@@ -2,6 +2,12 @@ import * as doom from "@airdesign/doom"
 
 export function blankLine(text: doom.Text, theme: doom.Theme, node: doom.Resolved): doom.ResolvedLine {
   const style = theme.textStyles[text.style]
+  const route = node.geometry?.kind === "line" ? node.geometry : undefined
+  if (route !== undefined) {
+    const h = style.size * style.lineHeight
+    const at = doom.spotAlong(doom.routeSpots(route.points, route.route === "curve"), 0.5)
+    return { start: 0, end: 0, x: at.x - 1, y: at.y - h / 2, w: 2, h, ink: 0, align: "center", runs: [] }
+  }
   const area = doom.textArea(node.geometry, node.box.w, node.box.h)
   const padding = text.padding ?? { t: 0, r: 0, b: 0, l: 0 }
   const h = style.size * style.lineHeight

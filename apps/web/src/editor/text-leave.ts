@@ -46,6 +46,11 @@ export function leaveWrites(
   return { writes: leaveEmptyWrites(left), seen: paintedIn(view, left) }
 }
 
+export function blankTextOf(view: doom.Doom, id: doom.NodeId): doom.Text {
+  if (propOf(view.nodes.get(id), "geometry")?.kind !== "line") return blankTextFor(holdsPaint(view, id))
+  return { ...doom.textFromMarkdown("", doom.labelStyle), resize: "widthAndHeight", paras: [{ align: "center" }] }
+}
+
 export function blankTextFor(painted: boolean): doom.Text {
   const blank = doom.textFromMarkdown("", "body")
   return painted

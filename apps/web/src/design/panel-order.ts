@@ -9,7 +9,7 @@ export const panelOrder: Readonly<Record<PanelKind | "slide", readonly PanelSect
   shape: ["alignment", "fills", "border", "selectionColors", "geometry"],
   picture: ["alignment", "pictureFill", "border"],
   icon: ["alignment", "pictureFill"],
-  connector: ["alignment", "border"],
+  connector: ["alignment", "text", "border"],
   group: ["alignment", "selectionColors"],
   frame: ["alignment", "fills", "border", "selectionColors"],
   many: ["alignment", "text", "textFill", "fills", "link", "border", "selectionColors"],

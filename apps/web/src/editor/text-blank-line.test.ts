@@ -24,6 +24,28 @@ describe("the caret line of an empty text", () => {
     expect(blankLine(blank("bottom"), testTheme, node("box")).y).toBeCloseTo(200 - line)
   })
 
+  it("sits halfway along a line, where its label will be", () => {
+    const lined = grow([
+      {
+        type: "shape",
+        name: "line",
+        props: {
+          strokes: paint,
+          geometry: {
+            kind: "line",
+            start: { x: 0, y: 40 },
+            end: { x: 400, y: 40 },
+            route: "straight",
+            arrows: ["none", "none"],
+          },
+        },
+      },
+    ])
+    const caret = blankLine(blank("top"), testTheme, lined.geometry.byId.get(lined.ids.line as doom.NodeId)!.node)
+    expect(caret.x + caret.w / 2).toBeCloseTo(200)
+    expect(caret.y + caret.h / 2).toBeCloseTo(0)
+  })
+
   it("sits in a preset's text area, not its box", () => {
     const caret = blankLine(blank("center"), testTheme, node("peak"))
     expect(caret).toMatchObject({ x: 100, w: 200 })

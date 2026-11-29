@@ -382,17 +382,18 @@ describe("refusal notes in the operation's own words", () => {
     expect(note).not.toMatch(/\binto\b|component|tokens/)
   })
 
-  it("lists only the fields a line takes when it is given text", async () => {
+  it("lists only the fields a line takes when it is given a fill", async () => {
     const by = agent()
     const { deck, slides } = await by.made()
     const answer = await by.call("execute", {
       deck,
-      script: `insert({ parent: "${slides[0]!}", kind: "line", text: "Go" })`,
+      script: `insert({ parent: "${slides[0]!}", kind: "line", fill: "accent1" })`,
     })
     const note = String(answer.fields.note)
-    expect(note).toContain("A line takes no text. Its fields: parent, kind, box, name,")
+    expect(note).toContain("A line takes no fill. Its fields: parent, kind, box, name,")
     expect(note).toContain("stroke, strokeWidth, dash, arrow")
-    expect(note).not.toMatch(/\b(text|fill|slide|into)\b,/)
+    expect(note).toContain("text, textStyle")
+    expect(note).not.toMatch(/\b(fill|padding|slide|into)\b,/)
     expect(answer.fields).not.toHaveProperty("form")
   })
 })

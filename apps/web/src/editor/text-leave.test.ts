@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { blankTextFor, holdsPaint, leaveEmptyWrites } from "./text-leave"
+import { blankTextFor, blankTextOf, holdsPaint, leaveEmptyWrites } from "./text-leave"
 import { grow, paint, spot } from "./testing/doom-fixtures"
 
 const blank = doom.textFromMarkdown("", "body")
@@ -51,5 +51,32 @@ describe("the words a shape starts with", () => {
 
   it("lets a bare text box grow with its words", () => {
     expect(blankTextFor(false)).toMatchObject({ chars: "", resize: "height", alignV: "top" })
+  })
+
+  it("starts a line's label in the label style, hugging its words, centred", () => {
+    const { view, ids } = grow([
+      {
+        type: "shape",
+        name: "line",
+        props: {
+          strokes: paint,
+          geometry: {
+            kind: "line",
+            start: { x: 0, y: 0 },
+            end: { x: 400, y: 0 },
+            route: "straight",
+            arrows: ["none", "none"],
+          },
+        },
+      },
+      { type: "shape", name: "card", props: { box: spot(0, 0, 200, 100), fills: paint } },
+    ])
+    expect(blankTextOf(view, ids.line as doom.NodeId)).toMatchObject({
+      chars: "",
+      style: doom.labelStyle,
+      resize: "widthAndHeight",
+      paras: [{ align: "center" }],
+    })
+    expect(blankTextOf(view, ids.card as doom.NodeId)).toEqual(blankTextFor(true))
   })
 })
