@@ -41,10 +41,10 @@ describe("blocks and parts", () => {
   const estimate = measureWith({})
   for (const { name: format, size } of formats)
     for (const { id, theme } of styles)
-      it(`draws every layout of every block with no problems when a person shrinks it to that layout's minimum in ${id} / ${format}`, () => {
-        for (const { name, forms } of blocks())
+      for (const { name, forms } of blocks())
+        it(`draws every ${name} layout with no problems at its minimum in ${id} / ${format}`, () => {
+          const { origin } = block(name, {}, { theme, size }).props as Props
           for (const { form, minimum } of forms) {
-            const { origin } = block(name, {}, { theme, size }).props as Props
             const { base } = rebuildOf({ ...origin, form }, {}, { theme, size, room: {} })
             const props = base.props as Props
             const shrunk = { ...base, props: { ...props, box: { ...props.box, x: 0, y: 0, ...minimum } } }
@@ -57,7 +57,7 @@ describe("blocks and parts", () => {
             )
             expect(problems, `${name} ${form}`).toEqual([])
           }
-      })
+        })
 
   it("builds every compound part using only simple parts", () => {
     for (const part of parts) if (part.tier === "compound") expect(() => part.build({}, kitFor(part))).not.toThrow()
@@ -202,10 +202,12 @@ describe("part settings", () => {
         .sort(),
     ).toEqual(drawn)
     for (const { id, theme } of styles)
-      for (const { name: format, size } of formats)
+      for (const { name: format, size } of formats) {
+        const variables = variablesOf(theme, size)
         expect(
-          drawn.filter((name) => variablesOf(theme, size)[name] === undefined),
+          drawn.filter((name) => variables[name] === undefined),
           `${id} ${format}`,
         ).toEqual([])
+      }
   })
 })

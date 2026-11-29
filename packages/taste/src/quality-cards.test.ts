@@ -20,6 +20,11 @@ describe("every block passes its quality card", () => {
       expect(card, `${name} has no card`).toBeDefined()
       const code = measures[name] ?? {}
       const onCard = new Set(card?.measures.map(({ id }) => id))
+      const examples = () =>
+        styles.flatMap(({ id: style, theme }) =>
+          formats.map((format) => ({ style, format, layers: layersOf(name, theme, format) })),
+        )
+      let drawn: ReturnType<typeof examples> | undefined
       const faults = [
         ...Object.keys(code)
           .filter((id) => !onCard.has(id))
@@ -30,18 +35,16 @@ describe("every block passes its quality card", () => {
             return [
               `${id} has no code in src/testing/measures/${name}.ts. Write it from its how, or fix the how: ${how}`,
             ]
-          return styles.flatMap(({ id: style, theme }) =>
-            formats.flatMap((format) => {
-              const values = measure(layersOf(name, theme, format), format.size)
-              if (values.length === 0) return [`${id} measured nothing in ${style} ${format.name}`]
-              return values
-                .filter((value) => !(value >= min && value <= max))
-                .map(
-                  (value) =>
-                    `${id} is ${String(round(value))} ${unit} in ${style} ${format.name}, outside ${String(min)} to ${String(max)}`,
-                )
-            }),
-          )
+          return (drawn ??= examples()).flatMap(({ style, format, layers }) => {
+            const values = measure(layers, format.size)
+            if (values.length === 0) return [`${id} measured nothing in ${style} ${format.name}`]
+            return values
+              .filter((value) => !(value >= min && value <= max))
+              .map(
+                (value) =>
+                  `${id} is ${String(round(value))} ${unit} in ${style} ${format.name}, outside ${String(min)} to ${String(max)}`,
+              )
+          })
         }),
       ]
       expect(faults).toEqual([])

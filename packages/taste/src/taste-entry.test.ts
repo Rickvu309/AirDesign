@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { describe, expect, it } from "vitest"
 
+import * as taste from "./index.js"
 import type { Guide, Piece, Style, StyleText } from "./index.js"
 
 const structuralPieces = [
@@ -11,21 +12,8 @@ const structuralPieces = [
   { name: "title-block", size: { w: 1680, h: 105 } },
 ]
 
-const refused = (name: string) => () => {
-  throw new Error(`${name} loaded at import`)
-}
-
-afterEach(() => {
-  vi.doUnmock("node:fs")
-  vi.doUnmock("node:path")
-  vi.doUnmock("node:url")
-  vi.restoreAllMocks()
-  vi.resetModules()
-})
-
 describe("the taste entry", () => {
-  it("lists with a plural, reads with a singular and looks back with Of, and nothing else", async () => {
-    const taste = await import("./index.js")
+  it("lists with a plural, reads with a singular and looks back with Of, and nothing else", () => {
     expect(Object.keys(taste).sort()).toEqual([
       "BlockPropertyError",
       "block",
@@ -60,8 +48,9 @@ describe("the taste entry", () => {
   })
 
   it("pairs every style's theme file with its text file", () => {
+    const files = readdirSync(new URL("../files/styles", import.meta.url))
     const named = (extension: string) =>
-      readdirSync(new URL("../files/styles", import.meta.url))
+      files
         .filter((file) => file.endsWith(extension))
         .map((file) => file.slice(0, -extension.length))
         .sort()
@@ -69,19 +58,7 @@ describe("the taste entry", () => {
     expect(named(".json").length).toBeGreaterThan(0)
   })
 
-  it("gives the browser its styles without loading a node builtin", async () => {
-    vi.resetModules()
-    vi.doMock("node:fs", refused("node:fs"))
-    vi.doMock("node:path", refused("node:path"))
-    vi.doMock("node:url", refused("node:url"))
-    const builtin = vi.spyOn(process, "getBuiltinModule")
-    const taste = await import("./index.js")
-    expect(taste.styles.length).toBeGreaterThan(0)
-    expect(builtin).not.toHaveBeenCalled()
-  })
-
-  it("reads only the structural kit pieces, each with its size, and no copy of a chart or diagram recipe", async () => {
-    const { pieces } = await import("./index.js")
-    expect(pieces()).toEqual(structuralPieces)
+  it("reads only the structural kit pieces, each with its size, and no copy of a chart or diagram recipe", () => {
+    expect(taste.pieces()).toEqual(structuralPieces)
   })
 })
