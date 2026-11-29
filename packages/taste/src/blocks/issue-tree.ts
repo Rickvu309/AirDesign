@@ -76,7 +76,7 @@ export const issueTree = defineBlock({
   guidance:
     "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves. In a narrow box the hypotheses take a narrower column.",
   layout: "graph",
-  minimum: blockRules({ w: 1024 }),
+  minimum: { regular: blockRules({ w: 1344 }), compact: blockRules({ w: 1024 }) },
   props: {
     question: text("Why did operating profit fall 12% in Q3?"),
     branches: branches(
