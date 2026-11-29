@@ -5,8 +5,7 @@ import { defineBlock } from "./definition.js"
 
 type Placed = { readonly branch: Branch; readonly depth: number; readonly parent: string | undefined }
 
-const rules = blockRules({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8 })
-const leafShares = blockRules({ regular: 4, compact: 2 })
+const rules = blockRules({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, fullSizeChars: 80, leafShare: 3 })
 
 const statusWords: Readonly<Record<Finding, string>> = { proven: "Proven", disproven: "Disproven", open: "Open" }
 const tones = { proven: "emphasised", disproven: "muted", open: "default" } as const
@@ -74,9 +73,9 @@ export const issueTree = defineBlock({
   name: "issue-tree",
   need: "Map hypotheses.",
   guidance:
-    "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves. In a narrow box the hypotheses take a narrower column.",
+    "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves.",
   layout: "graph",
-  minimum: { regular: blockRules({ w: 1344 }), compact: blockRules({ w: 1024 }) },
+  minimum: blockRules({ w: 1184 }),
   props: {
     question: text("Why did operating profit fall 12% in Q3?"),
     branches: branches(
@@ -92,6 +91,7 @@ export const issueTree = defineBlock({
                 { text: "Each customer ordered less: basket size flat", status: "disproven" },
               ],
             },
+            { text: "Mix shifted to cheaper products: premium share held", status: "disproven" },
           ],
         },
         {
@@ -106,8 +106,7 @@ export const issueTree = defineBlock({
     ),
   },
   variants: [],
-  forms: ["regular", "compact"],
-  build: ({ question, branches: tree }, kit, form) => {
+  build: ({ question, branches: tree }, kit) => {
     if (question.trim() === "")
       throw new BlockPropertyError("question", "issue-tree: ask the question the tree answers")
     if (tree.length < 2 || tree.length > rules.split)
@@ -121,7 +120,8 @@ export const issueTree = defineBlock({
       refuse(
         `the tree has ${String(leaves.length)} leaves; keep ${String(rules.leaves)} at most, or give each branch its own slide`,
       )
-    const small = leaves.length > rules.fullSizeLeaves
+    const small =
+      leaves.length > rules.fullSizeLeaves || leaves.some(({ branch }) => branch.text.length > rules.fullSizeChars)
     const nodes = all.map((each) =>
       isLeaf(each)
         ? leafRow(kit, each, levels, small)
@@ -157,7 +157,7 @@ export const issueTree = defineBlock({
           mode: "graph",
           direction: "right",
           arrange: "tree",
-          ranks: [...Array.from({ length: levels }, () => ({ fr: 1 })), { fr: leafShares[form] }],
+          ranks: [...Array.from({ length: levels }, () => ({ fr: 1 })), { fr: rules.leafShare }],
           rankGap: levels === 2 ? "{space.700}" : "{space.600}",
           gap: "{space.100}",
           padding: { t: 0, r: 0, b: 0, l: 0 },

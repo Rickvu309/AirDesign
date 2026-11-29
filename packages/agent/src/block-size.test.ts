@@ -68,11 +68,11 @@ describe("a block's size", () => {
   it("refuses to place or resize a block below the minimum of its layout, naming it and the narrower layout", async () => {
     const by = agent(formats[0]!.size)
     const { deck, slides } = await by.made()
-    const { minimum, forms } = blocks().find(({ name }) => name === "issue-tree")!
+    const { minimum, forms } = blocks().find(({ name }) => name === "driver-equation")!
     const regular = forms[0]!.minimum.w
     const place = (box: object) =>
       by.execute(
-        `insert({ kind: "block", block: "issue-tree", parent: "${slides[0]}", box: ${JSON.stringify(box)} })`,
+        `insert({ kind: "block", block: "driver-equation", parent: "${slides[0]}", box: ${JSON.stringify(box)} })`,
         deck,
       )
     const refusal = (least: number) => ({
