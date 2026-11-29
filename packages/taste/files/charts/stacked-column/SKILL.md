@@ -11,7 +11,7 @@ Columns over periods, each split into the parts that make its total: revenue by 
 
 - A total over 3 to 10 periods, in time order, where the message is about one part or about the mix shifting under the total.
 - 2 to 5 parts. Above 5, keep the 4 that matter and sum the rest into "Other", on top.
-- Values of zero or more. A single total over time is a `charts/column`; steps from one total to another are a `charts/waterfall`.
+- Values of zero or more. A single total over time is the `column` block from the kit skill; steps from one total to another are a `charts/waterfall`.
 
 ## The rules
 

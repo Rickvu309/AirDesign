@@ -123,9 +123,8 @@ function drawn({ props, children, ...node }: TreeNode): TreeNode {
 
 export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards()): readonly Check[] {
   if (!all.has(name)) throw new CardError(`${name} has no card in packages/taste/files/cards`)
-  return [name, ...partsOf(name)].flatMap((card) =>
-    (all.get(card)?.rules ?? []).map(({ id, rule }) => ({ card, id, rule })),
-  )
+  const parts = partsOf(name).filter((part) => all.get(part)?.kind === "part")
+  return [name, ...parts].flatMap((card) => (all.get(card)?.rules ?? []).map(({ id, rule }) => ({ card, id, rule })))
 }
 
 export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()): Sheet {

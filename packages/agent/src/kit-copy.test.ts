@@ -157,6 +157,26 @@ function treeOf(fold: doom.Doom, root: doom.NodeId): Readonly<Record<string, unk
 
 const changed: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   kpi: { value: "53%", label: "Operating margin", reference: "vs 48% target" },
+  bar: {
+    rows: [
+      ["Nordics", 120],
+      ["Benelux", -40],
+      ["Iberia", 0],
+      ["Baltics", null],
+    ],
+    focus: "Benelux",
+    suffix: "%",
+  },
+  column: {
+    rows: [
+      ["2024", 12.5],
+      ["2025", -8],
+      ["2026E", 20],
+    ],
+    focus: "2026E",
+    order: "ranked",
+    title: "",
+  },
   statement: { kicker: "", statement: "Close the Leeds plant by June", support: "Saves $3.1M a year" },
   comparison: {
     options: [

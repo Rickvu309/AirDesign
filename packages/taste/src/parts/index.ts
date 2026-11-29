@@ -1,5 +1,6 @@
 import { type Child, checkLayout, markPart, type TemplateNode } from "../block-tree.js"
 import { axis } from "./axis.js"
+import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
 import { caption } from "./caption.js"
 import { card } from "./card.js"
@@ -11,11 +12,14 @@ import { listItem } from "./list-item.js"
 import { milestone } from "./milestone.js"
 import { operator } from "./operator.js"
 import { progressBar } from "./progress-bar.js"
+import { referenceLine } from "./reference-line.js"
 import { rule } from "./rule.js"
 import { timeAxis } from "./time-axis.js"
+import { valueLabel } from "./value-label.js"
 
 type Part = {
   readonly name: string
+  readonly props: Readonly<Record<string, { readonly options?: readonly unknown[] }>>
   readonly group: Group
   readonly tier: "simple" | "compound"
   readonly build: (props: unknown, kit: Kit, content?: readonly Child[]) => TemplateNode
@@ -23,6 +27,7 @@ type Part = {
 
 export const parts: readonly Part[] = [
   axis,
+  bar,
   bigNumber,
   caption,
   card,
@@ -33,11 +38,16 @@ export const parts: readonly Part[] = [
   milestone,
   operator,
   progressBar,
+  referenceLine,
   rule,
   timeAxis,
+  valueLabel,
 ]
 
 const registered = new Map(parts.map((part) => [part.name, part]))
+
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
 
 export function kitFor(
   owner: { readonly name: string; readonly tier?: Part["tier"] },
@@ -57,7 +67,9 @@ export function kitFor(
       const node = part.build(props, kitFor(part, used), children)
       if (layout !== undefined && node.props?.layout !== undefined)
         throw new Error(`${owner.name}: ${name} lays out its own content`)
-      return markPart({ ...node, props: { ...node.props, ...placed } })
+      const own = node.props?.plot
+      const plot = isRecord(own) && isRecord(placed.plot) ? { plot: { ...own, ...placed.plot } } : {}
+      return markPart({ ...node, props: { ...node.props, ...placed, ...plot } })
     },
   }
 }

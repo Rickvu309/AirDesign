@@ -24,7 +24,8 @@ function listBlocks(): string {
       const properties = Object.entries(props).map(
         ([key, { type, default: value }]) => `  - \`${key}\` (${type}). Default: \`${JSON.stringify(value)}\`.`,
       )
-      return [`- \`${name}\`. ${need}`, ...properties, `  - Variants: ${variants.join(", ")}.`].join("\n")
+      const kinds = variants.length === 0 ? [] : [`  - Variants: ${variants.join(", ")}.`]
+      return [`- \`${name}\`. ${need}`, ...properties, ...kinds].join("\n")
     })
     .join("\n")
 }

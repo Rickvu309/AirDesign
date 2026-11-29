@@ -1,15 +1,9 @@
-import fs from "node:fs"
-import path from "node:path"
-
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
-
-const recipe = fs.readFileSync(path.resolve(import.meta.dirname, "../../taste/files/charts/bar/SKILL.md"), "utf8")
-const script = /```js\n([\s\S]*?)```/.exec(recipe)![1]!
 
 it("lays a chart out on the 4:3 format's margin and body in a 1440 by 1080 deck", async () => {
   const start = () =>
@@ -32,8 +26,8 @@ it("lays a chart out on the 4:3 format's margin and body in a 1440 by 1080 deck"
   expect(read.result).toEqual([1440, 96, 1248, 8])
 
   const slide = (await run('insert({ kind: "slide" })', deck)).result as string
-  await run(script.replace('"<slide id>"', JSON.stringify(slide)), deck)
+  await run(`insert({ kind: "block", block: "column", parent: ${JSON.stringify(slide)} })`, deck)
   const fold = decks.decks.get(deck as never)!
-  const chart = [...fold.nodes.values()].find((node) => node.name === "Bar chart")!
+  const chart = [...fold.nodes.values()].find((node) => node.name === "Column chart")!
   expect(doom.propOf(chart, "box")).toMatchObject({ x: 96, y: 280, w: 1248, h: 680 })
 })

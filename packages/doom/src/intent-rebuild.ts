@@ -39,10 +39,13 @@ const mergedBox = (now: Box, was: Box, wanted: Box): Box =>
 function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): Bound | undefined {
   const next = propOf(pair.next, "bound") ?? {}
   const now = propOf(pair.current, "bound") ?? {}
+  const was = propOf(pair.base, "bound") ?? {}
   const handSet = (field: string) => {
     const prop = field.split(".")[0] as PropName
+    if (!keptByHand(prop, root)) return false
+    if (pair.current !== undefined && was[field] !== undefined && now[field] === undefined) return true
     const merged = { [prop]: mergedValue(prop, pair, root, ids) }
-    return keptByHand(prop, root) && !sameValue(fieldValue(merged, field), fieldValue(pair.next, field))
+    return !sameValue(fieldValue(merged, field), fieldValue(pair.next, field))
   }
   const fields = [...new Set([...Object.keys(next), ...Object.keys(now)])]
   const kept = fields.flatMap((field) => {

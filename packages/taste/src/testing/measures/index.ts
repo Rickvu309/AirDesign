@@ -1,4 +1,6 @@
 import type { Layer } from "../layers.js"
+import { bar } from "./bar.js"
+import { column } from "./column.js"
 import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
 import { kpi } from "./kpi.js"
@@ -13,6 +15,8 @@ export type MeasureOf = (
 ) => readonly number[]
 
 export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf>>>> = {
+  bar,
+  column,
   comparison,
   "driver-equation": driverEquation,
   kpi,

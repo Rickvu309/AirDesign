@@ -1,0 +1,768 @@
+{
+  "block": "bar",
+  "definition": "sha256:db86629e0beb87491816b9fcd3d2e678c083b746eecc21b3a8dcb88069e463f1",
+  "checklist": "sha256:a6bb71bc99015b529e89b583e2b4982b82a21ca2336ea966cbb3d76805e68f43",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-29",
+  "answers": {
+    "clinical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Germany 412, France 268, United Kingdom 231, Spain 164, Italy 120 run largest to smallest with the catch-all Other (96) last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Six flat horizontal rectangles with crisp square ends and no shadow, 3D or perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Only the Germany bar is strong blue and the rest are grey; the title says Germany brings in the most revenue."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Single-series chart with one bar per market, no clusters, so the rule does not apply."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Not a grouped chart: one bar per category with even spacing, so the rule does not apply."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Not a 100% stacked chart, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name (Germany, France, United Kingdom, Spain, Italy, Other) sits directly left of its own bar at the same height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain country names and the subtitle says 'by market', with the title also naming Germany."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name is 'United Kingdom', which fits on one line and is not truncated or cryptic."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels are right-aligned to a shared edge at about x=283 next to the axis line."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Category labels are full names with no abbreviation; FY26 and $M appear only in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are dark slate text on white background, clearly above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values (412, 268, 231, 164, 120, 96) are positive and sit just to the right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Chart uses horizontal bars, not columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are plain three-digit or shorter integers (412 to 96) in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark slate text on white background, clearly above 4.5:1; the 412 is bold."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Germany brings in the most revenue' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Germany brings in the most revenue, which the longest highlighted bar (412) shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 6 words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject, Germany, and the finding follows at once."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by market, Europe, FY26, $M' gives measure, geography, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (FY26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is dark slate text and the slate-grey subtitle is large text on white background, both above the AA threshold."
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Germany 412, France 268, United Kingdom 231, Spain 164, Italy 120 run largest to smallest with the catch-all Other (96) last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Six flat horizontal rectangles with crisp square ends and no shadow, 3D or perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Only the Germany bar is bright blue and the rest are grey; the title says Germany brings in the most revenue."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Single-series chart with one bar per market, no clusters, so the rule does not apply."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Not a grouped chart: one bar per category with even spacing, so the rule does not apply."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Not a 100% stacked chart, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name (Germany, France, United Kingdom, Spain, Italy, Other) sits directly left of its own bar at the same height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain country names and the subtitle says 'by market', with the title also naming Germany."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name is 'United Kingdom', which fits on one line and is not truncated or cryptic."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels are right-aligned to a shared edge at about x=283 next to the axis line."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Category labels are full names with no abbreviation; FY26 and $M appear only in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are near-black navy text on white background, clearly above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values (412, 268, 231, 164, 120, 96) are positive and sit just to the right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Chart uses horizontal bars, not columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are plain three-digit or shorter integers (412 to 96) in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black navy text on white background, clearly above 4.5:1; the 412 is bold."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Germany brings in the most revenue' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Germany brings in the most revenue, which the longest highlighted bar (412) shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 6 words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject, Germany, and the finding follows at once."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by market, Europe, FY26, $M' gives measure, geography, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (FY26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black navy text and the mid-grey subtitle is large text on white background, both above the AA threshold."
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Germany 412, France 268, United Kingdom 231, Spain 164, Italy 120 run largest to smallest with the catch-all Other (96) last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Six flat horizontal rectangles with crisp square ends and no shadow, 3D or perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Only the Germany bar is rust-orange and the rest are grey; the title says Germany brings in the most revenue."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Single-series chart with one bar per market, no clusters, so the rule does not apply."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Not a grouped chart: one bar per category with even spacing, so the rule does not apply."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Not a 100% stacked chart, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name (Germany, France, United Kingdom, Spain, Italy, Other) sits directly left of its own bar at the same height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain country names and the subtitle says 'by market', with the title also naming Germany."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name is 'United Kingdom', which fits on one line and is not truncated or cryptic."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels are right-aligned to a shared edge at about x=288 next to the axis line."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Category labels are full names with no abbreviation; FY26 and $M appear only in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are near-black text on cream background, clearly above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values (412, 268, 231, 164, 120, 96) are positive and sit just to the right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Chart uses horizontal bars, not columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are plain three-digit or shorter integers (412 to 96) in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black text on cream background, clearly above 4.5:1; the 412 is bold."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Germany brings in the most revenue' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Germany brings in the most revenue, which the longest highlighted bar (412) shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 6 words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject, Germany, and the finding follows at once."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by market, Europe, FY26, $M' gives measure, geography, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (FY26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black text and the warm-grey subtitle is large text on cream background, both above the AA threshold."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Germany 412, France 268, United Kingdom 231, Spain 164, Italy 120 run largest to smallest with the catch-all Other (96) last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Six flat horizontal rectangles with crisp square ends and no shadow, 3D or perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Only the Germany bar is light blue and the rest are grey; the title says Germany brings in the most revenue."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Single-series chart with one bar per market, no clusters, so the rule does not apply."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Not a grouped chart: one bar per category with even spacing, so the rule does not apply."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Not a 100% stacked chart, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name (Germany, France, United Kingdom, Spain, Italy, Other) sits directly left of its own bar at the same height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain country names and the subtitle says 'by market', with the title also naming Germany."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name is 'United Kingdom', which fits on one line and is not truncated or cryptic."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels are right-aligned to a shared edge at about x=291 next to the axis line."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Category labels are full names with no abbreviation; FY26 and $M appear only in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are white text on dark navy background, clearly above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values (412, 268, 231, 164, 120, 96) are positive and sit just to the right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Chart uses horizontal bars, not columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are plain three-digit or shorter integers (412 to 96) in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are white text on dark navy background, clearly above 4.5:1; the 412 is bold."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Germany brings in the most revenue' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Germany brings in the most revenue, which the longest highlighted bar (412) shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 6 words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject, Germany, and the finding follows at once."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by market, Europe, FY26, $M' gives measure, geography, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (FY26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is white text and the light grey-blue subtitle is large text on dark navy background, both above the AA threshold."
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Germany 412, France 268, United Kingdom 231, Spain 164, Italy 120 run largest to smallest with the catch-all Other (96) last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Six flat horizontal rectangles with crisp square ends and no shadow, 3D or perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Only the Germany bar is royal blue and the rest are grey; the title says Germany brings in the most revenue."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Single-series chart with one bar per market, no clusters, so the rule does not apply."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Not a grouped chart: one bar per category with even spacing, so the rule does not apply."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Not a 100% stacked chart, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name (Germany, France, United Kingdom, Spain, Italy, Other) sits directly left of its own bar at the same height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain country names and the subtitle says 'by market', with the title also naming Germany."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name is 'United Kingdom', which fits on one line and is not truncated or cryptic."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels are right-aligned to a shared edge at about x=288 next to the axis line."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Category labels are full names with no abbreviation; FY26 and $M appear only in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are near-black text on white background, clearly above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values (412, 268, 231, 164, 120, 96) are positive and sit just to the right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Chart uses horizontal bars, not columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are plain three-digit or shorter integers (412 to 96) in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black text on white background, clearly above 4.5:1; the 412 is bold."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Germany brings in the most revenue' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Germany brings in the most revenue, which the longest highlighted bar (412) shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 6 words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject, Germany, and the finding follows at once."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by market, Europe, FY26, $M' gives measure, geography, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (FY26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black text and the mid-grey subtitle is large text on white background, both above the AA threshold."
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Germany 412, France 268, United Kingdom 231, Spain 164, Italy 120 run largest to smallest with the catch-all Other (96) last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Six flat horizontal rectangles with crisp square ends and no shadow, 3D or perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Only the Germany bar is deep navy-blue and the rest are grey; the title says Germany brings in the most revenue."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Single-series chart with one bar per market, no clusters, so the rule does not apply."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Not a grouped chart: one bar per category with even spacing, so the rule does not apply."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Bars are not stacked, so the rule does not apply."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "Not a 100% stacked chart, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name (Germany, France, United Kingdom, Spain, Italy, Other) sits directly left of its own bar at the same height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain country names and the subtitle says 'by market', with the title also naming Germany."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name is 'United Kingdom', which fits on one line and is not truncated or cryptic."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels are right-aligned to a shared edge at about x=295 next to the axis line."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Category labels are full names with no abbreviation; FY26 and $M appear only in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are dark navy text on pale blue-white background, clearly above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values (412, 268, 231, 164, 120, 96) are positive and sit just to the right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Chart uses horizontal bars, not columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are shown, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are plain three-digit or shorter integers (412 to 96) in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark navy text on pale blue-white background, clearly above 4.5:1; the 412 is bold."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Germany brings in the most revenue' sits above the chart with a subtitle beneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Germany brings in the most revenue, which the longest highlighted bar (412) shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 6 words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject, Germany, and the finding follows at once."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue by market, Europe, FY26, $M' gives measure, geography, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names reporting unit (Group), measure with unit (revenue, $M) and period (FY26)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is dark navy text and the slate subtitle is large text on pale blue-white background, both above the AA threshold."
+      }
+    }
+  }
+}

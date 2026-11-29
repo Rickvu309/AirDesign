@@ -16,7 +16,7 @@ Options, chosen by the moment in the talk. Copy them from `kit`; each recipe is 
 - The opening: `kit/cover`. One line the room must keep: the `statement` block from the kit skill.
 - One number the room remembers: the `kpi` block from the kit skill or a lone `bigNumber`, with what it compares to.
 - A share of a market or a whole: the `share-box` block from the kit skill, one bar in place of a pie.
-- Growth over time: `charts/column` or `charts/line`. Ranked items: `charts/bar`.
+- Growth over time: the `column` block from the kit skill or `charts/line`. Ranked items: the `bar` block from the kit skill.
 - What comes next: the `timeline` block from the kit skill. Where the talk is: `kit/section-tracker`.
 - Two ways compared, ours and theirs: the `comparison` block from the kit skill.
 

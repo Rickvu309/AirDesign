@@ -190,6 +190,20 @@ describe("writers keep a binding only where the value is the variable's", () => 
     expect(stale(landed(doom, [{ node: ids.deck, prop: "theme", value: restyled }]).after)).toEqual([])
   })
 
+  it("keeps a root's hand-placed box sides unbound through a rebuild, even where they equal the variable", () => {
+    const doom = build(agentDeck(), {
+      op: "paste",
+      piece: piece("Revenue"),
+      parent: ids.slide,
+      box: { x: 120, y: 200 },
+    })
+    const root = lastChild(doom, ids.slide).id
+    expect(boundOf(doom, root)).toEqual({ "box.w": "layout.region.body.w", "fills.0.opacity": "opacity.200" })
+    const rebuild: Intent = { op: "rebuild", target: root, base: piece("Revenue"), next: piece("Net revenue") }
+    const rebuilt = landed(doom, compiled(doom, rebuild, minter("r"))).after
+    expect(boundOf(rebuilt, root)).toEqual(boundOf(doom, root))
+  })
+
   it("keeps a hand-set fill opacity unbound through a rebuild", () => {
     const doom = build(agentDeck(), { op: "paste", piece: piece("Revenue"), parent: ids.slide })
     const root = lastChild(doom, ids.slide).id

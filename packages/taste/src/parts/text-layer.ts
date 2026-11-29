@@ -2,6 +2,7 @@ import { type Para, type Span, type Text, type TextStyleName, textFromMarkdown }
 
 import type { Emphasis } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
+import type { beside } from "./beside.js"
 
 export const aligns = ["left", "center", "right"] as const
 
@@ -23,7 +24,13 @@ export type TextLook = {
 
 const colors = { default: undefined, emphasised: { var: "accent1" }, muted: { var: "text2" } } as const
 
-export function textLayer({ name, text, emphasis, align = "left" }: Words, look: TextLook): TemplateNode {
+type Beside = ReturnType<typeof beside> & { readonly hug: boolean }
+
+export const textLayer = (words: Words, look: TextLook): TemplateNode => written(words, look)
+
+export const textBeside = (words: Words, look: TextLook, placed: Beside): TemplateNode => written(words, look, placed)
+
+function written({ name, text, emphasis, align = "left" }: Words, look: TextLook, placed?: Beside): TemplateNode {
   const made = textFromMarkdown(text, look.style)
   const ink = colors[emphasis] ?? look.color
   const run = {
@@ -34,14 +41,24 @@ export function textLayer({ name, text, emphasis, align = "left" }: Words, look:
   const runs = made.spans.length === 0 ? [{ end: made.chars.length }] : made.spans
   const spans =
     made.chars.length === 0 || Object.keys(run).length === 0 ? made.spans : runs.map((span) => ({ ...span, ...run }))
-  const paras = made.paras.map((para) => ({ ...look.para, ...para, ...(align === "left" ? {} : { align }) }))
+  const aligned = placed?.align ?? align
+  const paras = made.paras.map((para) => ({ ...look.para, ...para, ...(aligned === "left" ? {} : { align: aligned }) }))
+  const hug = placed?.hug === true
   return {
     type: "shape",
     name,
     props: {
       geometry: { kind: "rect" },
-      sizing: { w: "fill", h: "hug" },
-      text: { ...made, spans, paras, ...(look.alignV === undefined ? {} : { alignV: look.alignV }) },
+      sizing: hug ? { w: "hug", h: "hug" } : { w: "fill", h: "hug" },
+      ...(placed === undefined ? {} : { plot: placed.plot }),
+      text: {
+        ...made,
+        spans,
+        paras,
+        ...(look.alignV === undefined ? {} : { alignV: look.alignV }),
+        ...(hug ? { resize: "widthAndHeight" } : {}),
+        ...(placed === undefined ? {} : { wrap: "words", padding: placed.padding }),
+      },
     },
   }
 }
