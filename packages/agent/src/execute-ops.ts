@@ -1,6 +1,6 @@
 import { readForAgent } from "./agent-read.js"
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError, placementRules, startRules, variablesOf } from "@airdesign/taste"
+import { block, BlockPropertyError, placementRules, rebuildOf, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { imagesPerCall } from "./budget.js"
@@ -286,10 +286,12 @@ function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Record<st
 
 async function insert(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
   if (fields.kind === "block") {
-    const { kind: _kind, block, parent, box: rawBox, ...props } = fields
-    const piece = expanded(plan, op, "insert", block, props)
+    const { kind: _kind, block: name, parent, box: rawBox, ...props } = fields
     const box = pasteBox(rawBox)
     if ("fields" in box) stop(plan, op, "insert", box)
+    const piece = expanded(plan, op, "insert", ({ theme, size }) =>
+      block(name, props, { theme, size, room: roomOf(box.box) }),
+    )
     const into = nodeOf(plan, op, "insert", parent, "parent")
     return roots(plan, await step(plan, op, "insert", { op: "paste", parent: into.id, piece, ...box }))
   }
@@ -298,16 +300,19 @@ async function insert(plan: Plan, op: number, fields: Readonly<Record<string, un
   return added.filter((id) => plan.view.nodes.get(id)?.type === "slide")
 }
 
-function expanded(
+const roomOf = ({ w, h }: Partial<doom.Props["box"]> = {}) => ({
+  ...(w === undefined ? {} : { w }),
+  ...(h === undefined ? {} : { h }),
+})
+
+function expanded<T>(
   plan: Plan,
   op: number,
   verb: "insert" | "update",
-  name: unknown,
-  props: unknown,
-  previous?: doom.Props["origin"]["props"],
-) {
+  expand: (deck: ReturnType<typeof doom.deckOf>) => T,
+): T {
   try {
-    return block(name, props, doom.deckOf(plan.view), previous)
+    return expand(doom.deckOf(plan.view))
   } catch (error) {
     if (!(error instanceof BlockPropertyError)) throw error
     return stop(plan, op, verb, refused("field", { field: error.field, note: error.message }))
@@ -327,8 +332,9 @@ async function update(plan: Plan, op: number, fields: Readonly<Record<string, un
   const origin = doom.propOf(node, "origin")
   if (origin === undefined)
     stop(plan, op, "update", refused("field", { field: "target", note: "Choose a linked block to update its props." }))
-  const next = expanded(plan, op, "update", origin.block, props, origin.props)
-  const base = expanded(plan, op, "update", origin.block, origin.props)
+  const { base, next } = expanded(plan, op, "update", ({ theme, size }) =>
+    rebuildOf(origin, props, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
+  )
   await step(plan, op, "update", { op: "rebuild", target: node.id, base, next })
 }
 

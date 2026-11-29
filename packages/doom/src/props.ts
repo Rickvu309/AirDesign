@@ -53,7 +53,7 @@ import { bindable } from "./variables.js"
 export const nodeTypes = ["deck", "slideRow", "slide", "frame", "shape"] as const
 export type NodeType = (typeof nodeTypes)[number]
 
-export type Origin = { readonly block: string; readonly props: JsonObject }
+export type Origin = { readonly block: string; readonly props: JsonObject; readonly form?: string }
 export type Bound = Readonly<Record<string, string>>
 
 export type Props = {
@@ -202,7 +202,7 @@ const readBox = object({
   flipH: boolean,
   flipV: boolean,
 })
-const readOrigin = object({ block: words(limits.name, 1), props: jsonObject })
+const readOrigin = object({ block: words(limits.name, 1), props: jsonObject }, { form: words(limits.name, 1) })
 const fieldPath = /^[a-z][A-Za-z]*(\.[A-Za-z0-9]+){0,7}$/
 const readBound: Reader<Bound> = (raw) => {
   const given = jsonObject(raw)

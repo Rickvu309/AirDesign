@@ -2,10 +2,14 @@ import { focusIn, items, text } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
 const quadrants = ["Top left", "Top right", "Bottom left", "Bottom right"]
+const looks = {
+  regular: { inset: "{space.400}", action: "regular" },
+  compact: { inset: "{inset.text}", action: "small" },
+} as const
 
 export const twoByTwo = defineBlock({
   name: "two-by-two",
-  need: "Sort options on the two criteria that decide them, each quadrant named by the action it calls for. Give the quadrants in reading order, top left first, and put the one that calls for action first at top right.",
+  need: "Sort options on the two criteria that decide them, each quadrant named by the action it calls for. Give the quadrants in reading order, top left first, and put the one that calls for action first at top right. In a narrow box the quadrants set their words smaller.",
   layout: "grid",
   props: {
     yAxis: text("Market growth"),
@@ -23,7 +27,9 @@ export const twoByTwo = defineBlock({
     focus: text("Invest"),
   },
   variants: [],
-  build: ({ yAxis, xAxis, quadrants: given, focus }, kit) => {
+  forms: ["regular", "compact"],
+  build: ({ yAxis, xAxis, quadrants: given, focus }, kit, form) => {
+    const { inset, action: size } = looks[form]
     const lit = focusIn(
       "two-by-two",
       focus,
@@ -87,11 +93,11 @@ export const twoByTwo = defineBlock({
                         layout: {
                           mode: "column",
                           gap: "{gap.related}",
-                          padding: { t: "{space.400}", r: "{space.400}", b: "{space.400}", l: "{space.400}" },
+                          padding: { t: inset, r: inset, b: inset, l: inset },
                           align: "top-left",
                         },
                         children: [
-                          kit.part("header", { name: "Action", text: action }),
+                          kit.part("header", { name: "Action", text: action, size }),
                           kit.part("caption", { name: "Members", text: members }),
                         ],
                       },

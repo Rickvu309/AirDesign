@@ -89,6 +89,16 @@ describe("rebuild redraws a placed block from its definition", () => {
     expect(propOf(shrunk.nodes.get(root), "origin")).toEqual({ block: "kpi", props: first })
   })
 
+  it("keeps the form a block drew for its box in its origin, and takes the form the next tree drew", () => {
+    const tree = kpi(first)
+    const compact = { ...tree, props: { ...tree.props, origin: { block: "kpi", props: first, form: "compact" } } }
+    const doom = build(agentDeck(), { op: "paste", piece: compact, parent: ids.slide, box: spotAt })
+    const root = lastChild(doom, ids.slide).id
+    expect(propOf(doom.nodes.get(root), "origin")).toEqual({ block: "kpi", props: first, form: "compact" })
+    const redrawn = redraw(doom, { op: "rebuild", target: root, base: compact, next: tree })
+    expect(propOf(redrawn.nodes.get(root), "origin")).toEqual({ block: "kpi", props: first })
+  })
+
   it("keeps text a person typed over the data", () => {
     const { doom, root } = placed(first)
     const label = layer(doom, root, "Figures", "Label")

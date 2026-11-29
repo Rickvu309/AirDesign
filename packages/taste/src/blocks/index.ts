@@ -1,8 +1,19 @@
-import type { End, NodeId, Props, Theme, TreeNode } from "@airdesign/doom"
+import {
+  type End,
+  type NodeId,
+  type Props,
+  type Theme,
+  type TreeNode,
+  doomFromTree,
+  layoutProblems,
+  measureWith,
+  slidesOf,
+} from "@airdesign/doom"
 import { BlockPropertyError } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
+import { problemRules } from "../problem-rules.js"
 import { variablesOf } from "../variables.js"
 import { bar } from "./bar.js"
 import { column } from "./column.js"
@@ -104,33 +115,76 @@ function checkJoins(frame: TemplateNode): void {
         )
 }
 
-export function block(
-  name: unknown,
-  raw: unknown,
-  { theme, size }: { readonly theme: Theme; readonly size: Props["size"] },
-  previous?: Props["origin"]["props"],
-): TreeNode {
+type Deck = { readonly theme: Theme; readonly size: Props["size"] }
+type Room = Partial<Pick<Props["box"], "w" | "h">>
+type Definition = (typeof definitions)[number]
+
+const estimate = measureWith({})
+
+function definitionOf(name: unknown): Definition {
   const definition = typeof name === "string" ? registered.get(name) : undefined
   if (definition === undefined)
     throw new BlockPropertyError(
       "block",
       `Choose a block from the kit skill: ${definitions.map((each) => each.name).join(", ")}.`,
     )
+  return definition
+}
+
+function drawing(definition: Definition, raw: unknown, { theme, size }: Deck) {
   const kit = kitFor(definition)
   const variables = variablesOf(theme, size)
-  const input =
-    previous === undefined || typeof raw !== "object" || raw === null || Array.isArray(raw)
-      ? raw
-      : { ...previous, ...raw }
-  const { frame, props } = definition.build(input, kit)
-  checkJoins(frame)
-  const tree = resolved(frame, (key, field) => {
-    if (field.join(".") === "text.chars") return `{${key}}`
-    const problem = bindingProblem(key, field)
-    if (problem !== undefined) throw new Error(`${definition.name} ${field.join(".")}: ${problem}`)
-    const value = variables[key]
-    if (value === undefined) throw new Error(`${definition.name} names ${key}, which is not defined`)
-    return value
-  })
-  return { ...tree, props: { ...(tree.props as Settable), origin: { block: definition.name, props } } }
+  return (form: string): TreeNode => {
+    const { frame, props } = definition.build(raw, kit, form)
+    checkJoins(frame)
+    const tree = resolved(frame, (key, field) => {
+      if (field.join(".") === "text.chars") return `{${key}}`
+      const problem = bindingProblem(key, field)
+      if (problem !== undefined) throw new Error(`${definition.name} ${field.join(".")}: ${problem}`)
+      const value = variables[key]
+      if (value === undefined) throw new Error(`${definition.name} names ${key}, which is not defined`)
+      return value
+    })
+    const origin = { block: definition.name, props, ...(form === definition.forms[0] ? {} : { form }) }
+    return { ...tree, props: { ...(tree.props as Settable), origin } }
+  }
+}
+
+function problemsIn(tree: TreeNode, room: Room, { theme, size }: Deck): number {
+  const props = tree.props as Settable
+  const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
+  const { doom } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
+  return layoutProblems(
+    doom,
+    slidesOf(doom).map((slide) => slide.id),
+    estimate,
+    problemRules,
+  ).length
+}
+
+function fitted(forms: readonly string[], draw: (form: string) => TreeNode, room: Room, deck: Deck): TreeNode {
+  if (forms.length === 1) return draw(forms[0]!)
+  let best: { readonly tree: TreeNode; readonly problems: number } | undefined
+  for (const form of forms) {
+    const tree = draw(form)
+    const problems = problemsIn(tree, room, deck)
+    if (best === undefined || problems < best.problems) best = { tree, problems }
+    if (problems === 0) break
+  }
+  return best!.tree
+}
+
+export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
+  const definition = definitionOf(name)
+  return fitted(definition.forms, drawing(definition, raw, deck), room, deck)
+}
+
+export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
+  const definition = definitionOf(origin.block)
+  const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
+  const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
+  return {
+    base: drawing(definition, origin.props, deck)(was),
+    next: fitted(definition.forms, drawing(definition, given, deck), room, deck),
+  }
 }

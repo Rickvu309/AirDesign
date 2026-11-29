@@ -39,6 +39,7 @@ describe("the taste entry", () => {
       "pieces",
       "placementRules",
       "problemRules",
+      "rebuildOf",
       "startRules",
       "style",
       "styleOf",
