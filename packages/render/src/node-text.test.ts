@@ -28,3 +28,28 @@ it("paints tabular figures only on the runs that ask for them", async () => {
   expect(proportional?.style.fontVariantNumeric).toBe("")
   await act(async () => root.unmount())
 })
+
+it("paints a style at 400, 500, 600 and 700 as four different faces", async () => {
+  const theme = { ...testTheme, fonts: { ...testTheme.fonts, body: "Source Serif 4" } }
+  const measure = doom.measureWith({})
+  const host = document.createElement("div")
+  const root = createRoot(host)
+  const lines = [400, 500, 600, 700].flatMap(
+    (weight) =>
+      measure(
+        doom.textFromMarkdown("Revenue", "body"),
+        { ...theme, textStyles: { ...theme.textStyles, body: { ...theme.textStyles.body, font: "body", weight } } },
+        null,
+      ).lines,
+  )
+  await act(async () => root.render(createElement(TextLines, { lines })))
+  const painted = [...host.querySelectorAll<HTMLElement>("[data-run]")].map(
+    (run) => `${run.style.fontFamily} ${run.style.fontWeight}`,
+  )
+  expect(painted).toHaveLength(4)
+  expect(new Set(painted).size).toBe(4)
+  expect(painted[1]).toContain("source%20serif%204%20medium")
+  expect(painted[2]).toContain("source%20serif%204%20semibold")
+  expect(painted[3]).toMatch(/^"airdesign-font-source%20serif%204".* 700$/)
+  await act(async () => root.unmount())
+})

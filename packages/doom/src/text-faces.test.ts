@@ -3,13 +3,10 @@ import { doomFaces } from "./index.js"
 import { block, label, plainTheme } from "./testing/doom-fixtures-art.js"
 import { doomFromTree } from "./doom-tree.js"
 
-const faces = (nodes: Parameters<typeof doomFromTree>[0]["slides"][number]["children"]) =>
-  doomFaces(
-    doomFromTree({
-      theme: { ...plainTheme, fonts: { heading: "Lora", body: "Inter" } },
-      slides: [{ children: nodes }],
-    }).doom,
-  )
+type Nodes = Parameters<typeof doomFromTree>[0]["slides"][number]["children"]
+const lora = { ...plainTheme, fonts: { heading: "Lora", body: "Inter" } }
+const faces = (nodes: Nodes, theme: typeof plainTheme = lora) =>
+  doomFaces(doomFromTree({ theme, slides: [{ children: nodes }] }).doom)
 
 describe("doomFaces", () => {
   it("asks for the regular and bold face of each theme font", () => {
@@ -19,6 +16,23 @@ describe("doomFaces", () => {
       { font: "Inter", bold: false, italic: false },
       { font: "Inter", bold: true, italic: false },
     ])
+  })
+
+  it("asks for the face each text style's weight paints, for theme fonts and span fonts", () => {
+    const weighted = {
+      ...lora,
+      textStyles: {
+        ...lora.textStyles,
+        title: { ...lora.textStyles.title, font: "heading", weight: 600 },
+        label: { ...lora.textStyles.label, font: "body", weight: 500 },
+      },
+    } as const
+    const fonts = faces([label("t", "M", {}, { spans: [{ end: 1, font: "Fira Code" }] })], weighted).faces.map(
+      (face) => face.font,
+    )
+    expect(fonts).toEqual(
+      expect.arrayContaining(["Lora SemiBold", "Inter Medium", "Fira Code SemiBold", "Fira Code Medium", "Lora"]),
+    )
   })
 
   it("adds a font a span names, and the italic faces only when a span is italic", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { textFromMarkdown } from "./markdown.js"
 import { theme } from "./sample-deck.js"
-import { textHeight, widestLine, wrappedLines } from "./text-estimate.js"
+import { textHeight, widestLine, widestWord, wrappedLines } from "./text-estimate.js"
 
 const words = theme()
 const body = (markdown: string) => textFromMarkdown(markdown, "body")
@@ -58,5 +58,16 @@ describe("wrappedLines and widestLine", () => {
   it("answers the widest of several lines in pixels", () => {
     expect(widestLine(["ab", "abcdef"], words, "body")).toBeGreaterThan(widestLine(["ab"], words, "body"))
     expect(widestLine([], words, "body")).toBe(0)
+  })
+
+  it("widens a word by the weight it paints, with the bold flag as Bold", () => {
+    const at = (weight: number) => ({
+      ...words,
+      textStyles: { ...words.textStyles, body: { ...words.textStyles.body, weight } },
+    })
+    const wide = [400, 500, 600, 700].map((weight) => widestWord(["Revenue"], at(weight), "body"))
+    expect(wide).toEqual([...wide].sort((one, two) => one - two))
+    expect(new Set(wide).size).toBe(4)
+    expect(widestWord(["Revenue"], at(500), "body", true)).toBeCloseTo(wide[3]!)
   })
 })

@@ -20,7 +20,7 @@ export type PaintedFace = {
   readonly bold: boolean
 }
 
-const weightOf: Readonly<Record<WeightName, number>> = {
+export const weightOf: Readonly<Record<WeightName, number>> = {
   Thin: 100,
   ExtraLight: 200,
   Light: 300,
@@ -31,8 +31,6 @@ const weightOf: Readonly<Record<WeightName, number>> = {
   ExtraBold: 800,
   Black: 900,
 }
-
-export const paintsBold = (styleWeight: number): boolean => styleWeight >= weightOf.SemiBold
 
 const wholeFamilies = new Set(["Archivo Black", "Love Light", "Shadows Into Light"])
 const faceSuffix = / (thin|extra ?light|light|medium|semi ?bold|extra ?bold|black)$/i
@@ -54,14 +52,18 @@ export function familyOf(font: string): string {
   return namedWeight(font)?.family ?? font
 }
 
+export function paintedWeight(styleWeight: number, bold: boolean | undefined): WeightName {
+  if (bold !== undefined) return bold ? "Bold" : "Regular"
+  const rounded = Math.min(900, Math.max(100, Math.round(styleWeight / 100) * 100))
+  return weightNames.find((name) => weightOf[name] === rounded) ?? "Regular"
+}
+
 export function paintedFace(font: string, styleWeight: number, bold: boolean | undefined): PaintedFace {
   const named = namedWeight(font)
   const family = named?.family ?? font
-  if (bold !== true && named !== undefined) return { family, font, weight: named.weight, name: named.name, bold: false }
-  const flagged = bold ?? paintsBold(styleWeight)
-  return flagged
-    ? { family, font: family, weight: weightOf.Bold, name: "Bold", bold: true }
-    : { family, font: family, weight: weightOf.Regular, name: "Regular", bold: false }
+  if (named !== undefined && bold !== true) return { family, font, weight: named.weight, name: named.name, bold: false }
+  const name = paintedWeight(styleWeight, bold)
+  return { family, ...storedFace(family, name), weight: weightOf[name], name }
 }
 
 export function storedFace(

@@ -79,21 +79,44 @@ describe("paintedFace", () => {
     }
   })
 
-  it("paints a plain family at the two weights the canvas has, Regular below a style weight of 600 and Bold from it", () => {
-    const weights = [100, 300, 400, 500, 599, 600, 700, 900]
-    expect(weights.map((weight) => paintedFace("Inter", weight, undefined).name)).toEqual([
-      "Regular",
-      "Regular",
-      "Regular",
-      "Regular",
-      "Regular",
-      "Bold",
-      "Bold",
-      "Bold",
+  it("paints a plain family's style weight as its own named face, with Bold as the family and the bold flag", () => {
+    const weights = [100, 300, 400, 449, 450, 500, 600, 650, 700, 900]
+    expect(weights.map((weight) => paintedFace("Inter", weight, undefined).font)).toEqual([
+      "Inter Thin",
+      "Inter Light",
+      "Inter",
+      "Inter",
+      "Inter Medium",
+      "Inter Medium",
+      "Inter SemiBold",
+      "Inter",
+      "Inter",
+      "Inter Black",
     ])
-    expect(paintedFace("Inter", 700, false)).toMatchObject({ name: "Regular", bold: false })
-    expect(paintedFace("Inter", 400, true)).toMatchObject({ name: "Bold", bold: true })
+    expect(paintedFace("Source Serif 4", 600, undefined)).toEqual({
+      family: "Source Serif 4",
+      font: "Source Serif 4 SemiBold",
+      weight: 600,
+      name: "SemiBold",
+      bold: false,
+    })
+    expect(paintedFace("Inter", 650, undefined)).toMatchObject({ name: "Bold", bold: true })
+    expect(paintedFace("Inter", 700, undefined)).toMatchObject({ name: "Bold", bold: true })
+  })
+
+  it("keeps the bold flag meaning Bold when on and Regular when off, as a span stores a picked weight", () => {
+    expect(paintedFace("Inter", 500, true)).toMatchObject({ font: "Inter", name: "Bold", bold: true })
+    expect(paintedFace("Inter", 600, true)).toMatchObject({ font: "Inter", name: "Bold", bold: true })
+    expect(paintedFace("Inter", 700, false)).toMatchObject({ font: "Inter", name: "Regular", bold: false })
+    expect(paintedFace("Inter", 600, false)).toMatchObject({ font: "Inter", name: "Regular", bold: false })
     expect(paintedFace("Inter SemiBold", 700, undefined)).toMatchObject({ name: "SemiBold", bold: false })
+    expect(paintedFace("Inter Light", 600, undefined)).toMatchObject({ font: "Inter Light", name: "Light" })
+  })
+
+  it("paints the four named weights as four different faces", () => {
+    const faces = [400, 500, 600, 700].map((weight) => paintedFace("Source Serif 4", weight, undefined))
+    expect(faces.map(({ name }) => name)).toEqual(["Regular", "Medium", "SemiBold", "Bold"])
+    expect(new Set(faces.map(({ font, bold }) => `${font}|${String(bold)}`)).size).toBe(4)
   })
 
   it("says which face to paint as a family at 700, and is the one rule measure uses", () => {
@@ -152,14 +175,17 @@ describe("measure of a named face", () => {
     expect(released.lines[0]?.runs[0]).toMatchObject({ font: "Inter ExtraBold", bold: false })
   })
 
-  it("measures a style weight of 600 on a plain family as Bold, and bold:false on it as Regular", () => {
+  it("measures a style weight of 600 on a plain family as SemiBold, and the bold flag on it as Bold", () => {
     const label = { ...plain, textStyles: { ...plain.textStyles, label: { ...plain.textStyles.label, weight: 600 } } }
     const resting = measure(words("M", { style: "label" }), label, null)
-    const released = measure(words("M", { style: "label", spans: [{ end: 1, bold: false }] }), label, null)
+    const bold = measure(words("M", { style: "label", spans: [{ end: 1, bold: true }] }), label, null)
     const medium = { ...plain, textStyles: { ...plain.textStyles, label: { ...plain.textStyles.label, weight: 500 } } }
-    expect(resting.lines[0]?.runs[0]).toMatchObject({ font: "Inter", bold: true })
-    expect(released.lines[0]?.runs[0]).toMatchObject({ font: "Inter", bold: false })
-    expect(measure(words("M", { style: "label" }), medium, null).lines[0]?.runs[0]).toMatchObject({ bold: false })
-    expect(resting.w).toBeGreaterThan(released.w)
+    expect(resting.lines[0]?.runs[0]).toMatchObject({ font: "Inter SemiBold", bold: false })
+    expect(bold.lines[0]?.runs[0]).toMatchObject({ font: "Inter", bold: true })
+    expect(measure(words("M", { style: "label" }), medium, null).lines[0]?.runs[0]).toMatchObject({
+      font: "Inter Medium",
+      bold: false,
+    })
+    expect(bold.w).toBeGreaterThan(resting.w)
   })
 })

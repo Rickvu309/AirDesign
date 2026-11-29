@@ -5,7 +5,6 @@ export const textCopy = {
   styles: "Text styles",
   custom: "Custom",
   weight: "Weight",
-  regular: "Regular",
   size: "Size",
   sizes: "Font sizes",
   list: "List",
