@@ -210,64 +210,58 @@ function agentWrites(
 it("lands an agent's compiled writes as its session composed them", () => {
   const titled = titledSlide()
   const linked = lineDeck(starts.deckName)
-  const decks = [sampleDeck(), richDeck(), titled.doom, linked.doom]
-  const rawBatches: fc.Arbitrary<readonly (readonly unknown[])[]> = agentBatches
-  const seen = { compared: 0, named: 0, freed: 0, refused: 0 }
-  fc.assert(
-    fc.property(fc.nat(decks.length - 1), rawBatches, (start, batches) => {
-      let fold = decks[start]!
-      const mint = minter("p")
-      for (const [index, batch] of batches.entries()) {
-        const read = (JSON.parse(JSON.stringify(resolveRefs(fold, batch))) as readonly unknown[]).map((raw) =>
-          readIntent(raw),
-        )
-        const changes = read.filter((each): each is Intent => !("refused" in each))
-        if (changes.length === 0 || changes.length < read.length) continue
-        const once = `p-${index}`
-        const phase = fold.runs.has(runName) ? undefined : ("start" as const)
-        const compiled = agentWrites(fold, changes, mint, once, phase)
-        if (compiled === undefined) continue
-        const before = agentBefore(fold, compiled.all, compiled.view, once, phase)
-        const landing = land(fold, compiled.all, { author: agent, once, measure, starts, ...(phase ? { phase } : {}) })
-        sameAs(before, landing)
-        seen.compared += 1
-        if (isRefusal(landing)) seen.refused += 1
-        else {
-          if (landing.named.length > 0) seen.named += 1
-          if (landing.edit.writes.some((write) => write.prop === "geometry")) seen.freed += 1
-          fold = landing.after
-        }
+  const sample = sampleDeck()
+  const decks = [sample, richDeck(), titled.doom, linked.doom]
+  const compare = (initial: Doom, batches: readonly (readonly unknown[])[]) => {
+    const seen = { named: 0, freed: 0, refused: 0 }
+    let fold = initial
+    const mint = minter("p")
+    for (const [index, batch] of batches.entries()) {
+      const read = (JSON.parse(JSON.stringify(resolveRefs(fold, batch))) as readonly unknown[]).map((raw) =>
+        readIntent(raw),
+      )
+      const changes = read.filter((each): each is Intent => !("refused" in each))
+      if (changes.length === 0 || changes.length < read.length) continue
+      const once = `p-${index}`
+      const phase = fold.runs.has(runName) ? undefined : ("start" as const)
+      const compiled = agentWrites(fold, changes, mint, once, phase)
+      if (compiled === undefined) continue
+      const before = agentBefore(fold, compiled.all, compiled.view, once, phase)
+      const landing = land(fold, compiled.all, { author: agent, once, measure, starts, ...(phase ? { phase } : {}) })
+      sameAs(before, landing)
+      if (isRefusal(landing)) seen.refused += 1
+      else {
+        if (landing.named.length > 0) seen.named += 1
+        if (landing.edit.writes.some((write) => write.prop === "geometry")) seen.freed += 1
+        fold = landing.after
       }
+    }
+    return seen
+  }
+
+  compare(titled.doom, [[{ op: "update", target: `${titled.on}.title`, text: "Board update" }]])
+  expect(compare(linked.doom, [[{ op: "update", target: linked.ids.title, text: "Board update" }]])).toMatchObject({
+    named: 1,
+  })
+  expect(compare(linked.doom, [[{ op: "remove", targets: [linked.ids.t] }]])).toMatchObject({ freed: 1 })
+  expect(compare(sample, [[{ op: "remove", targets: [ids.slide] }]])).toMatchObject({ refused: 1 })
+  compare(linked.doom, [
+    [
+      { op: "ungroup", target: linked.ids.j },
+      { op: "remove", targets: [linked.slides[0]] },
+    ],
+  ])
+  compare(linked.doom, [
+    [
+      { op: "remove", targets: [linked.slides[0]] },
+      { op: "move", targets: [linked.ids.j], parent: linked.slides[1] },
+    ],
+  ])
+
+  fc.assert(
+    fc.property(fc.nat(decks.length - 1), agentBatches, (start, batches) => {
+      compare(decks[start]!, batches)
     }),
-    {
-      numRuns: 300,
-      examples: [
-        [2, [[{ op: "update", target: `${titled.on}.title`, text: "Board update" }]]],
-        [3, [[{ op: "remove", targets: [linked.ids.t] }]]],
-        [0, [[{ op: "remove", targets: [ids.slide] }]]],
-        [
-          3,
-          [
-            [
-              { op: "ungroup", target: linked.ids.j },
-              { op: "remove", targets: [linked.slides[0]] },
-            ],
-          ],
-        ],
-        [
-          3,
-          [
-            [
-              { op: "remove", targets: [linked.slides[0]] },
-              { op: "move", targets: [linked.ids.j], parent: linked.slides[1] },
-            ],
-          ],
-        ],
-      ],
-    },
+    { numRuns: 300 },
   )
-  expect(seen.compared).toBeGreaterThan(0)
-  expect(seen.named).toBeGreaterThan(0)
-  expect(seen.freed).toBeGreaterThan(0)
-  expect(seen.refused).toBeGreaterThan(0)
 })
