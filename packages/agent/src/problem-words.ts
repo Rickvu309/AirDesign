@@ -41,6 +41,8 @@ export function problemNote(fold: doom.Doom, problem: Measured): string {
       return problem.extra > 0
         ? `${node}: Shorten the text or widen its box by ${String(problem.extra)} px to keep the last word with the rest.`
         : `${node}: Shorten the text to keep the last word with the rest.`
+    case "broken-word":
+      return `${node}: "${problem.word}" breaks across two lines; give the box room for its longest word or use fewer words.`
     case "off-scale":
       return `${node}: size ${String(problem.size)} is off the deck's type scale; the nearest text style is ${problem.style} (${String(problem.to)}).`
     case "off-palette":

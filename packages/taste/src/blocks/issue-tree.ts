@@ -5,7 +5,8 @@ import { defineBlock } from "./definition.js"
 
 type Placed = { readonly branch: Branch; readonly depth: number; readonly parent: string | undefined }
 
-const rules = blockRules({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8, leafShare: 4 })
+const rules = blockRules({ split: 4, levels: 3, leaves: 12, fullSizeLeaves: 8 })
+const leafShares = blockRules({ regular: 4, compact: 2 })
 
 const statusWords: Readonly<Record<Finding, string>> = { proven: "Proven", disproven: "Disproven", open: "Open" }
 const tones = { proven: "emphasised", disproven: "muted", open: "default" } as const
@@ -73,9 +74,9 @@ export const issueTree = defineBlock({
   name: "issue-tree",
   need: "Map hypotheses.",
   guidance:
-    "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves.",
+    "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves. In a narrow box the hypotheses take a narrower column.",
   layout: "graph",
-  minimum: blockRules({ w: 728 }),
+  minimum: blockRules({ w: 1024 }),
   props: {
     question: text("Why did operating profit fall 12% in Q3?"),
     branches: branches(
@@ -105,7 +106,8 @@ export const issueTree = defineBlock({
     ),
   },
   variants: [],
-  build: ({ question, branches: tree }, kit) => {
+  forms: ["regular", "compact"],
+  build: ({ question, branches: tree }, kit, form) => {
     if (question.trim() === "")
       throw new BlockPropertyError("question", "issue-tree: ask the question the tree answers")
     if (tree.length < 2 || tree.length > rules.split)
@@ -155,7 +157,7 @@ export const issueTree = defineBlock({
           mode: "graph",
           direction: "right",
           arrange: "tree",
-          ranks: [...Array.from({ length: levels }, () => ({ fr: 1 })), { fr: rules.leafShare }],
+          ranks: [...Array.from({ length: levels }, () => ({ fr: 1 })), { fr: leafShares[form] }],
           rankGap: levels === 2 ? "{space.700}" : "{space.600}",
           gap: "{space.100}",
           padding: { t: 0, r: 0, b: 0, l: 0 },

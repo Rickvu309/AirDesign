@@ -18,7 +18,7 @@ export const bar = defineBlock({
   need: "Rank categories.",
   guidance: "Use short row names. The chart leaves room beside it for a takeaway or a second exhibit.",
   layout: "plot",
-  minimum: blockRules({ w: 294, h: 432 }),
+  minimum: blockRules({ w: 294, h: 428 }),
   props: {
     title: text("Germany brings in the most revenue", titleMeaning),
     subtitle: text("Group revenue by market, Europe, FY26, $M", subtitleMeaning),
