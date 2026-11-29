@@ -5,13 +5,8 @@ import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Client } from "pg"
-import {
-  publishCluster,
-  publishedCluster,
-  startEmptyCluster,
-  startOwnedEmptyCluster,
-  testWorkerConnections,
-} from "./postgres-setup.js"
+import { sharedCluster } from "./harness.js"
+import { publishCluster, publishedCluster, startOwnedEmptyCluster, testWorkerConnections } from "./postgres-setup.js"
 
 const folders: string[] = []
 
@@ -54,19 +49,18 @@ describe("the published cluster", () => {
 
 describe("the test cluster", () => {
   it("lets every test worker this machine runs hold its connections at once", async () => {
-    const cluster = await startEmptyCluster()
+    const { admin } = await sharedCluster()
+    const client = new Client({ connectionString: admin })
     try {
-      const admin = new Client({ connectionString: cluster.admin })
-      await admin.connect()
-      const answer = await admin.query<{ max_connections: string }>("show max_connections")
-      await admin.end()
+      await client.connect()
+      const answer = await client.query<{ max_connections: string }>("show max_connections")
       expect(Number(answer.rows[0]?.max_connections)).toBeGreaterThanOrEqual(
         testWorkerConnections(os.availableParallelism()),
       )
     } finally {
-      await cluster.stop()
+      await client.end()
     }
-  }, 120_000)
+  })
 })
 
 it("rolls back an owned cluster when the bootstrap connection is rejected", async () => {

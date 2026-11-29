@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { blocks, formats, guide, guides, piece, pieces, style, styles, variablesOf } from "@airdesign/taste"
-import { describe, expect, it } from "vitest"
+import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { blockChanges } from "./testing/block-changes.js"
@@ -168,10 +168,17 @@ function treeOf(fold: doom.Doom, root: doom.NodeId): Readonly<Record<string, unk
 describe("insert and update a block", () => {
   for (const { name: format, size } of formats)
     for (const { id: style } of styles)
-      it(`rebuilds every block to the same block placed fresh in ${style} / ${format}`, async () => {
+      describe(`${style} / ${format}`, () => {
         const by = agent(size)
-        const { deck, slides } = await by.made({ format, style })
-        for (const { name: block } of blocks()) {
+        let created: Awaited<ReturnType<typeof by.call>>
+        beforeAll(async () => {
+          created = await by.call("execute", { script: `createDeck(${JSON.stringify({ format, style })})` })
+        })
+        it("creates a deck for the block fixtures", () => {
+          expect(created.ok, JSON.stringify(created.fields)).toBe(true)
+        })
+        it.each(blocks().map(({ name }) => name))("rebuilds %s to the same block placed fresh", async (block) => {
+          const { deck, slides } = created.fields as { deck: string; slides: string[] }
           const props = blockChanges[block] ?? {}
           const placed = await by.call("execute", {
             deck,
@@ -197,7 +204,7 @@ describe("insert and update a block", () => {
             box: { ...doom.propOf(fold.nodes.get(rebuilt), "box"), y: 480 },
           })
           await by.call("execute", { deck, script: `remove({ targets: ["${rebuilt}", "${fresh}"] })` })
-        }
+        })
       })
 
   it.each([

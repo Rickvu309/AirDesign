@@ -402,10 +402,10 @@ const wordPerLine = measureWithLayout(({ text }) => {
 })
 const starts = [started(sampleDeck()), richDeck(), titledSlide().doom]
 
-function opens(doom: Doom) {
-  const stored = readFold(JSON.parse(JSON.stringify(foldToJson(doom))))
+function opens(doom: Doom, json: ReturnType<typeof foldToJson>) {
+  const stored = readFold(JSON.parse(JSON.stringify(json)))
   expect(stored).toBeDefined()
-  expect(foldToJson(stored!)).toEqual(foldToJson(doom))
+  expect(foldToJson(stored!)).toEqual(json)
   const { theme } = deckOf(doom)
   for (const node of doom.nodes.values()) {
     if (node.type === "slide") {
@@ -451,8 +451,9 @@ function landsAgentEdits(start: Doom, batches: readonly (readonly unknown[])[]):
     if (isRefusal(replayed)) throw new Error(`the tab refuses what the server took: ${JSON.stringify(replayed)}`)
     const next = applyEdit(doom, replayed)
     if (isRefusal(next)) throw new Error(`the tab refuses what the server took: ${JSON.stringify(next)}`)
-    expect(foldToJson(next)).toEqual(foldToJson(result.after))
-    opens(next)
+    const json = foldToJson(next)
+    expect(json).toEqual(foldToJson(result.after))
+    opens(next, json)
     doom = next
   }
   return accepted

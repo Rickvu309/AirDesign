@@ -1,5 +1,5 @@
 import { Client } from "pg"
-import { afterAll, beforeAll, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { accountRoutes, deckRoutes } from "@airdesign/catalog"
 
 import { fuzzAira } from "./testing/aira-fuzz.js"
@@ -71,7 +71,8 @@ async function waitingDelete(): Promise<number> {
   for (;;) {
     const found = await admin.query<{ pid: number }>(
       `select pid from pg_stat_activity
-       where query like 'select session.delete_account%' and wait_event_type = 'Lock'`,
+       where datname = current_database()
+         and query like 'select session.delete_account%' and wait_event_type = 'Lock'`,
     )
     const pid = found.rows[0]?.pid
     if (pid !== undefined) return pid
@@ -80,34 +81,42 @@ async function waitingDelete(): Promise<number> {
   }
 }
 
-it("rolls back a delete that dies midway, so the account works whole, and deletes it all on a retry", async () => {
-  const person = await fillAccount(served, admin, "midway@example.com")
-  const before = await personalRows(admin, person)
-  const holder = new Client({ connectionString: adminUrl })
-  await holder.connect()
-  try {
-    await holder.query("begin")
-    await holder.query(
-      "select key from deck.media where deck in (select id from deck.doom where owner = $1) for update",
-      [person.email],
-    )
-    const pending = deleteAccount(person.email, person.cookie)
-    await admin.query("select pg_cancel_backend($1)", [await waitingDelete()])
-    expect((await pending).status).toBe(500)
-    await holder.query("rollback")
-  } finally {
-    await holder.end()
-  }
-  expect(await personalRows(admin, person)).toEqual(before)
-  expect(storedKeys(store, person.email)).toHaveLength(2)
-  expect((await ask(served.base, "POST", deckRoutes.list.path, {}, person.cookie)).status).toBe(200)
-  expect(await mcpStatus(served, person.access)).toBe(200)
+describe("interrupted deletion", () => {
+  let person: Awaited<ReturnType<typeof fillAccount>>
+  let before: Awaited<ReturnType<typeof personalRows>>
 
-  expect((await deleteAccount(person.email, person.cookie)).status).toBe(200)
-  expect(storedKeys(store, person.email)).toEqual([])
-  expect(emptied(await personalRows(admin, person))).toEqual(
-    Object.keys(before).filter((table) => table !== "deck.original_delete"),
-  )
+  beforeAll(async () => {
+    person = await fillAccount(served, admin, "midway@example.com")
+    before = await personalRows(admin, person)
+  })
+
+  it("rolls back a delete that dies midway, so the account works whole, and deletes it all on a retry", async () => {
+    const holder = new Client({ connectionString: adminUrl })
+    await holder.connect()
+    try {
+      await holder.query("begin")
+      await holder.query(
+        "select key from deck.media where deck in (select id from deck.doom where owner = $1) for update",
+        [person.email],
+      )
+      const pending = deleteAccount(person.email, person.cookie)
+      await admin.query("select pg_cancel_backend($1)", [await waitingDelete()])
+      expect((await pending).status).toBe(500)
+      await holder.query("rollback")
+    } finally {
+      await holder.end()
+    }
+    expect(await personalRows(admin, person)).toEqual(before)
+    expect(storedKeys(store, person.email)).toHaveLength(2)
+    expect((await ask(served.base, "POST", deckRoutes.list.path, {}, person.cookie)).status).toBe(200)
+    expect(await mcpStatus(served, person.access)).toBe(200)
+
+    expect((await deleteAccount(person.email, person.cookie)).status).toBe(200)
+    expect(storedKeys(store, person.email)).toEqual([])
+    expect(emptied(await personalRows(admin, person))).toEqual(
+      Object.keys(before).filter((table) => table !== "deck.original_delete"),
+    )
+  })
 })
 
 it("deletes the stored files on a later drain when the store fails during the delete", async () => {

@@ -3,7 +3,8 @@ import { catalog, projectTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { callTool, type DeckHost, type Session } from "@airdesign/agent"
 import { memoryDecks } from "@airdesign/agent/testing/evals"
-import { expect, it } from "vitest"
+import { beforeAll, expect, it } from "vitest"
+import { loadFontLayout } from "@airdesign/fonts"
 import { FontMetrics } from "../platform/font-metrics.js"
 import { FontSource } from "../platform/font-source.js"
 import { testTheme } from "@airdesign/doom/testing"
@@ -99,6 +100,14 @@ async function agentBakes(
   })
   return { answer: landed.fields, before, saved: decks.decks.get(deck as never)! }
 }
+
+beforeAll(async () => {
+  await loadFontLayout()
+  const decks = memoryDecks(() => grown([]).doom)
+  const session: Session = { agent: "aira", mint: () => "m", once: "warm-script" }
+  const ready = await callTool(names.execute!, { script: "createDeck()" }, session, decks)
+  if (ready.fields.ok !== true) throw new Error(JSON.stringify(ready.fields))
+})
 
 const kids = ["outer", "headline", "inner", "left", "right"]
 const settled = (made: ReturnType<typeof grown>, view: doom.Doom, measure: doom.Measure) => {

@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 
 import { createDoom, editDoom, openDoom } from "../doom/doom-deck.js"
 import { startIds } from "../doom/doom-start.js"
-import type { Sql } from "../platform/pool.js"
+import type { Pool, PoolClient } from "pg"
 import { same, type Graph, type SpecState } from "./spec-graph.js"
 
 const id = doom.nodeId
@@ -87,7 +87,7 @@ function picture(fold: doom.Doom) {
   }
 }
 
-type Replay = { readonly db: Sql; readonly email: string }
+type Replay = { readonly db: PoolClient; readonly email: string }
 
 async function stored({ db, email }: Replay, deck: string): Promise<doom.Doom> {
   const opened = await openDoom(db, { deck: deck as never }, email)
@@ -140,11 +140,13 @@ async function seeded(replay: Replay, source: SpecState): Promise<string> {
   return deck
 }
 
-async function replayEdge(replay: Replay, source: SpecState, target: SpecState): Promise<string | undefined> {
-  const deck = await seeded(replay, source)
-  const before = await stored(replay, deck)
-  if (!same(picture(before), pick(source)))
-    return `seeded ${JSON.stringify(picture(before))} for ${JSON.stringify(source)}`
+async function replayEdge(
+  replay: Replay,
+  deck: string,
+  before: doom.Doom,
+  source: SpecState,
+  target: SpecState,
+): Promise<string | undefined> {
   const writes = batchOf(before, target)
   const whole = doom.applyEdit(before, {
     once: "whole",
@@ -176,17 +178,44 @@ const pick = (state: SpecState) => ({
   rs: state.rs,
 })
 
-export async function replayLineEndBatches(graph: Graph, db: Sql, email: string) {
-  const replay = { db, email }
+export async function replayLineEndBatches(graph: Graph, pool: Pool, email: string) {
   const failures: string[] = []
-  const left = [...graph.edges]
+  const bySource = new Map<string, Graph["edges"][number][]>()
+  for (const edge of graph.edges) {
+    const held = bySource.get(edge.from)
+    if (held === undefined) bySource.set(edge.from, [edge])
+    else held.push(edge)
+  }
+  const left = bySource.entries()
   const worker = async () => {
-    for (let edge = left.shift(); edge !== undefined; edge = left.shift()) {
-      const source = graph.states.get(edge.from)
-      const target = graph.states.get(edge.to)
-      if (source === undefined || target === undefined) throw new Error("missing batch state")
-      const failed = await replayEdge(replay, source, target)
-      if (failed !== undefined) failures.push(failed)
+    const db = await pool.connect()
+    const replay = { db, email }
+    try {
+      for (const [from, edges] of left) {
+        const source = graph.states.get(from)
+        if (source === undefined) throw new Error("missing batch source")
+        await db.query("begin")
+        try {
+          const deck = await seeded(replay, source)
+          const before = await stored(replay, deck)
+          if (!same(picture(before), pick(source))) {
+            failures.push(`seeded ${JSON.stringify(picture(before))} for ${JSON.stringify(source)}`)
+            continue
+          }
+          await db.query("savepoint seeded")
+          for (const edge of edges) {
+            const target = graph.states.get(edge.to)
+            if (target === undefined) throw new Error("missing batch target")
+            const failed = await replayEdge(replay, deck, before, source, target)
+            if (failed !== undefined) failures.push(failed)
+            await db.query("rollback to savepoint seeded")
+          }
+        } finally {
+          await db.query("rollback")
+        }
+      }
+    } finally {
+      db.release()
     }
   }
   await Promise.all(Array.from({ length: 6 }, worker))

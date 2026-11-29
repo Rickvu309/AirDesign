@@ -164,13 +164,17 @@ describe("tool call limits", () => {
     for (let count = 0; count < 90; count += 1) expect((await one.call("get_app_state", {})).ok).toBe(true)
     const ninetyFirst = await one.call("get_app_state", {})
     expect(ninetyFirst.text).toMatch(/^Ninety tool calls in five minutes\./)
-    for (const [agent, calls] of [
-      [two, 90],
-      [three, 90],
-      [four, 30],
-    ] as const) {
-      for (let count = 0; count < calls; count += 1) expect((await agent.call("get_app_state", {})).ok).toBe(true)
-    }
+    await Promise.all(
+      (
+        [
+          [two, 90],
+          [three, 90],
+          [four, 30],
+        ] as const
+      ).map(async ([agent, calls]) => {
+        for (let count = 0; count < calls; count += 1) expect((await agent.call("get_app_state", {})).ok).toBe(true)
+      }),
+    )
     const threeHundredFirst = await four.call("get_app_state", {})
     expect(threeHundredFirst.text).toMatch(/^Three hundred tool calls in five minutes from this account's agents\./)
   }, 60_000)

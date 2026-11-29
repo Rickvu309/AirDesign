@@ -1,24 +1,22 @@
 import { Client } from "pg"
 import { expect, it } from "vitest"
 
-import { startEmptyCluster } from "./testing/postgres-setup.js"
-import { createRole, runSetup } from "./platform/provision.js"
+import { unmigratedDatabase } from "./testing/harness.js"
+import { runSetup } from "./platform/provision.js"
 import { applySchema } from "./platform/schema.js"
 import { migrations } from "./platform/testing/migrations.js"
 
 it("brings a database at migration 6 to the latest through setup", async () => {
-  const cluster = await startEmptyCluster()
-  const url = `postgres://postgres@127.0.0.1:${String(cluster.port)}/postgres`
-  const db = new Client({ connectionString: url })
+  const database = await unmigratedDatabase()
+  const db = new Client({ connectionString: database.admin })
   try {
     await db.connect()
-    for (const role of ["session", "deck", "listen"]) await createRole(db, role, "local-test")
     expect(await applySchema(db, migrations.slice(0, 6))).toEqual({ applied: 6, at: 6 })
     expect((await db.query("select id from setup.migration order by id")).rows).toEqual(
       [1, 2, 3, 4, 5, 6].map((id) => ({ id })),
     )
     const output: string[] = []
-    expect(await runSetup({ MIGRATOR_DATABASE_URL: url }, (_stream, line) => output.push(line))).toBe(0)
+    expect(await runSetup({ MIGRATOR_DATABASE_URL: database.admin }, (_stream, line) => output.push(line))).toBe(0)
     const latest = migrations.length
     expect(output).toEqual([`setup: roles 3, migrations ${String(latest - 6)} applied, now at ${String(latest)}`])
     expect((await db.query("select id from setup.migration order by id")).rows).toEqual(
@@ -28,15 +26,17 @@ it("brings a database at migration 6 to the latest through setup", async () => {
       rows: [{ saved: null }],
     })
   } finally {
-    await db.end()
-    await cluster.stop()
+    try {
+      await db.end()
+    } finally {
+      await database.drop()
+    }
   }
 })
 
 it("moves a stored doom deck's fold into one row per node with the live counts", async () => {
-  const cluster = await startEmptyCluster()
-  const url = `postgres://postgres@127.0.0.1:${String(cluster.port)}/postgres`
-  const db = new Client({ connectionString: url })
+  const database = await unmigratedDatabase()
+  const db = new Client({ connectionString: database.admin })
   const at = (id: string) => ({ id, at: "a" })
   const node = (id: string, type: string, extra: Record<string, unknown> = {}) => ({ id, rev: 1, type, ...extra })
   const fold = {
@@ -56,7 +56,6 @@ it("moves a stored doom deck's fold into one row per node with the live counts",
   }
   try {
     await db.connect()
-    for (const role of ["session", "deck", "listen"]) await createRole(db, role, "local-test")
     await applySchema(db, migrations.slice(0, 21))
     await db.query("insert into session.account (email) values ('kept@example.com')")
     await db.query(
@@ -78,18 +77,19 @@ it("moves a stored doom deck's fold into one row per node with the live counts",
     expect(head.rows).toEqual([{ rev: 3, name: "Old", runs: fold.runs, elements: 5, slides: 1 }])
     await expect(db.query("select fold from deck.doom")).rejects.toMatchObject({ code: "42703" })
   } finally {
-    await db.end()
-    await cluster.stop()
+    try {
+      await db.end()
+    } finally {
+      await database.drop()
+    }
   }
 })
 
 it("leaves no table, index, constraint or function body that says scene once every migration has run", async () => {
-  const cluster = await startEmptyCluster()
-  const url = `postgres://postgres@127.0.0.1:${String(cluster.port)}/postgres`
-  const db = new Client({ connectionString: url })
+  const database = await unmigratedDatabase()
+  const db = new Client({ connectionString: database.admin })
   try {
     await db.connect()
-    for (const role of ["session", "deck", "listen"]) await createRole(db, role, "local-test")
     await applySchema(db, migrations)
     const left = await db.query(
       `select relname as name from pg_class where relname like '%scene%'
@@ -112,7 +112,10 @@ it("leaves no table, index, constraint or function body that says scene once eve
       ]),
     )
   } finally {
-    await db.end()
-    await cluster.stop()
+    try {
+      await db.end()
+    } finally {
+      await database.drop()
+    }
   }
 })

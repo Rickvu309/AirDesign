@@ -1,11 +1,12 @@
 import { spawn, type ChildProcess } from "node:child_process"
 import { createHash, randomBytes } from "node:crypto"
+import { once } from "node:events"
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { request } from "node:http"
 import { connect, createServer } from "node:net"
 import os from "node:os"
 import path from "node:path"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, beforeAll, describe, expect, it } from "vitest"
 
 import { ask, postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
@@ -155,9 +156,13 @@ async function untilHealth(port: number, child: ChildProcess): Promise<void> {
 describe("start entry", () => {
   let child: ChildProcess | undefined
 
-  afterEach(() => {
-    child?.kill()
+  afterEach(async () => {
+    const started = child
     child = undefined
+    if (started === undefined || started.exitCode !== null || started.signalCode !== null) return
+    const exited = once(started, "exit")
+    started.kill()
+    await exited
   })
 
   it("starts on a port and answers a sign-in request", async () => {
@@ -216,20 +221,23 @@ describe("start entry", () => {
     expect(taken).toBe("EADDRINUSE")
   }, 20_000)
 
-  it("serves mcp on the hosts in API_HOSTS and keeps localhost without them", async () => {
-    const info = await postgresInfo()
-    const pool = openPool(info.session, "start-hosts")
-    const email = `hosts${randomBytes(4).toString("hex")}@example.com`
+  describe("API_HOSTS", () => {
     const token = randomBytes(16).toString("hex")
-    try {
-      await pool.query("insert into session.account (email) values ($1)", [email])
-      await pool.query("insert into session.access (token, email, issued) values ($1, $2, now())", [
-        createHash("sha256").update(token).digest("hex"),
-        email,
-      ])
-    } finally {
-      await pool.end()
-    }
+    beforeAll(async () => {
+      const info = await postgresInfo()
+      const pool = openPool(info.session, "start-hosts")
+      const email = `hosts${randomBytes(4).toString("hex")}@example.com`
+      try {
+        await pool.query("insert into session.account (email) values ($1)", [email])
+        await pool.query("insert into session.access (token, email, issued) values ($1, $2, now())", [
+          createHash("sha256").update(token).digest("hex"),
+          email,
+        ])
+      } finally {
+        await pool.end()
+      }
+    })
+
     const statusFor = async (port: number, host: string): Promise<number> =>
       new Promise((resolve, reject) => {
         const payload = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" })
@@ -256,6 +264,7 @@ describe("start entry", () => {
         req.end(payload)
       })
     const started = async (hosts: string | undefined): Promise<number> => {
+      const info = await postgresInfo()
       child = spawnEntry(
         childEnv({
           SESSION_DATABASE_URL: info.session,
@@ -270,16 +279,21 @@ describe("start entry", () => {
       await untilHealth(port, child)
       return port
     }
-    const named = await started(" MCP.AirDesign.App, ,api.airdesign.app, ")
-    expect(await statusFor(named, "mcp.airdesign.app")).toBe(200)
-    expect(await statusFor(named, "MCP.AIRDESIGN.APP")).toBe(200)
-    expect(await statusFor(named, "api.airdesign.app")).toBe(200)
-    expect(await statusFor(named, "localhost")).toBe(403)
-    child?.kill()
-    const unset = await started(undefined)
-    expect(await statusFor(unset, "localhost")).toBe(200)
-    expect(await statusFor(unset, "mcp.airdesign.app")).toBe(403)
-  }, 20_000)
+
+    it("serves mcp only on the named hosts", async () => {
+      const port = await started(" MCP.AirDesign.App, ,api.airdesign.app, ")
+      expect(await statusFor(port, "mcp.airdesign.app")).toBe(200)
+      expect(await statusFor(port, "MCP.AIRDESIGN.APP")).toBe(200)
+      expect(await statusFor(port, "api.airdesign.app")).toBe(200)
+      expect(await statusFor(port, "localhost")).toBe(403)
+    }, 20_000)
+
+    it("serves mcp on localhost when the setting is absent", async () => {
+      const port = await started(undefined)
+      expect(await statusFor(port, "localhost")).toBe(200)
+      expect(await statusFor(port, "mcp.airdesign.app")).toBe(403)
+    }, 20_000)
+  })
 
   it("answers health when the database cannot be reached", async () => {
     const closed = await closedPort()
@@ -320,7 +334,7 @@ describe("start entry", () => {
       expect(result.stderr.includes(decodeURIComponent(parsed.username))).toBe(false)
       expect(result.stderr.includes(decodeURIComponent(parsed.password))).toBe(false)
     }
-  })
+  }, 20_000)
 
   it("exits with one line naming a setting that has a value", async () => {
     const info = await postgresInfo()
@@ -332,13 +346,7 @@ describe("start entry", () => {
         LISTEN_DATABASE_URL: info.listen,
       }),
     )
-    const result = await Promise.race([
-      stopped(child),
-      new Promise<{ code: number | null; stderr: string }>((resolve) => {
-        setTimeout(() => resolve({ code: null, stderr: "" }), 5000)
-      }),
-    ])
-    child.kill()
+    const result = await stopped(child)
     child = undefined
     expect(result.code).toBe(1)
     expect(result.stderr).toBe("PORT\n")

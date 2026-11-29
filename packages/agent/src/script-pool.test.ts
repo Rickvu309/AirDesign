@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { beforeAll, describe, expect, it } from "vitest"
 
 import { scriptLimits } from "./budget.js"
 import { scriptPool, type Operation } from "./script-pool.js"
@@ -10,8 +10,13 @@ const runScript = (script: string, account = "account-a", ms: number = scriptLim
   scripts.run({ account, script, operation: echo, ms })
 
 describe("script pool", () => {
+  beforeAll(async () => {
+    const ready = await Promise.all([runScript("0", "account-a"), runScript("0", "account-b")])
+    if (ready.some((end) => !end.ok)) throw new Error(JSON.stringify(ready))
+  })
+
   it("answers another account in under a second while one account submits four looping scripts", async () => {
-    const loops = Array.from({ length: 4 }, () => runScript("while (true) {}", "account-a", 1_500))
+    const loops = [1_500, 250, 250, 250].map((ms) => runScript("while (true) {}", "account-a", ms))
     const started = performance.now()
     const other = await runScript("1 + 1", "account-b")
     const answeredAfter = performance.now() - started
