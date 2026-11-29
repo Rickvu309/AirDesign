@@ -30,6 +30,11 @@ function boxWrite(node: Node, boxes: ReadonlyMap<NodeId, LayoutBox>): Write[] {
   return box === undefined || sameBox(propOf(node, "box"), box) ? [] : [{ node: node.id, prop: "box", value: box }]
 }
 
+const placeDrops = (child: Node): readonly Write[] =>
+  (["cell", "plot"] as const).flatMap((prop) =>
+    propOf(child, prop) === undefined ? [] : [{ node: child.id, prop, value: null } satisfies Write],
+  )
+
 export function bakeLayout(doom: Doom, frame: NodeId, measure: Measure): readonly Write[] {
   const node = doom.nodes.get(frame)
   if (node?.type !== "frame" || slideOf(doom, frame) === undefined) return []
@@ -44,11 +49,7 @@ export function bakeLayout(doom: Doom, frame: NodeId, measure: Measure): readonl
     ...off,
     ...boxWrite(node, boxes),
     ...fixed(node, "hug"),
-    ...children.flatMap((child) => [
-      ...boxWrite(child, boxes),
-      ...fixed(child, "fill"),
-      ...(propOf(child, "cell") === undefined ? [] : [{ node: child.id, prop: "cell", value: null } satisfies Write]),
-    ]),
+    ...children.flatMap((child) => [...boxWrite(child, boxes), ...fixed(child, "fill"), ...placeDrops(child)]),
   ]
 }
 

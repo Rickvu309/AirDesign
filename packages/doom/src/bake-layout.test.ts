@@ -76,4 +76,26 @@ describe("bakeLayout", () => {
     expect(deck.boxes(baked).get(deck.id("a"))).toMatchObject({ x: 200, y: 0, w: 10, h: 10 })
     expect(bakeLayout(baked, deck.id("frame"), measure)).toEqual([])
   })
+
+  it("drops a plot child's place and keeps it where the plot put it", () => {
+    const plot: TreeNode = {
+      type: "frame",
+      name: "frame",
+      props: {
+        box: spot(0, 0, 400, 200),
+        layout: {
+          mode: "plot",
+          x: { kind: "band", count: 4, share: 0.5 },
+          y: { kind: "linear", min: 0, max: 10 },
+          padding: padding(0),
+        },
+      },
+      children: [block("a", 10, 10, { plot: { x: 1, y: [0, 5] }, sizing: { w: "fill", h: "fixed" } })],
+    }
+    const deck = grown([plot])
+    const baked = land(deck.doom, bakeLayout(deck.doom, deck.id("frame"), measure))
+    expect(propOf(baked.nodes.get(deck.id("a"))!, "plot")).toBeUndefined()
+    expect(deck.boxes(baked).get(deck.id("a"))).toMatchObject({ x: 125, y: 100, w: 50, h: 100 })
+    expect(bakeLayout(baked, deck.id("frame"), measure)).toEqual([])
+  })
 })

@@ -56,8 +56,12 @@ _Avoid_: readAt, version
 The deck revision an edit read, its `readBase`. The edit is refused `stale` if another edit lands first.
 
 **layout**:
-How a frame places its children: none, row, column or grid. Doom computes the laid-out boxes and never writes them.
+How a frame places its children: none, row, column, grid or plot. Doom computes the laid-out boxes and never writes them.
 _Avoid_: flow, auto layout (in code)
+
+**plot**:
+A layout that places each child by values on two scales, `x` and `y`, each a `band` of slots or a `linear` range. A child's `plot` gives a value, a span `[a, b]`, or `start` or `end` outside the data area, which shrinks to keep every child inside the frame. Doom knows plots, never charts.
+_Avoid_: chart layout, axes
 
 **placement**:
 The position, size, rotation and corners of every layer on a slide, which Doom derives from the nodes and their layout.
