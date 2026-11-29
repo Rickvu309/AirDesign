@@ -1,6 +1,7 @@
 import { isRefusal, parseTheme, sameValue, type Theme, type VariableLayer } from "@airdesign/doom"
 
 import { filesDir, fs, nodePath } from "./package-files.js"
+import { type PartTuning, readTuning } from "./parts/index.js"
 
 import clinical from "../files/styles/clinical.json" with { type: "json" }
 import consulting from "../files/styles/consulting.json" with { type: "json" }
@@ -21,6 +22,7 @@ export type Style = {
   readonly name: string
   readonly theme: Theme
   readonly variables: VariableLayer
+  readonly parts: PartTuning
   readonly variants: readonly StyleVariant[]
 }
 
@@ -34,6 +36,7 @@ type StyleFile = {
   readonly textStyles: unknown
   readonly effectStyles: unknown
   readonly variants: Readonly<Record<string, ThemePatch>>
+  readonly parts?: unknown
 }
 
 function parsed(raw: unknown, where: string): Theme {
@@ -61,13 +64,14 @@ function patched(
   )
 }
 
-function readStyle({ id, name, powerPoint: _powerPoint, variables, variants, ...values }: StyleFile): Style {
+function readStyle({ id, name, powerPoint: _powerPoint, variables, variants, parts, ...values }: StyleFile): Style {
   const theme = parsed(values, `${id}.json`)
   return {
     id,
     name,
     theme,
     variables,
+    parts: readTuning(parts, `${id}.json`),
     variants: Object.entries(variants).map(([variant, patch]) => ({
       name: variant,
       theme: patched(theme, patch, `${id}.json variant ${variant}`),

@@ -1,8 +1,9 @@
-import type { Props, TreeNode, Variables } from "@airdesign/doom"
+import type { Props, Theme, TreeNode } from "@airdesign/doom"
 import { BlockPropertyError } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveAliases } from "../pieces.js"
+import { partTuningOf, variablesOf } from "../variables.js"
 import { kpi } from "./kpi.js"
 
 const definitions = [kpi]
@@ -37,7 +38,7 @@ function resolved(node: TemplateNode, bind: (name: string, field: readonly strin
 export function block(
   name: unknown,
   raw: unknown,
-  variables: Variables,
+  { theme, size }: { readonly theme: Theme; readonly size: Props["size"] },
   previous?: Props["origin"]["props"],
 ): TreeNode {
   const definition = typeof name === "string" ? registered.get(name) : undefined
@@ -46,7 +47,8 @@ export function block(
       "block",
       `Choose a block from the kit skill: ${definitions.map((each) => each.name).join(", ")}.`,
     )
-  const kit = kitFor(definition)
+  const kit = kitFor(definition, partTuningOf(theme))
+  const variables = variablesOf(theme, size)
   const input =
     previous === undefined || typeof raw !== "object" || raw === null || Array.isArray(raw)
       ? raw

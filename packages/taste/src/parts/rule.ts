@@ -3,7 +3,7 @@ import { definePart } from "./definition.js"
 
 export const rule = definePart({
   name: "rule",
-  group: "line",
+  group: "container",
   tier: "simple",
   props: { name: text("Rule"), emphasis },
   variants: emphases,

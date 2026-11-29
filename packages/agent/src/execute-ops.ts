@@ -305,9 +305,8 @@ function expanded(
   props: unknown,
   previous?: doom.Props["origin"]["props"],
 ) {
-  const { theme, size } = doom.deckOf(plan.view)
   try {
-    return block(name, props, variablesOf(theme, size), previous)
+    return block(name, props, doom.deckOf(plan.view), previous)
   } catch (error) {
     if (!(error instanceof BlockPropertyError)) throw error
     return stop(plan, op, verb, refused("field", { field: error.field, note: error.message }))
