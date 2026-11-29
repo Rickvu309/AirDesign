@@ -19,6 +19,7 @@ export const waterfall = defineBlock({
   guidance:
     "Order the steps by calculation or time and combine small ones as Other. The end total is the start plus every step. Keep step names short.",
   layout: "plot",
+  minimum: blockRules({ w: 624, h: 396 }),
   props: {
     title: text("Cash fell to $52M by September on outflows in May and July", titleMeaning),
     subtitle: text("Group cash, December 2025 to September 2026, net flow by month, $M", subtitleMeaning),

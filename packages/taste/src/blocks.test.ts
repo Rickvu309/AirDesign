@@ -38,12 +38,12 @@ describe("blocks and parts", () => {
       }
   })
 
-  it("draws every layout of every block with no problems when a person shrinks it to that layout's minimum", () => {
-    const estimate = measureWith({})
-    for (const { name, forms } of blocks())
-      for (const { form, minimum } of forms)
-        for (const { name: format, size } of formats)
-          for (const { id, theme } of styles) {
+  const estimate = measureWith({})
+  for (const { name: format, size } of formats)
+    for (const { id, theme } of styles)
+      it(`draws every layout of every block with no problems when a person shrinks it to that layout's minimum in ${id} / ${format}`, () => {
+        for (const { name, forms } of blocks())
+          for (const { form, minimum } of forms) {
             const { origin } = block(name, {}, { theme, size }).props as Props
             const { base } = rebuildOf({ ...origin, form }, {}, { theme, size, room: {} })
             const props = base.props as Props
@@ -55,9 +55,9 @@ describe("blocks and parts", () => {
               estimate,
               problemRules,
             )
-            expect(problems, `${name} ${form} in ${id} / ${format}`).toEqual([])
+            expect(problems, `${name} ${form}`).toEqual([])
           }
-  })
+      })
 
   it("builds every compound part using only simple parts", () => {
     for (const part of parts) if (part.tier === "compound") expect(() => part.build({}, kitFor(part))).not.toThrow()

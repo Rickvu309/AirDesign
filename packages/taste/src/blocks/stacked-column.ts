@@ -12,6 +12,7 @@ export const stackedColumn = defineBlock({
   guidance:
     "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. The chart leaves room beside it for a takeaway.",
   layout: "plot",
+  minimum: blockRules({ w: 624, h: 620 }),
   props: {
     title: text("Cloud grows to half of revenue as licences shrink", titleMeaning),
     subtitle: text("Group revenue by product line, 2022–2026E, $M (E: estimate)", subtitleMeaning),
