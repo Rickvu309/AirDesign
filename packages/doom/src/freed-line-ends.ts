@@ -107,7 +107,7 @@ function paintedEnds(into: Doom, writes: readonly Write[], measure: Measure): re
     if (now?.kind !== "line" || parent == null || slide === undefined) continue
     const dead = (end: End) => "node" in end && !onDeck(into.nodes, end.node)
     if (!dead(now.start) && !dead(now.end)) continue
-    const route = lineRoute(into, solveLayout(into, slide, measure), parent.id, now)
+    const route = lineRoute(into, solveLayout(into, slide, measure), parent.id, now, line)
     const base = writes.find((write) => write.node === line && write.prop === "geometry")?.base
     freed.push({
       node: line,
@@ -139,7 +139,7 @@ export function freedEnds(seen: Doom, into: Doom, lost: readonly LostEnds[], mea
     if (read?.kind !== "line" || now?.kind !== "line" || was == null || parent == null) continue
     if (slide === undefined || slideNow === undefined) continue
     const boxes = layout(seen, slide)
-    const route = lineRoute(seen, boxes, was.id, read)
+    const route = lineRoute(seen, boxes, was.id, read, line)
     const from = placeOf(seen, () => boxes, was.id)
     const to = placeOf(into, () => layout(into, slideNow), parent.id)
     const point = (at: Point) => inside(to, onSlide(from, at))

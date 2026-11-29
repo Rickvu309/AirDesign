@@ -82,6 +82,15 @@ function layoutWords(layout: Layout): readonly string[] {
       `y=${scaleWords(layout.y)}`,
       ...(padding === "0" ? [] : [`padding=${padding}`]),
     ]
+  if (layout.mode === "graph")
+    return [
+      "layout=graph",
+      `direction=${layout.direction}`,
+      `arrange=${layout.arrange}`,
+      `gap=${num(layout.gap)}`,
+      `rankGap=${num(layout.rankGap)}`,
+      ...(padding === "0" ? [] : [`padding=${padding}`]),
+    ]
   return [`layout=${layout.mode}`, `gap=${num(layout.gap)}`, ...(padding === "0" ? [] : [`padding=${padding}`])]
 }
 

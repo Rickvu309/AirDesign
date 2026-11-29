@@ -76,7 +76,7 @@ export function boxOf(node: Node, boxes?: ReadonlyMap<NodeId, LayoutBox>): Layou
 
 export const isLaidOut = (node: Node): boolean => {
   const mode = propOf(node, "layout")?.mode
-  return mode === "row" || mode === "column" || mode === "grid" || mode === "plot"
+  return mode === "row" || mode === "column" || mode === "grid" || mode === "plot" || mode === "graph"
 }
 
 export function lockedIn(doom: Doom, id: NodeId): boolean {

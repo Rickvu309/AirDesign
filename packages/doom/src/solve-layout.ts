@@ -6,6 +6,9 @@ import { apply, boxMatrix, fitShift, identity, unfittedBox } from "./matrix.js"
 import type { Measure } from "./measure.js"
 import type { Props, PropName } from "./props.js"
 import type { Box, GroupFit, LayoutBox } from "./resolved.js"
+import { cellsOf, offsetOf, spanOf, tracksOf } from "./grid-cells.js"
+import { graphEdges } from "./graph-routes.js"
+import { type GraphChild, graphBoxes } from "./solve-graph.js"
 import { plotBoxes } from "./solve-plot.js"
 import type { Node, Doom } from "./doom.js"
 import type { Theme } from "./theme.js"
@@ -26,6 +29,7 @@ type Plan = { readonly size: Size; readonly kids: readonly Placed[] }
 type Flow = Extract<Layout, { mode: "row" | "column" }>
 type Grid = Extract<Layout, { mode: "grid" }>
 type Plot = Extract<Layout, { mode: "plot" }>
+type Graph = Extract<Layout, { mode: "graph" }>
 
 const nothing: Box = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false }
 const factor = { top: 0, left: 0, center: 0.5, bottom: 1, right: 1 } as const
@@ -190,68 +194,6 @@ function flowPlan(context: Context, layout: Flow, flow: readonly Node[], w: numb
   }
 }
 
-type Cell = {
-  readonly node: Node
-  readonly row: number
-  readonly col: number
-  readonly rows: number
-  readonly cols: number
-}
-
-export function cellsOf(grid: Grid, flow: readonly Node[]): readonly Cell[] {
-  const taken = new Set<string>()
-  const cover = (row: number, col: number, rows: number, cols: number) => {
-    for (let r = row; r < row + rows; r += 1)
-      for (let c = col; c < col + cols; c += 1) taken.add(`${String(r)}:${String(c)}`)
-  }
-  for (const node of flow) {
-    const cell = prop(node, "cell")
-    if (cell !== undefined) cover(cell.row, cell.col, cell.rowSpan ?? 1, cell.colSpan ?? 1)
-  }
-  let next = 0
-  return flow.map((node) => {
-    const cell = prop(node, "cell")
-    if (cell !== undefined)
-      return { node, row: cell.row, col: cell.col, rows: cell.rowSpan ?? 1, cols: cell.colSpan ?? 1 }
-    const width = grid.columns.length
-    while (taken.has(`${String(Math.floor(next / width))}:${String(next % width)}`)) next += 1
-    const row = Math.floor(next / width)
-    const col = next % width
-    cover(row, col, 1, 1)
-    return { node, row, col, rows: 1, cols: 1 }
-  })
-}
-
-function tracksOf(
-  tracks: Grid["columns"],
-  space: number | null,
-  gap: number,
-  content: (index: number) => number,
-): readonly number[] {
-  const fixed = tracks.map((track, index) => (track === "hug" ? content(index) : "px" in track ? track.px : null))
-  const frs = tracks.reduce((sum, track) => sum + (track !== "hug" && "fr" in track ? track.fr : 0), 0)
-  const used = fixed.reduce<number>((sum, size) => sum + (size ?? 0), 0) + gap * (tracks.length - 1)
-  const left = space === null ? 0 : Math.max(0, space - used)
-  return tracks.map((track, index) => {
-    const size = fixed[index]
-    if (size !== null && size !== undefined) return size
-    if (space === null || frs === 0) return content(index)
-    return (left * (track as { fr: number }).fr) / frs
-  })
-}
-
-const spanOf = (sizes: readonly number[], from: number, count: number, gap: number): number => {
-  let total = gap * (count - 1)
-  for (let at = from; at < from + count; at += 1) total += sizes[at] ?? 0
-  return total
-}
-
-const offsetOf = (sizes: readonly number[], to: number, gap: number): number => {
-  let total = 0
-  for (let at = 0; at < to; at += 1) total += (sizes[at] ?? 0) + gap
-  return total
-}
-
 function gridPlan(context: Context, layout: Grid, flow: readonly Node[], w: number | null, h: number | null): Plan {
   const { padding, gap } = layout
   const cells = cellsOf(layout, flow)
@@ -319,6 +261,57 @@ function plotPlan(
   return { size, kids: boxes.map(({ node, x, y, w, h }) => place(node, x, y, { w, h }, true)) }
 }
 
+function within(context: Context, node: Node, size: Size): (target: NodeId) => Box | undefined {
+  const own: Box = { ...nothing, w: size.w, h: size.h }
+  let inner: Map<NodeId, LayoutBox> | undefined
+  return (target) => {
+    if (target === node.id) return own
+    if (inner === undefined) {
+      inner = new Map()
+      if (node.type === "frame") arrange(context, inner, node, size.w, size.h)
+    }
+    const box = inner.get(target)
+    if (box === undefined) return undefined
+    let { x, y } = box
+    for (let at = prop(context.doom.nodes.get(target)!, "parent"); at != null && at.id !== node.id;) {
+      const up = inner.get(at.id)
+      if (up === undefined) return undefined
+      x += up.x
+      y += up.y
+      at = prop(context.doom.nodes.get(at.id)!, "parent")
+    }
+    return { ...box, x, y }
+  }
+}
+
+function graphPlan(
+  context: Context,
+  layout: Graph,
+  container: Node,
+  flow: readonly Node[],
+  w: number | null,
+  h: number | null,
+): Plan {
+  const children: readonly GraphChild[] = flow.map((node) => {
+    const mode = modes(node)
+    return { node, place: prop(node, "graph") ?? { rank: 0 }, fills: { w: mode.w === "fill", h: mode.h === "fill" } }
+  })
+  const lines = childrenOf(context, container.id).filter(isLine)
+  const solved = graphBoxes(
+    layout,
+    children,
+    graphEdges(context.doom, container.id, children, lines),
+    w,
+    h,
+    (node, forcedW, forcedH) => sizeOf(context, node, forcedW, forcedH),
+    (node, size) => within(context, node, size),
+  )
+  return {
+    size: solved.size,
+    kids: solved.boxes.map((box, at) => place(children[at]!.node, box.x, box.y, { w: box.w, h: box.h }, true)),
+  }
+}
+
 function groupSize(kids: readonly Placed[], size: Size): Size {
   if (!kids.some(({ box }) => box.rotation % 360 !== 0 || box.fit !== undefined)) return size
   let left = Infinity
@@ -369,7 +362,9 @@ function plan(context: Context, container: Node, w: number | null, h: number | n
         ? gridPlan(context, layout, flowing, w, h)
         : layout.mode === "plot"
           ? plotPlan(context, layout, container, flowing, w, h)
-          : flowPlan(context, layout, flowing, w, h)
+          : layout.mode === "graph"
+            ? graphPlan(context, layout, container, flowing, w, h)
+            : flowPlan(context, layout, flowing, w, h)
   const extent = (pick: (box: Box) => number) => Math.max(0, ...freed.map(({ box }) => pick(box)))
   const own =
     layout.mode === "none"
@@ -418,7 +413,10 @@ function lines(context: Context, boxes: Map<NodeId, Box>, id: NodeId): void {
     if (isLine(child)) {
       const geometry = prop(child, "geometry")
       if (geometry?.kind === "line") {
-        boxes.set(child.id, routeBox(lineRoute(context.doom, boxes, id, geometry), geometry.route === "curve"))
+        boxes.set(
+          child.id,
+          routeBox(lineRoute(context.doom, boxes, id, geometry, child.id), geometry.route === "curve"),
+        )
       }
     } else lines(context, boxes, child.id)
   }

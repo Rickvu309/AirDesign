@@ -36,9 +36,19 @@ export type Layout =
       readonly padding: Sides
     }
   | { readonly mode: "plot"; readonly x: Scale; readonly y: Scale; readonly padding: Sides }
+  | {
+      readonly mode: "graph"
+      readonly direction: "right" | "down"
+      readonly arrange: "tree" | "ranks"
+      readonly ranks?: readonly Track[]
+      readonly rankGap: Px
+      readonly gap: Px
+      readonly padding: Sides
+    }
 export type Sizing = { readonly w: "fixed" | "hug" | "fill"; readonly h: "fixed" | "hug" | "fill" }
 export type Cell = { readonly row: number; readonly col: number; readonly rowSpan?: number; readonly colSpan?: number }
 export type AxisPlace = number | readonly [number, number] | "start" | "end"
+export type GraphPlace = { readonly rank: number; readonly span?: number; readonly heading?: boolean }
 export type PlotPlace = {
   readonly x?: AxisPlace
   readonly y?: AxisPlace
@@ -84,6 +94,16 @@ export const readLayout: Reader<Layout> = variant("mode", {
   column: flow,
   grid: object({ columns: list(readTrack, 24, 1), rows: list(readTrack, 64, 1), gap: size, padding: readSides }),
   plot: object({ x: readScale, y: readScale, padding: readSides }),
+  graph: object(
+    {
+      direction: literal(["right", "down"] as const),
+      arrange: literal(["tree", "ranks"] as const),
+      rankGap: size,
+      gap: size,
+      padding: readSides,
+    },
+    { ranks: list(readTrack, 64, 1) },
+  ),
 })
 
 const sizeMode = literal(["fixed", "hug", "fill"] as const)
@@ -100,4 +120,9 @@ const readAxisPlace: Reader<AxisPlace> = oneOf<AxisPlace>(datum, pair(datum), li
 export const readPlotPlace: Reader<PlotPlace> = object(
   {},
   { x: readAxisPlace, y: readAxisPlace, align: readAlign, offset: object({}, { x: px(), y: px() }) },
+)
+
+export const readGraphPlace: Reader<GraphPlace> = object(
+  { rank: integer(0, 63) },
+  { span: integer(1, 64), heading: boolean },
 )

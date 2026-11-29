@@ -5,10 +5,12 @@ import { type Geometry, readGeometry } from "./geometry.js"
 import { type NodeId, readNodeId } from "./ids.js"
 import {
   type Cell,
+  type GraphPlace,
   type Layout,
   type PlotPlace,
   type Sizing,
   readCell,
+  readGraphPlace,
   readLayout,
   readPlotPlace,
   readSizing,
@@ -70,6 +72,7 @@ export type Props = {
   readonly sizing: Sizing
   readonly cell: Cell
   readonly plot: PlotPlace
+  readonly graph: GraphPlace
   readonly absolute: boolean
   readonly opacity: number
   readonly fills: readonly Paint[]
@@ -115,6 +118,7 @@ export const accepts = {
     "sizing",
     "cell",
     "plot",
+    "graph",
     "absolute",
     "opacity",
     "fills",
@@ -138,6 +142,7 @@ export const accepts = {
     "sizing",
     "cell",
     "plot",
+    "graph",
     "absolute",
     "opacity",
     "fills",
@@ -207,6 +212,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   sizing: spec(readSizing),
   cell: spec(readCell),
   plot: spec(readPlotPlace),
+  graph: spec(readGraphPlace),
   absolute: spec(boolean),
   opacity: spec(finite(0, 1)),
   fills: spec(list(readPaint, 32), "base"),
