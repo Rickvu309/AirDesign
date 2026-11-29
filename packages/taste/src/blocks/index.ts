@@ -4,6 +4,7 @@ import {
   type Props,
   type Theme,
   type TreeNode,
+  boundValue,
   doomFromTree,
   layoutProblems,
   measureWith,
@@ -190,7 +191,7 @@ function drawing(definition: Definition, raw: unknown, { theme, size }: Deck) {
       if (field.join(".") === "text.chars") return `{${key}}`
       const problem = bindingProblem(key, field)
       if (problem !== undefined) throw new Error(`${definition.name} ${field.join(".")}: ${problem}`)
-      const value = variables[key]
+      const value = boundValue(variables, key, field.join("."))
       if (value === undefined) throw new Error(`${definition.name} names ${key}, which is not defined`)
       return value
     })

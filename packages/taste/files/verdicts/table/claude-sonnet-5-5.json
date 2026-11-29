@@ -1,6 +1,6 @@
 {
   "block": "table",
-  "definition": "sha256:93f648d5613f962cb6d03171e8f1872406cbf61bdc6b30f40a80ba25276cdccf",
+  "definition": "sha256:942bee325d679520e7d9640b2f9624b28c4e70642b7159cdb864b34819a66614",
   "checklist": "sha256:2b90dcfc0b19857760b213df76564cbceaa3ba19164a499c9636fa8b9549541d",
   "judge": {
     "vendor": "anthropic",
@@ -11,349 +11,349 @@
     "clinical": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "Revenue 18.6 down to 2.6 with a 49.9 total and shares/growth as exact figures, not a trend display."
+        "evidence": "White slide with a Segment x revenue/share/growth grid of exact figures such as 18.6, 37, 49.9, no chart or trend graphic."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Each measure (revenue, share, growth) is its own column, so segments are compared down the column."
+        "evidence": "Each measure (FY26 revenue, Share, Growth) sits in its own right-aligned column, with the six segments listed down the rows."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows run Enterprise 18.6, Mid-market 14.9, SMB 7.9 ... Online 2.6, ranked by revenue largest first."
+        "evidence": "Rows run Enterprise 18.6, Mid-market 14.9, SMB 7.9, Partners 3.0, Public sector 2.9, Online 2.6, so they are ranked by revenue, the first column of figures."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total row 49.9 / 100 / 13 comes last, below a heavier rule and in bold."
+        "evidence": "The Total row (49.9, 100, 13) comes last, under a dark rule and set in bold, apart from the six detail rows above it."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Only horizontal hairlines between rows; columns are separated by space, no vertical lines."
+        "evidence": "Only horizontal rules are drawn: a dark one under the header, pale hairlines between rows and a dark one above Total; columns are split by empty space."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns right-align at x about 1034, 1417 and 1800, an equal pitch despite the longer 'FY26 revenue, $M' header."
+        "evidence": "The three figure columns end at about x=1034, 1417 and 1800, so each is roughly 383px wide even though the revenue header is the longest."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Headers read 'FY26 revenue, $M', 'Share, %' and 'Growth, %', each stating its unit."
+        "evidence": "Headers read 'FY26 revenue, $M', 'Share, %' and 'Growth, %', so every numeric column names its unit."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "All numbers in each column end on one right edge (18.6, 14.9, 7.9, 3.0 ... 49.9; 37 ... 100; 18 ... -6 ... 13)."
+        "evidence": "18.6, 14.9, 7.9, 3.0, 2.9, 2.6 and 49.9 all end at x=1034; the share and growth numbers also stop on one right edge each."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names (Enterprise, Mid-market, SMB ...) all start at the same left edge."
+        "evidence": "Segment names Enterprise, Mid-market, SMB, Partners, Public sector, Online and Total all start flush left at x=120."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue column uses one decimal throughout; share and growth columns use whole numbers throughout."
+        "evidence": "Revenue uses one decimal throughout (3.0 keeps its zero) and the share and growth columns are whole numbers throughout."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal below one appears in the table (3.0 is the smallest decimal), so nothing lacks a leading zero."
+        "evidence": "No value is a decimal below one; the smallest revenue shown is 2.6."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows and columns are separated by padding and hairlines only; no blank spacer rows or columns."
+        "evidence": "Row padding and hairlines separate the rows; there are no blank spacer rows or columns, and Total follows Online directly."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every cell holds a value."
+        "evidence": "Every cell holds a value, so no missing figure needs an em dash."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: slate-blue header text on white and near-black body text, all well above 4.5:1."
+        "evidence": "Dark charcoal body text and bold names on white, and a slate-blue header that is darker than a mid grey, read clearly at this size."
       }
     },
     "consulting": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "Revenue 18.6 down to 2.6 with a 49.9 total and shares/growth as exact figures, not a trend display."
+        "evidence": "A plain white table of exact segment values (18.6, 14.9, 49.9 and so on) with no chart, used for precise figures."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Each measure (revenue, share, growth) is its own column, so segments are compared down the column."
+        "evidence": "Revenue, share and growth are separate columns, so the reader scans down 18.6 to 2.6 to compare segments."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows run Enterprise 18.6, Mid-market 14.9, SMB 7.9 ... Online 2.6, ranked by revenue largest first."
+        "evidence": "Segments descend by FY26 revenue from Enterprise 18.6 to Online 2.6, ranked by the lead measure."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total row 49.9 / 100 / 13 comes last, below a heavier rule and in bold."
+        "evidence": "Total 49.9 / 100 / 13 is the last row, bold, under a navy rule that separates it from the details."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Only horizontal hairlines between rows; columns are separated by space, no vertical lines."
+        "evidence": "I see no vertical lines at all; the columns are separated only by whitespace, with horizontal hairlines between rows."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns right-align at x about 1034, 1417 and 1800, an equal pitch despite the longer 'FY26 revenue, $M' header."
+        "evidence": "The revenue, share and growth columns right-align at about x=1034, 1417 and 1800, which makes them equal in width at about 383px."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Headers read 'FY26 revenue, $M', 'Share, %' and 'Growth, %', each stating its unit."
+        "evidence": "Header cells say '$M' for revenue and '%' for share and for growth, grey text above a navy rule."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "All numbers in each column end on one right edge (18.6, 14.9, 7.9, 3.0 ... 49.9; 37 ... 100; 18 ... -6 ... 13)."
+        "evidence": "Each numeric column has all its figures ending at one x position (1034, 1417, 1800), including bold totals and the -6."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names (Enterprise, Mid-market, SMB ...) all start at the same left edge."
+        "evidence": "The bold navy segment labels all start at the left margin x=120 and none is centred or right-aligned."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue column uses one decimal throughout; share and growth columns use whole numbers throughout."
+        "evidence": "Revenue always has one decimal place, 3.0 included, and the share and growth columns are all integers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal below one appears in the table (3.0 is the smallest decimal), so nothing lacks a leading zero."
+        "evidence": "No decimal below one appears anywhere in the table, so no leading zero is missing."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows and columns are separated by padding and hairlines only; no blank spacer rows or columns."
+        "evidence": "Row height and thin rules provide separation; there are no empty rows or blank columns in the grid."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every cell holds a value."
+        "evidence": "All 18 data cells are filled, so there is no gap needing an em dash."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: grey header text on white and near-black navy body text, all well above 4.5:1."
+        "evidence": "Near-black navy text on white is strong, and the mid-grey header text is dark enough to read comfortably against white."
       }
     },
     "editorial": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "Revenue 18.6 down to 2.6 with a 49.9 total and shares/growth as exact figures, not a trend display."
+        "evidence": "On a cream background, a grid of exact values (18.6, 14.9, 49.9) rather than any bars or trend line."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Each measure (revenue, share, growth) is its own column, so segments are compared down the column."
+        "evidence": "Comparable numbers are stacked in three columns, so revenue 18.6 to 2.6 is read from the top of its column to the bottom."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows run Enterprise 18.6, Mid-market 14.9, SMB 7.9 ... Online 2.6, ranked by revenue largest first."
+        "evidence": "Rows fall from Enterprise 18.6 down to Online 2.6, ranked by revenue."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total row 49.9 / 100 / 13 comes last, below a heavier rule and in bold."
+        "evidence": "Total row is last, in heavier type, with a dark line above it that the detail rows lack."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Only horizontal hairlines between rows; columns are separated by space, no vertical lines."
+        "evidence": "Only horizontal strokes show: one beneath the header, faint ones between rows, one above Total; no vertical stroke exists."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns right-align at x about 1034, 1417 and 1800, an equal pitch despite the longer 'FY26 revenue, $M' header."
+        "evidence": "The three measure columns finish at about x=1034, 1416 and 1800, so they are even in width and the longer revenue header does not widen its column."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Headers read 'FY26 revenue, $M', 'Share, %' and 'Growth, %', each stating its unit."
+        "evidence": "Brown headers carry units: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "All numbers in each column end on one right edge (18.6, 14.9, 7.9, 3.0 ... 49.9; 37 ... 100; 18 ... -6 ... 13)."
+        "evidence": "Numbers in each column stop on a common right edge, e.g. 18.6 over 3.0 over 49.9 at x=1034."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names (Enterprise, Mid-market, SMB ...) all start at the same left edge."
+        "evidence": "Segment names, bold and dark, are left-aligned at x=120 down to Total."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue column uses one decimal throughout; share and growth columns use whole numbers throughout."
+        "evidence": "Revenue is shown to one decimal in every row (including 3.0) and share and growth are whole numbers in every row."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal below one appears in the table (3.0 is the smallest decimal), so nothing lacks a leading zero."
+        "evidence": "No value is a decimal under one, so the rule is not broken; the lowest is 2.6."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows and columns are separated by padding and hairlines only; no blank spacer rows or columns."
+        "evidence": "Rows are spaced by padding and hairlines; there are no blank filler rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every cell holds a value."
+        "evidence": "Every cell has a number, so there are no missing values to mark."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: brown-grey header text on cream and near-black body text, all well above 4.5:1."
+        "evidence": "Near-black text on cream is strong, and the brown-grey header text stays dark enough against the pale cream for normal reading."
       }
     },
     "midnight": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "Revenue 18.6 down to 2.6 with a 49.9 total and shares/growth as exact figures, not a trend display."
+        "evidence": "Dark navy slide showing a table of exact numbers like 18.6 and 49.9; no chart or trend encoding."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Each measure (revenue, share, growth) is its own column, so segments are compared down the column."
+        "evidence": "Each measure is its own column, so figures to compare run down the page, such as the Share column 37, 30, 16, 6, 6, 5."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows run Enterprise 18.6, Mid-market 14.9, SMB 7.9 ... Online 2.6, ranked by revenue largest first."
+        "evidence": "Rows descend by revenue, Enterprise 18.6 at the top and Online 2.6 at the bottom."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total row 49.9 / 100 / 13 comes last, below a heavier rule and in bold."
+        "evidence": "The bold white Total row sits at the bottom, below a bright rule, apart from the detail rows."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Only horizontal hairlines between rows; columns are separated by space, no vertical lines."
+        "evidence": "No vertical lines; only horizontal rules in white and very faint grey divide the rows."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns right-align at x about 1034, 1417 and 1800, an equal pitch despite the longer 'FY26 revenue, $M' header."
+        "evidence": "The three numeric columns end at about x=1034, 1416 and 1800, giving them equal widths of about 383px each."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Headers read 'FY26 revenue, $M', 'Share, %' and 'Growth, %', each stating its unit."
+        "evidence": "Grey-blue headers read 'FY26 revenue, $M', 'Share, %' and 'Growth, %', so units are stated for every numeric column."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "All numbers in each column end on one right edge (18.6, 14.9, 7.9, 3.0 ... 49.9; 37 ... 100; 18 ... -6 ... 13)."
+        "evidence": "Figures in each column share a right edge, such as 18.6 and 2.6 and 49.9 all at x=1034."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names (Enterprise, Mid-market, SMB ...) all start at the same left edge."
+        "evidence": "White segment names all begin at the same left x=120, flush left."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue column uses one decimal throughout; share and growth columns use whole numbers throughout."
+        "evidence": "Revenue is consistently one decimal (7.9, 3.0, 2.9) and the other two columns are integers in all rows."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal below one appears in the table (3.0 is the smallest decimal), so nothing lacks a leading zero."
+        "evidence": "No decimal smaller than one occurs, since the smallest revenue is 2.6."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows and columns are separated by padding and hairlines only; no blank spacer rows or columns."
+        "evidence": "Separation comes from row height and hairlines; no empty spacer rows or columns are present."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every cell holds a value."
+        "evidence": "All cells are populated, so there is no absent value that needs a dash."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: light grey-blue header text on dark navy and white body text, all well above 4.5:1."
+        "evidence": "White and near-white text on dark navy is high contrast, and the light grey-blue headers are also clearly legible on the navy."
       }
     },
     "neutral": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "Revenue 18.6 down to 2.6 with a 49.9 total and shares/growth as exact figures, not a trend display."
+        "evidence": "White slide with a table of exact revenue, share and growth figures, no chart; a fit for precise values."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Each measure (revenue, share, growth) is its own column, so segments are compared down the column."
+        "evidence": "The three measures are separate columns, so comparable values are stacked vertically from Enterprise to Online."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows run Enterprise 18.6, Mid-market 14.9, SMB 7.9 ... Online 2.6, ranked by revenue largest first."
+        "evidence": "Rows are sorted by revenue from largest (Enterprise 18.6) to smallest (Online 2.6)."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total row 49.9 / 100 / 13 comes last, below a heavier rule and in bold."
+        "evidence": "Total 49.9 / 100 / 13 appears after Online, in bold, beneath a dark rule."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Only horizontal hairlines between rows; columns are separated by space, no vertical lines."
+        "evidence": "I see only horizontal lines; the gaps between columns are empty white space."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns right-align at x about 1034, 1417 and 1800, an equal pitch despite the longer 'FY26 revenue, $M' header."
+        "evidence": "The revenue, share and growth columns stop at roughly x=1034, 1416 and 1800, so they have the same width though the revenue header is longer."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Headers read 'FY26 revenue, $M', 'Share, %' and 'Growth, %', each stating its unit."
+        "evidence": "Each numeric header has its unit: '$M' on FY26 revenue and '%' on Share and Growth."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "All numbers in each column end on one right edge (18.6, 14.9, 7.9, 3.0 ... 49.9; 37 ... 100; 18 ... -6 ... 13)."
+        "evidence": "Numbers line up on a common right edge in every column, including the -6 under Growth at x=1800."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names (Enterprise, Mid-market, SMB ...) all start at the same left edge."
+        "evidence": "Bold segment names, Enterprise to Total, are left-aligned on x=120."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue column uses one decimal throughout; share and growth columns use whole numbers throughout."
+        "evidence": "Revenue is one decimal in all rows and share and growth are integers in all rows, so precision is uniform per column."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal below one appears in the table (3.0 is the smallest decimal), so nothing lacks a leading zero."
+        "evidence": "No sub-one decimals appear, so there is no bare '.5' style value."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows and columns are separated by padding and hairlines only; no blank spacer rows or columns."
+        "evidence": "There are no blank rows or columns between the header, detail rows and Total; padding does the spacing."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every cell holds a value."
+        "evidence": "Every row has all three figures, so no cell is missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: mid-grey header text on white and near-black body text, all well above 4.5:1."
+        "evidence": "Near-black text on white and a medium-dark grey header on white both read well."
       }
     },
     "technical": {
       "table-exact": {
         "answer": "yes",
-        "evidence": "Revenue 18.6 down to 2.6 with a 49.9 total and shares/growth as exact figures, not a trend display."
+        "evidence": "Pale blue-white slide with a table of exact figures (18.6, 14.9, 100) and no chart used."
       },
       "table-compare-down": {
         "answer": "yes",
-        "evidence": "Each measure (revenue, share, growth) is its own column, so segments are compared down the column."
+        "evidence": "Values to compare run down columns: revenue 18.6, 14.9, 7.9, 3.0, 2.9, 2.6 sit one under another."
       },
       "table-order": {
         "answer": "yes",
-        "evidence": "Rows run Enterprise 18.6, Mid-market 14.9, SMB 7.9 ... Online 2.6, ranked by revenue largest first."
+        "evidence": "Segments are ordered from Enterprise 18.6 down to Online 2.6, ranked by revenue."
       },
       "table-totals": {
         "answer": "yes",
-        "evidence": "Total row 49.9 / 100 / 13 comes last, below a heavier rule and in bold."
+        "evidence": "Total is the last row, bold, with a dark rule above it separating it from the six segments."
       },
       "table-no-vertical-rules": {
         "answer": "yes",
-        "evidence": "Only horizontal hairlines between rows; columns are separated by space, no vertical lines."
+        "evidence": "Only horizontal hairlines and header and total rules are present; no vertical dividers between columns."
       },
       "table-equal-widths": {
         "answer": "yes",
-        "evidence": "The three numeric columns right-align at x about 1034, 1417 and 1800, an equal pitch despite the longer 'FY26 revenue, $M' header."
+        "evidence": "The numeric columns right-align at about x=1034, 1417 and 1800, so they are of equal width at about 383px."
       },
       "table-units": {
         "answer": "yes",
-        "evidence": "Headers read 'FY26 revenue, $M', 'Share, %' and 'Growth, %', each stating its unit."
+        "evidence": "Slate-blue headers give units: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "All numbers in each column end on one right edge (18.6, 14.9, 7.9, 3.0 ... 49.9; 37 ... 100; 18 ... -6 ... 13)."
+        "evidence": "Each column's figures share a right edge: 18.6/7.9/49.9 at x=1034, and the growth values including -6 at x=1800."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Segment names (Enterprise, Mid-market, SMB ...) all start at the same left edge."
+        "evidence": "Bold navy segment labels all start at x=120, left-aligned."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Revenue column uses one decimal throughout; share and growth columns use whole numbers throughout."
+        "evidence": "The revenue column has one decimal on every row (3.0 shows its zero) and share and growth have none."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal below one appears in the table (3.0 is the smallest decimal), so nothing lacks a leading zero."
+        "evidence": "None of the numbers is a decimal under one, so a leading zero is never needed."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows and columns are separated by padding and hairlines only; no blank spacer rows or columns."
+        "evidence": "Rows are tighter than in other styles but separated by hairlines, with no empty spacer row or column."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No cell is missing; every cell holds a value."
+        "evidence": "All cells contain values; no blanks to mark with an em dash."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Clearly legible: slate header text on pale blue-white and dark navy body text, all well above 4.5:1."
+        "evidence": "Dark navy text on a near-white blue tint is strongly contrasting, and the slate header text is also readable."
       }
     }
   }

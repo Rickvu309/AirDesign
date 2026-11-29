@@ -15,6 +15,7 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ...[1, 2, 3, 4, 5, 6].map((n) => [`color.series.${String(n)}`, "color.surface.default", 3] as const),
   ["color.series.muted", "color.surface.default", 1.5],
   ["color.rule", "color.surface.default", 1.2],
+  ["part.row.color", "color.surface.default", 1.2],
 ]
 
 const channel = (hex: Hex, at: number) => {
@@ -48,6 +49,14 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("role colours", () => {
+  it("checks every theme colour a part setting holds against the surface it sits on", () => {
+    const variables = variablesOf(styles[0]!.theme, { w: 1920, h: 1080 })
+    const partColours = Object.keys(variables).filter(
+      (name) => name.startsWith("part.") && typeof variables[name] === "string",
+    )
+    expect(partColours.filter((name) => !pairs.some(([ink]) => ink === name))).toEqual([])
+  })
+
   it.each(looks)("keep every role pair readable in $label", ({ theme, size }) => {
     const variables = variablesOf(theme, size)
     const short = pairs.flatMap(([ink, ground, least]) => {

@@ -65,8 +65,21 @@ export const variableCategories: readonly VariableCategory[] = [
   {
     name: "part",
     groups: ["part"],
-    kinds: ["number"],
-    scopes: ["fontSize", "gap", "padding", "position", "width", "height", "radius", "strokeWidth", "opacity"],
+    kinds: ["number", "color"],
+    scopes: [
+      "fill",
+      "stroke",
+      "text",
+      "fontSize",
+      "gap",
+      "padding",
+      "position",
+      "width",
+      "height",
+      "radius",
+      "strokeWidth",
+      "opacity",
+    ],
   },
 ]
 
@@ -146,11 +159,16 @@ export function misbinding(name: string, field: readonly string[]): Misbinding |
   return scope !== undefined && scopes.includes(scope) ? undefined : { scopes, scope }
 }
 
-const themeScopes: ReadonlySet<VariableScope> = new Set(["fill", "stroke", "text", "effect"])
+const themeScopes: ReadonlySet<VariableScope | undefined> = new Set(["fill", "stroke", "text", "effect"])
+const colourField = (field: string) => themeScopes.has(scopeOfField(field.split(".")))
+const partSetting = (name: string) => categoryOf(name)?.name === "part"
 
-export const bindable = (name: string, field: string): boolean => {
-  const path = field.split(".")
-  return misbinding(name, path) === undefined && !themeScopes.has(scopeOfField(path)!)
+export const bindable = (name: string, field: string): boolean =>
+  misbinding(name, field.split(".")) === undefined && (!colourField(field) || partSetting(name))
+
+export function boundValue(variables: Variables, name: string, field: string): unknown {
+  const value = variables[name]
+  return colourField(field) && typeof value === "string" ? (namedColor(value) ?? readColor(value)) : value
 }
 
 export const bindingGroups = (field: string): readonly string[] => {

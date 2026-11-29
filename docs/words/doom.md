@@ -126,7 +126,7 @@ What a structural edit inside a block does: it clears the root's origin in the s
 _Avoid_: unlink
 
 **binding**:
-A property field that holds a variable's value and names that variable in the layer's `bound`, such as `radius` from `radius.card`. When the deck's theme or slide size changes, the same edit rewrites every bound field. A plain write to the field drops its binding.
+A property field that holds a variable's value and names that variable in the layer's `bound`, such as `radius` from `radius.card`. A colour field binds only to a part setting, such as a table row's rule from `part.row.color`; other colours follow the theme. When the deck's theme or slide size changes, the same edit rewrites every bound field. A plain write to the field drops its binding.
 _Avoid_: token link, variable reference
 
 **look**:

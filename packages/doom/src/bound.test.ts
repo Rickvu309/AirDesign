@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest"
+import { applyEdit } from "./apply-edit.js"
 import { staleBindings } from "./bound.js"
 import { deckOf } from "./deck-of.js"
 import { propOf } from "./doom-walk.js"
 import type { Doom, Write } from "./doom.js"
 import { compileIntents } from "./intent-edit.js"
 import { readIntent } from "./intent-read.js"
+import { readEdit } from "./read-write.js"
 import type { Intent } from "./intent-read.js"
 import { type Landing, land } from "./land.js"
-import type { NodeId } from "./ids.js"
+import { type NodeId, rev } from "./ids.js"
 import { isRefusal } from "./refusal.js"
 import { agent, ids, person, theme } from "./sample-deck.js"
 import { agentDeck, build, compiled, lastChild, minter } from "./testing/agent-fixtures.js"
@@ -15,6 +17,7 @@ import { measure } from "./testing/doom-fixtures-art.js"
 import { kpi } from "./testing/kpi-block.js"
 import { placement, restyledFont, variables } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
+import type { Paint } from "./paint.js"
 import type { Theme } from "./theme.js"
 import { undo } from "./undo.js"
 
@@ -36,11 +39,13 @@ const card = {
   layout: { mode: "column", gap: 24, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
   stroke: { weight: 2, align: "inside", dash: "solid" },
   fills: [{ kind: "solid", color: { var: "accent1" }, opacity: 0.2 }],
+  strokes: [{ kind: "solid", color: { var: "text", tint: 0.85 } }],
   bound: {
     radius: "radius.card",
     "layout.gap": "gap.group",
     "stroke.weight": "stroke.thin",
     "fills.0.opacity": "opacity.200",
+    "strokes.0.color": "part.card.rule",
   },
 }
 
@@ -51,6 +56,8 @@ function boundCard(): Doom {
   ).after
 }
 
+const ruleOf = (paint: Paint | undefined) => (paint?.kind === "solid" ? paint.color : undefined)
+
 const look = (doom: Doom) => {
   const node = doom.nodes.get(ids.card)
   const layout = propOf(node, "layout")
@@ -59,18 +66,47 @@ const look = (doom: Doom) => {
     gap: layout?.mode === "column" ? layout.gap : undefined,
     weight: propOf(node, "stroke")?.weight,
     opacity: propOf(node, "fills")?.[0]?.opacity,
+    rule: ruleOf(propOf(node, "strokes")?.[0]),
   }
 }
 
+const textRule = { var: "text", tint: 0.85 }
+const panelRule = { var: "background2", tint: 0.12 }
+
 describe("a bound field follows the deck's variables", () => {
-  it("rewrites every bound radius, gap, stroke weight and fill opacity in the same edit as a style switch", () => {
+  it("rewrites every bound radius, gap, stroke weight, fill opacity and part colour in the same edit as a style switch", () => {
     const doom = boundCard()
-    expect(look(doom)).toEqual({ radius: 16, gap: 24, weight: 2, opacity: 0.2 })
+    expect(look(doom)).toEqual({ radius: 16, gap: 24, weight: 2, opacity: 0.2, rule: textRule })
     const { after, edit } = landed(doom, [{ node: ids.deck, prop: "theme", value: restyled }])
-    expect(look(after)).toEqual({ radius: 4, gap: 32, weight: 3, opacity: 0.3 })
+    expect(look(after)).toEqual({ radius: 4, gap: 32, weight: 3, opacity: 0.3, rule: panelRule })
     expect(new Set(edit.writes.map((write) => write.node))).toEqual(new Set([ids.deck, ids.card]))
     expect(boundOf(after, ids.card)).toEqual(card.bound)
     expect(stale(after)).toEqual([])
+  })
+
+  it("hands the server a switch it lands as it is, each rewritten field on the base it was read at", () => {
+    const doom = boundCard()
+    const { after, edit } = landed(doom, [{ node: ids.deck, prop: "theme", value: restyled }])
+    const sent = readEdit(JSON.parse(JSON.stringify(edit)), doom)
+    if (isRefusal(sent)) throw new Error(JSON.stringify(sent))
+    expect(edit.writes.filter((write) => write.base !== undefined).map((write) => write.prop)).toEqual([
+      "fills",
+      "strokes",
+    ])
+    const onServer = applyEdit(doom, { ...sent, rev: rev(doom.rev + 1) })
+    if (isRefusal(onServer)) throw new Error(JSON.stringify(onServer))
+    expect(look(onServer)).toEqual(look(after))
+    const undone = undo(
+      onServer,
+      { step: { ...edit, rev: onServer.rev }, before: doom },
+      { author: person, once: "undo-sent", measure, owned: new Set([onServer.rev]), variables },
+    )
+    if (isRefusal(undone)) throw new Error(JSON.stringify(undone))
+    const back = readEdit(JSON.parse(JSON.stringify(undone.edit)), onServer)
+    if (isRefusal(back)) throw new Error(JSON.stringify(back))
+    const undoneOnServer = applyEdit(onServer, { ...back, rev: rev(onServer.rev + 1) })
+    if (isRefusal(undoneOnServer)) throw new Error(JSON.stringify(undoneOnServer))
+    expect(look(undoneOnServer)).toEqual(look(doom))
   })
 
   it("rewrites a bound box when the slide size changes from wide to 4:3", () => {
@@ -95,7 +131,7 @@ describe("a bound field follows the deck's variables", () => {
       { node: ids.card, prop: "bound", value: rest },
     ])
     const { after } = landed(edited, [{ node: ids.deck, prop: "theme", value: restyled }])
-    expect(look(after)).toEqual({ radius: 10, gap: 32, weight: 3, opacity: 0.3 })
+    expect(look(after)).toEqual({ radius: 10, gap: 32, weight: 3, opacity: 0.3, rule: panelRule })
     expect(stale(after)).toEqual([])
   })
 
@@ -147,6 +183,7 @@ describe("a bound field follows the deck's variables", () => {
       { field: "layout.gap", value: 24, wanted: 32 },
       { field: "stroke.weight", value: 2, wanted: 3 },
       { field: "fills.0.opacity", value: 0.2, wanted: 0.3 },
+      { field: "strokes.0.color", value: textRule, wanted: panelRule },
     ])
   })
 
@@ -233,8 +270,13 @@ describe("writers keep a binding only where the value is the variable's", () => 
 })
 
 describe("a binding names a variable whose category may set the field", () => {
-  it("refuses a radius bound to a spacing variable, and a colour bound at all", () => {
-    for (const bound of [{ radius: "gap.group" }, { "layout.gap": "radius.card" }, { "fills.0.color": "color.rule" }]) {
+  it("refuses a radius bound to a spacing variable, and a colour bound to anything but a part's setting", () => {
+    for (const bound of [
+      { radius: "gap.group" },
+      { "layout.gap": "radius.card" },
+      { "fills.0.color": "color.rule" },
+      { "strokes.0.color": "accent1" },
+    ]) {
       const landing = land(agentDeck(), [{ node: ids.card, prop: "bound", value: bound }], by())
       expect(landing).toMatchObject({ refused: "shape", node: ids.card, prop: "bound" })
     }
