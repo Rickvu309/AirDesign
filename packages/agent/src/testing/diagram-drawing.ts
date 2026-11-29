@@ -1,5 +1,4 @@
 import * as doom from "@airdesign/doom"
-import { guide } from "@airdesign/taste"
 import { expect } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
@@ -27,35 +26,6 @@ function agent() {
   }
   return { call, fold: (deck: string) => decks.decks.get(deck as never)! }
 }
-
-export const recipe = (name: string): string => {
-  const blocks = [...(guide(`diagrams/${name}`)?.markdown ?? "").matchAll(/```js\n([\s\S]*?)```/g)]
-  expect(blocks, name).toHaveLength(1)
-  return blocks[0]![1]!
-}
-
-const extent = (lines: readonly string[], name: string) => {
-  const first = lines.findIndex((line) => line.startsWith(`const ${name} = `))
-  expect(first, name).toBeGreaterThanOrEqual(0)
-  const after = lines.findIndex((line, at) => at > first && /^\S/.test(line) && !/^[\])}]/.test(line))
-  return { first, after }
-}
-
-const given = (script: string, name: string, value: unknown) => {
-  const lines = script.split("\n")
-  const { first, after } = extent(lines, name)
-  return [...lines.slice(0, first), `const ${name} = ${JSON.stringify(value)}`, ...lines.slice(after)].join("\n")
-}
-
-export const sample = (name: string, value: string): any => {
-  const lines = recipe(name).split("\n")
-  const { first, after } = extent(lines, value)
-  const code = lines.slice(first, after).join("\n").slice(`const ${value} = `.length)
-  return new Function(`return (${code})`)()
-}
-
-export const withData = (name: string, data: Readonly<Record<string, unknown>>) =>
-  Object.entries(data).reduce((script, [field, value]) => given(script, field, value), recipe(name))
 
 export const blockScript = (name: string, props: Readonly<Record<string, unknown>> = {}) =>
   [
@@ -147,7 +117,7 @@ async function drawn(style: string, script: string) {
   const created = await by.call("execute", { script: `createDeck({ style: "${style}" })` })
   expect(created.ok, JSON.stringify(created.fields)).toBe(true)
   const { deck, slides } = created.fields as { deck: string; slides: string[] }
-  const answer = await by.call("execute", { deck, script: given(script, "slide", slides[0]) })
+  const answer = await by.call("execute", { deck, script: script.replace('"<slide id>"', JSON.stringify(slides[0])) })
   const fold = by.fold(deck)
   const frame = doom.childrenOf(fold, slides[0] as doom.NodeId).at(-1)?.id
   return { answer, fold, frame: frame! }

@@ -13,7 +13,7 @@ Work freely. At each pause point, stop and confirm every item. Fix what fails be
 
 Options, chosen by what the slide must explain. Copy them from `kit`; each recipe is a script you run.
 
-- A system's parts and how they connect: `diagrams/architecture`.
+- A system's parts and how they connect: the `architecture` block from the kit skill.
 - Steps in order, a request path, a pipeline: the `process-flow` block from the kit skill.
 - Options against criteria: the `table` block, the chosen row as its `focus`, or the `comparison` block from the kit skill for two or three.
 - A canary, rollout or experiment: the `line` block from the kit skill, the changed group in the accent against the unchanged baseline in gray, the change marked.

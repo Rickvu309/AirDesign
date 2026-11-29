@@ -20,7 +20,3 @@ Use `copy({ from: "kit/<piece>", parent, box? })` to place editable layers. Size
 - `kit/section-tracker` (480 by 41). Underline the current section among `Section 1`, `Section 2` and `Section 3`. Align its right edge with the body region.
 - `kit/cover` (1440 by 368). `Title`, `Audience` and `Date` open the deck. Place it at `layout.margin.side` and `layout.region.body.y`.
 - `kit/numbered-callout` (720 by 86). Numbered marker beside a finding. Update `Marker` and `Claim`.
-
-## Recipes
-
-Read `diagrams/architecture` for connected systems.
