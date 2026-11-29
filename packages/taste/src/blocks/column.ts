@@ -17,7 +17,7 @@ const half = 1 / 2
 
 export const column = defineBlock({
   name: "column",
-  need: "Show one number over periods in time order, with the period the title is about in the accent.",
+  need: "Chart values over time.",
   layout: "plot",
   props: {
     title: text("Revenue rose every quarter to $59M in Q4 26", titleMeaning),

@@ -1,6 +1,6 @@
 import { callTool, guides, type Answer, type Session } from "@airdesign/agent"
 import { evalDeckId, memoryDecks, suite } from "@airdesign/agent/testing/evals"
-import { styles } from "@airdesign/taste"
+import { blocks, styles } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { encode } from "./encode.js"
@@ -35,6 +35,10 @@ async function largestAnswers(): Promise<Readonly<Record<string, number>>> {
   const skillIndex = await call(decks, "airdesign_read_skill", {})
   expect(JSON.stringify(encode(skillIndex))).not.toContain("principles/")
   for (const { name } of guides()) await call(decks, "airdesign_read_skill", { name })
+  for (const { name } of blocks()) {
+    const detail = await call(decks, "airdesign_read_skill", { name: `kit/${name}` })
+    expect(detail.ok, name).toBe(true)
+  }
   await call(decks, "airdesign_get_style", {})
   for (const { id: name } of styles) await call(decks, "airdesign_get_style", { name })
   return largest
@@ -53,6 +57,29 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
   const largest = await largestAnswers()
   expect(Object.keys(largest).sort()).toEqual(Object.keys(statedBytes))
   for (const [tool, stated] of Object.entries(statedBytes)) expect(largest[tool], tool).toBeLessThanOrEqual(stated)
+})
+
+it("fits 200 average-length block entries in a kit answer", async () => {
+  const decks = memoryDecks(() => suite[0]!.task.deck())
+  const session: Session = { agent: "eval", mint: () => "kit-index" }
+  const answer = await callTool("airdesign_read_skill", { name: "kit" }, session, decks)
+  const { text } = answer.fields
+  if (typeof text !== "string") throw new Error("The kit must answer with its guide.")
+  expect(sizeOf(answer)).toBeLessThanOrEqual(statedBytes.airdesign_read_skill)
+  const entries = text.split("\n").filter((line) => /^- `[^/]+` \((plot|grid|graph|sequence)\)/.test(line))
+  expect(entries).toHaveLength(blocks().length)
+  const mean = Math.ceil(entries.reduce((sum, line) => sum + Buffer.byteLength(line), 0) / entries.length)
+  const synthetic = Array.from({ length: 200 }, (_, i) => {
+    const name = `block-${String(i + 1).padStart(3, "0")}`
+    return `- \`${name}\` (plot). ${"Compare values. ".repeat(mean)}`.slice(0, mean)
+  })
+  const expanded = text.replace(entries.join("\n"), synthetic.join("\n"))
+  expect(expanded).not.toEqual(text)
+  const scaled = { ...answer, fields: { ...answer.fields, text: expanded } }
+  console.log(
+    `kit index: ${sizeOf(answer)} bytes now, ${sizeOf(scaled)} bytes with ${synthetic.length} entries of ${mean} bytes`,
+  )
+  expect(sizeOf(scaled)).toBeLessThanOrEqual(statedBytes.airdesign_read_skill)
 })
 
 async function executeFieldBytes(): Promise<readonly number[]> {

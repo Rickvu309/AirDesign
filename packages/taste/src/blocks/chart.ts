@@ -3,9 +3,9 @@ import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 
 export const order = (fallback: "ranked" | "given") => choice(["ranked", "given"], fallback)
-export const titleMeaning = "what the reader should see, in bold"
-export const subtitleMeaning = "the reporting unit, measure, scope, period and unit, muted under the title"
-export const focusMeaning = 'the row the title is about, or "" to paint every row in the accent'
+export const titleMeaning = 'text in bold stating the finding, or "" if the slide title already does'
+export const subtitleMeaning = "text naming the measure, scope, period and unit"
+export const focusMeaning = 'text matching the row the title is about, or "" to paint every row in the accent'
 export const suffixMeaning = "text after every value, such as %"
 
 const isOther = ([name]: Row) => Number(name === "Other")

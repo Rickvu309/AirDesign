@@ -1,4 +1,4 @@
-import { type Guide, guides as tasteGuides } from "@airdesign/taste"
+import { type Guide, guide as tasteGuide, guides as tasteGuides } from "@airdesign/taste"
 
 function packageSource(): string {
   const { findPackageJSON } = process.getBuiltinModule("node:module")
@@ -13,5 +13,5 @@ export function guides(): readonly Guide[] {
 }
 
 export function guide(name: string): Guide | undefined {
-  return guides().find((candidate) => candidate.name === name)
+  return name.startsWith("kit/") ? tasteGuide(name) : guides().find((candidate) => candidate.name === name)
 }

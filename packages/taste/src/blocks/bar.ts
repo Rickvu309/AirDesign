@@ -15,7 +15,8 @@ import { defineBlock } from "./definition.js"
 
 export const bar = defineBlock({
   name: "bar",
-  need: "Rank items that are not time by one number, with the item the title is about in the accent.",
+  need: "Rank categories.",
+  guidance: "Use short row names. The chart leaves room beside it for a takeaway or a second exhibit.",
   layout: "plot",
   props: {
     title: text("Germany brings in the most revenue", titleMeaning),

@@ -9,7 +9,9 @@ const looks = {
 
 export const twoByTwo = defineBlock({
   name: "two-by-two",
-  need: "Sort options on the two criteria that decide them, each quadrant named by the action it calls for. Give the quadrants in reading order, top left first, and put the one that calls for action first at top right. In a narrow box the quadrants set their words smaller.",
+  need: "Sort by two criteria.",
+  guidance:
+    "Name each quadrant by the action it calls for. Give quadrants in reading order and put the priority action at top right. A narrow box uses smaller type.",
   layout: "grid",
   props: {
     yAxis: text("Market growth"),

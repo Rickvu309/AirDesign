@@ -3,7 +3,7 @@ import { defineBlock } from "./definition.js"
 
 export const kpi = defineBlock({
   name: "kpi",
-  need: "Show one number, what it measures, and a target, prior period or peer for comparison.",
+  need: "Benchmark a metric.",
   layout: "sequence",
   props: {
     value: text("41%"),
