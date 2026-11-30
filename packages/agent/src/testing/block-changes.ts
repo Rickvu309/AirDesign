@@ -434,6 +434,13 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     hypotheses: [{ hypothesis: "Loyalty members spend more after a price cut", test: "", status: "testing" }],
     basis: "Tests run by the pricing team",
   },
+  assumptions: {
+    assumptions: [
+      { assumption: "Prices rise with inflation", value: "3% a year", confidence: "high" },
+      { assumption: "Every store renews its lease", value: "", confidence: "medium" },
+    ],
+    basis: "",
+  },
   "the-ask": {
     figure: "",
     ask: "Approve closing the Leeds plant by June",

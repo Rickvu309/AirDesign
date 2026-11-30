@@ -2,6 +2,7 @@ import type { Layer } from "../layers.js"
 import { agenda } from "./agenda.js"
 import { architecture } from "./architecture.js"
 import { area } from "./area.js"
+import { assumptions } from "./assumptions.js"
 import { bar } from "./bar.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { bubble } from "./bubble.js"
@@ -109,6 +110,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   agenda,
   architecture,
   area,
+  assumptions,
   bar,
   "before-and-after": beforeAndAfter,
   bubble,
