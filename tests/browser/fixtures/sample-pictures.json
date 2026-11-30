@@ -46,5 +46,29 @@
     "source": "AirDesign, captured from the verify stack, own work",
     "author": "AirDesign",
     "licence": "Own work: AirDesign's editor showing a fictional test deck, no real person's data"
+  },
+  {
+    "file": "artemis-ii-wiseman.jpg",
+    "source": "https://images.nasa.gov/details/jsc2023e0016434_alt",
+    "author": "Josh Valcarcel, NASA Johnson Space Center",
+    "licence": "Public domain (US Government work, NASA)"
+  },
+  {
+    "file": "artemis-ii-glover.jpg",
+    "source": "https://images.nasa.gov/details/jsc2023e0016433_alt",
+    "author": "Josh Valcarcel, NASA Johnson Space Center",
+    "licence": "Public domain (US Government work, NASA)"
+  },
+  {
+    "file": "artemis-ii-koch.jpg",
+    "source": "https://images.nasa.gov/details/jsc2023e0016435_alt",
+    "author": "Josh Valcarcel, NASA Johnson Space Center",
+    "licence": "Public domain (US Government work, NASA)"
+  },
+  {
+    "file": "artemis-ii-hansen.jpg",
+    "source": "https://images.nasa.gov/details/jsc2023e0016436_alt2",
+    "author": "Josh Valcarcel, NASA Johnson Space Center",
+    "licence": "Public domain (US Government work, NASA)"
   }
 ]

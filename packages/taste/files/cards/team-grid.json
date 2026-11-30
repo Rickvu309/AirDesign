@@ -1,0 +1,176 @@
+{
+  "name": "team-grid",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Introduce the people behind the work as equal photos with each name and role beneath. Use it when who does the work is part of the case.",
+  "references": [
+    {
+      "title": "Intuit, Investor Day 2023, 'Strong leadership team built to disrupt in AI era'",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 34,
+      "what was measured": "Page 960 x 540 pt, fit scale 2.0. Ten executives in 2 rows of 5 on a pale blue band; each a circle-cropped headshot (stroke circle 188 px; the image boxes of 203/274 px include a soft shadow) with the name centred below in AvenirNext Medium 28 px blue and the role centred below in 22 px black (1-2 lines). Circle centres pitch 362.5 px across, so the gap between photos is 174.5 px. Order is not by rank or alphabet (CFO first; the CEO presenting is not shown). Items are photo-led with no cards, so gutter is measured between photos. Measured team-items=10, team-gutter-share=92.8, team-balance=100, team-photo-size=188, team-name-size=28, team-role-ratio=0.79, team-photo-name-ratio=6.7."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023, 'Management team'",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 28,
+      "what was measured": "Page 1920 x 1080 pt, fit scale 1.0. Ten pale blue rounded cards (335 x 359 px) in 2 rows of 5, 42 px apart; in each a 135 px circle headshot at top, the name centred in 32 px, the role in 24 px, a 'Joined Pinterest in <year>' line in 20 px, then up to two previous-employer logos at the bottom of the card. CEO first, then the rest of the C-suite (not alphabetical). Items are cards, so gutter = card gap / card width; photo gap (376 px pitch) is 241 px. Measured team-items=10, team-gutter-share=12.5, team-balance=100, team-photo-size=135, team-name-size=32, team-role-ratio=0.75, team-photo-name-ratio=4.2."
+    },
+    {
+      "title": "BCG x Altagamma, True-Luxury Global Consumer Insights 2023, 'Altagamma & BCG Team for the 9th edition of the study'",
+      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "page": 78,
+      "what was measured": "Page 960 x 540 pt, fit scale 2.0. Nine people in one row; each a circle headshot (photo 160 x 168 px inside a 173 px lime ring) with first and last name on two lines centred below in HendersonBCGSans Regular 32 px and the role in Italic 24 px (1-3 lines). Photo pitch 194.6 px, gap 34.6 px. Order: the client's general manager first, then BCG by seniority (MD & Senior Partner, MD & Partner, Partner, Consultant). Measured team-items=9, team-gutter-share=21.6, team-balance=100, team-photo-size=168, team-name-size=32, team-role-ratio=0.75, team-photo-name-ratio=5.25."
+    },
+    {
+      "title": "KPMG International, Introducing the first ISSB Standards (global webcast, July 2023), 'Speakers'",
+      "url": "https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2023/07/issb-global-webcast.pdf",
+      "page": 3,
+      "what was measured": "Page 960 x 540 pt, fit scale 2.0; marked 'Document Classification: KPMG Public'. Four speakers in one row over a landscape photo; each a portrait rectangle headshot 225 x 288 px, the name left-aligned below in KPMG Bold 50 px, the role and member firm in Arial 24 px over 2-3 lines. Photo gaps 186, 187 and 206 px (mean 193). Order: the global chair first, then partners. Measured team-items=4, team-gutter-share=85.8, team-balance=100, team-photo-size=288, team-name-size=50, team-role-ratio=0.48, team-photo-name-ratio=5.76."
+    },
+    {
+      "title": "Orange Charger, pitch deck team slide 'Orange's Team' (company-shared, shown in TechCrunch 'team slide')",
+      "url": "https://techcrunch.com/wp-content/uploads/2023/01/Orange-team-Large.jpeg",
+      "page": 1,
+      "what was measured": "Single-slide raster 1280 x 721 px (served as WebP), fit scale 1.5; article https://techcrunch.com/2023/01/31/team-slide/. Five people in one row on black; each a hexagon-cropped headshot (185 x 212 raster = 278 x 318 px), then left-aligned name in bold orange, role in white regular, a 2-4 line bio, and the previous employer's logo at the bottom. Hexagon pitch 255.5 raster, gap 70.5 raster. Sizes from ink: name ascender 16 raster / 0.72 = 22 raster = 33 px; role cap 14 raster / 0.70 = 20 raster = 30 px. CEO first. Measured team-items=5, team-gutter-share=38.1, team-balance=100, team-photo-size=318, team-name-size=33, team-role-ratio=0.9, team-photo-name-ratio=9.6."
+    }
+  ],
+  "rules": [
+    {
+      "id": "team-grid-real-portraits",
+      "rule": "Does every person have a real portrait of that person, none a stock image, silhouette or empty frame?",
+      "source": {
+        "id": "NNPH",
+        "section": "People Photos = Good (If They're Real People): users ignore stock photos of generic people; executive portraits are looked at"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "team-grid-one-crop",
+      "rule": "Do all photos share one crop shape, one size and one treatment (all colour or all black and white)?",
+      "source": {
+        "id": "CTILE",
+        "section": "Do not mix tile variants in one group"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "team-grid-person-circle",
+      "rule": "Are people shown in circles (or one shared portrait shape), never in the square or logo shape used for organisations?",
+      "source": {
+        "id": "ATAV",
+        "section": "Avatar: circle for people, square for other entities"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "team-grid-named",
+      "rule": "Is every person named, with their role directly beneath, in the same place and order for everyone?",
+      "source": {
+        "id": "GOVIMG2",
+        "section": "Images: captions name people shown"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "team-grid-why-them",
+      "rule": "Does each role line say what the person does on this work or what makes them suited, not a bare list of advisors added for weight?",
+      "source": {
+        "id": "FIELD-yc-seed-deck-template",
+        "section": "Team slide: \"Talk about what makes your team particularly well suited to the problem. This should be about founders. Nobody cares about your advisors.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "team-grid-lead-first",
+      "rule": "Does the grid start with the lead (the most senior person or the client lead) and follow one visible order after that?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups read left to right in order of importance"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "team-grid-name-over-role",
+      "rule": "Is the name larger or heavier than the role, so names are read first?",
+      "source": {
+        "id": "REF-PINTEREST-INVESTOR-DAY-2023",
+        "section": "p. 28, name 32 px over role 24 px. Observed in 5 of 5 references (role 0.48-0.9 of the name, set apart by weight or colour)."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 960 × 300 px: five people in one row of 176 px columns, each a 135 px photo (the smallest measured, Pinterest Investor Day 2023 p. 28), the name at 28 px on up to two lines and the role at 21 px on up to two lines (BCG x Altagamma p. 78 fits nine people in 194 px columns with the name on two lines). Six to ten people take a second row and need 960 × 600 px. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Two people and ten people",
+      "expected": "Two to five people sit in one row at the photo size the row allows; six to ten go in two rows with the same number per row, or one short last row centred. More than ten is refused: show the leadership and list the rest by name in a table or the speaker notes."
+    },
+    {
+      "case": "A long name or role",
+      "expected": "Wrap the name to two lines and the role to at most three, keeping every photo the same size; never shrink one person's text alone."
+    },
+    {
+      "case": "A missing photo",
+      "expected": "Use the same frame with the person's initials when only some photos are missing, and report it; when no one has a photo, refuse and point to a list or contact block rather than draw empty frames."
+    },
+    {
+      "case": "Photos of different shapes and quality",
+      "expected": "Crop every photo to the one shape, centred on the face, and refuse a photo too small to draw sharp at the photo size."
+    },
+    {
+      "case": "One person",
+      "expected": "Refuse and point to profile, which gives one person room for facts."
+    }
+  ],
+  "measures": [
+    {
+      "id": "team-grid-items",
+      "what": "People in the grid",
+      "how": "Count the photo layers.",
+      "min": 4,
+      "max": 10,
+      "unit": "people",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "team-grid-photo-name-ratio",
+      "what": "Photo height relative to the name",
+      "how": "Divide one photo layer's height by the name text size.",
+      "min": 4.2,
+      "max": 9.6,
+      "unit": "name sizes",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "team-grid-name-size",
+      "what": "Name size",
+      "how": "Read the name text layer's font size on a 1920 × 1080 slide.",
+      "min": 28.0,
+      "max": 50.0,
+      "unit": "px",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "team-grid-role-ratio",
+      "what": "Role size relative to the name",
+      "how": "Divide the role text size by the name text size.",
+      "min": 0.48,
+      "max": 0.9,
+      "unit": "ratio",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "team-grid-balance",
+      "what": "Smallest photo relative to the largest",
+      "how": "Divide the smallest photo layer's area by the largest. Multiply by 100.",
+      "min": 100.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed in 5 of 5 measured references: every photo in a grid is the same size."
+    }
+  ]
+}

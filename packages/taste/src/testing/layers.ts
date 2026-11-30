@@ -10,13 +10,19 @@ export type Layer = {
   readonly parent: string | undefined
   readonly box: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
   readonly fontSize?: number
+  readonly sizes?: readonly number[]
   readonly chars?: string
   readonly lines?: number
   readonly stroke?: number
   readonly shape?: string
   readonly path?: string
 }
-export type TextLayer = Layer & { readonly fontSize: number; readonly chars: string; readonly lines: number }
+export type TextLayer = Layer & {
+  readonly fontSize: number
+  readonly sizes: readonly number[]
+  readonly chars: string
+  readonly lines: number
+}
 
 const estimate = doom.measureWith({})
 
@@ -32,11 +38,14 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
     nodes.flatMap((node) => {
       const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
       const stored = grown.doom.nodes.get(node.id as doom.NodeId)
-      const fontSize = node.text?.lines.flatMap((line) => line.runs).find((run) => run.text.trim() !== "")?.size
+      const sizes = (node.text?.lines ?? []).flatMap((line) =>
+        line.runs.flatMap((run) => (run.text.trim() === "" ? [] : [run.size])),
+      )
+      const [fontSize] = sizes
       const words =
         fontSize === undefined || node.text === undefined || node.text === null
           ? {}
-          : { fontSize, chars: doom.propOf(stored, "text")?.chars ?? "", lines: node.text.lines.length }
+          : { fontSize, sizes, chars: doom.propOf(stored, "text")?.chars ?? "", lines: node.text.lines.length }
       const stroke = node.stroke === null ? {} : { stroke: node.stroke.weight }
       const geometry = node.geometry
       const shape = geometry === null ? {} : { shape: geometry.kind === "preset" ? geometry.name : geometry.kind }
