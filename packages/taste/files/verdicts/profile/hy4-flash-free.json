@@ -1,0 +1,576 @@
+{
+  "block": "profile",
+  "definition": "sha256:b049b1fadd8a94c5282687ca3e4bcaa1697025a0bde7cdce86589f5c4b72f5b0",
+  "checklist": "sha256:c8d795c7be868ced40920096d55a471e08705174567c8ed095386cbd69265436",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "profile-one-subject": {
+        "answer": "yes",
+        "evidence": "Every line - name, role and five facts - is about Christina Koch alone."
+      },
+      "profile-key-and-value": {
+        "answer": "yes",
+        "evidence": "Each fact reads as a short label and a bold value, such as 'Longest single flight: 328 days', with no dangling label."
+      },
+      "profile-facts-earn-place": {
+        "answer": "yes",
+        "evidence": "Flight duration, spacewalks, time in space, distance record and selection year all help judge an astronaut's record."
+      },
+      "profile-units": {
+        "answer": "yes",
+        "evidence": "Values carry 'days', 'h 15 min', 'miles' and a selection year 2013, so no figure is unitless."
+      },
+      "profile-picture-shape": {
+        "answer": "yes",
+        "evidence": "Christina Koch is shown in a circle, as a person should be; no square or logo is used."
+      },
+      "profile-real-picture": {
+        "answer": "yes",
+        "evidence": "The circular image is the real astronaut's NASA portrait, not a stock photo."
+      },
+      "profile-label-apart": {
+        "answer": "yes",
+        "evidence": "Labels are regular weight and values are bold, so they are separated by weight rather than colour."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a text profile with a name, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit or finding is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; there is no chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the person's name is the leading text."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical chart appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark name and labels on white are strongly legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each fact label states exactly what it measures, such as 'Spacewalks' or 'Farthest from Earth'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit text to conflict; labels use ordinary words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All fact lines are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories are present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars in this profile."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure; 'NASA' is an established name, not an invented shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The grey-blue labels and bold navy values are both readable on white."
+      }
+    },
+    "consulting": {
+      "profile-one-subject": {
+        "answer": "yes",
+        "evidence": "All facts, the role line and the portrait concern Christina Koch only."
+      },
+      "profile-key-and-value": {
+        "answer": "yes",
+        "evidence": "Every fact is presented as label followed by bold value, with none missing its value."
+      },
+      "profile-facts-earn-place": {
+        "answer": "yes",
+        "evidence": "Each record - flight length, spacewalks, total time, distance and selection year - is relevant to judging the astronaut."
+      },
+      "profile-units": {
+        "answer": "yes",
+        "evidence": "Figures include '328 days', '42 h 15 min', '338 days', '252,756 miles' and the year '2013'."
+      },
+      "profile-picture-shape": {
+        "answer": "yes",
+        "evidence": "The person is pictured in a circle, never in the square/logo shape reserved for organisations."
+      },
+      "profile-real-picture": {
+        "answer": "yes",
+        "evidence": "The portrait is the real Christina Koch in her NASA suit."
+      },
+      "profile-label-apart": {
+        "answer": "yes",
+        "evidence": "Values are bold while labels are lighter and regular, so weight separates them."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present; the slide is a personal profile."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart and no finding to headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the name leads the content."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical chart is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram appears."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit appears."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark name and grey facts are legible against the white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels such as 'Time in space' and 'Selected by NASA' clearly name their facts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit text to match; labels are plain language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text lines are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bar chart exists here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; a serif face is used stylistically."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure and no made-up abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey labels and dark bold values meet strong contrast on white."
+      }
+    },
+    "editorial": {
+      "profile-one-subject": {
+        "answer": "yes",
+        "evidence": "The whole block profiles Christina Koch; no other subject is introduced."
+      },
+      "profile-key-and-value": {
+        "answer": "yes",
+        "evidence": "Each fact line is a label with a bold value, and the role line gives role and mission with no empty label."
+      },
+      "profile-facts-earn-place": {
+        "answer": "yes",
+        "evidence": "All five figures speak to Koch's suitability as an astronaut, with no filler."
+      },
+      "profile-units": {
+        "answer": "yes",
+        "evidence": "Units are explicit: days, h/min, miles, and the selection year 2013."
+      },
+      "profile-picture-shape": {
+        "answer": "yes",
+        "evidence": "The subject is a person shown in a circle, the correct shape for a person."
+      },
+      "profile-real-picture": {
+        "answer": "yes",
+        "evidence": "It is the genuine portrait of Christina Koch rather than a generic image."
+      },
+      "profile-label-apart": {
+        "answer": "yes",
+        "evidence": "Labels are lighter regular text and values are bold, a weight distinction rather than colour alone."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a profile, not a statistical chart requiring a title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit or headline finding is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the person's name heads the block."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical chart is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark serif name and labels and brown-grey facts read clearly on the warm off-white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label plainly states the fact it introduces."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no exhibit text to be inconsistent with; wording is plain."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the serif face is a style choice."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure and no newly invented abbreviation appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold values and mid-tone labels are legible on the off-white ground."
+      }
+    },
+    "midnight": {
+      "profile-one-subject": {
+        "answer": "yes",
+        "evidence": "Name, portrait and every fact belong to Christina Koch alone."
+      },
+      "profile-key-and-value": {
+        "answer": "yes",
+        "evidence": "All five facts are label-plus-value pairs with bold values and no label left empty."
+      },
+      "profile-facts-earn-place": {
+        "answer": "yes",
+        "evidence": "Each fact is a concrete measure of the astronaut's experience, not filler."
+      },
+      "profile-units": {
+        "answer": "yes",
+        "evidence": "Figures show 'days', 'h 15 min', 'miles' and a dated selection year."
+      },
+      "profile-picture-shape": {
+        "answer": "yes",
+        "evidence": "The person is in a circle, appropriate for an individual and not an organisation logo."
+      },
+      "profile-real-picture": {
+        "answer": "yes",
+        "evidence": "The circular image is the real Christina Koch portrait."
+      },
+      "profile-label-apart": {
+        "answer": "yes",
+        "evidence": "Labels are regular-weight white and values are bold white, distinguished by weight not colour."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present on this dark profile slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart and no finding headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the name is first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical chart is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White name and light blue-grey facts have strong contrast against the dark navy background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels such as 'Farthest from Earth' identify exactly what each value refers to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No chart exhibit text accompanies these plain labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every line of text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories are present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the type is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure or invented abbreviation is shown."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey labels and bold white values remain legible on the navy field."
+      }
+    },
+    "neutral": {
+      "profile-one-subject": {
+        "answer": "yes",
+        "evidence": "The slide introduces Christina Koch only, and all facts describe her."
+      },
+      "profile-key-and-value": {
+        "answer": "yes",
+        "evidence": "Each fact is given as a short label with a bold value, none incomplete."
+      },
+      "profile-facts-earn-place": {
+        "answer": "yes",
+        "evidence": "The records listed are directly relevant to judging the subject as an astronaut."
+      },
+      "profile-units": {
+        "answer": "yes",
+        "evidence": "Every figure carries its unit - days, hours/minutes, miles - or a year for selection."
+      },
+      "profile-picture-shape": {
+        "answer": "yes",
+        "evidence": "A person is shown in a circular portrait, never in the square logo shape."
+      },
+      "profile-real-picture": {
+        "answer": "yes",
+        "evidence": "The image is the real Christina Koch, not a stock or invented picture."
+      },
+      "profile-label-apart": {
+        "answer": "yes",
+        "evidence": "Labels are regular weight and the values bold, so weight does the separating."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a profile, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit or finding is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the leading text is the subject's name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical chart appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark name and mid-grey labels are easily read on the white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label clearly identifies the quantity that follows it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit wording to diverge from; labels are plain."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories occur."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars or bar labels appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure and no new abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey labels and dark bold values have good contrast on white."
+      }
+    },
+    "technical": {
+      "profile-one-subject": {
+        "answer": "yes",
+        "evidence": "Everything on the slide - portrait, role and five facts - concerns Christina Koch."
+      },
+      "profile-key-and-value": {
+        "answer": "yes",
+        "evidence": "Every fact is a short label with a bold value, with no label lacking its value."
+      },
+      "profile-facts-earn-place": {
+        "answer": "yes",
+        "evidence": "The five measures are all relevant evidence of the astronaut's experience and record."
+      },
+      "profile-units": {
+        "answer": "yes",
+        "evidence": "Figures carry 'days', '42 h 15 min', 'miles' and the selection year 2013."
+      },
+      "profile-picture-shape": {
+        "answer": "yes",
+        "evidence": "The person is in a circle; no square or organisation logo shape is used."
+      },
+      "profile-real-picture": {
+        "answer": "yes",
+        "evidence": "It is the genuine NASA portrait of Christina Koch."
+      },
+      "profile-label-apart": {
+        "answer": "yes",
+        "evidence": "Labels are lighter regular text while values are bold, so weight, not just colour, separates them."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present in this profile."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart exhibit to state a finding about."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the name comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical chart appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram appears."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit appears."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy name and labels and blue-grey facts are clear on the pale grey-white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels such as 'Spacewalks' and 'Selected by NASA' name their values precisely."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No accompanying exhibit text; plain terms are used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories are present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; typeface is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure is drawn and no abbreviation is invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The muted blue labels and dark bold values are readily legible on the light ground."
+      }
+    }
+  }
+}

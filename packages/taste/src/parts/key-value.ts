@@ -27,7 +27,7 @@ export const keyValue = definePart({
             { end: named.length, color: { var: keys[emphasis] } },
             { end: chars.length, color: { var: values[emphasis] }, ...(emphasis === "muted" ? {} : { bold: true }) },
           ],
-          paras: [{}],
+          paras: [{ wrap: "pretty" }],
           style,
           resize: "height",
           alignV: "top",

@@ -1,0 +1,158 @@
+{
+  "name": "profile",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Introduce one person or one organisation with its picture and a few key facts as labels and values. Use it to introduce a speaker, a client or a target.",
+  "references": [
+    {
+      "title": "Rieter, Capital Market Day 2024 'Thriving on Textile Megatrends', 'Rieter at a Glance'",
+      "url": "https://www.rieter.com/fileadmin/user_upload/investor-relations/capital-market-day/rieter-capital-market-day-2024-10-28-en.pdf",
+      "page": 9,
+      "what was measured": "Page 960 x 540 pt, fit scale 2.0. Company profile: a building photo at left (718 x 719 px), a column of five facts in the middle, each a bold label over its value at the same size (Founded / 1795, Countries / 14, Locations / 23, Global workforce / 4 800, Business Groups / 3 names), and a three-globe location map at right with 22 site names in 24 px. The company name is carried by the slide title 'Rieter at a Glance' (Arial Bold 48 px); a one-line descriptor sits under it at 36 px. Measured profile-facts=5, profile-name-size=48 (title), profile-fact-size=36, profile-label-ratio=1.0 (bold), profile-photo-share=98 (719 / 734)."
+    },
+    {
+      "title": "Hannover Re, company presentation 'The somewhat different reinsurer' (November 2026), 'Key facts about Hannover Re'",
+      "url": "https://www.hannover-re.com/50856/company-presentation-may-2024.pdf",
+      "page": 13,
+      "what was measured": "Page 960 x 540 pt, fit scale 2.0 (local copy read in wave 1). Left half white with a grey vector world map and blue presence dots (map box 874 x 426 px); right half dark blue with six facts stacked between hairline rules 131 px apart: a regular label line in Archivo 28.1 px, then the value in Archivo Bold 48 px ('Founded by HDI ...' / 'in 1966', '~4,000' / 'Total staff of employees', 50.2% held by Talanx AG ...). The name is in the title 'Key facts about Hannover Re' (40 px). The picture is a map, not a photo or logo. Measured profile-facts=6, profile-name-size=40 (title), profile-fact-size=48, profile-label-ratio=0.585, profile-photo-share=57 (map 426 / block 747)."
+    },
+    {
+      "title": "SSAB, Capital Markets Day 2025, 'Tibnor at a glance'",
+      "url": "https://mb.cision.com/Public/980/4261157/965abf8f2340da67.pdf",
+      "page": 90,
+      "what was measured": "Page 960 x 540 pt, fit scale 2.0. Subsidiary profile: nine figures in a loose grid, each value in Arial 48 px with its label after or below it in 28.1 px (24-32 px): 10,000 customers, 1,050 employees in 7 countries, 0.0 LTIF R12, >95% delivery accuracy, 800 kton delivered, 23% Nordic market share, 40 locations, 9 processing centers; three small photos (184-233 px wide, 192-196 px tall) beside facts and a Nordic map 622 x 630 px at right. Name in the title 'Tibnor at a glance' (96 px) with a 32 px descriptor. Measured profile-facts=9, profile-name-size=96 (title), profile-fact-size=48, profile-label-ratio=0.59, profile-photo-share=31 (tallest photo 196 / block 630; the map is full block height)."
+    },
+    {
+      "title": "BCG at EPCA 2023 (chemicals ecosystems session), 'Your speakers today'",
+      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "page": 2,
+      "what was measured": "Page 960 x 540 pt, fit scale 2.0. Two person profiles side by side; measured the left one (Balazs Zoletnik). Circle headshot 262 px with a green ring, then the name in Trebuchet Bold 31.9 px green, role 'Partner' and office 'BCG Budapest' in 24 px, then a bold 24 px 'Expertise' label over two short paragraphs in 24 px. Facts counted: role, office, expertise. Measured profile-facts=3, profile-name-size=31.9, profile-fact-size=24, profile-label-ratio=1.0 (bold), profile-photo-share=39.5 (262 / 664)."
+    },
+    {
+      "title": "Five Flute, pitch deck team slide (company-shared, shown in TechCrunch 'team slide')",
+      "url": "https://techcrunch.com/wp-content/uploads/2023/01/Five-Flute-Team.jpg",
+      "page": 1,
+      "what was measured": "Single-slide raster 3000 x 1687 px (served as WebP), fit scale 0.64; article https://techcrunch.com/2023/01/31/team-slide/. Two founder profiles side by side; measured the CEO column. A coloured caps role label 'CEO' over a short rule, the name, a 300 px grey-scale circle headshot, a centred 4-line bio, then three credential lines 'Engineering Director @ Cooper Perkins' with the title bold and the company regular at one size. Sizes from ink: role cap 36 raster / 0.70 = 33 px; name ascender 38 raster / 0.72 = 34 px; bio and credentials line pitch 53 raster = 28 px. Measured profile-facts=3 (credentials, plus a bio paragraph), profile-name-size=34, profile-fact-size=28, profile-label-ratio=1.0 (bold), profile-photo-share=41.7 (469 / 1124 raster)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "profile-one-subject",
+      "rule": "Does the block introduce one person or one organisation, with every fact about that subject?",
+      "source": {
+        "id": "GOVSUMLIST",
+        "section": "When to use this component: \"show information as a list of key facts\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "profile-key-and-value",
+      "rule": "Is every fact a short label and its value (such as \"Founded\" and \"1795\"), with no label left without a value?",
+      "source": {
+        "id": "GOVSUMLIST",
+        "section": "How it works: each row is a key, a label like \"Name\", and a value; only use it for information that has a key and at least one value"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "profile-facts-earn-place",
+      "rule": "Does every fact help the reader judge the subject for the point of the slide, with no filler fact?",
+      "source": {
+        "id": "FIELD-personas-make-users-memorable",
+        "section": "A detail stays only if it affects a decision"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "profile-units",
+      "rule": "Does every figure carry its unit or currency, and a figure that changes over time (staff, revenue) its year or \"as of\" date?",
+      "source": {
+        "id": "IBM-BA",
+        "section": "Design guidelines checklist / Information design"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "profile-picture-shape",
+      "rule": "Is a person shown in a circle and an organisation by its logo or a square picture, never the other way round?",
+      "source": {
+        "id": "ATAV",
+        "section": "Avatar: circle for people, square for other entities"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "profile-real-picture",
+      "rule": "Is the picture the real person, place or organisation, not a stock image?",
+      "source": {
+        "id": "NNPH",
+        "section": "People Photos = Good (If They're Real People): users ignore stock photos of generic people"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "profile-label-apart",
+      "rule": "Is each label set apart from its value by weight or size, not by colour alone?",
+      "source": {
+        "id": "REF-RIETER-CMD-2024",
+        "section": "p. 9, bold label over the value at one size. Observed in 5 of 5 references (label 0.59-1.0 of the value, by weight or size)."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 400 × 560 px: a 160 px circle photo, the name at 32 px and three facts at 24 px with their labels in one column (BCG at EPCA 2023 p. 2 fits a person profile in 380 × 664 px). A company profile with figures at 36-48 px needs 720 × 560 px. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Three facts and nine facts",
+      "expected": "Three to six facts stack in one column beside the picture; seven to nine go in two columns of equal rows. More than nine is refused: keep the facts the point needs, or move the rest to a table."
+    },
+    {
+      "case": "A long value",
+      "expected": "Wrap a value to two lines under its label; a value longer than two lines is cut to the fact and the rest goes to the speaker notes."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Drop that fact entirely and report it; never show a label with a dash or an empty value."
+    },
+    {
+      "case": "No picture",
+      "expected": "Draw a person's initials in the circle, or the organisation's name as text where its logo would sit; never a stock image."
+    },
+    {
+      "case": "Several people",
+      "expected": "Refuse and point to team grid; one profile holds one subject."
+    }
+  ],
+  "measures": [
+    {
+      "id": "profile-facts",
+      "what": "Key facts in the block",
+      "how": "Count the label and value pairs.",
+      "min": 3,
+      "max": 9,
+      "unit": "facts",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up: person profiles 3, company profiles 5-9."
+    },
+    {
+      "id": "profile-fact-size",
+      "what": "Fact value size",
+      "how": "Read a fact value text layer's font size on a 1920 × 1080 slide.",
+      "min": 24.0,
+      "max": 48.0,
+      "unit": "px",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "profile-label-ratio",
+      "what": "Label size relative to its value",
+      "how": "Divide the label text size by its value text size.",
+      "min": 0.58,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    }
+  ]
+}

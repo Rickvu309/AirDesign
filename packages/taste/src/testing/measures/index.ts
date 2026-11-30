@@ -58,6 +58,7 @@ import { principles } from "./principles.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { priorityBuckets } from "./priority-buckets.js"
 import { processFlow } from "./process-flow.js"
+import { profile } from "./profile.js"
 import { questionsAndAnswers } from "./questions-and-answers.js"
 import { progressBars } from "./progress-bars.js"
 import { progressTracker } from "./progress-tracker.js"
@@ -82,6 +83,7 @@ import { swot } from "./swot.js"
 import { table } from "./table.js"
 import { takeaways } from "./takeaways.js"
 import { targetAgainstActual } from "./target-against-actual.js"
+import { teamGrid } from "./team-grid.js"
 import { textColumns } from "./text-columns.js"
 import { theAsk } from "./the-ask.js"
 import { themes } from "./themes.js"
@@ -159,6 +161,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "priority-buckets": priorityBuckets,
   "problem-and-solution": problemAndSolution,
   "process-flow": processFlow,
+  profile,
   "questions-and-answers": questionsAndAnswers,
   "progress-bars": progressBars,
   "progress-tracker": progressTracker,
@@ -183,6 +186,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   table,
   takeaways,
   "target-against-actual": targetAgainstActual,
+  "team-grid": teamGrid,
   "text-columns": textColumns,
   "the-ask": theAsk,
   themes,
