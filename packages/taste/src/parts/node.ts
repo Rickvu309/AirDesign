@@ -4,6 +4,7 @@ import { aligns, textLayer } from "./text-layer.js"
 
 export const tones = ["quiet", "light"] as const
 export const kinds = ["step", "decision", "start", "end"] as const
+export const outlines = ["solid", "dashed"] as const
 
 export const node = definePart({
   name: "node",
@@ -15,6 +16,7 @@ export const node = definePart({
     emphasis,
     tone: choice(tones, "quiet"),
     kind: choice(kinds, "step"),
+    outline: choice(outlines, "solid"),
     size: choice(["regular", "small", "detail"], "regular"),
     align: choice(aligns, "left"),
     type: text(""),
@@ -32,6 +34,7 @@ export const node = definePart({
       decision: "{part.node.border.decision}",
       start: "{part.node.border.start}",
       end: "{part.node.border.end}",
+      dashed: "{part.node.border.dashed}",
     },
     shapes: {
       decision: { kind: "preset", name: "flowChartDecision" },
@@ -42,7 +45,7 @@ export const node = definePart({
     styles: { regular: "body", small: "body2", detail: "caption" },
   },
   build: (
-    { size, tone, kind, emphasis, type, technology, does, ...words },
+    { size, tone, kind, outline: line, emphasis, type, technology, does, ...words },
     { fills, light, outline, weight, border, borders, shapes, insets, styles },
   ) => {
     const kindOf = [type, technology].filter((each) => each !== "").join(": ")
@@ -53,12 +56,15 @@ export const node = definePart({
       { ...said, emphasis: emphasis === "muted" ? "muted" : "default" },
       { style: styles[size], bold: detail.length === 0, alignV: "center", ...(step ? { inset: insets[size] } : {}) },
     )
+    const dashed = line === "dashed"
     const ringed =
       emphasis === "emphasised"
         ? { color: outline, weight }
-        : step
-          ? undefined
-          : { color: border, weight: borders[kind] }
+        : !step
+          ? { color: border, weight: borders[kind] }
+          : dashed
+            ? { color: border, weight: borders.dashed }
+            : undefined
     return {
       ...layer,
       props: {
@@ -66,7 +72,7 @@ export const node = definePart({
         ...(step ? {} : { geometry: shapes[kind] }),
         fills: [{ kind: "solid", color: { var: fills[tone] }, ...(tone === "light" ? { opacity: light } : {}) }],
         strokes: ringed === undefined ? [] : [{ kind: "solid", color: { var: ringed.color } }],
-        stroke: { weight: ringed?.weight ?? weight, align: "inside", dash: "solid" },
+        stroke: { weight: ringed?.weight ?? weight, align: "inside", dash: dashed ? "dash" : "solid" },
       },
     }
   },

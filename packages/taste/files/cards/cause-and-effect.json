@@ -1,0 +1,167 @@
+{
+  "name": "cause-and-effect",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Argue why something happened: the causes, with arrows running to the one result they produced. Use it when the reader must accept a claim about what caused an outcome, not just see a problem broken into parts.",
+  "references": [
+    {
+      "title": "NERC, Lesson Learned: Root-Cause Analysis Tools - Events and Causal Factors Charting (LL20241201), Figure 2",
+      "url": "https://www.nerc.com/pa/rrm/ea/Lessons%20Learned%20Document%20Library/LL20241201_RCA_Tools_Events_Causal_Factors_Charting.pdf",
+      "page": 3,
+      "what was measured": "Figure 2 on PDF p. 3, the published chart for a substation zone 3 trip: a primary line of event rectangles left to right ending in a star-shaped terminal event, condition ovals above and below it on thinner links, one inappropriate action turned into a diamond, two theorized conditions drawn with dashed outlines and a question mark, and two barrier call-outs beneath. Source page [1224.0, 792.0] pt, fitted at 1.3636 px/pt to 1669 x 1080 and letterboxed on a 1920 x 1080 slide. Ten event rectangles 100.1 px high and 56.8 to 145.3 px wide on the line at y=282.6; nine condition ovals above and below; shapes span x=77.2 to 1622.9 and y=112.6 to 666.5. Node text 10.1 px. Measured diagram span 92.6% and nine causes attached to the line."
+    },
+    {
+      "title": "NHS England improvement hub, How to construct a fishbone diagram",
+      "url": "https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2011/06/How-to-construct-a-fishbone-diagram.pdf",
+      "page": 4,
+      "what was measured": "Printed slide 4, the worked diagram for 'Why are 51% of patients staying longer than 5 days?': the problem statement in a box at the right, a thick spine running to it, six named cause categories on diagonal bones, and sub-causes written along each bone. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt to 1398 x 1080 and letterboxed. Problem box 209.9 x 159.7 px at (1070.3, 483.2); six category boxes 209.9 to 241.4 px wide and 44.9 to 73.7 px high, three at y=191.6 and three at y=862.1; spine a 4.6 px stroke from x=338.6 to 1059.5 at y=561.0, leaving a 10.8 px gap to the problem box; six bones at the same 4.6 px stroke. Node text 19.2 px. Measured diagram span 71.8% and six causes attached to the spine."
+    },
+    {
+      "title": "BCG for the United States Postal Service, Projecting US Mail volumes to 2020: Final Report - Detail",
+      "url": "https://about.usps.com/future-postal-service/bcg-detailedpresentation.pdf",
+      "page": 8,
+      "what was measured": "Printed slide 7, five mail classes each paired with a forecast and the key drivers behind it, joined by one chevron arrow per row under two column headings. Note the arrow runs from the outcome to its drivers, the reverse of this block's direction; the pairing and the one-arrow-per-cause-group structure are what was measured. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt to 1398 x 1080 and letterboxed. Five class label boxes 161.1 px wide and 67.9 to 158.2 px high from y=328.9 to 902.4 at x=82.9; two column heading rules 479.0 and 491.7 px wide at y=261.6; content spans x=82.9 to 1318.4. Node text 24.7 px. Measured diagram span 88.4% and five cause groups."
+    }
+  ],
+  "rules": [
+    {
+      "id": "cause-one-effect",
+      "rule": "Is there exactly one stated effect, written as what happened and when, and is it the only thing the arrows end at?",
+      "source": {
+        "id": "REF-NERC-ECFC-LL",
+        "section": "Attachment 1, Creating the Chart, p. 5: the scope includes a problem statement describing the adverse event (what and when), and the terminal event marks the end of the chart"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cause-effect-marked",
+      "rule": "Is the effect drawn differently from the causes, by shape, border weight or fill, so the reader finds it without reading the text?",
+      "source": {
+        "id": "REF-NERC-ECFC-LL",
+        "section": "Attachment 1, p. 6: the terminal event will be a specially highlighted shape like a star or explosion shape with thicker borders"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cause-effect-stated-with-data",
+      "rule": "Is the effect specified with a number, a date or a measured condition, rather than as a vague state of affairs?",
+      "source": {
+        "id": "REF-NHS-FISHBONE-HOWTO",
+        "section": "Problem statement, p. 1: ensure the team agrees on the problem statement and use data to help specify the problem; the worked effect is 'Why are 51% of patients staying longer than 5 days?'"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cause-arrows-one-way",
+      "rule": "Does every arrow run from a cause towards the effect in one direction, with the main line reading left to right and no arrow running back?",
+      "source": {
+        "id": "REF-NERC-ECFC-LL",
+        "section": "Attachment 1, p. 6: the primary event line is laid out left to right along the centre of the chart and linked by the thickest arrows"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cause-secondary-less-bold",
+      "rule": "Do contributing and background factors sit above or below the main line and are they drawn less boldly than it, so the main argument stays readable on its own?",
+      "source": {
+        "id": "REF-NERC-ECFC-LL",
+        "section": "Attachment 1, p. 6: secondary sequences, contributing factors and systemic factors are depicted less boldly on horizontal lines above or below the primary sequence and connected with thinner lines and arrows"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cause-evidence",
+      "rule": "Is each cause backed by evidence named on the slide or in its source line, rather than asserted?",
+      "source": {
+        "id": "REF-NERC-ECFC-LL",
+        "section": "Attachment 1, p. 7: each event and condition must be based upon valid factual evidence; p. 8 ties each shape to an evidence matrix by key code"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cause-presumed-marked",
+      "rule": "Is a cause that is assumed rather than evidenced drawn with a dashed outline and a question mark, and are there as few of these as the argument allows?",
+      "source": {
+        "id": "REF-NERC-ECFC-LL",
+        "section": "Attachment 1, p. 8 and Figure A4: a hole that requires an assumption must be clearly indicated as theorized by dotted or dashed outlines and question marks, and presumptive items need to be as few as possible"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cause-grouped-above-five",
+      "rule": "Where there are more than five causes, are they grouped under named categories attached to the line, rather than listed flat?",
+      "source": {
+        "id": "REF-NHS-FISHBONE-HOWTO",
+        "section": "p. 2: agree the major cause categories and attach them to the centreline of the diagram; p. 4: work through the main headings drilling down through the causes"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cause-not-a-missing-thing",
+      "rule": "Is every node a cause rather than a fix, and is the effect worded as a real condition rather than as the absence or lack of something?",
+      "source": {
+        "id": "ODI-PTREE",
+        "section": "Detailed Outline of the Process: it should describe an actual, real problem, and it should be worded so that it is not an absence or lack of something"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1024 x 576 px",
+      "expected": "The narrowest diagram measured spans 1003.1 px (NHS England, printed slide 4), so below 1024 px the causes and the effect cannot both carry readable text on one line. Refuse a narrower box and name the minimum."
+    },
+    {
+      "case": "Two causes",
+      "expected": "Draw both causes with their own arrow into the effect. Do not add a category band or a spine for two: a spine with one bone per side reads as decoration."
+    },
+    {
+      "case": "More than eight causes",
+      "expected": "Group them under four to six named categories with their causes beneath, as in the NHS England reference, and move the rest to a follow-up slide with the same category names."
+    },
+    {
+      "case": "A long cause name",
+      "expected": "Wrap the name inside its node and give every node on the same level the same height. Keep the effect node's width, and move the explanation to the node's own line of detail rather than widening one cause."
+    },
+    {
+      "case": "A cause with no evidence",
+      "expected": "Draw it with a dashed outline and a question mark, and say in the source line what would settle it. Never drop the mark to make the slide look finished, and never delete the cause to avoid the gap."
+    },
+    {
+      "case": "The causes are a breakdown of one question, not a claim about what happened",
+      "expected": "Use the issue tree. This block argues causation; the issue tree splits a question into subquestions."
+    },
+    {
+      "case": "The causes happen in a fixed order",
+      "expected": "Use the process flow when the order is the point, or keep this block and lay the ordered events on the main line with the background conditions above and below, as the NERC reference does."
+    },
+    {
+      "case": "The effect feeds back into its own causes",
+      "expected": "Use the cycle block. Do not draw a return arrow across this diagram: every arrow here runs one way towards the effect."
+    },
+    {
+      "case": "The causes belong in fixed named categories around a spine",
+      "expected": "Use the fishbone variant. Keep this block for a free set of causes pointing at one result."
+    }
+  ],
+  "measures": [
+    {
+      "id": "cause-diagram-span",
+      "what": "Width the diagram's shapes span relative to the content canvas",
+      "how": "Union the outer boxes of every cause node, every link and the effect node, excluding the title, the key and the source line. Divide the union width by the content canvas width, excluding any letterbox, then multiply by 100.",
+      "min": 71.8,
+      "max": 92.6,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three published diagrams: one US regulator investigation chart, one NHS England improvement tool page and one consulting client deck. The low end is the fishbone layout, whose bones angle inward; the high end is the wall-chart layout."
+    },
+    {
+      "id": "cause-count",
+      "what": "Number of causes attached directly to the effect or to its main line",
+      "how": "Count the cause nodes whose link ends on the effect node or on the main line, not counting sub-causes written under a cause.",
+      "min": 5,
+      "max": 9,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references: nine condition ovals (NERC), six named categories (NHS England) and five cause groups (BCG). Above nine the references group rather than add."
+    }
+  ]
+}

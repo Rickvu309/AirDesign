@@ -131,6 +131,7 @@
   "part.card.weight": "{stroke.regular}",
   "part.list-item.spaceAfter": "{gap.related}",
   "part.milestone.size": "{sizing.marker.small}",
+  "part.node.border.dashed": "{stroke.regular}",
   "part.node.border.decision": "{stroke.thin}",
   "part.node.border.end": "{stroke.heavy}",
   "part.node.border.start": "{stroke.thin}",
