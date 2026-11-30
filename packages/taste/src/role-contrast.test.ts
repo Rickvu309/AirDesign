@@ -47,6 +47,7 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["part.heat-cell.edge", "color.surface.default", 1.2],
   ["color.rule", "color.surface.default", 1.2],
   ["part.row.color", "color.surface.default", 1.2],
+  ["part.point.muted", "color.surface.default", 1.5],
   ["part.status-mark.positive", "color.surface.default", 3],
   ["part.status-mark.positive", "color.surface.raised", 3],
   ["part.status-mark.caution", "color.surface.default", 3],

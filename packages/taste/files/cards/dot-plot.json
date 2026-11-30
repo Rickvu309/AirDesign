@@ -1,0 +1,144 @@
+{
+  "name": "dot plot",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Points on a value scale, one row per item, with an optional second point or range per row. Use it to compare values, gaps or ranges compactly, especially when the scale need not start at zero.",
+  "references": [
+    {
+      "title": "Pew Research Center, Most people in 35 countries say China has a large impact on their national economy, 2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/07/pg_2024.07.09_global-views-china-2024_report.pdf",
+      "page": 24,
+      "what was measured": "Fitted to height at 1.36 px/pt (page [612, 792] pt). Share of people in each country, 2019 and 2024, one row per country on a 0 to 100 scale 171.9 px wide. Dots 8.6 px on a 29.3 px row pitch (29.4%). Rows sorted by the change; the two years named above the first row's dots; values printed; a dotted guide across each row, no joining segment. Chart 308.9 px wide (a report page)."
+    },
+    {
+      "title": "Federal Reserve Board, Economic well-being of U.S. households in 2023, 2024",
+      "url": "https://www.federalreserve.gov/publications/files/2023-report-economic-well-being-us-households-202405.pdf",
+      "page": 73,
+      "what was measured": "Fitted to height at 1.36 px/pt (page [612, 792] pt). A dumbbell, women against men, by investable assets. Dots 8.2 px on a 14.9 px pitch (55.0%), joined by a 2.7 px grey line; rows in their natural order; key below; values at both dots (9.5 px). Chart 567.0 px wide."
+    },
+    {
+      "title": "McKinsey & Company and LeanIn.Org, Women in the Workplace 2023",
+      "url": "https://wiw-report.s3.amazonaws.com/Women_in_the_Workplace_2023.pdf",
+      "page": 40,
+      "what was measured": "Fitted to height at 1.36 px/pt (page [612, 792] pt). A dumbbell, top-performing companies against all others, on a 0 to 100 scale 495 px wide. Dots 8.1 px on about 54.2 px pitch (15.0%), joined by a 1.0 px line; rows grouped by theme; key at the top; values printed bold at 12.3 px. Chart 750.7 px wide."
+    },
+    {
+      "title": "Accenture, Accelerating global companies toward net zero by 2050, 2022",
+      "url": "https://www.accenture.com/content/dam/accenture/final/capabilities/strategy-and-consulting/strategy/document/Accenture-Net-Zero-By-2050-Global-Report-2022.pdf",
+      "page": 20,
+      "what was measured": "Page drawn at 1920 × 1080 (1 px/pt). Net zero year by industry, projected against target, one column per industry on a 2035 to 2065 scale. Dots 16.1 px on a 75.2 px category pitch (21.4%), joined by thin grey lines; industries sorted by projected year; a dashed 2050 line named “After 2050”; key below; no values printed."
+    },
+    {
+      "title": "SSAB, Capital Markets Day 2025 presentations",
+      "url": "https://mb.cision.com/Public/980/4261157/965abf8f2340da67.pdf",
+      "page": 65,
+      "what was measured": "Fitted at 2 px/pt (page [960, 540] pt). A near variant on a qualitative scale (low, medium, high, best in class): current capability against capability after transformation for nine product properties in three groups. Dots 28.3 px on a 46.5 px pitch inside a group (60.9%), joined by grey arrows from current to future; key above."
+    }
+  ],
+  "rules": [
+    {
+      "id": "dot-two-per-row",
+      "rule": "Does each row hold at most two dots (or one range), with the same kind of dot in the same role on every row?",
+      "source": {
+        "id": "URB",
+        "section": "Dot Plots / Style tips (limit to two dots per group; dots in a different order between groups are hard to follow)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dot-joined-change",
+      "rule": "When the two dots show a change or a gap, are they joined by a line, or by an arrow when the change runs from an earlier to a later time?",
+      "source": {
+        "id": "URB",
+        "section": "Dot Plots / Style tips (consider an arrow to show the direction of change over time instead of a line)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dot-order",
+      "rule": "Are rows sorted by value or by the gap, unless they have a natural order (age bands, asset bands, a fixed list of questions)?",
+      "source": {
+        "id": "ONS-BAR",
+        "section": "Category order (“a logical order, typically from largest value to smallest”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dot-named-dots",
+      "rule": "Is the meaning of each kind of dot named, in a key or beside the dots of the first row?",
+      "source": {
+        "id": "REF-FED-SHED-2024",
+        "section": "PDF p. 73, key below the plot. Observed in 5 of 5 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "dot-no-bars-off-zero",
+      "rule": "If the value scale starts above zero, are values drawn as dots only, with no bar or stem rising from the axis?",
+      "source": {
+        "id": "AF-C",
+        "section": "Formatting bar charts / breaking the numerical axis (if starting at zero stops the story being told, consider an alternative chart such as a Cleveland dot plot)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dot-range-or-change",
+      "rule": "Does the message compare values, gaps or ranges across rows (not a single total, not a trend through time)?",
+      "source": {
+        "id": "FT-VV-EN",
+        "section": "Ranking / Dot plot: “a simple way of showing the change or range (min/max) of data across multiple categories”"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 640 × 360 px: a name column of about 200 px for 18 characters at our 20 px chart labels, a scale of at least 340 px so two dots 10% apart stay clear of each other, value labels beside the dots, a key and five rows at the measured pitch. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Two rows",
+      "expected": "Draw them at the default pitch; if the message is one gap, suggest the comparison or KPI block instead."
+    },
+    {
+      "case": "Twenty-five rows",
+      "expected": "Keep every row at a pitch of at least twice the dot size, sorted by value or the gap; group rows under named headings when a natural grouping exists. Past 35 rows, refuse and suggest splitting the plot."
+    },
+    {
+      "case": "Long names",
+      "expected": "Right-align names in their column and wrap onto two lines; the row grows rather than the name shrinking."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Keep the row, draw the known dot only, mark the other “n/a”, and draw no joining line."
+    },
+    {
+      "case": "Two dots with the same value",
+      "expected": "Draw the second dot as a ring around the first so both stay visible, and print the value once."
+    },
+    {
+      "case": "Three or more values per row",
+      "expected": "Refuse; use small multiples, the slope block or a grouped bar block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "dot-size",
+      "what": "Diameter of a dot",
+      "how": "Read the median width of the dot layers at 1920 × 1080, outline included.",
+      "min": 8.1,
+      "max": 28.3,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. The three report pages sit at 8.1 to 8.6 px; the two slides at 16.1 and 28.3 px."
+    },
+    {
+      "id": "dot-row-fill",
+      "what": "Dot diameter as a share of the row pitch",
+      "how": "Divide the dot diameter by the median distance between neighbouring row centres inside a group. Multiply by 100.",
+      "min": 15.0,
+      "max": 60.9,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Dumbbells with values printed on the row run sparser than qualitative scales."
+    }
+  ]
+}

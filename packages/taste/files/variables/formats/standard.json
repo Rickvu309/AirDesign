@@ -10,6 +10,7 @@
   "layout.region.stack.w": 1248,
   "layout.region.steps.w": 1248,
   "layout.region.bar.w": 588,
+  "layout.region.slope.w": 880,
   "layout.region.statement.w": 1248,
   "layout.region.matrix.w": 760,
   "layout.region.pie.w": 960,

@@ -1,0 +1,128 @@
+{
+  "name": "slope",
+  "kind": "block",
+  "layout": "plot",
+  "job": "One straight line per item between two points in time or two conditions. Use it to show who rose and who fell.",
+  "references": [
+    {
+      "title": "KPMG, KPMG global tech report 2022",
+      "url": "https://assets.kpmg.com/content/dam/kpmg/xx/pdf/2022/09/kpmg-global-tech-report-2022.pdf",
+      "page": 6,
+      "what was measured": "Fitted to height at 1.81 px/pt (page [841.9, 595.3] pt). “Where will your organization invest the most over the next year and years from now?”: three investment areas, next year against three years from now. Value columns 175 px apart; the 20 to 40% scale is 190 px tall (aspect 1.09). Strokes 1.8 px; values at both ends at 17.2 px; names in a key below. A report page, so the chart is small."
+    },
+    {
+      "title": "KPMG and the University of Melbourne, Trust, attitudes and use of artificial intelligence: a global study 2025",
+      "url": "https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2025/05/trust-attitudes-and-use-of-ai-global-report.pdf",
+      "page": 37,
+      "what was measured": "Fitted to height at 1.28 px/pt. Three lines from 2022 to 2024. Value columns 296.3 px apart; the 0 to 80% scale is 288.2 px tall (aspect 0.97). Strokes 3.8 px with 7.3 px end markers; values at both ends at 11.5 px; names only in a key above."
+    },
+    {
+      "title": "Pew Research Center, International views of China turn slightly more positive, 2025",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/07/pg_2025.07.15_global-views-china-2025_report.pdf",
+      "page": 7,
+      "what was measured": "Fitted to height at 1.36 px/pt (page [612, 792] pt). A near variant: eight small panels, one per country, each a two-line slope from 2023 to 2025 (China and the U.S. as the world's top economy). Each panel's value columns 112.1 px apart on a 0 to 100 scale 80.1 px tall (aspect 0.71; others 0.67 to 0.72). Strokes 4.1 px; values at both ends at 12.3 px; a “▲12” change label per panel; series named once in the first panel."
+    }
+  ],
+  "rules": [
+    {
+      "id": "slope-two-values",
+      "rule": "Does each line join exactly two values (two dates or two conditions), with nothing between them that the story needs? A rise and fall in between goes to the line block.",
+      "source": {
+        "id": "URB",
+        "section": "Slope Charts / Style tips (data only available for the two years, or moving in one direction between them)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "slope-named-lines",
+      "rule": "Is each line named at one of its ends, with a key used only when the ends are too crowded to name?",
+      "source": {
+        "id": "IBCS",
+        "section": "UN 2.3 Unify the position of legends and labels / Legends (line charts: to the right of the line end or along its course)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "slope-values-at-ends",
+      "rule": "Is the value printed at both ends of every line the message is about?",
+      "source": {
+        "id": "REF-KPMG-TECH-REPORT-2022",
+        "section": "PDF p. 6, values at both ends. Observed in 3 of 3 references; fewer than four, so held as convention"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "slope-focus",
+      "rule": "With more than four lines, are the lines the message names in colour and the others in light grey?",
+      "source": {
+        "id": "URB",
+        "section": "Slope Charts / Style tips (grey for several lines and colour to highlight certain lines); AF-C line charts, at most four lines"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "slope-direction-not-colour-alone",
+      "rule": "If risers and fallers get different colours, is the direction also readable without colour (the slope itself, the two printed values, or a ▲/▼ change label)?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Success Criterion 1.4.1 Use of Color; URB Slope Charts allows one colour for rising and one for falling groups"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "slope-same-unit",
+      "rule": "Do both ends measure the same thing in the same unit on one shared scale, so the slope is the real change?",
+      "source": {
+        "id": "FT-VV-EN",
+        "section": "Change over time / Slope: “good for showing changing data as long as the data can be simplified into 2 or 3 points”"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 720 × 480 px: a slope span of 300 px, a name and value column of about 200 px on each side at our 20 px chart labels, and a plot about 330 px tall to stay inside the measured aspect. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "One item",
+      "expected": "Refuse; one line is a change figure. Use the KPI block with a delta."
+    },
+    {
+      "case": "Fifteen items",
+      "expected": "Draw them all, the named ones in colour and the rest in grey; spread crowded end labels apart with short leader lines, keeping their order. Past 15, refuse and suggest a ranked list or a dot plot with arrows."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap a name onto two lines on the outer side of its end, never across the lines."
+    },
+    {
+      "case": "A missing value at one end",
+      "expected": "Draw the known end as a point with its value and mark the other end “n/a”; draw no line."
+    },
+    {
+      "case": "Three or more points in time",
+      "expected": "Refuse; use the line block, which keeps the middle values."
+    }
+  ],
+  "measures": [
+    {
+      "id": "slope-aspect",
+      "what": "Height of the value scale relative to the distance between the two value columns",
+      "how": "Divide the height of the drawn value scale by the horizontal distance between the two ends of the lines.",
+      "min": 0.6,
+      "max": 1.1,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits (0.67 to 1.09), min rounded down and max rounded up. URB notes slope charts are often better made taller. Three exhibits from two organisations; thin evidence."
+    },
+    {
+      "id": "slope-stroke",
+      "what": "Stroke width of the lines",
+      "how": "Read the stroke width of the line layers at 1920 × 1080.",
+      "min": 1.8,
+      "max": 4.1,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Thin evidence: report pages, not slides."
+    }
+  ]
+}

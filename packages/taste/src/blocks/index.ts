@@ -37,6 +37,7 @@ import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
+import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
 import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
@@ -73,6 +74,7 @@ import { roadmap } from "./roadmap.js"
 import { scorecard } from "./scorecard.js"
 import { screenshot } from "./screenshot.js"
 import { shareBox } from "./share-box.js"
+import { slope } from "./slope.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
 import { statStrip } from "./stat-strip.js"
@@ -101,6 +103,7 @@ const definitions = [
   cycle,
   decisionsNeeded,
   doAndDont,
+  dotPlot,
   driverEquation,
   heroPicture,
   flowchart,
@@ -136,6 +139,7 @@ const definitions = [
   scorecard,
   screenshot,
   shareBox,
+  slope,
   stackedColumn,
   statement,
   statStrip,

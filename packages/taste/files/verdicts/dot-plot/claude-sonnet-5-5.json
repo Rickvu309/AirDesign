@@ -1,0 +1,720 @@
+{
+  "block": "dot-plot",
+  "definition": "sha256:a22d485f1f4017de85294f6362d7049669b49ee3b6bfd9b3f5c12c3e429320ac",
+  "checklist": "sha256:592b6582bc70bd822176a04d61dc8c772fafe423c361fd9c0d3d2232e542bc3d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Seven rows, each with one hollow FY21 dot and one filled FY25 dot, same roles on every row."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Every row joins its two dots with a line ending in an arrowhead pointing from FY21 to FY25."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Rows run UK 31, Poland 27, Germany 22, Netherlands 20, France 16, Spain 14, Italy 11: sorted by FY25 value, descending."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "A key under the subtitle shows a hollow dot named FY21 and a filled dot named FY25."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "The scale starts near 6 percent, not zero, and only dots plus a thin arrow are drawn; no bar or stem rises from an axis."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The headline and rows compare the FY21 to FY25 gap across seven markets, with Poland's longest arrow highlighted."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars in this chart; values sit outside the dots (FY21 left, FY25 right), all positive."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns in this chart, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No IBCS variance marks; the arrows carry no label of their own."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart; each row prints only its two end values."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive percentages (7% to 31%); nothing negative to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Every label is a whole percentage of one or two digits, such as 24% and 31%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black (33,43,50) on white, about 14:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Online sales gained share in all seven markets, most in Poland' sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding the exhibit shows: every arrow points right and Poland's is longest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 10 words, under the limit of 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the subject and the finding ('Online sales gained share'), with Poland following."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Online share of group sales by market, FY21 and FY25, %' gives measure, coverage (group markets) and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names the unit (group sales by market), the measure with unit (online share, %) and the periods FY21 and FY25."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black on white (about 14:1) and the slate subtitle (76,98,114) measures about 6.4:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row is named with its market at the left, and the key names the two kinds of dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rows say 'United Kingdom', 'Poland' and so on, matching the 'markets' and 'FY21 and FY25' wording in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest name is 'United Kingdom' and it fits on one line, unshortened and clear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The market names are right-aligned and end at the same x position (about 382)."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only FY21 and FY25, the standard fiscal-year shorthand, appear in the subtitle and key; nothing invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are near-black on white, about 14:1."
+      }
+    },
+    "consulting": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Each of seven rows holds exactly one hollow FY21 dot and one filled FY25 dot."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "A grey line with an arrowhead runs from the FY21 dot to the FY25 dot on every row; Poland's is blue."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "FY25 values fall down the page: 31, 27, 22, 20, 16, 14, 11."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "Key row 'FY21' (hollow) and 'FY25' (filled) sits above the rows."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "Axis starts above zero and the chart draws dots and thin arrows only, no bars or stems."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The chart compares the size of the FY21 to FY25 gap across seven markets."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars here; labels sit outside the dots and are all positive."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No IBCS variance marks are drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart; only the two end values per row are printed."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All labels are positive percentages; none negative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are whole percentages of at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark navy (5,28,44) on white, about 17:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Online sales gained share in all seven markets, most in Poland' is at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states what the arrows show: all markets rose, Poland most."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key finding, online sales gaining share, comes first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measure (online share of group sales), coverage (by market) and period (FY21 and FY25), with the % unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group sales by market, online share in %, FY21 and FY25 are all named in the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title navy on white about 17:1; grey subtitle (101,101,101) about 5.8:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Market names label each row; the key names the dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row names and the FY21 and FY25 key match the subtitle's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'United Kingdom' is the longest and fits on one line without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Market names share a right edge at about x 382."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard FY21 and FY25 abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are dark navy on white, about 17:1."
+      }
+    },
+    "editorial": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Seven rows, each with one hollow and one filled dot, same roles throughout."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Brown arrows join FY21 to FY25 on each row, with a rust arrow for Poland."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Rows descend by FY25 value: 31, 27, 22, 20, 16, 14, 11."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "Key above the rows shows hollow FY21 and filled FY25."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "Scale starts above zero; only dots and arrows are drawn, no bars or stems."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The chart compares the FY21 to FY25 gap across seven markets."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars; labels are outside the dots, all positive."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are present."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart; just the two end values per row."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages of one or two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels near-black (35,31,28) on cream (251,248,243), about 15:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title is set above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Online sales gained share in all seven markets, most in Poland' matches the arrows shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It leads with online sales gaining share."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measure, markets and the FY21 and FY25 periods with the % unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group sales by market, online share in %, FY21 and FY25 are named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title about 15:1; the brown-grey subtitle (107,93,82) on cream measures about 6.0:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row carries its market name; the key names the dot types."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Market names and FY labels match the title and subtitle wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'United Kingdom' fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Market names are right-aligned to one edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard FY21 and FY25 appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels near-black on cream, about 15:1."
+      }
+    },
+    "midnight": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Each row has one hollow FY21 dot and one filled FY25 dot, on a dark navy slide."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Light slate arrows join the two dots on each row; Poland's arrow is bright blue."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "FY25 values run 31, 27, 22, 20, 16, 14, 11 down the rows."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "Key shows a hollow dot named FY21 and a filled dot named FY25."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "Only dots and thin arrows on an axis that starts above zero; no bars or stems."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The chart compares FY21 to FY25 gaps across seven markets."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars; labels sit outside the dots, all positive."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart; only end values per row."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages of one or two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels near-white (244,246,250) on navy (14,22,38), about 16.7:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title heads the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title says all seven markets gained and Poland most, which the arrows show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The finding about online sales gaining share is at the start."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, market coverage, FY21 and FY25, and the % unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group sales by market, online share in %, FY21 and FY25 are named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title about 16.7:1; muted blue-grey subtitle (154,166,186) about 7.4:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Market names label each row; a key names the dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row and key wording matches the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'United Kingdom' fits on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Market names share a right edge at about x 382."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard FY21 and FY25 are used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels near-white on navy, about 16.7:1."
+      }
+    },
+    "neutral": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Seven rows each carry one hollow and one filled dot in the same roles."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Dark grey arrows join FY21 to FY25 on every row; Poland's is blue."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "Rows are sorted by FY25 value, 31 down to 11."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "Key beneath the subtitle names hollow FY21 and filled FY25."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "Axis starts above zero and only dots and arrows are drawn, no bars or stems."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "The message compares gaps between FY21 and FY25 across markets."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars; labels are outside the dots and positive."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart; only end values are printed."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages of one or two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels near-black (22,25,29) on white, about 17.6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline sits above the subtitle and chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline matches what the arrows show: every market rose, Poland most."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key finding opens the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle covers measure, markets, FY21 and FY25 and the % unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group sales by market, online share in %, FY21 and FY25 are named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title about 17.6:1; grey subtitle (95,100,107) about 6.0:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Markets are named at each row's left; the key names the dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is consistent with the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'United Kingdom' fits unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Names share a right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard FY21 and FY25 appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels near-black on white, about 17.6:1."
+      }
+    },
+    "technical": {
+      "dot-two-per-row": {
+        "answer": "yes",
+        "evidence": "Each row has exactly one hollow FY21 dot and one filled FY25 dot."
+      },
+      "dot-joined-change": {
+        "answer": "yes",
+        "evidence": "Navy arrows join FY21 to FY25 on every row; Poland's is a heavier blue."
+      },
+      "dot-order": {
+        "answer": "yes",
+        "evidence": "FY25 values descend 31, 27, 22, 20, 16, 14, 11."
+      },
+      "dot-named-dots": {
+        "answer": "yes",
+        "evidence": "Key above the rows names hollow FY21 and filled FY25."
+      },
+      "dot-no-bars-off-zero": {
+        "answer": "yes",
+        "evidence": "Axis starts above zero; only dots and arrows are drawn, no bars or stems."
+      },
+      "dot-range-or-change": {
+        "answer": "yes",
+        "evidence": "It compares the FY21 to FY25 gap across markets."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars; labels are outside the dots and positive."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart; only end values per row."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages of one or two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels dark navy (21,30,50) on pale (248,250,255), about 15.9:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title is at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names the finding the arrows show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The finding comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle covers measure, markets, FY21 and FY25 and the % unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group sales by market, online share in %, FY21 and FY25 are named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title about 15.9:1; slate subtitle (70,85,110) about 7.2:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Market names label each row; a key names the dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is consistent with the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'United Kingdom' fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Names share a right edge near x 382."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard FY21 and FY25 appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels dark navy on pale, about 15.9:1."
+      }
+    }
+  }
+}
