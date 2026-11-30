@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, keysOf, names, text } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
 const rules = blockRules({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
@@ -71,6 +71,7 @@ export const cycle = defineBlock({
       refuse(`keep ${String(rules.most)} steps at most: group them into three to five named phases`)
     const named = steps.map((step) => step.trim())
     if (named.includes(hub.trim())) refuse("the hub names the loop, so it cannot repeat a step")
+    const keys = keysOf(named, (at) => `Step ${String(at + 1)}`, ["Hub"])
     const { columns, slots } = ringOf(named.length)
     const sized = { w: "fill", h: "fill", minH: "{sizing.step}" } as const
     return {
@@ -91,7 +92,7 @@ export const cycle = defineBlock({
         ...named.map((name, at) =>
           kit.part(
             "node",
-            { name, text: name, size: "small", align: "center" },
+            { name: keys[at]!, text: name, size: "small", align: "center" },
             { sizing: sized, cell: { row: slots[at]![0], col: slots[at]![1] } },
           ),
         ),
@@ -111,12 +112,12 @@ export const cycle = defineBlock({
                 { sizing: sized, cell: { row: 1, col: 1, colSpan: columns - 2 } },
               ),
             ]),
-        ...named.map((name, at) => {
-          const next = (at + 1) % named.length
+        ...keys.map((key, at) => {
+          const next = (at + 1) % keys.length
           return kit.part("cycle-arc", {
-            name: `${name} to ${named[next]!}`,
-            from: name,
-            to: named[next]!,
+            name: `${key} to ${keys[next]!}`,
+            from: key,
+            to: keys[next]!,
             direction: turnOf(slots[at]!, slots[next]!, columns),
           })
         }),

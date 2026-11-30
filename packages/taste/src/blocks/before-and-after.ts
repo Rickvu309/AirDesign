@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -86,18 +86,21 @@ function panelOf(kit: Kit, name: string, state: State, content: readonly Child[]
   )
 }
 
-function rowOf(kit: Kit, { name, before, after, change }: Item<"name" | "before" | "after" | "change">): LayoutFrame {
-  const aspect = name.trim()
+function rowOf(
+  kit: Kit,
+  { name, before, after, change }: Item<"name" | "before" | "after" | "change">,
+  key: string,
+): LayoutFrame {
   return {
     type: "frame",
-    name: aspect,
+    name: key,
     props: { sizing: { w: "fill", h: "hug" }, layout: paired },
     children: [
-      besideOf(`${aspect} aspect`, "aspect", [kit.part("cell", { name: "Name", text: aspect, weight: "bold" })]),
-      panelOf(kit, aspect, "before", [kit.part("cell", { name: "Words", text: said(before) })]),
-      panelOf(kit, aspect, "after", [kit.part("cell", { name: "Words", text: said(after) })]),
-      changeOf(kit, aspect, change),
-      kit.part("arrow", { name: `${aspect} arrow`, from: `${aspect} before`, to: `${aspect} after`, ends: "clear" }),
+      besideOf(`${key} aspect`, "aspect", [kit.part("cell", { name: "Name", text: name.trim(), weight: "bold" })]),
+      panelOf(kit, key, "before", [kit.part("cell", { name: "Words", text: said(before) })]),
+      panelOf(kit, key, "after", [kit.part("cell", { name: "Words", text: said(after) })]),
+      changeOf(kit, key, change),
+      kit.part("arrow", { name: `${key} arrow`, from: `${key} before`, to: `${key} after`, ends: "clear" }),
     ],
   }
 }
@@ -160,6 +163,7 @@ export const beforeAndAfter = defineBlock({
         "aspects",
         `before-and-after: aspect ${String(blank + 1)} has no name. Name the aspect the row compares.`,
       )
+    const keys = keysOf(names, (at) => `Aspect ${String(at + 1)}`, ["Header", "Rows"])
     return {
       type: "frame",
       name: "Before and after",
@@ -186,7 +190,7 @@ export const beforeAndAfter = defineBlock({
           type: "frame",
           name: "Rows",
           props: { sizing: { w: "fill", h: "hug" }, layout: stacked("{space.150}") },
-          children: aspects.map((aspect) => rowOf(kit, aspect)),
+          children: aspects.map((aspect, at) => rowOf(kit, aspect, keys[at]!)),
         },
       ],
     }

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
 
@@ -34,13 +34,13 @@ function ordered(causes: readonly Cause[]): readonly Cause[] {
   return [...contributing.slice(0, above), ...main, ...contributing.slice(above)]
 }
 
-const causeOf = (kit: Kit, cause: Cause) => {
+const causeOf = (kit: Kit, cause: Cause, key: string) => {
   const name = cause.name.trim()
   const guess = assumed(cause)
   return kit.part(
     "node",
     {
-      name,
+      name: key,
       text: guess ? askedOf(name) : name,
       does: guess ? "Assumed: not yet shown" : cause.evidence.trim(),
       size: "detail",
@@ -103,10 +103,15 @@ export const causeAndEffect = defineBlock({
     checkCauses(causes, effect)
     const shown = ordered(causes)
     const result = effect.trim()
-    const links = shown.map((cause) =>
+    const keys = keysOf(
+      shown.map(({ name }) => name.trim()),
+      (at) => `Cause ${String(at + 1)}`,
+      ["Effect", "Causes"],
+    )
+    const links = shown.map((cause, at) =>
       kit.part("arrow", {
-        name: `${cause.name.trim()} to effect`,
-        from: cause.name.trim(),
+        name: `${keys[at]!} to effect`,
+        from: keys[at]!,
         to: "Effect",
         emphasis: cause.role === "main" ? "default" : "muted",
       }),
@@ -127,7 +132,7 @@ export const causeAndEffect = defineBlock({
             sizing: { w: "fill", h: "hug" },
             layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
           },
-          children: shown.map((cause) => causeOf(kit, cause)),
+          children: shown.map((cause, at) => causeOf(kit, cause, keys[at]!)),
         },
         kit.part(
           "node",

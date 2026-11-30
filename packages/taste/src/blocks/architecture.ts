@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, blockRules, items, names } from "../block-props.js"
+import { BlockPropertyError, type Item, blockRules, items, keysOf, names } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -129,10 +129,14 @@ export const architecture = defineBlock({
     const rankOf = new Map(elements.map(({ name, layer }) => [name, layers.indexOf(layer.trim())]))
     checkLinks(links, rankOf)
     checkPath(path, links)
+    const named = [...layers, ...elements.map(({ name }) => name.trim())]
+    const keyed = keysOf(named, (at) => `Part ${String(at + 1)}`, ["System", "Key"])
+    const keys = new Map(named.map((name, at) => [name, keyed[at]!]))
+    const keyFor = (name: string) => keys.get(name.trim())!
     const bands = layers.map((layer, rank) =>
       kit.part(
         "boundary",
-        { name: layer },
+        { name: keyFor(layer) },
         {
           sizing: { w: "fill", h: "hug" },
           graph: { rank },
@@ -142,7 +146,7 @@ export const architecture = defineBlock({
               kit.part(
                 "node",
                 {
-                  name,
+                  name: keyFor(name),
                   text: name,
                   type,
                   technology,
@@ -159,9 +163,9 @@ export const architecture = defineBlock({
     )
     const lines = links.map(({ from, to, says, over }) =>
       kit.part("arrow", {
-        name: `${from} to ${to}`,
-        from,
-        to,
+        name: `${keyFor(from)} to ${keyFor(to)}`,
+        from: keyFor(from),
+        to: keyFor(to),
         label: `${says.trim()} [${over.trim()}]`,
         direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
       }),
