@@ -1666,6 +1666,174 @@
     "read": "summary"
   },
   {
+    "id": "GOVTASK",
+    "title": "GOV.UK Design System, Task list",
+    "url": "https://design-system.service.gov.uk/components/task-list/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "GOVTASKPAT",
+    "title": "GOV.UK Design System, Complete multiple tasks (pattern)",
+    "url": "https://design-system.service.gov.uk/patterns/complete-multiple-tasks/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "OTC-BOARD",
+    "title": "Traffic Commissioners for Great Britain (GOV.UK), Annex A: Board Paper Template",
+    "url": "https://assets.publishing.service.gov.uk/media/6734b1cc54652d03d5161075/Annex_A_Board_Paper_Pro-Forma.odt",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "WSU-BOARD",
+    "title": "Western Sydney University, Writing papers for the Board of Trustees and other committees (v11)",
+    "url": "https://www.westernsydney.edu.au/leadership/board-of-trustees/.board-paper-templates-and-submission-information/writing-board-or-committee-papers-v11.pdf",
+    "tier": 3,
+    "read": "summary"
+  },
+  {
+    "id": "MITHR-AGENDA",
+    "title": "MIT Human Resources, How and Why to Use a Meeting Agenda",
+    "url": "https://hr.mit.edu/node/1215",
+    "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "PRODPAD-NNL",
+    "title": "ProdPad glossary, Now-Next-Later roadmap",
+    "url": "https://www.prodpad.com/glossary/now-next-later-roadmap/",
+    "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "HBR-AGENDA",
+    "title": "Roger Schwarz, How to Design an Agenda for an Effective Meeting, HBR 2015",
+    "url": "https://hbr.org/2015/03/how-to-design-an-agenda-for-an-effective-meeting",
+    "tier": 3,
+    "read": "unreachable"
+  },
+  {
+    "id": "CHECKLIST-FOR-CHECKLISTS",
+    "title": "Gawande and Boorman, A Checklist for Checklists (Project Check)",
+    "url": "http://www.projectcheck.org/checklist-for-checklists.html",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "NASA-CR-177549",
+    "title": "Degani and Wiener, Human Factors of Flight-Deck Checklists: The Normal Checklist, NASA CR-177549 (1990)",
+    "url": "https://ntrs.nasa.gov/citations/19910017830",
+    "tier": 1,
+    "read": "unreachable"
+  },
+  {
+    "id": "REF-DELOITTE-TILLSONBURG",
+    "title": "Deloitte, Town of Tillsonburg IT Strategic Review: Council Update (2014)",
+    "url": "https://www.tillsonburg.ca/media/v3gnjreo/h21cb3ub_deloitte-it-strategic-review-2014.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-WMATA-BUS",
+    "title": "BCG for WMATA, Bus Transformation Project update to the WMATA Board",
+    "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-bus-transformation-project-update.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-COVID-BRIEFING-2020",
+    "title": "McKinsey, COVID-19: Briefing materials, Global health and crisis response (March 2020)",
+    "url": "https://confimprese.it/wp-content/uploads/2020/04/Mckinsey-Covid-19.pdf.pdf.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-SW15-NEXT-STEPS-149",
+    "title": "McKinsey client report, Next Steps, slide 149 (image in Slideworks' next steps article)",
+    "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_example_2_af6b4b7a11.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-SW15-MDRTB",
+    "title": "McKinsey for the MDR-TB Working Group, overview of suggested next steps, slide 51 (image in Slideworks' next steps article)",
+    "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_example_3_3d308caf3a.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-SW15-NEXT-PHASE",
+    "title": "McKinsey, project outlook for the next ~10 weeks, slide 53 (image in Slideworks' next steps article)",
+    "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_next_phase_example_da13389948.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-SW15-ICELAND",
+    "title": "BCG, Iceland health care system project, proposal for next steps, slide 112 (image in Slideworks' next steps article)",
+    "url": "https://slideworks-cms.imgix.net/BCG_example_next_steps_1_c579cefabc.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-VIRGINIA-PROPOSAL-2022",
+    "title": "BCG, Proposal for Spend Analysis and Procurement Consulting Services, Commonwealth of Virginia (2022)",
+    "url": "https://bloximages.newyork1.vip.townnews.com/richmond.com/content/tncms/assets/v3/editorial/0/07/007c62da-5bcc-517c-88b6-438aff9f5bbf/638a6fc44b48c.pdf.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-GROWTH-GATEWAY-2025",
+    "title": "BCG for the UK Government Growth Gateway, Masterclass: Fundraising in Africa (2025)",
+    "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-PWC-SW17-BATTERY",
+    "title": "PwC, e-mobility in India: recent activity in battery manufacturing (image in Slideworks' timeline article)",
+    "url": "https://slideworks-cms.imgix.net/image_355_9725a8dba3.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BREAD-SW17-MILESTONES",
+    "title": "Bread Financial, investor presentation 2022, Milestone Events (image in Slideworks' timeline article)",
+    "url": "https://slideworks-cms.imgix.net/image_354_62109c9072.png",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-NNG-UX-ROADMAP-EXAMPLE",
+    "title": "NN/g Design Team, Example UX Roadmap: Customer Portal (figure in NNRM)",
+    "url": "https://media.nngroup.com/media/editor/2020/06/09/screen-shot-2020-06-09-at-120635-pm.png",
+    "tier": 2,
+    "read": "full"
+  },
+  {
+    "id": "REF-BCG-COVID-CHECKLIST-2020",
+    "title": "BCG, COVID-19 Rapid Response Checklist for Leaders (March 2020)",
+    "url": "https://www.aberje.com.br/wp-content/uploads/2020/04/COVID-BCGchecklistcrise.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-BCG-PUBLIC-CHECKLIST-2020",
+    "title": "BCG, Rapid Crisis Response for State and Local Governments: checklist (2020)",
+    "url": "https://boston-consulting-group-brightspot.s3.amazonaws.com/img-src/Public-sector_checklist_0409_tcm9-243542.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-WHO-SSC-2009",
+    "title": "World Health Organization, Surgical Safety Checklist (revised 1/2009)",
+    "url": "https://cdn.who.int/media/docs/default-source/patient-safety/9789241598590-eng-checklist.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
     "id": "REF-NVIDIA-Q3-FY27-INVESTOR-PRESENTATION",
     "title": "NVIDIA, Q3 FY27 Investor Presentation",
     "url": "https://investor.nvidia.com/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf",
