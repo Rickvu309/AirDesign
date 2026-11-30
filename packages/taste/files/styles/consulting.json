@@ -125,7 +125,9 @@
     "color.palette.followedLink": "#061f79",
     "color.palette.caution": "#a85c00",
     "radius.card": "{radius.small}",
-    "font.mono": "Source Code Pro"
+    "font.mono": "Source Code Pro",
+    "part.tick-box.size": "{space.300}",
+    "part.tick-box.glyph": "{space.200}"
   },
   "variants": {
     "dense": {

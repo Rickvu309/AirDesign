@@ -46,6 +46,7 @@ import { statusMark } from "./status-mark.js"
 import { stepLine } from "./step-line.js"
 import { tag } from "./tag.js"
 import { thresholdLabel } from "./threshold-label.js"
+import { tickBox } from "./tick-box.js"
 import { timeAxis } from "./time-axis.js"
 import { titledBox } from "./titled-box.js"
 import { valueLabel } from "./value-label.js"
@@ -105,6 +106,7 @@ export const parts: readonly Part[] = [
   stepLine,
   tag,
   thresholdLabel,
+  tickBox,
   timeAxis,
   titledBox,
   valueLabel,
