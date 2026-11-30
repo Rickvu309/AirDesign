@@ -65,9 +65,9 @@ describe("the profile", () => {
   })
 
   it("shows an organisation by its logo, or by its name where no logo is given", () => {
-    const logo = drawn({ subject: "Northwind", kind: "organisation", picture: mark }).layers
+    const logo = drawn({ subject: "Northwind", subjectKind: "organisation", picture: mark }).layers
     expect(logo.has("Picture mark")).toBe(true)
-    const named = drawn({ subject: "Northwind", kind: "organisation" }).layers
+    const named = drawn({ subject: "Northwind", subjectKind: "organisation" }).layers
     expect(chars(named.get("Picture name"))).toBe("Northwind")
   })
 

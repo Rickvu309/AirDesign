@@ -8,6 +8,17 @@ export type Minimum = { readonly w: number; readonly h?: number }
 export type Room = Partial<Pick<Props["box"], "w" | "h">>
 export type Laid = { readonly doom: Doom; readonly drawn: Resolved; readonly variables: Variables }
 
+function withCurrentNames(raw: unknown, renamed: Readonly<Record<string, string>> = {}): unknown {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return raw
+  const given: Record<string, unknown> = { ...raw }
+  for (const [old, current] of Object.entries(renamed)) {
+    if (!Object.hasOwn(given, old)) continue
+    if (!Object.hasOwn(given, current)) given[current] = given[old]
+    delete given[old]
+  }
+  return given
+}
+
 export function defineBlock<const S extends Schema, const F extends string = "default">(definition: {
   readonly name: string
   readonly need: Need
@@ -17,6 +28,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly fills?: "slide"
   readonly minimum: Minimum | Readonly<Record<F, Minimum>> | ((props: Values<S>) => Minimum)
   readonly props: S
+  readonly renamed?: Readonly<Record<string, keyof S & string>>
   readonly variants: readonly string[]
   readonly forms?: readonly [F, ...F[]]
   readonly build: (props: Values<S>, kit: Kit, form: F) => LayoutFrame | PartNode
@@ -37,7 +49,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
     minimumOf,
     minimum: minimumOf(forms.at(-1)!),
     build(raw: unknown, kit: Kit, form = forms[0]!) {
-      const props = readProps(definition.name, definition.props, raw)
+      const props = readProps(definition.name, definition.props, withCurrentNames(raw, definition.renamed))
       const drawn = definition.build(props, kit, form as F)
       if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
       checkLayout(drawn)
