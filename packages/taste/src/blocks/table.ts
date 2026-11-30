@@ -1,23 +1,24 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
+import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Minimum } from "./definition.js"
 import { laidOut } from "./laid-out.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 
-const tableProps = (rows: readonly (readonly string[])[]) => ({
+const tableProps = (
+  rows: readonly (readonly string[])[],
+  focus = text("", "a row's first cell or a column's heading, or \"\" for none"),
+  widths = "a share for each column; left empty, short columns take one share and columns of sentences more",
+) => ({
   rows: list(list(text(""), [], gridMost.columns), rows, gridMost.rows, "rows of text cells, the header first"),
-  widths: list(
-    share,
-    [],
-    gridMost.columns,
-    "a share for each column; left empty, short columns take one share and columns of sentences more",
-  ),
-  focus: text("", "a row's first cell or a column's heading, or \"\" for none"),
+  widths: list(share, [], gridMost.columns, widths),
+  focus,
 })
 
 type TableProps = Values<ReturnType<typeof tableProps>>
+type Grid = (kind: "head" | "body" | "last") => LayoutProps
 
 function unique(names: readonly string[], fallback: (at: number) => string, taken: readonly string[] = []) {
   const used = new Set(taken)
@@ -38,7 +39,12 @@ function sharesOf(columns: readonly (readonly string[])[], aligns: readonly ("st
   return [besideNumbers ? Math.max(lead, rest.length / 2) : lead, ...rest]
 }
 
-function tableFrame(block: string, root: string, { rows, widths, focus }: TableProps, kit: Kit): LayoutFrame {
+function readTable(
+  block: string,
+  rows: TableProps["rows"],
+  widths: TableProps["widths"],
+  taken: readonly string[] = [],
+) {
   const columns = Math.max(0, ...rows.map((row) => row.length))
   if (rows.length < 2 || columns === 0)
     throw new BlockPropertyError("rows", `${block}: rows needs a header row and at least one row below it.`)
@@ -49,6 +55,43 @@ function tableFrame(block: string, root: string, { rows, widths, focus }: TableP
     )
   const padded = rows.map((row) => Array.from({ length: columns }, (_, at) => row[at] ?? ""))
   const [header = [], ...body] = padded
+  const names = unique(header, (at) => `Column ${String(at + 1)}`, taken)
+  const rowNames = unique(
+    body.map((row) => row[0] ?? ""),
+    (at) => `Row ${String(at + 1)}`,
+    ["Header"],
+  )
+  return { header, body, names, rowNames }
+}
+
+function ruledRows(
+  kit: Kit,
+  {
+    header,
+    body,
+    rowNames,
+    total,
+    grid,
+  }: {
+    readonly header: readonly Child[]
+    readonly body: readonly (readonly Child[])[]
+    readonly rowNames: readonly string[]
+    readonly total: boolean
+    readonly grid: Grid
+  },
+): readonly Child[] {
+  const rowOf = (children: readonly Child[], at: number): Child => {
+    const name = rowNames[at] ?? ""
+    const last = at === body.length - 1
+    if (total && last) return kit.part("header-row", { name, side: "top" }, { ...grid("body"), children })
+    if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("last"), children }
+    return kit.part("row", { name }, { ...grid("body"), children })
+  }
+  return [kit.part("header-row", { name: "Header" }, { ...grid("head"), children: header }), ...body.map(rowOf)]
+}
+
+function tableFrame(block: string, root: string, { rows, widths, focus }: TableProps, kit: Kit): LayoutFrame {
+  const { header, body, names, rowNames } = readTable(block, rows, widths)
   const bodyOf = (column: number) => body.map((row) => row[column] ?? "")
   const aligns = header.map((_, column) => (column > 0 && numberColumn(bodyOf(column)) ? "end" : "start"))
   const shares =
@@ -67,12 +110,6 @@ function tableFrame(block: string, root: string, { rows, widths, focus }: TableP
       `${block}: focus names no row or column. Give the first cell of a row or the heading of a column.`,
     )
   const total = body.length > 1 && isTotal(body.at(-1)?.[0] ?? "")
-  const names = unique(header, (at) => `Column ${String(at + 1)}`)
-  const rowNames = unique(
-    body.map((row) => row[0] ?? ""),
-    (at) => `Row ${String(at + 1)}`,
-    ["Header"],
-  )
   const cellsOf = (row: readonly string[], role: "head" | "body", bold: (column: number) => boolean, lit: boolean) =>
     row.map((words, column) =>
       kit.part("cell", {
@@ -84,47 +121,181 @@ function tableFrame(block: string, root: string, { rows, widths, focus }: TableP
         emphasis: lit || column === focusColumn ? "emphasised" : "default",
       }),
     )
-  const grid = (top: "{space.150}" | 0) =>
-    ({
-      sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: shares.map((fr) => ({ fr })),
-        rows: ["hug"],
-        gap: "{space.350}",
-        padding: { t: top, r: 0, b: "{space.150}", l: 0 },
-      },
-    }) as const
-  const rowOf = (row: readonly string[], at: number): Child => {
-    const name = rowNames[at] ?? ""
-    const last = at === body.length - 1
-    const children = cellsOf(row, "body", (column) => column === 0 || (total && last), at === focusRow)
-    if (total && last) return kit.part("header-row", { name, side: "top" }, { ...grid("{space.150}"), children })
-    if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("{space.150}"), children }
-    return kit.part("row", { name }, { ...grid("{space.150}"), children })
-  }
+  const grid = gridOf(shares, "{space.350}", (kind) => ({
+    t: kind === "head" ? 0 : "{space.150}",
+    r: 0,
+    b: "{space.150}",
+    l: 0,
+  }))
+  const last = body.length - 1
   return {
     type: "frame",
     name: root,
-    props: {
-      box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "hug" },
-      layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-    },
-    children: [
-      kit.part("header-row", { name: "Header" }, { ...grid(0), children: cellsOf(header, "head", () => false, false) }),
-      ...body.map(rowOf),
-    ],
+    props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
+    children: ruledRows(kit, {
+      header: cellsOf(header, "head", () => false, false),
+      body: body.map((row, at) =>
+        cellsOf(row, "body", (column) => column === 0 || (total && at === last), at === focusRow),
+      ),
+      rowNames,
+      total,
+      grid,
+    }),
   }
 }
 
-function fitTable(block: string, tree: TreeNode, theme: Theme, variables: Variables) {
+const none = { t: 0, r: 0, b: 0, l: 0 } as const
+const stacked = { mode: "column", gap: 0, padding: none, align: "top-left" } as const
+const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
+
+type Space = 0 | `{${string}}`
+type Padding = { readonly t: Space; readonly r: Space; readonly b: Space; readonly l: Space }
+
+const gridOf =
+  (shares: readonly number[], gap: "{space.350}" | 0, padding: (kind: Parameters<Grid>[0]) => Padding): Grid =>
+  (kind) => ({
+    sizing: { w: "fill", h: "hug" },
+    layout: { mode: "grid", columns: shares.map((fr) => ({ fr })), rows: ["hug"], gap, padding: padding(kind) },
+  })
+
+const optionRules = blockRules({ fewest: 2, most: 5, criteriaShare: 0.22, criteriaShareFrom: 3 })
+const marks: Readonly<Record<string, (typeof states)[number]>> = {
+  "+": "positive",
+  "-": "negative",
+  "−": "negative",
+  "!": "caution",
+  "=": "neutral",
+}
+const marked = /^([-+−!=])(?:\s+(.*))?$/u
+const notAssessed = "Not assessed"
+const gutter = "{space.200}"
+
+function itemsOf(words: string, kit: Kit): readonly Child[] {
+  const lines = words
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line !== "")
+  const item = (at: number, state: (typeof states)[number] | undefined, said: string, muted: boolean): Child => ({
+    type: "frame",
+    name: `Item ${String(at + 1)}`,
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
+    },
+    children: [
+      ...(state === undefined
+        ? []
+        : [
+            {
+              type: "frame",
+              name: "Mark",
+              props: { sizing: { w: "hug", h: "hug" }, layout: { ...stacked, padding: { ...none, t: "{space.050}" } } },
+              children: [kit.part("status-mark", { name: "Sign", state })],
+            } satisfies Child,
+          ]),
+      ...(said === "" ? [] : [kit.part("cell", { name: "Words", text: said, emphasis: muted ? "muted" : "default" })]),
+    ],
+  })
+  if (lines.length === 0) return [item(0, undefined, notAssessed, true)]
+  return lines.map((line, at) => {
+    const [, sign, said = ""] = marked.exec(line) ?? []
+    return sign === undefined ? item(at, undefined, line, false) : item(at, marks[sign], said, false)
+  })
+}
+
+function optionsFrame(block: string, root: string, { rows, widths, focus }: TableProps, kit: Kit): LayoutFrame {
+  const { header, body, names, rowNames } = readTable(block, rows, widths, ["Highlight"])
+  const options = header.length - 1
+  if (options < optionRules.fewest)
+    throw new BlockPropertyError(
+      "rows",
+      `${block}: give at least two options, each a column after the criteria column. To weigh one choice, use pros and cons.`,
+    )
+  if (options > optionRules.most)
+    throw new BlockPropertyError(
+      "rows",
+      `${block}: put at most five options side by side. Screen the rest out on the stated criteria and show the screening on its own slide.`,
+    )
+  const wanted = focus.trim()
+  const pick = wanted === "" ? -1 : header.findIndex((cell, at) => at > 0 && cell.trim() === wanted)
+  if (wanted !== "" && pick < 0)
+    throw new BlockPropertyError(
+      "focus",
+      `${block}: focus names no option. Give the recommended option's name from the header row, or "" while no option is recommended.`,
+    )
+  const counted = Math.max(options, optionRules.criteriaShareFrom)
+  const criteria = (counted * optionRules.criteriaShare) / (1 - optionRules.criteriaShare)
+  const shares = widths.length > 0 ? widths : [criteria, ...header.slice(1).map(() => 1)]
+  const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => ({
+    type: "frame",
+    name: names[column] ?? "",
+    props: {
+      cell: { row: 0, col: column },
+      sizing: { w: "fill", h: "fill" },
+      layout: {
+        mode: "column",
+        gap: "{space.100}",
+        padding: {
+          t: kind === "head" ? gutter : "{space.150}",
+          r: gutter,
+          b: "{space.150}",
+          l: column === 0 ? 0 : gutter,
+        },
+        align: kind === "head" ? "bottom-left" : "top-left",
+      },
+    },
+    children,
+  })
+  const band = (round: "top" | "bottom" | "none") =>
+    pick < 0 ? [] : [kit.part("highlight", { name: "Highlight", round }, { cell: { row: 0, col: pick } })]
+  const heads = [
+    ...band("top"),
+    ...header.map((words, column) =>
+      holder(
+        column,
+        "head",
+        column === 0
+          ? [kit.part("cell", { name: "Name", text: words, role: "head" })]
+          : [
+              ...(column === pick
+                ? [kit.part("tag", { name: "Tag", text: "Recommended", emphasis: "emphasised" })]
+                : []),
+              kit.part("label", { name: "Name", text: words, size: "small" }),
+            ],
+      ),
+    ),
+  ]
+  const entries = (row: readonly string[], at: number) => [
+    ...band(at === body.length - 1 ? "bottom" : "none"),
+    ...row.map((words, column) =>
+      holder(
+        column,
+        "body",
+        column === 0 ? [kit.part("cell", { name: "Name", text: words, weight: "bold" })] : itemsOf(words, kit),
+      ),
+    ),
+  ]
+  const grid = gridOf(shares, 0, (kind) => ({
+    t: 0,
+    r: 0,
+    b: kind === "head" ? "{part.header-row.weight}" : kind === "body" ? "{part.row.weight}" : 0,
+    l: 0,
+  }))
+  return {
+    type: "frame",
+    name: root,
+    props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
+    children: ruledRows(kit, { header: heads, body: body.map(entries), rowNames, total: false, grid }),
+  }
+}
+
+function fitTable(block: string, advice: string, tree: TreeNode, theme: Theme, variables: Variables) {
   const h = Number(variables["layout.region.body.h"])
   const table = laidOut(tree, theme, h)
   if (table !== undefined && table.box.h > h)
     throw new BlockPropertyError(
       "rows",
-      `${block}: the header and ${String(table.children.length - 1)} rows need ${String(Math.ceil(table.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Keep the rows the title needs and total the rest in one row, or split the rows across slides.`,
+      `${block}: the header and ${String(table.children.length - 1)} rows need ${String(Math.ceil(table.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. ${advice}`,
     )
 }
 
@@ -145,7 +316,47 @@ export function tableBlock(definition: {
     props: tableProps(definition.rows),
     variants: [],
     build: (props, kit) => tableFrame(definition.name, definition.root, props, kit),
-    fit: (tree, theme, variables) => fitTable(definition.name, tree, theme, variables),
+    fit: (tree, theme, variables) =>
+      fitTable(
+        definition.name,
+        "Keep the rows the title needs and total the rest in one row, or split the rows across slides.",
+        tree,
+        theme,
+        variables,
+      ),
+  })
+}
+
+export function optionsBlock(definition: {
+  readonly name: string
+  readonly root: string
+  readonly need: string
+  readonly guidance: string
+  readonly minimum: Minimum
+  readonly rows: readonly (readonly string[])[]
+  readonly focus: string
+}) {
+  return defineBlock({
+    name: definition.name,
+    need: definition.need,
+    guidance: definition.guidance,
+    layout: "grid",
+    minimum: definition.minimum,
+    props: tableProps(
+      definition.rows,
+      text(definition.focus, 'the recommended option\'s name from the header row, or "" while none is recommended'),
+      "a share for each column; left empty, the criteria take a fifth and the options share the rest equally",
+    ),
+    variants: [],
+    build: (props, kit) => optionsFrame(definition.name, definition.root, props, kit),
+    fit: (tree, theme, variables) =>
+      fitTable(
+        definition.name,
+        "Keep the criteria that decide on this slide, and move the rest to a second table with the options in the same order.",
+        tree,
+        theme,
+        variables,
+      ),
   })
 }
 

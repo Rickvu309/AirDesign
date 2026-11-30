@@ -21,6 +21,18 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["color.series.muted", "color.surface.default", 1.5],
   ["color.rule", "color.surface.default", 1.2],
   ["part.row.color", "color.surface.default", 1.2],
+  ["part.status-mark.positive", "color.surface.default", 3],
+  ["part.status-mark.positive", "color.surface.raised", 3],
+  ["part.status-mark.caution", "color.surface.default", 3],
+  ["part.status-mark.caution", "color.surface.raised", 3],
+  ["part.status-mark.negative", "color.surface.default", 3],
+  ["part.status-mark.negative", "color.surface.raised", 3],
+  ["part.status-mark.neutral", "color.surface.default", 3],
+  ["part.status-mark.neutral", "color.surface.raised", 3],
+  ["part.status-mark.glyph", "part.status-mark.positive", 3],
+  ["part.status-mark.glyph", "part.status-mark.caution", 3],
+  ["part.status-mark.glyph", "part.status-mark.negative", 3],
+  ["part.status-mark.glyph", "part.status-mark.neutral", 3],
 ]
 
 const channel = (hex: Hex, at: number) => {

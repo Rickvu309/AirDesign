@@ -11,8 +11,9 @@ import { cell } from "./cell.js"
 import type { Group, Kit } from "./definition.js"
 import { gridline } from "./gridline.js"
 import { header } from "./header.js"
-import { keycap } from "./keycap.js"
 import { headerRow } from "./header-row.js"
+import { highlight } from "./highlight.js"
+import { keycap } from "./keycap.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
 import { legend } from "./legend.js"
@@ -28,7 +29,9 @@ import { referenceLine } from "./reference-line.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
 import { segment } from "./segment.js"
+import { statusMark } from "./status-mark.js"
 import { stepLine } from "./step-line.js"
+import { tag } from "./tag.js"
 import { thresholdLabel } from "./threshold-label.js"
 import { timeAxis } from "./time-axis.js"
 import { valueLabel } from "./value-label.js"
@@ -54,6 +57,7 @@ export const parts: readonly Part[] = [
   gridline,
   header,
   headerRow,
+  highlight,
   keycap,
   kicker,
   label,
@@ -70,7 +74,9 @@ export const parts: readonly Part[] = [
   row,
   rule,
   segment,
+  statusMark,
   stepLine,
+  tag,
   thresholdLabel,
   timeAxis,
   valueLabel,

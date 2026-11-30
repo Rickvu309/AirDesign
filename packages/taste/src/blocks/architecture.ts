@@ -115,7 +115,7 @@ function keyOf(kit: Kit, path: boolean): Child {
 
 export const architecture = defineBlock({
   name: "architecture",
-  need: "Show how a system is built: its running parts in named layers and the labelled calls between them.",
+  need: "Show a system's running parts in layers and the calls between them.",
   guidance:
     "Give each part a type, a technology and its job. Label each link with what it does in two words or more and how it travels. A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.",
   layout: "graph",

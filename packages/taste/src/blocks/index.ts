@@ -25,6 +25,7 @@ import { issueTree } from "./issue-tree.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { line } from "./line.js"
+import { optionsTable } from "./options-table.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
 import { roadmap } from "./roadmap.js"
@@ -46,6 +47,7 @@ const definitions = [
   keyboardShortcuts,
   kpi,
   line,
+  optionsTable,
   planTable,
   processFlow,
   roadmap,
