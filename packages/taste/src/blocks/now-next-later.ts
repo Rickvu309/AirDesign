@@ -100,8 +100,8 @@ export const nowNextLater = defineBlock({
       [
         { horizon: "Now", outcome: "40 Benelux stores opened", team: "Stores", date: "" },
         { horizon: "Now", outcome: "Nordic margin held at plan", team: "Commercial", date: "" },
-        { horizon: "Now", outcome: "Every till staffed at peak", team: "People", date: "" },
-        { horizon: "Next", outcome: "German shoppers reached online", team: "Commercial", date: "" },
+        { horizon: "Now", outcome: "Staff covered every peak shift", team: "People", date: "" },
+        { horizon: "Next", outcome: "German online sales started", team: "Commercial", date: "" },
         { horizon: "Next", outcome: "Online orders doubled in Benelux", team: "Digital", date: "" },
         { horizon: "Later", outcome: "Germany opened at Nordic margins", team: "Stores", date: "" },
       ],

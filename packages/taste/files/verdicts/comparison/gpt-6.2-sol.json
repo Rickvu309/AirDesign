@@ -1,599 +1,599 @@
 {
   "block": "comparison",
-  "definition": "sha256:cea86b377c9c5a6f22173961ca8d9c83a9f2d05ea4085ae1de7423d1703a771e",
+  "definition": "sha256:dab3a757924b92aa44531790621d5ca60ab862197c8743ec68e6136fd2bd9163",
   "checklist": "sha256:ecd489e6e3a72359bb0e0bda53e1d7b674144adf0210e462ee38fa3618a1c069",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Build and Buy are the two subjects."
+        "evidence": "Two columns compare Build and Buy."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Build and Buy each appear above their own points."
+        "evidence": "Build and Buy appear directly above the left and right sets of bullets respectively."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns give time to launch, three-year cost, and roadmap control in that order."
+        "evidence": "Both columns give months, three-year cost and who controls the roadmap in that order."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two equal-width columns align their headings and the three corresponding rows."
+        "evidence": "The equal-width columns share aligned headings and three aligned bullet rows."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns have a top rule, a heading, and three bullets in that order."
+        "evidence": "Each side shows a top rule, a bold heading and three bullets."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "The top rules and headings line up, and the first bullets start at the same height."
+        "evidence": "The top rules align and the two Takes bullets start at the same height."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build has a colored rule above it."
+        "evidence": "The top rule over Build is blue and the rule over Buy is gray."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Build and Buy are shown as two alternatives, with neither identified as the current state."
+        "evidence": "Build and Buy label two options without a current-state or proposed-state designation."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets and contains no statistical chart."
+        "evidence": "The exhibit is a bulleted comparison with visible Build and Buy headings."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets, with no finding-led chart."
+        "evidence": "The visible headings name two options above their tradeoffs in a side-by-side list."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "The comparison has two one-word subject headings."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "The subject names Build and Buy come before their respective figures and roadmap points."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "Each option label is followed by its bullets, with no subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The rows compare time, cost and roadmap control, with no architecture diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "This is an options comparison, with dollar amounts and three-year periods in its cost row."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 6.37:1 against their backgrounds."
+        "evidence": "Both charcoal headings against white measure 14.4:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each entry opens with a present-tense verb: Takes, Costs, Keeps, or Shares."
+        "evidence": "Each bullet begins with a third-person present-tense verb: Takes, Costs, Keeps or Shares."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The bullets compare independent attributes, with no sequence or rank shown."
+        "evidence": "Time, cost and roadmap are comparison criteria without a stated rank or sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Time, cost, and roadmap ownership each have a bullet in both columns."
+        "evidence": "All three criteria use small round bullets in each column."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Build and Buy introduce the bullet lists in their respective columns."
+        "evidence": "Build and Buy each introduce their own set of points."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a single short verb phrase."
+        "evidence": "Each bullet contains one short verb phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All six bullets end on a word with no trailing punctuation or conjunction."
+        "evidence": "The bullets end with months, years, house or vendor, without punctuation."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Both columns use the same dot for every bullet."
+        "evidence": "The same dot marks all six entries."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 6.37:1 against their backgrounds."
+        "evidence": "Both columns use charcoal item text on white at 14.4:1."
       }
     },
     "consulting": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Build and Buy are the two subjects."
+        "evidence": "The two subjects shown across the slide are Build and Buy."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Build and Buy each appear above their own points."
+        "evidence": "The serif headings name each option at the top of its own column."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns give time to launch, three-year cost, and roadmap control in that order."
+        "evidence": "The 14 and 5 month figures align, followed by three-year costs and then roadmap arrangements."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two equal-width columns align their headings and the three corresponding rows."
+        "evidence": "Both column widths, bullet indents and row heights follow the same grid."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns have a top rule, a heading, and three bullets in that order."
+        "evidence": "A horizontal rule, serif subject label and three bullets appear in each column in that order."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "The top rules and headings line up, and the first bullets start at the same height."
+        "evidence": "The two rules share a top edge and the first bullet baselines line up."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build has a colored rule above it."
+        "evidence": "A vivid blue rule marks Build alone, with a light gray rule over Buy."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Build and Buy are shown as two alternatives, with neither identified as the current state."
+        "evidence": "Both titles name options and neither is identified as a baseline state."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets and contains no statistical chart."
+        "evidence": "The slide presents two bulleted alternatives, visibly titled Build and Buy."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets, with no finding-led chart."
+        "evidence": "The exhibit lays out tradeoffs under option labels in two text lists."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "Build and Buy are single-word column titles."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "Each serif title immediately identifies the option whose details follow."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "The duration bullet begins immediately below each heading, with no subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "Two bullet columns list tradeoffs and contain no architecture shapes or links."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The exhibit is an options comparison and states the cost in dollars over three years within each list."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 5.83:1 against their backgrounds."
+        "evidence": "The navy heading text on white measures 17.4:1 on both sides."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each entry opens with a present-tense verb: Takes, Costs, Keeps, or Shares."
+        "evidence": "All six entries are verb-led phrases that take the column heading as their subject."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The bullets compare independent attributes, with no sequence or rank shown."
+        "evidence": "The rows are attributes of each option, with no sequence of actions or ranking shown."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Time, cost, and roadmap ownership each have a bullet in both columns."
+        "evidence": "There are three dot bullets under each option label."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Build and Buy introduce the bullet lists in their respective columns."
+        "evidence": "Build and Buy sit above and introduce their respective lists."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a single short verb phrase."
+        "evidence": "Each line gives one point as a single verb phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All six bullets end on a word with no trailing punctuation or conjunction."
+        "evidence": "Each line ends on a word, with no comma, semicolon or conjunction at the end."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Both columns use the same dot for every bullet."
+        "evidence": "All six list markers are matching filled circles."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 5.83:1 against their backgrounds."
+        "evidence": "The dark navy bullets' text on white measures 17.4:1 on both sides."
       }
     },
     "editorial": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Build and Buy are the two subjects."
+        "evidence": "Build and Buy are the only two subjects on the cream canvas."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Build and Buy each appear above their own points."
+        "evidence": "Each list starts below a serif label naming its subject."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns give time to launch, three-year cost, and roadmap control in that order."
+        "evidence": "Each side covers duration first, three-year cost second and roadmap control third."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two equal-width columns align their headings and the three corresponding rows."
+        "evidence": "Two equal spans and matching offsets align the headings and every pair of bullets."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns have a top rule, a heading, and three bullets in that order."
+        "evidence": "Both columns contain a horizontal top rule, a serif title and three list items."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "The top rules and headings line up, and the first bullets start at the same height."
+        "evidence": "The two headings occupy the same vertical interval between the rules and first bullets."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build has a colored rule above it."
+        "evidence": "Build has the rust-coloured top rule and Buy has a neutral gray rule."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Build and Buy are shown as two alternatives, with neither identified as the current state."
+        "evidence": "The headings name two alternatives, without indicating that either is the existing state."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets and contains no statistical chart."
+        "evidence": "Build and Buy appear as prominent headings above the two text lists."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets, with no finding-led chart."
+        "evidence": "The body presents a side-by-side comparison of options with serif subject headings."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "Each visible subject title has one word."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "Each heading names its option before the corresponding evidence."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "There are no subtitles between the option titles and their points."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The slide shows text bullets for an options decision and no system diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The display compares Build and Buy across several attributes, including dollar costs with a three-year horizon."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 5.98:1 against their backgrounds."
+        "evidence": "Both dark serif headings against cream measure 15.4:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each entry opens with a present-tense verb: Takes, Costs, Keeps, or Shares."
+        "evidence": "The six entries begin with present-tense verbs such as Takes and Shares."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The bullets compare independent attributes, with no sequence or rank shown."
+        "evidence": "The aligned comparison rows give three criteria without ranking them."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Time, cost, and roadmap ownership each have a bullet in both columns."
+        "evidence": "Both sets of criteria are marked with filled round bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Build and Buy introduce the bullet lists in their respective columns."
+        "evidence": "Each large serif option label is a lead-in to the three details below."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a single short verb phrase."
+        "evidence": "No item spans more than one statement, including the longer vendor roadmap point."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All six bullets end on a word with no trailing punctuation or conjunction."
+        "evidence": "Each bullet ends cleanly on months, years, house or vendor."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Both columns use the same dot for every bullet."
+        "evidence": "The two columns repeat the same circular bullet shape for every item."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 5.98:1 against their backgrounds."
+        "evidence": "The list text in each column measures 15.4:1 against cream."
       }
     },
     "midnight": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Build and Buy are the two subjects."
+        "evidence": "There are two side-by-side options, Build and Buy."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Build and Buy each appear above their own points."
+        "evidence": "The bold light Build and Buy headings name the options over their corresponding points."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns give time to launch, three-year cost, and roadmap control in that order."
+        "evidence": "Both columns pair the time, three-year cost and roadmap points in the same order."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two equal-width columns align their headings and the three corresponding rows."
+        "evidence": "Both columns use equal spans, consistent insets and aligned item baselines on one canvas."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns have a top rule, a heading, and three bullets in that order."
+        "evidence": "Each column starts with a rule, then a light bold heading, then three bullets."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "The top rules and headings line up, and the first bullets start at the same height."
+        "evidence": "The top edges line up and Takes 14 months and Takes 5 months start level."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build has a colored rule above it."
+        "evidence": "The bright periwinkle rule goes over Build alone, with a muted gray-blue rule over Buy."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Build and Buy are shown as two alternatives, with neither identified as the current state."
+        "evidence": "The labels Build and Buy identify alternatives without naming either as the current state."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets and contains no statistical chart."
+        "evidence": "Two light titles introduce the visible comparison lists."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets, with no finding-led chart."
+        "evidence": "The exhibit presents three bulleted tradeoffs per option beneath the option names."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "Each column title is one word long."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "Build and Buy identify their subjects immediately above the numbers and roadmap details."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "Neither column has a subtitle between its heading and list."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The body is a list of tradeoffs for two options and contains no architecture diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The comparison gives cost as one of three points, with a dollar figure and three-year period in both columns."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 7.35:1 against their backgrounds."
+        "evidence": "Both near-white headings on dark navy measure 16.7:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each entry opens with a present-tense verb: Takes, Costs, Keeps, or Shares."
+        "evidence": "Takes, Costs, Keeps and Shares consistently start third-person present-tense descriptions."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The bullets compare independent attributes, with no sequence or rank shown."
+        "evidence": "Duration, cost and roadmap control are attributes with no order of operations indicated."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Time, cost, and roadmap ownership each have a bullet in both columns."
+        "evidence": "Three light round bullets appear in each list."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Build and Buy introduce the bullet lists in their respective columns."
+        "evidence": "Build labels the left list and Buy labels the right list, both above the bullets."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a single short verb phrase."
+        "evidence": "Each of the six bullets is a single short phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All six bullets end on a word with no trailing punctuation or conjunction."
+        "evidence": "The final word on each bullet has no trailing punctuation or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Both columns use the same dot for every bullet."
+        "evidence": "Each entry is marked by an identical light circular bullet."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 7.35:1 against their backgrounds."
+        "evidence": "Both lists use light text on dark navy at 16.7:1."
       }
     },
     "neutral": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Build and Buy are the two subjects."
+        "evidence": "Two subjects, Build and Buy, are shown."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Build and Buy each appear above their own points."
+        "evidence": "Bold Build and Buy labels head the left and right text columns."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns give time to launch, three-year cost, and roadmap control in that order."
+        "evidence": "Taking 14 or 5 months is followed in each list by cost and then who holds the roadmap."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two equal-width columns align their headings and the three corresponding rows."
+        "evidence": "Matching widths and row baselines create one grid across the two columns."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns have a top rule, a heading, and three bullets in that order."
+        "evidence": "A top rule, bold heading and three bullets appear in both columns."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "The top rules and headings line up, and the first bullets start at the same height."
+        "evidence": "Both top rules begin at the same height and the first bullet lines align."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build has a colored rule above it."
+        "evidence": "Only the rule over Build uses saturated blue."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Build and Buy are shown as two alternatives, with neither identified as the current state."
+        "evidence": "Build and Buy are option headings, with no current-to-proposed sequence visible."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets and contains no statistical chart."
+        "evidence": "The two option lists each have an identifiable heading."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets, with no finding-led chart."
+        "evidence": "The slide puts tradeoffs in parallel text columns under the subject names."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "The two headings read Build and Buy, one word each."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "The option name is the first text in each column."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "The option headings have no subtitles."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The exhibit has bullets on time, cost and roadmap ownership, with no diagrams."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The three-year dollar costs are one row of the broader options comparison."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 5.96:1 against their backgrounds."
+        "evidence": "The near-black text of both headings measures 17.6:1 on white."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each entry opens with a present-tense verb: Takes, Costs, Keeps, or Shares."
+        "evidence": "All entries start with verbs that describe what their option takes, costs, keeps or shares."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The bullets compare independent attributes, with no sequence or rank shown."
+        "evidence": "The row order matches across columns and no sequence or priority is stated."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Time, cost, and roadmap ownership each have a bullet in both columns."
+        "evidence": "Each attribute has a filled round bullet in both columns."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Build and Buy introduce the bullet lists in their respective columns."
+        "evidence": "The subject name above each list tells the reader which option its points describe."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a single short verb phrase."
+        "evidence": "Each item contains one verb phrase and fits on one line."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All six bullets end on a word with no trailing punctuation or conjunction."
+        "evidence": "All bullets end with plain words and no trailing marks."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Both columns use the same dot for every bullet."
+        "evidence": "All six bullets use the same dark dot."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 5.96:1 against their backgrounds."
+        "evidence": "The measured contrast for item text on white is 17.6:1 in both columns."
       }
     },
     "technical": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Build and Buy are the two subjects."
+        "evidence": "Only two options occupy the comparison, Build and Buy."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Build and Buy each appear above their own points."
+        "evidence": "Each navy heading names its option before the three associated criteria."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns give time to launch, three-year cost, and roadmap control in that order."
+        "evidence": "Each list gives duration in months, cost over three years and the roadmap arrangement."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two equal-width columns align their headings and the three corresponding rows."
+        "evidence": "The top rules span equal widths and both headings and the three pairs of points share row positions."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns have a top rule, a heading, and three bullets in that order."
+        "evidence": "Both columns use a top rule, a bold title and a three-point list."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "The top rules and headings line up, and the first bullets start at the same height."
+        "evidence": "The two rules have the same top edge and the duration bullets start at a shared height."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Build has a colored rule above it."
+        "evidence": "The rule above Build is blue, while Buy has a muted gray rule."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Build and Buy are shown as two alternatives, with neither identified as the current state."
+        "evidence": "The two headings name options and neither is labelled as current or baseline."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets and contains no statistical chart."
+        "evidence": "The bulleted comparison has visible Build and Buy column titles."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a two-option comparison with bullets, with no finding-led chart."
+        "evidence": "The exhibit is an options list with aligned time, cost and roadmap details."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "Both visible headings are single words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "Both columns state their subject in the heading before giving details."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "Each list begins directly beneath its heading without a subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The exhibit contains two text columns of decision criteria without components or connections."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The dollar amounts and their three-year periods appear as one criterion in a Build and Buy comparison."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 7.22:1 against their backgrounds."
+        "evidence": "Both navy headings on pale blue measure 15.9:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each entry opens with a present-tense verb: Takes, Costs, Keeps, or Shares."
+        "evidence": "Each item starts with a third-person present-tense verb describing the option."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The bullets compare independent attributes, with no sequence or rank shown."
+        "evidence": "The three attributes are unranked and give no steps to perform."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Time, cost, and roadmap ownership each have a bullet in both columns."
+        "evidence": "Small round bullets mark all three points on each side."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Build and Buy introduce the bullet lists in their respective columns."
+        "evidence": "Build and Buy each appear immediately ahead of their own bullet list."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a single short verb phrase."
+        "evidence": "Each point is one verb phrase with no second sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All six bullets end on a word with no trailing punctuation or conjunction."
+        "evidence": "Each bullet ends on months, years, house or vendor without trailing punctuation."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Both columns use the same dot for every bullet."
+        "evidence": "All six entries share the same small circular marker."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The column headings and bullet text have sampled contrast of at least 7.22:1 against their backgrounds."
+        "evidence": "On both sides the navy body text on pale blue measures 15.9:1."
       }
     }
   }

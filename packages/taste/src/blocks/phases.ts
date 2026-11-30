@@ -1,5 +1,5 @@
 import type { Resolved } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, focusIn, items, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, focusIn, items, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock, type Laid } from "./definition.js"
@@ -51,7 +51,7 @@ const standing = (dates: string, dated: boolean, state: string) =>
 const detail = (
   { dates, activities }: { readonly dates: string; readonly activities: string },
   key: string,
-  { dated, state }: { readonly dated: boolean; readonly state: string },
+  { dated, state, marker }: { readonly dated: boolean; readonly state: string; readonly marker: "bullet" | "number" },
   kit: Kit,
 ): Child => {
   const line = standing(dates, dated, state)
@@ -67,6 +67,7 @@ const detail = (
         name: `Activities: ${key}`,
         text: activities.trim() === "" ? toBeDefined : activities,
         size: "caption",
+        marker,
       }),
     ],
   }
@@ -77,7 +78,7 @@ export const phases = defineBlock({
   need: "plan",
   purpose: "Stage a programme over time.",
   guidance:
-    "Name each phase with a verb and its object, three to five phases in time order. Set focus to the phase the programme is in now: it is marked Now, the phases before it Done and the rest Later. Write each phase's activities as imperative verb phrases in the same form, one per line, and give each phase its dates.",
+    "Name each phase with a verb and its object, three to five phases in time order. Set focus to the phase the programme is in now: it is marked Now, the phases before it Done and the rest Later. Write each phase's activities as imperative verb phrases in the same form, one per line, and give each phase its dates. Activities are numbered as steps in order; set marker to bullet when their order does not matter.",
   layout: "sequence",
   minimum: blockRules({ w: 1024 }),
   props: {
@@ -104,9 +105,10 @@ export const phases = defineBlock({
       { min: 3, max: 10 },
     ),
     focus: text("Open in Benelux"),
+    marker: choice(["bullet", "number"], "number"),
   },
   variants: [],
-  build: ({ phases, focus }, kit) => {
+  build: ({ phases, focus, marker }, kit) => {
     const names = phases.map(({ name }) => name)
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)
@@ -137,7 +139,7 @@ export const phases = defineBlock({
         ),
         rowOf(
           "Details",
-          phases.map((phase, at) => detail(phase, keys[at]!, { dated, state: stateOf(at, now) }, kit)),
+          phases.map((phase, at) => detail(phase, keys[at]!, { dated, state: stateOf(at, now), marker }, kit)),
         ),
       ],
     }

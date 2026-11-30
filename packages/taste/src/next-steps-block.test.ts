@@ -105,6 +105,17 @@ describe("next steps", () => {
     ])
   })
 
+  it("sets a step's sub-points quieter than the step, in the muted text colour", () => {
+    const { theme } = style("consulting")!
+    const { root, named } = drawn({
+      steps: [step({ step: "Size demand by city\nStart with the pilot's basket data" })],
+    })
+    const words = named(named(named(root, "Steps")!, "Step: Size demand by city")!, "Words")!
+    const [action, point] = words.children.map((child) => child.text!.lines[0]!.runs[0]!.color)
+    expect(point).toBe(doom.resolveColor({ var: "text2" }, theme))
+    expect(point).not.toBe(action)
+  })
+
   it("groups the steps of each party under that party's name, in the order given", () => {
     const { root, nameOf, wordsOf, named } = drawn({
       steps: [

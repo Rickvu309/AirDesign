@@ -1,0 +1,552 @@
+{
+  "block": "phases",
+  "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
+  "checklist": "sha256:17195bc5e4af3a36042446c8a22d16e5f18712d6b0b3a92e6f3f064f137a1e6e",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "phases-one-direction": {
+        "answer": "yes",
+        "evidence": "The arrows point right from the Nordics pilot in Q1–Q2 2027 to Benelux in Q3 and Germany from Q4 onward."
+      },
+      "phases-count": {
+        "answer": "yes",
+        "evidence": "Three chevrons carry the Nordics, Benelux and Germany phase names."
+      },
+      "phases-short-names": {
+        "answer": "yes",
+        "evidence": "“Pilot in the Nordics,” “Open in Benelux” and “Enter Germany” are all brief activity names."
+      },
+      "phases-activities-under": {
+        "answer": "yes",
+        "evidence": "Each list starts below its own arrow, and even the long playbook and board-decision lines stay within their columns."
+      },
+      "phases-current-marked": {
+        "answer": "yes",
+        "evidence": "The saturated blue chevron singles out Benelux above “Now,” while the Nordics says “Done” and Germany retains dark text on a pale fill."
+      },
+      "phases-durations": {
+        "answer": "yes",
+        "evidence": "Each phase name has its quarter range immediately below it in the same column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits within its own chevron and the status and date sit above the corresponding activity list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Germany heading and board activity both use “Germany,” and the two opening phases describe the work in terms of stores."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All three phase titles and the status and quarter labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest phase name, “Pilot in the Nordics,” fits comfortably on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide uses chevrons as headings and contains no horizontal bars with category labels beside them."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The phase names use sans-serif lettering in a retail rollout timeline."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The retail timeline uses full market names and conventional quarter notation in its labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The phase titles measure at least 6.38:1 against their fills and the status and date text measures 6.37:1 against white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every activity starts with an imperative verb, including “Open,” “Read,” “Write,” “Sign,” “Price,” “Take” and “Hire.”"
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Each column shows steps 1 through 3, including the Nordics sequence of opening stores, reading results and writing the playbook."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The numbered entries show ordered work within a phase, such as bringing the Germany decision to the board before hiring and opening stores."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A named chevron and its status and date line introduce each three-item list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each entry is a single instruction, such as “Read margin and visits monthly.”"
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The entries end cleanly after the instruction, including those ending in “teams,” “$14M” and “stores.”"
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists use numerals as markers throughout and contain no item icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark activity text and numerals measure 14.42:1 against the white slide."
+      }
+    },
+    "consulting": {
+      "phases-one-direction": {
+        "answer": "yes",
+        "evidence": "Done, Now and Later appear from left to right beneath right-pointing chevrons, with quarter labels in the same order."
+      },
+      "phases-count": {
+        "answer": "yes",
+        "evidence": "The row contains three named phases, one for each market."
+      },
+      "phases-short-names": {
+        "answer": "yes",
+        "evidence": "Each chevron uses a short verb-led heading, from “Pilot in the Nordics” to “Enter Germany.”"
+      },
+      "phases-activities-under": {
+        "answer": "yes",
+        "evidence": "The three numbered lists line up directly below their respective chevrons and fit inside those widths."
+      },
+      "phases-current-marked": {
+        "answer": "yes",
+        "evidence": "Vivid blue highlights “Open in Benelux” above “Now,” the Nordics column says “Done,” and the pale Germany chevron keeps a dark title."
+      },
+      "phases-durations": {
+        "answer": "yes",
+        "evidence": "The three quarter or quarter-range labels sit directly below their matching phase chevrons."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Now · Q3 2027” is grouped with the central Benelux arrow and its list, and the other two status labels use the same placement."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Enter Germany” and the activity about the Germany decision name the same market in the same terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The chevron titles and the lines beginning “Done,” “Now” and “Later” are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All market phase labels fit on a single line using full place names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The names are inside process chevrons, and there are no labels beside horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category-like headings are sans serif, as seen in “Open in Benelux.”"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The chevrons spell out the market names, and the dates use ordinary quarter markers such as Q3."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The lowest measured title contrast is 5.69:1 on the vivid blue chevron, and the status and date text measures 5.83:1 on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The centre list uses “Sign,” “Price” and “Open,” and the outer lists follow the same imperative structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The lists run from 1 to 3, with opening stores shown as the third Benelux and Germany step."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The entries form a rollout sequence, with Benelux staffing and lease work preceding the store opening."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The Benelux activities appear after the Benelux title and its “Now · Q3 2027” line, as do the other lists after their own phase labels."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each numbered line contains a single instruction, including “Price the first ten leases.”"
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The activity text has plain endings such as “agencies,” “leases” and “$14M.”"
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The slide marks each activity with a standard numeral and period."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The activity lettering and numbering measure 17.37:1 against white across the three columns."
+      }
+    },
+    "editorial": {
+      "phases-one-direction": {
+        "answer": "yes",
+        "evidence": "The rose, rust and cream arrows all point right, and the dates move from early 2027 to mid-2028."
+      },
+      "phases-count": {
+        "answer": "yes",
+        "evidence": "The slide shows three phase arrows across one row."
+      },
+      "phases-short-names": {
+        "answer": "yes",
+        "evidence": "The headings each name a single market action in two to four words."
+      },
+      "phases-activities-under": {
+        "answer": "yes",
+        "evidence": "The lists remain in three separate columns under the corresponding arrows, including the longer board-decision line on the right."
+      },
+      "phases-current-marked": {
+        "answer": "yes",
+        "evidence": "The rust centre arrow and “Now” status identify Benelux, the left phase says “Done,” and the pale later phase keeps dark, bold type."
+      },
+      "phases-durations": {
+        "answer": "yes",
+        "evidence": "The date range Q4 2027–Q2 2028 appears directly below “Enter Germany,” with the other dates paired with their own headings in the same way."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each market name is enclosed by its own chevron and each date line is aligned with its own list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The right-hand phase name and its first activity both call the market “Germany.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The white title on rust and the dark titles on the lighter arrows all sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "“Pilot in the Nordics” fits the left chevron with room to spare."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The coloured shapes are process arrows with internal titles, and no category labels sit beside horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The cream and rust timeline uses sans-serif phase titles."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The figure shows a retail expansion plan with spelled-out phase labels and familiar quarter notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white title on rust measures 5.31:1, the other titles measure higher, and the status and date text measures 5.98:1 on cream."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The instructions use parallel verb-led phrasing, including “Take the Germany decision,” “Hire 120 roles” and “Open the first 30 stores.”"
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Visible 1, 2 and 3 markers show the order in each market column."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The activities show a sequence, such as opening the Nordic stores, reading their results and documenting the approach."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The title and status line at the head of each column establish the phase before the activity lines."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each numbered entry contains one instruction, including the line about writing the playbook with store teams."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All nine lines end on the final word or amount of the instruction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The list markers are numerals, with the same format from the first phase to the third."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black list lettering and numerals measure 15.44:1 against the warm off-white slide."
+      }
+    },
+    "midnight": {
+      "phases-one-direction": {
+        "answer": "yes",
+        "evidence": "The dark-blue, bright-blue and slate arrows point right in chronological order from the Nordics to Germany."
+      },
+      "phases-count": {
+        "answer": "yes",
+        "evidence": "Three labeled chevrons are visible against the navy slide."
+      },
+      "phases-short-names": {
+        "answer": "yes",
+        "evidence": "The headings fit in brief phrases led by “Pilot,” “Open” and “Enter.”"
+      },
+      "phases-activities-under": {
+        "answer": "yes",
+        "evidence": "The text columns begin below their own chevrons, and the longest lines stay clear of the next column and the outer edges."
+      },
+      "phases-current-marked": {
+        "answer": "yes",
+        "evidence": "Bright blue makes the “Now” phase most prominent, “Done” marks the Nordics, and the later phase has a subdued fill with fully bright lettering."
+      },
+      "phases-durations": {
+        "answer": "yes",
+        "evidence": "The timing line immediately below each chevron gives the corresponding phase's quarter or quarter range."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The titles sit inside their chevrons and the three date and status lines are aligned with the activity columns they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The chart and activity text use the same name for Germany, and the headings describe the Nordics and Benelux work in ordinary action words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The bright titles on the outer chevrons and the dark centre title all read horizontally, as do the dates."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category uses a short, unbroken title with its market name intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The three labels sit within process chevrons and no bar categories appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The phase names are rendered in sans-serif type on the three arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The market headings use full names and the date lines use familiar Q notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The lowest measured title contrast is 6.68:1 on the bright blue arrow, and the muted date and status text measures 7.35:1 on navy."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The entries are all imperative phrases, including “Open 40 stores,” “Read margin and visits” and “Write the playbook.”"
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "All three lists visibly number their steps from 1 to 3."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The later phase shows the board decision first, hiring second and opening stores third, making the order material."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list follows its named chevron and a status and date line, such as “Later · Q4 2027–Q2 2028.”"
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "The lines each give one instruction, such as “Hire 120 roles in two hubs.”"
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The final words and amounts have no dangling punctuation or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The only markers beside activities are the three recurring numbers and periods."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bright activity text and numbering measure 16.71:1 against the navy background."
+      }
+    },
+    "neutral": {
+      "phases-one-direction": {
+        "answer": "yes",
+        "evidence": "A single row of arrows progresses from “Done” to “Now” to “Later” and all three point right."
+      },
+      "phases-count": {
+        "answer": "yes",
+        "evidence": "The pale blue, royal blue and pale gray chevrons give a total of three phases."
+      },
+      "phases-short-names": {
+        "answer": "yes",
+        "evidence": "“Open in Benelux” and the two other titles each state the action and market in a few words."
+      },
+      "phases-activities-under": {
+        "answer": "yes",
+        "evidence": "Each set of numbered activities stays within the width of the chevron above it, with visible gutters between lists."
+      },
+      "phases-current-marked": {
+        "answer": "yes",
+        "evidence": "Benelux is the saturated blue “Now” phase, the completed phase is labeled “Done,” and the gray fill on Germany still carries a full-strength title."
+      },
+      "phases-durations": {
+        "answer": "yes",
+        "evidence": "The three timing lines sit immediately beneath the chevrons they date, including Q3 2027 beneath Benelux."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each arrow contains one phase title, and the aligned status line directly underneath refers to the same phase."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Germany column uses “Germany” in both its heading and board-decision item."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All phase names and status lines are upright and run left to right on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The labels are short enough to fit on one line, including the full “Pilot in the Nordics” title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Each phase title is inside an arrow, and the slide has no horizontal data bars with external labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The rendered phase labels use sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels spell out the markets and use standard quarter notation for dates."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "All phase titles measure at least 5.90:1 on their fills, and the gray timing and status labels measure 5.96:1 on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The three columns consistently use command phrases, such as “Sign the two staffing agencies” and “Price the first ten leases.”"
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Every column starts at 1 and ends at 3, making each set of steps readable in order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The lists contain staged activities, including the Nordic opening followed by monitoring and playbook writing."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The activities follow their market phase headings and the Done, Now or Later date line."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each numbered entry fits in one instruction, for example “Open the first 30 stores.”"
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The item endings are unpunctuated, including the lines ending in “monthly,” “leases” and “hubs.”"
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All activities use the same numeral-and-period markers."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black activity text and numbers measure 17.63:1 on the white background."
+      }
+    },
+    "technical": {
+      "phases-one-direction": {
+        "answer": "yes",
+        "evidence": "The three arrows point right from Q1–Q2 2027 through Q3 2027 to Q4 2027–Q2 2028."
+      },
+      "phases-count": {
+        "answer": "yes",
+        "evidence": "One chevron each for the Nordics, Benelux and Germany gives three phases."
+      },
+      "phases-short-names": {
+        "answer": "yes",
+        "evidence": "Each title is a compact verb phrase, including the two-word “Enter Germany.”"
+      },
+      "phases-activities-under": {
+        "answer": "yes",
+        "evidence": "The Nordic playbook line and Germany board line are the widest entries in their groups and both fit under their own arrows."
+      },
+      "phases-current-marked": {
+        "answer": "yes",
+        "evidence": "Deep blue and white type distinguish the central “Now” phase, “Done” labels the first, and the pale later phase keeps a dark title."
+      },
+      "phases-durations": {
+        "answer": "yes",
+        "evidence": "The phase name and its quarter or quarter range are stacked together before the activities in each column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Enter Germany” appears inside the third chevron and the “Later” date directly below it heads the corresponding activities."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Germany” is spelled the same way in the phase title and the board-decision line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The titles inside the arrows and the date lines underneath are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Every category label fits on one line and retains the full market name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The phase labels are centred within arrows, with no side labels for horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The headings use sans-serif type across all three chevrons."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The phase labels use full place names, and the dates use conventional quarter notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The titles measure at least 7.46:1 on their blue or pale fills, and the timing and status text measures 7.22:1 on the slide background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every row begins with an action verb, such as “Write,” “Price” or “Hire,” followed by what to act on."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Each phase's three activities are labeled 1, 2 and 3 in reading order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The numbered lists show progression, including signing staffing agencies and pricing leases before the Benelux opening."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The chevron name and its status and quarter line introduce each set of steps."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each entry states one action, including the line about taking the Germany decision to the board."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All activity lines end on their final word or amount, such as “board,” “hubs” or “$14M.”"
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists use the same typographic numbering format in all three columns."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark activity text and numerals measure 15.91:1 against the pale slide background."
+      }
+    }
+  }
+}

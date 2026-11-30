@@ -1,6 +1,6 @@
 {
   "block": "picture-and-text",
-  "definition": "sha256:eb20cb92ada72d7a6475899a22d901e31926fff7e163f2886d9a75ad2430a7ac",
+  "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
   "checklist": "sha256:1bc1cfda11f732e46817384a7d1c5c41e91614f9afa591e24828f3a7c4792834",
   "judge": {
     "vendor": "anthropic",
@@ -11,517 +11,517 @@
     "clinical": {
       "picture-text-relevant": {
         "answer": "yes",
-        "evidence": "The photo shows a laden container ship with a red tug on open water, which is what the three bullets describe."
+        "evidence": "The photo shows a loaded container ship with a red tug alongside on open water, exactly what the headline Koper had no queue and the bullets describe."
       },
       "picture-text-few-points": {
         "answer": "yes",
-        "evidence": "Three bullets sit left of the photo, each one short sentence."
+        "evidence": "Three bullets sit beside the photo and each is one short sentence."
       },
       "picture-text-points-about-picture": {
         "answer": "yes",
-        "evidence": "The tug, the containers under the bridge and the otherwise empty water are all things the photo shows."
+        "evidence": "The single tug, the deck stacked up to the bridge and the empty water behind the ship are all visible in the photo."
       },
       "picture-text-aligned": {
         "answer": "yes",
-        "evidence": "The top of 'Koper had no queue' sits just under y=280, level with the photo's top edge."
+        "evidence": "The headline cap-line starts at about y=288, level with the photo's top edge at y=280."
       },
       "picture-text-sharp": {
         "answer": "yes",
-        "evidence": "Masts, container blocks and water ripples are crisp, with no blockiness or upscaling blur."
+        "evidence": "The photo is drawn at about 792 by 594 and the containers, tug and wave texture look crisp with no upscaling blur."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "There is no statistical chart; the slide still carries the bold sans title 'Koper had no queue'."
+        "evidence": "A bold headline, Koper had no queue, sits clearly above the bullets as the slide title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart, only a photo and bullets, so the rule cannot apply."
+        "evidence": "The headline states the finding the picture supports: one ship arrives and nothing queues behind it."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the heading is four words anyway."
+        "evidence": "The headline is four words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the heading opens with the subject, 'Koper'."
+        "evidence": "The place, Koper, and the claim come first in a four-word title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No statistical chart and no subtitle appear on this white slide."
+        "evidence": "No subtitle is used, so there is no statistical context line to check."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The exhibit is a ship photo, not a C4 diagram."
+        "evidence": "This is a photo-and-points slide, not a C4 diagram, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No IBCS or financial exhibit is present."
+        "evidence": "No IBCS financial exhibit is shown, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black slate heading on white is far above 4.5:1."
+        "evidence": "Near-black headline (about #212B32) on white measures roughly 14.4:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All three bullets are complete present-tense statements that open with their subject."
+        "evidence": "All three points are complete present-tense statements about the ship (One ship comes in..., Its deck is stacked..., No other ship waits...)."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The three observations have no sequence or rank, so no numbering is needed."
+        "evidence": "The points have no sequence or rank, so unnumbered bullets are right."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The unordered observations are marked with small round bullets."
+        "evidence": "The points are marked with round bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The heading 'Koper had no queue' introduces the list directly above it."
+        "evidence": "The headline Koper had no queue introduces the bullets."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each bullet is a single sentence on one line."
+        "evidence": "Each bullet is exactly one short sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullets end in 'tug.', 'bridge.' and 'it.', with no trailing comma, semicolon or conjunction."
+        "evidence": "Bullets end in a full stop only, with no trailing semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Not icon-led; the three plain dots are identical."
+        "evidence": "All three bullets share the same dot marker."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The mid-dark blue-grey bullet text reads clearly on white, comfortably above 4.5:1."
+        "evidence": "Bullet text (about #212B32) on white is roughly 14.4:1."
       }
     },
     "consulting": {
       "picture-text-relevant": {
         "answer": "yes",
-        "evidence": "A container ship and its tug on a calm sea illustrate the arrival the bullets talk about."
+        "evidence": "The picture is a container ship with a tug beside it, directly illustrating the points about one ship and one tug."
       },
       "picture-text-few-points": {
         "answer": "yes",
-        "evidence": "Only three single-sentence points stand beside the picture."
+        "evidence": "Only three points are listed, each a single short sentence."
       },
       "picture-text-points-about-picture": {
         "answer": "yes",
-        "evidence": "Each line reads off the image: one tug, boxes stacked below the superstructure, no second ship behind."
+        "evidence": "Every point is visible in the image: the tug, the towering container stack and the clear water behind the ship."
       },
       "picture-text-aligned": {
         "answer": "yes",
-        "evidence": "The serif heading's capitals begin right by the photo's top edge at about y=280."
+        "evidence": "The serif headline starts around y=287, essentially level with the picture top at y=280."
       },
       "picture-text-sharp": {
         "answer": "yes",
-        "evidence": "The tug's red superstructure and the container colours show clean edges at the drawn size."
+        "evidence": "The photo is crisp at its drawn 792 by 594 size; fine container detail and water ripples are clean."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No chart to title; a serif heading 'Koper had no queue' is clearly shown."
+        "evidence": "The serif headline Koper had no queue clearly titles the slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "There is no chart finding to state on this photo slide, so not applicable."
+        "evidence": "The headline states the observation shown: a lone ship with no queue behind it."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The rule targets ONS charts; this heading is short at four words."
+        "evidence": "Four words, well under 15."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not ONS-style; the port name leads the heading."
+        "evidence": "Koper and the key point lead the very short headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no subtitle and no statistical measure to describe."
+        "evidence": "There is no subtitle on the slide."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No architecture diagram is on the slide."
+        "evidence": "The slide is a photo with bullets, not a C4 diagram, so the rule is not triggered."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No reporting unit or money figure is involved; it is a photo slide."
+        "evidence": "No financial IBCS exhibit appears, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy serif on white gives strong contrast."
+        "evidence": "Dark navy headline (about #051C2C) on white is roughly 17.4:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "'One ship comes…', 'Its deck is…' and 'No other ship waits…' share a subject-then-verb sentence form."
+        "evidence": "Each bullet is a full subject-plus-verb sentence about the ship, so they read in the same form."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Nothing in the points implies steps or ranking."
+        "evidence": "Nothing in the points is sequential or ranked, so bullets without numbers are right."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round bullets, not numbers, mark the three points."
+        "evidence": "Round bullets mark the unordered points."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The serif heading leads into the bullets."
+        "evidence": "The headline sits directly above the bullets as their lead-in."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "No bullet holds a second sentence."
+        "evidence": "Each point is one sentence of about six to eight words."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All three lines close with a full stop."
+        "evidence": "Only a closing full stop ends each bullet; no semicolons, commas or conjunctions trail."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The markers are one repeated dot, not icons that change."
+        "evidence": "The bullet dots are identical across the three items."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The medium-dark grey body text on white is large and legible, above 4.5:1."
+        "evidence": "Dark navy bullet text (about #051C2C) on white is roughly 17.4:1."
       }
     },
     "editorial": {
       "picture-text-relevant": {
         "answer": "yes",
-        "evidence": "The picture is of the ship, tug and sea that the text is about, not ornament."
+        "evidence": "A container ship with a tug on calm water illustrates the bullets about one ship, one tug and no queue, so it is not decoration."
       },
       "picture-text-few-points": {
         "answer": "yes",
-        "evidence": "I count three bullets, each a brief sentence."
+        "evidence": "Three bullets, each one short sentence, stand beside the photo."
       },
       "picture-text-points-about-picture": {
         "answer": "yes",
-        "evidence": "The points cover the tug, the stacked deck and the empty water behind, all visible in the photo."
+        "evidence": "Tug, stacked deck and empty sea behind the vessel all appear in the photo."
       },
       "picture-text-aligned": {
         "answer": "yes",
-        "evidence": "Heading and photo start on the same upper line near y=280 on the cream slide."
+        "evidence": "The serif headline starts near y=287, level with the photo's top edge at y=280."
       },
       "picture-text-sharp": {
         "answer": "yes",
-        "evidence": "Fine rigging and hull lines stay defined; I see no pixel stretching."
+        "evidence": "The photograph looks sharp at its drawn 792 by 594 size with no visible stretching or softness from upscaling."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; the heading 'Koper had no queue' tops the column."
+        "evidence": "The slide carries a clear serif headline, Koper had no queue."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No plotted exhibit exists for a headline finding, so the rule does not apply."
+        "evidence": "The headline states the finding the photo shows, that no other ship is waiting."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Four-word heading, and no ONS-style chart here."
+        "evidence": "The headline has four words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The key name 'Koper' comes first; no ONS chart in any case."
+        "evidence": "The key facts, Koper and no queue, are all within a four-word title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slide has no subtitle or statistics."
+        "evidence": "No subtitle is present."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "A photograph rather than a C4 diagram, so not applicable."
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No financial table or chart appears."
+        "evidence": "No IBCS financial exhibit is shown, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black serif on cream is strongly contrasted."
+        "evidence": "Warm near-black headline (about #231F1C) on cream #FBF8F3 is roughly 15.4:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The three items are each full declarative sentences in the present tense."
+        "evidence": "All three bullets are complete declarative sentences about the ship."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Order among the points does not matter, so numbers are not required."
+        "evidence": "The points have no order or rank, so plain bullets are correct."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Solid dot bullets are used for the three entries."
+        "evidence": "The bullets are round dots, not numbers."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The list follows directly under the heading that frames it."
+        "evidence": "The headline introduces the list."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each of the three lines is exactly one sentence."
+        "evidence": "Each bullet is one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Every bullet ends in a period and none in 'and' or a semicolon."
+        "evidence": "Each bullet ends only with a full stop; no semicolon, comma or conjunction trails."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "No icons; identical dots throughout."
+        "evidence": "The three bullet dots are the same."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The warm brown-grey text is dark enough against cream to clear 4.5:1."
+        "evidence": "Bullet text (about #231F1C) on cream is roughly 15.4:1."
       }
     },
     "midnight": {
       "picture-text-relevant": {
         "answer": "yes",
-        "evidence": "The bright harbour-approach photo shows the very ship and tug named in the points."
+        "evidence": "The picture shows the container ship and its tug on open water that the headline and bullets are about."
       },
       "picture-text-few-points": {
         "answer": "yes",
-        "evidence": "Three one-line sentences accompany the image on the navy slide."
+        "evidence": "Three one-sentence bullets sit beside the photo."
       },
       "picture-text-points-about-picture": {
         "answer": "yes",
-        "evidence": "Tug, container stacks and absence of a following ship can each be checked against the photo."
+        "evidence": "The tug, the loaded deck and the empty sea behind the ship are all in the photo, and no point strays from it."
       },
       "picture-text-aligned": {
         "answer": "yes",
-        "evidence": "The white heading begins level with the photo's top edge, which stands out sharply on navy."
+        "evidence": "The bold headline begins near y=288, level with the photo top at y=280."
       },
       "picture-text-sharp": {
         "answer": "yes",
-        "evidence": "The photo's edges and ship detail are crisp, with no visible enlargement softness."
+        "evidence": "The photo renders crisply at about 792 by 594 against the dark slide with no visible pixelation."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No chart on the slide; the white title is plainly identifiable."
+        "evidence": "A bold white headline, Koper had no queue, titles the slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Rule concerns charts with findings, and this slide has none."
+        "evidence": "The headline states the finding visible in the photo: a lone ship and no queue."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The title is four words and not attached to an ONS chart."
+        "evidence": "Four words only."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "'Koper' opens the title; the ONS rule does not otherwise apply."
+        "evidence": "The title opens with Koper and states the key point in four words."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle is used and no data is charted."
+        "evidence": "There is no subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Nothing on the slide is a C4 diagram."
+        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no IBCS exhibit, only photo and text."
+        "evidence": "No financial IBCS exhibit is on the slide, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White bold title on deep navy is near maximum contrast."
+        "evidence": "Near-white headline (about #F4F6FA) on navy #0E1626 is roughly 16.7:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each bullet is built as subject plus present-tense verb in a full sentence."
+        "evidence": "The three bullets are complete present-tense sentences about the ship."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "These are simultaneous observations, not a sequence."
+        "evidence": "The points are not sequential or ranked, so bullets are right."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "White round bullets mark the unordered points."
+        "evidence": "Round bullets mark the points."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "'Koper had no queue' heads the list."
+        "evidence": "The headline sits above the list and introduces it."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "One sentence per bullet, none wrapping into a second."
+        "evidence": "Every bullet is one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The three bullets all finish on a full stop."
+        "evidence": "Only closing full stops end the bullets; none ends in a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The same white dot repeats; no icon set is used."
+        "evidence": "All bullets use the same dot marker."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The light slate-blue text on navy is clearly readable, well above 4.5:1."
+        "evidence": "Near-white bullet text on navy is roughly 16.7:1."
       }
     },
     "neutral": {
       "picture-text-relevant": {
         "answer": "yes",
-        "evidence": "The image depicts a container vessel and tug, directly tied to the text about the ship."
+        "evidence": "The container ship with a tug is the very scene the headline and three points narrate, so it is content, not decoration."
       },
       "picture-text-few-points": {
         "answer": "yes",
-        "evidence": "Three bullets, all under ten words and one sentence each."
+        "evidence": "Three bullets, each a single short sentence."
       },
       "picture-text-points-about-picture": {
         "answer": "yes",
-        "evidence": "No point strays from the scene: ship with tug, loaded deck, nothing queued behind."
+        "evidence": "One ship, a single tug, a high-stacked deck and nothing queued behind are all observable in the photo."
       },
       "picture-text-aligned": {
         "answer": "yes",
-        "evidence": "The black sans heading's top matches the photo's top edge around y=280."
+        "evidence": "The headline starts around y=288, level with the picture's top at y=280."
       },
       "picture-text-sharp": {
         "answer": "yes",
-        "evidence": "Container edges and the horizon line are clean at 792 pixels wide on the slide."
+        "evidence": "At its drawn 792 by 594 size the photo is clean and sharp, with no blur from enlargement."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Without any chart the rule is moot, and a bold title is present regardless."
+        "evidence": "A bold headline, Koper had no queue, is clearly set as the slide title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Photo-and-bullets layout has no chart finding to headline."
+        "evidence": "The headline gives the finding the image shows, namely that no ship is queuing."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Short heading of four words; no ONS chart."
+        "evidence": "The title is four words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The heading starts with the place it is about."
+        "evidence": "Koper and the key point come first in a very short title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Neither a statistical graphic nor a subtitle is on the slide."
+        "evidence": "No subtitle is used."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No system diagram is shown, so scope labelling cannot apply."
+        "evidence": "The slide is a photo with bullets, not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No financial exhibit or units appear."
+        "evidence": "There is no IBCS financial exhibit here, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold heading on white is highly legible."
+        "evidence": "Near-black headline (about #16191D) on white is roughly 17.6:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The items are matching simple sentences describing the scene in present tense."
+        "evidence": "All three bullets are full sentences built as subject plus verb about the ship."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "No priority or chronology links the three lines."
+        "evidence": "No sequence or ranking is implied, so no numbering is needed."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Black dot bullets are used."
+        "evidence": "The points use round bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "A bold heading sits immediately above as the lead-in."
+        "evidence": "The headline works as the lead-in to the bullets."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each bullet stops after its first sentence."
+        "evidence": "Each bullet is one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Periods end all items; no dangling punctuation."
+        "evidence": "Bullets end with a full stop and nothing else; no trailing semicolons, commas or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Uniform dots, so no meaningless icon changes."
+        "evidence": "The same dot marker is used for every bullet."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The medium grey text on white is dark enough to pass 4.5:1 and reads easily."
+        "evidence": "Bullet text (about #16191D) on white is roughly 17.6:1."
       }
     },
     "technical": {
       "picture-text-relevant": {
         "answer": "yes",
-        "evidence": "The photograph of the ship being met by a tug supplies the evidence for the points."
+        "evidence": "The photo of a container ship with a tug matches the headline Koper had no queue and each bullet, so it carries meaning."
       },
       "picture-text-few-points": {
         "answer": "yes",
-        "evidence": "The left column has three points, each a single short sentence."
+        "evidence": "Only three bullets are shown, each one short sentence."
       },
       "picture-text-points-about-picture": {
         "answer": "yes",
-        "evidence": "All three refer to the pictured ship, its tug, its deck load or the water behind it."
+        "evidence": "Each point can be checked in the photo: the tug, the stacked deck and the empty horizon behind the ship."
       },
       "picture-text-aligned": {
         "answer": "yes",
-        "evidence": "The heading starts at the same height as the photo's top, not floating above or below it."
+        "evidence": "The headline starts near y=285, essentially level with the photo top at y=280."
       },
       "picture-text-sharp": {
         "answer": "yes",
-        "evidence": "The bridge windows, containers and ripples hold their detail without jagged scaling."
+        "evidence": "The photo is sharp at its drawn 792 by 594 size; water texture and container detail are clean."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart; the dark title is identifiable at upper left."
+        "evidence": "The bold headline Koper had no queue is clearly the slide title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No chart is drawn, so there is no visible finding to match."
+        "evidence": "The headline states the picture's finding that nothing waits behind the single ship."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "At four words it is short, and the ONS rule has no chart to govern."
+        "evidence": "It is four words long."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The title leads with 'Koper'; not an ONS chart."
+        "evidence": "The place and the point lead a four-word title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle appears on the pale blue-white slide."
+        "evidence": "No subtitle appears."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The visual is a photo, not a C4 view."
+        "evidence": "This is not a C4 diagram, so the rule is not triggered."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No financial reporting content is present."
+        "evidence": "No IBCS financial exhibit is present."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on a very pale background contrasts strongly."
+        "evidence": "Dark navy headline (about #151E32) on #F8FAFF is roughly 15.9:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The bullets are three like-formed statements, each with a subject and present-tense verb."
+        "evidence": "The three bullets are all complete declarative sentences about the ship."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The entries could be read in any order, so numbering is unnecessary."
+        "evidence": "The points are neither sequential nor ranked, so bullets suit them."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Small dot bullets precede each entry."
+        "evidence": "Small round bullets mark the points."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The list is introduced by the title above it."
+        "evidence": "The headline above the bullets introduces them."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every entry is one sentence on one line."
+        "evidence": "Each bullet is a single sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each entry ends with a period only."
+        "evidence": "Only a closing full stop ends each bullet; no semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The same tiny dot is used three times; there are no icons."
+        "evidence": "The bullet dots are identical."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate bullet text on the pale background is well above 4.5:1."
+        "evidence": "Bullet text (about #151E32) on the pale slide is roughly 15.9:1."
       }
     }
   }
