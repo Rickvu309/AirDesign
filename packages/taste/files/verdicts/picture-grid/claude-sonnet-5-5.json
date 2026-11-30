@@ -1,0 +1,552 @@
+{
+  "block": "picture-grid",
+  "definition": "sha256:daca0dd304c9543faeac2f1231be20919135df7fb435304898cb8867173b95c0",
+  "checklist": "sha256:abba369b40caf1cb97815faea375c9ac2d653353dea318ef2e0ceb6c96950a4d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "picture-grid-equal-tiles": {
+        "answer": "yes",
+        "evidence": "Four tiles in one row, each about 408 px wide, all running from y≈347 to y≈650."
+      },
+      "picture-grid-one-treatment": {
+        "answer": "yes",
+        "evidence": "All four are square-cornered landscape crops with no border, shadow or tint on any one of them."
+      },
+      "picture-grid-each-example": {
+        "answer": "yes",
+        "evidence": "Red quay cranes, a yellow straddle carrier, a blue reach stacker and a yellow Terberg tractor are each a port machine."
+      },
+      "picture-grid-order": {
+        "answer": "yes",
+        "evidence": "The row starts at the ship with the quay crane and runs through straddle carrier and reach stacker to the road-side yard tractor."
+      },
+      "picture-grid-captions-parallel": {
+        "answer": "yes",
+        "evidence": "Each tile has a singular noun-phrase machine name, left-aligned directly below it at y≈680."
+      },
+      "picture-grid-name-people": {
+        "answer": "yes",
+        "evidence": "Does not apply: the tiles are of machines and no person is presented as a subject."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each caption shares its photo's left edge and sits just under it, so the pairing is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions name the four 'machines' the header mentions and use no competing term for anything in the header."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All four captions are set level, with no rotated text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Does not apply to a photo grid; the longest caption, 'Ship-to-shore crane', is shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Does not apply: the slide has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the captions are in a sans serif face anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Captions spell out every word and introduce no abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal captions on a white background are far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart here; the slide still carries a clear bold title above the tiles."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a data chart; the headline states that four machines move a box from ship to gate, matching the four tiles."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart, and the headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens on 'Four machines', the subject of the exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Does not apply: there is no subtitle and no statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Does not apply: this is a photo grid, not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Does not apply: no IBCS or financial exhibit is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large bold charcoal title on white is very high contrast."
+      }
+    },
+    "consulting": {
+      "picture-grid-equal-tiles": {
+        "answer": "yes",
+        "evidence": "The four photos match in width (≈408 px) and share a top at y≈354 and a bottom at y≈650."
+      },
+      "picture-grid-one-treatment": {
+        "answer": "yes",
+        "evidence": "One flat rectangular crop is used throughout, with no tile framed or recoloured differently."
+      },
+      "picture-grid-each-example": {
+        "answer": "yes",
+        "evidence": "Every photo shows one of the handling machines: quay crane, straddle carrier, reach stacker, terminal tractor."
+      },
+      "picture-grid-order": {
+        "answer": "yes",
+        "evidence": "Left to right goes from the crane beside the ship to the tractor on a road-marked yard, following 'ship to gate'."
+      },
+      "picture-grid-captions-parallel": {
+        "answer": "yes",
+        "evidence": "Four short machine-name captions, all in semibold navy below the left edge of their tiles."
+      },
+      "picture-grid-name-people": {
+        "answer": "yes",
+        "evidence": "No tile shows people as its subject, so there is nobody to name."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gutters separate the columns and each name sits under only one photo."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The plain machine names are consistent with the header's 'machines' wording and nothing is renamed."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every caption reads horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories exist and no caption is truncated or wrapped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on the slide, so bar label alignment cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not UK government material; the lettering is sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No shortened forms appear in the four captions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy captions on white read at well over 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy title is plainly set above the row, though no statistical chart is present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led data chart; the title is a full statement that the grid illustrates."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words, within 15, and the ONS rule does not really apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Four machines move a box' leads the sentence before the route detail."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle appears and no statistics are plotted."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram on the slide, so no type or scope is required."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Nothing financial is reported, so unit and period do not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline stands sharply against white."
+      }
+    },
+    "editorial": {
+      "picture-grid-equal-tiles": {
+        "answer": "yes",
+        "evidence": "Each tile spans about 408 px across and y≈350 to y≈650 down, with even gaps."
+      },
+      "picture-grid-one-treatment": {
+        "answer": "yes",
+        "evidence": "All four are untreated rectangles laid on the cream ground in the same way."
+      },
+      "picture-grid-each-example": {
+        "answer": "yes",
+        "evidence": "The photos each carry a named machine; the fourth also has a white road truck behind, but the yellow tractor is clearly the subject."
+      },
+      "picture-grid-order": {
+        "answer": "yes",
+        "evidence": "The ship-side crane is first and the yard tractor last, consistent with the header's ship-to-gate direction."
+      },
+      "picture-grid-captions-parallel": {
+        "answer": "yes",
+        "evidence": "All tiles have a machine-name caption below, same weight and left alignment, each a singular noun phrase."
+      },
+      "picture-grid-name-people": {
+        "answer": "yes",
+        "evidence": "People are not what these tiles show, so naming is not needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Proximity and shared left edges tie each caption to its own picture."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions are ordinary equipment names and agree with 'machines' in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Caption baselines are all level."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Not a chart; even the longest name fits on one line unabridged."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The captions use a sans serif, and this is not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All caption words are written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black captions on the warm off-white ground are strongly legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The headline over the photos identifies the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart data; the headline gives the point that four machines carry a box from ship to gate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title counts 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Number and subject, 'Four machines', come first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle, and no measure or period to describe."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a software architecture diagram, so the C4 rule is moot."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No reporting unit or money measure is involved."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-black title on cream clears 3:1 by a wide margin."
+      }
+    },
+    "midnight": {
+      "picture-grid-equal-tiles": {
+        "answer": "yes",
+        "evidence": "On the dark ground the four tile edges line up at y≈349 and y≈650 and widths are equal."
+      },
+      "picture-grid-one-treatment": {
+        "answer": "yes",
+        "evidence": "No tile is darkened, outlined or rounded; all four are shown as plain rectangles."
+      },
+      "picture-grid-each-example": {
+        "answer": "yes",
+        "evidence": "Cranes over a ship, a carrier holding a container, a stacker lifting one and a yard tractor all illustrate the machines."
+      },
+      "picture-grid-order": {
+        "answer": "yes",
+        "evidence": "Captions run crane, straddle carrier, reach stacker, yard tractor, from quayside outward with nothing visibly out of sequence."
+      },
+      "picture-grid-captions-parallel": {
+        "answer": "yes",
+        "evidence": "Four white noun-phrase captions sit in the same position under the four photos."
+      },
+      "picture-grid-name-people": {
+        "answer": "yes",
+        "evidence": "No portraits or featured people, so the rule cannot apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each white label is directly beneath a single tile."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are the plain names of the machines the title refers to."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No label is angled or vertical."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category axis; every caption is complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide contains photos only, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif captions, on a slide that is not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing is abbreviated to make a caption fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White captions on very dark navy give very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title is visible above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; the white headline still states a complete takeaway."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is 9 words on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It begins with the four machines, the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used on this non-statistical slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; there are no figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White large type on the dark navy background is clearly above threshold."
+      }
+    },
+    "neutral": {
+      "picture-grid-equal-tiles": {
+        "answer": "yes",
+        "evidence": "All four photos start at y≈347, end at y≈650 and are the same width."
+      },
+      "picture-grid-one-treatment": {
+        "answer": "yes",
+        "evidence": "Identical rectangular framing on white, with no special styling for any picture."
+      },
+      "picture-grid-each-example": {
+        "answer": "yes",
+        "evidence": "None is a filler: each photo depicts the container machine its caption names."
+      },
+      "picture-grid-order": {
+        "answer": "yes",
+        "evidence": "Reading starts with the ship-to-shore crane and ends with the yard tractor, in line with the header's route."
+      },
+      "picture-grid-captions-parallel": {
+        "answer": "yes",
+        "evidence": "Every photo has a matching-style name below it, all singular noun phrases in sentence case."
+      },
+      "picture-grid-name-people": {
+        "answer": "yes",
+        "evidence": "Not applicable since the pictures are of equipment."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Captions start at the left edge of the photo above, so the reference is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No synonym clash between headline and captions; both speak plainly of the equipment."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text under all tiles is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories, and no name is cut short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bar chart is present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Captions are sans serif; the UK government condition does not arise."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels contain full words only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Almost-black caption text on white is well past 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit is headed by a bold one-line title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No general-audience data chart; the title nonetheless asserts what the four pictures show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "At 9 words it is under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The sentence leads with who does the moving, 'Four machines'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Nothing statistical and no subtitle to check."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "C4 title conventions do not apply to photographs."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No financial exhibit, so no unit or scenario is expected."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on white is unmistakably legible."
+      }
+    },
+    "technical": {
+      "picture-grid-equal-tiles": {
+        "answer": "yes",
+        "evidence": "Four equal columns of ≈408 px, each from y≈345 to y≈651."
+      },
+      "picture-grid-one-treatment": {
+        "answer": "yes",
+        "evidence": "Every photo is a plain rectangle of the same crop on the pale blue-white ground."
+      },
+      "picture-grid-each-example": {
+        "answer": "yes",
+        "evidence": "Crane, straddle carrier, reach stacker and tractor are each visible in their own tile."
+      },
+      "picture-grid-order": {
+        "answer": "yes",
+        "evidence": "The sequence opens at the vessel and closes with the tractor beside a road truck, compatible with ship to gate."
+      },
+      "picture-grid-captions-parallel": {
+        "answer": "yes",
+        "evidence": "Four equipment names in the same dark semibold, placed under each tile's left edge."
+      },
+      "picture-grid-name-people": {
+        "answer": "yes",
+        "evidence": "No tile is about a person."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "One caption per column leaves no doubt which machine it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The captions use common terminal names and do not rename anything stated in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal beneath the photos."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart; 'Ship-to-shore crane' appears whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The face is a sans serif and the slide is not a government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation has been coined in any caption."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy captions on the very pale ground easily meet AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy title sits at the top of the block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a data chart; the title is a declarative sentence supported by the four photos."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Four machines move a box' puts the essential idea up front."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or dataset appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is not a C4 view despite the technical styling."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No reporting measure is on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large navy type on near-white has ample contrast."
+      }
+    }
+  }
+}
