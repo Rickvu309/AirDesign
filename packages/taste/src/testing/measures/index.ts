@@ -5,6 +5,7 @@ import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { bubble } from "./bubble.js"
+import { calloutBox } from "./callout-box.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { checklist } from "./checklist.js"
 import { column } from "./column.js"
@@ -16,6 +17,7 @@ import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { decisionTree } from "./decision-tree.js"
 import { decisionsNeeded } from "./decisions-needed.js"
+import { definition } from "./definition.js"
 import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
@@ -55,6 +57,7 @@ import { problemAndSolution } from "./problem-and-solution.js"
 import { priorityBuckets } from "./priority-buckets.js"
 import { processFlow } from "./process-flow.js"
 import { questionsAndAnswers } from "./questions-and-answers.js"
+import { question } from "./question.js"
 import { progressBars } from "./progress-bars.js"
 import { progressTracker } from "./progress-tracker.js"
 import { prosAndCons } from "./pros-and-cons.js"
@@ -100,6 +103,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   bar,
   "before-and-after": beforeAndAfter,
   bubble,
+  "callout-box": calloutBox,
   "cause-and-effect": causeAndEffect,
   checklist,
   column,
@@ -111,6 +115,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   cycle,
   "decision-tree": decisionTree,
   "decisions-needed": decisionsNeeded,
+  definition,
   "do-and-dont": doAndDont,
   "dot-plot": dotPlot,
   "driver-equation": driverEquation,
@@ -150,6 +155,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "problem-and-solution": problemAndSolution,
   "process-flow": processFlow,
   "questions-and-answers": questionsAndAnswers,
+  question,
   "progress-bars": progressBars,
   "progress-tracker": progressTracker,
   "pros-and-cons": prosAndCons,

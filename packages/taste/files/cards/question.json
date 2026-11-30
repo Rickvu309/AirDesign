@@ -1,0 +1,176 @@
+{
+  "name": "question",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Put one question in large type on its own, to open a section or make the audience think before the answer comes.",
+  "references": [
+    {
+      "title": "McKinsey at Swiss Fund Day 2024, Creating value with GenAI in asset management",
+      "url": "https://www.swissfundday.ch/wp-content/uploads/2024/09/Swiss-Fund-Day-2024-Creating-value-with-GenAI-in-Asset-Management-Henning-Soller-Maximilian-Fiedler.pdf",
+      "page": 20,
+      "what was measured": "Section opener: “Are you ready to embrace GenAI’s full potential?” in a large serif, left-aligned on a dark full-bleed picture. Page [960, 540] pt, k=2.0. Text x 88–923, y 170–909 px, 132 px type, 5 lines, 8 words. Measured q-type-size=132.0, q-words=8, q-lines=5, q-width-share=43.5."
+    },
+    {
+      "title": "Deloitte for the City of Red Deer, governance review council presentation (July 2024)",
+      "url": "https://reddeer.ca/media/reddeerca/whatx27s-happening/July-22-2024-Council-presentation.pdf",
+      "page": 6,
+      "what was measured": "“What problem are we trying to solve?” at 132.2 px, left-aligned, underlined by a short rule, with a smaller italic follow-up question (64.6 px) beneath and a picture at right. Page [960, 540] pt, k=2.0. Question x 115–1113 px, 2 lines, 7 words. Measured q-type-size=132.2, q-words=7, q-lines=2, q-width-share=52.0."
+    },
+    {
+      "title": "Accenture, 2023 Post & Parcel industry trends",
+      "url": "https://www.accenture.com/content/dam/accenture/final/accenture-com/document/Accenture-PostalResearch-2023-for-com.pdf",
+      "page": 9,
+      "what was measured": "“So what is happening?” centred in white bold on a purple gradient, nothing else on the slide. Page [960, 540] pt, k=2.0. Text x 362–1558 px, 108 px type, 1 line, 4 words. Measured q-type-size=108.0, q-words=4, q-lines=1, q-width-share=62.3."
+    },
+    {
+      "title": "McKinsey Global Institute, A future that works: AI, automation, employment and productivity (2017)",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/170622-slides-manyika.pdf",
+      "page": 12,
+      "what was measured": "“What about jobs?” centred in white over a greyed photograph. Page [941, 529] pt, k=2.041. Text x 609–1309 px, 89.9 px type, 1 line, 3 words. Measured q-type-size=89.9, q-words=3, q-lines=1, q-width-share=36.5."
+    },
+    {
+      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk (2026)",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "page": 15,
+      "what was measured": "Section opener: “How to scale Sovereign AI?” in a serif, left-aligned in a white column beside a dark picture. Page [960, 540] pt, k=2.0. Text x 86–561 px, 88.1 px type, 4 lines, 5 words. Measured q-type-size=88.1, q-words=5, q-lines=4, q-width-share=24.7."
+    }
+  ],
+  "rules": [
+    {
+      "id": "q-one",
+      "rule": "Is there exactly one question, with no chart, list or second question competing (at most one smaller follow-up line)?",
+      "source": {
+        "id": "FIELD-how-to-design-a-better-pitch-deck",
+        "section": "Simple: one idea per slide"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "q-mark",
+      "rule": "Is it worded as a question and does it end with a question mark?",
+      "source": {
+        "id": "REF-MCK-SOVEREIGN-AI-2026",
+        "section": "PDF p. 15, “How to scale Sovereign AI?”. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "q-dominant",
+      "rule": "Is the question the largest text on the slide, with empty space around it?",
+      "source": {
+        "id": "FIELD-the-glance-test",
+        "section": "Contrast and whitespace mark the most important information"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "q-glance",
+      "rule": "Can the question be read in a glance, about ten words or fewer?",
+      "source": {
+        "id": "FIELD-the-glance-test",
+        "section": "The glance test: meaning clear in three seconds or less"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "q-open",
+      "rule": "Is it an open question (what, how, why, which) rather than one answered yes or no?",
+      "source": {
+        "id": "REF-MCK-SOVEREIGN-AI-2026",
+        "section": "PDF p. 15. Observed in 4 of 5 references; McKinsey Swiss Fund Day p. 20 asks a yes-or-no question."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "q-plain",
+      "rule": "Is the question in the audience's own words, without jargon or acronyms they would not use?",
+      "source": {
+        "id": "GOV-LANG",
+        "section": "Think about your users' choice of words: use the language users are familiar with and use themselves"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "q-legible",
+      "rule": "Is the question set in large, heavy, simple type rather than thin light text?",
+      "source": {
+        "id": "FIELD-how-to-design-a-better-pitch-deck",
+        "section": "Legible: large, bold, simple type with strong contrast"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "q-follow-up-below",
+      "rule": "If a follow-up line is shown, is it directly beneath the question and clearly smaller?",
+      "source": {
+        "id": "REF-DELOITTE-RED-DEER-2024",
+        "section": "PDF p. 6, 64.6 px italic follow-up under a 132.2 px question (ratio 0.49). Observed in the one reference that has a follow-up."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 664 px, the statement block's minimum at the same display size. A believable question, “What would it take to double exports by 2030?”, fits in 4 lines from 611 px in Inter Bold 88 px; real fonts ran 16–48 px wider than that estimate on the statement block. A smaller box is refused with the minimum named; never shrink the type."
+    },
+    {
+      "case": "A short question of three words",
+      "expected": "Keep the display size; let the empty space carry it (MGI p. 12)."
+    },
+    {
+      "case": "A long question over twelve words",
+      "expected": "Cut it to the question itself and move context to a follow-up line beneath, smaller; never shrink the type."
+    },
+    {
+      "case": "Two questions",
+      "expected": "Refuse: keep the one that frames the section; several questions with answers belong in the questions and answers block."
+    },
+    {
+      "case": "A question beside a picture",
+      "expected": "Give the text its own column and keep the picture from running behind the words (McKinsey Sovereign AI p. 15)."
+    },
+    {
+      "case": "A section divider in a numbered deck",
+      "expected": "Use the section number as a small lead above the question, matching the agenda numbering."
+    }
+  ],
+  "measures": [
+    {
+      "id": "q-type-size",
+      "what": "Question font size",
+      "how": "Read the question text layer font size on a 1920 × 1080 canvas.",
+      "min": 80.0,
+      "max": 133.0,
+      "unit": "px",
+      "basis": "Observed min–max from 5 measured PDF pages in 5 published decks. Each reference gives the page and sampled geometry. Lowered from 88 to 80: the technical style sets its display size at 80, and a question set off the deck's type scale is reported as a problem."
+    },
+    {
+      "id": "q-words",
+      "what": "Length of the question",
+      "how": "Count the words in the question text layer, follow-up excluded.",
+      "min": 3,
+      "max": 8,
+      "unit": "words",
+      "basis": "Observed min–max from 5 measured PDF pages in 5 published decks. Each reference gives the page and sampled geometry."
+    },
+    {
+      "id": "q-lines",
+      "what": "Lines the question wraps to",
+      "how": "Count the laid-out lines of the question text layer.",
+      "min": 1,
+      "max": 5,
+      "unit": "lines",
+      "basis": "Observed min–max from 5 measured PDF pages in 5 published decks. Each reference gives the page and sampled geometry."
+    },
+    {
+      "id": "q-width-share",
+      "what": "Question text frame width relative to the slide",
+      "how": "Divide the question's laid-out text width by the slide width. Multiply by 100.",
+      "min": 24.0,
+      "max": 63.0,
+      "unit": "%",
+      "basis": "Observed min–max from 5 measured PDF pages in 5 published decks. Each reference gives the page and sampled geometry."
+    }
+  ]
+}

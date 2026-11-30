@@ -4,6 +4,7 @@ import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { bubble } from "./bubble.js"
+import { calloutBox } from "./callout-box.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { checklist } from "./checklist.js"
 import { column } from "./column.js"
@@ -15,6 +16,7 @@ import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { decisionTree } from "./decision-tree.js"
 import { decisionsNeeded } from "./decisions-needed.js"
+import { definition } from "./definition.js"
 import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
@@ -57,6 +59,7 @@ import { progressBars } from "./progress-bars.js"
 import { progressTracker } from "./progress-tracker.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
+import { question } from "./question.js"
 import { questionsAndAnswers } from "./questions-and-answers.js"
 import { rankedList } from "./ranked-list.js"
 import { recommendation } from "./recommendation.js"
@@ -94,6 +97,7 @@ export const definitions = [
   bar,
   beforeAndAfter,
   bubble,
+  calloutBox,
   causeAndEffect,
   checklist,
   column,
@@ -105,6 +109,7 @@ export const definitions = [
   cycle,
   decisionsNeeded,
   decisionTree,
+  definition,
   doAndDont,
   dotPlot,
   driverEquation,
@@ -147,6 +152,7 @@ export const definitions = [
   progressTracker,
   prosAndCons,
   pyramid,
+  question,
   questionsAndAnswers,
   rankedList,
   recommendation,
