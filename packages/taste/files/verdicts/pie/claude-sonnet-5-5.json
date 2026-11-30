@@ -1,0 +1,600 @@
+{
+  "block": "pie",
+  "definition": "sha256:03b6b644148c9f8a630d4fdf4192157c53d1154834cac46e5e5b85ac719f197b",
+  "checklist": "sha256:e1fe8bb5b22a314506da01c43176ebaa4c9b89a61668a61d4eb85b691ad650d3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Cloud 54, Licences 21, Services 15 and Support 10 add to 100% of $240M revenue."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "The donut has four slices: one blue and three grey."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "The blue Cloud slice at 54% is more than twice the next, Licences at 21%."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Blue Cloud starts at 12 o'clock, then clockwise 21%, 15% and 10% back to the top."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Each of the four names sits beside its slice on a leader line; there is no key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "54%, 21%, 15% and 10% are each printed with the slice name."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "The centre reads $240M revenue and the subtitle says group revenue, 2026, %."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "Only one donut appears on the slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every leader line ends on one slice, including the angled line to the small Support slice."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cloud and revenue are worded the same in the headline, labels and centre."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All slice labels and centre text run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are single short words, so nothing needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars here; the three left labels also share a right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a humanist sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Names are spelled out; only the usual M for million and % appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black slice labels on white are far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title, Cloud is now over half of revenue, sits above the donut."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's over half matches the 54% Cloud slice."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Cloud, the subject of the finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives share of group revenue by product line, group coverage and 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group, revenue share in % and 2026 are all readable in the header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate-blue subtitle both read clearly on white, above 4.5:1."
+      }
+    },
+    "consulting": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Four product-line shares, 54+21+15+10, make exactly 100%."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices are drawn, one bright blue and three greys."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "The bright blue 54% slice covers over half the ring and clearly leads."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "From the top clockwise the slices shrink: Cloud, Licences, Services, Support."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Names are tied to slices by short grey leader lines with no colour key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Each label carries its bold percentage."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Centre shows $240M revenue; subtitle adds product line, 2026 and %."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "A single donut is the only exhibit."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The four leaders land on four different slices without crossing."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label Cloud and the centre word revenue repeat the headline's terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No label is rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Licences and Services are the longest names and fit in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart is a donut, so bar label alignment does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All label type is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No category is abbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels and centre text on white are very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Large bold navy title is at the top left of the block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Cloud passed half, which the 54% slice shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words in the title, under fifteen."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cloud, the key item, is the first word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle names measure, group coverage and year 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so this cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header identifies group revenue by product line in % for 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey subtitle on white is still above 4.5:1 and the title is near black."
+      }
+    },
+    "editorial": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "The rust and three grey slices total 100% of the revenue named in the centre."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "There are four slices, within the limit of five."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Rust Cloud at 54% dwarfs the 21, 15 and 10% parts."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Rust slice begins at 12 o'clock and sizes fall clockwise."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Brown leader lines connect each name to its slice; no legend."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "All four labels print a percentage in bold."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "$240M revenue in the hole states the total."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "One donut on a cream slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Support, Services, Licences and Cloud leaders each touch their own arc."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording for Cloud and revenue is consistent across header and chart."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text on both sides of the donut is level."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category name occurs."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a clean grotesque sans."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Product lines are written out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black warm text on cream is well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title appears above the subtitle and chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Over half in the title is borne out by 54%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title has seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It leads with Cloud."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle states group revenue share, product line breakdown and 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a statistical donut, not C4."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit group, measure revenue %, period 2026 are present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey subtitle on cream stays above 4.5:1; title is near black."
+      }
+    },
+    "midnight": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Shares of 54, 21, 15 and 10% complete one revenue total."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices: light blue plus three dark greys."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "The light blue half-plus slice stands out in size and colour."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Blue starts at the top and the greys follow clockwise in descending size."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Pale leader lines join each name to its slice with no key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Each of the four names has its percentage beside it."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "White $240M revenue fills the donut centre."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "Just one donut is drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leaders reach the arcs and separators keep the dark grey slices distinct enough to follow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cloud in the label matches Cloud in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short category words need no truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Donut chart; the bar rule has nothing to test."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No coined abbreviations in any label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on deep navy are very legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold headline sits over the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline gives the visible finding that Cloud exceeds half."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cloud is first in the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle reads share of group revenue by product line, 2026, %."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not applicable to a donut chart."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group revenue, percent unit and 2026 are identified."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue subtitle on navy is comfortably above 4.5:1."
+      }
+    },
+    "neutral": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "The four percentages sum to 100 with no missing category."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "One blue and three grey slices, four in all."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Cloud takes 54%, clearly the biggest."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Clockwise from the top: 54, 21, 15, 10."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Names stand next to the ring on leader lines, without a legend."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Percentages are printed for all slices."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "The centre states $240M revenue."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "Only a single breakdown is shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each grey leader points at one slice, even Support's longer diagonal one."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same plain words as the header."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Nothing is set at an angle."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are brief and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bar labels exist in this image."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Inter-like sans serif is used."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only M and % are used as symbols; no new short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Black bold title heads the block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The ring shows Cloud over half, as the title says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title counts seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The subject Cloud comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Measure, group scope and 2026 are in the grey subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No architecture diagram, so the rule is moot."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group revenue share by product line, %, 2026 is stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Grey subtitle on white is above 4.5:1."
+      }
+    },
+    "technical": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Cloud, Licences, Services and Support shares total 100%."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices in dark blue and greys."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Dark blue Cloud slice at 54% dominates."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Dark blue opens at 12 o'clock and the rest shrink clockwise."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Slate leader lines attach each name to its slice."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "54, 21, 15 and 10% all appear in the labels."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Hole text $240M revenue plus subtitle define the whole."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "There is one donut only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leader endpoints sit mid-arc on four separate slices."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cloud and revenue are used identically in title and chart."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels read left to right, unrotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No name is long or cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Rule is for bars; this is a donut."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Grotesque sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No category abbreviation was invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy text on off-white is high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title is above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "54% Cloud supports the over half claim."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title starts on Cloud."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names revenue share, group, product line and 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not C4, so answered as inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting group, revenue in % and year 2026 can all be read."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Slate subtitle on off-white clears 4.5:1."
+      }
+    }
+  }
+}

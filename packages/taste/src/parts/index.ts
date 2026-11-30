@@ -21,6 +21,7 @@ import { keycap } from "./keycap.js"
 import { keyValue } from "./key-value.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
+import { leaderLine } from "./leader-line.js"
 import { legend } from "./legend.js"
 import { line } from "./line.js"
 import { listItem } from "./list-item.js"
@@ -39,6 +40,7 @@ import { referenceLine } from "./reference-line.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
 import { segment } from "./segment.js"
+import { slice } from "./slice.js"
 import { statusMark } from "./status-mark.js"
 import { stepLine } from "./step-line.js"
 import { tag } from "./tag.js"
@@ -77,6 +79,7 @@ export const parts: readonly Part[] = [
   keyValue,
   kicker,
   label,
+  leaderLine,
   legend,
   line,
   listItem,
@@ -95,6 +98,7 @@ export const parts: readonly Part[] = [
   row,
   rule,
   segment,
+  slice,
   statusMark,
   stepLine,
   tag,

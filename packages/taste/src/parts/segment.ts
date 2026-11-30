@@ -12,6 +12,7 @@ export const segment = definePart({
     emphasis,
     shade: choice(shades, "darkest"),
     on: choice(["zero", "segment"], "zero"),
+    orientation: choice(["vertical", "horizontal"], "vertical"),
   },
   variants: emphases,
   settings: {
@@ -25,19 +26,24 @@ export const segment = definePart({
     },
     gap: { weight: "{part.segment.gap}", color: "background" },
   },
-  build: ({ name, emphasis, shade, on }, { lit, rest, shades, gap }) => ({
+  build: ({ name, emphasis, shade, on, orientation }, { lit, rest, shades, gap }) => ({
     type: "shape",
     name,
     props: {
       geometry: { kind: "rect" },
-      sizing: { w: "fill", h: "fixed" },
+      sizing: orientation === "vertical" ? { w: "fill", h: "fixed" } : { w: "fixed", h: "fill" },
       radius: 0,
       fills: [{ kind: "solid", color: { var: emphasis === "emphasised" ? lit : rest } }],
       ...(emphasis === "emphasised" ? {} : { opacity: shades[shade] }),
       ...(on === "segment"
         ? {
             strokes: [{ kind: "solid", color: { var: gap.color } }],
-            stroke: { weight: gap.weight, align: "inside", dash: "solid", sides: { b: gap.weight } },
+            stroke: {
+              weight: gap.weight,
+              align: "inside",
+              dash: "solid",
+              sides: orientation === "vertical" ? { b: gap.weight } : { l: gap.weight },
+            },
           }
         : {}),
     },
