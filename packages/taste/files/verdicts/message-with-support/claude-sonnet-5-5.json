@@ -1,6 +1,6 @@
 {
   "block": "message-with-support",
-  "definition": "sha256:24fd776801c124363cd539861844fbea493bce4cf9ced156c06eba85d3472c0a",
+  "definition": "sha256:07d1f13c22c388e4801d8b47d5e989141a760b1cfbf08865b05ed5b633c7c216",
   "checklist": "sha256:af7262c6c5c0071b833b0b03f587eb9a728201e385d77e5a861405d7889bb35a",
   "judge": {
     "vendor": "anthropic",
@@ -11,541 +11,541 @@
     "clinical": {
       "message-support-claim": {
         "answer": "yes",
-        "evidence": "One sentence 'Benelux is the right market for our next 40 stores' states a conclusion; demand, costs and supply cards are reasons that would prove it."
+        "evidence": "One sentence 'Benelux is the right market for our next 40 stores' backed by the three cards."
       },
       "message-support-relevant": {
         "answer": "yes",
-        "evidence": "Antwerp spend +18%, rents and wages within 5%, Hamburg depot one-day reach each back the Benelux claim; no stray third idea in the cards."
+        "evidence": "Demand, costs and supply cards each back the market claim; nothing extraneous."
       },
       "message-support-equal": {
         "answer": "yes",
-        "evidence": "Three pale blue-grey cards share the same width (x 120-659, 691-1229, 1261-1800) and height, each with a bold heading then a two-line body."
+        "evidence": "Three cards share the same width and height, each with a heading and two-line body."
       },
       "message-support-ordered": {
         "answer": "yes",
-        "evidence": "Strong demand, then Similar costs, then Ready supply reads as a logical market case from left to right."
+        "evidence": "Demand, then costs, then supply reads in a logical order left to right."
       },
       "message-support-icons-all": {
         "answer": "yes",
-        "evidence": "No icons appear on any card, so nothing is uneven; each card reads fully from heading and text."
+        "evidence": "No icons are used, so nothing is missing."
       },
       "message-support-message-first": {
         "answer": "yes",
-        "evidence": "The headline sits above the card row at about 36px, clearly larger than the roughly 26px bold card headings."
+        "evidence": "Message sits above the cards in larger type than the card headings."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart on this slide, so the rule cannot apply; the slide does carry a clear headline."
+        "evidence": "The message line at top serves as the title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart is shown; the headline itself states a conclusion, so nothing breaks."
+        "evidence": "The title states the conclusion that the cards support."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline is 10 words anyway."
+        "evidence": "The title is 10 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline opens with the key word 'Benelux' anyway."
+        "evidence": "Title opens with Benelux, the key subject."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No chart and no subtitle appears, so the rule cannot apply."
+        "evidence": "No subtitle is used, so the rule does not apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No C4 diagram on the slide, so the rule cannot apply."
+        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No IBCS exhibit on the slide, so the rule cannot apply."
+        "evidence": "Not an IBCS exhibit; n/a."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline on white and dark heading on pale grey card are very high contrast; slate body text on the pale card is well above 4.5:1."
+        "evidence": "Dark title on white; slate card body on pale gray-blue is above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No chart labels; each card heading (Strong demand, Similar costs, Ready supply) sits directly above the text it names."
+        "evidence": "Card headings 'Strong demand', 'Similar costs', 'Ready supply' name what each supports."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings use plain words and the body text talks about the same things (spend, rents and wages, depot)."
+        "evidence": "Headings use the same plain terms as the card text (demand/spend, costs/rents, supply/depot)."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All headings and text run horizontally; nothing is rotated."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Headings are two words each; no long category name needs shortening."
+        "evidence": "Headings are short two-word labels."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars on the slide, so the rule cannot apply."
+        "evidence": "No bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the headings and text are in a sans serif anyway."
+        "evidence": "Not UK government; the text is sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations are used in the card headings or text."
+        "evidence": "No abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold headings and mid-slate body text on the light grey-blue cards read easily; ratio is clearly above 4.5:1 and the text is large."
+        "evidence": "Slate body text on light gray-blue card and dark headings read well above 4.5:1."
       }
     },
     "consulting": {
       "message-support-claim": {
         "answer": "yes",
-        "evidence": "The serif headline is one sentence that concludes Benelux is the right market, and the three cards give reasons that prove it."
+        "evidence": "Serif message 'Benelux is the right market for our next 40 stores' is one sentence the cards support."
       },
       "message-support-relevant": {
         "answer": "yes",
-        "evidence": "Demand, cost parity with the Nordics and Hamburg depot reach each support the market choice; nothing off topic in the cards."
+        "evidence": "Each card gives a reason for the market claim, with no off-topic card."
       },
       "message-support-equal": {
         "answer": "yes",
-        "evidence": "Three light-grey cards have identical width and height, each with bold heading plus two-line body in the same order."
+        "evidence": "Three equal gray cards with matching heading and two-line body."
       },
       "message-support-ordered": {
         "answer": "yes",
-        "evidence": "Demand, costs, supply is a sensible logical sequence reading left to right."
+        "evidence": "Demand, costs, supply is a sensible logical order."
       },
       "message-support-icons-all": {
         "answer": "yes",
-        "evidence": "No icons are present on any card; each reads fully without one."
+        "evidence": "No icons used."
       },
       "message-support-message-first": {
         "answer": "yes",
-        "evidence": "The larger serif headline is above the cards and visibly bigger than the bold sans card headings."
+        "evidence": "Message is above the cards and larger than the card headings."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart here, so the rule cannot apply; the headline is plainly identifiable."
+        "evidence": "The serif message line is an identifiable title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart on the slide; the headline states the conclusion directly."
+        "evidence": "States the conclusion the exhibit supports."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline is only 10 words regardless."
+        "evidence": "10 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline starts with 'Benelux', the key subject."
+        "evidence": "Starts with the key subject Benelux."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No statistical chart and no subtitle, so the rule cannot apply."
+        "evidence": "No subtitle, so n/a."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No C4 diagram on this slide, so the rule cannot apply."
+        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No IBCS exhibit on this slide, so the rule cannot apply."
+        "evidence": "Not an IBCS exhibit; n/a."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy serif headline on white is very high contrast; grey body text on light grey cards is about 5:1 and set large."
+        "evidence": "Navy title on white; gray body on light gray card is about 5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No chart labels; each bold card heading sits directly above the sentence it labels."
+        "evidence": "Card headings make clear what each card is about."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words such as demand, costs and supply match the body sentences."
+        "evidence": "Heading terms match the body text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text on the slide is horizontal."
+        "evidence": "Text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Headings are short two-word phrases; none is long."
+        "evidence": "Headings are short."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars on the slide, so the rule cannot apply."
+        "evidence": "No bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the card headings are in a sans serif anyway, only the headline is serif."
+        "evidence": "Not UK government; card labels are sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations invented or used in headings or body text."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold headings on light grey cards and mid-grey body text on the same grey pass 4.5:1 comfortably."
+        "evidence": "Mid-gray body text on pale gray card still passes 4.5:1 by eye; headings are near-black."
       }
     },
     "editorial": {
       "message-support-claim": {
         "answer": "yes",
-        "evidence": "A single serif sentence says Benelux is the right market for 40 stores; the three cards give the evidence behind it."
+        "evidence": "One-sentence serif message that the three cards back up."
       },
       "message-support-relevant": {
         "answer": "yes",
-        "evidence": "Antwerp pilot spend, Nordic cost parity and one-day Hamburg supply each back the claim; no unrelated card text."
+        "evidence": "Demand, costs and supply cards are all relevant to choosing the market."
       },
       "message-support-equal": {
         "answer": "yes",
-        "evidence": "The three beige cards are the same width and height (about 539 by 206 px) and each holds a bold heading above a two-line body."
+        "evidence": "Cards are the same size with the same parts in the same order."
       },
       "message-support-ordered": {
         "answer": "yes",
-        "evidence": "Demand, costs, supply reads as a logical left-to-right case."
+        "evidence": "Reads demand, costs, supply in logical order."
       },
       "message-support-icons-all": {
         "answer": "yes",
-        "evidence": "There are no icons on any card; each card is fully readable by words alone."
+        "evidence": "No icons are used."
       },
       "message-support-message-first": {
         "answer": "yes",
-        "evidence": "The serif headline sits above the card row and is larger than the bold card headings."
+        "evidence": "Message is placed above and is larger than card headings."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart on the slide, so the rule cannot apply; the headline is clear."
+        "evidence": "Serif title line at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart; the headline already states a conclusion."
+        "evidence": "Title states the conclusion."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline is 10 words in any case."
+        "evidence": "10 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline leads with 'Benelux'."
+        "evidence": "Opens with Benelux."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No chart and no subtitle, so the rule cannot apply."
+        "evidence": "No subtitle; n/a."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No C4 diagram appears, so the rule cannot apply."
+        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No IBCS exhibit appears, so the rule cannot apply."
+        "evidence": "Not an IBCS exhibit; n/a."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black serif on cream is very high contrast; warm-grey body text on beige cards is near 4.7:1 and set at a large size, so it passes."
+        "evidence": "Dark title on cream; brown-gray card text on beige is around 5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No chart labels; each bold sans heading sits directly over its own sentence."
+        "evidence": "Card headings state what each card shows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings use plain terms that the body text repeats in substance (spend, rents and wages, depot)."
+        "evidence": "Heading terms consistent with body text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every heading and sentence runs horizontally."
+        "evidence": "Horizontal text."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Headings are two words; nothing long needs shortening."
+        "evidence": "Headings are two words."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule cannot apply."
+        "evidence": "No bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; card headings are set in a sans serif regardless."
+        "evidence": "Not UK government; card text is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations appear in headings or text."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold headings on beige are strong; warm-grey body text on beige is large and about 4.7:1, so it passes."
+        "evidence": "Brown-gray body on beige card is legible, near 5:1; headings are near-black."
       }
     },
     "midnight": {
       "message-support-claim": {
         "answer": "yes",
-        "evidence": "The white headline is one sentence concluding Benelux is the right market; the cards supply the proof."
+        "evidence": "White one-sentence message 'Benelux is the right market for our next 40 stores' supported by three cards."
       },
       "message-support-relevant": {
         "answer": "yes",
-        "evidence": "Each of the three cards (pilot spend, cost parity, depot reach) argues for Benelux; nothing extraneous."
+        "evidence": "All three cards back the message."
       },
       "message-support-equal": {
         "answer": "yes",
-        "evidence": "Three rounded dark-navy cards have identical width and height, each with a bold white heading over two lines of body."
+        "evidence": "Three identically sized rounded cards with the same parts."
       },
       "message-support-ordered": {
         "answer": "yes",
-        "evidence": "Demand, costs, supply is a logical order left to right."
+        "evidence": "Logical order demand, costs, supply."
       },
       "message-support-icons-all": {
         "answer": "yes",
-        "evidence": "No icons are used; each card works on its words."
+        "evidence": "No icons are used."
       },
       "message-support-message-first": {
         "answer": "yes",
-        "evidence": "The headline sits above the cards and its type is visibly larger than the card headings."
+        "evidence": "Message above the cards and larger than the headings."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart present, so the rule cannot apply; the headline is clearly visible."
+        "evidence": "White title text at the top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart; the headline already states a conclusion."
+        "evidence": "Title states the conclusion."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline is only 10 words."
+        "evidence": "10 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline starts with 'Benelux'."
+        "evidence": "Begins with Benelux."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No chart or subtitle, so the rule cannot apply."
+        "evidence": "No subtitle; n/a."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No IBCS exhibit is shown, so the rule cannot apply."
+        "evidence": "Not an IBCS exhibit; n/a."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline on near-black navy is very high contrast; light blue-grey body text on slightly lighter navy cards is about 5.5:1 and large."
+        "evidence": "White title on navy; blue-gray body text on slightly lighter navy card is above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No chart labels; each white card heading sits above the sentence it names."
+        "evidence": "Card headings are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain headings (Strong demand, Similar costs, Ready supply) match what the body sentences say."
+        "evidence": "Headings and body use the same terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "Horizontal text."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Headings are short; no long category name appears."
+        "evidence": "Short headings."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule cannot apply."
+        "evidence": "No bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; all text here is sans serif anyway."
+        "evidence": "Not UK government; sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations used anywhere on the slide."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White bold headings on dark navy are strong; muted blue-grey body on navy reads clearly and is above 4.5:1."
+        "evidence": "Light gray-blue body on dark navy card clearly passes 4.5:1."
       }
     },
     "neutral": {
       "message-support-claim": {
         "answer": "yes",
-        "evidence": "One sentence headline states the conclusion about Benelux; the three cards give reasons that prove it."
+        "evidence": "Single-sentence message supported by three cards."
       },
       "message-support-relevant": {
         "answer": "yes",
-        "evidence": "Demand, cost similarity and depot reach all back the Benelux claim; no unrelated content in the cards."
+        "evidence": "Each card is a reason for the Benelux claim."
       },
       "message-support-equal": {
         "answer": "yes",
-        "evidence": "Three light grey rounded cards have the same width and height, each with bold heading then a two-line body."
+        "evidence": "Three equal rounded cards, same structure."
       },
       "message-support-ordered": {
         "answer": "yes",
-        "evidence": "Demand, then costs, then supply reads logically from left to right."
+        "evidence": "Demand, costs, supply in logical order."
       },
       "message-support-icons-all": {
         "answer": "yes",
-        "evidence": "No icons are used; cards read completely without them."
+        "evidence": "No icons used."
       },
       "message-support-message-first": {
         "answer": "yes",
-        "evidence": "The near-black headline is above the cards and noticeably larger than the card headings."
+        "evidence": "Message is above and larger than card headings."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart on this slide, so the rule cannot apply; the headline is clear."
+        "evidence": "Bold title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart; the headline states a conclusion on its own."
+        "evidence": "Title states the conclusion."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline is 10 words anyway."
+        "evidence": "10 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline opens with 'Benelux'."
+        "evidence": "Starts with Benelux."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No chart and no subtitle, so the rule cannot apply."
+        "evidence": "No subtitle; n/a."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No C4 diagram is present, so the rule cannot apply."
+        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No IBCS exhibit is present, so the rule cannot apply."
+        "evidence": "Not an IBCS exhibit; n/a."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline on white is very high contrast; mid-grey body text on pale lavender-grey cards is about 5:1 and set large."
+        "evidence": "Near-black title on white; gray body on light gray card is around 5:1 or better."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No chart labels; each bold heading sits directly above the text it describes."
+        "evidence": "Card headings state what each card covers."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms in headings match the wording of the body sentences."
+        "evidence": "Consistent plain terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "Text horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Headings are two words; no long names."
+        "evidence": "Short headings."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule cannot apply."
+        "evidence": "No bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the whole slide is in a sans serif anyway."
+        "evidence": "Not UK government; sans serif regardless."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations appear on the slide."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold headings and mid-grey body on the pale grey cards stay above 4.5:1."
+        "evidence": "Gray body on pale card and black headings pass."
       }
     },
     "technical": {
       "message-support-claim": {
         "answer": "yes",
-        "evidence": "The headline is one sentence concluding Benelux is the right market for the next 40 stores; the cards give the proof."
+        "evidence": "One-sentence message backed by the three supports."
       },
       "message-support-relevant": {
         "answer": "yes",
-        "evidence": "Pilot spend, cost parity and one-day depot reach each support the claim; no off-topic text in the cards."
+        "evidence": "All three cards support the claim and nothing else is shown."
       },
       "message-support-equal": {
         "answer": "yes",
-        "evidence": "Three pale blue-grey cards share the same width and height (y about 369-546), each with a bold heading above a two-line body."
+        "evidence": "Same width and height, each with heading and two-line body."
       },
       "message-support-ordered": {
         "answer": "yes",
-        "evidence": "Strong demand, Similar costs, Ready supply follows a logical order left to right."
+        "evidence": "Demand, costs, supply is logical."
       },
       "message-support-icons-all": {
         "answer": "yes",
-        "evidence": "No icons on any card; each reads on its words alone."
+        "evidence": "No icons used."
       },
       "message-support-message-first": {
         "answer": "yes",
-        "evidence": "The headline sits above the cards at about 36px, larger than the roughly 24px card headings."
+        "evidence": "Message above the cards and larger than the headings."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart on this slide, so the rule cannot apply; the headline is clearly there."
+        "evidence": "Bold navy title at top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart; the headline already states a conclusion."
+        "evidence": "Title states the conclusion."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline is 10 words anyway."
+        "evidence": "10 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline leads with 'Benelux'."
+        "evidence": "Opens with Benelux."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No chart and no subtitle, so the rule cannot apply."
+        "evidence": "No subtitle; n/a."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+        "evidence": "Not a C4 diagram; n/a."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No IBCS exhibit is shown, so the rule cannot apply."
+        "evidence": "Not an IBCS exhibit; n/a."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline on near-white is very high contrast; slate body text on pale blue-grey cards is about 7:1."
+        "evidence": "Dark navy title on near-white; slate body on pale blue-gray card is above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No chart labels; each bold card heading sits right above the sentence it names."
+        "evidence": "Card headings clearly name each support."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings use plain words that the body text echoes (spend, rents and wages, depot)."
+        "evidence": "Headings and body text use consistent plain terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "Horizontal text."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Headings are short two-word phrases."
+        "evidence": "Short headings."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule cannot apply."
+        "evidence": "No bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the slide is all sans serif anyway."
+        "evidence": "Not UK government; text is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations are used in headings or text."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold headings and slate body text on pale cards are well above 4.5:1."
+        "evidence": "Slate body on pale card and dark headings pass."
       }
     }
   }

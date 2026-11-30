@@ -1,6 +1,6 @@
 {
   "block": "cause-and-effect",
-  "definition": "sha256:c0d90cb23a498498e8b02667ce7dbf88d678478b0921702a17d48fd7e9c69822",
+  "definition": "sha256:68656bbb1a0b18182039abdfaf110cc2377aa6cba71d5479b7f9bee936050653",
   "checklist": "sha256:eb748ba26fd6bc156373faf67976147019a820a62695b6fab6cdfb6c64ca1136",
   "judge": {
     "vendor": "anthropic",
@@ -11,421 +11,421 @@
     "clinical": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One box on the right reads 'Late deliveries rose from 4% to 11% in Q3 2026' (what and when), and the single arrowhead ends only at it."
+        "evidence": "One effect box on the right, 'Late deliveries rose from 4% to 11% in Q3 2026', is the only place the arrow ends."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "The effect is a larger solid blue box with a heavier blue border, while the five causes are plain pale grey cards with no border."
+        "evidence": "The effect is a larger blue filled box with a heavy blue border, unlike the pale grey cause panels."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "The effect gives 4% to 11% and Q3 2026, so it is a measured change with a date."
+        "evidence": "It states 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "Connectors leave the right edge of each cause card, join one vertical trunk and end in one arrowhead pointing right into the effect; nothing runs back."
+        "evidence": "All cause connectors run right into one spine and a single arrowhead points right to the effect; nothing runs back."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "The top card (driver turnover) and bottom card (storms) use muted slate text while the three middle cards use near-black text, so the main reading stays clear; the dimming is by text colour only, box weight is the same."
+        "evidence": "The top and bottom causes (Driver turnover, Storms) are set in a paler grey than the three middle causes."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Every cause has a sourced second line: HR records, Contract register, Order logs, Scanner logs, Highways agency, each with a figure or date."
+        "evidence": "Each cause has a source line: HR records, Contract register, Order logs, Scanner logs, Highways agency."
       },
       "cause-presumed-marked": {
         "answer": "yes",
-        "evidence": "No cause is assumed: all five cite a source and there are no dashed outlines or question marks, so nothing needs marking."
+        "evidence": "No cause is assumed; all five cite evidence, so no dashed outlines are needed."
       },
       "cause-grouped-above-five": {
         "answer": "yes",
-        "evidence": "There are exactly five causes, so the more-than-five grouping rule does not apply."
+        "evidence": "There are exactly five causes, not more than five, so a flat list is fine."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Each card states a happening (turnover rose, carriers left, orders outgrew depots, scanners failing, storms closed roads), none is a fix, and the effect is a rise in late deliveries, not an absence."
+        "evidence": "Every node names an event such as 'Storms closed roads', and the effect is a real condition, not an absence."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Not an architecture diagram; every card in it does carry a visible bold name anyway."
+        "evidence": "Every box carries a visible name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram, so not applicable."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram, so not applicable."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components are shown, so the rule does not apply."
+        "evidence": "No C4 containers or components here."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; the only shape difference (effect box versus cards) needs no key."
+        "evidence": "No C4 shape meaning in play; not applicable."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "Not a BPMN diagram and no gateways or diamonds are present."
+        "evidence": "Not a BPMN diagram, no gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; all five cause cards share one fill and the effect has its own blue."
+        "evidence": "No C4 colour meaning; not applicable."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on pale grey and dark navy on light blue are strong; the dimmed slate text on the top and bottom cards is still dark enough, by eye about 5:1 or better."
+        "evidence": "Dark text on pale grey and on light blue is well above 4.5:1; the muted cause titles still look clearly above it."
       }
     },
     "consulting": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One box on the right reads 'Late deliveries rose from 4% to 11% in Q3 2026', and the single arrowhead from the trunk ends only there."
+        "evidence": "A single blue effect box 'Late deliveries rose from 4% to 11% in Q3 2026' is the one arrow target."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "The effect is a filled periwinkle-blue box with a bright blue border; the causes are plain grey cards with no border."
+        "evidence": "The effect has a saturated blue fill and a thick blue border, apart from the grey cause panels."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "The effect text carries 4% to 11% and Q3 2026."
+        "evidence": "It gives 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "Grey connectors run from the right of each cause card to a shared trunk and then one arrowhead points right into the effect; no arrow runs back."
+        "evidence": "Connectors gather rightward into one spine with one arrowhead into the effect; no back arrows."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "The top (driver turnover) and bottom (storms) cards are set in lighter grey text, the three middle cards in black, so the main line reads on its own; only text colour differs, not box weight."
+        "evidence": "The first and last causes are drawn in lighter grey text than the three middle ones."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Each cause names its source with a figure: HR records, Contract register, Order logs, Scanner logs, Highways agency."
+        "evidence": "Each cause names its source such as Contract register or Scanner logs."
       },
       "cause-presumed-marked": {
         "answer": "yes",
-        "evidence": "All five causes are evidenced, so none needs a dashed outline or question mark and none is drawn."
+        "evidence": "No unevidenced cause appears, so none needs a dashed outline."
       },
       "cause-grouped-above-five": {
         "answer": "yes",
-        "evidence": "Five causes only, so the grouping rule does not apply."
+        "evidence": "Five causes only, so no grouping is required."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "All five nodes are conditions or events that happened, not fixes, and the effect is a rise in a rate, not a lack of something."
+        "evidence": "Causes are events like 'Orders outgrew the depots' and the effect is a measured rise."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Not an architecture diagram; each card has a visible bold name regardless."
+        "evidence": "All nodes have visible text names."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components appear, so the rule does not apply."
+        "evidence": "No C4 container or component."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so no shape meaning needs a key."
+        "evidence": "No C4 meaning carried by shape."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "Not a BPMN diagram and there are no gateways."
+        "evidence": "Not a BPMN diagram."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; causes share one grey fill consistently and the effect has the only blue."
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black on light grey and dark navy on periwinkle are strong; the dimmed mid-grey text on the top and bottom cards looks about 4.5:1 by eye (judged visually, not measured), readable but the weakest text on the slide."
+        "evidence": "Black-navy text on light blue effect box, and mid grey (about #666) on light grey for the dimmed causes, both look at or above 4.5:1."
       }
     },
     "editorial": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "A single terracotta box on the right states 'Late deliveries rose from 4% to 11% in Q3 2026', and the one arrowhead ends only at it."
+        "evidence": "One terracotta effect box 'Late deliveries rose from 4% to 11% in Q3 2026' where the single arrow lands."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "The effect is a salmon-filled box with a rust-coloured border, clearly different from the flat beige cause cards."
+        "evidence": "The effect has a darker terracotta fill and heavy rust border unlike the flat beige causes."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "The effect gives 4% to 11% and Q3 2026."
+        "evidence": "It states 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "Brown connectors run rightwards from each cause card into a trunk and one arrowhead points into the effect; none runs backwards."
+        "evidence": "Connectors run from the causes rightward to one arrow into the effect; none point back."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "The top card (driver turnover) and bottom card (storms) are in lighter taupe text while the three middle cards are near-black, so the main argument holds without them; box weight is unchanged."
+        "evidence": "The top and bottom causes use a muted brown-grey, the three middle ones full dark text."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Every cause has a source line: HR records, Contract register, Order logs, Scanner logs, Highways agency."
+        "evidence": "Every cause has a named source line such as HR records and Highways agency."
       },
       "cause-presumed-marked": {
         "answer": "yes",
-        "evidence": "No cause is merely assumed, as all cite a source; no dashed outlines or question marks are needed."
+        "evidence": "No assumed cause; all five are sourced."
       },
       "cause-grouped-above-five": {
         "answer": "yes",
-        "evidence": "Exactly five causes, so the grouping rule does not apply."
+        "evidence": "Five causes, at the limit, so flat is allowed."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Each node names a happening, not a remedy, and the effect is a measured rise in late deliveries, not an absence."
+        "evidence": "Nodes name happenings, and the effect is a measured rise, not a lack."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Not an architecture diagram; all nodes have a visible bold heading anyway."
+        "evidence": "Each node has a visible name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components appear, so the rule does not apply."
+        "evidence": "No C4 container or component."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so no shape meaning needs a key."
+        "evidence": "No C4 shape meaning."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "Not a BPMN diagram and there are no gateways."
+        "evidence": "Not BPMN, no gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; all cause cards share one beige fill and only the effect is terracotta."
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on beige and on the salmon effect box is strong; the dimmed taupe text on the top and bottom cards looks about 4.5:1 by eye (judged visually, not measured), the faintest text here."
+        "evidence": "Dark text on beige and on terracotta is high contrast; the muted brown-grey causes on beige look to sit just above 4.5:1 by eye, not measured."
       }
     },
     "midnight": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One blue box on the right reads 'Late deliveries rose from 4% to 11% in Q3 2026', and the single arrowhead ends only at it."
+        "evidence": "One blue effect box 'Late deliveries rose from 4% to 11% in Q3 2026' is the only arrow target."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "The effect is a brighter blue filled box with a light blue border against dark slate, borderless cause cards."
+        "evidence": "The effect is a brighter blue fill with a thick light-blue border against the dark navy cause panels."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "The effect text has 4% to 11% and Q3 2026."
+        "evidence": "It gives 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "Light grey connectors run from the right of each cause to a trunk and one arrowhead points right into the effect; nothing runs back."
+        "evidence": "All connectors lead right into a spine and one arrowhead into the effect; none back."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "The top (driver turnover) and bottom (storms) cards are in dim grey text while the middle three are bright white, so the main line stands out; only text brightness differs."
+        "evidence": "Top and bottom causes are dimmed grey-blue while the three middle ones are bright white."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Each cause carries a named source: HR records, Contract register, Order logs, Scanner logs, Highways agency."
+        "evidence": "Every cause shows a source line: HR records, Contract register, Order logs, Scanner logs, Highways agency."
       },
       "cause-presumed-marked": {
         "answer": "yes",
-        "evidence": "All causes are evidenced, so no dashed outline or question mark is needed and none appears."
+        "evidence": "No unevidenced cause, so no dashed boxes needed."
       },
       "cause-grouped-above-five": {
         "answer": "yes",
-        "evidence": "Only five causes, so the grouping rule does not apply."
+        "evidence": "Five causes only."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "All five are real conditions or events, not fixes, and the effect is a rise in late deliveries rather than a lack."
+        "evidence": "Causes are events and the effect a real rise in late deliveries."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Not an architecture diagram; each card still has a visible bold name."
+        "evidence": "Each box has a visible name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components appear, so the rule does not apply."
+        "evidence": "No C4 container or component."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so no shape meaning needs a key."
+        "evidence": "No C4 shape meaning."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "Not a BPMN diagram and there are no gateways."
+        "evidence": "Not BPMN."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; causes all use the same dark slate fill and the effect alone is blue."
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White on dark slate and white on mid blue are strong; the dimmed grey text on the top and bottom cards is still clearly legible on the dark card, by eye about 5:1."
+        "evidence": "White on navy and on the blue effect box is high; the dimmed grey-blue causes on dark navy still look near 5:1 by eye."
       }
     },
     "neutral": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "One box on the right states 'Late deliveries rose from 4% to 11% in Q3 2026', and the lone arrowhead ends only at it."
+        "evidence": "A single effect box 'Late deliveries rose from 4% to 11% in Q3 2026' receives the arrow."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "The effect is a lavender-blue filled box with a heavier blue border; the causes are borderless pale grey cards."
+        "evidence": "The effect has a periwinkle fill and heavy blue border, distinct from the light grey causes."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "The effect states 4% to 11% and Q3 2026."
+        "evidence": "It states 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "Dark grey connectors run left to right from each cause through one trunk to a single arrowhead at the effect; none points back."
+        "evidence": "Connectors run rightward into one spine and a single arrow into the effect."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "The top (driver turnover) and bottom (storms) cards use lighter grey text, the three middle cards near-black, so the main argument reads without them; box weight is the same."
+        "evidence": "First and last causes are set in lighter grey than the three middle ones."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Every cause has a source line: HR records, Contract register, Order logs, Scanner logs, Highways agency."
+        "evidence": "Each cause carries a source: HR records, Contract register, Order logs, Scanner logs, Highways agency."
       },
       "cause-presumed-marked": {
         "answer": "yes",
-        "evidence": "All causes cite evidence, so none is presumed and no dashed outline or question mark is needed."
+        "evidence": "No assumed cause appears."
       },
       "cause-grouped-above-five": {
         "answer": "yes",
-        "evidence": "There are five causes, so the grouping rule does not apply."
+        "evidence": "Only five causes."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Each node is a condition or event, not a fix, and the effect is a rise in late deliveries, not an absence."
+        "evidence": "Nodes name events and the effect is a measured rise."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Not an architecture diagram; each card has a visible bold name regardless."
+        "evidence": "All nodes are visibly named."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components appear, so the rule does not apply."
+        "evidence": "No C4 container or component."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so no shape meaning needs a key."
+        "evidence": "No C4 shape meaning."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "Not a BPMN diagram and there are no gateways."
+        "evidence": "Not BPMN."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; all cause cards share one light grey and only the effect is blue."
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on light grey and dark text on lavender-blue are strong; the dimmed grey text on the top and bottom cards looks about 4.5:1 or more by eye (judged visually, not measured)."
+        "evidence": "Near-black text on pale grey and on periwinkle is high; mid-grey dimmed causes on light grey look about 5:1."
       }
     },
     "technical": {
       "cause-one-effect": {
         "answer": "yes",
-        "evidence": "A single steel-blue box on the right reads 'Late deliveries rose from 4% to 11% in Q3 2026', and the one arrowhead ends only there."
+        "evidence": "One blue-grey effect box 'Late deliveries rose from 4% to 11% in Q3 2026' is the single arrow target."
       },
       "cause-effect-marked": {
         "answer": "yes",
-        "evidence": "The effect is a larger blue-filled box with a heavier navy border, unlike the pale borderless cause cards."
+        "evidence": "The effect is a darker blue fill with a heavy navy border, different from the pale causes."
       },
       "cause-effect-stated-with-data": {
         "answer": "yes",
-        "evidence": "The effect gives 4% to 11% and Q3 2026."
+        "evidence": "It names 4% to 11% and Q3 2026."
       },
       "cause-arrows-one-way": {
         "answer": "yes",
-        "evidence": "Navy connectors run from each cause card's right edge to a trunk and one arrowhead points right into the effect; nothing runs back."
+        "evidence": "Connectors travel right into one spine and a single arrowhead into the effect; none run back."
       },
       "cause-secondary-less-bold": {
         "answer": "yes",
-        "evidence": "The top (driver turnover) and bottom (storms) cards use lighter slate-blue text while the three middle cards are near-black navy, so the main line reads alone; box weight is unchanged."
+        "evidence": "Top and bottom causes are in a lighter slate than the three middle causes."
       },
       "cause-evidence": {
         "answer": "yes",
-        "evidence": "Each cause has a named source with a figure: HR records, Contract register, Order logs, Scanner logs, Highways agency."
+        "evidence": "Every cause has a named source line, from HR records to Highways agency."
       },
       "cause-presumed-marked": {
         "answer": "yes",
-        "evidence": "All five causes are evidenced, so no dashed outline or question mark is needed and none appears."
+        "evidence": "No unevidenced cause, so no dashed outline is needed."
       },
       "cause-grouped-above-five": {
         "answer": "yes",
-        "evidence": "Exactly five causes, so the grouping rule does not apply."
+        "evidence": "Five causes, not more than five."
       },
       "cause-not-a-missing-thing": {
         "answer": "yes",
-        "evidence": "Every node is something that happened, not a fix, and the effect is a measured rise in late deliveries, not an absence."
+        "evidence": "Causes are happenings and the effect a real rise, not an absence."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Not an architecture diagram; each card still has a visible bold name."
+        "evidence": "Each node shows a visible name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components appear, so the rule does not apply."
+        "evidence": "No C4 container or component."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so no shape meaning needs a key."
+        "evidence": "No C4 shape meaning."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "Not a BPMN diagram and there are no gateways."
+        "evidence": "Not BPMN."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; cause cards share one pale fill and only the effect is blue."
+        "evidence": "No C4 colour meaning."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on pale grey-blue and dark navy on steel blue are strong; the dimmed slate-blue text on the top and bottom cards is still dark, by eye about 6:1."
+        "evidence": "Dark navy on pale panels and on the blue-grey effect box is high; the slate dimmed causes look clearly above 4.5:1."
       }
     }
   }

@@ -1,0 +1,720 @@
+{
+  "block": "options-table",
+  "definition": "sha256:3d2cb0de1a122157018a71a874cfa6b206d4d00e13316bdc71520b46c26ce153",
+  "checklist": "sha256:2e9f6742a5dc96a4ec4deac79026e897cd37e2b9b12ba52c57c098a349c435e1",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "options-grid": {
+        "answer": "yes",
+        "evidence": "Each named option heads its own column, with the criteria at far left."
+      },
+      "options-shortlist": {
+        "answer": "yes",
+        "evidence": "Three option headers appear beside Criterion."
+      },
+      "options-common-basis": {
+        "answer": "yes",
+        "evidence": "Costs share a five-year basis in millions of dollars, and launch timings are all in months."
+      },
+      "options-distinct-rows": {
+        "answer": "yes",
+        "evidence": "The light rules and regular row spacing carry the eye across the tinted column."
+      },
+      "options-complete-comparison": {
+        "answer": "yes",
+        "evidence": "All three options have text for all five criteria, including None for Partner's roadmap control."
+      },
+      "options-visible-recommendation": {
+        "answer": "yes",
+        "evidence": "The blue Recommended tag sits directly over Buy a platform."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The screenshot shows an option matrix with mixed text and numeric entries and no visible UK government demonstration context."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Ordinary entries such as Held by us and Full share the same left start after the icons in Build in-house."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All five-year costs show one decimal in millions and launch times use whole months."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "There is no displayed decimal smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Padding and rules divide the five occupied criterion rows and four occupied columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every criterion cell contains a result and there are no missing values to mark."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy cell text sits on white or very pale blue-grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Customer data labels the row comparing who holds the data."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Customer data label uses the same plain data-ownership language as Held by us and Held by the partner."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All visible table labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Control of the roadmap fits on one line in the criterion column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "This matrix has no horizontal bars to label."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Criterion and the row labels appear in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Option and criterion names are written in full, and the cost notation uses the conventional dollar M suffix."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Criterion label and navy row labels are distinct against white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Recommended is one short word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The entire word Recommended fits on one line in the blue tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Recommended describes the status of the platform option."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Recommended begins with a capital and continues in lowercase."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The visible word Recommended identifies the decision without relying on blue."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The only tag sits in the selected header with its left edge aligned to Buy a platform, so there is no tag group to align."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The Recommended tag appears once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Recommended letters sit on saturated dark blue."
+      }
+    },
+    "consulting": {
+      "options-grid": {
+        "answer": "yes",
+        "evidence": "Build in-house, Buy a platform and Partner occupy separate columns to the right of the criterion names."
+      },
+      "options-shortlist": {
+        "answer": "yes",
+        "evidence": "The comparison presents three options side by side."
+      },
+      "options-common-basis": {
+        "answer": "yes",
+        "evidence": "The launch row shows 14, 5 and 3 months, and the cost row uses the same dollar-million notation throughout."
+      },
+      "options-distinct-rows": {
+        "answer": "yes",
+        "evidence": "Fine grey row dividers and even spacing separate the five criteria across the width."
+      },
+      "options-complete-comparison": {
+        "answer": "yes",
+        "evidence": "Values accompany every icon, including the High, Medium and Low risk descriptions in the last row."
+      },
+      "options-visible-recommendation": {
+        "answer": "yes",
+        "evidence": "Recommended sits inside the shaded Buy a platform column above its name."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There is no visible UK government demonstration context for this build-buy-partner matrix."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Partner's text entries start on a common left edge after the status symbols."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The displayed costs are $6.2M, $3.9M and $4.4M, all to one decimal place."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The table contains no subunit decimal to format."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The gaps and dividers sit between populated criteria without a blank grid lane."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The filled entries include an explicit None for Partner's roadmap control."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The figures and descriptions are near black against white or light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Buy a platform header is directly above its three types of status symbols and their cell values."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Delivery risk is expressed in the cells as High, Medium and Low with explanations."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Each option and criterion label uses an ordinary horizontal baseline."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longer criterion Control of the roadmap is legible in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are table cells with circular symbols and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The criterion and option labels show sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headings use ordinary full words, with only familiar currency notation in the cost cells."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The grey Criterion label is dark enough on white, and the option headers are darker still."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The blue tag contains only Recommended."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Recommended appears unbroken within the compact blue rectangle."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tag describes the platform as Recommended."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag is set as Recommended with only the initial R capitalized."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Recommended explicitly names the tag's meaning."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "A single tag aligns with the platform heading within the grey highlight."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one Recommended tag appears in the table."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The white Recommended lettering is clear on the vivid blue fill."
+      }
+    },
+    "editorial": {
+      "options-grid": {
+        "answer": "yes",
+        "evidence": "The option names run along the top and each criterion is written once in the left gutter of the table."
+      },
+      "options-shortlist": {
+        "answer": "yes",
+        "evidence": "The exhibit compares Build in-house, Buy a platform and Partner."
+      },
+      "options-common-basis": {
+        "answer": "yes",
+        "evidence": "The three costs use dollars in millions across the same five years, and launch times share the month unit."
+      },
+      "options-distinct-rows": {
+        "answer": "yes",
+        "evidence": "Horizontal rules and spacing keep rows traceable across the cream surface and tan highlight."
+      },
+      "options-complete-comparison": {
+        "answer": "yes",
+        "evidence": "Even the last row has a distinct risk result with an explanation under each heading."
+      },
+      "options-visible-recommendation": {
+        "answer": "yes",
+        "evidence": "A rust Recommended rectangle marks the Buy a platform heading in the tan column."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The cream-and-rust options exhibit shows no UK government demonstration designation."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "In the tan column, Held by us, Shared with the vendor and the risk text start at the same left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The cost figures consistently show tenths of a million, and the month counts are integers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "None of the printed values is a decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Cell padding and fine lines provide breathing room between occupied rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "There is text at every comparison intersection, with None used to state lack of control."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black data text has strong contrast on the cream and pale tan cell backgrounds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Time to launch sits directly alongside the three month values."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row named Cost over five years plainly describes the three dollar amounts it accompanies."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The criterion and option names stay level and read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Cost over five years and Control of the roadmap both fit in their rows at full wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit consists of table rows and has no horizontal bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The visible table labels, including Criterion, are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Criterion and option names spell out their terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black labels and the dark brown Criterion label stand out on the cream field."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Recommended is the sole word in the rust tag."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rust tag holds Recommended on a single baseline."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Recommended describes the decision status above the platform name."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag reads Recommended in sentence case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The lettering spells out Recommended, so the fill is unnecessary to decode the tag."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "One tag is visible, aligned along the left of the platform header."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "There is a single instance of the rust Recommended badge."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White lettering is clear against the dark rust tag background."
+      }
+    },
+    "midnight": {
+      "options-grid": {
+        "answer": "yes",
+        "evidence": "One criterion column precedes three clearly headed option columns."
+      },
+      "options-shortlist": {
+        "answer": "yes",
+        "evidence": "Three option columns sit side by side."
+      },
+      "options-common-basis": {
+        "answer": "yes",
+        "evidence": "Costs are in millions over five years, launch times are in months and risk is described on a High-to-Low scale."
+      },
+      "options-distinct-rows": {
+        "answer": "yes",
+        "evidence": "Dark dividers and even horizontal bands separate the rows across all three options."
+      },
+      "options-complete-comparison": {
+        "answer": "yes",
+        "evidence": "Every row shows three text results beside the coloured icons."
+      },
+      "options-visible-recommendation": {
+        "answer": "yes",
+        "evidence": "The light blue Recommended pill identifies Buy a platform in the highlighted centre column."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The dark matrix shows no visible UK government demonstration context."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The text entries in each option align at their left edges past the icon lane."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All three dollar-million amounts have one decimal place."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No displayed decimal is less than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Consistent padding and rules separate the filled cells."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All rows have values for all options, including None as a roadmap control result."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White cell entries stand out on both the navy canvas and the lighter navy centre column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Delivery risk is placed at the left of the High, Medium and Low descriptions it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The plain labels match the cells, as when Customer data introduces who holds the data."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All table labels lie on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Control of the roadmap fits as a readable single-line label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The coloured marks are circular icons within a table, with no bars present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The pale Criterion and white option labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The row and option names are written out in plain words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White option names and the lighter grey Criterion text are legible over dark navy."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The pill contains the single word Recommended."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Recommended sits on one line in the rounded light blue pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Recommended is a descriptive status for the highlighted option."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Recommended has an uppercase first letter and lowercase remaining letters."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Recommended is written out in dark text on the pill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The lone pill sits at the same left edge as the platform name underneath."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The Recommended pill occurs only once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy Recommended letters are legible on the light blue pill."
+      }
+    },
+    "neutral": {
+      "options-grid": {
+        "answer": "yes",
+        "evidence": "A distinct column for each option follows the single column of criterion names."
+      },
+      "options-shortlist": {
+        "answer": "yes",
+        "evidence": "There are three choices across the table."
+      },
+      "options-common-basis": {
+        "answer": "yes",
+        "evidence": "Each timing is a month count, and each cost uses millions of dollars over five years."
+      },
+      "options-distinct-rows": {
+        "answer": "yes",
+        "evidence": "The rules and even vertical spacing preserve each criterion's band through the rounded highlight."
+      },
+      "options-complete-comparison": {
+        "answer": "yes",
+        "evidence": "There are 15 occupied result cells, with None explicitly shown for the relevant Partner entry."
+      },
+      "options-visible-recommendation": {
+        "answer": "yes",
+        "evidence": "The blue Recommended pill is immediately above Buy a platform."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The image shows a general options comparison and no visible UK government demonstration context."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text begins at a shared left edge after the icons within each option column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The cost row uses one decimal place across all options, and the launch row shows whole months."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No cell presents a fractional decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin dividers and padding separate the populated comparison rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Each option gives a visible result for each of the five criteria."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black results sit on white and pale grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The header Partner clearly names the rightmost column of values."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Full, Shared and None entries use plain wording for the control named in Control of the roadmap."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All headings and criteria are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest criterion labels fit comfortably in the left column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The display uses a matrix with icon marks and has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Criterion and option names use full words, and M in the amounts is conventional currency scaling."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headings are distinct on the white and pale grey surfaces."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The pill says Recommended in one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rounded tag contains a single line of text."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Recommended describes the choice's status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Recommended is capitalized only at its first letter."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The readable Recommended text conveys the selection by itself."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The only tag aligns to the left edge of Buy a platform."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The slide shows one Recommended pill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White letters stand out on the medium-dark blue pill."
+      }
+    },
+    "technical": {
+      "options-grid": {
+        "answer": "yes",
+        "evidence": "The three option headers align above their result columns, with one criterion label per row at left."
+      },
+      "options-shortlist": {
+        "answer": "yes",
+        "evidence": "Only Build in-house, Buy a platform and Partner are displayed."
+      },
+      "options-common-basis": {
+        "answer": "yes",
+        "evidence": "The cost row shares its five-year period and dollar-million units, while all launch times use months."
+      },
+      "options-distinct-rows": {
+        "answer": "yes",
+        "evidence": "Thin grey rules span the table and maintain row alignment through the pale blue centre band."
+      },
+      "options-complete-comparison": {
+        "answer": "yes",
+        "evidence": "Every cell has a textual value or result beside its icon, including the three distinct risk explanations."
+      },
+      "options-visible-recommendation": {
+        "answer": "yes",
+        "evidence": "A dark blue Recommended tag sits above Buy a platform inside its highlighted column."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No visible UK government demonstration context accompanies the build-buy-partner table."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The three Partner text results start at the same x position after their status marks."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The costs all use one decimal and the times are all shown as whole months."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The figures shown contain no decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Lines and cell padding create separation without an unpopulated row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every cell is filled and the rightmost roadmap cell explicitly says None."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy result text is clearly readable on both pale background shades."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cost over five years is directly to the left of the three currency values."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Time to launch uses plain terms and is paired with month counts throughout the row."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The visible headers and row titles are all unrotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Control of the roadmap fits in full before the first result column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The figure is a table and contains no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The row titles and column headings are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "There are no shortened technical terms in the criterion or option labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and slate headers stand out on the blue-white background and pale column highlight."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag contains one word, Recommended."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Recommended fits unbroken within the blue rounded rectangle."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tag names a recommendation status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The label uses the capitalization Recommended."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Recommended is explicit regardless of the shade of blue."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The one visible tag is left aligned with its option heading."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "There is just one visible Recommended tag."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White type contrasts strongly with the dark blue tag fill."
+      }
+    }
+  }
+}

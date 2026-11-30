@@ -1,0 +1,552 @@
+{
+  "block": "before-and-after",
+  "definition": "sha256:d17ac2fed46c2e72ebd0375d29203c1a6aedcb9b723a157853729848553b2ba0",
+  "checklist": "sha256:0568963c848962f7bb95be1e2691bae50bc58fc372c76ef92a03caafc387bfb3",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "Both headings name field service and both columns describe its dispatch, visits, stock and workload."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "Field service today is on the left and Field service, target 2028 is on the right."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "Both states use equal-width pale blue-gray cells and matching dark text."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "Separate headings sit above two banks of shaded cells with a central gutter."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "Both columns cover Dispatch, First visits, Van stock and Jobs a day in that order."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "The $11k and $9k descriptions share the Van stock row, and the other three pairs align the same way."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "The Change column states Same day, +24 pts, −18% of stock and +1.5 jobs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "First visits sits directly beside the two first-visit closure values."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label Jobs a day uses the same words as the two descriptions of jobs a day."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every heading and row label reads left to right on a horizontal baseline."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The categories are short row headings in a field-service comparison."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The shaded rectangles contain text and are all the same width, with arrows between states."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Dispatch and the other comparison labels are visibly sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The field-service labels are spelled out, and pts and dollar k appear only as conventional units in the values."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-black row labels and column headings sit on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The Change entries share a right edge, and the two states express numbers within sentences."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The sentences in each state column begin at the same left inset."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Matched measures use whole percentages, whole thousands of dollars or tenths of a job on both sides."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The job decimals shown are 4.1, 5.6 and +1.5."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Narrow gaps separate four populated rows, and the middle gutter carries arrows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Each of the four comparisons has a value in both states and a change entry."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "State sentences are dark on pale cells, and the change values are dark on white."
+      }
+    },
+    "consulting": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "The current and target columns both describe how the same field service runs."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "The header marked today precedes the header marked target 2028 from left to right."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "The left and right panels have the same light-gray fill, dimensions and text weight."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "Today and target 2028 have their own headings and a visible arrow gutter between their cells."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "The right side answers the left side on assignment timing, first visits, van stock and jobs per day in sequence."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each aspect label leads a single row with its current statement and target statement on the same line."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "A right-hand Change column gives the outcome of each comparison, including +24 pts for First visits."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Dispatch aligns with the two job assignment statements at the top."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "First visits names the measure described as jobs closing on the first visit in both cells."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The field-service headings and four category labels are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest row labels, First visits and Jobs a day, each fit on a single short line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The gray panels hold prose states and do not encode bar lengths."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The field-service headings and bold row names have sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The row names use full words, and the visible numeric shorthand is the conventional pts and dollar k."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The column headings and bold row names appear near-black on the white canvas."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Same day and the three numerical changes align at their right edge, while both state columns contain prose."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The gray panels align the start of each description at a common left inset in its column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "61% and 85% use whole percentages, and 4.1 and 5.6 use one decimal place."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The decimals in the Jobs a day row all have integer parts above zero."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "White gaps separate the four filled comparisons, with arrows occupying the space between states."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Each row shows both descriptions and an entry under Change."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text is clear against the light-gray state cells and white Change background."
+      }
+    },
+    "editorial": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "Field service is the subject named on both sides of the comparison."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "Today heads the left bank of beige cells and target 2028 heads the right bank."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "Matching beige rectangles carry equally weighted dark text in both columns."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "Each column has its own state heading and the beige cell edges stop at the arrow gutter."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "The four rows progress from dispatch to first visits, van stock and daily jobs for each state."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "The arrow across First visits connects 61% to 85% on one baseline, as the arrows do for the other pairs."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "Each arrow leads across to a labeled change value, including −18% of stock for Van stock."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Van stock labels the line showing how much each van holds in parts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Jobs a day is repeated in the sentences that give each van's daily job count."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and column names read across the page."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four categories are concise labels on a comparison table."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Equal-width beige cells contain statements rather than scaled bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The headings and category labels are set in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The category and state names are full words, and the cells use familiar unit shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The headings and bold row labels are near-black on the cream page."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The signed changes line up on the right, and the metrics in the state columns are part of sentences."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Each description starts just inside the left edge of its beige cell."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The matching Van stock values use whole thousands and matching daily job counts both use tenths."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "4.1, 5.6 and +1.5 are the only displayed decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Cream gaps separate the beige rows without adding any empty row between comparisons."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Dispatch and the three numeric comparisons are filled on both sides and in the Change column."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The prose is near-black on warm beige, with matching dark change values on cream."
+      }
+    },
+    "midnight": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "Both headings refer to field service, with the same four measures shown for its two states."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "Field service today appears left of Field service, target 2028."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "Both state columns use matching dark slate rectangles and white type at the same scale."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "The white headers over separate blocks and the arrow gap identify the two states."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "Dispatch, First visits, Van stock and Jobs a day each apply to the same row on both sides."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "4.1 jobs and 5.6 jobs sit across from each other on one row, with three equivalent pairings above."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "The right-hand Change column names the shift on each line, including +1.5 jobs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Jobs a day is aligned with the two daily jobs-per-van statements."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The First visits label corresponds directly to first visit in both cell sentences."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All the white column headings and row names are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The comparison rows have short categories that each occupy one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The dark panels are equal-width prose cells with centered arrows between them."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The white labels use sans-serif type on the field-service comparison."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Field service and the four category names are written out, with conventional shorthand only in numeric entries."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White headers and bold row labels stand out against the near-black navy canvas."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "All Change results end at a shared right edge, with other numbers embedded in text."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All ordinary sentences in the slate state cells begin at a common left inset per column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Within each matched measure the precision agrees, including 61% and 85% for First visits."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No shown job decimal is below one, with values of 4.1, 5.6 and +1.5."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The four shaded comparisons are separated by narrow dark gaps."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The current, target and change fields are filled for every named row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White state sentences sit on dark slate fills and white change labels sit on a darker canvas."
+      }
+    },
+    "neutral": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "The two field-service headers and corresponding row entries show one operation in two states."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "The current state is labeled today on the left and the later state is dated 2028 on the right."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "Both columns have identical cool-gray boxes with the same inset and body type."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "Distinct labeled columns flank a visible white gap containing the arrows."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "Assignment timing, first-visit closure, parts stock and jobs per van appear in matching order on both sides."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "The overnight assignment and assignment as calls arrive share the Dispatch line, and each other aspect has its own paired line."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "The arrows and far-right deltas identify every change, including Same day for Dispatch."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "First visits sits on the same baseline as the 61% and 85% first-visit values."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The phrase Jobs a day appears both as the last row label and in its two descriptions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every name in the row and column headings is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category is a one-line table label of one to three words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The gray rectangles are matching fields for text and do not show different magnitudes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit's row and column labels visibly use sans-serif letters."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use plain words, and numeric cells show only standard shorthand such as $11k and pts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The almost-black headers and row labels sit on an almost-white background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The Change column's result strings are right-aligned, while the state values appear in prose."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Each gray current and target cell has left-aligned sentence text."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The pairs use matching precision for percentage, stock and daily throughput within each measure."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "Every visible decimal in the bottom comparison is at least one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Four data rows are separated by white gutters and paired via a strip of arrows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No labeled row has an empty state or change field."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark cell text contrasts strongly with the pale cool-gray panels."
+      }
+    },
+    "technical": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "Both sides name field service and use the same four operational aspects to describe it."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "Today is shown in the left heading, and the right heading explicitly gives the later 2028 target."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "Pale blue fills, equal cell dimensions and dark text are repeated across the two states."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "Current and target headings sit over independent columns, with slate arrows spanning the gap."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "The four left-hand row labels each organize a directly corresponding current and target statement."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "One horizontal line holds both stock values and their change, as for the other three aspects."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "The Change column explicitly states one change per row, including +24 pts and +1.5 jobs."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Dispatch is visibly attached to the first comparison, which describes job assignment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The field-service row labels use familiar terms such as First visits, echoed as first visit in its data."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text in both headers and the bold category labels runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Dispatch, First visits, Van stock and Jobs a day are all concise one-line labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The equal-width background strips frame sentences without plotting values as bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The bold category names and regular state headings both appear in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No category or state label uses a coined abbreviation, and pts and dollar k are standard unit shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy heading and row text sits against a near-white blue background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The Change entries are right-aligned, and the numbers in the state columns appear inside sentences."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Each pale-blue state cell aligns its sentence to the left."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "First visits uses whole percentages on both sides and Jobs a day uses one decimal on both sides."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The three decimal values shown on the daily-jobs line are 4.1, 5.6 and +1.5."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Narrow vertical gaps separate the four populated rows, and arrows use the space between state columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every row includes a before, an after and a change value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark body text stands out on the pale blue cells and the near-white area at right."
+      }
+    }
+  }
+}

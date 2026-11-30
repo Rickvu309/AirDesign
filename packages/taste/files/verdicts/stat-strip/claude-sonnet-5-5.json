@@ -1,6 +1,6 @@
 {
   "block": "stat-strip",
-  "definition": "sha256:8b67bd41000e11843418d116060fa4a73750caa69fed0231d9b43fb8634b698c",
+  "definition": "sha256:c232b2a274365bc40fc0d018f00e659710aac5d4c6f2cd9a77187dc50c2054d3",
   "checklist": "sha256:9c2dc41b9c1c6c4d5ca42ee84c89f1941c73cd0c24775650d1db8683c996675a",
   "judge": {
     "vendor": "anthropic",
@@ -11,373 +11,373 @@
     "clinical": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three columns start at x=120, 696 and 1272, each under its own thin grey rule at y=280 and each holding one figure: $96M, 1.9M and 4.6."
+        "evidence": "Three figures in a row: $96M, 1.9M, 4.6, each under its own rule line."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "All three figures are the same bold dark-slate humanist sans at one height (tops near y=320, baselines near y=375); 4.6 is only narrower. Labels share one regular size and the source lines one smaller blue-grey size."
+        "evidence": "All three numbers are the same large bold sans size and colour; labels and source lines match across columns."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M carries the dollar sign and M on the number; 1.9M carries M and its label says 'Loyalty members in the Nordics'; 4.6 has no mark but its label ends 'rating out of 5', which gives the scale."
+        "evidence": "$96M carries currency and M; 1.9M is named 'Loyalty members'; 4.6 is 'out of 5' in its label."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each label sits about 40px under its figure at the same left edge (120, 696, 1272); the 48px gutter between columns is wider than the figure-to-label gap, so no label is nearer another figure."
+        "evidence": "Each label sits directly under its number inside a 528px column, with 48px gaps between columns."
       },
       "strip-icons-one-set": {
         "answer": "yes",
-        "evidence": "No icon appears in any of the three columns; only text and the three top rules are drawn, so the rule does not apply."
+        "evidence": "No icons are shown, so the rule does not apply."
       },
       "strip-icons-labelled": {
         "answer": "yes",
-        "evidence": "No icons are shown, and nothing stands in for a label: every figure has a written label directly beneath it."
+        "evidence": "No icons are shown, so the rule does not apply."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "The figures come from different places and each has its own line: 'Finance close pack, Q4 2026', 'CRM extract, December 2026' and 'Customer survey, November 2026 (n=1,240)'."
+        "evidence": "Each figure has its own grey source line: Finance close pack Q4 2026, CRM extract December 2026, Customer survey November 2026."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Online sales in FY26', 'Loyalty members in the Nordics' and 'Average delivery rating out of 5' each name the thing, its scope and its period in plain words."
+        "evidence": "Labels 'Online sales in FY26', 'Loyalty members in the Nordics', 'Average delivery rating out of 5' name what each number counts."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "There is no separate exhibit text on this slide to clash with; the labels use everyday terms (online sales, loyalty members, delivery rating) and the source lines name the same things (CRM, Customer survey)."
+        "evidence": "Labels use plain words (sales, members, rating); no conflicting exhibit text on the slide."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label and source line runs left to right on a flat baseline; nothing is rotated or stacked."
+        "evidence": "All label text runs horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest label, 'Average delivery rating out of 5', stays on one line and ends near x=1683, inside the 1800 column edge, with no ellipsis or cut word."
+        "evidence": "No label is long enough to need shortening; none is truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no bars on this slide, only figures over labels, so the rule does not apply."
+        "evidence": "No horizontal bars on the slide, so it does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "This is not a UK government chart; in any case the labels are set in a plain sans-serif, as are the source lines."
+        "evidence": "Not a UK government chart; labels are in a sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "This is not a technical figure; the only short forms are FY26, CRM and n=, all standard business and survey notation and none made up to fit a label."
+        "evidence": "Only FY26, CRM, Q4 and n= appear; they are standard and none looks invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black slate figures and labels on pure white are far above 4.5:1, and even the lightest text, the blue-grey source lines, is a dark mid-slate that reads well above 4.5:1 by eye."
+        "evidence": "Dark slate labels and slate-grey source lines on white are well above 4.5:1."
       }
     },
     "consulting": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "Three equal columns at x=120, 696 and 1272, each topped by a grey hairline at y=280, hold exactly three figures: $96M, 1.9M, 4.6."
+        "evidence": "Three figures: $96M, 1.9M, 4.6, in three columns."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "All three numbers are the same navy serif at the same size (tops near y=322, baselines near y=383); labels share one sans size and the grey source lines one smaller size, so no column outranks another."
+        "evidence": "The three serif numbers share one size and navy colour; labels and sources match across columns."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M shows the currency and M on the number; 1.9M shows M with 'Loyalty members' beneath; 4.6 is read against 'Average delivery rating out of 5' in its label."
+        "evidence": "$96M shows currency; members and 'out of 5' appear in the labels of the other two."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each sans label begins directly under its serif figure at the same left edge (120, 696, 1272), roughly 40px below, while the next column is 48px or more away to the side."
+        "evidence": "Each label and source line sits directly under its own number within its column."
       },
       "strip-icons-one-set": {
         "answer": "yes",
-        "evidence": "No icons are drawn next to any figure; the slide is serif numbers, sans labels and hairlines only, so the rule does not apply."
+        "evidence": "No icons shown; rule does not apply."
       },
       "strip-icons-labelled": {
         "answer": "yes",
-        "evidence": "There are no icons here, and every figure carries a written label, so no symbol replaces words."
+        "evidence": "No icons shown; rule does not apply."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each column ends with its own grey source line: 'Finance close pack, Q4 2026', 'CRM extract, December 2026', 'Customer survey, November 2026 (n=1,240)'."
+        "evidence": "Each column ends with its own source line (Finance close pack, CRM extract, Customer survey n=1,240)."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Online sales in FY26', 'Loyalty members in the Nordics' and 'Average delivery rating out of 5' say plainly what each number counts and where or when."
+        "evidence": "Each label states what is counted: online sales, loyalty members, delivery rating."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No other exhibit text is on the slide to conflict; the navy sans labels use ordinary business words and the grey source notes use the matching terms (CRM, Customer survey)."
+        "evidence": "Plain terms used; no other exhibit text to conflict."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Labels and source notes are all set horizontally on level baselines beneath the serif figures."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "'Average delivery rating out of 5' is the longest label and fits on one line to about x=1734, still inside the right edge of its column at x=1800, uncut."
+        "evidence": "Labels fit on one line, nothing truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide has no bar chart, so no label beside a bar exists and the rule does not apply."
+        "evidence": "No bars on the slide; does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the labels and source lines here are sans-serif even though the big numbers are serif."
+        "evidence": "Not a UK government chart; the labels are sans serif regardless."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Not a technical figure; FY26, CRM and n=1,240 are ordinary finance and survey shorthand, and nothing was shortened just to make a label fit."
+        "evidence": "FY26, CRM, Q4, n= are conventional; no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy serif figures and near-black labels on white are very high contrast; the grey source lines are the lightest text and still read as a mid-dark neutral grey well over 4.5:1 against white."
+        "evidence": "Near-black navy labels and mid-grey source text on white clear 4.5:1."
       }
     },
     "editorial": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "On the cream page three columns at x=120, 696 and 1272 each hold one figure under a hairline at y=280: $96M, 1.9M and 4.6."
+        "evidence": "Three figures across the cream slide: $96M, 1.9M, 4.6."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "The three warm near-black serif numbers match in size and weight (tops near y=322); the labels are one sans size and the brown-grey source lines one smaller size, so none is emphasised."
+        "evidence": "Numbers are identical in size and serif style, labels identical sans; none stands out."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M has the dollar sign and M; 1.9M has M plus the label 'Loyalty members in the Nordics'; 4.6 is scaled by 'out of 5' in its label."
+        "evidence": "$96M has currency; 'Loyalty members' and 'out of 5' give the units for the other two."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Every label starts at its own figure's left edge and sits about 40px beneath it; neighbouring columns are a clear 48px gutter away, so each label is nearest its own number."
+        "evidence": "Label and source sit directly under each number, left-aligned with it."
       },
       "strip-icons-one-set": {
         "answer": "yes",
-        "evidence": "No pictograms appear beside or above any figure on the cream background, so the icon rule does not apply."
+        "evidence": "No icons shown."
       },
       "strip-icons-labelled": {
         "answer": "yes",
-        "evidence": "Without icons, no figure depends on a symbol; each one is named in words directly below."
+        "evidence": "No icons shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Three different sources, each with its own note under its label: 'Finance close pack, Q4 2026', 'CRM extract, December 2026', 'Customer survey, November 2026 (n=1,240)'."
+        "evidence": "Each figure has its own source line beneath its label."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Online sales in FY26', 'Loyalty members in the Nordics' and 'Average delivery rating out of 5' leave no doubt what each figure measures."
+        "evidence": "Labels name online sales, loyalty members and delivery rating clearly."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The slide holds no separate exhibit prose; the labels use everyday words and the brown-grey source notes name the same things consistently."
+        "evidence": "Plain wording; no conflicting text elsewhere."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every line of label and source text is set horizontally, left-aligned under its serif number."
+        "evidence": "Every label is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "'Average delivery rating out of 5' runs on one line to about x=1702, well inside the column edge at x=1800, and is not abbreviated or clipped."
+        "evidence": "No long category names; all labels fit one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars exist on this slide, only three stacked text blocks, so the rule does not apply."
+        "evidence": "No bars present."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the labels and source lines are set in a clean sans-serif regardless, with only the big numbers in serif."
+        "evidence": "Not UK government; labels are sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Not a technical figure; FY26, CRM and n= are common shorthand and none looks invented for fit."
+        "evidence": "Only FY26, CRM, Q4, n= appear, all standard."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Warm near-black figures and labels on the cream page are very high contrast; the brown-grey source lines are the weakest text but still look dark enough, by eye above 4.5:1 against the cream."
+        "evidence": "Dark brown-black labels and warm grey sources on cream are comfortably above 4.5:1."
       }
     },
     "midnight": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "On the dark navy slide three columns at x=120, 696 and 1272, each under a faint rule at y=280, carry three figures: $96M, 1.9M, 4.6."
+        "evidence": "Three figures on the navy slide: $96M, 1.9M, 4.6."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "All three numbers are the same large white sans at one size (tops near y=318, baselines near y=390); labels are one white regular size and source lines one smaller lavender-grey size."
+        "evidence": "All three white numbers share one size and weight; labels and source lines match."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M shows currency and M; 1.9M shows M with 'Loyalty members' under it; 4.6 relies on 'Average delivery rating out of 5' for its scale."
+        "evidence": "Currency on $96M; members and 'out of 5' stated in labels."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "White labels sit about 45px under each figure at the same left edge (120, 696, 1272); the gap to the next column is wider than the gap down to its own label."
+        "evidence": "Each label sits right under its number, with wide gaps between columns."
       },
       "strip-icons-one-set": {
         "answer": "yes",
-        "evidence": "No icons are drawn anywhere on the dark background, so the icon-set rule does not apply."
+        "evidence": "No icons shown."
       },
       "strip-icons-labelled": {
         "answer": "yes",
-        "evidence": "There are no icons, and every number has a written label, so nothing replaces a label."
+        "evidence": "No icons shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each column closes with its own lavender-grey source line: 'Finance close pack, Q4 2026', 'CRM extract, December 2026', 'Customer survey, November 2026 (n=1,240)'."
+        "evidence": "Each column has its own source line in muted blue-grey."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Online sales in FY26', 'Loyalty members in the Nordics' and 'Average delivery rating out of 5' each say what is counted, where and when."
+        "evidence": "Labels say what each figure measures."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No other exhibit text is on the slide; the white labels use ordinary terms and the grey source lines refer to the same things in matching words."
+        "evidence": "Plain terms; nothing contradicting them."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels and notes are horizontal text on level baselines under the figures."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest label, 'Average delivery rating out of 5', fits on one line ending near x=1702, inside the 1800 column edge, with nothing shortened."
+        "evidence": "No truncation or overly long label."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no bars on this slide, so no bar labels need to share a right edge."
+        "evidence": "No bars on the slide."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; all text here, labels included, is a geometric sans-serif anyway."
+        "evidence": "Not UK government; labels are sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Not a technical figure; FY26, CRM and n= are ordinary shorthand and none was coined to make a label fit."
+        "evidence": "FY26, CRM, Q4, n= are standard, none invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White figures and labels on dark navy are very high contrast, and the dimmest text, the lavender-grey source lines, is still a light grey on near-black, by eye well above 4.5:1."
+        "evidence": "White labels and light blue-grey source text on dark navy are well above 4.5:1."
       }
     },
     "neutral": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "White slide with three columns at x=120, 696 and 1272, each under a grey rule at y=280, showing $96M, 1.9M and 4.6."
+        "evidence": "Three figures: $96M, 1.9M, 4.6."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "The three near-black grotesque numbers share one size and weight (tops near y=316, baselines near y=378); labels share one regular size and source lines one smaller grey size."
+        "evidence": "Same size, weight and colour for all three numbers; labels and sources are uniform."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M shows both currency and M; 1.9M has M and the label 'Loyalty members in the Nordics'; 4.6 is read against 'out of 5' in its label."
+        "evidence": "$96M carries currency; the other two give members and 'out of 5' in labels."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each label starts at its figure's left edge about 40px below it, with a 48px gutter and a separate rule between columns, so labels stay nearest their own numbers."
+        "evidence": "Each label directly below its number, left-aligned in its own column."
       },
       "strip-icons-one-set": {
         "answer": "yes",
-        "evidence": "No icon sits beside any figure; only numbers, labels, source lines and rules are drawn, so the rule does not apply."
+        "evidence": "No icons shown."
       },
       "strip-icons-labelled": {
         "answer": "yes",
-        "evidence": "No icons are present, so nothing stands in for a label; all three figures have words under them."
+        "evidence": "No icons shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Every figure has its own grey line: 'Finance close pack, Q4 2026', 'CRM extract, December 2026', 'Customer survey, November 2026 (n=1,240)'."
+        "evidence": "Each figure carries its own grey source line."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Online sales in FY26', 'Loyalty members in the Nordics' and 'Average delivery rating out of 5' each tell the reader exactly what the figure above is."
+        "evidence": "Labels clearly name what is counted."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "There is no separate exhibit text to disagree with; the labels use plain words and the grey source notes use matching terms."
+        "evidence": "Plain wording, no conflict."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal, left-aligned beneath each number, with no rotated or angled label."
+        "evidence": "Labels are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "'Average delivery rating out of 5' remains on one line to about x=1702, comfortably inside its column, with no truncation."
+        "evidence": "Labels all fit on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars appear on this slide, so the rule has nothing to apply to."
+        "evidence": "No bars on the slide."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are in a neutral sans-serif regardless."
+        "evidence": "Not UK government; sans serif used."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Not a technical figure; FY26, CRM and n= are everyday business and survey notation and none is a new coinage."
+        "evidence": "FY26, CRM, Q4, n= are standard abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black figures and labels on white are far above 4.5:1; the mid-grey source lines are the lightest text and still read clearly as a medium-dark grey, by eye above 4.5:1."
+        "evidence": "Near-black labels and mid-grey sources on white pass 4.5:1."
       }
     },
     "technical": {
       "strip-count": {
         "answer": "yes",
-        "evidence": "On the pale blue-white slide there are three columns at x=120, 696 and 1272, each under a thin rule at y=280, holding $96M, 1.9M and 4.6."
+        "evidence": "Three figures: $96M, 1.9M, 4.6 on an off-white slide."
       },
       "strip-equal": {
         "answer": "yes",
-        "evidence": "All three numbers are the same heavy navy grotesque at one size (tops near y=318, baselines near y=378); labels share one regular size, source lines one smaller slate size."
+        "evidence": "Numbers are the same bold size and navy colour; label and source styles match."
       },
       "strip-unit": {
         "answer": "yes",
-        "evidence": "$96M has the currency sign and M; 1.9M has M with 'Loyalty members in the Nordics' beneath; 4.6 is scaled by 'rating out of 5' in its label."
+        "evidence": "$96M shows currency; 'members' and 'out of 5' sit in the labels."
       },
       "strip-pairing": {
         "answer": "yes",
-        "evidence": "Each label starts at its figure's left edge about 38px below it (120, 696, 1272) and the columns are 48px apart, so every label is closest to its own figure."
+        "evidence": "Label and source directly under each number in its own column."
       },
       "strip-icons-one-set": {
         "answer": "yes",
-        "evidence": "No icons appear anywhere on this slide; it is text and three rules only, so the icon rule does not apply."
+        "evidence": "No icons shown."
       },
       "strip-icons-labelled": {
         "answer": "yes",
-        "evidence": "There are no icons, and each figure is named by a written label directly under it."
+        "evidence": "No icons shown."
       },
       "strip-sources": {
         "answer": "yes",
-        "evidence": "Each figure has its own slate source line: 'Finance close pack, Q4 2026', 'CRM extract, December 2026', 'Customer survey, November 2026 (n=1,240)'."
+        "evidence": "Each column has its own source line, e.g. Customer survey, November 2026 (n=1,240)."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Online sales in FY26', 'Loyalty members in the Nordics' and 'Average delivery rating out of 5' make it clear what each number measures."
+        "evidence": "Labels state sales, loyalty members and delivery rating plainly."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No other exhibit text is on the slide; the labels use plain terms and the slate source notes use matching ones."
+        "evidence": "Plain terms; no other text to conflict."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels and source notes are horizontal text, aligned left under each figure."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest label, 'Average delivery rating out of 5', is on a single line ending near x=1727, inside the 1800 column edge, with no shortening needed."
+        "evidence": "No long names; nothing truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide has no bar chart, so there are no bar labels whose right edges could differ."
+        "evidence": "No bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; every label here is a sans-serif in any case."
+        "evidence": "Not UK government; labels are sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The content is business figures, not a technical diagram despite the style; FY26, CRM and n= are standard shorthand and nothing is a new invented abbreviation."
+        "evidence": "FY26, CRM, Q4, n= are conventional, none made up to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy figures and labels on the near-white blue background are very high contrast; the slate-blue source lines are the lightest text and by eye still clear 4.5:1."
+        "evidence": "Dark navy labels and slate-grey sources on near-white are above 4.5:1."
       }
     }
   }

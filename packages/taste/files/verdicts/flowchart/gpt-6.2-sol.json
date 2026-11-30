@@ -1,0 +1,432 @@
+{
+  "block": "flowchart",
+  "definition": "sha256:e18336dc26a964505bf8e1a61110ab6fca9c4634443f64bca38208523fbf7972",
+  "checklist": "sha256:be05cacb71e11b72a48f26719d76f91e4702ba59c441cd60959ce97f5af61287",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The receipt diamond sends an arrow right to payment and another down to employee correction."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The diamond asks Receipts in order?, with a binary answer."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "Yes labels the right exit and No labels the lower exit."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "Claim filed starts the flow, Claim paid terminates it, and the correction branch feeds back into checking."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The payment route runs left to right and the correction step uses an under-row return arrow."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "Check, pay and correction are rectangles, the choice is a diamond, and the two terminal nodes are ovals."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "All links use the same solid blue-gray stroke and filled triangular arrowheads."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "The loop turns in open space beneath the checking box, and each branch label has its own gap."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "Claim filed, check, decision, pay and Claim paid align across the same horizontal centerline."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each oval, rectangle and diamond has a visible label describing its role in the claims process."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The nodes show claims process events and actions, with no C4 architecture elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Check the receipts and Pay the claim are process actions in a workflow diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes contain claims-handling steps and show no C4 container or component."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The visible shapes belong to an operational flowchart of filing, checking and paying."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The decision appears as a diamond with one thin outlined border."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "A shared pale gray-blue fill appears across the workflow's symbols."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate lettering sits on pale gray-blue nodes, and Yes and No appear on near-white."
+      }
+    },
+    "consulting": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The central diamond branches horizontally to Pay the claim and vertically to Ask the employee to fix them."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "Receipts in order? is presented as a yes-or-no question."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "Yes and No identify the rightward and downward exits respectively."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "The left oval is Claim filed and the right oval is Claim paid, with receipt correction looping back to rejoin the route."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The top sequence reads left to right, while the lower link returns to the previous check."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "All three actions use plain rectangles and the receipt test uses the only diamond."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "Every connector is solid gray and ends in the same triangular tip."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "Arrows connect node borders through open gaps and the return avoids unrelated boxes."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "The two ovals, two main steps and decision diamond sit on one horizontal axis."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every symbol contains readable claims-process text, from Claim filed to Claim paid."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The slide describes a claim workflow using events, actions and a receipt question."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The diagram's boxes are steps for checking, correcting and paying a claim."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no software containers among the claims-process nodes."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The ovals, rectangles and single diamond diagram a workflow rather than C4 elements."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The receipt decision is drawn with a single fine gray diamond border."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every symbol shares a light gray fill in this process flow."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy wording stands out on the pale gray fills and white branch-label gaps."
+      }
+    },
+    "editorial": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The diamond branches right toward payment and down toward fixing the receipts."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The receipt diamond is titled “Receipts in order?”"
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "The right-hand gap reads Yes and the gap below the diamond reads No."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "Claim filed leads into checking, Claim paid ends the payment route, and the lower branch reconnects to checking."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The main arrows point right, with one L-shaped correction return drawn below."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "Three cream rectangles represent steps, the outlined diamond represents the decision, and ovals mark the endpoints."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "The connectors all use solid taupe strokes with matching filled arrowheads."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "The L-shaped return occupies blank space below the main row and both answer labels are unobstructed."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "The five primary nodes line up left to right around a shared centerline."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The terminal, action and decision symbols are all labeled in dark lettering."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The labels describe claims processing, with no C4 types in the diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes describe events and actions in handling a claim."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "None of the nodes represents a C4 software component or container."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The shapes distinguish process events, actions and the decision in a claim flow."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The only decision occupies a diamond with one thin taupe outline."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The same cream fill is visible in all node shapes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black node labels contrast with the pale beige fills and branch text contrasts with the cream slide."
+      }
+    },
+    "midnight": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The diamond has two outgoing arrows, to payment and to the employee rework step."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The center label asks Receipts in order? and is answered Yes or No."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "The arrow toward Pay the claim is labeled Yes and the downward arrow is labeled No."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "Claim filed is the initial oval, Claim paid is the terminal oval and the rework route returns to the receipt check."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The upper route progresses from left to right and the lower arrow returns to the check box from below."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "The dark rectangles are actions, a diamond is the receipt decision and ovals are the endpoints."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "A single pale gray solid arrow style appears on both the main and return routes."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "Links occupy the navy space between nodes, with Yes and No legible in separate gaps."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "The main five nodes are centered on the same horizontal line and the fix box is below them."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White text names every visible process node."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The visible nodes belong to a claim workflow with no C4 system or component types."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The labeled shapes describe claim filing, receipt review, rework and payment."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The action boxes document human workflow steps with no technology containers."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The ovals and diamond encode workflow roles in claims handling."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "A single thin light-gray outline defines the diamond decision."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The dark blue fills do not encode C4 architecture roles."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White node and branch lettering contrasts with the dark navy fills and slide background."
+      }
+    },
+    "neutral": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The diamond has a rightward payment connection and a downward correction connection."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "Receipts in order? visibly asks for one of two answers."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "The two exit arrows are labeled Yes and No beside the diamond."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "The named filing and payment ovals bookend the route, and the correction rectangle returns to the check."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The primary arrows point left to right, with a lower return from correction to the checking step."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "The three steps are all rectangles, the receipt question is a diamond and the terminal pair are ovals."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "All arrows have the same solid gray stroke and triangular head."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "The return elbow stays in clear space and each answer label has a distinct gap in its link."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "Claim filed through Claim paid occupies one straight horizontal lane, above the rework node."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each visible shape is named with a claims event, action or question."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The diagram shows a receipt-check workflow with no C4 elements."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes show process steps like Check the receipts and Pay the claim."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No node represents a technical component or container."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Node shapes distinguish standard flowchart roles for a payment process."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The central decision diamond has one thin gray outline."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Pale gray is the common fill for nodes in the claims flow."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray-black lettering stands out against the near-white and light gray surfaces."
+      }
+    },
+    "technical": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "One exit from the centered diamond leads to Pay the claim and the other to Ask the employee to fix them."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The two-line diamond label reads “Receipts in order?”"
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "The label at the diamond's right point is Yes and the lower exit is marked No."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "Claim filed opens the diagram, Claim paid closes the main route and the lower step returns to checking."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The primary line proceeds horizontally to the right and the lower elbow explicitly points back into the check."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "The check, pay and fix steps share rectangular shapes, with a diamond for the question and ovals at the endpoints."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "The return and forward links all use the same solid slate arrow style."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "The receipt loop routes through the empty area beneath the main row, and its labels are separated."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "The row of filing, checking, deciding, paying and paid nodes shares one centerline despite the wrapped diamond text."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All ovals, process boxes and the diamond carry visible text."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The nodes are a sequence of claims actions and events with no C4 architecture content."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The flow concerns receipt checking and payment rather than components with responsibilities."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No software container or component appears in the claims workflow."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The distinct shapes depict flowchart actions, terminals and a binary decision."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The two-line decision is enclosed by one thin slate diamond outline."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The claim-process shapes use a uniform pale blue-gray fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels contrast with the very light blue-gray node and slide surfaces."
+      }
+    }
+  }
+}

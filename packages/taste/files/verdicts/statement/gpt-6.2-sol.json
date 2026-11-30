@@ -1,599 +1,599 @@
 {
   "block": "statement",
-  "definition": "sha256:9875a7983d1f6379d3147a3cbbbad9ba9ee238d89cc811a4e048e5b474d8af03",
+  "definition": "sha256:ae773e9acbb14f40d110ee8f471df8989bdbfae3d667ec568c7f3e2a895343c1",
   "checklist": "sha256:eeb7bfb3460646c4fa42fcf1e9ee524d49e3e6d17d6736a3758f02cab9e9e3b1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The $14M funding request for store expansion stands alone, with a short payback line supporting it."
+        "evidence": "The $14M request drives the slide, with a single supporting payback line."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The statement begins “We need $14M” and completes that single thought with the purpose, location and deadline."
+        "evidence": "We need $14M to open 40 stores in Benelux by the end of Q3 2027 is one declarative sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The opening words immediately give the amount and purpose, and the second line gives the location and deadline."
+        "evidence": "Two large lines give the amount, purpose, location and deadline in one pass."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The two headline lines are the largest text on the slide and sit amid generous open space."
+        "evidence": "The bold two-line statement dominates the small lead and support, with white space around the text block."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The headline uses large, heavy, plain sans-serif letters."
+        "evidence": "The statement is set in large, heavy sans serif lettering."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The short blue “The ask” appears above the headline in smaller type."
+        "evidence": "The small blue lead The ask sits above the statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The payback line sits directly under the headline in much smaller, lighter type."
+        "evidence": "The payback line is smaller and sits immediately below the statement."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The lines beginning “We need” and “Benelux” start on the same left edge."
+        "evidence": "We need and Benelux start on the same left edge."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a funding statement with a payback line and has no statistical chart."
+        "evidence": "The slide contains a funding statement and no statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide presents a funding request and contains no finding-led chart."
+        "evidence": "There is no chart exhibit with a finding to headline."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The large sentence is a standalone funding request with no ONS-style chart."
+        "evidence": "There is no ONS-style chart headline."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The request appears as standalone text with no ONS-style chart."
+        "evidence": "No ONS chart is shown, and the funding statement opens with the amount."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The payback line supports the funding request and there is no statistical chart."
+        "evidence": "The smaller line describes payback for the request and no chart appears."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Only a lead, funding statement and payback line are visible, with no C4 diagram."
+        "evidence": "There is no diagram on the slide."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The funding request appears as a standalone statement with no IBCS exhibit."
+        "evidence": "The standalone funding request is shown without an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The measured ratios are 14.42:1 for the headline, 6.38:1 for the lead and 6.37:1 for the payback line."
+        "evidence": "The headline is charcoal and the small blue lead and slate support are on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "“The ask” names the section immediately below it, where the funding request appears."
+        "evidence": "The ask clearly introduces the request immediately below it."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "“The ask” uses plain language to identify the funding request introduced by “We need $14M.”"
+        "evidence": "The ask uses an ordinary term for the funding request written underneath."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text runs horizontally and the slide has no chart labels."
+        "evidence": "The lead, main text and support are all horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The slide shows a funding request and has no chart categories."
+        "evidence": "No chart categories are present."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels on the slide."
+        "evidence": "The statement is displayed without any bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide contains no UK government chart or category labels."
+        "evidence": "There is no UK government chart, and the lead itself uses sans serif type."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "“The ask” is written out and the slide contains no technical figure."
+        "evidence": "There is no technical figure using abbreviated labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The “The ask” label measures 6.38:1 against the slide background."
+        "evidence": "The blue lead and dark slate payback line are clearly visible on white."
       }
     },
     "consulting": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The $14M funding request for store expansion stands alone, with a short payback line supporting it."
+        "evidence": "The funding request fills the slide with only a short payback line underneath."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The statement begins “We need $14M” and completes that single thought with the purpose, location and deadline."
+        "evidence": "The text beginning We need $14M forms one sentence that states the request."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The opening words immediately give the amount and purpose, and the second line gives the location and deadline."
+        "evidence": "The prominently set $14M and 40 stores communicate the request immediately, with the location and deadline on the second line."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The two headline lines are the largest text on the slide and sit amid generous open space."
+        "evidence": "The navy headline takes up two large lines between a much smaller lead and support, with open space around the block."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The large serif headline has substantial main strokes and familiar letterforms."
+        "evidence": "The large dark serif statement has substantial main strokes and clear letterforms."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The short vivid blue “The ask” appears above the headline in smaller type."
+        "evidence": "The ask is a short, small blue lead above the navy statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The payback line sits directly under the headline in much smaller, lighter type."
+        "evidence": "The payback assumption sits immediately underneath in smaller gray type."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The lines beginning “We need” and “Benelux” start on the same left edge."
+        "evidence": "Both headline lines begin at the left margin of the text block."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a funding statement with a payback line and has no statistical chart."
+        "evidence": "This is a statement slide without a statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide presents a funding request and contains no finding-led chart."
+        "evidence": "The funding request is presented without a chart exhibit."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The large sentence is a standalone funding request with no ONS-style chart."
+        "evidence": "The two-line statement is the only headline and no ONS chart is shown."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The request appears as standalone text with no ONS-style chart."
+        "evidence": "There is no ONS chart, and $14M appears near the beginning of the statement."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The payback line supports the funding request and there is no statistical chart."
+        "evidence": "The payback line supports a statement and there is no statistical chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Only a lead, funding statement and payback line are visible, with no C4 diagram."
+        "evidence": "There is no C4 diagram or diagram title."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The funding request appears as a standalone statement with no IBCS exhibit."
+        "evidence": "The slide shows an investment ask without an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The measured ratios are 17.37:1 for the headline, 5.69:1 for the lead and 5.83:1 for the payback line."
+        "evidence": "The deep navy headline and darker gray payback text contrast with the white background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "“The ask” names the section immediately below it, where the funding request appears."
+        "evidence": "The ask sits over a sentence that explicitly states what funding is sought."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "“The ask” uses plain language to identify the funding request introduced by “We need $14M.”"
+        "evidence": "The simple lead The ask agrees with the direct wording We need $14M."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text runs horizontally and the slide has no chart labels."
+        "evidence": "All lettering, including The ask, is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The slide shows a funding request and has no chart categories."
+        "evidence": "There are no categories or chart labels."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels on the slide."
+        "evidence": "No horizontal bars appear on the white slide."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide contains no UK government chart or category labels."
+        "evidence": "The slide has no UK government chart and The ask is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "“The ask” is written out and the slide contains no technical figure."
+        "evidence": "No technical figure or squeezed category labels appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The “The ask” label measures 5.69:1 against the slide background."
+        "evidence": "The saturated blue lead and gray support sit on white with clear contrast."
       }
     },
     "editorial": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The $14M funding request for store expansion stands alone, with a short payback line supporting it."
+        "evidence": "A single store expansion request is supported by one line giving its payback assumption."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The statement begins “We need $14M” and completes that single thought with the purpose, location and deadline."
+        "evidence": "We need $14M introduces one complete assertion, ending with the Q3 2027 deadline."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The opening words immediately give the amount and purpose, and the second line gives the location and deadline."
+        "evidence": "The two prominent lines state the amount and store count first, then the location and time."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The two headline lines are the largest text on the slide and sit amid generous open space."
+        "evidence": "The black headline is much larger than the orange lead and brown-gray support and has open space around it."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The large dark serif headline has substantial main strokes and straightforward letterforms."
+        "evidence": "The large, dark serif has robust main strokes and readily distinguishable letters."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The short rust-colored “The ask” appears above the headline in smaller type."
+        "evidence": "The ask sits before the statement in small rust-colored text."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The payback line sits directly under the headline in much smaller, lighter type."
+        "evidence": "The smaller single line about 26-month payback is directly below the headline."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The lines beginning “We need” and “Benelux” start on the same left edge."
+        "evidence": "Both lines start at the left edge shared with the lead and payback line."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a funding statement with a payback line and has no statistical chart."
+        "evidence": "The slide has a statement and no statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide presents a funding request and contains no finding-led chart."
+        "evidence": "The slide gives a funding request without a plotted exhibit."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The large sentence is a standalone funding request with no ONS-style chart."
+        "evidence": "The large type is a statement, and there is no ONS-style chart."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The request appears as standalone text with no ONS-style chart."
+        "evidence": "There is no ONS chart, and the statement places the funding amount in its opening phrase."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The payback line supports the funding request and there is no statistical chart."
+        "evidence": "Payback is given as text below the request and there is no statistical chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Only a lead, funding statement and payback line are visible, with no C4 diagram."
+        "evidence": "The cream slide contains no C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The funding request appears as a standalone statement with no IBCS exhibit."
+        "evidence": "The slide contains an investment request without an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The measured ratios are 15.44:1 for the headline, 5.31:1 for the lead and 5.98:1 for the payback line."
+        "evidence": "The near-black statement, rust lead and brown-gray support contrast with cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "“The ask” names the section immediately below it, where the funding request appears."
+        "evidence": "The ask immediately precedes the specific request for Benelux expansion funding."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "“The ask” uses plain language to identify the funding request introduced by “We need $14M.”"
+        "evidence": "The ask uses plain wording to name the request introduced by We need."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text runs horizontally and the slide has no chart labels."
+        "evidence": "The lead, headline and support all read horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The slide shows a funding request and has no chart categories."
+        "evidence": "The only short label is The ask and the slide has no chart categories."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels on the slide."
+        "evidence": "No bars are drawn beside the text."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide contains no UK government chart or category labels."
+        "evidence": "There is no government chart, and the rust lead itself is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "“The ask” is written out and the slide contains no technical figure."
+        "evidence": "The slide has no technical figure with abbreviated category labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The “The ask” label measures 5.31:1 against the slide background."
+        "evidence": "The rust lead and dark support have clear contrast against the warm off-white background."
       }
     },
     "midnight": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The $14M funding request for store expansion stands alone, with a short payback line supporting it."
+        "evidence": "The slide presents one funding request, with a subordinate line about its payback."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The statement begins “We need $14M” and completes that single thought with the purpose, location and deadline."
+        "evidence": "We need $14M to open 40 stores in Benelux by the end of Q3 2027 is a single assertion."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The opening words immediately give the amount and purpose, and the second line gives the location and deadline."
+        "evidence": "The large white statement exposes the funding amount and store count on the first line, and the location and deadline on the next."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The two headline lines are the largest text on the slide and sit amid generous open space."
+        "evidence": "The white headline is the largest and brightest content, with ample empty navy around the text."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The headline uses large, sturdy white sans-serif letters on navy."
+        "evidence": "The white headline uses large sans serif letters with substantial, even strokes."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The short light blue “The ask” appears above the headline in smaller type."
+        "evidence": "The small bright-blue The ask precedes the statement."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The payback line sits directly under the headline in much smaller, lighter type."
+        "evidence": "The smaller blue-gray payback line runs directly beneath the two white lines."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The lines beginning “We need” and “Benelux” start on the same left edge."
+        "evidence": "We need and Benelux start at the same margin."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a funding statement with a payback line and has no statistical chart."
+        "evidence": "The large text is a statement without a statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide presents a funding request and contains no finding-led chart."
+        "evidence": "The slide has no general-audience chart exhibit."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The large sentence is a standalone funding request with no ONS-style chart."
+        "evidence": "The funding statement is the only headline and no ONS chart accompanies it."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The request appears as standalone text with no ONS-style chart."
+        "evidence": "No ONS chart appears, and the request starts with the amount required."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The payback line supports the funding request and there is no statistical chart."
+        "evidence": "The payback assumption appears as supporting copy without a chart."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Only a lead, funding statement and payback line are visible, with no C4 diagram."
+        "evidence": "The navy slide shows no C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The funding request appears as a standalone statement with no IBCS exhibit."
+        "evidence": "The statement asks for funding without presenting an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The measured ratios are 16.71:1 for the headline, 6.68:1 for the lead and 7.35:1 for the payback line."
+        "evidence": "The near-white headline and lighter blue-gray support are clear against deep navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "“The ask” names the section immediately below it, where the funding request appears."
+        "evidence": "The ask sits directly above the statement of what is needed."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "“The ask” uses plain language to identify the funding request introduced by “We need $14M.”"
+        "evidence": "The ask is an ordinary label for the funding request spelled out underneath."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text runs horizontally and the slide has no chart labels."
+        "evidence": "The small blue lead and the two text blocks all read horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The slide shows a funding request and has no chart categories."
+        "evidence": "There are no chart categories on the slide."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels on the slide."
+        "evidence": "No horizontal data bars are shown."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide contains no UK government chart or category labels."
+        "evidence": "No UK government chart appears, and the lead is set in sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "“The ask” is written out and the slide contains no technical figure."
+        "evidence": "There is no technical figure with abbreviated labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The “The ask” label measures 6.68:1 against the slide background."
+        "evidence": "The bright blue lead and light slate support stand out on the dark navy surface."
       }
     },
     "neutral": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The $14M funding request for store expansion stands alone, with a short payback line supporting it."
+        "evidence": "The only main content is the $14M ask, accompanied by a short line on payback."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The statement begins “We need $14M” and completes that single thought with the purpose, location and deadline."
+        "evidence": "We need $14M to open 40 stores in Benelux by the end of Q3 2027 forms one declarative sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The opening words immediately give the amount and purpose, and the second line gives the location and deadline."
+        "evidence": "The amount and store count are immediately visible in a short, two-line statement."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The two headline lines are the largest text on the slide and sit amid generous open space."
+        "evidence": "The black headline is much larger than surrounding text and the rest of the white slide is open."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The headline uses large, heavy near-black sans-serif letters."
+        "evidence": "The headline is large with bold, simple sans serif strokes."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The short blue “The ask” appears above the headline in smaller type."
+        "evidence": "The short blue lead The ask sits above the first line at the left."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The payback line sits directly under the headline in much smaller, lighter type."
+        "evidence": "The payback text is smaller and gray directly under the black statement."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The lines beginning “We need” and “Benelux” start on the same left edge."
+        "evidence": "Both lines of the statement are flush to the left of the lead and support."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a funding statement with a payback line and has no statistical chart."
+        "evidence": "There is a headline statement but no statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide presents a funding request and contains no finding-led chart."
+        "evidence": "The requested amount appears as prose without a chart to summarize."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The large sentence is a standalone funding request with no ONS-style chart."
+        "evidence": "The slide includes no ONS-style chart title."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The request appears as standalone text with no ONS-style chart."
+        "evidence": "The funding amount appears up front and no ONS-style chart is present."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The payback line supports the funding request and there is no statistical chart."
+        "evidence": "The line on payback supports the statement and there is no statistical chart."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Only a lead, funding statement and payback line are visible, with no C4 diagram."
+        "evidence": "There is no C4 diagram to title."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The funding request appears as a standalone statement with no IBCS exhibit."
+        "evidence": "The investment request appears without an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The measured ratios are 17.63:1 for the headline, 5.90:1 for the lead and 5.96:1 for the payback line."
+        "evidence": "The black statement and dark gray support are clear on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "“The ask” names the section immediately below it, where the funding request appears."
+        "evidence": "The ask plainly refers to the funding request below."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "“The ask” uses plain language to identify the funding request introduced by “We need $14M.”"
+        "evidence": "The simple label The ask matches the plain wording of the request below it."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text runs horizontally and the slide has no chart labels."
+        "evidence": "The blue lead and both other text sizes read horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The slide shows a funding request and has no chart categories."
+        "evidence": "No chart categories appear."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels on the slide."
+        "evidence": "There are no horizontal bars or adjacent labels."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide contains no UK government chart or category labels."
+        "evidence": "The ask is sans serif and no government chart is shown."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "“The ask” is written out and the slide contains no technical figure."
+        "evidence": "The slide contains no technical figure labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The “The ask” label measures 5.90:1 against the slide background."
+        "evidence": "The blue lead and dark gray support stand out against white."
       }
     },
     "technical": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "The $14M funding request for store expansion stands alone, with a short payback line supporting it."
+        "evidence": "A single Benelux funding request dominates and the payback projection supports it."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "The statement begins “We need $14M” and completes that single thought with the purpose, location and deadline."
+        "evidence": "The two lines form one declarative sentence with We need as its main clause."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "The opening words immediately give the amount and purpose, and the second line gives the location and deadline."
+        "evidence": "The amount, number of stores, region and deadline are easy to pick up in two large lines."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The two headline lines are the largest text on the slide and sit amid generous open space."
+        "evidence": "The headline's navy weight and size distinguish it from the small lead and support, with open space on all sides."
       },
       "statement-legible-weight": {
         "answer": "yes",
-        "evidence": "The headline uses large, heavy navy sans-serif letters."
+        "evidence": "The statement uses large and heavy sans serif letters with simple shapes."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "The short deep blue “The ask” appears above the headline in smaller type."
+        "evidence": "The small blue The ask comes before the main text."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "The payback line sits directly under the headline in much smaller, lighter type."
+        "evidence": "The narrower slate line about 26 months of payback is directly below the headline."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "The lines beginning “We need” and “Benelux” start on the same left edge."
+        "evidence": "The starts of We need and Benelux share an edge."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a funding statement with a payback line and has no statistical chart."
+        "evidence": "The slide is organized around prose and includes no statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide presents a funding request and contains no finding-led chart."
+        "evidence": "There is no chart exhibit to supply a finding."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The large sentence is a standalone funding request with no ONS-style chart."
+        "evidence": "The funding request is the only headline and no ONS chart is shown."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The request appears as standalone text with no ONS-style chart."
+        "evidence": "The request leads with the required amount and there is no ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The payback line supports the funding request and there is no statistical chart."
+        "evidence": "The support names a payback assumption and the slide contains no chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Only a lead, funding statement and payback line are visible, with no C4 diagram."
+        "evidence": "The pale slide contains no diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The funding request appears as a standalone statement with no IBCS exhibit."
+        "evidence": "A funding amount appears in prose without an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The measured ratios are 15.91:1 for the headline, 7.46:1 for the lead and 7.22:1 for the payback line."
+        "evidence": "The deep navy headline, blue lead and slate support are clear on the pale field."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "“The ask” names the section immediately below it, where the funding request appears."
+        "evidence": "The ask immediately introduces the amount needed to open stores."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "“The ask” uses plain language to identify the funding request introduced by “We need $14M.”"
+        "evidence": "The plain lead The ask is consistent with the direct wording We need."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text runs horizontally and the slide has no chart labels."
+        "evidence": "The lead and all other text sit on horizontal baselines."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The slide shows a funding request and has no chart categories."
+        "evidence": "There are no chart categories to shorten."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars or bar labels on the slide."
+        "evidence": "The slide has no horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide contains no UK government chart or category labels."
+        "evidence": "The slide has no government chart and the lead is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "“The ask” is written out and the slide contains no technical figure."
+        "evidence": "There is no technical figure on the slide."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The “The ask” label measures 7.46:1 against the slide background."
+        "evidence": "The small deep-blue lead and dark slate support contrast clearly with the pale blue-gray background."
       }
     }
   }

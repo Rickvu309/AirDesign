@@ -1,363 +1,175 @@
 {
   "block": "issue-tree",
-  "definition": "sha256:3bf7b4cdbacb06dda2446e3dd65f0be4c1d1b365aef9bbcf266ed8edc0f52452",
+  "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
   "checklist": "sha256:5a915ca551b145c85a993421d125e0582f4c19ca34f787519d84dd0ca89c07ab",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "One boxed root at far left reads 'Why did operating profit fall 12% in Q3?' and sits alone in its column."
+        "evidence": "Left-most boxed root reads Why did operating profit fall 12% in Q3?"
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Revenue fell vs Costs rose, then Prices/Volume/Mix, then customers vs basket size, then cost of goods vs operating costs each name different parts of their parent."
+        "evidence": "Revenue fell vs Costs rose, and prices vs volume vs mix, and fewer customers vs smaller baskets are distinct parts."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Profit splits into revenue and costs, revenue into price, volume and mix, volume into customer count and basket size, costs into cost of goods and operating costs, which covers each parent."
+        "evidence": "Revenue and costs together explain a profit fall, and each sub-split (price, volume, mix; cost of goods, operating costs) covers its parent."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "Root leads to Revenue fell, then Volume fell, then 'Fewer customers ordered: active accounts down 9%', each step more specific and each leaf carries a Proven/Disproven/Open status to investigate."
+        "evidence": "Branches narrow from profit fall to Revenue fell, Volume fell, then Fewer customers ordered: active accounts down 9%."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "Every node hangs off one bracket from one parent; the Revenue spine and the Costs spine are separated by a clear gap, so no node has two possible parents."
+        "evidence": "Each node hangs off one bracket line that leads back to a single parent and then to the root."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose are stacked in one column (x about 424) as peers, with the root alone in the column to their left."
+        "evidence": "Revenue fell and Costs rose stand in one column to the right of the root, which is alone in its column."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "All elbow connectors run in the gutters between columns and stop at node edges; none passes through a box or crosses another branch."
+        "evidence": "Connectors run in the gaps and no line crosses a node or another branch; the Revenue fell stub sits slightly above Volume fell but does not cross anything."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box (root, Revenue fell, Costs rose, Volume fell) carries a bold visible name, and the leaves are named in text."
+        "evidence": "Every node has visible text."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "This is an issue tree, not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; rule does not apply."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components appear; rule does not apply."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not C4; the only shape difference (blue outline on the highlighted path, grey fill on Costs rose) is visible as the traced path and needs no C4 key."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN and no gateways in this image; rule does not apply."
+        "evidence": "Not a BPMN diagram; not applicable."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not C4; blue outline is used consistently for the highlighted path boxes and light grey fill for unhighlighted Costs rose."
+        "evidence": "Not a C4 diagram; blue outline consistently marks the proven path."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold text on pale grey-blue boxes and dark slate leaf text on white are clearly above 4.5:1."
+        "evidence": "Dark text on pale fills and slate grey leaf text on white both clear 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Proven/Disproven/Open sit in a right column on the same baseline as each leaf row, including centred on the two-line 'Fewer customers ordered' row, so each names its leaf."
+        "evidence": "Proven, Open and Disproven sit in the same row as the leaf they judge."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No separate exhibit text; the plain words Proven, Disproven and Open are used the same way on every row."
+        "evidence": "Labels use plain words Proven, Open, Disproven and match the node wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every node and status label is set horizontally."
+        "evidence": "All text, including the status labels, is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest leaf, 'Fewer customers ordered: active accounts down 9%', wraps to two lines rather than being cut, and its meaning stays whole."
+        "evidence": "Category names are short; the longer leaf text is a full phrase and not truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars in this image, so the rule does not apply."
+        "evidence": "No bars here, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans serif face."
+        "evidence": "All text is a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only Q3, % and $41M appear, which are standard and not invented to fit."
+        "evidence": "Only Q3 and $41M appear, no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate grey leaf text, bold grey 'Disproven' and blue 'Proven' on white all read clearly, comfortably above 4.5:1."
+        "evidence": "Slate status labels and the blue Proven are readable on white above 4.5:1."
       }
     },
     "consulting": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "Single boxed root 'Why did operating profit fall 12% in Q3?' at the far left, on its own."
+        "evidence": "Boxed root states Why did operating profit fall 12% in Q3?"
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Revenue vs costs, price vs volume vs mix, customer count vs basket size, cost of goods vs operating costs are each distinct slices of the parent."
+        "evidence": "Revenue fell and Costs rose are distinct and so are price, volume and mix, and customer count and basket size."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Revenue and costs account for profit, and the sub-splits under each (price/volume/mix, customers/basket, goods/operating costs) cover their parents."
+        "evidence": "Each split covers its parent: revenue and costs for profit, price volume mix for revenue."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The blue path Root, Revenue fell, Volume fell, 'Fewer customers ordered' narrows to a testable fact, and every leaf has a status."
+        "evidence": "The tree moves from the question to Volume fell to active accounts down 9%."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "Each node connects by one bracket to one parent; the Revenue and Costs spines stop and start with a visible gap between them."
+        "evidence": "Every node connects by one bracket to one parent."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose form one column of two peers, the root sits alone to their left."
+        "evidence": "Revenue fell and Costs rose share the second column, with the root alone in the first."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "Grey and blue elbow links stay in the gutters and touch only the boxes they join; no line crosses a node or another branch."
+        "evidence": "Lines run in the gaps and none crosses a node or another branch."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "All four boxes show bold names: the question, Revenue fell, Volume fell and Costs rose."
+        "evidence": "Each node has a visible label."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Issue tree rather than C4; rule not applicable."
+        "evidence": "Not C4; not applicable."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "No C4 nodes here; rule not applicable."
+        "evidence": "Not C4; not applicable."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components; rule not applicable."
+        "evidence": "Not C4; not applicable."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not C4; the bright blue outline marks the investigated path and the grey unoutlined Costs rose box is the visible contrast."
+        "evidence": "Not C4; not applicable."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways present; rule not applicable."
+        "evidence": "Not BPMN; not applicable."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not C4; blue outline marks the same meaning on root, Revenue fell and Volume fell, and grey fill is used for Costs rose."
+        "evidence": "Not C4; royal-blue outline is used consistently for the proven path."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold text on light grey boxes is high contrast; the mid-grey leaf text on white still reads above 4.5:1."
+        "evidence": "Dark text on light grey boxes and mid-grey leaf text on white all exceed 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Status words in the right column line up with their leaf row baselines, and Proven is centred on the two-line customers row."
+        "evidence": "Status words align on the same line as the leaf each one describes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No separate exhibit text to compare; Proven, Disproven and Open are plain and used consistently."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including status labels, runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The long customers leaf wraps onto a second line in full instead of being truncated."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are drawn; rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels use a sans serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3, 12%, 9% and $41M appear, all standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey 'Disproven', blue 'Proven' and black 'Open' on white are all readable and above 4.5:1."
-      }
-    },
-    "editorial": {
-      "issue-root": {
-        "answer": "yes",
-        "evidence": "One boxed question 'Why did operating profit fall 12% in Q3?' stands alone on the left on a cream background."
-      },
-      "issue-sibling-separation": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose, price/volume/mix, customers vs basket size and cost of goods vs operating costs each cover different ground."
-      },
-      "issue-sibling-coverage": {
-        "answer": "yes",
-        "evidence": "Each split is exhaustive for its parent: revenue plus costs for profit, price, volume and mix for revenue, customers and basket for volume, goods and operating for costs."
-      },
-      "issue-decomposition": {
-        "answer": "yes",
-        "evidence": "Moving right the rust-outlined path goes from the question to Revenue fell, Volume fell, then 'Fewer customers ordered: active accounts down 9%', each more specific."
-      },
-      "issue-single-parent": {
-        "answer": "yes",
-        "evidence": "Every child joins a single bracket from its parent and the two spines at x about 704 do not touch, so the chains are unambiguous."
-      },
-      "issue-rank": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose share one column as peers, with the root in its own column."
-      },
-      "issue-routing": {
-        "answer": "yes",
-        "evidence": "Rust and brown elbow connectors run through the gaps between columns and never cut across a box or a neighbouring branch."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The root, Revenue fell, Volume fell and Costs rose boxes each carry a bold visible name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "This is an issue tree, not C4; rule does not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes in this exhibit; rule does not apply."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components; rule does not apply."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; rust outline versus plain beige fill on Costs rose is the only variation and reads as the highlighted path."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN present; rule does not apply."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; rust outline is used the same way on all three highlighted-path boxes and beige is used for the unhighlighted one."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold text on beige boxes is high contrast, and the warm grey leaf text on cream, while the lightest in the set, still reads clearly."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each rust, grey or black status word sits on the same line as its leaf, with Proven centred beside the two-line customers leaf."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No accompanying exhibit text; Proven, Disproven and Open are plain and repeated consistently."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and node text are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest leaf wraps to two lines with all words intact rather than being clipped."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear; rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is set in a sans serif face throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3, % and $41M appear, which are established forms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey 'Disproven' and rust 'Proven' on cream are legible; they look at about 4.5:1 or better, the lightest in the set but still passing by eye."
-      }
-    },
-    "midnight": {
-      "issue-root": {
-        "answer": "yes",
-        "evidence": "One boxed root 'Why did operating profit fall 12% in Q3?' at left on the dark navy background."
-      },
-      "issue-sibling-separation": {
-        "answer": "yes",
-        "evidence": "Revenue vs costs, price vs volume vs mix, customers vs basket size, goods vs operating costs are distinct parts of each parent."
-      },
-      "issue-sibling-coverage": {
-        "answer": "yes",
-        "evidence": "The visible siblings under each parent add up to it: profit is revenue and costs, revenue is price, volume and mix, volume is customers and basket."
-      },
-      "issue-decomposition": {
-        "answer": "yes",
-        "evidence": "The blue-outlined path runs Root, Revenue fell, Volume fell, 'Fewer customers ordered: active accounts down 9%', getting more specific each step."
-      },
-      "issue-single-parent": {
-        "answer": "yes",
-        "evidence": "Each node is joined by a single bracket to one parent and the two spines under Revenue and Costs are visibly separate."
-      },
-      "issue-rank": {
-        "answer": "yes",
-        "evidence": "Revenue fell and Costs rose are two peers in one column, root alone on the rank before them."
-      },
-      "issue-routing": {
-        "answer": "yes",
-        "evidence": "Thin light connectors run through the gutters and do not pass through any box or cross another branch."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The four boxes carry bold white names: the root question, Revenue fell, Volume fell, Costs rose."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Issue tree, not a C4 diagram; rule does not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes shown; rule does not apply."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components; rule does not apply."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; the blue outline marks the investigated path against the plain navy Costs rose box."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways present; rule does not apply."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; blue outline is applied consistently to root, Revenue fell and Volume fell, with a plain fill for Costs rose."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White bold text on dark navy boxes and light grey leaf text on the near-black navy page are well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Right-hand status words align with the row of the leaf they judge, Proven sitting beside the two-line customers leaf."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No exhibit text to compare against; Proven, Disproven and Open are plain, repeated words."
+        "evidence": "Proven, Open and Disproven are plain terms used consistently."
       },
       "label-horizontal": {
         "answer": "yes",
@@ -365,187 +177,187 @@
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The long customers leaf wraps to two lines with nothing cut off."
+        "evidence": "Category names are short and none is clipped."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bars in the image; rule does not apply."
+        "evidence": "No bars present, so not applicable."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are in a sans serif typeface."
+        "evidence": "All text is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only Q3, % and $41M are used; nothing invented."
+        "evidence": "No new abbreviations beyond Q3 and $41M."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey 'Disproven', light blue 'Proven' and white 'Open' on dark navy are all clearly legible and above 4.5:1."
+        "evidence": "Grey Disproven and blue Proven labels read clearly on white."
       }
     },
-    "neutral": {
+    "editorial": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "A single blue-outlined box at left states 'Why did operating profit fall 12% in Q3?' and nothing else shares its column."
+        "evidence": "Rust-outlined root box on the left asks why operating profit fell 12% in Q3."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose, price, volume and mix, customers and basket size, goods and operating costs each address separate parts."
+        "evidence": "Revenue fell versus Costs rose, price versus volume versus mix, and customers versus basket size are distinct."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Under each parent the visible siblings would together answer it: revenue plus costs for profit, price, volume, mix for revenue, customers and basket for volume."
+        "evidence": "Each set of siblings accounts for its parent within the stated question."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "Following Revenue fell to Volume fell to 'Fewer customers ordered: active accounts down 9%' gives a narrowing, checkable question with a Proven tag."
+        "evidence": "Branches get more specific down to Fewer customers ordered: active accounts down 9%."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "Every node hangs from one bracket off one parent, and the Revenue and Costs spines do not join."
+        "evidence": "Every node traces through one bracket to a single parent up to the root."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose sit stacked in one column at the same indent, root on its own rank to the left."
+        "evidence": "Revenue fell and Costs rose share the same column, root alone to the left."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "Blue and grey elbow lines travel the gaps between columns and none crosses a box, label or other branch."
+        "evidence": "Connector lines stay within the gaps and do not cross boxes or each other."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Root, Revenue fell, Volume fell and Costs rose each have a bold visible name."
+        "evidence": "All nodes carry readable names."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "This is an issue tree, so C4 node types do not apply."
+        "evidence": "Not C4; not applicable."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "No C4 nodes; rule does not apply."
+        "evidence": "Not C4; not applicable."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components; rule does not apply."
+        "evidence": "Not C4; not applicable."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not C4; blue outline on the investigated path versus unoutlined grey Costs rose is plainly visible."
+        "evidence": "Not C4; not applicable."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways shown; rule does not apply."
+        "evidence": "Not BPMN; not applicable."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not C4; blue outline is used identically on root, Revenue fell and Volume fell, grey fill on Costs rose."
+        "evidence": "Not C4; rust outline is used consistently for the highlighted branch."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold text on pale lilac-grey boxes is high contrast and grey leaf text on white reads above 4.5:1."
+        "evidence": "Dark text on beige and muted brown-grey leaf text on cream stay above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each status word shares a row with its leaf text, and Proven is centred next to the two-line customers leaf."
+        "evidence": "Each status word sits level with its own leaf."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No exhibit text beyond the tree; status vocabulary is the same plain trio on every row."
+        "evidence": "Proven, Open and Disproven are plain and consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All node and status text is horizontal."
+        "evidence": "Every label is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The long customers leaf wraps in full across two lines, no truncation."
+        "evidence": "No category label is overly long or truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars here; rule does not apply."
+        "evidence": "No bar chart, so not applicable."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Text is a clean sans serif everywhere."
+        "evidence": "Text is set in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only Q3, % and $41M, which are standard."
+        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Grey 'Disproven', blue 'Proven' and black 'Open' on white read clearly and are above 4.5:1."
+        "evidence": "Rust Proven and grey Disproven read clearly on cream, above 4.5:1."
       }
     },
-    "technical": {
+    "midnight": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "One boxed root 'Why did operating profit fall 12% in Q3?' alone at the left edge of the tree."
+        "evidence": "The blue-outlined root box states the profit question."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Revenue vs costs, price vs volume vs mix, customers vs basket size, goods vs operating costs are distinct sub-questions of their parents."
+        "evidence": "Siblings at every level (revenue and costs; price, volume, mix; customers and basket) are distinct."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Together the siblings under each parent account for it: revenue and costs for profit, price, volume and mix for revenue, customers and basket for volume."
+        "evidence": "Each sibling set covers its parent question."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "Root to Revenue fell to Volume fell to 'Fewer customers ordered: active accounts down 9%' narrows to a specific investigated fact with a Proven tag."
+        "evidence": "Branches narrow from Revenue fell to Volume fell to active accounts down 9%."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "Each node connects by one bracket to one parent, and the Revenue and Costs spines at x about 704 end and start with a clear gap."
+        "evidence": "Each node has one bracket back to one parent."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose are two peers stacked in a single column, the root on its own rank at left."
+        "evidence": "Revenue fell and Costs rose are stacked in one column beside the lone root."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "Navy elbow connectors stay in the gutters and none runs through a box, text or another branch."
+        "evidence": "Lines pass only between nodes with no crossings."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box (root, Revenue fell, Volume fell, Costs rose) shows a bold readable name."
+        "evidence": "All nodes are named in white text."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Issue tree, not C4; rule does not apply."
+        "evidence": "Not C4; not applicable."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "No C4 nodes in the image; rule does not apply."
+        "evidence": "Not C4; not applicable."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "No C4 containers or components; rule does not apply."
+        "evidence": "Not C4; not applicable."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Not C4; navy outline versus plain pale fill on Costs rose reads as highlighted path and needs no key."
+        "evidence": "Not C4; not applicable."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways appear; rule does not apply."
+        "evidence": "Not BPMN; not applicable."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not C4; navy outline is used the same on root, Revenue fell and Volume fell, pale fill alone on Costs rose."
+        "evidence": "Not C4; the blue outline consistently marks the proven path."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold text on pale blue boxes and slate leaf text on near-white page are well above 4.5:1."
+        "evidence": "White text on dark navy and muted grey text on navy are well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Status words sit on the same line as their leaves; the two-line leaves have Proven and Disproven vertically centred beside them."
+        "evidence": "Status labels share a row with the leaf they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No exhibit text to compare; Proven, Disproven and Open are consistent plain words."
+        "evidence": "Proven, Open and Disproven are plain terms."
       },
       "label-horizontal": {
         "answer": "yes",
@@ -553,23 +365,211 @@
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The two long customer leaves wrap to two lines each with full wording kept."
+        "evidence": "No long category names needing shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bars drawn; rule does not apply."
+        "evidence": "No bars, not applicable."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Every label is set in a sans serif face."
+        "evidence": "Sans serif throughout."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only Q3, % and $41M appear, all established."
+        "evidence": "No new abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate 'Disproven', blue 'Proven' and near-black 'Open' on near-white are clearly legible and above 4.5:1."
+        "evidence": "Light blue Proven and grey Disproven read clearly on dark navy."
+      }
+    },
+    "neutral": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "Root box carries the question Why did operating profit fall 12% in Q3?"
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Sibling questions at each level address separate parts."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Revenue and costs, and price/volume/mix, cover their parents."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Branches reach specific findings like active accounts down 9%."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Every node connects through one bracket to one parent."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose align in a single column with the root by itself."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "No connector crosses a node or another branch."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes show names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not C4; not applicable."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not C4; not applicable."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not C4; not applicable."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not C4; not applicable."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not BPMN; not applicable."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not C4; blue outline consistently shows the proven branch."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on pale fill and grey leaf text on white are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each status label sits on the same line as its leaf."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent words Proven, Open, Disproven."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long categories are cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 and $41M, no made-up abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey Disproven and blue Proven are readable on white."
+      }
+    },
+    "technical": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "Boxed root states the question about the 12% operating profit fall in Q3."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Siblings (revenue/costs, price/volume/mix, customers/basket, COGS/operating costs) are distinct."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Each sibling set covers its parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Branches narrow to testable items like accounts down 9%."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each node has one parent line back to the root."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose form one column beside the lone root."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Connectors run in the gaps, with the Revenue fell line passing straight into Volume fell and no crossings."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes are named."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not C4; not applicable."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not C4; not applicable."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not C4; not applicable."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not C4; not applicable."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not BPMN; not applicable."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not C4; the navy outline marks the proven path consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale fills and slate leaf text on off-white are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Status labels sit level with their leaves, including the two-line Each customer ordered less entry."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Proven, Open and Disproven are plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Long leaf text wraps to two lines instead of being cut."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue Proven and slate Disproven are legible on the off-white ground."
       }
     }
   }
