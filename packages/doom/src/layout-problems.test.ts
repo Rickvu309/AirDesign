@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { rules } from "./testing/problem-rules.js"
-import { block, label, measure, plainTheme, spot } from "./testing/doom-fixtures-art.js"
+import { block, column, label, measure, plainTheme, spot } from "./testing/doom-fixtures-art.js"
 import { type TreeNode, doomFromTree } from "./doom-tree.js"
 import { layoutProblems, touchedSlides, unmeasuredTexts } from "./layout-problems.js"
 
@@ -33,6 +33,26 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
       label("title", chars, { box: spot(100, 100, w, h) }, { ...fixed, ...text, overflow: "ellipsis" }),
     ])
     expect(problems).toEqual([expect.objectContaining({ code: "overflow", ellipsis: side })])
+  })
+
+  it("names a fixed frame too short for the words its layout holds, not where those words run into the layer below", () => {
+    const { ids, problems } = found([
+      {
+        type: "frame",
+        name: "words",
+        props: { box: spot(100, 100, 200, 80), layout: column({}, 20) },
+        children: [
+          {
+            type: "frame",
+            name: "figures",
+            props: { box: spot(0, 0, 200, 30), sizing: { w: "fill", h: "fill" }, layout: column() },
+            children: [label("figure", "aaaa bbbb cccc dddd", { sizing: { w: "fill", h: "hug" } })],
+          },
+          label("credit", "eeee ffff", { sizing: { w: "fill", h: "hug" } }),
+        ],
+      },
+    ])
+    expect(problems).toEqual([{ code: "overflow", node: ids.figures, need: 60, room: 30 }])
   })
 
   it("finds no overflow in a box that grows with its words", () => {
