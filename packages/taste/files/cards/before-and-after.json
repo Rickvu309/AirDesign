@@ -1,0 +1,157 @@
+{
+  "name": "before-and-after",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show one subject in two states, as it is now and as it will be, side by side under headings that name each state, with the change marked between them. Use it when the point is what a change does to the same thing.",
+  "references": [
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 39,
+      "what was measured": "Printed slide 37, four aspects of field collection, each a row with a From... box and a ...To box joined by a grey arrow in the gutter. Source page [780.1, 540.0] pt fitted at 2.000 px/pt to 1560.2 x 1080 px. Before box [507.2, 348.6, 937.1, 449.6] and after box [1058.3, 348.6, 1488.2, 449.6], each 429.9 x 101.0; arrow [977.9, 344.3, 1019.9, 457.5], 42.0 px wide. Measured panel-balance 100.0 and gutter-share 12.4."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 42,
+      "what was measured": "Printed slide 40, three aspects of community collaboration on the same From.../...To template, the first row carrying a screenshot of today's Facebook page against a screenshot of the proposed open-data map. Same page geometry and the same box and arrow boxes as printed slide 37. Measured panel-balance 100.0 and gutter-share 12.4."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 43,
+      "what was measured": "Printed slide 41, five governance changes on the same From.../...To template, the most pairs of the five references. Same page geometry; pair boxes at y 348.6, 483.5, 618.3, 748.9 and 888.1, each 429.9 x 101.0, with the before box of a pair offset up to 9.3 px from its after box. Measured panel-balance 100.0 and gutter-share 12.4."
+    },
+    {
+      "title": "Bain for UC Berkeley, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 74,
+      "what was measured": "Printed slide 74, \"Gap exists between current state and future vision for IT\": four aspects as rows under the headings Where we are and Where we want to be, each row a named aspect tile, an illustration, the present text, a yellow arrow and the target text, split by dashed row rules. Source page [792.0, 612.0] pt fitted at 1.7647 px/pt to 1397.6 x 1080 px. Heading boxes [346.4, 189.7, 796.2, 269.8] and [815.7, 189.7, 1342.2, 269.8]; row arrows [778.9, 325.7, 830.1, 409.6] and three more, each 51.2 px wide. Measured panel-balance 85.4 and gutter-share 2.0."
+    },
+    {
+      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 36,
+      "what was measured": "Printed slide 35, three functions as rows under Current state (as of 4/2011) and Recommended future state, each row opening with a function name in its own left column and an arrow in the gutter. Source page [756.1, 540.0] pt fitted at 2.000 px/pt to 1512.2 x 1080 px. Heading boxes [232.7, 164.9, 786.6, 227.9] and [838.5, 164.9, 1483.0, 227.9]; row name column [34.3, 241.8, 211.3, 563.6]; gutter arrows [797.8, 250.6, 838.5, 563.6], 40.7 px wide. Measured panel-balance 85.9 and gutter-share 4.2."
+    }
+  ],
+  "rules": [
+    {
+      "id": "before-after-same-subject",
+      "rule": "Are both sides the same subject in two states, rather than two different things or two competing proposals?",
+      "source": {
+        "id": "REF-BCG-DALLAS",
+        "section": "Printed slides 37, 40 and 41, each row the same activity before and after. Observed in 5 of 5 references. Two different options go to the comparison block."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "before-after-state-order",
+      "rule": "Does the present or earlier state sit left of the later state, with each heading naming its state and, where it matters, its date?",
+      "source": {
+        "id": "REF-BCG-NYCHA",
+        "section": "Printed slide 35, Current state (as of 4/2011) left and Recommended future state right. Observed in 5 of 5 references: From.../...To, Where we are / Where we want to be, Today's / recommended."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "before-after-even-treatment",
+      "rule": "Is every adjustment of crop, scale, colour or emphasis applied to both states alike, with nothing applied selectively to one side?",
+      "source": {
+        "id": "FIELD-jama-instructions-for-authors",
+        "section": "Image Integrity: \"Digital adjustments of brightness, contrast, or color applied uniformly to an entire image are permissible\" and \"Selective adjustments applied to individual elements in an image are not permissible.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "before-after-states-separated",
+      "rule": "Are the two states visibly separated and labelled, by a dividing line, a border or a panel heading, so they cannot be read as one continuous picture or list?",
+      "source": {
+        "id": "FIELD-jama-instructions-for-authors",
+        "section": "Image Integrity: juxtaposition of elements from different images, as in a composite, \"must be clearly indicated by the addition of dividing lines, borders, and/or panel labels.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "before-after-matching-aspects",
+      "rule": "Do the two sides cover the same aspects in the same order, so every point on the left has its counterpart on the right or an explicit none?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Be Consistent"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "before-after-paired-rows",
+      "rule": "When several aspects change, is each one its own row with its before and its after on one line, rather than two free-running lists the reader must align?",
+      "source": {
+        "id": "REF-BAIN-UC-BERKELEY-2010",
+        "section": "Printed slide 74, four named aspects as rows split by dashed rules. Observed in 5 of 5 references, which carry 3 to 5 rows."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "before-after-change-named",
+      "rule": "Does the block say what changed, as a number, a marked arrow or a lead line, rather than leaving the reader to diff the two sides?",
+      "source": {
+        "id": "FIELD-research-based-principles-for-designing-multimedia-instruction-mayer-2023",
+        "section": "The Signaling Principle: \"People learn more deeply from a multimedia message when cues are added that highlight the organization of the essential material.\""
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 624 x 400 px",
+      "expected": "Keep the two states side by side and narrow the gutter to the low end of the measured range before touching the text. Drop to one row if a row's text would wrap past four lines."
+    },
+    {
+      "case": "Two aspects",
+      "expected": "Two rows under one pair of state headings. Keep both headings even with two rows: they carry which side is which."
+    },
+    {
+      "case": "Eight aspects",
+      "expected": "Above five rows, split the block across slides with the same headings and the same row order, or cut to the aspects the change turns on. The widest reference carries five rows."
+    },
+    {
+      "case": "Long state headings or one long side",
+      "expected": "Wrap inside the panel, give both headings the band height of the taller, and push the first row down together. Keep the two panels the same width."
+    },
+    {
+      "case": "A missing after value",
+      "expected": "Write what is not yet known in the after panel, as \"Target not set\" or \"To be agreed\", and keep the row. Never leave the after cell blank; a blank reads as nothing changing."
+    },
+    {
+      "case": "Pictures as the two states",
+      "expected": "Mask both to the same aspect ratio and crop, with no filter, zoom or highlight on one side only. Keep the picture pair inside the row's own panels, as the Dallas screenshot row does."
+    },
+    {
+      "case": "Two competing options rather than two states",
+      "expected": "Use the comparison block's versus variant. Before and after is one subject over time; comparison is two subjects at once."
+    },
+    {
+      "case": "More than two states, or named stages",
+      "expected": "Use the then and now block for three generations, or the process flow when the states are steps the reader must follow in order."
+    }
+  ],
+  "measures": [
+    {
+      "id": "before-after-panel-balance",
+      "what": "Narrower state panel width relative to the wider",
+      "how": "Take each state's heading or panel box width, excluding any row-name column at the left. Divide the narrower by the wider. Multiply by 100.",
+      "min": 85.4,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Five references across three published decks. The 100.0 end is the three Dallas slides, which draw both panels from one template; the 85.4 end is a Bain slide whose future-state heading runs wider than its current-state heading."
+    },
+    {
+      "id": "before-after-gutter-share",
+      "what": "Gap between the two state panels relative to their union width",
+      "how": "Subtract the right edge of the before panel from the left edge of the after panel. Divide by the union width of the two panels, excluding any row-name column. Multiply by 100.",
+      "min": 1.9,
+      "max": 12.4,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. The 12.4 end holds a free-standing arrow clear of both boxes; the 1.9 end runs the arrow across the row below the heading band instead, so the headings almost touch. In all five the arrow sits between the two states and never over text."
+    }
+  ]
+}
