@@ -1,9 +1,10 @@
+import * as doom from "@airdesign/doom"
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
-import { CardError, cards, checklistOf, digest, parseCard, sheetOf } from "./cards.js"
+import { CardError, cards, checklistOf, digest, drawingsOf, ownCode, parseCard, sheetOf } from "./cards.js"
 
 const register = new Map([
   ["READ", { id: "READ", read: "full" }],
@@ -159,5 +160,42 @@ describe("a digest", () => {
     })
     expect(sheetOf("kpi", asked).checklist).not.toBe(sheetOf("kpi", all).checklist)
     expect(sheetOf("kpi", asked).definition).toBe(sheetOf("kpi", all).definition)
+  })
+})
+
+describe("a block's definition", () => {
+  const definitionWith = (code: Partial<typeof ownCode>, block = "statement") =>
+    digest(drawingsOf(block, { ...ownCode, ...code }))
+
+  it("changes when Doom lays the same tree out differently", () => {
+    const halfRoom: typeof doom.measureWith = (widths) => {
+      const measure = doom.measureWith(widths)
+      return (text, theme, width, fit) => measure(text, theme, width === null ? null : width / 2, fit)
+    }
+    expect(definitionWith({ doom: { ...doom, measureWith: halfRoom } })).not.toBe(sheetOf("statement").definition)
+  })
+
+  it("changes when a style paints the same tree's words in another colour", () => {
+    const inked = ownCode.styles.map(({ id, theme }) => ({
+      id,
+      theme: { ...theme, colors: { ...theme.colors, text: theme.colors.accent1 } },
+    }))
+    expect(definitionWith({ styles: inked })).not.toBe(sheetOf("statement").definition)
+  })
+
+  it("keeps its definition when its repeated rows take other layer names", () => {
+    const renamed = (node: doom.TreeNode): doom.TreeNode => ({
+      ...node,
+      name: `renamed ${node.name ?? ""}`,
+      ...(node.children === undefined ? {} : { children: node.children.map(renamed) }),
+    })
+    const block: typeof ownCode.block = (name, raw, deck) => renamed(ownCode.block(name, raw, deck))
+    expect(definitionWith({ block }, "table")).toBe(sheetOf("table").definition)
+  })
+
+  it("is the definition on the block's sheet, drawn by the code it is given", () => {
+    expect(definitionWith({})).toBe(sheetOf("statement").definition)
+    const kpiInstead: typeof ownCode.block = (_name, raw, deck) => ownCode.block("kpi", raw, deck)
+    expect(definitionWith({ block: kpiInstead })).toBe(sheetOf("kpi").definition)
   })
 })
