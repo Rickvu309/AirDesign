@@ -1,0 +1,552 @@
+{
+  "block": "contact",
+  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "checklist": "sha256:dfadc309f2380309356243fc08e31b4ae81ed4c5e37af09503ff9f3bc22201e2",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Each of the three cards shows a +44 phone number and an @fathom.example email as live text."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "All three cards run name, role, phone, then email in the same sequence."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Every number uses '+44 20 7946 XXXX', and no address is given."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "The avatars are initials in circles, not photos, so there is no stock or missing portrait to judge."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "On each card the bold name is the top and largest line, followed by role, phone and email."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three evenly spaced equal columns each hold a circle avatar, name, role, phone and email."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart on this slide, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is shown; the slide is only contact cards."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart appears here."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "This is not an ONS-style chart, so the rule does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle is present to check."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is drawn on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text and blue-grey roles on white are well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name, role, number and email sits beside its matching initials circle and identifies that person."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms such as Engagement partner and Operations lead match the card text with no jargon conflict."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every line of contact text is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no chart categories that need shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist on the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the contact text is sans serif in any case."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Not a technical figure; MC, SO and LB are simply the listed people's initials."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Names, phones and emails are near-black on white, and the muted roles still exceed 4.5:1."
+      }
+    },
+    "consulting": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Each person has a live +44 phone line and an @fathom.example email on the card."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Maya, Sam and Lena all list name, role, phone, email in that order."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "The three phone numbers share the identical +44 20 7946 format and no address appears."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "Only initials sit in the circles; no photographs are shown, so the portrait rule does not apply."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "The bold name leads each card and is larger than the role, phone and email lines below."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "All three cards are the same width and spacing with the same five elements."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide has no statistical chart that could carry a title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no general-audience finding chart here."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline exists on this contact layout."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so front-loading cannot be assessed."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is visible."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white gives strong contrast, and the grey role lines remain well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The text next to each initials circle names that individual and gives their own contact details."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Roles such as Operations lead and Finance lead are plain and consistent across cards."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All contact lines are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category labels exist to trim."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars and therefore no bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure is present; the initials MC, SO and LB derive from the names shown."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and contact lines on white, with roles still legible and above AA."
+      }
+    },
+    "editorial": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "All three people show a phone number and email as readable text on the cream slide."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Each card keeps the same name, role, phone, email progression."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Every phone number is written +44 20 7946 followed by four digits; there is no address."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "Circles hold initials rather than photos, so no real-portrait check is triggered."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "The name is the first and largest text on each card, with role then phone and email beneath."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "The three columns are identical in size and each carries the same parts."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The cream slide contains no statistical chart needing a title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart appears in this contact block."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart, so no 15-word headline applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style title exists to be front-loaded."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical subtitle to supply measure, place or period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is drawn."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is drawn."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the warm cream background is comfortably above 4.5:1, including the roles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each block of text sits with its own initials circle and clearly names that person."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The role labels use everyday words aligned with the rest of the card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All names, roles and contact lines run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories are present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bar chart is shown, so this alignment rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the contact text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure is present, and MC, SO, LB are initials of the printed names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text and muted brown-grey roles both clear AA on cream."
+      }
+    },
+    "midnight": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Each of the three dark-background cards gives a +44 number and an @fathom.example email in white text."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "All three cards present name, role, phone and email in the same order."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "The numbers all follow +44 20 7946 with four digits, and no address is listed."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "The circles contain initials only, so there are no photos to be stock or missing."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "The white bold name is the first and largest card text, above role, phone and email."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three equal columns each show the same circle, name, role, phone and email parts."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is shown on the navy slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no finding-led chart to carry a headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart is present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "This is not an ONS-style chart, so the rule is inapplicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White names and contact lines on navy are very high contrast; slate-grey roles still clear 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each text group sits beside its initials circle and names the correct person."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Role words such as Finance lead are plain and agree with the card they accompany."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and contact details are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories need shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so no bar-label alignment applies."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure is shown; the initials come from the names printed beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on navy is well above AA, and the dimmer role text remains above 4.5:1."
+      }
+    },
+    "neutral": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Every listed person carries a live +44 phone number and an @fathom.example email."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "The three cards keep the identical name, role, phone, email sequence."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "All numbers are in the same +44 20 7946 XXXX style, and no address is supplied."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "Only initials appear in the circles, so the conditional photo rule does not apply."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "Each bold name is the first and largest item, then role, phone and email below."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "The layout uses three equal columns with the same circle, name, role, phone and email."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart on this slide to title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No general-audience finding-led chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart or headline appears."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide is not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical subtitle to assess."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is drawn."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is drawn."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and contact lines on white are far above 4.5:1; grey roles also pass."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is grouped with its own initials avatar and names that person unambiguously."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The role labels use the same plain vocabulary as the rest of the card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every piece of text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no chart category names to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars are shown, so there are no bar-side labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure here; MC, SO and LB are initials from the displayed names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Text is dark on white with muted role lines still above AA contrast."
+      }
+    },
+    "technical": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Each card supplies a +44 phone number and an @fathom.example email as live text."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "All three cards show name, role, then phone and email in the same order."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Every number is formatted +44 20 7946 followed by four digits, with no address."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "The avatars are initials in circles, not photos, so no portrait test applies."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "The name is the first and largest text on each card, followed by role, phone and email."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three matching columns each contain the same avatar, name, role, phone and email."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears on the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no finding-led chart to evaluate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart is shown."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so this rule is not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram exists here."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit exists here."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the near-white background, including blue-grey roles, clears AA easily."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each set of text is tied to its initials circle and identifies the right person."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role labels like Engagement partner match the wording on the cards."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All card text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names exist in this contact layout."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars with categories to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure is present and the initials are taken from the printed names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Names and contact lines are near-black on white, with roles still above 4.5:1."
+      }
+    }
+  }
+}

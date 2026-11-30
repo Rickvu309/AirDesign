@@ -1,0 +1,149 @@
+{
+  "name": "customer-quote",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Let a customer, client or interviewee make the point in their own words, with their name or role and organisation beneath.",
+  "references": [
+    {
+      "title": "Scalestack, $1M seed pitch deck (company-shared via TechCrunch Pitch Deck Teardown), slide 11 'Customer story'",
+      "url": "https://techcrunch.com/wp-content/uploads/2023/11/scalestack-pitch-deck-teardown-by-haje-slide-11-of-18.png",
+      "page": 11,
+      "what was measured": "Raster of slide 11 of 18, 1080 x 608 px, fit scale 1.778 to 1920. Article: https://techcrunch.com/2023/12/01/sample-seed-pitch-deck-scalestack/. One quote, left-aligned, 3 lines on a full-bleed dark green slide, key phrase in bold accent colour; a large green opening glyph hangs left of the text (ink 45 x 33 raster px, no closing glyph); below, a 57 px raster circle headshot left of bold name, then role and company in regular over 2 lines; MongoDB logo and a 'CUSTOMER STORY' pill at the top. Font sizes from ink cap height / 0.70: quote cap 24 raster (line pitch 41) = 34 raster = 61 px; name cap 11 raster = 28 px; role x-height 7 vs quote 15.5. Measured quote-size=61, quote-words=21, quote-attribution-ratio=0.46 (role 0.45), quote-marks=large decorative opening glyph, quote-avatar=yes 1.68."
+    },
+    {
+      "title": "Momentum, seed pitch deck 2021 (founder-shared via TechCrunch Pitch Deck Teardown), slide 18 testimonial",
+      "url": "https://techcrunch.com/wp-content/uploads/2022/05/TC_-Momentum-Seed-Deck-2021_Page_18.jpg?w=3000",
+      "page": 18,
+      "what was measured": "Raster of slide 18, 3000 x 1688 px, fit scale 0.64 to 1920. Article: https://techcrunch.com/2022/05/05/sample-seed-pitch-deck-momentum/. One centred italic quote, 5 lines, inside a dark rounded card; a rounded-square headshot (276 x 276 raster) straddles the card's bottom edge; below it a bold accent-green name, a letterspaced caps role-and-company line, then the customer's logo. Font sizes from ink cap/ascender height / 0.70 (Montserrat): quote 47 raster (line pitch 75) = 67 raster = 43 px; name 47 raster = 43 px; role caps 20 raster = 18 px. Measured quote-size=43, quote-words=43, quote-attribution-ratio=1.0 (role 0.43), quote-marks=inline typographic at text size, quote-avatar=yes 4.1."
+    },
+    {
+      "title": "Forethought, $65M Series C pitch deck (company-shared via TechCrunch Pitch Deck Teardown), slide 17 'Customer testimonials'",
+      "url": "https://techcrunch.com/wp-content/uploads/2022/07/ForethoughtgrowthPitchDeckTechCrunchPitchDeckTeardownslide-17.jpg?w=3000",
+      "page": 17,
+      "what was measured": "Raster of slide 17, 2000 x 1125 px, fit scale 0.96. Article: https://techcrunch.com/?p=2353111. Four equal colour columns, each: customer logo in a black top band, a big stat (cap 58 raster = 80 px) and label, a left-aligned quote of 4-6 lines, caps bold name, smaller caps role (one wraps to 2 lines), then a 140 raster px circle headshot at the bottom. Font sizes from ink cap/ascender height / 0.70: quote 25 raster (line pitch 40) = 35.7 raster = 34 px; name caps 20 = 27 px; role caps 14 = 19 px. Quotes are 21, 17, 15 and 14 words. Measured quote-size=34, quote-words=16 (median of 4; range 14-21), quote-attribution-ratio=0.80 (role 0.56), quote-marks=inline at text size, quote-avatar=yes 3.9."
+    },
+    {
+      "title": "BCG for the Hewlett Foundation, The Open Education Resources Ecosystem",
+      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "page": 10,
+      "what was measured": "Page 756 x 540 pt, fit scale 2.0. Two columns: 'Key challenges' (green boxes) left, 'Supporting quotes' right with five quotes in grey filled callout boxes beside the challenge they support. Each quote Arial Italic 12 pt with key phrases in Bold Italic, straight quotation marks inline; attribution below the quote, right-aligned, '—Teacher' / '—Educator' / '—Content creator' in Arial regular 12 pt (role only, no name); source line 'BCG interviews'. Quotes are 17, 16, 21, 37 and 20 words. Measured quote-size=24, quote-words=20 (median of 5; range 16-37), quote-attribution-ratio=1.0, quote-marks=inline, quote-avatar=no."
+    },
+    {
+      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System final report (extended version)",
+      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "page": 48,
+      "what was measured": "Page 842 x 595 pt (stored rotated 90, displays landscape), fit scale 1.815. Two columns: findings bullets left, 'Quotes for site visits' right with four quotes stacked, each centred in a light green callout box with a pointer down to its attribution; attribution is the role only ('Acute specialist', 'Chief medical officer', 'Doctor in Landspítali', 'Nurse in one region') in Arial Bold, centred below. Quote Arial 13.98 pt with straight quotation marks inline; role Arial Bold 13.98 pt. Quotes are 9, 12, 24 and 20 words. Measured quote-size=25.4, quote-words=16 (median of 4; range 9-24), quote-attribution-ratio=1.0 (bold), quote-marks=inline, quote-avatar=no."
+    }
+  ],
+  "rules": [
+    {
+      "id": "customer-quote-attributed",
+      "rule": "Is the quote attributed to a named person or a stated role, with their organisation where relevant?",
+      "source": {
+        "id": "BRCQUOTE",
+        "section": "Attribution: include it where possible, the person's name and role, plus their organisation if relevant"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "customer-quote-brief",
+      "rule": "Is the quote edited to the short passage that makes the point, readable at a glance?",
+      "source": {
+        "id": "ECQUOTE",
+        "section": "Do's: keep blockquotes brief"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "customer-quote-evidence",
+      "rule": "Does the quote carry an outside voice as evidence for the header, not text styled as a quote for emphasis?",
+      "source": {
+        "id": "ECQUOTE",
+        "section": "When to use; Do not use blockquotes purely for styling or visual emphasis"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "customer-quote-real-portrait",
+      "rule": "If a photo is shown, is it an authentic portrait of the person quoted, not a stock or composited image?",
+      "source": {
+        "id": "ECQUOTE",
+        "section": "Do's and don'ts: image variant uses only authentic portraits"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "customer-quote-avatar-shape",
+      "rule": "Is a person's photo or initials in a circle, and a company's logo in a square or its own shape?",
+      "source": {
+        "id": "ATAV",
+        "section": "Avatar: circle for people, square for other entities"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "customer-quote-attribution-below",
+      "rule": "Does the attribution sit directly below its quote, no larger than the quote, with the name set apart from the role by weight or colour?",
+      "source": {
+        "id": "REF-BCG-OER",
+        "section": "PDF p. 10, role under each quote at quote size. Observed in 5 of 5 references (below, ratio 0.46-1.0); name set apart in 3 of 3 that give a name."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 560 × 300 px: a quote of up to 24 words in four lines at 24 px with its attribution (BCG for Hewlett OER p. 10, quote boxes beside the findings they support). A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "A short quote and a long quote",
+      "expected": "A quote of nine words keeps its size and sits left-aligned; up to 43 words appear in expert slides, but past 30 words the quote is cut to the sentence that makes the point, with an ellipsis for any gap."
+    },
+    {
+      "case": "No name, only a role",
+      "expected": "Attribute by role and organisation type ('Chief medical officer'), and show no photo or logo, as consulting interview quotes do."
+    },
+    {
+      "case": "A long role and company",
+      "expected": "Wrap the role to a second line under the name in the smaller size; never shrink the quote."
+    },
+    {
+      "case": "A missing photo",
+      "expected": "Drop the photo and its space; never show a placeholder face or a stock portrait."
+    },
+    {
+      "case": "Several quotes",
+      "expected": "Refuse and point to quote wall; one block holds one voice."
+    }
+  ],
+  "measures": [
+    {
+      "id": "customer-quote-size",
+      "what": "Quote text size",
+      "how": "Read the quote text layer's font size on a 1920 × 1080 slide.",
+      "min": 24.0,
+      "max": 61.0,
+      "unit": "px",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. 43-61 px when one quote holds the slide; 24-34 px when the quote sits in a column beside findings. Raster pitch slides are estimated from ink height (about ±10%)."
+    },
+    {
+      "id": "customer-quote-words",
+      "what": "Words in the quote",
+      "how": "Count the words in the quote text layer, excluding the attribution.",
+      "min": 9,
+      "max": 43,
+      "unit": "words",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "customer-quote-attribution-ratio",
+      "what": "Attribution size relative to the quote",
+      "how": "Divide the attribution's first line (the name, or the role where no name is given) text size by the quote text size.",
+      "min": 0.46,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    }
+  ]
+}

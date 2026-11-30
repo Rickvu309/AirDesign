@@ -10,6 +10,8 @@ import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
+import { contact } from "./contact.js"
+import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
@@ -76,6 +78,8 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "column-with-line": columnWithLine,
   comparison,
   "composition-bar": compositionBar,
+  contact,
+  "customer-quote": customerQuote,
   cycle,
   "decisions-needed": decisionsNeeded,
   "do-and-dont": doAndDont,

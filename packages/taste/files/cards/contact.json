@@ -1,0 +1,148 @@
+{
+  "name": "contact",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Close a deck with the people or team to contact, each with role, phone and email.",
+  "references": [
+    {
+      "title": "Munich Re, Ambition 2030 Investor Day (11 December 2025)",
+      "url": "https://www.munichre.com/content/dam/munichre/mrwebsiteslaunches/2025-investors-day/MunichRe-Ambition-2030_Investor-Day.pdf/_jcr_content/renditions/original./MunichRe-Ambition-2030_Investor-Day.pdf",
+      "page": 78,
+      "what was measured": "'For more information, please contact' slide: six Investor Relations people in a 3 x 2 text grid, no photos, no frames; a footer line carries the team address, fax and IR@ email. Page 720 x 405 pt, k = 2.667. Names ArialMT 32.0 px teal #007f92 (regular weight, colour carries the hierarchy); one role line and every phone and email line ArialMT 26.6 px grey #4d4e53; other roles sit in parentheses in the name line. Measured contact-count=6, contact-name-size=32.0, contact-detail-ratio=0.83 (role and email alike), contact-photo=no."
+    },
+    {
+      "title": "Infineon Technologies, Q3 FY2026 Investor Presentation (5 August 2026)",
+      "url": "https://www.infineon.com/row/public/documents/corporate/investors/presentations/2026/2026-08-05-q3-fy26-investor-presentation-v01-00-en.pdf",
+      "page": 86,
+      "what was measured": "'Investor Relations contacts' slide: six people in a 2-column x 3-row grid on the left 55% of the slide, a lifestyle photo bleeding off the right edge, and a framed 'Visitor address' box below. Page 960 x 540 pt, k = 2.0. Names Arial Bold 31.9 px teal #0a8276; role two lines Arial Bold 19.9 px near-black; phone and email Arial 19.9 px. Headshots 141 x 182 px (portrait 3:4, square corners, unclipped), top-aligned with the name, text starts 26 px right of the photo. Measured contact-count=6, contact-name-size=31.9, contact-detail-ratio=0.62, contact-photo=yes, photo height / name size=5.7 (width / name size 4.4)."
+    },
+    {
+      "title": "Hannover Re, The somewhat different reinsurer, company presentation (November 2026)",
+      "url": "https://www.hannover-re.com/50856/company-presentation-may-2024.pdf",
+      "page": 84,
+      "what was measured": "'Our Investor Relations contacts and financial calendar': the contact block is the right-hand navy panel (x 1071-1920 px) with three people in one column; the left half is a calendar. Page 960 x 540 pt, k = 2.0. Names Archivo Bold 28.1 px white; role, phone and email Archivo Regular 28.1 px white, so weight alone separates name from detail. Circular headshots 170 px diameter, text 65 px right of the photo, rows 250 px apart. The URL keeps a 2024 file name but serves the November 2026 edition. Measured contact-count=3, contact-name-size=28.1, contact-detail-ratio=1.0, contact-photo=yes, photo diameter / name size=6.05."
+    },
+    {
+      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2022",
+      "url": "https://www.lazard.com/media/lkqbg0gg/global-automotive-supplier-study-2022.pdf",
+      "page": 54,
+      "what was measured": "'Your contacts': twelve people in two firm panels (Roland Berger, Lazard), each split into 'Authors of this study' and 'Global contacts' rows by a rule; cards in a 4-column grid, small country flags beside global contacts. Page 960 x 540 pt, k = 2.0. Names Source Sans Pro Bold 28.0 px blue #0984c0, broken first name / last name over two lines; role Source Sans Pro 24.0 px; phone and email 16.0 px. Greyscale headshots 96 x 131 px (portrait, square corners) left of the text. Measured contact-count=12, contact-name-size=28.0, contact-detail-ratio=0.57 (email and phone; role 0.86), contact-photo=yes, photo height / name size=4.68 (width / name size 3.43)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "contact-reachable",
+      "rule": "Does every person or team listed give at least one way to reach them, written as live text?",
+      "source": {
+        "id": "GOVCONTACT",
+        "section": "How it works: contact details to give"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "contact-same-order",
+      "rule": "Are contact channels in the same order for every person (for example name, role, email, phone)?",
+      "source": {
+        "id": "GOVCONTACT",
+        "section": "Show contact channels in the same order throughout"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "contact-phone-style",
+      "rule": "Are all phone numbers written in one style, and an address, if given, on separate lines?",
+      "source": {
+        "id": "GOVCONTACT",
+        "section": "Write phone numbers in the GOV.UK style; address on separate lines"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "contact-real-portrait",
+      "rule": "If photos are shown, does every person listed have a real portrait, none a stock image or a gap?",
+      "source": {
+        "id": "NNPH",
+        "section": "Real staff portraits are looked at; stock models are ignored"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "contact-name-first",
+      "rule": "Is each person's name the first and largest text in their card, with role, then phone and email beneath?",
+      "source": {
+        "id": "REF-MUNICHRE-AMBITION-2030-INVESTOR-DAY-2025",
+        "section": "PDF p. 78, name 32 px over role, phone, email. Observed in 4 of 4 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "contact-equal-cards",
+      "rule": "Does every person get the same size of card or column, with the same parts?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups: tiles in a group share height and width"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 900 × 420 px: three people in one row of cards with a 28 px name and details at the 20 px read-deck floor (Hannover Re, three people). A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "One person and twelve people",
+      "expected": "One person takes one card at the left, not centred across the slide. Up to six go in a grid of three columns; seven to twelve go in four columns. More than twelve is refused; give a team address instead."
+    },
+    {
+      "case": "A long name or role",
+      "expected": "Wrap the role to two lines; never shrink the name below the others' size."
+    },
+    {
+      "case": "A missing photo for one person",
+      "expected": "Use the same frame with the person's initials, so every card keeps the same parts; when no one has a photo, draw no photo frames."
+    },
+    {
+      "case": "A missing phone or email",
+      "expected": "Drop that line for that person only, keeping the order of the others; a person with no way to reach them is refused."
+    }
+  ],
+  "measures": [
+    {
+      "id": "contact-people",
+      "what": "People listed",
+      "how": "Count the contact cards.",
+      "min": 3,
+      "max": 12,
+      "unit": "people",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "contact-name-size",
+      "what": "Name font size",
+      "how": "Read each name text layer's font size on a 1920 × 1080 slide.",
+      "min": 28.0,
+      "max": 32.0,
+      "unit": "px",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "contact-detail-ratio",
+      "what": "Detail size relative to the name",
+      "how": "Divide the email or phone text size by the name text size.",
+      "min": 0.57,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. The 0.57 low end has twelve people (Roland Berger and Lazard); at 1.0 the name is set apart by bold alone."
+    },
+    {
+      "id": "contact-photo-ratio",
+      "what": "Photo height relative to the name size",
+      "how": "Divide the photo frame's height by the name font size.",
+      "min": 4.68,
+      "max": 6.05,
+      "unit": "name sizes",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Measured on the 3 references that show photos."
+    }
+  ]
+}
