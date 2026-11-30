@@ -305,4 +305,29 @@ export function branches(fallback: readonly Branch[], deepest: number): Property
   }
 }
 
+export type Stage = { readonly name: string; readonly count?: number | null; readonly reason?: string }
+
+export function stages(fallback: readonly Stage[], count: Count): Property<readonly Stage[]> {
+  const keys: ReadonlySet<string> = new Set(["name", "count", "reason"])
+  const isStage = (value: unknown): value is Stage => {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return false
+    const { name, count: left, reason } = value as Record<string, unknown>
+    return (
+      Object.keys(value).every((key) => keys.has(key)) &&
+      isFilled(name) &&
+      (left === undefined || left === null || (finite(left) && left >= 0)) &&
+      (reason === undefined || text("").accepts(reason))
+    )
+  }
+  return {
+    type: `a list of ${counted(count)} stages { name, count?, reason? }, widest first: count is what is left at that stage, a number or null when it was not measured; reason says why the stage lost items`,
+    default: fallback,
+    accepts: (value): value is readonly Stage[] =>
+      Array.isArray(value) &&
+      value.length <= gridMost.rows &&
+      value.every(isStage) &&
+      bytesOf(JSON.stringify(value)) <= limits.valueBytes,
+  }
+}
+
 export const blockRules = <const T extends Readonly<Record<string, number>>>(rules: T): T => rules

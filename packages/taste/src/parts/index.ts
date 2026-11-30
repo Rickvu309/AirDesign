@@ -49,6 +49,7 @@ import { tag } from "./tag.js"
 import { takeaway } from "./takeaway.js"
 import { thresholdLabel } from "./threshold-label.js"
 import { tickBox } from "./tick-box.js"
+import { tier } from "./tier.js"
 import { timeAxis } from "./time-axis.js"
 import { titledBox } from "./titled-box.js"
 import { valueLabel } from "./value-label.js"
@@ -111,6 +112,7 @@ export const parts: readonly Part[] = [
   takeaway,
   thresholdLabel,
   tickBox,
+  tier,
   timeAxis,
   titledBox,
   valueLabel,

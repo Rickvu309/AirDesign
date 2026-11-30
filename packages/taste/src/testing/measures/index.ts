@@ -14,6 +14,7 @@ import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
 import { flowchart } from "./flowchart.js"
 import { howItWorks } from "./how-it-works.js"
+import { funnel } from "./funnel.js"
 import { issueTree } from "./issue-tree.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
@@ -56,6 +57,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "driver-equation": driverEquation,
   flowchart,
   "how-it-works": howItWorks,
+  funnel,
   "issue-tree": issueTree,
   "keyboard-shortcuts": keyboardShortcuts,
   kpi,
