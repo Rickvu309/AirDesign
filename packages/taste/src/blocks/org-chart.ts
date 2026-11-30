@@ -1,4 +1,5 @@
-import { BlockPropertyError, type Post, blockRules, filled, keysOf, posts } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, keysOf } from "../block-props.js"
+import { type Post, posts } from "../org-posts.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"

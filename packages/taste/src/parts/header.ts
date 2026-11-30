@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, level, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
-import { textLayer } from "./text-layer.js"
+import { aligns, textLayer } from "./text-layer.js"
 
 export const header = definePart({
   name: "header",
@@ -13,6 +13,7 @@ export const header = definePart({
     size: choice(["minor", "smaller", "small", "regular", "large"], "regular"),
     lastWords: choice(["apart", "together"], "apart"),
     lines: level(0, 16),
+    align: choice(aligns, "left"),
   },
   variants: emphases,
   settings: {

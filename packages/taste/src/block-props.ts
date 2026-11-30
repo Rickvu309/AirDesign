@@ -1,10 +1,10 @@
-import { bytesOf, limits, type Props } from "@airdesign/doom"
+import { bytesOf, limits, type Props, readLinkAddress } from "@airdesign/doom"
 
 type Value = Props["origin"]["props"][string]
 
 export type Swap = (name: string, field: string) => unknown
 
-type Property<T extends Value> = {
+export type Property<T extends Value> = {
   readonly type: string
   readonly default: T
   readonly accepts: (value: unknown) => value is T
@@ -58,6 +58,24 @@ export function icon(fallback: string): Property<string> {
     type: "a Lucide icon name, such as users or trending-up",
     default: fallback,
     accepts: (value): value is string => typeof value === "string" && /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/.test(value),
+  }
+}
+
+export function iconOrNone(fallback: string): Property<string> {
+  const named = icon(fallback)
+  return {
+    type: "a Lucide icon name, such as users or trending-up, or empty for none",
+    default: fallback,
+    accepts: (value): value is string => value === "" || named.accepts(value),
+  }
+}
+
+export function address(): Property<string> {
+  return {
+    type: `an https address of at most ${String(limits.address)} bytes, or empty for none`,
+    default: "",
+    accepts: (value): value is string =>
+      value === "" || (typeof value === "string" && /^https:\/\//i.test(value) && readLinkAddress(value) === value),
   }
 }
 
@@ -463,40 +481,6 @@ export function stages(fallback: readonly Stage[], count: Count): Property<reado
       value.length <= gridMost.rows &&
       value.every(isStage) &&
       bytesOf(JSON.stringify(value)) <= limits.valueBytes,
-  }
-}
-
-export type Post = {
-  readonly role: string
-  readonly person?: string
-  readonly vacant?: boolean
-  readonly staff?: boolean
-  readonly reports?: readonly Post[]
-}
-
-export function posts(fallback: readonly Post[]): Property<readonly Post[]> {
-  const words = text("")
-  const keys: ReadonlySet<string> = new Set(["role", "person", "vacant", "staff", "reports"])
-  const yesOrNo = (value: unknown) => value === undefined || typeof value === "boolean"
-  const isPost = (value: unknown): value is Post => {
-    if (typeof value !== "object" || value === null || Array.isArray(value)) return false
-    const { role, person, vacant, staff, reports } = value as Record<string, unknown>
-    return (
-      Object.keys(value).every((key) => keys.has(key)) &&
-      isFilled(role) &&
-      !role.includes("\n") &&
-      (person === undefined || (words.accepts(person) && !person.includes("\n"))) &&
-      yesOrNo(vacant) &&
-      yesOrNo(staff) &&
-      (reports === undefined || isList(reports))
-    )
-  }
-  const isList = (value: unknown): value is readonly Post[] => Array.isArray(value) && value.every(isPost)
-  return {
-    type: "a list holding one post, the head; each post is { role, person?, vacant?, staff?, reports? }: role names the role or unit, person the person in it, vacant true for an empty post, staff true for an adviser drawn beside its manager, reports the posts under it",
-    default: fallback,
-    accepts: (value): value is readonly Post[] =>
-      isList(value) && value.length > 0 && bytesOf(JSON.stringify(value)) <= limits.valueBytes,
   }
 }
 
