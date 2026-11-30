@@ -205,10 +205,15 @@ describe("part settings", () => {
   const kit = kitFor({ name: "sample" })
   const choices = (props: (typeof parts)[number]["props"]) =>
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))
-  const named = parts.map(({ name, props }) => ({
-    part: name,
-    names: [...new Set([{}, ...choices(props)].flatMap((choice) => namedBy(kit.part(name, choice))))],
-  }))
+  const named = parts.map(({ name, props }) => {
+    const words = "text" in props ? { text: "Sample words" } : {}
+    return {
+      part: name,
+      names: [
+        ...new Set([{}, ...choices(props)].flatMap((choice) => namedBy(kit.part(name, { ...words, ...choice })))),
+      ],
+    }
+  })
 
   it("draws each part, in every choice it offers, with only its own settings, so a style can tune every one of them", () => {
     expect(named.flatMap(({ part, names }) => names.filter((name) => !name.startsWith(`part.${part}.`)))).toEqual([])

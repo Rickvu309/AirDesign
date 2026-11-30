@@ -128,7 +128,9 @@
     "font.mono": "Geist Mono",
     "color.rule": "text+80",
     "color.series.muted": "text+70",
-    "stroke.icon": "{stroke.thin}"
+    "stroke.icon": "{stroke.thin}",
+    "part.header.minor": "{size.24}",
+    "part.label.minor": "{size.24}"
   },
   "variants": {
     "dense": {

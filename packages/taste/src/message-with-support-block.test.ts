@@ -1,0 +1,127 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { block, formats, problemRules, styles } from "./index.js"
+import { problemsWithoutIcons } from "./testing/icons.js"
+
+const estimate = doom.measureWith({})
+const { size } = formats[0]!
+const themeOf = (id: string) => styles.find((style) => style.id === id)!.theme
+
+type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+function drawn(props: object, look = "neutral") {
+  const theme = themeOf(look)
+  const grown = doom.doomFromTree({
+    theme,
+    size,
+    slides: [{ children: [block("message-with-support", props, { theme, size })] }],
+  })
+  const boxes = new Map<string, Box>()
+  const sizes = new Map<string, number>()
+  const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }, path: string) => {
+    for (const node of resolved) {
+      const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      const name = `${path}${doom.propOf(grown.doom.nodes.get(node.id as doom.NodeId), "name") ?? ""}`
+      boxes.set(name, box)
+      const run = node.text?.lines.flatMap((line) => line.runs).find((each) => each.text.trim() !== "")
+      if (run !== undefined) sizes.set(name, run.size)
+      walk(node.children, box, `${name}/`)
+    }
+  }
+  walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 }, "")
+  const named = (pattern: RegExp) => [...boxes].filter(([name]) => pattern.test(name)).map(([, box]) => box)
+  return {
+    supports: named(/^Message with support\/Supports\/Support \d$/),
+    headings: named(/^Message with support\/Supports\/Heading \d$/),
+    bodies: named(/^Message with support\/Supports\/Body \d$/),
+    icons: named(/\/Icon$/),
+    size: (name: string) => sizes.get(name),
+    problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
+  }
+}
+
+const supports = [
+  { heading: "Strong demand", body: "Shoppers in our Antwerp pilot spend 18% more per visit", icon: "" },
+  { heading: "Costs we already know well", body: "Rents and wages come within 5% of our Nordic stores", icon: "" },
+  { heading: "Ready supply", body: "Our Hamburg depot can reach every store within one day", icon: "" },
+]
+const withIcons = (...names: readonly string[]) =>
+  supports.map((support, at) => ({ ...support, icon: names[at] ?? "" }))
+
+describe("message with support", () => {
+  it("draws each support as one card of equal size, its heading band as tall as the tallest, so the bodies start level", () => {
+    const drawing = drawn({ supports })
+    expect(new Set(drawing.supports.map(({ w, h }) => `${String(w)}x${String(h)}`)).size).toBe(1)
+    expect(new Set(drawing.headings.map(({ h }) => h)).size).toBe(1)
+    expect(new Set(drawing.bodies.map(({ y }) => y)).size).toBe(1)
+    drawing.supports.forEach((card, at) => {
+      const body = drawing.bodies[at]!
+      expect(body.y).toBeGreaterThan(drawing.headings[at]!.y)
+      expect(body.y + body.h).toBeLessThanOrEqual(card.y + card.h)
+      expect(drawing.headings[at]!.y).toBe(card.y)
+    })
+    expect(drawing.problems()).toEqual([])
+  })
+
+  it.each([2, 3, 4])("draws %i supports in equal columns", (count) => {
+    const drawing = drawn({
+      supports: [...supports, { heading: "Loyal staff", body: "Nine in ten managers move with us", icon: "" }].slice(
+        0,
+        count,
+      ),
+    })
+    expect(drawing.supports).toHaveLength(count)
+    expect(new Set(drawing.supports.map(({ w }) => w)).size).toBe(1)
+    expect(drawing.problems()).toEqual([])
+  })
+
+  it("sets the message larger than every support heading, and each body at its heading's size", () => {
+    for (const { id } of styles) {
+      const drawing = drawn({}, id)
+      const heading = drawing.size("Message with support/Supports/Heading 1/Heading")!
+      expect(drawing.size("Message with support/Message")!, id).toBeGreaterThan(heading)
+      expect(drawing.size("Message with support/Supports/Body 1/Body")!, id).toBe(heading)
+    }
+  })
+
+  it("drops the bodies of every support when every body is empty", () => {
+    const drawing = drawn({ supports: supports.map((support) => ({ ...support, body: "" })) })
+    expect(drawing.supports).toHaveLength(3)
+    expect(drawing.bodies).toEqual([])
+    expect(drawing.problems()).toEqual([])
+  })
+
+  it("draws one icon per support from one set, and draws well without them", () => {
+    const iconed = { supports: withIcons("trending-up", "wallet", "truck") }
+    const drawing = drawn(iconed)
+    expect(drawing.icons).toHaveLength(3)
+    expect(new Set(drawing.icons.map(({ y }) => y)).size).toBe(1)
+    expect(drawing.problems()).toEqual([])
+    expect(problemsWithoutIcons("message-with-support", iconed)).toEqual([])
+    expect(drawn({}).icons).toEqual([])
+  })
+
+  const refused = (props: object) => () => block("message-with-support", props, { theme: themeOf("neutral"), size })
+
+  it.each([
+    ["a fifth support", { supports: [...supports, ...supports.slice(0, 2)] }, /supports must be a list of 2 to 4/],
+    ["a single support", { supports: supports.slice(0, 1) }, /supports must be a list of 2 to 4/],
+    [
+      "a body for some supports only",
+      { supports: [supports[0], { ...supports[1], body: "" }, supports[2]] },
+      /every support a body/,
+    ],
+    [
+      "a support with no heading",
+      { supports: [supports[0], { ...supports[1], heading: " " }, supports[2]] },
+      /support 2 a heading/,
+    ],
+    ["icons for some supports only", { supports: withIcons("wallet", "truck") }, /every support an icon, or none/],
+    ["a name that is no icon", { supports: withIcons("wallet", "truck", "Big Truck") }, /no icon name/],
+    ["icons from two sets", { supports: withIcons("wallet", "truck", "tabler/home") }, /one icon set/],
+    ["an empty message", { message: "" }, /write the message/],
+  ])("refuses %s, naming the property and what to do", (_, props, message) => {
+    expect(refused(props)).toThrow(message)
+  })
+})

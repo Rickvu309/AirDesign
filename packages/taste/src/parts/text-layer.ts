@@ -18,6 +18,7 @@ export type TextLook = {
   readonly color?: Span["color"]
   readonly figures?: Span["figures"]
   readonly bold?: boolean
+  readonly size?: `{${string}}`
   readonly para?: { readonly list: NonNullable<Para["list"]>; readonly spaceAfter: `{${string}}` }
   readonly alignV?: Text["alignV"]
   readonly inset?: `{${string}}`
@@ -49,6 +50,7 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
     ...(ink === undefined ? {} : { color: ink }),
     ...(look.figures === undefined ? {} : { figures: look.figures }),
     ...(look.bold === true ? { bold: true } : {}),
+    ...(look.size === undefined ? {} : { size: look.size }),
   }
   const runs = made.spans.length === 0 ? [{ end: made.chars.length }] : made.spans
   const spans =

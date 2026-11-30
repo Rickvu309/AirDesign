@@ -1,0 +1,136 @@
+{
+  "name": "the-ask",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "State plainly what the audience is asked for, a sum, a decision or an action, with what it will pay for or lead to.",
+  "references": [
+    {
+      "title": "Momentum, seed pitch deck 2021 (shared by the founder for TechCrunch Pitch Deck Teardown)",
+      "url": "https://techcrunch.com/wp-content/uploads/2022/05/TC_-Momentum-Seed-Deck-2021_Page_16.jpg?w=3000",
+      "page": 16,
+      "what was measured": "Raster of deck page 16 at 3000 x 1688 px (16:9), fit k=0.64; article https://techcrunch.com/2022/05/05/sample-seed-pitch-deck-momentum/. Left: label 'What we're raising' (cap 65 raster px, about 59 px font). Right: a filled blue blob (about half the slide) holding the figure '$4M' (digit height 148 raster px; the M is set smaller at 100) over one centred 3-line use sentence with '18 months of runway' in bold (cap 40 raster px). Font size from cap height / 0.70 (Montserrat). Measured ask-figure-size=135, ask-items=1, ask-words=16, ask-figure-ratio=3.7."
+    },
+    {
+      "title": "Wilco, $7M seed pitch deck (shared with redactions by the company for TechCrunch Pitch Deck Teardown)",
+      "url": "https://techcrunch.com/wp-content/uploads/2022/06/WilcoSeedPitchDeckTechCrunchPitchDeckTeardownbyHajeKamps-slide-18-the-ask.jpg?w=3000",
+      "page": 18,
+      "what was measured": "Raster of slide 18 at 2000 x 1125 px, fit k=0.96; article https://techcrunch.com/2022/06/30/sample-seed-pitch-deck-wilco/. Red boxes are the company's redactions. White centred headline 'Raising $6M for [x] months in which we:' carries the figure inline (cap 47 raster px); below, a 2 x 2 grid of four equal outlined dark boxes, one use or milestone each, left-aligned 2-3 lines (cap 24 raster px, 11-15 words each). Font size from cap height / 0.70. Figure size is the headline size because the figure sits in the headline. Measured ask-figure-size=64.5, ask-items=4, ask-words=8, ask-figure-ratio=1.96."
+    },
+    {
+      "title": "Supliful $1M seed deck, redesigned by TechCrunch with Trulytell, 'The perfect pitch deck'",
+      "url": "https://techcrunch.com/wp-content/uploads/2023/05/SupplifulPitchDeckTechCrunchPitchDeckTeardown-slide-0015b.jpg?w=3000",
+      "page": 15,
+      "what was measured": "Raster of slide 15 at 3000 x 1688 px, fit k=0.64; article https://techcrunch.com/2023/05/04/the-perfect-pitch-deck/. An expert redesign of a real company's deck, not the deck that raised. Small eyebrow 'The Ask' top left (cap 20 raster px, about 18 px). One centred bold headline 'We're raising $1M to achieve $13M ARR in 12 months.' with the figure inline (cap 58 raster px), then three equal columns, each an arch illustration over a 2-line centred use (cap 33 raster px) and a grey quarter date. Measured ask-figure-size=53, ask-items=3, ask-words=10, ask-figure-ratio=1.76."
+    },
+    {
+      "title": "WMATA Finance and Capital Committee, FY2025 Request for Public Hearing Authorization (January 2024)",
+      "url": "https://www.wmata.com/about/board/meetings/board-pdfs/upload/3A-FY25-Budget-Public-Hearing-Authorization.pdf",
+      "page": 18,
+      "what was measured": "PDF page 960 x 540 pt, k=2.0. Grey title bar with the deck name (40 px bold white), the heading 'Recommendation' (80 px, dark blue), then one light grey panel (1726 x 362 px) with a 10 px blue top rule that holds the single decision sentence 'Provide authorization to conduct Public Hearings ... FY2025-2030 Capital Improvement Program' in 52 px Arial, 3 lines, left-aligned. No figure. Measured ask-figure-size=null (a decision, no amount), ask-items=1, ask-words=21, ask-figure-ratio=null."
+    },
+    {
+      "title": "BCG for WMATA, Bus Transformation Project board update (board book, 2019)",
+      "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-bus-transformation-project-update.pdf",
+      "page": 29,
+      "what was measured": "PDF page 792 x 612 pt (rotated, shown landscape), k=1.765; section slides carry BCG copyright. Left half is a solid blue panel with heading 'Next Steps' (43.7 px bold white) over the single ask 'Seek endorsement of the vision, goals, strategy, and recommendations of the Bus Transformation Project (January 2020)' (26.3 px white, 3 lines); the right half is a picture of the strategy cover. No figure. Measured ask-figure-size=null, ask-items=1, ask-words=16, ask-figure-ratio=null."
+    }
+  ],
+  "rules": [
+    {
+      "id": "ask-amount-and-use",
+      "rule": "For a funding ask, does it state the amount and what it pays for over a stated period?",
+      "source": {
+        "id": "FIELD-yc-seed-deck-template",
+        "section": "The ask: the amount and what it funds within a year"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ask-no-terms",
+      "rule": "For a funding ask, does it leave out valuation and deal terms?",
+      "source": {
+        "id": "FIELD-yc-seed-deck-template",
+        "section": "The ask: leave out valuation and terms"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ask-one",
+      "rule": "Does the block carry one ask, stated in one plain sentence or figure?",
+      "source": {
+        "id": "FIELD-how-to-design-a-better-pitch-deck",
+        "section": "Simple: one idea per slide"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ask-set-apart",
+      "rule": "Is the ask the largest or highest-contrast element in the block, with the supporting items smaller beneath it?",
+      "source": {
+        "id": "FIELD-the-glance-test",
+        "section": "Contrast and whitespace mark the most important information"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ask-few-items",
+      "rule": "Are there at most three uses, conditions or decisions under the ask?",
+      "source": {
+        "id": "FIELD-yc-seed-deck-template",
+        "section": "Any slide may grow into a set, but you probably don't want any set where n > 3"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 960 × 540 px: the figure at 53 px (Supliful, the smallest measured) above three use boxes of two lines. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "One use and three uses",
+      "expected": "With one use, it folds into the sentence under the figure. Two or three uses go in equal boxes or columns. A fourth is refused: group the uses."
+    },
+    {
+      "case": "A decision ask with no figure",
+      "expected": "Drop the figure; the ask sentence is set at the figure's place and size step, naming what is approved."
+    },
+    {
+      "case": "A redacted or unknown amount",
+      "expected": "Keep the figure's slot at its size with a placeholder box, so the sentence does not reflow."
+    },
+    {
+      "case": "Valuation or terms supplied",
+      "expected": "Refuse them on this block; they belong in a separate terms slide or the appendix."
+    }
+  ],
+  "measures": [
+    {
+      "id": "ask-figure-size",
+      "what": "Headline figure size",
+      "how": "Read the ask figure text layer's font size on a 1920 × 1080 slide.",
+      "min": 53.0,
+      "max": 135.0,
+      "unit": "px",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Measured on the 3 funding asks; decision asks have no figure. 135 px when the figure stands alone, 53-65 px inline in a headline."
+    },
+    {
+      "id": "ask-items",
+      "what": "Uses, conditions or decisions under the ask",
+      "how": "Count the item layers under the ask.",
+      "min": 1,
+      "max": 4,
+      "unit": "items",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "ask-words",
+      "what": "Words in the ask statement",
+      "how": "Count the words in the ask sentence or headline, including the figure.",
+      "min": 8,
+      "max": 21,
+      "unit": "words",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    }
+  ]
+}
