@@ -23,6 +23,7 @@ import { list } from "./list.js"
 import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
 import { optionsTable } from "./options-table.js"
+import { orgChart } from "./org-chart.js"
 import { phases } from "./phases.js"
 import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
@@ -72,6 +73,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "message-with-support": messageWithSupport,
   milestones,
   "options-table": optionsTable,
+  "org-chart": orgChart,
   phases,
   pie,
   "plan-table": planTable,

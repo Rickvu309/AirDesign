@@ -41,6 +41,7 @@ import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
 import { type Need, needs } from "./needs.js"
 import { optionsTable } from "./options-table.js"
+import { orgChart } from "./org-chart.js"
 import { phases } from "./phases.js"
 import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
@@ -85,6 +86,7 @@ const definitions = [
   messageWithSupport,
   milestones,
   optionsTable,
+  orgChart,
   phases,
   pie,
   planTable,
