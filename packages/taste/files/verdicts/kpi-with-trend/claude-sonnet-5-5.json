@@ -1,0 +1,600 @@
+{
+  "block": "kpi-with-trend",
+  "definition": "sha256:df7ba881850e83a043543b31d9866867b13570db56d00e787a1ace32a83d03db",
+  "checklist": "sha256:c43d4d67ed610d4eda04954935b0522718e76a452850b4ad2f9208ee253f785d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "kpit-history": {
+        "answer": "yes",
+        "evidence": "Each of the three blue lines runs through about ten vertices from Q1 2023 to Q2 2025, so it shows the whole series, not two points."
+      },
+      "kpit-latest": {
+        "answer": "yes",
+        "evidence": "96.1%, 90.2% and 91.0% each sit above a filled blue dot at the right end of that panel's line, the Q2 2025 point."
+      },
+      "kpit-scale": {
+        "answer": "yes",
+        "evidence": "The grey target line is at the same height in all three panels (about y=593) and the end dots sit 6px above it, 29px below and 24px below, matching +1.1, -4.8 and -4.0 on one shared scale."
+      },
+      "kpit-comparison": {
+        "answer": "yes",
+        "evidence": "Under every number the text reads '+1.1 pts vs 95% target', '-4.8 pts vs 95% target' and '-4.0 pts vs 95% target', with explicit plus or minus signs."
+      },
+      "kpit-target": {
+        "answer": "yes",
+        "evidence": "A thin grey horizontal line spans each sparkline at the 95% level; North America crosses it near the end while Europe and Asia-Pacific stay below it."
+      },
+      "kpit-narrative": {
+        "answer": "yes",
+        "evidence": "Labels read 'Steady rise since Q1 2023', 'No significant change since Q1 2023' and 'Steady rise since Q4 2023', which describe the run and match the line shapes."
+      },
+      "kpit-span": {
+        "answer": "yes",
+        "evidence": "'Q1 2023' is left-aligned under the start of each line and 'Q2 2025' right-aligned under the end dot."
+      },
+      "kpit-no-gauge": {
+        "answer": "yes",
+        "evidence": "The level is a large bold number with a sparkline beneath it; there is no dial, gauge or traffic-light symbol."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline sits at the top left: 'Only North America delivers on target; Asia-Pacific is closing its gap, Europe is not'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the panels show: only North America (+1.1 pts) is above target, Asia-Pacific rises toward it, Europe is flat and below."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 14 words (15 even if Asia-Pacific counts as two), within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with 'Only North America delivers on target', the key message, before the secondary clauses."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' gives the measure, the regional split, the period and the unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a KPI-and-trend slide, not a C4 diagram, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule cannot apply; the subtitle still names the measure, unit (%) and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and numbers on white; the lightest text, the slate-grey subtitle and Q1 2023 / Q2 2025 labels, still reads clearly and looks well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'North America', 'Europe' and 'Asia-Pacific' sit directly above their own big number, so each figure and trend is clearly attributed."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The region names on the panels match the headline, 'target' is used in both the headline and the comparison text, and the dates match the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the slide, including the panel labels and period labels, is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest category name is 'North America'; nothing is long or truncated, so the rule cannot apply."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars on the slide, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The region labels are set in a clean sans serif, as is every other text element on this clinical slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the conventional 'vs', 'pts' and 'Q1/Q2' appear, each clear beside a % figure and a dated axis; nothing newly invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate labels on white; the grey period labels and red or green deltas are all legible and look above 4.5:1."
+      }
+    },
+    "consulting": {
+      "kpit-history": {
+        "answer": "yes",
+        "evidence": "Each royal-blue sparkline is a multi-vertex line of about ten quarterly points from Q1 2023 to Q2 2025, not a two-point comparison."
+      },
+      "kpit-latest": {
+        "answer": "yes",
+        "evidence": "The serif figures 96.1%, 90.2% and 91.0% each match a filled blue dot placed at the right end of their line."
+      },
+      "kpit-scale": {
+        "answer": "yes",
+        "evidence": "The grey target line is at one height in every panel (about y=609); end dots sit 6px above, 29px below and 24px below it, consistent with +1.1, -4.8 and -4.0 on a shared scale."
+      },
+      "kpit-comparison": {
+        "answer": "yes",
+        "evidence": "Each figure carries '+1.1 pts vs 95% target', '-4.8 pts vs 95% target' or '-4.0 pts vs 95% target' with the sign written out."
+      },
+      "kpit-target": {
+        "answer": "yes",
+        "evidence": "A thin grey rule runs across the top of each sparkline at the target level, so you can see Europe and Asia-Pacific below it and North America reaching it only at the end."
+      },
+      "kpit-narrative": {
+        "answer": "yes",
+        "evidence": "'Steady rise since Q1 2023', 'No significant change since Q1 2023' and 'Steady rise since Q4 2023' describe the run, and Europe's line really is flat."
+      },
+      "kpit-span": {
+        "answer": "yes",
+        "evidence": "'Q1 2023' and 'Q2 2025' are printed under the left and right ends of each trend."
+      },
+      "kpit-no-gauge": {
+        "answer": "yes",
+        "evidence": "Large serif numerals with a thin trend line; no gauge, dial or traffic light is drawn."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The navy bold headline at the top left names the exhibit's main message, with a grey subtitle beneath."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Only North America delivers on target; Asia-Pacific is closing its gap, Europe is not' is exactly what the three panels show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline counts to 14 words, at most 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It leads with 'Only North America delivers on target', the main finding, before the other regions."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' states measure, regional breakdown, time period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial exhibit is shown, so the rule cannot apply; measure, unit and period are in the subtitle regardless."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy headline and numerals on white; the mid-grey subtitle and period labels remain clearly legible, well over 4.5:1 by eye."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each big number is headed by its region name ('North America', 'Europe', 'Asia-Pacific'), so the label unambiguously names what the figure is about."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Region names match between the headline and the panel labels, and 'target' is used consistently in the headline and the delta text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label and caption is horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short ('Europe', 'Asia-Pacific', 'North America'); none needs shortening, so the rule cannot apply."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Although the big numbers are serif, the region labels above them are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'vs', 'pts' and quarter codes Q1/Q2/Q4 appear; no made-up abbreviation to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white, and the red and dark-green deltas and grey axis labels all read clearly against the white background."
+      }
+    },
+    "editorial": {
+      "kpit-history": {
+        "answer": "yes",
+        "evidence": "Each rust-coloured line has about ten vertices across Q1 2023 to Q2 2025, so the run of the series is visible."
+      },
+      "kpit-latest": {
+        "answer": "yes",
+        "evidence": "The 96.1%, 90.2% and 91.0% figures each pair with a solid rust dot on the last point at the right end of their line."
+      },
+      "kpit-scale": {
+        "answer": "yes",
+        "evidence": "The target line sits at the same height in all three panels (about y=606) and the end dots are 7px above, 29px below and 24px below it, matching +1.1, -4.8 and -4.0 on one common scale."
+      },
+      "kpit-comparison": {
+        "answer": "yes",
+        "evidence": "'+1.1 pts vs 95% target' in green and '-4.8 pts' and '-4.0 pts vs 95% target' in crimson state the sign in text, not only by colour."
+      },
+      "kpit-target": {
+        "answer": "yes",
+        "evidence": "A thin grey line is drawn across the top of every sparkline at the 95% level, so the reader sees two panels sit under it and North America only just clears it."
+      },
+      "kpit-narrative": {
+        "answer": "yes",
+        "evidence": "'Steady rise since Q1 2023', 'No significant change since Q1 2023' and 'Steady rise since Q4 2023' describe the sustained run, not just the last step."
+      },
+      "kpit-span": {
+        "answer": "yes",
+        "evidence": "'Q1 2023' sits under the line's start and 'Q2 2025' under its end in every panel."
+      },
+      "kpit-no-gauge": {
+        "answer": "yes",
+        "evidence": "Level is a large serif numeral plus a line; there is no gauge, dial or traffic-light shape."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline at top left, with a lighter subtitle, identifies the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says only North America delivers on target, Asia-Pacific is closing its gap and Europe is not, which the three panels show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "14 words in the headline, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key point, 'Only North America delivers on target', comes first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' names the measure, region split, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule cannot apply; the subtitle still gives measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and numerals on a cream background; the warm-grey subtitle and period labels are slightly lighter but still clearly readable, above 4.5:1 by eye."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The region name above each large number tells the reader which region that figure and trend belong to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Region names are identical in headline and panels, and the word 'target' is used the same way in the headline and the delta line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, captions and axis dates are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category name is long; the longest is 'North America', so the rule cannot apply."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The region labels are in a sans serif even though the big numerals are serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the common 'vs', 'pts' and Q1/Q2/Q4 appear; no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; the crimson negative deltas and the grey-brown axis dates read clearly against the background."
+      }
+    },
+    "midnight": {
+      "kpit-history": {
+        "answer": "yes",
+        "evidence": "Each light-blue line on the dark slide runs through about ten points from Q1 2023 to Q2 2025, a real series."
+      },
+      "kpit-latest": {
+        "answer": "yes",
+        "evidence": "White 96.1%, 90.2% and 91.0% each correspond to a filled blue dot at the end of their trend line."
+      },
+      "kpit-scale": {
+        "answer": "yes",
+        "evidence": "The grey target line is at one height in all panels (about y=612) and the end dots are 6px above, 29px below and 24px below it, in line with +1.1, -4.8 and -4.0, so one shared scale."
+      },
+      "kpit-comparison": {
+        "answer": "yes",
+        "evidence": "Teal '+1.1 pts' and coral '-4.8 pts' / '-4.0 pts' are followed by 'vs 95% target', so the sign and the benchmark are in text."
+      },
+      "kpit-target": {
+        "answer": "yes",
+        "evidence": "A thin grey horizontal line spans each sparkline at the target level, visible against the navy background."
+      },
+      "kpit-narrative": {
+        "answer": "yes",
+        "evidence": "The captions 'Steady rise since Q1 2023', 'No significant change since Q1 2023' and 'Steady rise since Q4 2023' describe the run of each series."
+      },
+      "kpit-span": {
+        "answer": "yes",
+        "evidence": "Grey 'Q1 2023' sits under the left end and 'Q2 2025' under the right end of every trend."
+      },
+      "kpit-no-gauge": {
+        "answer": "yes",
+        "evidence": "Only large numerals and a thin trend line are used; no dial, gauge or traffic-light is drawn."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline at top left with a lilac-grey subtitle under it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names the visible finding: only North America meets target, Asia-Pacific narrowing, Europe not."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 14 words, within the limit of 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Only North America delivers on target' opens the title, so the key information comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' states measure, region breakdown, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram on the slide, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit, so the rule cannot apply; the subtitle carries measure, unit and period anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and numerals on dark navy; the grey subtitle, grey period labels and coral delta are all bright enough against the navy, well above 4.5:1 by eye."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'North America', 'Europe' and 'Asia-Pacific' are printed above their figures, making clear what each number and trend describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The region names and the word 'target' match between the headline and the panel text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short and untruncated, so the rule cannot apply."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The region labels and all other text on the midnight slide are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'vs', 'pts' and quarter codes appear; nothing invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light-grey labels on a very dark navy background; the teal and coral deltas are bright and read easily."
+      }
+    },
+    "neutral": {
+      "kpit-history": {
+        "answer": "yes",
+        "evidence": "Each blue sparkline has about ten vertices spanning Q1 2023 to Q2 2025, so it plots the series, not two points."
+      },
+      "kpit-latest": {
+        "answer": "yes",
+        "evidence": "The bold 96.1%, 90.2% and 91.0% are each matched by a filled dot on the final point at the right of its line."
+      },
+      "kpit-scale": {
+        "answer": "yes",
+        "evidence": "The target line is at the same height in every panel (about y=593) and the end dots sit 6px above, 29px below and 24px below it, which fits +1.1, -4.8 and -4.0 on one shared scale."
+      },
+      "kpit-comparison": {
+        "answer": "yes",
+        "evidence": "'+1.1 pts vs 95% target', '-4.8 pts vs 95% target' and '-4.0 pts vs 95% target' are written under the numbers, with signs."
+      },
+      "kpit-target": {
+        "answer": "yes",
+        "evidence": "A thin grey line is drawn along the top of each sparkline at the 95% level, showing which regions sit above or below it."
+      },
+      "kpit-narrative": {
+        "answer": "yes",
+        "evidence": "'Steady rise since Q1 2023', 'No significant change since Q1 2023' and 'Steady rise since Q4 2023' describe each run."
+      },
+      "kpit-span": {
+        "answer": "yes",
+        "evidence": "'Q1 2023' and 'Q2 2025' are placed beneath the two ends of each trend line."
+      },
+      "kpit-no-gauge": {
+        "answer": "yes",
+        "evidence": "The level is a plain large number with a thin line; no gauge, dial or traffic light."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A dark bold headline with a grey subtitle sits above the panels, so the exhibit is titled."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the exhibit supports: only North America is on target, Asia-Pacific closing, Europe not."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 14 words, which is at most 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words, 'Only North America delivers on target', carry the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' gives measure, region split, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule cannot apply; the subtitle still states the measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline and numerals on white; the grey subtitle and Q1 2023 / Q2 2025 labels are clearly legible, above 4.5:1 by eye."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each panel opens with its region name directly over the big number, so the reader knows what the figure measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Region names and 'target' are worded identically in the headline and in the panels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the panels and headline is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category names are short, so no shortening is needed and the rule cannot apply."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars on this slide, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Region labels, like all text on this neutral slide, are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Just the familiar 'vs', 'pts' and Q1/Q2/Q4; no newly coined abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white with readable grey period labels and clear red or green deltas."
+      }
+    },
+    "technical": {
+      "kpit-history": {
+        "answer": "yes",
+        "evidence": "Each deep-blue line is drawn through about ten points from Q1 2023 to Q2 2025, showing the series rather than two points."
+      },
+      "kpit-latest": {
+        "answer": "yes",
+        "evidence": "The navy bold 96.1%, 90.2% and 91.0% each match the filled dot on the right end of their trend line."
+      },
+      "kpit-scale": {
+        "answer": "yes",
+        "evidence": "The grey target line is at the same height in all three panels (about y=586); end dots are 6px above, 29px below and 24px below it, matching +1.1, -4.8 and -4.0 on one scale."
+      },
+      "kpit-comparison": {
+        "answer": "yes",
+        "evidence": "Each number is followed by '+1.1 pts vs 95% target', '-4.8 pts vs 95% target' or '-4.0 pts vs 95% target', with the sign in text."
+      },
+      "kpit-target": {
+        "answer": "yes",
+        "evidence": "A thin grey line runs across the top of each sparkline at the target level; North America ends just above it, the others stay below."
+      },
+      "kpit-narrative": {
+        "answer": "yes",
+        "evidence": "'Steady rise since Q1 2023', 'No significant change since Q1 2023' and 'Steady rise since Q4 2023' describe the whole run."
+      },
+      "kpit-span": {
+        "answer": "yes",
+        "evidence": "'Q1 2023' sits under the first point and 'Q2 2025' under the last point of each line."
+      },
+      "kpit-no-gauge": {
+        "answer": "yes",
+        "evidence": "The level is shown as a large number beside a plain line; no dial, gauge or traffic-light symbol."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline at top left with a grey subtitle beneath it titles the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states what the panels show: only North America meets target, Asia-Pacific is closing the gap, Europe is not."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 14 words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Only North America delivers on target' leads the title, so the key information comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' states the measure, region breakdown, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide is not an IBCS financial exhibit, so the rule cannot apply; the subtitle names measure, unit and period anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and numerals on a near-white blue-tinted background; the slate subtitle and period labels, and the red delta, are clearly readable at about 4.5:1 or better by eye."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names stand above each big number, so each label plainly names the thing the figure belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The panel labels reuse the headline's region names, and 'target' means the same thing in both places."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, caption and date is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category name is long; the rule cannot apply."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars here, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The region labels and the rest of the text are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'vs', 'pts' and Q1/Q2/Q4 appear; nothing invented to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on a very light background; grey axis dates and red or dark-green deltas remain legible."
+      }
+    }
+  }
+}

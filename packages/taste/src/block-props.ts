@@ -274,6 +274,14 @@ export function readProps<S extends Schema>(name: string, schema: S, props: unkn
   ) as Values<S>
 }
 
+export function reference(fallback: number | null, meaning = "a number, or null for none"): Property<number | null> {
+  return {
+    type: meaning,
+    default: fallback,
+    accepts: (value): value is number | null => value === null || finite(value),
+  }
+}
+
 export function fraction(fallback: number): Property<number> {
   return {
     type: "a number from 0 to 1",
