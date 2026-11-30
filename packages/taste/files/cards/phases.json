@@ -2,7 +2,7 @@
   "name": "phases",
   "kind": "block",
   "layout": "sequence",
-  "job": "Show a programme in stages: a row of chevrons in time order, each with its activities below, and where the work stands now.",
+  "job": "Show a programme in stages: a row of chevrons in time order, each with its dates and activities below. To report where a plan stands in its steps, use the progress tracker.",
   "references": [
     {
       "title": "Bain, Syracuse University Diagnostic Report, \"The University may consider designing and implementing change\"",

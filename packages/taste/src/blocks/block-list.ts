@@ -50,6 +50,7 @@ import { priorityBuckets } from "./priority-buckets.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
 import { progressBars } from "./progress-bars.js"
+import { progressTracker } from "./progress-tracker.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
 import { rankedList } from "./ranked-list.js"
@@ -130,6 +131,7 @@ export const definitions = [
   problemAndSolution,
   processFlow,
   progressBars,
+  progressTracker,
   prosAndCons,
   pyramid,
   rankedList,

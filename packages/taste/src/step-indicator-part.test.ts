@@ -102,5 +102,49 @@ describe("the step indicator", () => {
     expect(refusal({ steps: 3, at: 4 })).toMatchObject({ field: "at" })
     expect(refusal({ steps: 10 })).toMatchObject({ field: "steps" })
     expect(refusal({ noun: "" })).toMatchObject({ field: "noun" })
+    expect(refusal({ steps: 3, at: 2, labels: ["Plan", "Build"] })).toMatchObject({ field: "labels" })
+  })
+
+  it("sets each step's name and whether it is done under its mark when the steps are named, joined on one rail", () => {
+    for (const look of looks) {
+      const drawn = drawnPart(
+        (kit) =>
+          kit.part("step-indicator", {
+            name: "Steps",
+            steps: 4,
+            at: 3,
+            form: "numbers",
+            labels: ["Diagnose", "Design", "Build", "Roll out"],
+          }),
+        look,
+      )
+      expect(drawn.problems, look.label).toEqual([])
+      expect(charsOf(drawn.layer("Steps words").stored)).toBe("Step 3 of 4")
+      const labels = ["Diagnose", "Design", "Build", "Roll out"]
+      expect(labels.map((label) => charsOf(drawn.layer(`Steps name: ${label}`).stored))).toEqual([
+        "Diagnose",
+        "Design",
+        "Build",
+        "Roll out",
+      ])
+      expect(labels.map((label) => charsOf(drawn.layer(`Steps stage: ${label}`).stored))).toEqual([
+        "Done",
+        "Done",
+        "In progress",
+        "Not started",
+      ])
+      const marks = [1, 2, 3, 4].map((step) => drawn.layer(`Steps ${String(step)}`).box)
+      const names = labels.map((label) => drawn.layer(`Steps name: ${label}`).box)
+      marks.forEach((mark, at) => {
+        expect(Math.abs(mark.x - names[at]!.x), look.label).toBeLessThan(1)
+        expect(mark.y + mark.h, look.label).toBeLessThanOrEqual(names[at]!.y)
+      })
+      expect(drawn.layers.map(({ name }) => name).filter((name) => name.endsWith(" rail"))).toEqual([
+        "Steps 1 rail",
+        "Steps 2 rail",
+        "Steps 3 rail",
+      ])
+      expect(drawn.layer("Steps words").box.y).toBeLessThan(marks[0]!.y)
+    }
   })
 })
