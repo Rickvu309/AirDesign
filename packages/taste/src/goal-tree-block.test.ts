@@ -1,0 +1,97 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { block, formats, problemRules, styles } from "./index.js"
+
+const estimate = doom.measureWith({})
+const { theme } = styles.find(({ id }) => id === "consulting")!
+const { size } = formats[0]!
+
+type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+function drawn(props: object) {
+  const grown = doom.doomFromTree({ theme, size, slides: [{ children: [block("goal-tree", props, { theme, size })] }] })
+  const boxes = new Map<string, Box>()
+  const nodes = new Map<string, doom.Node>()
+  const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
+    for (const node of resolved) {
+      const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      const stored = grown.doom.nodes.get(node.id as doom.NodeId)!
+      boxes.set(doom.propOf(stored, "name") ?? "", box)
+      nodes.set(doom.propOf(stored, "name") ?? "", stored)
+      walk(node.children, box)
+    }
+  }
+  walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
+  return {
+    box: (name: string) => boxes.get(name),
+    words: (name: string) => doom.propOf(nodes.get(name), "text")?.chars,
+    problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
+  }
+}
+
+const revenue = {
+  goal: "Grow revenue by 2027",
+  measure: "Target €40M, now €31M",
+  subgoals: [
+    { goal: "Increase orders per customer", measure: "Target 4.2, now 3.6" },
+    { goal: "Increase active customers", measure: "Target 95k, now 81k" },
+  ],
+  joins: "times",
+  balancing: "Keep returns below 8%",
+}
+
+describe("goal-tree", () => {
+  it("grows right from the goal, one level a column, each node with its measure", () => {
+    const tree = drawn(revenue)
+    const goal = tree.box("Grow revenue by 2027")!
+    const orders = tree.box("Increase orders per customer")!
+    const customers = tree.box("Increase active customers")!
+    expect(goal.x).toBeLessThan(orders.x)
+    expect(orders.x).toBe(customers.x)
+    expect(tree.words("Increase orders per customer")).toBe("Increase orders per customer\nTarget 4.2, now 3.6")
+    expect(tree.problems()).toEqual([])
+  })
+
+  it("writes the operator on each join and the balancing measure under the tree", () => {
+    const tree = drawn(revenue)
+    expect(tree.words("Grow revenue by 2027 to Increase active customers")).toBe("×")
+    expect(tree.words("Balancing measure")).toBe("Balancing measure: Keep returns below 8%")
+    expect(tree.box("Balancing measure")!.y).toBeGreaterThan(tree.box("Increase active customers")!.y)
+    const plain = drawn({ ...revenue, joins: "none", balancing: "" })
+    expect(plain.words("Grow revenue by 2027 to Increase active customers")).toBeUndefined()
+    expect(plain.box("Balancing measure")).toBeUndefined()
+  })
+
+  it("says a sub-goal's measure is still to be set rather than leaving it blank", () => {
+    const tree = drawn({ ...revenue, subgoals: [revenue.subgoals[0], { goal: "Increase active customers" }] })
+    expect(tree.words("Increase active customers")).toBe("Increase active customers\nMeasure to be set")
+  })
+
+  it("draws its default tree without a problem", () => {
+    expect(drawn({}).problems()).toEqual([])
+  })
+
+  const refused = (props: object) => () => block("goal-tree", props, { theme, size })
+  const leaf = (goal: string) => ({ goal, measure: "Target 1" })
+
+  it.each([
+    ["no goal", { goal: " " }, /name the goal/],
+    ["no sub-goals", { subgoals: [] }, /2 to 4 sub-goals/],
+    ["one sub-goal", { subgoals: [leaf("Increase orders")] }, /KPI with its target/],
+    ["five sub-goals", { subgoals: ["A", "B", "C", "D", "E"].map(leaf) }, /2 to 4 sub-goals/],
+    ["a goal named twice", { subgoals: [leaf("Increase orders"), leaf("Increase orders")] }, /appears twice/],
+    [
+      "more than twelve leaves",
+      {
+        subgoals: ["A", "B", "C", "D"].map((name) => ({
+          goal: name,
+          subgoals: ["1", "2", "3", "4"].map((each) => leaf(`${name}${each}`)),
+        })),
+      },
+      /twelve|12 at most/,
+    ],
+  ])("refuses %s, naming the fix", (_, props, note) => {
+    expect(refused({ ...revenue, ...props })).toThrow(note)
+  })
+})

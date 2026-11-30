@@ -163,6 +163,30 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     ],
     focus: "Check the parcel",
   },
+  "decision-tree": {
+    question: "Is the item faulty?",
+    answers: [
+      {
+        answer: "Yes",
+        question: "Bought within 30 days?",
+        answers: [
+          { answer: "Yes", outcome: "Full refund" },
+          { answer: "No", outcome: "Free repair" },
+        ],
+      },
+      { answer: "No" },
+    ],
+  },
+  "goal-tree": {
+    goal: "Grow revenue by 2027",
+    measure: "Target €40M, now €31M",
+    subgoals: [
+      { goal: "Increase orders per customer", measure: "Target 4.2, now 3.6" },
+      { goal: "Increase active customers" },
+    ],
+    joins: "times",
+    balancing: "",
+  },
   "issue-tree": {
     question: "Why did repeat orders fall in Q3?",
     branches: [

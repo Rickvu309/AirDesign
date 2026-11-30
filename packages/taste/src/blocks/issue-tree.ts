@@ -1,4 +1,5 @@
-import { type Branch, BlockPropertyError, type Finding, branches, blockRules, keysOf, text } from "../block-props.js"
+import { BlockPropertyError, type Finding, blockRules, keysOf, text } from "../block-props.js"
+import { type Branch, branches } from "../tree-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"

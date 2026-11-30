@@ -35,10 +35,12 @@ import { compositionBar } from "./composition-bar.js"
 import { contact } from "./contact.js"
 import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
+import { decisionTree } from "./decision-tree.js"
 import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
+import { goalTree } from "./goal-tree.js"
 import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
@@ -106,10 +108,12 @@ const definitions = [
   contact,
   customerQuote,
   cycle,
+  decisionTree,
   decisionsNeeded,
   doAndDont,
   dotPlot,
   driverEquation,
+  goalTree,
   heroPicture,
   flowchart,
   funnel,

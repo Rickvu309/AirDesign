@@ -1,0 +1,384 @@
+{
+  "block": "decision-tree",
+  "definition": "sha256:aba2285fd865d8f908f9f73a6e32913d723b5837c4fc9ad1098f9a88a4758745",
+  "checklist": "sha256:aac325c1e1d286f6927f36c39b215cd58595b729f62f16ecfd5094fba3151098",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "Single root box 'Will it hold customer data?' at far left; its Yes and No branches lead to every other node."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Connectors only fan out left to right into separate boxes; no two lines rejoin and nothing returns leftward."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Every connector carries a Yes or No label, including the long lines to Legal review, Trial licence, Refusal, Self-install and Manager approval."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "All grey split boxes are yes/no questions (Vendor has ISO 27001?, Data kept in the EU?, Over €50k a year?, Over €10k a year?) and each has exactly Yes and No."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Every branch ends in a blue outcome box (Board approval, Security review, Legal review, Trial licence, Refusal, Self-install, Approved tool, Purchase order, Manager approval); no question is left open."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "yes",
+        "evidence": "All nine outcomes share the same steel-blue fill and shape, so there is no outcome distinction that needs a key."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Grows left to right: root at x=120, first questions at x=442, second at x=764, third at x=1085, outcomes in one column at x=1407."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node box contains a bold readable name or question."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule does not apply, and grey question versus blue outcome boxes are still plainly distinguishable."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; each node's text states its question or outcome at a glance anyway."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 containers or components here, so the rule cannot apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; all boxes are plain rectangles and the only difference is fill, with no shape meaning to recover."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram; there are no gateways or diamonds."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Colour use is consistent: every question is pale grey and every outcome is the same steel blue."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate bold text on pale grey and on light steel-blue fills, and dark Yes/No labels on white, all look well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "One root box 'Will it hold customer data?' on the left, with all paths branching from it."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Elbow connectors only split outward; no branches merge and no line loops back."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Each branch has a Yes or No label next to it, including the long straight runs to Self-install and Manager approval."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Every grey split box is a closed question ending in a question mark, with Yes and No as its answers."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All paths terminate in periwinkle outcome boxes such as Board approval, Refusal and Purchase order; no path stops at a question."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "yes",
+        "evidence": "All outcome boxes are the same periwinkle fill and shape, so no key is needed."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Reads left to right with each question rank aligned in its own column and all outcomes right-aligned in one column."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box shows a visible bold label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes; each box already says what it asks or decides."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component present."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 meaning is carried by shape or border; all nodes are plain rectangles."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways in this image."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Grey for questions and periwinkle for outcomes are used consistently with no exceptions."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy text on light grey and on light periwinkle fills, and dark Yes/No on white, is clearly high contrast."
+      }
+    },
+    "editorial": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "A single root 'Will it hold customer data?' sits on the left of the cream slide and every path starts from it."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Lines only fork rightward; no two branches reconverge and nothing loops back."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Every connector has a Yes or No label, including the long lines to Legal review, Trial licence, Refusal, Self-install and Manager approval."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "All beige split boxes are yes/no questions (Data kept in the EU?, Approved tool fits?) with Yes and No branches."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Each path ends in a tan-terracotta outcome box with a name such as Security review or Purchase order."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "yes",
+        "evidence": "All outcomes use the same terracotta fill and shape, so there is no variation needing a key."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Strict left-to-right growth: ranks at x=120, 443, 766, 1090 and outcomes aligned in one column at x=1413."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box carries a visible bold name or question."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule cannot apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes; the box text itself states each question or outcome."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 containers or components here."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape meaning; all nodes are plain rectangles differing only in fill."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways appear."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Beige is used for every question and terracotta for every outcome, with no inconsistency."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on beige and on the mid-light terracotta fill, and dark labels on cream, all look comfortably above 4.5:1."
+      }
+    },
+    "midnight": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "One root box 'Will it hold customer data?' at left on the navy slide, from which every path descends."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Connectors only branch outward; no merges and no backward lines are visible."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Every branch shows a light Yes or No label, including the long runs to Legal review and Self-install."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Each dark split box is a question such as Over €10k a year? with Yes and No answers."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All paths finish in blue outcome boxes like Board approval, Refusal and Manager approval; none stops at a question."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "yes",
+        "evidence": "All outcome boxes share one mid-blue fill and shape, so no key is needed."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Left-to-right layout with question ranks at x=443, 767, 1090 and all outcomes in one column at x=1414."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each node box has a visible white bold label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram in this image; rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes; box text says what each question or outcome is."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape meaning; all nodes are rectangles that differ only by fill."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways here."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Very dark navy for questions and mid-blue for outcomes is applied consistently to all nodes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the dark navy question boxes and on the mid-blue outcome boxes, plus light Yes/No on the dark slate, look well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "A single root 'Will it hold customer data?' at left; all other nodes descend from it."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "All lines fan out to the right; no branches rejoin and none returns to an earlier node."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Every connector has a Yes or No label, including the long lines to Self-install and Legal review."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Every pale grey split box is a question with a Yes/No answer set, e.g. Approved tool fits?."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "Each path ends in a lavender-blue outcome box (e.g. Trial licence, Purchase order); no branch stops at a question."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "yes",
+        "evidence": "All outcomes use the same lavender-blue fill, so there is no colour or shape difference to explain."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Grows left to right with each question rank in its own column (x=443, 766, 1090) and outcomes aligned at x=1413."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes show a visible bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes present; box text already states the question or outcome."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component in this image."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 meaning attached to shape or border; all boxes are plain rectangles."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways here."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Pale grey is used for all questions and lavender-blue for all outcomes without exception."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey and on the light lavender-blue fill, and dark labels on white, show strong contrast."
+      }
+    },
+    "technical": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "One root 'Will it hold customer data?' on the left of the pale blue slide with all branches stemming from it."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Elbow connectors only split rightward; no joins and no loops back are drawn."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Every branch has a Yes or No label, including the long lines to Legal review, Self-install and Manager approval."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Each pale split box is a closed yes/no question, e.g. Over €50k a year? and Approved tool fits?."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All paths end in muted-blue outcome boxes such as Board approval, Refusal and Purchase order, with no dangling question."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "yes",
+        "evidence": "All outcome boxes share the same muted-blue fill and shape, so no key is required."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "Left-to-right growth with questions in columns at x=443, 767, 1090 and every outcome in one column at x=1414."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each node has a visible bold name or question."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes; the box text itself states each question or outcome."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 containers or components present."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape meaning; all nodes are rectangles that differ only in fill."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways in this image."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Pale grey-blue questions and muted-blue outcomes are applied consistently across all nodes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold text on pale grey-blue and on the muted-blue outcome fill, and dark Yes/No on the pale slide, look above 4.5:1."
+      }
+    }
+  }
+}
