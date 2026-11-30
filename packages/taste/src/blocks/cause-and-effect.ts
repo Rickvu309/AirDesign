@@ -119,7 +119,7 @@ export const causeAndEffect = defineBlock({
         kit.part(
           "node",
           { name: "Effect", text: result, tone: "light", emphasis: "emphasised", align: "center" },
-          { sizing: { w: "fill", h: "hug" } },
+          { sizing: { w: "fill", h: "hug", minH: "{sizing.step}" } },
         ),
         ...links,
       ],
