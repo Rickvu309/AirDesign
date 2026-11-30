@@ -5,12 +5,12 @@ import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
 import { laidOut } from "./laid-out.js"
 
-const rules = blockRules({ aspectShare: 0.36, gutterShare: 0.1, changeShare: 0.26 })
+const rules = blockRules({ aspectShare: 0.36, gutterShare: 0.1, changeShare: 0.34 })
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const unknown = "To be agreed"
-const signed = /^[-+−]\s*\S/u
+const bare = /^[0-9$€£¥.]/u
 
 const tracks = [
   { column: "aspect", fr: rules.aspectShare },
@@ -37,16 +37,23 @@ const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: flat, a
 const held = { mode: "column", gap: "{gap.related}", padding: inside, align: "top-left" } as const
 const said = (words: string) => (words.trim() === "" ? unknown : words)
 
-function headingOf(kit: Kit, name: "Before" | "After", words: string): LayoutFrame {
+const headings = {
+  Before: { column: "before", align: "left" },
+  After: { column: "after", align: "left" },
+  Change: { column: "change", align: "right" },
+} as const
+
+function headingOf(kit: Kit, name: keyof typeof headings, words: string): LayoutFrame {
+  const { column, align } = headings[name]
   return {
     type: "frame",
     name,
     props: {
-      cell: { row: 0, col: columnOf(name === "Before" ? "before" : "after") },
+      cell: { row: 0, col: columnOf(column) },
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "column", gap: 0, padding: { ...flat, l: "{inset.text}" }, align: "top-left" },
     },
-    children: [kit.part("label", { name: `${name} state`, text: words })],
+    children: [kit.part("label", { name: `${name} state`, text: words, align })],
   }
 }
 
@@ -65,10 +72,10 @@ function besideOf(name: string, column: Column, content: readonly Child[]): Layo
 
 function changeOf(kit: Kit, aspect: string, change: string): Child {
   const words = change.trim()
-  if (words !== "" && !signed.test(words))
+  if (bare.test(words))
     throw new BlockPropertyError(
       "aspects",
-      `before-and-after: the change "${words}" needs a sign. Write how much changed as "+24 pts" or "−18%", or leave it empty and let the arrow carry the change.`,
+      `before-and-after: the change "${words}" needs a sign. Write how much changed as "+24 pts" or "−18% of stock", say it in words, or leave it empty and let the arrow carry the change.`,
     )
   return besideOf(`${aspect} change`, "change", [kit.part("cell", { name: "Amount", text: words, align: "end" })])
 }
@@ -112,12 +119,13 @@ export const beforeAndAfter = defineBlock({
   need: "compare",
   purpose: "Show one subject before and after.",
   guidance:
-    'One subject in two states, never two competing options: those go to the comparison block. Name each state, with its date where that matters, and keep the earlier state on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Write a state that is not yet decided as "To be agreed", never as nothing. Start a change with + or − and the block writes it in its own column beside the row, where the two states can be read against each other; leave it empty and the arrow carries the change. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
+    'One subject in two states, never two competing options: those go to the comparison block. Name each state, with its date where that matters, and keep the earlier state on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Write a state that is not yet decided as "To be agreed", never as nothing. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and that row reads as an em dash, with the arrow carrying the change. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
   layout: "grid",
-  minimum: blockRules({ w: 1008 }),
+  minimum: blockRules({ w: 1176 }),
   props: {
     before: filled("Field service today", "the earlier state's heading, with its date where that matters"),
     after: filled("Field service, target 2028", "the later state's heading, with its date where that matters"),
+    change: filled("Change", "the change column's heading"),
     aspects: items(
       ["name", "before", "after", "change"],
       [
@@ -125,32 +133,32 @@ export const beforeAndAfter = defineBlock({
           name: "Dispatch",
           before: "Branch planners assign jobs overnight",
           after: "One system assigns jobs as calls arrive",
-          change: "",
+          change: "Same day",
         },
         {
           name: "First visits",
           before: "61% of jobs close on the first visit",
-          after: "85% close on the first visit",
+          after: "85% of jobs close on the first visit",
           change: "+24 pts",
         },
         {
           name: "Van stock",
           before: "Each van holds $11k of parts",
-          after: "Each van holds $9k, set by demand",
-          change: "−18%",
+          after: "Each van holds $9k of parts",
+          change: "−18% of stock",
         },
         {
           name: "Jobs a day",
-          before: "Each van runs 4.1 jobs, 38% driving",
-          after: "Each van runs 5.6 jobs, 24% driving",
-          change: "+1.5",
+          before: "Each van runs 4.1 jobs a day",
+          after: "Each van runs 5.6 jobs a day",
+          change: "+1.5 jobs",
         },
       ],
       { min: 2, max: 5 },
     ),
   },
   variants: [],
-  build: ({ before, after, aspects }, kit) => {
+  build: ({ before, after, change, aspects }, kit) => {
     const names = aspects.map(({ name }) => name.trim())
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)
@@ -179,7 +187,11 @@ export const beforeAndAfter = defineBlock({
           {
             sizing: { w: "fill", h: "hug" },
             layout: { ...paired, padding: { ...flat, b: "{space.150}" } },
-            children: [headingOf(kit, "Before", before), headingOf(kit, "After", after)],
+            children: [
+              headingOf(kit, "Before", before),
+              headingOf(kit, "After", after),
+              ...(aspects.some((aspect) => aspect.change.trim() !== "") ? [headingOf(kit, "Change", change)] : []),
+            ],
           },
         ),
         {

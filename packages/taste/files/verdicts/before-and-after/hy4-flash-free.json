@@ -1,6 +1,6 @@
 {
   "block": "before-and-after",
-  "definition": "sha256:4c243efb216bb457b543de1a97c0234be6f606d5e1b29daeda3d7797059c8f0c",
+  "definition": "sha256:5ff9038adf5c426ab97e3d4c22c198921d885f732da1e38f608d21e640200534",
   "checklist": "sha256:0568963c848962f7bb95be1e2691bae50bc58fc372c76ef92a03caafc387bfb3",
   "judge": {
     "vendor": "tencent",
@@ -11,489 +11,399 @@
     "clinical": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "Both columns describe the same field-service operation, 'Field service today' beside 'Field service, target 2028', rather than two different subjects."
+        "evidence": "Both columns describe the same field service: 'Field service today' against 'Field service, target 2028'."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "The present state is on the left under 'Field service today' and the later state is on the right under the dated 'Field service, target 2028' heading."
+        "evidence": "The present 'today' state sits left and the later 'target 2028' state sits right, named in their headings."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Both states use the same pale grey box, the same slate text size and the same box height; no side is cropped, recoloured or emphasised differently."
+        "evidence": "Both states use the same pale blue-grey panels, navy text size and weight; neither side is emphasised."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "A named panel heading sits over each column and a full-width rule under them keeps the two states from reading as one continuous list."
+        "evidence": "Separate column headings and right-pointing arrows keep the two states distinct."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "Dispatch, First visits, Van stock and Jobs a day are covered in the same order on both sides."
+        "evidence": "Both sides list Dispatch, First visits, Van stock and Jobs a day in the same order."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Each aspect occupies one row, with its today value in the left box and its target value in the right box on the same line."
+        "evidence": "Each aspect is one row with the today statement on the left and the 2028 statement opposite it."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "A blue arrow in every row plus the right-hand figures +24 pts, −18% and +1.5 state the change instead of leaving the reader to diff the sides."
+        "evidence": "The Change column states 'Same day', '+24 pts', '-18% of stock' and '+1.5 jobs' for each row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold row labels Dispatch, First visits, Van stock and Jobs a day name exactly the aspect described by the cells beside them."
+        "evidence": "The bold row labels name exactly the four things described: Dispatch, First visits, Van stock, Jobs a day."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use the same plain words as the exhibit text, for example 'Van stock' beside 'Each van holds $11k of parts'."
+        "evidence": "Labels use plain words like 'Jobs a day' that match the wording of the accompanying row text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All row labels and both headings read left to right on a single horizontal line."
+        "evidence": "Every row label and column heading reads horizontally left to right."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No category name is long; the longest, 'First visits', is two words and needs no shortening."
+        "evidence": "No category name is long; all four labels are short and unabridged."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars on the slide, so no bar-side labels need a shared right edge."
+        "evidence": "There are no horizontal bars or bar-side category labels in this block."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide is not a UK government chart, and the labels are set in a clean sans serif face in any case."
+        "evidence": "Not a UK government chart; the labels are set in a clean sans face and are legible."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No label invents an abbreviation; 'pts' appears only in the change column, not as a category label."
+        "evidence": "No label invents an abbreviation; the only short form, 'pts', is a common unit in the Change column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate text on the white slide and on the pale grey boxes is far above the 4.5:1 AA threshold."
+        "evidence": "Dark navy text on white and on the pale panels has ample contrast."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "This is not a UK government demonstration table, and the single change column's figures share a right edge."
+        "evidence": "Not a UK government demonstration table; figures sit inside sentences, not in numeric cells needing right alignment."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Not an IBCS table, but the text inside every grey box starts flush left."
+        "evidence": "There is no IBCS table here, so the text-cell alignment rule does not apply."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table, and the change figures are different measures rather than a comparable precision series."
+        "evidence": "Not a UK government demonstration table; comparable pairs 61%/85%, $11k/$9k and 4.1/5.6 keep consistent precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal smaller than one appears anywhere in the slide."
+        "evidence": "No decimal below one appears; 4.1 and 5.6 are both above one."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Row gaps are plain white space between filled boxes, with no blank spacer row or column inserted."
+        "evidence": "Rows are spaced within one grid with no blank spacer rows or columns inserted."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The Dispatch row's missing change is marked with an em dash in the right-hand column."
+        "evidence": "Not an Urban Institute-style exhibit and no value is absent, so no em dash is called for."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "All essential text, including the small change figures, is dark slate against white or pale grey."
+        "evidence": "All essential text reads clearly against the white background and pale panels."
       }
     },
     "consulting": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "Both panels show field service, one as 'today' and one as 'target 2028', so it is the same subject in two states."
+        "evidence": "Both columns show the same field service, labelled 'Field service today' and 'Field service, target 2028'."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "'Field service today' heads the left panel and 'Field service, target 2028' heads the right, putting the earlier state first with its year."
+        "evidence": "Today is placed in the left column and the 2028 target to its right, with each state in its heading."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Both columns use identical light grey panels and identical dark navy type; nothing is scaled, recoloured or highlighted on only one side."
+        "evidence": "Both states have identical light-grey panels and the same navy text styling."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "A named heading over each column and the dark rule beneath them mark the two states as separate panels."
+        "evidence": "Distinct headings over each column and the arrows between panels mark the two states apart."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "The four aspects, Dispatch, First visits, Van stock and Jobs a day, repeat in the same order on both sides."
+        "evidence": "Dispatch, First visits, Van stock and Jobs a day appear in the same order on both sides."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Every aspect is one row: today text in the left grey box, a single arrow, then the target text in the right grey box."
+        "evidence": "Every aspect has its own row pairing the before sentence with the after sentence."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "Each row carries a grey arrow and the rightmost column quantifies the change with figures such as +24 pts and −18%."
+        "evidence": "The Change column spells out 'Same day', '+24 pts', '-18% of stock' and '+1.5 jobs'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold labels at the left edge name exactly the row they sit on, so each target is unambiguous."
+        "evidence": "The bold labels clearly name the four aspects each row describes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels such as 'First visits' match the wording 'close on the first visit' in the boxes beside them."
+        "evidence": "Plain terms such as 'Van stock' match the language in the row itself."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label and heading is set horizontally; none is rotated or stacked at an angle."
+        "evidence": "All labels and headings are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "All category names are short, such as 'Dispatch' and 'Van stock'; none needs truncation."
+        "evidence": "All four category labels are short, so nothing needs shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars appear, so the rule about bar-label right edges does not come into play."
+        "evidence": "The block contains no bars and no bar-category labels."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the consulting-style labels are nevertheless sans serif."
+        "evidence": "Not a UK government chart; the sans labels are crisp and readable."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviation is invented in a label, and this is not a technical figure with a glossary to respect."
+        "evidence": "No abbreviation is invented for a label; 'pts' is an ordinary unit in the Change column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy type on white and on the light grey boxes reads well above the AA threshold."
+        "evidence": "Navy text against the white slide and grey panels is well above AA contrast."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the change figures at the far right are aligned to a common right edge."
+        "evidence": "Not a UK government demonstration table; numbers are embedded in prose rather than aligned cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Not an IBCS table; ordinary text in each grey panel begins at the left margin."
+        "evidence": "No IBCS table is present, so this alignment rule does not apply."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table; +24 pts, −18% and +1.5 are distinct measures, not a precision-comparable series."
+        "evidence": "Not a UK government demonstration table; paired numbers keep matching precision, such as 4.1 and 5.6."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "There is no decimal below one anywhere in the figures shown."
+        "evidence": "There is no sub-one decimal anywhere in the slide."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The rows are separated by gap spacing between grey panels, with no inserted blank row or column."
+        "evidence": "Whitespace separates rows without any empty spacer row or column."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The missing Dispatch delta is marked by an em dash at the right of its row."
+        "evidence": "Not an Urban Institute-style exhibit, and every row has a value."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark text against the white slide and pale grey panels gives strong contrast for all essential wording."
+        "evidence": "Essential text stands out clearly on both the white canvas and the grey panels."
       }
     },
     "editorial": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "Both halves are about the same field service, shown as 'today' on the left and 'target 2028' on the right."
+        "evidence": "One subject, field service, is shown today and at its 2028 target in the two columns."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "The earlier 'Field service today' heading is left of the later 'Field service, target 2028' heading, which carries the year."
+        "evidence": "The 'today' state is on the left, the 'target 2028' state on the right, both named overhead."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "The two states share the same beige panel fill, the same near-black type size and the same geometry; no side is treated specially."
+        "evidence": "Both states use the same beige panels and identical black text treatment."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "Each state has its own heading and the pair sits above a long rule, keeping the columns distinct."
+        "evidence": "Separate headings and the row arrows distinguish the two states despite the warm continuous background."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "Dispatch, First visits, Van stock and Jobs a day are listed in the same sequence in both beige columns."
+        "evidence": "The same four aspects, Dispatch through Jobs a day, line up across the two sides."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Each aspect is a single row with the current wording on the left, an arrow, and the target wording on the right."
+        "evidence": "Each aspect is one row, with its today and 2028 descriptions side by side."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "Dark arrows between the panels and the +24 pts, −18% and +1.5 figures explicitly name what changed."
+        "evidence": "Changes are given explicitly in the rightmost column: 'Same day', '+24 pts', '-18% of stock', '+1.5 jobs'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold left-hand labels point to the exact aspect described by the pair of cells beside them."
+        "evidence": "The bold row labels tell the reader which aspect each pair of statements covers."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain labels like 'Jobs a day' echo the 'Each van runs 5.6 jobs' wording in the exhibit text."
+        "evidence": "Labels like 'First visits' use the same plain wording as the exhibit text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including the headings, runs horizontally across the cream slide."
+        "evidence": "All label text is set horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No category name here is long; the headings are not chart categories needing shortening."
+        "evidence": "No category label is long enough to require truncation."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "This editorial-styled slide contains no bars, so bar-label alignment does not apply."
+        "evidence": "No horizontal bars appear, so there are no bar-category labels to align."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "It is not a UK government chart; the labels are set in a sans serif face anyway."
+        "evidence": "Not a UK government chart, so the UK-government sans-serif requirement does not apply here."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No new abbreviation is coined for a label, and the exhibit is not a technical figure."
+        "evidence": "Labels contain no invented abbreviations; 'pts' only appears as a familiar unit in the Change column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on the cream background and on the beige panels has ample contrast."
+        "evidence": "Black text on the cream background and beige panels is high contrast."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the right-side change values still share a right edge."
+        "evidence": "Not a UK government demonstration table; figures are part of sentences, not numeric cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Not an IBCS table; cell text in both beige panels is aligned to the left."
+        "evidence": "There is no IBCS table, so text-cell alignment is not in play."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the deltas mix points, percent and jobs, so precision is not comparable."
+        "evidence": "Not a UK government demonstration table; matching values use the same precision on both sides."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No value less than one is written as a bare decimal."
+        "evidence": "No decimal below one is shown, so a leading zero is not needed."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Spacing comes from the gaps between filled panels, not from empty spacer rows or columns."
+        "evidence": "Rows are spaced cleanly without any blank spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The Dispatch row shows its absent change as an em dash in the far-right column."
+        "evidence": "Not an Urban Institute-style exhibit and no table value is missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "All essential text on cream and beige is dark enough to exceed the AA contrast minimum."
+        "evidence": "All essential text is dark against light beige and cream, well above AA."
       }
     },
     "midnight": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "Both panels describe field service, 'today' on the left and 'target 2028' on the right, so it is one subject in two states."
+        "evidence": "Both dark panels describe field service today versus field service at the 2028 target."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "The current state is the left heading and the dated target state is the right heading, in the correct order."
+        "evidence": "The present state is on the left, the 2028 target on the right, with headings naming both."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Both sides use the same slightly lighter navy panel, the same white type size and the same pale arrows; neither is singled out."
+        "evidence": "Left and right states use the same navy panels and the same white text weight."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "Separate headings over each column and a pale rule under them divide the two states clearly on the dark slide."
+        "evidence": "Column headings above each side plus the arrows between panels keep the states apart."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "The same four aspects appear in the same order under both headings: Dispatch, First visits, Van stock, Jobs a day."
+        "evidence": "Dispatch, First visits, Van stock and Jobs a day match up row for row across the two sides."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Each aspect gets one row, with today's text in the left navy box and the target text in the right navy box on the same line."
+        "evidence": "Each aspect has a single row with its before and after statements on one line."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "A pale arrow per row and the +24 pts, −18% and +1.5 figures on the right mark the changes."
+        "evidence": "A Change column gives 'Same day', '+24 pts', '-18% of stock' and '+1.5 jobs' on each row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold white labels name the aspect of the row they head, so their target is clear."
+        "evidence": "The bold white row labels identify the four aspects unambiguously."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels like 'Van stock' match the plain wording 'Each van holds $9k' in the corresponding cells."
+        "evidence": "Labels use plain terms such as 'Jobs a day' that also appear in the row text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label and heading sits horizontally; none is rotated."
+        "evidence": "Every label and heading is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Category names are short and none needs shortening."
+        "evidence": "The four labels are short, so none needs shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars on this slide, so there are no bar-side labels to align."
+        "evidence": "No bars are drawn in this block, so bar-category alignment is not applicable."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans serif in any event."
+        "evidence": "Not a UK government chart; the requirement for sans category labels does not apply."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviation is introduced in a label, and this is not a technical figure."
+        "evidence": "No new abbreviation is invented in any label; 'pts' is a standard unit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White text on the near-black navy background and on the raised navy panels is very high contrast."
+        "evidence": "White text on the very dark navy background has very high contrast."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the far-right change figures share a right edge."
+        "evidence": "Not a UK government demonstration table; numbers are part of prose, not right-aligned cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Not an IBCS table; the text in each dark panel starts at the left."
+        "evidence": "No IBCS table appears in this slide."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the change figures are different kinds of measure."
+        "evidence": "Not a UK government demonstration table; comparable figures have matching precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal smaller than one appears."
+        "evidence": "No value smaller than one is present, so leading-zero formatting is irrelevant."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are spaced by gaps between panels; no blank spacer row or column is inserted."
+        "evidence": "Row gaps are ordinary spacing, not empty spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The Dispatch row's missing delta is an em dash on the right."
+        "evidence": "Not an Urban Institute-style exhibit and every row is populated."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "White wording on dark navy, including the small deltas, exceeds 4.5:1 against its immediate background."
+        "evidence": "White text is sharply legible against both the dark canvas and the slightly lighter panels."
       }
     },
     "neutral": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "The left panel is 'Field service today' and the right is 'Field service, target 2028', the same subject in two states."
+        "evidence": "Both columns present the same field service in two states, today and target 2028."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "The today state sits to the left of the dated 2028 target state, each with its own heading."
+        "evidence": "'Field service today' is the left heading and 'Field service, target 2028' the right one."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Both states get the same very pale grey box, the same near-black text and the same panel size."
+        "evidence": "Both states have identical pale-grey panels and matching near-black text."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "Two panel headings plus the dark horizontal rule keep the sides visibly separate."
+        "evidence": "Separate headings and the arrows between the panels keep the two sides distinct."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "Dispatch, First visits, Van stock and Jobs a day repeat in the same order on both sides."
+        "evidence": "The four aspects appear in the same order on the left and right."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Every aspect is paired in one row: today cell, arrow, target cell."
+        "evidence": "Every aspect is a single row with its before and after text aligned horizontally."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "Grey arrows and the right-hand +24 pts, −18% and +1.5 figures show what changed."
+        "evidence": "The Change column names each difference, including '+24 pts' and '-18% of stock'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold left labels identify the aspect of the row they head without ambiguity."
+        "evidence": "The bold row labels clearly identify Dispatch, First visits, Van stock and Jobs a day."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels such as 'First visits' use the same plain phrase as 'close on the first visit' in the cells."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is horizontal and level."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is long enough to truncate."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars are drawn, so there are no bar-category labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is invented for a label."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on white and on the pale grey panels has strong contrast."
-      },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the change column's values are right-aligned."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Not an IBCS table; text cells begin at the left of each panel."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the deltas use different units and are not a precision series."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "There is no sub-one decimal to check."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Spacing is the white gap between panels, not a blank spacer row or column."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "The Dispatch row's missing value is an em dash in the far-right column."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "All essential text is near-black on white or pale grey, above AA contrast."
-      }
-    },
-    "technical": {
-      "before-after-same-subject": {
-        "answer": "yes",
-        "evidence": "Both columns cover field service, with 'today' on the left and 'target 2028' on the right, one subject in two states."
-      },
-      "before-after-state-order": {
-        "answer": "yes",
-        "evidence": "The earlier 'Field service today' heading is left of the dated 'Field service, target 2028' heading."
-      },
-      "before-after-even-treatment": {
-        "answer": "yes",
-        "evidence": "Both states use identical pale blue-grey panels, identical dark navy type and the same arrows; no selective treatment is visible."
-      },
-      "before-after-states-separated": {
-        "answer": "yes",
-        "evidence": "Named headings for each state and the thin rule below them separate the two sides."
-      },
-      "before-after-matching-aspects": {
-        "answer": "yes",
-        "evidence": "The four aspects appear in the same order on both sides: Dispatch, First visits, Van stock, Jobs a day."
-      },
-      "before-after-paired-rows": {
-        "answer": "yes",
-        "evidence": "Each aspect has its own row with before and after on one line joined by an arrow."
-      },
-      "before-after-change-named": {
-        "answer": "yes",
-        "evidence": "Navy arrows and the +24 pts, −18% and +1.5 figures on the right spell out the change."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The bold row labels clearly identify the aspect each pair of cells compares."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels like 'Jobs a day' match the plain wording 'Each van runs 5.6 jobs' in the exhibit cells."
+        "evidence": "Labels are plain-language terms that echo the exhibit text."
       },
       "label-horizontal": {
         "answer": "yes",
@@ -501,51 +411,141 @@
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No category name is long enough to need shortening."
+        "evidence": "No long category name is present that would need shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars appear, so bar-label alignment is not in play."
+        "evidence": "There are no bars in this comparison, so no bar-category alignment applies."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are set in a sans serif typeface."
+        "evidence": "Not a UK government chart, so the government sans-serif label rule is not applicable."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviation is invented for a label; nothing here is a technical figure needing glossary checks."
+        "evidence": "Labels introduce no abbreviations; 'pts' is a familiar unit in the Change column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on white and on the pale blue-grey panels clears AA contrast."
+        "evidence": "Near-black text on white and pale grey panels has strong contrast."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the change figures line up on the right."
+        "evidence": "Not a UK government demonstration table; numbers appear in sentences rather than numeric cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Not an IBCS table; the text in each cell is left-aligned."
+        "evidence": "No IBCS table is shown here."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Not a UK government demonstration table; the figures are mixed measures rather than comparable precision."
+        "evidence": "Not a UK government demonstration table; paired numbers such as 61% and 85% use like precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal smaller than one is present."
+        "evidence": "No decimal below one occurs in any panel."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by normal gaps between panels, with no empty spacer row or column."
+        "evidence": "The grid uses row spacing without empty spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The Dispatch row's missing change is an em dash on the far right."
+        "evidence": "Not an Urban Institute-style exhibit and no cells are blank."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Essential dark navy text on white and pale panels meets the AA contrast threshold."
+        "evidence": "Essential text is dark on light backgrounds throughout, comfortably above AA."
+      }
+    },
+    "technical": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "The two pale panels show one subject, field service, at today and at the 2028 target."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "Today sits on the left and the dated 2028 target on the right, with headings for each."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "Both states use the same pale blue-grey panels and identical navy typography."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "Column headings and the right-pointing arrows visibly divide the two states."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "Dispatch, First visits, Van stock and Jobs a day align across both sides in order."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each aspect occupies its own row with the before and after statements on that line."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "The rightmost Change column gives 'Same day', '+24 pts', '-18% of stock' and '+1.5 jobs'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold labels name exactly what each row is about."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording such as 'Van stock' matches the terms used in the row text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and headings are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category labels are short and complete, with nothing truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist, so there are no bar-side labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; this style is not covered by that rule."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation is coined in a label; 'pts' in the Change column is a common unit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy text on the pale background and panels has clear contrast."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Not a UK government demonstration table; figures are embedded in text, not right-aligned numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "There is no IBCS table in this slide."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Not a UK government demonstration table; comparable numbers keep consistent precision across sides."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal less than one is present, so a leading zero is unnecessary."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Spacing comes from the layout grid, not from inserted blank rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Not an Urban Institute-style exhibit and no value is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "All essential text is dark navy on light surfaces, meeting AA contrast."
       }
     }
   }
