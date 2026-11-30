@@ -43,6 +43,7 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["color.series.muted", "color.surface.default", 1.5],
   ...rampPairs("color.ramp"),
   ...rampPairs("part.heat-cell"),
+  ...rampPairs("part.segment"),
   ["part.heat-cell.edge", "color.surface.default", 1.2],
   ["color.rule", "color.surface.default", 1.2],
   ["part.row.color", "color.surface.default", 1.2],

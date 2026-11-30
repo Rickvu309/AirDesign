@@ -2,7 +2,8 @@ import { blockRules, choice, focusIn, rows, text, keysOf } from "../block-props.
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { shades } from "../parts/segment.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
+import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
+import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
@@ -10,22 +11,38 @@ const rules = blockRules({ parts: 4, ordered: 5, percent: 100, inside: 0.08 })
 const half = 1 / 2
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const bar = { x: 0, y: 0, w: 0, h: "{sizing.progress}", rotation: 0, flipH: false, flipV: false } as const
-const swatch = {
-  x: 0,
-  y: 0,
-  w: "{sizing.marker.small}",
-  h: "{sizing.marker.small}",
-  rotation: 0,
-  flipH: false,
-  flipV: false,
-} as const
+const strongest = rampSteps.at(-1)!
 
-type Look = { readonly focus: string; readonly unlit: readonly Part[]; readonly keys: readonly string[] }
+type Look = {
+  readonly focus: string
+  readonly unlit: readonly Part[]
+  readonly keys: readonly string[]
+  readonly steps: readonly RampStep[] | undefined
+}
 
-const shadeOf = (name: string, { focus, unlit }: Look) => ({
-  emphasis: name === focus ? ("emphasised" as const) : ("default" as const),
-  shade: shades[unlit.findIndex((each) => each.name === name)] ?? "darkest",
-})
+const rampStepsFor = (count: number) => {
+  const first = Math.min(2, strongest - count + 1)
+  return Array.from(
+    { length: count },
+    (_, k) => rampSteps[first + Math.round((k * (strongest - first)) / (count - 1)) - 1]!,
+  )
+}
+
+function fillOf(part: Part, { focus, unlit, steps }: Look, k: number) {
+  const step = steps?.[k]
+  if (step !== undefined) {
+    const ramp = rampFill("sequential", step)
+    return { fill: { ramp }, strong: isStrong(ramp) }
+  }
+  const lit = part.name === focus
+  return {
+    fill: {
+      emphasis: lit ? ("emphasised" as const) : ("default" as const),
+      shade: shades[unlit.findIndex((each) => each.name === part.name)] ?? "darkest",
+    },
+    strong: lit,
+  }
+}
 
 const wordsOf = ({ name, printed, share }: Part, { focus }: Look) => {
   const words = share < rules.inside ? `**${printed}** ${name}` : name
@@ -58,34 +75,13 @@ function namesUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
 }
 
 function keyUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left", wrap: true },
-    },
-    children: parts.map((part, k) => ({
-      type: "frame",
-      name: `Key: ${look.keys[k]!}`,
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        layout: { mode: "row", gap: "{space.100}", padding: flat, align: "center-left" },
-      },
-      children: [
-        kit.part(
-          "segment",
-          { name: `Swatch: ${look.keys[k]!}`, ...shadeOf(part.name, look) },
-          { box: swatch, sizing: { w: "fixed", h: "fixed" } },
-        ),
-        kit.part(
-          "label",
-          { name: `Name: ${look.keys[k]!}`, text: wordsOf(part, look), size: "caption" },
-          { sizing: { w: "hug", h: "hug" } },
-        ),
-      ],
-    })),
-  }
+  return swatchKey(
+    parts.map((part, k) => {
+      const key = look.keys[k]!
+      return { key, words: wordsOf(part, look), name: `Name: ${key}`, swatch: fillOf(part, look, k).fill }
+    }),
+    kit,
+  )
 }
 
 export const compositionBar = defineBlock({
@@ -105,7 +101,10 @@ export const compositionBar = defineBlock({
       ["Helping customers", 21],
       ["Other", 18],
     ]),
-    focus: text("Checkout", 'text matching the part the title is about, drawn in the accent, or "" for none'),
+    focus: text(
+      "Checkout",
+      'text matching the part the title is about, drawn in the accent (named in bold on an ordered scale), or "" for none',
+    ),
     order: partOrder,
     scale: choice(["parts", "ordered"], "parts"),
   },
@@ -126,6 +125,7 @@ export const compositionBar = defineBlock({
       focus,
       unlit: parts.filter(({ name }) => name !== focus),
       keys: keysOf(parts.map(({ name }) => name)),
+      steps: scale === "ordered" ? rampStepsFor(parts.length) : undefined,
     }
     const frame = chartFrame(
       "Composition bar",
@@ -152,15 +152,17 @@ export const compositionBar = defineBlock({
                 padding: flat,
               },
             },
-            children: parts.flatMap(({ name, printed, from, to, share }, k) => {
+            children: parts.flatMap((part, k) => {
+              const { name, printed, from, to, share } = part
               const key = look.keys[k]!
               const lit = name === focus
+              const { fill, strong } = fillOf(part, look, k)
               return [
                 kit.part(
                   "segment",
                   {
                     name: `Segment: ${key}`,
-                    ...shadeOf(name, look),
+                    ...fill,
                     on: k === 0 ? "zero" : "segment",
                     orientation: "horizontal",
                   },
@@ -176,7 +178,7 @@ export const compositionBar = defineBlock({
                           text: printed,
                           side: "inside",
                           emphasis: lit ? "emphasised" : "default",
-                          on: lit ? "accent" : "page",
+                          on: strong ? "accent" : "page",
                         },
                         { plot: { x: (from + to) * half, y: 0 } },
                       ),
