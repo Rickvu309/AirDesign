@@ -2,6 +2,7 @@ import type { Layer } from "../layers.js"
 import { architecture } from "./architecture.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
+import { causeAndEffect } from "./cause-and-effect.js"
 import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
@@ -32,6 +33,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   architecture,
   area,
   bar,
+  "cause-and-effect": causeAndEffect,
   column,
   "column-with-line": columnWithLine,
   comparison,

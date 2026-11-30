@@ -2462,5 +2462,26 @@
     "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
     "tier": 2,
     "read": "summary"
+  },
+  {
+    "id": "REF-NERC-ECFC-LL",
+    "title": "NERC, Lesson Learned: Root-Cause Analysis Tools - Events and Causal Factors Charting (LL20241201)",
+    "url": "https://www.nerc.com/pa/rrm/ea/Lessons%20Learned%20Document%20Library/LL20241201_RCA_Tools_Events_Causal_Factors_Charting.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "REF-NHS-FISHBONE-HOWTO",
+    "title": "NHS England improvement hub, How to construct a fishbone diagram",
+    "url": "https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2011/06/How-to-construct-a-fishbone-diagram.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "ODI-PTREE",
+    "title": "Overseas Development Institute for MEASURE Evaluation, Problem and Objective Tree Analysis",
+    "url": "https://www.measureevaluation.org/resources/training/capacity-building-resources/basic-me-concepts-portuguese/problem_tree.pdf",
+    "tier": 3,
+    "read": "full"
   }
 ]

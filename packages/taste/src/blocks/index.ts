@@ -19,6 +19,7 @@ import { variablesOf } from "../variables.js"
 import { architecture } from "./architecture.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
+import { causeAndEffect } from "./cause-and-effect.js"
 import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
@@ -45,6 +46,7 @@ const definitions = [
   architecture,
   area,
   bar,
+  causeAndEffect,
   column,
   columnWithLine,
   comparison,
