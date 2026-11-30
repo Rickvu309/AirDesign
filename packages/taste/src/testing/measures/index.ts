@@ -26,6 +26,7 @@ import { gantt } from "./gantt.js"
 import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
 import { issueTree } from "./issue-tree.js"
+import { kanban } from "./kanban.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { kpiWithTrend } from "./kpi-with-trend.js"
@@ -75,6 +76,7 @@ import { theAsk } from "./the-ask.js"
 import { themes } from "./themes.js"
 import { thenAndNow } from "./then-and-now.js"
 import { tiers } from "./tiers.js"
+import { thirtySixtyNinety } from "./thirty-sixty-ninety.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 import { varianceChart } from "./variance-chart.js"
@@ -114,6 +116,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   histogram,
   "how-it-works": howItWorks,
   "issue-tree": issueTree,
+  kanban,
   "keyboard-shortcuts": keyboardShortcuts,
   kpi,
   "kpi-with-trend": kpiWithTrend,
@@ -163,6 +166,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   themes,
   "then-and-now": thenAndNow,
   tiers,
+  "30-60-90": thirtySixtyNinety,
   timeline,
   "two-by-two": twoByTwo,
   "variance-chart": varianceChart,

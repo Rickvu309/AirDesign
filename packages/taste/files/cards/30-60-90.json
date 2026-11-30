@@ -1,0 +1,119 @@
+{
+  "name": "30-60-90",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Present the first 90 days of a new leader's or a turnaround plan: three columns for days 1–30, 31–60 and 61–90, each with its focus, its actions and the result that closes it. Use it when the time box is the promise. Phases show a programme's stages of their own lengths; now next later shows horizons without dates.",
+  "references": [
+    {
+      "title": "Albemarle County Public Schools, Strengthening Compliance, Transparency, and Public Trust: 30-60-90 Day Plan, November 12, 2026, The 30-60-90 day plan at a glance",
+      "url": "https://resources.finalsite.net/images/v1794703943/k12albemarleorg/bhfvrpij8tuniu2tyi06/FinalACPS_30-60-90_Day_Plan.pdf",
+      "page": 3,
+      "what was measured": "Page [960, 540] pt fit at 2.000 px/pt. Vector header boxes at x=[43.2, 316.8], [338.4, 612.0], [633.6, 907.2] pt. Counted 3 columns, explicitly Days 1–30, 31–60 and 61–90. Four bullets per window. Each window has a verb-led focus and a dated report line at the foot."
+    },
+    {
+      "title": "Billings Public Schools, Superintendent Entry Plan, Superintendent Entry Plan overview",
+      "url": "https://resources.finalsite.net/images/v1692208787/billingsschoolsorg/jwfrfrzvkabddcp3zfr3/90-dayentryplan.pdf",
+      "page": 1,
+      "what was measured": "Page [960, 540] pt fit at 2.000 px/pt. Counted 3 windows from the vector body column edges at x=0.06, 240.64, 491.37 and 721.80 pt. Headers say 0–30, 30–60 and 60–90 days, using shared boundary days. The columns contain 9, 9 and 6 filled action cells and have focus headings. There is no separate result line per column."
+    },
+    {
+      "title": "Chester Upland School District, Dr. Carol D. Birks, Equity and Excellence for All: Entry Plan, July 2020, Governance Team",
+      "url": "https://resources.finalsite.net/images/v1759752077/chesteruplandsdorg/zao7s0umvr9hdzg7zm30/chesteruplandentryplan_07152020.pdf",
+      "page": 7,
+      "what was measured": "Page [540, 720] pt fit at 1.500 px/pt. Four vertical rules at x=47.27, 198.95, 359.97 and 507.33 pt frame 3 columns headed 30-days, 60-days and 90-days. Counted 6, 4 and 5 action paragraphs. One desired outcome spans the table above the columns."
+    }
+  ],
+  "rules": [
+    {
+      "id": "30-60-90-windows",
+      "rule": "Are there exactly three windows, days 1–30, 31–60 and 61–90, side by side in time order with no gap or overlap?",
+      "source": {
+        "id": "REF-ACPS-30-60-90-BOARD-2026",
+        "section": "PDF p. 3. All three references lay out three chronological windows side by side. Only Albemarle labels the windows with the exact, non-overlapping day ranges in this rule."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "30-60-90-focus",
+      "rule": "Does each window carry one focus named by a verb (Learn, Decide, Deliver), different in each window?",
+      "source": {
+        "id": "SW-50",
+        "section": "100-Day Plan: Learn (days 1–30), Strategize (31–60), Execute (61–90)"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "30-60-90-actions",
+      "rule": "Is every item an action starting with a verb, worded the same way across the three windows?",
+      "source": {
+        "id": "GOVTASKPAT",
+        "section": "Name tasks to describe the activity, starting with a verb"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "30-60-90-result",
+      "rule": "Does each window end with a named result (a decision, a deliverable or a milestone) that shows it is done?",
+      "source": {
+        "id": "REF-ACPS-30-60-90-BOARD-2026",
+        "section": "PDF p. 3 names a report at the foot of each window. Billings includes deliverables among the actions, and Chester Upland states a single desired outcome above the three columns. Observed in 1 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "30-60-90-count",
+      "rule": "Does each window hold 2 to 5 actions?",
+      "source": {
+        "id": "REF-BILLINGS-SUPERINTENDENT-ENTRY-PLAN",
+        "section": "PDF p. 1 shows 9, 9 and 6 filled action cells. Chester Upland uses 6, 4 and 5 paragraphs and Albemarle uses 4 each. Two to five is the AirDesign slide limit."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "30-60-90-not-phases",
+      "rule": "Is it the first 90 days of a leader or a turnaround, rather than a programme's stages of their own lengths (phases) or horizons without dates (now next later)?",
+      "source": {
+        "id": "SW-50",
+        "section": "What is a 100-Day Plan"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1144 px, measured on the built block: below about 1140 px the sample's four actions per window, set at the 28 px list size under a 32 to 36 px heading, wrap so the windows run past the 680 px body in five of six styles (681 to 706 px at 1040 px). At 1248 px (the 4:3 body) the plan is 531 to 628 px tall. Three columns share the width with a 24 px gap. Refuse a narrower box and name the minimum."
+    },
+    {
+      "case": "Two actions in a window",
+      "expected": "Keep the window with its focus and result; do not stretch the actions to fill it."
+    },
+    {
+      "case": "Five actions in every window (the most)",
+      "expected": "Five two-line actions take 470 px plus header and result = 625 px, inside the body. Refuse a sixth: move detail to a plan table."
+    },
+    {
+      "case": "A long action",
+      "expected": "Wrap on whole words to at most two lines; cut it to a verb and an object. Never shrink one item's type."
+    },
+    {
+      "case": "A window with no result yet",
+      "expected": "Print \"Result to be agreed\" at its foot; never leave the window open-ended."
+    },
+    {
+      "case": "100 days, or windows of other lengths (outside the range)",
+      "expected": "Refuse: windows of other lengths are phases; horizons without dates are now next later."
+    }
+  ],
+  "measures": [
+    {
+      "id": "30-60-90-windows",
+      "what": "Number of time windows",
+      "how": "Count the columns.",
+      "min": 3,
+      "max": 3,
+      "unit": "count",
+      "basis": "Measured, no published source. Three labeled time-window columns in each of the Albemarle, Billings and Chester Upland exhibits."
+    }
+  ]
+}

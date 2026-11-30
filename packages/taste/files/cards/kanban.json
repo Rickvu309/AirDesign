@@ -1,0 +1,128 @@
+{
+  "name": "kanban",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show work in progress: one column per state of the workflow, from started to finished, with each work item as a card in the column of its current state. Use it to report where current work stands. Now next later shows outcomes by time horizon, a roadmap shows dates, and a checklist shows done and not done.",
+  "references": [
+    {
+      "title": "Florian Höcherl (Roland Berger), Kanban, Scrum and other tools for agile and hybrid project management, J. Boye Aarhus 2017, Kanban in deadline driven projects",
+      "url": "https://static1.squarespace.com/static/5b7bbb93b27e3939ab06ae13/t/5dd4ee3ff85d225a6165168b/1574235722258/Florian%2BHoecherl-kanban-scrum-boye17.pdf",
+      "page": 19,
+      "what was measured": "Page [959.88, 540.12] pt fit at 1.9996 px/pt. Raster photograph at [499.61, 135.55, 898.63, 434.82] pt, right-hand snapshot only. Counted four vertical header regions across its top: To Do, In Progress, On Hold, Done. Priority and Design Feedback needed are subsections, not extra columns. State count 4."
+    },
+    {
+      "title": "Graziani et al., Application of the Scrum Methodology to Implement Standardized Project Documentation: Case Study in a Supply Chain Management Consulting Company, Revista e-TECH, 2023, Figure 6, Trello do projeto em andamento",
+      "url": "https://etech.sc.senai.br/revista-cientifica/article/download/1286/209/3878",
+      "page": 16,
+      "what was measured": "Page [595.32, 841.92] pt fit at 1.2828 px/pt. Raster case-study exhibit at [96.05, 353.55, 499.25, 562.35] pt. Counted the three bordered column panels headed To Do, In progress and Done. The diagonal Portuguese labels annotate the same panels. State count 3."
+    },
+    {
+      "title": "Businessmap and SSOE Group, How a Global Project Delivery Firm Increased Its Operational Transparency?, Implementing Flow Management with Kanban and the Businessmap Software Platform",
+      "url": "https://businessmap.io/wp-content/uploads/website-images/kanban-resources/Case-studies/Agile-Project-Delivery-Case-Study-by-Kanbanize.pdf",
+      "page": 7,
+      "what was measured": "Page [595.28, 841.89] pt fit at 1.2828 px/pt. Raster exhibit at [138.52, 233.13, 487.72, 475.53] pt. Counted six column headers in the lower Cards Workflow board: Backlog, Requested, In Progress, Verification, Done, Ready to Archive. The upper Projects lane is a separate board. State count 6, including the explicit post-Done archive state."
+    }
+  ],
+  "rules": [
+    {
+      "id": "kanban-states",
+      "rule": "Is each column one named state of the workflow, in the order work moves from started to finished, left to right?",
+      "source": {
+        "id": "KG",
+        "section": "Defining and Visualizing the Workflow: one or more defined states that the work items flow through from started to finished"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kanban-start-finish",
+      "rule": "Can the reader see where work starts and where it is finished, a first column such as \"To do\" and a last such as \"Done\"?",
+      "source": {
+        "id": "KG",
+        "section": "Defining and Visualizing the Workflow: a definition for when work items are started and finished"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kanban-work-items",
+      "rule": "Is every card one work item of the same kind (all tasks, or all features), named in the same grammatical form?",
+      "source": {
+        "id": "KG",
+        "section": "Defining and Visualizing the Workflow: a definition of the individual units of value, work items"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kanban-wip-limit",
+      "rule": "If the board limits work in progress, is each limited column's limit shown in its header (for example \"In progress 3 of 4\")?",
+      "source": {
+        "id": "KG",
+        "section": "Actively Managing Items in a Workflow: explicitly control the number of work items from started to finished"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kanban-card-content",
+      "rule": "Does each card hold only its name and at most an owner and one tag, so cards stay scannable?",
+      "source": {
+        "id": "NNCD",
+        "section": "Cards: a container for a few short, related pieces of information"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "kanban-size",
+      "rule": "Does the board have 3 to 5 columns and at most 5 cards in any column?",
+      "source": {
+        "id": "REF-BUSINESSMAP-SSOE-KANBAN",
+        "section": "PDF p. 7 shows six state columns including archive, with more than five cards in some states. The five-column and five-card limits are AirDesign slide conventions."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "kanban-not-roadmap",
+      "rule": "Is the point the current state of work items, rather than outcomes by time horizon or dated deliveries (roadmap)?",
+      "source": {
+        "id": "NNRM",
+        "section": "Roadmaps vs. similar concepts: a board is an execution view"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1048 px. Sample: four columns (To do, In progress, In review, Done), two or three cards each (Map current order flow, Choose pilot stores, Train store crews ...), an owner and one tag per card, at 24 px. A card needs 200 px inside (\"Map current order flow\", 262 px in the widest of Inter, Geist and Source Sans 3, wraps to two lines; \"In progress\" 129 px as a header) plus 16 px padding each side = 232 px; four columns and three 24 px gaps = 1000 px, plus 48 px for real fonts = 1048. Height: header 55 px and three cards of 146 px (two lines, tag row, padding) with 16 px gaps = 525 px, inside the 680 px body."
+    },
+    {
+      "case": "Two states",
+      "expected": "Refuse: two states are a checklist (done and not done)."
+    },
+    {
+      "case": "Six states or more than five cards in a column (outside the range)",
+      "expected": "Merge states that need no separate decision, or show the cards as counts per column; refuse more than five columns or five cards in a column and say so."
+    },
+    {
+      "case": "A long card name",
+      "expected": "Wrap on whole words to at most two lines; cut it to a verb and a noun. Never shrink one card's type."
+    },
+    {
+      "case": "A card with no owner",
+      "expected": "Leave the owner off that card; never draw an empty avatar that reads as a person."
+    },
+    {
+      "case": "An empty column",
+      "expected": "Keep the column with its header and print \"None\" in it, so the state still reads as part of the flow."
+    }
+  ],
+  "measures": [
+    {
+      "id": "kanban-column-count",
+      "what": "Number of visible workflow columns",
+      "how": "Count distinct named state header boxes in the board, including empty states and any separate post-Done state. Exclude swimlane labels and headings for the whole board.",
+      "unit": "count",
+      "min": 3,
+      "max": 6,
+      "basis": "Measured, no published source. e-TECH 3, Roland Berger 4, SSOE 6 including archive. The product limit of five columns is a presentation convention."
+    }
+  ]
+}

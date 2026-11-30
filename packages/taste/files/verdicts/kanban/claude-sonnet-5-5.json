@@ -1,0 +1,576 @@
+{
+  "block": "kanban",
+  "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+  "checklist": "sha256:6a49c36946320d1148bfd4067c18978b7205dcf9a21676db97d95de69e606cd7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "kanban-states": {
+        "answer": "yes",
+        "evidence": "Four headers read To do, In progress: 2 of 3, In review, Done, left to right in working order."
+      },
+      "kanban-start-finish": {
+        "answer": "yes",
+        "evidence": "The leftmost column is 'To do' and the rightmost is 'Done', so start and finish are plain."
+      },
+      "kanban-work-items": {
+        "answer": "yes",
+        "evidence": "All seven cards are imperative task names such as 'Train the store crews' and 'Size demand by city'."
+      },
+      "kanban-wip-limit": {
+        "answer": "yes",
+        "evidence": "The In progress header itself says '2 of 3' and the column holds two cards."
+      },
+      "kanban-card-content": {
+        "answer": "yes",
+        "evidence": "Each card has a task name and one owner first name; only 'Lease the delivery vans' adds a single 'Blocked' tag."
+      },
+      "kanban-size": {
+        "answer": "yes",
+        "evidence": "Four columns, and no column holds more than two cards."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Columns are workflow states with owners and no dates or time horizons, so it shows current state of work."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold header sits directly over its own column of cards, so it is clear what each names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headers use everyday words (To do, In review, Done) and there is no other exhibit text using different terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every header and card line is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label 'In progress: 2 of 3' fits on one line in its header, so nothing needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars in this board, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headers and cards use a humanist sans serif (Source Sans style)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear anywhere; every label is spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black header text on pale grey-blue, and slate owner names on the light card fill, both read clearly."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The one tag is the single word 'Blocked'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Blocked' sits on one line inside its box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Blocked' is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "'Blocked' has a capital B and lower-case rest."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The tag text says 'Blocked', so the status is readable without the blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag is centred on the same line as the owner name 'Jonas' beside it."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one tag is shown, so there is no colour inconsistency."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white text on a deep blue fill is high contrast."
+      }
+    },
+    "consulting": {
+      "kanban-states": {
+        "answer": "yes",
+        "evidence": "Left to right the headers are To do, In progress: 2 of 3, In review, Done, which is the order work moves."
+      },
+      "kanban-start-finish": {
+        "answer": "yes",
+        "evidence": "First column 'To do' and last column 'Done' make start and finish visible."
+      },
+      "kanban-work-items": {
+        "answer": "yes",
+        "evidence": "Every card is a verb-first task like 'Choose the pilot stores' or 'Map the order flow'."
+      },
+      "kanban-wip-limit": {
+        "answer": "yes",
+        "evidence": "'In progress: 2 of 3' is printed in the column header."
+      },
+      "kanban-card-content": {
+        "answer": "yes",
+        "evidence": "Cards carry a name and an owner; the one extra item is a single 'Blocked' tag on the vans card."
+      },
+      "kanban-size": {
+        "answer": "yes",
+        "evidence": "There are four columns holding two, two, one and two cards."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "It shows who holds which task right now, with no dated deliveries or horizons."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headers sit on grey bars directly above their cards, so each clearly names its column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain workflow words are used and no second exhibit text competes with them."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All header and card text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long; 'In progress: 2 of 3' fits in one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present, so it is not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Bold sans serif headers and sans serif card text throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing is abbreviated in any header or card."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black header text on light grey and mid-grey owner names on the grey card both look comfortably readable."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag is one word, 'Blocked'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Blocked' does not wrap."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Blocked' is an adjective-style status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Written 'Blocked', with only the first letter capital."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word itself carries the meaning, not just the bright blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The blue tag shares a vertical centre with 'Jonas' on the same row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "A single tag appears, so colour cannot vary."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on a saturated blue fill has strong contrast."
+      }
+    },
+    "editorial": {
+      "kanban-states": {
+        "answer": "yes",
+        "evidence": "To do, In progress: 2 of 3, In review, Done run left to right as a workflow."
+      },
+      "kanban-start-finish": {
+        "answer": "yes",
+        "evidence": "'To do' opens the board on the left and 'Done' closes it on the right."
+      },
+      "kanban-work-items": {
+        "answer": "yes",
+        "evidence": "All cards are imperative tasks ('Set the pilot budget', 'Lease the delivery vans')."
+      },
+      "kanban-wip-limit": {
+        "answer": "yes",
+        "evidence": "The limit appears in the In progress header as '2 of 3'."
+      },
+      "kanban-card-content": {
+        "answer": "yes",
+        "evidence": "Cards show a task and an owner; only one card has an extra tag, 'Blocked'."
+      },
+      "kanban-size": {
+        "answer": "yes",
+        "evidence": "Four columns, and the fullest column has two cards."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Cards sit in status columns with owners and no dates, so it is a current-state board."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each beige header bar names the column of cards beneath it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Simple everyday terms, with no competing exhibit wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the cream slide is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest header fits on one line with room to spare."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headers and card names are in a clean grotesque sans, not a serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every label is a full word or phrase."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black headers on beige, and brown-grey owner names on the beige card, remain readable."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag text is just 'Blocked'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rust tag holds 'Blocked' on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Blocked' describes a status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the initial B is capital."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Reader gets 'Blocked' from the text, not the rust colour alone."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The rust tag lines up with 'Jonas' on the same row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one tag exists on the board."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on a dark rust-orange fill reads cleanly."
+      }
+    },
+    "midnight": {
+      "kanban-states": {
+        "answer": "yes",
+        "evidence": "Dark board with columns To do, In progress: 2 of 3, In review, Done in forward order."
+      },
+      "kanban-start-finish": {
+        "answer": "yes",
+        "evidence": "'To do' is leftmost and 'Done' is rightmost."
+      },
+      "kanban-work-items": {
+        "answer": "yes",
+        "evidence": "Cards are all tasks in the same imperative form, such as 'Map the order flow' and 'Size demand by city'."
+      },
+      "kanban-wip-limit": {
+        "answer": "yes",
+        "evidence": "'In progress: 2 of 3' is in the header text."
+      },
+      "kanban-card-content": {
+        "answer": "yes",
+        "evidence": "Each rounded card has a name and an owner; the vans card adds only a 'Blocked' pill."
+      },
+      "kanban-size": {
+        "answer": "yes",
+        "evidence": "Four columns with at most two cards each."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "No dates or horizons; it shows where each task stands now."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White header text on the slightly lighter navy bar clearly names each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Common words (To do, In review, Done) and no differing exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing is long enough to need shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are drawn."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "A geometric sans serif is used for headers and cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations at all."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White headers and near-white card text on navy, with lighter grey-blue owner names, all stand out well."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word, 'Blocked'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The pill keeps 'Blocked' on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Blocked' is a status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Capital B then lower case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The pill says 'Blocked' outright, so meaning does not rely on its blue colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The pill sits level with 'Jonas' beside it."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "There is a single tag, so nothing to compare."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on a light periwinkle pill has strong contrast."
+      }
+    },
+    "neutral": {
+      "kanban-states": {
+        "answer": "yes",
+        "evidence": "To do, In progress: 2 of 3, In review, Done in left-to-right workflow order."
+      },
+      "kanban-start-finish": {
+        "answer": "yes",
+        "evidence": "Board starts at 'To do' and ends at 'Done'."
+      },
+      "kanban-work-items": {
+        "answer": "yes",
+        "evidence": "Seven cards, all tasks phrased with an imperative verb (Train, Set up, Choose, Lease, Set, Map, Size)."
+      },
+      "kanban-wip-limit": {
+        "answer": "yes",
+        "evidence": "The In progress header shows the limit as '2 of 3'."
+      },
+      "kanban-card-content": {
+        "answer": "yes",
+        "evidence": "Rounded cards hold only a name and owner, with a single 'Blocked' pill on one."
+      },
+      "kanban-size": {
+        "answer": "yes",
+        "evidence": "Four columns; the largest holds two cards."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "It is a status board of tasks with no time horizon or dates."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each grey header sits over its own stack of cards, so the named thing is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms only, with no other wording to conflict."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names exist; headers are brief."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The type is a neutral sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are fully written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headers on light grey and mid-grey owner names on pale grey cards are clear."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Blocked' is one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "It does not wrap."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Blocked' is a descriptive status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "'Blocked' is in sentence case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Blocked' conveys the status without needing the blue."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The blue pill is centred on the same line as 'Jonas'."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one tag is present."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on a medium-dark blue pill reads well."
+      }
+    },
+    "technical": {
+      "kanban-states": {
+        "answer": "yes",
+        "evidence": "Headers To do, In progress: 2 of 3, In review, Done follow the order work moves."
+      },
+      "kanban-start-finish": {
+        "answer": "yes",
+        "evidence": "'To do' is the first column and 'Done' the last."
+      },
+      "kanban-work-items": {
+        "answer": "yes",
+        "evidence": "Every card is a task in imperative form, e.g. 'Set up the help desk', 'Lease the delivery vans'."
+      },
+      "kanban-wip-limit": {
+        "answer": "yes",
+        "evidence": "'In progress: 2 of 3' appears in that column's header."
+      },
+      "kanban-card-content": {
+        "answer": "yes",
+        "evidence": "Cards are name plus owner, and only one has an added 'Blocked' tag."
+      },
+      "kanban-size": {
+        "answer": "yes",
+        "evidence": "Four columns with at most two cards in any."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "It shows tasks by current status with owners, no dates."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold headers over pale blue-grey bars clearly name each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Ordinary workflow terms, with nothing else in the exhibit to contradict them."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are laid out horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long; all fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are drawn."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "A tidy grotesque sans serif is used throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "There are no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on very pale blue-grey, and slate owner names, have solid contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Single word tag 'Blocked'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Blocked' stays on one line in its box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Blocked' is a status descriptor."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Initial capital only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The tag's own word 'Blocked' states the status."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag shares a centre line with 'Jonas' next to it."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Just one tag, so colour stays consistent by default."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white text on a deep blue fill is high contrast."
+      }
+    }
+  }
+}
