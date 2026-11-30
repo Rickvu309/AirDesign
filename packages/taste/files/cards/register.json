@@ -1596,6 +1596,13 @@
     "read": "full"
   },
   {
+    "id": "REF-KPMG-FINTECH-H1-2021",
+    "title": "KPMG, Pulse of Fintech H1’21",
+    "url": "https://assets.kpmg.com/content/dam/kpmg/xx/pdf/2021/08/pulse-of-fintech-h1.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
     "id": "REF-MCC-NIGER",
     "title": "Niger and MCC, Threshold Program Design: Constraints Analysis Final Report",
     "url": "https://assets.mcc.gov/content/uploads/2017/05/Niger_CA_withCover.pdf",
@@ -1627,6 +1634,13 @@
     "id": "REF-MCK-SOVEREIGN-AI-2026",
     "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
     "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-UNCTAD-2018",
+    "title": "McKinsey Global Institute for UNCTAD, Investment and industrial policy: a perspective on the future, 2018",
+    "url": "https://unctad.org/system/files/non-official-document/tdb65pt2_item5_presentation_LKrstic_en.pdf",
     "tier": 2,
     "read": "summary"
   },

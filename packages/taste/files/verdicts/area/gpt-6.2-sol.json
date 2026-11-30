@@ -1,0 +1,576 @@
+{
+  "block": "area",
+  "definition": "sha256:4a4cd6c72340e0061098901b9cb70eca5d891daf6088cc185e29d51d8ad28be5",
+  "checklist": "sha256:c3672e0fac37c643220a1f446d4a516f2fcc260896f8067d9e97acf2e4a1532a",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "Evenly spaced years run from 2016 to 2025 along the horizontal axis."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "The three bands span ten annual dates from 2016 through 2025."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The blue fill rests on the tick marked 0 and the scale rises in unbroken steps of five."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Online, Stores and Phone are distinct order channels, with the combined volume at the top edge."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "There are three bands, including the thin gray Phone band."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "The emphasized blue Online band starts at zero, with Stores and Phone labeled above it in that order."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Phone, Stores and Online are named just beyond their right edges."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name lines up with the center of its band at 2025."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Online and Stores match the online and store orders discussed in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Year ticks, volume ticks and channel names all read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All three channel names are short, and the dates are four-digit years."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The plot uses filled bands and has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit describes retail orders, and its year ticks are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The chart spells out the channels and millions without shortened technical terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-gray ticks and channel names sit on the near-white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline above the plot begins “Online grew to 45%”."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue layer grows to roughly 45% of the stack and the gray Stores layer stays about the same thickness."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eleven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with the 45% online share before mentioning stores."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies orders by channel, 2016–2025, in millions, and the chart shows no geographic grouping."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is an order-volume area chart with dates and channel names."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header specifies orders by channel in millions and gives the 2016–2025 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is nearly black and the subtitle is dark slate on near-white."
+      }
+    },
+    "consulting": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "Each successive calendar year from 2016 to 2025 is one equal interval to the right."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "The blue and both gray bands continue through all ten year ticks."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The bottom of the blue band coincides with zero, below 5, 10 and 15."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "The layers are volumes for three order channels, and their heights sum at the gray top boundary."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Online, Stores and Phone make up the three visible layers."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "Vivid blue Online is the focus and lies under gray Stores and Phone from left to right."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "All three channel names sit just outside the 2025 edge."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Phone lines up with the narrow upper strip, Stores with the middle band and Online with the blue base."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Online and Stores echo the two order channels named in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The ticks and all three right-end names are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category names Online, Stores and Phone each fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The fills extend across time rather than forming horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The year labels are sans serif on this retail-order chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle writes out millions and the series use full channel names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray axis labels and dark navy channel names are set against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold navy sentence over the subtitle is the chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The expanding blue share and steady Stores thickness support the headline's two claims."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding occupies an eleven-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first clause puts Online and its 45% share up front."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies orders by channel, millions and 2016–2025, with no geography shown in the data."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The graphic plots annual order volumes and contains no C4 system elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and subtitle identify order volume in millions and 2016–2025 for a channel breakdown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline and charcoal subtitle are clearly legible against white."
+      }
+    },
+    "editorial": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "The cream chart shows a calendar sequence from 2016 at left to 2025 at right at uniform spacing."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "Every band spans the ten annual positions, including the bend at 2020."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The rust band meets the 0 line and the remaining ticks rise by five."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "The subtitle defines a single order count split among Online, Stores and Phone, whose bands add to the top."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "One rust band and two gray bands make three layers."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "Online is highlighted in rust on the bottom, then Stores and Phone stay in that order across all years."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "The 2025 ends are labeled directly as Phone, Stores and Online."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The labels are beside their respective bands, including Phone beside the slim top layer."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Stores and Online labels use the same channel terms as the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The year labels, numeric scale and right-end series text read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Phone, Stores and Online are short single words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "This exhibit uses a band for each channel and shows no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The chart covers retail orders, and the visible date labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The channel names and volume unit are written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The date and volume ticks are dark brown-gray, and the three channel labels are near-black on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold sentence starting with “Online grew” is set above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rust share approaches half the total while the Stores band is about equally thick at the two ends."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline fits the cap at eleven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "“Online grew to 45% of orders” is the opening clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states orders by channel in millions for 2016–2025, with no geographic dimension visible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The chart shows order volume by year and channel, with no C4 diagram present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit header gives orders, millions and the 2016–2025 reporting period for the channels shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and brown-gray subtitle have strong contrast on the pale cream field."
+      }
+    },
+    "midnight": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "The 2016–2025 time axis advances by one year per equal interval."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "The three colored fills run across ten annual tick positions."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The blue band touches the zero line below the grid at 5, 10 and 15."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "The chart stacks order counts by channel, with the dark gray Phone edge marking their combined volume."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "The chart has three layers in light blue, medium gray and dark gray."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "The highlighted blue Online series is anchored to zero, with Stores and Phone consistently above it."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "White channel names are set at the right end of each band."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "At the right edge, the bold Online name is centered on the blue band's height and the other names match the gray bands."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white Online and Stores labels match the channels named in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Each word and number around the plot reads left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The three channel names and four-digit dates fit without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit is made up of areas with no horizontal bars to label."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The yearly tick labels use sans serif numerals and no UK government scope is shown."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Orders and millions are written in full and the channel names are ordinary words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pale blue-gray ticks and white channel names all sit against deep navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart opens with a prominent white headline above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue band grows to just under half the total while the middle gray band's thickness is broadly steady."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The large white headline has eleven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with Online's growth to 45% of orders."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives orders by channel, the 2016–2025 span and millions, with no geographic split in the plot."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image contains a statistical area chart without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header identifies channel orders, their unit in millions and the historical period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline text and muted light-blue subtitle text both stand out on deep navy."
+      }
+    },
+    "neutral": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "The 2016 to 2025 tick labels appear at equal one-year intervals."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "The blue bottom and two gray upper bands each extend across ten named years."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The lowest blue edge lies on 0 and the tick spacing up to 15 is uniform."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Phone, Stores and Online are channel components of orders, with the upper boundary giving the total."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "The one blue and two gray layers total three series."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "The bold Online series starts at the baseline, below Stores and Phone in the same order throughout."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Phone, Stores and Online sit just to the right of their respective layer ends."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The channel labels are centered beside the corresponding 2025 slices."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's online and store orders are recognizable as Online and Stores next to the plot."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All axis and series labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Online, Stores and Phone are short labels with plenty of room beside the chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only filled marks are continuous bands over dates."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category text is sans serif and the subject is orders by retail channel."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All three channel names and the unit millions are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "All year and scale labels use dark gray, and channel names use near-black, against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold black sentence is plainly separated from the chart and subtitle as its title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue band expands to about 45% of the final stack while the middle gray band changes little in thickness overall."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is eleven words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The online share finding comes before the supporting comparison about Stores."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Orders by channel, the 2016–2025 period and number in millions are all in the subtitle, with no territory identified in the exhibit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows sales-channel order counts on a time axis, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies which measure, unit and years the three channel layers use."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline text and dark gray subtitle text stand out against white."
+      }
+    },
+    "technical": {
+      "area-time": {
+        "answer": "yes",
+        "evidence": "The horizontal scale places each year from 2016 to 2025 one equal step apart."
+      },
+      "area-enough-points": {
+        "answer": "yes",
+        "evidence": "Each layer is visible across the ten consecutive annual positions."
+      },
+      "area-zero": {
+        "answer": "yes",
+        "evidence": "The dark blue area has a 0 baseline with 5, 10 and 15 evenly spaced above it."
+      },
+      "area-parts-of-total": {
+        "answer": "yes",
+        "evidence": "Each band's thickness measures orders for one named channel and the top edge represents all three together."
+      },
+      "area-series-count": {
+        "answer": "yes",
+        "evidence": "Dark blue Online and gray Stores and Phone give a three-layer stack."
+      },
+      "area-baseline-series": {
+        "answer": "yes",
+        "evidence": "The emphasized Online band is adjacent to zero and never switches order with Stores or Phone."
+      },
+      "area-direct-names": {
+        "answer": "yes",
+        "evidence": "Each band carries its channel name at the right edge."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The top, middle and bottom names match the three respective band endpoints."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Online and Stores are the same channel terms used in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Volume ticks, date ticks and names all use horizontal type."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest channel name is six letters and fits easily."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars in this filled time series."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The retail category names and dates use sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Phone, Stores, Online and millions are all written without technical abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy names and dark slate tick text are set on the light blue-gray background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold “Online grew to 45%” headline sits above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The dark blue share increases from a small strip to roughly 45% while the Stores band ends about as thick as it starts."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eleven words, within a fifteen-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the Online growth finding and ends with the Stores comparison."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies order count by channel, millions and 2016–2025, with no region indicated in the exhibit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The plot is a statistical chart of retail orders and contains no C4 elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header gives the order measure, channel breakdown, units and years."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is nearly black and the subtitle dark blue-gray against a pale field."
+      }
+    }
+  }
+}

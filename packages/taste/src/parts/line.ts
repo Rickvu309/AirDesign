@@ -1,4 +1,4 @@
-import { emphasis, emphases, points, text } from "../block-props.js"
+import { choice, emphasis, emphases, points, text } from "../block-props.js"
 import { definePart } from "./definition.js"
 
 const pathOf = (track: readonly (readonly [number, number] | null)[]) =>
@@ -13,7 +13,7 @@ export const line = definePart({
   name: "line",
   group: "mark",
   tier: "simple",
-  props: { name: text("Series"), points: points(), emphasis },
+  props: { name: text("Series"), points: points(), emphasis, on: choice(["page", "columns"], "page") },
   variants: emphases,
   settings: {
     weights: {
@@ -23,15 +23,21 @@ export const line = definePart({
     },
     lit: "accent1",
     muted: { color: "text", opacity: "{part.line.faded}" },
+    onColumns: { color: "text", weight: "{part.line.weight.onColumns}" },
   },
-  build: ({ name, points: track, emphasis }, { weights, lit, muted }) => ({
+  build: ({ name, points: track, emphasis, on }, { weights, lit, muted, onColumns }) => ({
     type: "shape",
     name,
     props: {
       geometry: { kind: "path", d: pathOf(track) },
       fills: [],
-      strokes: [{ kind: "solid", color: { var: emphasis === "muted" ? muted.color : lit } }],
-      stroke: { weight: weights[emphasis], align: "center", dash: "solid" },
+      strokes: [
+        {
+          kind: "solid",
+          color: { var: on === "columns" ? onColumns.color : emphasis === "muted" ? muted.color : lit },
+        },
+      ],
+      stroke: { weight: on === "columns" ? onColumns.weight : weights[emphasis], align: "center", dash: "solid" },
       ...(emphasis === "muted" ? { opacity: muted.opacity } : {}),
     },
   }),

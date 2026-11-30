@@ -106,9 +106,13 @@ export function row(fallback: readonly [name: string, value: number]): Property<
   }
 }
 
-export function names(fallback: readonly string[], count: Count): Property<readonly string[]> {
+export function names(
+  fallback: readonly string[],
+  count: Count,
+  meaning = "different names",
+): Property<readonly string[]> {
   return {
-    type: `a list of ${counted(count)} different names`,
+    type: `a list of ${counted(count)} ${meaning}`,
     default: fallback,
     accepts: (value): value is readonly string[] =>
       Array.isArray(value) && between(value, count) && value.every(filled) && distinct(value),
@@ -140,6 +144,19 @@ export function points(): Property<readonly (Point | null)[]> {
     type: "a list of [x, y] points, each from 0 to 1 across and down the part's box, null for a gap",
     default: [],
     accepts: (value): value is readonly (Point | null)[] =>
+      Array.isArray(value) && value.every((each) => each === null || isPoint(each)),
+  }
+}
+
+export type AreaPoint = readonly [x: number, top: number, bottom: number]
+
+export function areaPoints(): Property<readonly (AreaPoint | null)[]> {
+  const isPoint = (value: unknown): value is AreaPoint =>
+    Array.isArray(value) && value.length === 3 && value.every(finite)
+  return {
+    type: "a list of [x, top, bottom] points, each from 0 to 1 across and down the part's box, null for a gap",
+    default: [],
+    accepts: (value): value is readonly (AreaPoint | null)[] =>
       Array.isArray(value) && value.every((each) => each === null || isPoint(each)),
   }
 }

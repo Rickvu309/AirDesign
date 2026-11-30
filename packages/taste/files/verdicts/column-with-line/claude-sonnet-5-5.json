@@ -1,0 +1,768 @@
+{
+  "block": "column-with-line",
+  "definition": "sha256:29be22b9fbd3d4a38eade41fb97d3995fbdb302370551591bede7aaec896de93",
+  "checklist": "sha256:c6996d8c56d290b4dc7a1a5eaaeead161e6dbf17bd6112a021376b220c1e866a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Blue columns show revenue in $M and the dark line shows operating margin in %, a related ratio on the same years."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "Line vertices at x about 211, 392, 574 and so on sit exactly over the centres of the 2018, 2019, 2020 columns, with one year axis at the bottom."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "No second value axis is drawn; the % line has its own band and both series labels state their unit ('Operating margin, %' and 'Revenue, $M')."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Columns rise from a flat baseline and heights are proportional (412 is about 143 px, 768 is about 267 px), so they start at zero with no break."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "One dark line for operating margin."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "Right-hand labels 'Operating margin, %' beside the line and 'Revenue, $M' beside the columns name each measure with its unit."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "The line is labelled at its first point (14.2%), its low in 2020 (9.8%) and its last and highest point (18.9%)."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Categories are the years 2018 to 2025."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so it does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Every column value (412 to 768) is printed just above its column top; there are no negatives."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks in this exhibit, so it does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only three line points are labelled: start 14.2%, low 9.8% and end 18.9%; the other years carry no label."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All displayed values are positive, so there is no negative format to break."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are three digits at most (412, 768) and percentages one decimal (18.9%)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value labels sit on white, not on the blue columns, so they are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Operating margin, % is level with the line's right end and Revenue, $M is level with the column group, so each names its own mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Series labels use 'Revenue' and 'Operating margin', the same words as the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including year ticks and value labels, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Categories are four-digit years, nothing long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so it does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard unit marks $M and % appear; no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and slate year ticks on white pass 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Revenue grew 86% since 2018 as operating margin recovered to 18.9%' sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline claims 86% revenue growth (412 to 768) and margin recovering to 18.9%, both visible in the columns and the line end label."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with the key result 'Revenue grew 86% since 2018'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' gives the measures, entity and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so it does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit (Group), measures (revenue, operating margin) and period (2018–2025) are in the subtitle; units $M and % are on the series labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and blue-grey subtitle on white are above 4.5:1."
+      }
+    },
+    "consulting": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Bright blue columns are revenue in $M and the navy line is operating margin in %, a related ratio per year."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "Each line vertex is centred over its column (for example 2018 at x about 211, 2020 at 574) with one year axis below."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "No second value axis; the margin line has its own band and the labels 'Operating margin, %' and 'Revenue, $M' state the units."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Blue columns start from the flat baseline and their heights scale with value (412 versus 768 is about 1:1.9), so no truncated axis."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "Only one line, the navy margin line."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "'Operating margin, %' and 'Revenue, $M' are written at the right beside their series."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "Labels 14.2% (first), 9.8% (lowest, 2020) and 18.9% (last and highest) sit on the line."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "The categories are years 2018 to 2025."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so it does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Each column's value label is above the column top; no negative columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark appears, so it does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only the start, the 2020 low and the 2025 end of the line are labelled."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Revenue labels are three digits and margin labels one decimal."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels are on the white background above the columns, not on the blue fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two series names at right align with the line end and the column group; value labels sit directly beside their own mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Revenue' and 'Operating margin' match the title and subtitle words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Categories are short year numbers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so it does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard $M and % marks; nothing invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and mid-grey year ticks on white read above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline of 86% revenue growth and margin back to 18.9% matches the 412 to 768 columns and the 18.9% end label."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Revenue grew 86% since 2018'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'Group revenue and operating margin by year, 2018–2025' names measures, entity and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group, revenue and operating margin, and 2018–2025 are in the subtitle, with units $M and % on the series labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and grey subtitle on white; the grey is lighter but still clearly readable."
+      }
+    },
+    "editorial": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Rust columns show revenue ($M) and the dark line shows operating margin (%), related measures over the same years on a cream slide."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "Line vertices at x about 211, 391, 572 sit over the centres of the first three columns, and all eight line points match their columns."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "No second value axis is drawn; the line has its own band, and both unit-bearing series labels sit at the right."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Columns rise from a flat baseline with proportional heights (412 about 141 px, 768 about 263 px) so they start at zero."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "A single dark line above the columns."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "'Operating margin, %' and 'Revenue, $M' are at the series ends on the right."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "The line is labelled 14.2% (first), 9.8% (low) and 18.9% (last and high)."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Categories are the years 2018 to 2025."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so it does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All eight column values are printed above their column tops; there are no negative columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark appears."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only three points on the line carry a value, start, trough and end."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative numbers appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Numbers are at most three digits (768) and 18.9% is rounded to one decimal."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels sit above the columns on cream, not on the rust fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Series names at right are level with the line end and the columns, and each value is right beside its mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels say Revenue and Operating margin, as in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The categories are short year numbers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels use a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the conventional $M and % appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels and dark taupe ticks on cream are above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title sits at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title 'Revenue grew 86% since 2018 as operating margin recovered to 18.9%' is borne out by the 412 to 768 columns and the 18.9% end label."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key result 'Revenue grew 86%' is first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' names the measures, entity and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group, the two measures and 2018–2025 are in the subtitle; units $M and % are on the series labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and warm grey subtitle on cream have enough contrast."
+      }
+    },
+    "midnight": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Light blue columns show revenue ($M) and the white line shows operating margin (%), related measures per year on a dark navy slide."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "White line vertices at x about 210, 390, 571 are centred over each column, with a single year axis at the bottom."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "No second value axis; the line has its own band, and the right-hand labels name each measure with its unit."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Light blue columns start at the flat baseline and are proportional in height, so they are zero-based."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "There is one white line."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "'Operating margin, %' and 'Revenue, $M' are written at the right in white."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "White labels 14.2%, 9.8% and 18.9% mark the first, lowest and last-highest points."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "The columns are the years 2018 to 2025."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "White value labels sit above each column top; there are no negative columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark is shown."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only start, trough and end points carry a label."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are at most three digits (412 to 768) and one decimal for percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White value labels sit on the dark navy background above the columns, far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Right-end series names sit level with the line end and the column group, and value labels are beside their marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Revenue' and 'Operating margin' match the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Categories are short years."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard $M and % appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and light grey-blue year ticks on dark navy are well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A white bold title at the top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Revenue grew 86% since 2018 as operating margin recovered to 18.9%' is what the columns and the 18.9% end label show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key result 'Revenue grew 86%' leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' names measures, entity and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group, revenue and operating margin, and 2018–2025 are given, with units on the series labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on dark navy have high contrast."
+      }
+    },
+    "neutral": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Royal blue columns are revenue in $M and the black line is operating margin in %, related measures for the same years."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "Each line vertex is centred above its own column (2018 at x about 211, 2025 at about 1477), with one year axis."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "No second value axis is drawn; both series labels at right state their unit."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Columns rise from a flat baseline with proportional heights (412 about 143 px, 768 about 268 px), so zero-based."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "Just one black line."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "'Operating margin, %' and 'Revenue, $M' name both measures with units."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "The first (14.2%), low (9.8%) and last-high (18.9%) points of the line are labelled."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Categories are years 2018 to 2025."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All column values are printed above their column tops; no negatives."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only three line points carry value labels."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Numbers are three digits at most and percentages have one decimal."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels sit on white, above the columns, not on the blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Series names at right line up with the line end and the column group; value labels hug their own marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels 'Revenue' and 'Operating margin' reuse the title and subtitle terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Only short year categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so it does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "A neutral sans serif is used throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard $M and % are used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels and grey ticks on white pass 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline of 86% revenue growth and 18.9% margin matches the 412 to 768 columns and the 18.9% label."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Begins with the key result 'Revenue grew 86%'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' covers measures, entity and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group, two measures and 2018–2025 are named, with units $M and % at the series."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey subtitle on white clear 4.5:1."
+      }
+    },
+    "technical": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Dark blue columns show revenue in $M and the navy line shows operating margin in %, related measures per year on a pale slide."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "Line vertices at x about 210, 390, 570 are centred over each column and one year axis runs along the bottom."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "No second value axis; the line has its own band and both series labels carry their units."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Dark blue columns start on a flat baseline and are proportional (412 about 145 px, 768 about 271 px), so zero-based."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "One navy line only."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "'Operating margin, %' and 'Revenue, $M' sit at the right of the line and the columns."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "The line is labelled at 14.2% (first), 9.8% (low) and 18.9% (last and high)."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Categories are years 2018 to 2025."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Every column value is printed above its column top; there are no negative columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only start, trough and end of the line are labelled."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are at most three digits and percentages have one decimal."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on a near-white background above the columns are clearly readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Series names at right align with the line end and the columns, and each value label is next to its own mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Revenue' and 'Operating margin' match the title and subtitle wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Only short year numbers are used as categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard $M and % marks appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels and slate year ticks on near-white are above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy title is at the top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title 'Revenue grew 86% since 2018 as operating margin recovered to 18.9%' matches the columns rising from 412 to 768 and the 18.9% end label."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title has 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Revenue grew 86% since 2018'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' names measures, entity and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group, revenue and operating margin, and 2018–2025 are in the subtitle; units are on the series labels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate-blue subtitle on near-white pass 4.5:1."
+      }
+    }
+  }
+}
