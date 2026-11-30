@@ -42,24 +42,28 @@ describe("a block's size", () => {
       describe(`${style} / ${format}`, () => {
         const by = agent(size)
         it.each([...blocks()])(
-          "draws $name without problems inside the slide's body at its minimum, default and one-and-a-half size",
-          async ({ name: block, minimum }) => {
+          "draws $name without problems inside its room at its minimum, default and one-and-a-half size",
+          async ({ name: block, minimum, ...listed }) => {
             const created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)
             expect(created.ok, JSON.stringify(created.fields)).toBe(true)
             const { deck, slides } = created.fields as { deck: string; slides: string[] }
+            const whole = "fills" in listed
             const answer = await by.execute(
               `
               const v = variables({})
-              const at = { x: v["layout.margin.side"], y: 0 }
+              const at = ${whole} ? { x: 0, y: 0 } : { x: v["layout.margin.side"], y: 0 }
+              const room = ${whole}
+                ? { w: v["layout.slide.w"], h: v["layout.slide.h"] }
+                : { w: v["layout.region.body.w"], h: v["layout.region.body.h"] }
               const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at })
               const { w, h } = get({ target: own }).box
-              const large = { ...at, w: Math.min(w * 1.5, v["layout.region.body.w"]), h: Math.min(h * 1.5, v["layout.region.body.h"]) }
+              const large = { ...at, w: Math.min(w * 1.5, room.w), h: Math.min(h * 1.5, room.h) }
               remove({ target: own })
               ;[{ ...at, ...${JSON.stringify(minimum)} }, { ...at, w, h }, large].map((box) => {
                 const placed = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box })
                 const { problems, box: drawn } = get({ target: placed })
                 remove({ target: placed })
-                return { problems, pastTheBody: Math.max(0, Math.ceil(drawn.h - v["layout.region.body.h"])) }
+                return { problems, pastTheBody: Math.max(0, Math.ceil(drawn.h - room.h)) }
               })
             `,
               deck,
@@ -111,10 +115,12 @@ describe("a block without a box", () => {
     body.y = under.y + under.h
   `
 
-  it.each([...blocks()])("places $name in the slide's free body area at its default size", async ({ name: block }) => {
-    const { deck, slides } = created
-    const answer = await by.execute(
-      `
+  it.each(blocks().filter((listed) => !("fills" in listed)))(
+    "places $name in the slide's free body area at its default size",
+    async ({ name: block }) => {
+      const { deck, slides } = created
+      const answer = await by.execute(
+        `
       ${titled(slides[0]!)}
       const sized = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { x: body.x, y: body.y } })
       const { w, h } = get({ target: sized }).box
@@ -125,17 +131,46 @@ describe("a block without a box", () => {
       remove({ target: title })
       ;({ body, size: { w, h }, box, problems })
     `,
-      deck,
-    )
-    expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-    const { body, size, box, problems } = answer.fields.result
-    expect(problems).toEqual([])
-    expect({ w: box.w, h: box.h }).toEqual(size)
-    expect(box.x).toBeGreaterThanOrEqual(body.x)
-    expect(box.y).toBeGreaterThan(body.y)
-    expect(box.x + box.w).toBeLessThanOrEqual(body.x + body.w)
-    expect(box.y + box.h).toBeLessThanOrEqual(body.bottom)
-  })
+        deck,
+      )
+      expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+      const { body, size, box, problems } = answer.fields.result
+      expect(problems).toEqual([])
+      expect({ w: box.w, h: box.h }).toEqual(size)
+      expect(box.x).toBeGreaterThanOrEqual(body.x)
+      expect(box.y).toBeGreaterThan(body.y)
+      expect(box.x + box.w).toBeLessThanOrEqual(body.x + body.w)
+      expect(box.y + box.h).toBeLessThanOrEqual(body.bottom)
+    },
+  )
+
+  it.each(blocks().filter((listed) => "fills" in listed))(
+    "places $name over the whole of an empty slide, and refuses it beside other layers",
+    async ({ name: block }) => {
+      const { deck } = await by.made()
+      const answer = await by.execute(
+        `
+        const v = variables({})
+        const empty = insert({ kind: "slide" })
+        const placed = insert({ kind: "block", block: "${block}", parent: empty })
+        const { box, problems } = get({ target: placed })
+        ;({ box, problems, slide: { w: v["layout.slide.w"], h: v["layout.slide.h"] }, other: insert({ kind: "slide" }) })
+      `,
+        deck,
+      )
+      expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+      const { box, problems, slide, other } = answer.fields.result
+      expect(problems).toEqual([])
+      expect(box).toEqual({ x: 0, y: 0, ...slide })
+      const crowded = await by.execute(
+        `${titled(other)}
+        insert({ kind: "block", block: "${block}", parent: "${other}" })`,
+        deck,
+      )
+      expect(crowded.ok).toBe(false)
+      expect(crowded.fields).toMatchObject({ field: "box", note: expect.stringContaining("fills the whole slide") })
+    },
+  )
 
   it("shrinks toward its minimum when the free area is smaller, and refuses with the room it needs when even that does not fit", async () => {
     const { minimum } = blocks().find(({ name }) => name === "timeline")!

@@ -1,7 +1,9 @@
 import { samplePictures } from "./sample-pictures.js"
 
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "hero-picture": { picture: samplePictures["hamburg-terminal-at-night.jpg"] },
   "number-with-picture": { picture: samplePictures["straddle-carrier.jpg"] },
+  "picture-and-text": { picture: samplePictures["koper-container-ship.jpg"] },
   "picture-grid": {
     tiles: [
       { picture: samplePictures["ship-to-shore-crane.jpg"], label: "Ship-to-shore crane" },

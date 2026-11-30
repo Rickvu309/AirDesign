@@ -69,9 +69,10 @@ const drawings = [
     name: `kit/${name}`,
     draw: (slide: string) => `copy({ from: "kit/${name}", parent: "${slide}", box: { x: 120, y: 120 } })`,
   })),
-  ...blocks().map(({ name }) => ({
+  ...blocks().map(({ name, ...listed }) => ({
     name: `block ${name}`,
-    draw: (slide: string) => `insert({ kind: "block", block: "${name}", parent: "${slide}", box: { x: 120, y: 280 } })`,
+    draw: (slide: string) =>
+      `insert({ kind: "block", block: "${name}", parent: "${slide}", box: ${"fills" in listed ? "{ x: 0, y: 0 }" : "{ x: 120, y: 280 }"} })`,
   })),
 ]
 

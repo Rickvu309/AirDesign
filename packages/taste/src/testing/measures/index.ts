@@ -13,6 +13,7 @@ import { compositionBar } from "./composition-bar.js"
 import { cycle } from "./cycle.js"
 import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
+import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
 import { howItWorks } from "./how-it-works.js"
@@ -32,6 +33,7 @@ import { orgChart } from "./org-chart.js"
 import { phases } from "./phases.js"
 import { pictureGrid } from "./picture-grid.js"
 import { pie } from "./pie.js"
+import { pictureAndText } from "./picture-and-text.js"
 import { pictureWithCaption } from "./picture-with-caption.js"
 import { planTable } from "./plan-table.js"
 import { problemAndSolution } from "./problem-and-solution.js"
@@ -75,6 +77,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   cycle,
   "do-and-dont": doAndDont,
   "driver-equation": driverEquation,
+  "hero-picture": heroPicture,
   flowchart,
   funnel,
   "how-it-works": howItWorks,
@@ -93,6 +96,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "org-chart": orgChart,
   phases,
   pie,
+  "picture-and-text": pictureAndText,
   "picture-grid": pictureGrid,
   "picture-with-caption": pictureWithCaption,
   "plan-table": planTable,

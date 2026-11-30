@@ -123,7 +123,11 @@ async function render(folder, names) {
       const env = {
         ...process.env,
         JUDGE_SHOTS: JSON.stringify({
-          blocks: sheets.map(({ block, props }) => ({ block, props })),
+          blocks: sheets.map(({ block, props }) => ({
+            block,
+            props,
+            whole: taste.blocks().find(({ name }) => name === block)?.fills === "slide",
+          })),
           format,
           styles,
           out: images,
