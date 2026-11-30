@@ -9,7 +9,7 @@ const themeOf = (id: string) => styles.find((style) => style.id === id)!.theme
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object, look = "neutral") {
+function drawn(props: object, look = "neutral", { size } = formats[0]!) {
   const theme = themeOf(look)
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [block("the-ask", props, { theme, size })] }] })
   const boxes = new Map<string, Box>()
@@ -94,6 +94,20 @@ describe("the ask", () => {
     const drawing = drawn({ ask: "to fund 18 months of growth and reach $13M in annual revenue", uses: [] })
     expect(drawing.has("The ask/Uses")).toBe(false)
     expect(drawing.problems()).toEqual([])
+  })
+
+  it("never leaves the ask's last word alone on its line, however its words fall, in every style and format", () => {
+    const words = "to open 40 stores in Belgium, the Netherlands and Luxembourg over the next 18 months".split(" ")
+    const asks = words.slice(3).map((_, at) => words.slice(0, at + 4).join(" "))
+    for (const { id } of styles)
+      for (const format of formats)
+        for (const decision of [false, true])
+          for (const each of asks) {
+            const lone = drawn({ ask: each, ...(decision ? { figure: "" } : {}) }, id, format)
+              .problems()
+              .filter(({ code }) => code === "lone-word")
+            expect(lone, `${id} ${format.name} ${decision ? "decision" : "funding"}: ${each}`).toEqual([])
+          }
   })
 
   const refused = (props: object) => () => block("the-ask", props, { theme: themeOf("neutral"), size })

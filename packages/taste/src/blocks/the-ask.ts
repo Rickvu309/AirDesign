@@ -49,8 +49,11 @@ export const theAsk = defineBlock({
     const decision = figure.trim() === ""
     const keys = keysOf(uses.map(({ use }) => use))
     const headline: Child[] = decision
-      ? [kit.part("header", { name: "Ask", text: ask, size: "large" })]
-      : [kit.part("big-number", { name: "Figure", text: figure }), kit.part("header", { name: "Ask", text: ask })]
+      ? [kit.part("header", { name: "Ask", text: ask, size: "large", lastWords: "together" })]
+      : [
+          kit.part("big-number", { name: "Figure", text: figure }),
+          kit.part("header", { name: "Ask", text: ask, lastWords: "together" }),
+        ]
     const used: Child[] =
       uses.length === 0
         ? []
