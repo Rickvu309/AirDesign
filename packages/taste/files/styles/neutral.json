@@ -124,6 +124,10 @@
   "variables": {
     "color.palette.followedLink": "#7a5af8",
     "color.palette.caution": "#ad5f00",
+    "color.series.7": "#c2457d",
+    "color.series.8": "#1a7fa8",
+    "color.series.9": "#8a5a2b",
+    "color.series.10": "#6b7a1f",
     "radius.card": "{radius.large}",
     "font.mono": "JetBrains Mono"
   },
@@ -133,6 +137,10 @@
         "accent1": "#0a7c70",
         "accent2": "#2f5bd3",
         "link": "#0a7c70"
+      },
+      "variables": {
+        "color.ramp.diverging.4": "accent2+55",
+        "color.ramp.diverging.5": "accent2-25"
       }
     },
     "dense": {

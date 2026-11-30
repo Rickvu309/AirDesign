@@ -227,6 +227,10 @@ _Avoid_: theme preset, preset
 What a style lets icons do, the `icons` field of its file: `none` draws no icons, `functional` lets an icon name what a thing is beside its label, and `free` also allows decoration.
 _Avoid_: icon rule, icon mode
 
+**ramp**:
+Five color variables in value order that a chart fills cells or segments from, `color.ramp.sequential.1` to `.5` or `color.ramp.diverging.1` to `.5`. A sequential ramp runs from the step nearest the slide's surface to the strongest; a diverging ramp runs out from a neutral middle step to two hues. Text on a strong step takes the surface color.
+_Avoid_: gradient, color scale (the key that shows a ramp), palette
+
 **kit**:
 The set of pieces.
 
