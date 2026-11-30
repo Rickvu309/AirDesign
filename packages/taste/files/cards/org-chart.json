@@ -1,0 +1,150 @@
+{
+  "name": "org-chart",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Show people or units in a reporting tree. Use it to say who reports to whom, how many layers there are, and where a role sits; the current and proposed variants put two structures side by side.",
+  "references": [
+    {
+      "title": "BCG for the Icelandic Ministry of Welfare, Iceland healthcare system: final report (extended version), New Ministry of Welfare formed 1st January 2011",
+      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "page": 30,
+      "what was measured": "Printed slide 29, a ministry structure: Minister of Welfare at the top with a Political advisor drawn to the side, a Permanent Secretary below with a Ministerial office to its side, a rank of six departments, and two agencies tied by diagonal lines to the departments they sit under. Source page [842.0, 595.0] pt, fitted at 1.8151 px/pt to 1528 x 1080 and letterboxed on a 1920 x 1080 slide. Minister box 193.3 x 97.1 px at (632.1, 228.2); Political advisor 193.3 x 45.8 px at (962.6, 249.2); Ministerial office 192.5 x 55.4 px and Permanent Secretary 266.2 x 55.4 px on the rank at y=362.1; five department columns 163.3 to 163.8 px wide from x=423.1 to 1338.5 at y=496.3; two agency boxes 244.3 and 244.4 px wide at y=906.0. Node names 21.8 px. Measured rank gaps 36.8 px (head to second rank) and 78.8 px (second rank to departments), sibling width ratio 0.997."
+    },
+    {
+      "title": "BCG for NYCHA, Reshaping NYCHA support functions: key findings and recommendations, Example: explored organization structure redesign",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 19,
+      "what was measured": "Printed slide 18, three reporting trees side by side (current structure, two proposed structures) with a key for P and P* and a takeaway band beneath. Measured the current-structure tree only. Source page [756.1, 540.0] pt, fitted at 2.000 px/pt to 1512 x 1080 and letterboxed. DGM 258.0 x 32.5 px at (153.1, 335.8), ADGM 258.0 x 32.5 px at (153.1, 373.7), Borough director 258.0 x 40.4 px at (153.1, 411.5), a collapsed peer box reading '+2 other borough directors' 104.3 x 73.2 px to its right, two Deputy director boxes 136.3 px wide plus a collapsed '+4 other deputy directors' box 136.0 px wide at y=484.4, and six Constr. Proj. Mgr. boxes 72.0 x 66.0 px at y=593.3. Node names 16.1 px. Measured rank gaps 32.5 px and 43.6 px, sibling width ratios 0.998 and 1.000."
+    },
+    {
+      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision, full report",
+      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "page": 146,
+      "what was measured": "Printed page 146, the PMDU structure at the right of a two-phase slide: Council of Ministers at the top, a Secretary General below it, and a rank of five units (Strat. planning, Prog. mgt., Perf. mgnt, Delivery support, Comms.) inside a filled boundary. Source page [705.6, 529.2] pt, fitted at 2.0408 px/pt to 1440 x 1080 and letterboxed. Council of Ministers 243.2 x 62.9 px at (980.8, 244.4); Secretary General 250.6 x 34.0 px at (977.1, 339.2); five unit boxes 115.8 to 116.1 px wide and 63.1 px high from x=792.0 to 1407.7 at y=426.9. Node names 24.5 px. Measured rank gaps 31.9 px and 53.7 px, sibling width ratio 0.997."
+    }
+  ],
+  "rules": [
+    {
+      "id": "org-one-head",
+      "rule": "Is there one box at the top that every other box reports up to, directly or through its parents?",
+      "source": {
+        "id": "WORG",
+        "section": "Organizational chart: the head of the organization is placed at the top and the others below in order of rank"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "org-rank-by-level",
+      "rule": "Do boxes at the same level of the hierarchy sit on the same horizontal rank, with no box part way between two ranks?",
+      "source": {
+        "id": "REF-BCG-ICELAND-HCS",
+        "section": "Printed slide 29, six departments on one rank at y=496.3. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "org-single-reporting-line",
+      "rule": "Can every box be traced back to the head through exactly one chain of solid lines?",
+      "source": {
+        "id": "WORG",
+        "section": "Organizational chart: lines between boxes show the reporting relationship"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "org-vacant-marked",
+      "rule": "Is a vacant or planned post drawn with a dashed outline or an explicit label, rather than as a filled post?",
+      "source": {
+        "id": "WORG",
+        "section": "Organizational chart: a dotted or dashed outline marks a vacant or planned position"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "org-consistent-box-content",
+      "rule": "Does every box carry the same fields in the same order, either a unit name or a role, and is a person's name never shown on one box and left off another at the same level?",
+      "source": {
+        "id": "REF-MCK-LEBANON-PMDU",
+        "section": "PDF p. 146, every box a unit name with no person named. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "org-staff-to-the-side",
+      "rule": "Is an advisory or staff post that reports to a line manager but commands nobody drawn to the side of that manager rather than as one of its children?",
+      "source": {
+        "id": "REF-BCG-ICELAND-HCS",
+        "section": "Printed slide 29, Political advisor beside the Minister and Ministerial office beside the Permanent Secretary. Observed in 2 of 3 references; the third has no staff post."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "org-dated-and-sourced",
+      "rule": "Does the slide say which organisation and which date the structure applies to, and name where the structure came from?",
+      "source": {
+        "id": "REF-BCG-ICELAND-HCS",
+        "section": "Printed slide 29, title 'New Ministry of Welfare formed 1st January 2011' with 'Source: Ministry of Welfare'. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 624 x 400 px",
+      "expected": "Half the 4:3 body. The widest measured tree spans 461 px across its six-box rank (NYCHA, printed slide 18) and the deepest spans 760 px of height over four ranks (Iceland, printed slide 29), so a 624 x 400 px box holds three ranks of up to six peers. Refuse a narrower box and name the minimum."
+    },
+    {
+      "case": "A head and one report",
+      "expected": "Draw the two boxes and the line between them at the measured rank gap. Do not add an empty rank or a placeholder peer to balance the picture."
+    },
+    {
+      "case": "More than thirty boxes or more than five ranks",
+      "expected": "Collapse repeated peers into one box that states the count, as the NYCHA reference does with '+2 other borough directors' and '+4 other deputy directors', and expand one branch on a follow-up slide using the same box names."
+    },
+    {
+      "case": "A long role name or a long unit name",
+      "expected": "Wrap the name inside its box and give every box on the rank the same width and the same height, as all three references do. Do not shrink the text of one box or let one box grow past its rank."
+    },
+    {
+      "case": "A vacant post, or a report whose manager is not known",
+      "expected": "Draw the vacant post with a dashed outline and say it is vacant. Leave an unknown reporting line undrawn and mark the branch as open; never guess a line to close the tree."
+    },
+    {
+      "case": "A post that reports to two managers",
+      "expected": "Draw the second line dashed and explain it in a key, or show the dotted relationship only once. If most posts have two managers, this is not a reporting tree: use an architecture diagram with labelled links."
+    },
+    {
+      "case": "Who does what in a process, or how work moves between units",
+      "expected": "This block shows reporting, not work. Use the swimlane flow for who does which step, and the architecture block for what each unit sends to which."
+    }
+  ],
+  "measures": [
+    {
+      "id": "org-rank-gap",
+      "what": "Vertical gap between a parent box's bottom edge and the top edge of the rank below it, where a connector joins them",
+      "how": "For each parent that has drawn children, subtract the parent's bottom y from the smallest top y among its children, after fitting the slide proportionally to 1920 x 1080. Report every such gap.",
+      "min": 31.9,
+      "max": 78.8,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three reporting trees from three published client decks, six gaps in all. Gaps between boxes with no connector between them (a stacked title chain) are excluded."
+    },
+    {
+      "id": "org-sibling-width-ratio",
+      "what": "Narrowest box width over widest box width within one rank",
+      "how": "Take every box whose top edge lies on the same rank and that shares a parent. Divide the smallest outer box width by the largest.",
+      "min": 0.99,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references, five ranks: 0.997, 0.997, 0.998, 1.000 and 1.000. Sibling boxes are equal width in every rank measured; a collapsed peer box that states a count is excluded because it is not a peer."
+    },
+    {
+      "id": "org-node-name-size",
+      "what": "Type size of the role or unit name inside a box, on a 1920 x 1080 canvas",
+      "how": "Read the font size of the dominant text run inside the boxes, after fitting the slide proportionally to 1920 x 1080.",
+      "min": 16.1,
+      "max": 24.5,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references; the low end is the densest tree, which packs six peer boxes 72.0 px wide into one rank. Two of the three sit below AirDesign's 24 px text floor, so the floor, not this range's low end, binds a drawn block."
+    }
+  ]
+}
