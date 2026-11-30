@@ -325,12 +325,16 @@ async function insert(plan: Plan, op: number, fields: Readonly<Record<string, un
     const props = await blockPictures(plan, op, "insert", name, asked)
     const given = pasteBox(rawBox)
     if ("fields" in given) stop(plan, op, "insert", given)
-    const drawn = (room?: Partial<doom.Props["box"]>) =>
-      expanded(plan, op, "insert", ({ theme, size }) => block(name, props, { theme, size, room: roomOf(room) }))
+    const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
+      expanded(plan, op, "insert", ({ theme, size }) =>
+        block(name, props, { theme, size, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
+      )
     const into = nodeOf(plan, op, "insert", parent, "parent")
-    const box = given.box ?? blockFreeBox(plan.view, into.id, String(name), drawn())
-    if ("fields" in box) stop(plan, op, "insert", box)
-    const piece = drawn(box)
+    const placed =
+      given.box === undefined ? blockFreeBox(plan.view, into.id, String(name), drawn()) : { box: given.box }
+    if ("fields" in placed) stop(plan, op, "insert", placed)
+    const { box } = placed
+    const piece = drawn(box, "free" in placed ? placed.free : undefined)
     const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)
     if (short !== undefined) stop(plan, op, "insert", short)
     return roots(plan, await step(plan, op, "insert", { op: "paste", parent: into.id, piece, box }))
