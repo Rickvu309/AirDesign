@@ -558,4 +558,27 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     ],
     today: "2026-11",
   },
+  fishbone: {
+    effect: "Why did 12% of repairs miss the two-hour window?",
+    categories: [
+      { name: "People", causes: "Too few night engineers" },
+      { name: "Parts", causes: "Vans stocked weekly\nWrong part ordered" },
+      { name: "Routing", causes: "" },
+    ],
+    note: "",
+  },
+  "hub-and-spoke": {
+    hub: "Shared service desk",
+    detail: "",
+    items: [{ name: "Payroll" }, { name: "IT support", detail: "Fixes laptops in a day" }, { name: "Travel" }],
+  },
+  "stakeholder-map": {
+    topic: "Closing the night ward at St Anne's",
+    stakeholders: [
+      { name: "Ward nurses", group: "Staff", stance: "against", influence: "medium" },
+      { name: "Trust board", group: "Leaders", stance: "for", influence: "high" },
+      { name: "Patient forum", group: "Public", stance: "unknown" },
+    ],
+    links: [{ from: "Ward nurses", to: "Trust board", says: "Petition" }],
+  },
 }

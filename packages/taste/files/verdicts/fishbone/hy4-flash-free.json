@@ -1,0 +1,768 @@
+{
+  "block": "fishbone",
+  "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+  "checklist": "sha256:ce68d3cf93f8d7c7a53e39b47c3e039671bd2496576e141cac6e4ab02c447d34",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "The head box at the right end of the spine reads 'Why did 18% of online orders ship late in Q3?' and all four bones converge on the arrow feeding it."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The head quantifies the effect with 18% of orders and dates it to Q3 rather than calling it a vague problem."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "People, Systems, Process and Carriers are named boxes at the ends of four diagonal bones attached to the horizontal spine."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Each cause bullet sits beside only one category's branch and no finer sub-causes are drawn."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "There are exactly four categories — People, Systems, Process, Carriers — within the three-to-six range."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The caption under the head says 'Possible causes, untested', presenting them as hypotheses to test."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The spine runs straight to a right-pointing arrow; upper bones slope down-right and lower bones slope up-right toward the head."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This is not an architecture diagram, but all four category boxes are visibly named."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present, so node types do not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There are no C4 nodes here whose responsibilities need explaining."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component nodes appear in this fishbone."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 diagram or shape key is present, so nothing must be recovered from a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways appear; the figure is a fishbone diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The pale boxes are a single uniform tint with no C4 colour meaning to keep consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white and pale-blue boxes is far above 4.5:1, and the grey caption is legible on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All eight causes are parallel noun phrases, such as 'Too few night-shift pickers' and 'Missed collection slots'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The causes are not sequential or ranked, so numbering is unnecessary."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Order and priority are immaterial and each group uses round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet group is introduced by a category heading: People, Systems, Process or Carriers."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is a single short phrase, never longer than one sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or trailing conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists use plain bullets with no icons, so no icon change carries meaning."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The navy cause text reads clearly on white and the muted caption still meets AA contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The head names the late-shipping effect and each box label names the category bone it sits on."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words such as 'People', 'Carriers' and 'orders ship late', with no jargon."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every line of text, including the head and bullet lists, is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category labels are short single words or two-word phrases, so no shortening is needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars in this diagram, so bar-label alignment does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviation is Q3 for a quarter; no abbreviation is invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Head, category and cause labels are dark on light backgrounds with ample contrast."
+      }
+    },
+    "consulting": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "A single head box at the arrow end of the spine asks 'Why did 18% of online orders ship late in Q3?'."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The head gives the concrete figure 18% and the period Q3."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "People, Systems, Process and Carriers label four bones joined to the central horizontal spine."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Every cause bullet is placed next to one category branch only, with no finer branches shown."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "Four named categories appear — within the required three to six."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The line below the head explicitly says 'Possible causes, untested'."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The spine points right into the head and each bone angles toward the head on its own side."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Although not an architecture diagram, each of the four category boxes carries a visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so node type identification does not arise."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "This fishbone has no C4 nodes requiring responsibility statements."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components to identify technology for."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape or border semantics are in use, and no key is needed."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Nothing in this fishbone is a BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All category boxes share the same light grey fill, with no colour-coded C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the white page, grey boxes and grey head box is well above AA, and the grey caption reads clearly."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The causes are all noun phrases in the same form, for example 'Manual checks on large orders' and 'Full rural routes'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "No item is sequential or ranked, so bullets rather than numbers are correct."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unordered causes are marked with round bullets in each category group."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The category headings People, Systems, Process and Carriers introduce the respective lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a compact phrase and never runs to a second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "None of the bullets ends in a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists contain no icons, so there is no icon change to interpret."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey-blue cause text on white is high contrast and the caption grey is still legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The head label identifies the late-order effect and the box labels identify their category bones."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are everyday terms like 'Systems' and 'online orders', matching the diagram's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is drawn horizontally with no rotated labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four category names are short, so none needs abbreviating."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bar chart is present, so there are no bar-side labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels are rendered in a clean sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the familiar Q3 appears; no abbreviation was coined to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "All label text is dark against light boxes or white background with strong contrast."
+      }
+    },
+    "editorial": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "One head box with a rust border at the spine's right end states the single effect about late online orders."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The head includes 18% of online orders and Q3, giving the effect both a rate and a date."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "People, Systems, Process and Carriers are named beige boxes on four bones attached to the spine."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Each cause bullet appears inside one category's V of bones and nowhere else."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "Four categories are shown, satisfying the three-to-six rule."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The caption beneath the head reads 'Possible causes, untested'."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The spine is horizontal with a right arrow; top bones slope down and bottom bones slope up toward the head."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, but every category box displays its name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present, so node types are not applicable."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There are no C4 nodes to carry responsibility descriptions."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component is drawn, so no technology label is needed."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape meaning or key exists in this fishbone."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "There are no BPMN gateways; the connectors are fishbone branches."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All category boxes use the same beige tint; colour is decorative, not C4 semantics."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the warm off-white page and beige boxes is strongly contrasted, and the grey caption remains legible."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The bullets are consistently noun phrases such as 'Untrained new starters' and 'Label printer outages'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The causes have no sequence or rank, so numbering would be wrong."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The items use bullets and their order is immaterial."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is headed by its category name — People, Systems, Process, Carriers."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one brief phrase, well within a single sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "There are no terminal semicolons, commas or conjunctions on any bullet."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons accompany the bullets, so icon consistency is moot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark cause text stands out against the pale editorial background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The head names the shipping-late effect and each beige box names its category bone."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Everyday terms are used throughout, with no technical jargon in the labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Head, categories and bullets are all set on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All category names are short single words, so nothing is truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The figure has no bars, making this rule inapplicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The editorial styling still uses a sans-serif face for all labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 appears and it is a standard quarter marker, not a coined abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text against beige and off-white backgrounds clears AA contrast."
+      }
+    },
+    "midnight": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "The outlined head box at the far right of the spine holds the one effect question about late online orders."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The head states 18% and Q3, so the effect carries both a number and a time frame."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "People, Systems, Process and Carriers label four bones attached to the horizontal spine."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Each cause bullet is grouped with exactly one category branch, and no sub-causes branch further."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "Four named categories are present, which is within three to six."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The muted caption under the head says 'Possible causes, untested'."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The spine ends in a rightward arrow and every bone leans toward the head on its side."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This is not an architecture diagram, and the four category boxes are all named."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram appears, so node type does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There are no C4 nodes here with responsibilities to state."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component nodes are shown."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape meaning or key is involved in this diagram."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways are drawn; all connectors are simple fishbone lines."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The category boxes share one dark tint and colour carries no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey text on the dark navy background and boxes is high contrast, including the muted caption."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The causes are phrased in parallel, for instance 'Too few night-shift pickers' and 'Missed collection slots'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The items are unordered and unranked, so plain bullets are appropriate."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each group uses round bullets because ordering does not matter."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Category headings People, Systems, Process and Carriers lead into the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single short phrase rather than multiple sentences."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet finishes with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists have no icons, so no icon conveys meaning."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Light cause text against the dark navy canvas is comfortably above AA thresholds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The head identifies the shipping problem and each box label identifies its category bone."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain language such as 'People' and 'online orders ship late'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All white text, including the head and categories, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short, so no long name needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist, so bar label alignment is not relevant."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The midnight style also renders all text in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Q3 is the only abbreviation and it is already familiar; none is invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light labels on dark boxes and background meet AA contrast."
+      }
+    },
+    "neutral": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "One head box with a blue outline sits at the arrow end of the spine with the single effect question."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The head quantifies late shipments at 18% and pins them to Q3."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "People, Systems, Process and Carriers are named boxes on four bones joined to the spine."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Each cause bullet belongs to only one category branch and no finer causes branch off."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "There are four categories, inside the three-to-six limit."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The text under the head reads 'Possible causes, untested'."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The spine runs straight into a right arrow; bones above slope down and bones below slope up toward it."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, but the four category boxes have visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present, so node type identification is irrelevant."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes exist whose responsibilities could be described."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components showing technology."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape semantics or key are used here."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateway appears in this fishbone."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The category boxes use one consistent pale grey fill with no C4 colour code."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white and pale grey boxes is high contrast, and the grey caption is readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The bullets share a noun-phrase structure, such as 'Four-hour lag in stock counts' and 'Full rural routes'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Nothing is sequential or ranked, so numbering is not called for."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Unordered entries are shown as round bullets under each category."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The category boxes People, Systems, Process and Carriers serve as lead-ins."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is a single concise phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet carries a trailing semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "There are no icons in the lists, so no icon change needs meaning."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark cause text on the light neutral background has strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The head labels the effect and each category box labels the bone it caps."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The wording stays in plain terms such as 'People', 'Process' and 'ship late'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the figure is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Categories are short single words, so no shortening is required."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present, so this rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The neutral style sets every label in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q3 occurs and it is a standard quarter term, not a new abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "All labels are dark on light with ample contrast."
+      }
+    },
+    "technical": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "The rightmost boxed question 'Why did 18% of online orders ship late in Q3?' is the single effect the bones feed."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The head gives 18% and Q3, so the effect is numeric and dated."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "People, Systems, Process and Carriers are named boxes at the ends of four spine-attached bones."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Every cause is listed beside just one category branch, with no further sub-branches."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "The diagram shows four categories, within the three to six range."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "The caption states 'Possible causes, untested', so they are presented as hypotheses."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The spine goes straight to a right arrow and all bones slant toward the head on their side."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, but each category box is clearly named."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram, so node types do not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes appear that need responsibility text."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component nodes are present."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape key or shape semantics are used."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateway is shown in this fishbone."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All category boxes share one pale blue tint and colour has no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white and pale-blue boxes is well above AA, and the grey caption on white is legible."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The items are uniform noun phrases like 'Next-day wait after 6 pm' and 'Manual checks on large orders'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The causes are neither sequential nor ranked, so numbering is unnecessary."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets mark the entries, whose order is immaterial."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet group is preceded by its category heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short phrase, never more than a sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The list uses no icons, so no icon change needs interpretation."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark cause text on white has ample contrast in the technical style."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The head names the late-order effect and each box names its category bone."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use plain wording that matches the diagram text, such as 'Carriers' and 'ship late'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is set horizontally with no rotated labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All category labels are short, so nothing is obscured by shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so bar-label alignment does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are rendered in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Q3 is the only abbreviation and is a standard quarter term, not invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white and pale boxes meet AA contrast throughout."
+      }
+    }
+  }
+}

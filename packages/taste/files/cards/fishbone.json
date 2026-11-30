@@ -1,0 +1,145 @@
+{
+  "name": "fishbone",
+  "kind": "block",
+  "layout": "graph",
+  "job": "A spine that runs to one stated effect at its head, with possible causes branching off it under named categories. Use it to sort the possible causes of a problem before they are tested; use cause and effect to argue which causes produced an outcome, and an issue tree to break a question into parts.",
+  "references": [
+    {
+      "title": "NHS England improvement hub, How to construct a fishbone diagram",
+      "url": "https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2011/06/How-to-construct-a-fishbone-diagram.pdf",
+      "page": 4,
+      "what was measured": "Worked example on page 4 (drawn rotated a quarter turn): the head holds the problem statement \"Why are 51% of patients staying longer than 5 days?\", a spine runs to it, and six category boxes (Equipment, People, Procedures, Measurement, Communications, Materials and resources) sit at the ends of six bones, three each side, with 13 causes written along the bones. Page [792, 612] pt, fitted at 1.7647 px/pt. Spine 720.8 px long; bones 291.6 to 320.6 px long at about 21 degrees; category names 22.6 px; causes 19.2 px; one to three causes per category."
+    },
+    {
+      "title": "NCEPOD, End of Life Care: Planning for the End - implementation tool, fishbone diagrams (2024)",
+      "url": "https://www.ncepod.org.uk/2024eolc/Fishbone%20diagram_end%20of%20life%20care.docx",
+      "page": 2,
+      "what was measured": "Word implementation tool with fishbone diagrams built from the study's findings, landscape A4 (16838 x 11906 twips). Measured from the drawing's shapes: the worked example has three categories (Patient population, Communication, Medication) on bones off a spine to the effect box \"Patients not concordant with medication\" (24 pt), with one to four causes per category at 16 to 20 pt; the issue diagrams have six category boxes (three above, three below the spine) with three cause lines per bone. The tool's text: \"Major factors should go in the larger boxes at the end of the branches - more specific causes within those factors should go on the branches\"."
+    },
+    {
+      "title": "Shaukat Khanum Memorial Cancer Hospital and Research Centre, Quality Improvement Project: Specimen Handling in Pathology",
+      "url": "https://symposium.shaukatkhanum.org.pk/symposium2026/wp-content/uploads/Posters/20/250415/250415_91_Poster-Quality%20Improvement%20Project-%20Specimen%20Handling%20in%20Pathology.pdf",
+      "page": 1,
+      "what was measured": "Conference poster, Figure 2. A straight purple spine ends in one head labelled Errors/issues in specimen handling. Four category bones slant toward the head. The cause lists have 5 (Man), 3 (Method), 3 (Machine) and 2 (Measurement) entries, 13 in total. The head has no numeric qualifier. The poster reports a baseline audit and changes tested across the project without assigning evidence to each cause. Page [2409.7, 4032.0] pt, fitted at 0.2679 px/pt. The 1023 × 668 raster exhibit occupies 202.4 × 164.6 px after fitting, with a spine of about 173 px measured to the head base."
+    }
+  ],
+  "rules": [
+    {
+      "id": "fish-one-effect-at-head",
+      "rule": "Is there one effect, written in the head at the end of the spine, that every bone leads to?",
+      "source": {
+        "id": "REF-NHS-FISHBONE-HOWTO",
+        "section": "Step 1: \"Agree a problem statement and place on the right hand side of the diagram - the fish head\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "fish-effect-with-data",
+      "rule": "Is the effect stated with data (a number, a rate or a date) rather than as a vague problem?",
+      "source": {
+        "id": "REF-NHS-FISHBONE-HOWTO",
+        "section": "Step 1: \"Use data to help specify the problem\"; the example reads \"Why are 51% of patients staying longer than 5 days?\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "fish-categories-on-spine",
+      "rule": "Are the causes sorted under named categories, each category a bone attached to the spine?",
+      "source": {
+        "id": "REF-NHS-FISHBONE-HOWTO",
+        "section": "Step 2: \"Agree the major cause categories and attach to the centreline of the diagram\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "fish-cause-on-one-bone",
+      "rule": "Is every cause written on the bone of exactly one category, with any finer cause branching off the cause it explains?",
+      "source": {
+        "id": "REF-NHS-FISHBONE-HOWTO",
+        "section": "Step 3: \"Work through the main headings drilling down through the causes\"; NCEPOD: \"more specific causes within those factors should go on the branches and you may even want to add contributing sub-branches\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "fish-category-count",
+      "rule": "Does the diagram have at least 3 and at most 6 categories?",
+      "source": {
+        "id": "REF-NCEPOD-EOLC-FISHBONE",
+        "section": "NHS shows six categories, NCEPOD shows three in its worked example and six in its issue diagrams, and Shaukat Khanum shows four. All three references are within the 3–6 category range."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "fish-possible-not-proven",
+      "rule": "Does the block present the causes as possible causes still to be tested, or name the evidence where a cause is confirmed?",
+      "source": {
+        "id": "REF-NCEPOD-EOLC-FISHBONE",
+        "section": "NCEPOD asks the reader to consider all possible causes and the NHS example is for brainstorming. Two of three references explicitly frame the diagram as exploring possible causes. Shaukat Khanum describes its audit and methods at project level, with no cause-by-cause evidence or uncertainty labels in Figure 2."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "fish-one-direction",
+      "rule": "Does the spine run straight to the head, with every bone slanting toward the head on its side of the spine?",
+      "source": {
+        "id": "REF-NHS-FISHBONE-HOWTO",
+        "section": "Bones angle toward the head on both sides in the NHS, NCEPOD and Shaukat Khanum diagrams. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1050 x 420 px",
+      "expected": "Fit six categories, three above and three below the spine, with up to three causes per bone, and refuse a smaller box naming the minimum. Derived: a bone needs 260 px of spine for a 200 px category box (24 px name) and its slanted causes, so three bones a side take 780 px; a 240 px head and a 24 px gap make 1044 px. Each side stacks a 48 px category box over three 36 px cause lines and a 16 px gap (172 px); two sides and a 24 px spine band make 368 px, with the head box centred."
+    },
+    {
+      "case": "Two categories",
+      "expected": "Use cause and effect, which argues from causes to one result without category bones."
+    },
+    {
+      "case": "More than six categories",
+      "expected": "Merge categories (the NHS list offers ten; choose the six that hold causes) or split the effect into two diagrams."
+    },
+    {
+      "case": "More than four causes on one bone",
+      "expected": "Keep the four that matter most and move the rest to a note or a table under the diagram."
+    },
+    {
+      "case": "Long cause names",
+      "expected": "Wrap a cause to two lines along its bone; shorten it rather than shrink it."
+    },
+    {
+      "case": "A category with no cause found",
+      "expected": "Keep the bone and write \"None found\" so the reader sees it was checked."
+    },
+    {
+      "case": "The causes are proven and the point is how they produced the outcome",
+      "expected": "Use cause and effect."
+    },
+    {
+      "case": "The branches break a question into parts",
+      "expected": "Use an issue tree."
+    }
+  ],
+  "measures": [
+    {
+      "id": "fish-category-count",
+      "what": "Categories on the spine",
+      "how": "Count the category boxes or labelled bones.",
+      "min": 3,
+      "max": 6,
+      "unit": "count",
+      "basis": "Measured, no published source. Category counts: 6 (NHS), 3 and 6 (NCEPOD), and 4 (Shaukat Khanum)."
+    },
+    {
+      "id": "fish-causes-per-category",
+      "what": "Causes on one bone",
+      "how": "For each category, count the causes on its bone; take the range.",
+      "min": 1,
+      "max": 5,
+      "unit": "count",
+      "basis": "Measured, no published source. Causes per category: 1 to 3 (NHS), 1 to 4 (NCEPOD) and 2 to 5 (Shaukat Khanum). This is the observed range. The block’s prescribed display limit is four."
+    }
+  ]
+}

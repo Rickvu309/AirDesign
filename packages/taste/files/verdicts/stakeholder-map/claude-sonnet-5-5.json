@@ -1,0 +1,552 @@
+{
+  "block": "stakeholder-map",
+  "definition": "sha256:66407a390e02d62f3e1452417592a661287c09ba865f11e887586b51c2735123",
+  "checklist": "sha256:1de909bf5f86dd39266524019b646d488180b3026f04c5436a6f4b07f8af0fb8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "stake-topic-named": {
+        "answer": "yes",
+        "evidence": "The bold title 'Opening a distribution hub in Leeds' names the decision the nine stakeholders gather around."
+      },
+      "stake-stance-shown": {
+        "answer": "yes",
+        "evidence": "Every one of the nine boxes states a stance in words on its second line: Against, Neutral, For or Unknown."
+      },
+      "stake-influence-shown": {
+        "answer": "yes",
+        "evidence": "Each box also states low, medium or high influence in words, e.g. Planning committee 'Neutral, high influence' and Local businesses 'For, low influence'."
+      },
+      "stake-groups-named": {
+        "answer": "yes",
+        "evidence": "Three columns carry the headings Community, Council and Company, and each holds its three stakeholders together."
+      },
+      "stake-links-labelled": {
+        "answer": "yes",
+        "evidence": "All four connector lines carry a label on the line: Objections, Jobs case, Road funding and Traffic plan."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "All boxes share one pale grey-green fill and the lines share one style, so no fill, border or line style carries a meaning that needs a key."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide is a stakeholder map, not a statistical chart, but it has a clear bold title 'Opening a distribution hub in Leeds' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a relationship map, not a finding-led statistical chart, so the rule does not apply; the title names the topic."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline 'Opening a distribution hub in Leeds' is six words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the subject, 'Opening a distribution hub', and puts the place last, so the key information comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle under the title and the slide is not a statistical chart, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram (it shows people and groups, not software parts), so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, no figures or periods appear, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal title and slate column headings on white are far above 4.5:1 and 3:1 for the large headings."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the nine boxes has a bold visible name such as Residents' association, Board or Union branch."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply; each box is plainly a stakeholder inside its named group."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply; each box states its stance and influence at a glance."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All boxes are the same size, shape and border, so shape carries no meaning that needs a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is not a BPMN diagram and no gateway diamonds appear, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every box uses the same pale fill, so colour carries no meaning and nothing is used inconsistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal bold names and regular text on the pale grey-green boxes, and dark labels on white, clear 4.5:1 easily."
+      }
+    },
+    "consulting": {
+      "stake-topic-named": {
+        "answer": "yes",
+        "evidence": "The dark navy title 'Opening a distribution hub in Leeds' sits above the map and names the topic."
+      },
+      "stake-stance-shown": {
+        "answer": "yes",
+        "evidence": "Each of the nine boxes spells out its stance (Against, Neutral, For, Unknown) in the second line of text."
+      },
+      "stake-influence-shown": {
+        "answer": "yes",
+        "evidence": "Every box adds its influence level in words (low, medium, high) after the stance, so power over the topic is visible for each stakeholder."
+      },
+      "stake-groups-named": {
+        "answer": "yes",
+        "evidence": "Grey column headings Community, Council and Company name the three groups, with three boxes under each."
+      },
+      "stake-links-labelled": {
+        "answer": "yes",
+        "evidence": "The four arrows each have an inline label: Objections, Jobs case, Road funding, Traffic plan."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "Boxes are one uniform light grey fill and the arrows one style, so no mark carries a meaning that would need a key."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart, but the bold navy title 'Opening a distribution hub in Leeds' is clearly identifiable at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a stakeholder map, not a finding-led statistical chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is six words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the subject of the slide, 'Opening a distribution hub', before the place name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is shown and the slide is not a statistical chart, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 software diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit; no measures, units or periods are shown, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on white, and mid-grey column headings that are large bold text on white, both well above the required ratios."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nine boxes carry a bold visible name such as Planning committee, Council leader or Logistics team."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply; each box shows stance and influence at a glance."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All boxes share one size, shape and border, so shape carries no meaning needing a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is not a BPMN diagram and shows no gateways, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every box is the same light grey, so colour carries no meaning and is used consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy text on light grey boxes and dark labels on white are well above 4.5:1."
+      }
+    },
+    "editorial": {
+      "stake-topic-named": {
+        "answer": "yes",
+        "evidence": "The title 'Opening a distribution hub in Leeds' on the cream slide names the decision at the top of the map."
+      },
+      "stake-stance-shown": {
+        "answer": "yes",
+        "evidence": "All nine boxes state a stance in words, from 'Against' for the Residents' association to 'Unknown' for the Highways team and Union branch."
+      },
+      "stake-influence-shown": {
+        "answer": "yes",
+        "evidence": "Each box says low, medium or high influence in words, so each stakeholder's power is shown, not just its presence."
+      },
+      "stake-groups-named": {
+        "answer": "yes",
+        "evidence": "The brown-grey headings Community, Council and Company label the three columns that group the stakeholders."
+      },
+      "stake-links-labelled": {
+        "answer": "yes",
+        "evidence": "Every line carries a text label: Objections, Jobs case, Road funding, Traffic plan."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "All boxes use the same beige fill and the lines look alike, so there is no unexplained fill, border or line-style meaning."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart, but the bold dark title 'Opening a distribution hub in Leeds' is clearly identifiable at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a stakeholder map, not a finding-led statistical chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title has six words, fewer than 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with the subject, 'Opening a distribution hub', and ends with the place."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle and the slide is not a statistical chart, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit and shows no financial measures, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and dark taupe column headings on the cream background comfortably exceed 4.5:1 and 3:1 for large text."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the nine beige boxes has a bold visible name, from Residents' association to Union branch."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply; each box gives stance and influence at a glance."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All boxes share the same shape, size and border, so shape carries no meaning that needs a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is not a BPMN diagram and no gateways appear, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every box has the same beige fill, so colour carries no meaning and is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige boxes and dark taupe labels on cream are clearly above 4.5:1."
+      }
+    },
+    "midnight": {
+      "stake-topic-named": {
+        "answer": "yes",
+        "evidence": "The white title 'Opening a distribution hub in Leeds' on the dark slide names the topic and is clearly readable."
+      },
+      "stake-stance-shown": {
+        "answer": "yes",
+        "evidence": "Every box has a stance word (Against, Neutral, For or Unknown) in its second line of light text."
+      },
+      "stake-influence-shown": {
+        "answer": "yes",
+        "evidence": "The second line of every box also gives influence as low, medium or high, so power is shown per stakeholder."
+      },
+      "stake-groups-named": {
+        "answer": "yes",
+        "evidence": "Grey-blue headings Community, Council and Company name the three columns, each with three stakeholders."
+      },
+      "stake-links-labelled": {
+        "answer": "yes",
+        "evidence": "The four connectors each have a visible label on the line: Objections, Jobs case, Road funding, Traffic plan."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "All boxes share one dark navy fill and all lines one style, so no mark carries a meaning that needs a key."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart, but the bold white title 'Opening a distribution hub in Leeds' is clearly identifiable at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a stakeholder map, not a finding-led statistical chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is six words, within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with the subject, 'Opening a distribution hub', before the place name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is present and the slide is not a statistical chart, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit and shows no financial measures, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue column headings on near-black navy are well above 4.5:1 and 3:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nine dark boxes show a bold white name such as Board, Chamber of commerce or Highways team."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply; each box shows stance and influence at a glance."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All boxes have the same shape, size and border, so shape carries no meaning needing a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is not a BPMN diagram and no gateways appear, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every box uses the same dark navy fill, so colour carries no meaning and is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White names and light text on dark navy boxes, and light labels on the near-black slide, are well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "stake-topic-named": {
+        "answer": "yes",
+        "evidence": "The bold title 'Opening a distribution hub in Leeds' above the columns names the decision under discussion."
+      },
+      "stake-stance-shown": {
+        "answer": "yes",
+        "evidence": "All nine boxes carry a stance in words (Against, Neutral, For, Unknown) on their second line."
+      },
+      "stake-influence-shown": {
+        "answer": "yes",
+        "evidence": "Each box adds its influence level (low, medium, high) in words, e.g. Board 'For, high influence'."
+      },
+      "stake-groups-named": {
+        "answer": "yes",
+        "evidence": "Column headings Community, Council and Company name the three groups, each holding three boxes."
+      },
+      "stake-links-labelled": {
+        "answer": "yes",
+        "evidence": "Each of the four lines has a label on it: Objections, Jobs case, Road funding, Traffic plan."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "Boxes are one uniform light grey and the connector style never changes, so nothing needs a key."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart, but the bold black title 'Opening a distribution hub in Leeds' is clearly identifiable at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a stakeholder map, not a finding-led statistical chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is six words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the subject, 'Opening a distribution hub', and puts the place last."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle and the slide is not a statistical chart, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit and shows no financial measures, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and dark grey column headings on white give high contrast, far above 4.5:1 and 3:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each of the nine boxes has a bold visible name from Residents' association through Union branch."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply; each box shows stance and influence at a glance."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All boxes share one shape, size and border, so shape carries no meaning needing a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is not a BPMN diagram and no gateways appear, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every box has the same light grey fill, so colour carries no meaning and is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey boxes and dark labels on white are well above 4.5:1."
+      }
+    },
+    "technical": {
+      "stake-topic-named": {
+        "answer": "yes",
+        "evidence": "The title 'Opening a distribution hub in Leeds' in dark type on the pale slide names the topic of the map."
+      },
+      "stake-stance-shown": {
+        "answer": "yes",
+        "evidence": "Every stakeholder box states its stance in words (Against, Neutral, For or Unknown) on the second line."
+      },
+      "stake-influence-shown": {
+        "answer": "yes",
+        "evidence": "Every box also states low, medium or high influence in words, so each stakeholder's power over the decision is shown."
+      },
+      "stake-groups-named": {
+        "answer": "yes",
+        "evidence": "The slate headings Community, Council and Company name the three columns that keep each kind of stakeholder together."
+      },
+      "stake-links-labelled": {
+        "answer": "yes",
+        "evidence": "All four lines are labelled in place: Objections, Jobs case, Road funding, Traffic plan."
+      },
+      "stake-marks-keyed": {
+        "answer": "yes",
+        "evidence": "All boxes have the same pale blue-grey fill and all lines look the same, so no fill or line style carries an unkeyed meaning."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart, but the bold dark navy title 'Opening a distribution hub in Leeds' is clearly identifiable at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a stakeholder map, not a finding-led statistical chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is six words, within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with the subject, 'Opening a distribution hub', and ends with the place name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle appears and the slide is not a statistical chart, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit and shows no financial measures, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate column headings on the near-white slide are well above 4.5:1 and 3:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nine boxes carry a bold visible name such as Local businesses, Council leader or Board."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so the rule does not apply; each box shows stance and influence at a glance."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All boxes share one shape, size and border, so shape carries no meaning needing a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is not a BPMN diagram and no gateways appear, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every box has the same pale blue-grey fill, so colour carries no meaning and is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-grey boxes and on the near-white slide is well above 4.5:1."
+      }
+    }
+  }
+}
