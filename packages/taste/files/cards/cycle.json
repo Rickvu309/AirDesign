@@ -1,0 +1,167 @@
+{
+  "name": "cycle",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Steps around a closed loop that return to the start. Use it when the process repeats or reinforces itself, so that the last step feeds the first; use a process flow when the steps run once from start to end.",
+  "references": [
+    {
+      "title": "BCG, Ecosystems in chemicals: A largely untapped potential (EPCA Annual Meeting, Vienna, 2023)",
+      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "page": 10,
+      "what was measured": "Printed slide 9, three named flywheel loops (network effects, learning effects, economies of scale) sharing seven node boxes, joined by straight arrows along each row and curved return arcs at the two sides, with a three-icon key above. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Node boxes 276.7 x 101.8 px, node labels 28.1 px, loop names 31.9 px, return arcs 74.8 x 201.5 px. The learning loop runs x=724.8 to 1806.4 (1081.6 px) and y=344.3 to 621.2 (276.9 px). Measured step-label-size 28.1 px and loop aspect 3.91; this loop has no hub."
+    },
+    {
+      "title": "Bain, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 35,
+      "what was measured": "Printed slide 35, four named causes set around a yellow hub (Inefficient procurement spending) and joined by four curved arrows, with four environment labels written along the surrounding ring band. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt. Outer ring ellipse 1021.6 x 791.2 px, inner white ellipse 872.9 x 667.1 px, hub ellipse 302.4 x 196.5 px, arrow shapes 128.3 x 202.9 to 237.6 x 92.8 px, step labels 28.4 px. Measured step-label-size 28.4 px, loop aspect 1.29 and hub share 0.296."
+    },
+    {
+      "title": "BCG, Ecosystem mapping of partnerships, in Ecosystems in chemicals (EPCA Annual Meeting, Vienna, 2023)",
+      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "page": 21,
+      "what was measured": "Printed slide 20, a ring of partner segments running once around a named hub (Recycling ecosystem Orchestrator), the segments grouped into four named arcs (Waste collection, Functional, Recycling and end-use, End-users/market access). Source page [960.0, 540.0] pt, fitted at 2 px/pt. Ring from x=550.5 to 1284.7 and y=254.0 to 1011.8 (734.2 x 757.8 px); hub ellipse 228.2 x 217.0 px; arc group names 48.0 px, segment labels 28.1 px with the shortest at 18.0 px. Measured step-label-size 28.1 px, loop aspect 1.03 and hub share 0.311."
+    }
+  ],
+  "rules": [
+    {
+      "id": "cycle-closed-loop",
+      "rule": "Does the last step lead back to the first, so the loop closes with no free start or end?",
+      "source": {
+        "id": "NES-PDSA",
+        "section": "PDSA cycles / the cycle diagram: the arrows show that \"the process is iterative and ongoing\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cycle-really-repeats",
+      "rule": "Does the thing shown actually run again after the last step, rather than once from start to finish?",
+      "source": {
+        "id": "NES-PDSA",
+        "section": "PDSA cycles / How many cycles: \"Most change ideas require more than one PDSA Cycle. Keep testing until you're confident that the change idea works consistently\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cycle-step-count",
+      "rule": "Does the loop show at least 3 and at most 10 steps?",
+      "source": {
+        "id": "USPL",
+        "section": "Process list / usage: 3 to 10 steps for a high-level process. The three references and the PDSA cycle all use 4"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cycle-parallel-names",
+      "rule": "Are the step names written in the same grammatical form, each naming the same kind of thing?",
+      "source": {
+        "id": "USPL",
+        "section": "Process list / Step headings"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cycle-colour-key",
+      "rule": "If steps, arcs or loops differ in colour or line style, does a key say what each difference means?",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and General / meaning of shapes and colours"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cycle-one-direction",
+      "rule": "Do all the arrows run the same way around the loop, with no arrow pointing back against the flow?",
+      "source": {
+        "id": "REF-BCG-EPCA-2023",
+        "section": "Printed slide 9, every arrow and return arc runs clockwise. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "cycle-equal-steps",
+      "rule": "Do all steps get the same shape, size and weight, with a step drawn differently only when it is the focus?",
+      "source": {
+        "id": "REF-BCG-EPCA-2023",
+        "section": "Printed slide 9, seven node boxes all 276.7 x 101.8 px with labels at one size. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "cycle-hub-names-the-loop",
+      "rule": "If the loop has a hub, does the hub name the loop's subject or result rather than hold one of the steps?",
+      "source": {
+        "id": "REF-BAIN-UC-BERKELEY-2010",
+        "section": "Printed slide 35, hub reads \"Inefficient procurement spending\" while the four steps sit around it; REF-BCG-EPCA-2023 p. 21 names its hub \"Recycling ecosystem Orchestrator\". Observed in both references that have a hub."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 720 x 480 px",
+      "expected": "Fit a four-step loop in 720 x 480 px and refuse a smaller box, naming the minimum. Derived from the measured flywheel: two columns of 276.7 px nodes plus a 74.8 px return arc each side is 703 px wide, and two rows of 101.8 px nodes with the measured 73.8 px row gap plus the top and bottom arcs is 427 px high."
+    },
+    {
+      "case": "Two steps",
+      "expected": "Do not draw a cycle. Two things that feed each other are a pair: draw one labelled arrow each way between two nodes, or use cause and effect."
+    },
+    {
+      "case": "Ten steps",
+      "expected": "Ten is the cap. Above that, group the steps into three to five named phases, draw the loop of phases and list the steps inside each phase, or split the loop across slides."
+    },
+    {
+      "case": "Long step names",
+      "expected": "Wrap the name to two lines and give every step the same node size. Keep the labels clear of the hub and of the arcs; never shrink a label below the type floor to fit the ring."
+    },
+    {
+      "case": "A step with no detail to show",
+      "expected": "Keep the step named and its node drawn at full size. Never leave a gap in the ring: a gap reads as a broken loop."
+    },
+    {
+      "case": "A box much wider than it is tall",
+      "expected": "Lay the loop out as a flat rounded circuit with the steps in two rows and the return arcs at the sides, as the measured flywheel does at an aspect of 3.91. Do not force a circle into a wide box."
+    },
+    {
+      "case": "The process runs once",
+      "expected": "This block is for repetition. Use a process flow, and add a single return arrow only if one step genuinely repeats."
+    },
+    {
+      "case": "The loop contains a decision or an exit",
+      "expected": "Use a flowchart with a decision node and labelled exits. A cycle has no branch."
+    },
+    {
+      "case": "Items around one centre that do not follow each other",
+      "expected": "Use hub and spoke. A cycle needs an order the reader follows; without one the arrows lie."
+    }
+  ],
+  "measures": [
+    {
+      "id": "cycle-label-to-loop",
+      "what": "Step name size relative to the longer side of the loop",
+      "how": "Take the most common step name size after fitting the slide proportionally to 1920 x 1080. Divide it by the longer side of the union of the loop's steps, arrows and arcs.",
+      "min": 0.026,
+      "max": 0.038,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits (28.1 px on a 1081.6 px loop, 28.4 on 1021.6, 28.1 on 757.8). Stated as a ratio because the three absolute sizes sit within a third of a point of each other, which measures one house size rather than the craft. Below a loop of about 740 px the type floor wins and the ratio rises above this range."
+    },
+    {
+      "id": "cycle-loop-aspect",
+      "what": "Shape of the loop, as its longer side over its shorter side",
+      "how": "Union the outer boxes of the loop's steps, arrows and arcs. Divide the longer side of that union by the shorter side.",
+      "min": 1.03,
+      "max": 3.91,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references: a near-circular ring at 1.03, an ellipse at 1.29 and a flat two-row circuit at 3.91. A cycle is not required to be round."
+    },
+    {
+      "id": "cycle-hub-share",
+      "what": "Width of the hub relative to the width of the loop",
+      "how": "Divide the hub shape's outer box width by the width of the union of the loop's steps, arrows and arcs.",
+      "min": 0.29,
+      "max": 0.32,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Only the two references with a hub were measured (0.296 and 0.311); the third loop has no hub, so the measure does not apply to it."
+    }
+  ]
+}

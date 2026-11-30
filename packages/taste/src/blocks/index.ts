@@ -24,6 +24,7 @@ import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
+import { cycle } from "./cycle.js"
 import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
 import { flowchart } from "./flowchart.js"
@@ -56,6 +57,7 @@ const definitions = [
   columnWithLine,
   comparison,
   compositionBar,
+  cycle,
   doAndDont,
   driverEquation,
   flowchart,

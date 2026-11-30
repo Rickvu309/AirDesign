@@ -7,6 +7,7 @@ import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
+import { cycle } from "./cycle.js"
 import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
 import { flowchart } from "./flowchart.js"
@@ -43,6 +44,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "column-with-line": columnWithLine,
   comparison,
   "composition-bar": compositionBar,
+  cycle,
   "do-and-dont": doAndDont,
   "driver-equation": driverEquation,
   flowchart,

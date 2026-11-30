@@ -3,16 +3,34 @@ import { type ColorVar, type NodeId, textFromMarkdown } from "@airdesign/doom"
 import type { Emphasis } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 
-export const directions = ["right", "down", "up", "left-up", "left-down", "right-up", "right-down"] as const
+export const directions = [
+  "right",
+  "left",
+  "down",
+  "up",
+  "left-up",
+  "left-down",
+  "right-up",
+  "right-down",
+  "up-left",
+  "up-right",
+  "down-left",
+  "down-right",
+] as const
 
 const sites = {
   right: ["r", "l"],
+  left: ["l", "r"],
   down: ["b", "t"],
   up: ["t", "b"],
   "left-up": ["l", "b"],
   "left-down": ["l", "t"],
   "right-up": ["r", "b"],
   "right-down": ["r", "t"],
+  "up-left": ["t", "r"],
+  "up-right": ["t", "l"],
+  "down-left": ["b", "r"],
+  "down-right": ["b", "l"],
 } as const
 
 type Joins = {
@@ -28,6 +46,7 @@ export type LineLook = {
   readonly colors: Readonly<Record<Emphasis, ColorVar>>
   readonly weights: Readonly<Record<Emphasis, `{${string}}`>>
   readonly head: "none" | "triangle"
+  readonly route?: "elbow" | "curve"
 }
 
 const layerNamed = (name: string) => name as NodeId
@@ -35,7 +54,7 @@ const centred = { align: "center" } as const
 
 export function lineLayer(
   { name, from, to, direction, emphasis, label = "" }: Joins,
-  { colors, weights, head }: LineLook,
+  { colors, weights, head, route = "elbow" }: LineLook,
 ): TemplateNode {
   const [out, into] = sites[direction]
   const words = textFromMarkdown(label, "caption")
@@ -50,7 +69,7 @@ export function lineLayer(
         kind: "line",
         start: { node: layerNamed(from), site: out },
         end: { node: layerNamed(to), site: into },
-        route: "elbow",
+        route,
         arrows: ["none", head],
       },
     },
