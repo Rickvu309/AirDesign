@@ -36,6 +36,7 @@ import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { line } from "./line.js"
 import { list } from "./list.js"
+import { milestones } from "./milestones.js"
 import { type Need, needs } from "./needs.js"
 import { optionsTable } from "./options-table.js"
 import { pie } from "./pie.js"
@@ -74,6 +75,7 @@ const definitions = [
   kpi,
   line,
   list,
+  milestones,
   optionsTable,
   pie,
   planTable,

@@ -19,6 +19,7 @@ import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { line } from "./line.js"
 import { list } from "./list.js"
+import { milestones } from "./milestones.js"
 import { optionsTable } from "./options-table.js"
 import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
@@ -61,6 +62,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   kpi,
   line,
   list,
+  milestones,
   "options-table": optionsTable,
   pie,
   "plan-table": planTable,
