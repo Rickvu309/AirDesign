@@ -20,6 +20,7 @@ import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
 import { goalTree } from "./goal-tree.js"
 import { heroPicture } from "./hero-picture.js"
+import { findingsAndImplications } from "./findings-and-implications.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
 import { gantt } from "./gantt.js"
@@ -52,6 +53,7 @@ import { principles } from "./principles.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { priorityBuckets } from "./priority-buckets.js"
 import { processFlow } from "./process-flow.js"
+import { questionsAndAnswers } from "./questions-and-answers.js"
 import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
@@ -62,6 +64,7 @@ import { scatter } from "./scatter.js"
 import { scenarioComparison } from "./scenario-comparison.js"
 import { scorecard } from "./scorecard.js"
 import { screenshot } from "./screenshot.js"
+import { situationComplicationResolution } from "./situation-complication-resolution.js"
 import { shareBox } from "./share-box.js"
 import { slope } from "./slope.js"
 import { stackedColumn } from "./stacked-column.js"
@@ -110,6 +113,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "driver-equation": driverEquation,
   "goal-tree": goalTree,
   "hero-picture": heroPicture,
+  "findings-and-implications": findingsAndImplications,
   flowchart,
   funnel,
   gantt,
@@ -142,6 +146,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "priority-buckets": priorityBuckets,
   "problem-and-solution": problemAndSolution,
   "process-flow": processFlow,
+  "questions-and-answers": questionsAndAnswers,
   "progress-bars": progressBars,
   "pros-and-cons": prosAndCons,
   pyramid,
@@ -152,6 +157,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "scenario-comparison": scenarioComparison,
   scorecard,
   screenshot,
+  "situation-complication-resolution": situationComplicationResolution,
   "share-box": shareBox,
   slope,
   "stacked-column": stackedColumn,

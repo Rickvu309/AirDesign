@@ -1,0 +1,384 @@
+{
+  "block": "situation-complication-resolution",
+  "definition": "sha256:aceb45e92a6c034b5f5629f6460c80f03e5e3c037f3be1cb99332d70d309d901",
+  "checklist": "sha256:30a9cbae364deb803975a64c9d6efe6f081aff656a828f4a2aa75c5cbac2f1be",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "scr-order": {
+        "answer": "yes",
+        "evidence": "Three boxes read left to right, 'Today' then 'What has changed' then 'What we propose', joined by arrows."
+      },
+      "scr-situation-facts": {
+        "answer": "yes",
+        "evidence": "The 'Today' box states accepted facts - 40 stores earn 70% of profit, sales up about 2% a year - with no recommendation."
+      },
+      "scr-complication-reason": {
+        "answer": "yes",
+        "evidence": "The 'What has changed' box gives the trigger for action: online orders up 38%, rivals delivering same day, store visits down 6%."
+      },
+      "scr-resolution-action": {
+        "answer": "yes",
+        "evidence": "The 'What we propose' box gives a concrete action: turn 12 city stores into delivery hubs by end 2027, funded by closing 5 weakest sites."
+      },
+      "scr-resolution-weight": {
+        "answer": "yes",
+        "evidence": "The resolution box carries the most words and a blue accent border, while the two setup boxes have no border."
+      },
+      "scr-plain-labels": {
+        "answer": "yes",
+        "evidence": "Labels are 'Today', 'What has changed' and 'What we propose' - no Situation/Complication/Resolution or S/C/R names."
+      },
+      "scr-short-setup": {
+        "answer": "yes",
+        "evidence": "Each of the first two boxes contains exactly two sentences."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial exhibit appears on this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale gray-blue box fills over the white background reads with strong contrast."
+      }
+    },
+    "consulting": {
+      "scr-order": {
+        "answer": "yes",
+        "evidence": "Three boxes read left to right, 'Today' then 'What has changed' then 'What we propose', joined by arrows."
+      },
+      "scr-situation-facts": {
+        "answer": "yes",
+        "evidence": "The 'Today' box states accepted facts - 40 stores earn 70% of profit, sales up about 2% a year - with no recommendation."
+      },
+      "scr-complication-reason": {
+        "answer": "yes",
+        "evidence": "The 'What has changed' box gives the trigger for action: online orders up 38%, rivals delivering same day, store visits down 6%."
+      },
+      "scr-resolution-action": {
+        "answer": "yes",
+        "evidence": "The 'What we propose' box gives a concrete action: turn 12 city stores into delivery hubs by end 2027, funded by closing 5 weakest sites."
+      },
+      "scr-resolution-weight": {
+        "answer": "yes",
+        "evidence": "The resolution box carries the most words and a blue accent border, while the two setup boxes have no border."
+      },
+      "scr-plain-labels": {
+        "answer": "yes",
+        "evidence": "Labels are 'Today', 'What has changed' and 'What we propose' - no Situation/Complication/Resolution or S/C/R names."
+      },
+      "scr-short-setup": {
+        "answer": "yes",
+        "evidence": "Each of the first two boxes contains exactly two sentences."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial exhibit appears on this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light gray box fills over the white background reads with strong contrast."
+      }
+    },
+    "editorial": {
+      "scr-order": {
+        "answer": "yes",
+        "evidence": "Three boxes read left to right, 'Today' then 'What has changed' then 'What we propose', joined by arrows."
+      },
+      "scr-situation-facts": {
+        "answer": "yes",
+        "evidence": "The 'Today' box states accepted facts - 40 stores earn 70% of profit, sales up about 2% a year - with no recommendation."
+      },
+      "scr-complication-reason": {
+        "answer": "yes",
+        "evidence": "The 'What has changed' box gives the trigger for action: online orders up 38%, rivals delivering same day, store visits down 6%."
+      },
+      "scr-resolution-action": {
+        "answer": "yes",
+        "evidence": "The 'What we propose' box gives a concrete action: turn 12 city stores into delivery hubs by end 2027, funded by closing 5 weakest sites."
+      },
+      "scr-resolution-weight": {
+        "answer": "yes",
+        "evidence": "The resolution box has the most words (five lines) and a terracotta accent border, unlike the two plain setup boxes."
+      },
+      "scr-plain-labels": {
+        "answer": "yes",
+        "evidence": "Labels are 'Today', 'What has changed' and 'What we propose' - no Situation/Complication/Resolution or S/C/R names."
+      },
+      "scr-short-setup": {
+        "answer": "yes",
+        "evidence": "Each of the first two boxes contains exactly two sentences."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial exhibit appears on this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on beige box fills over the cream background reads with strong contrast."
+      }
+    },
+    "midnight": {
+      "scr-order": {
+        "answer": "yes",
+        "evidence": "Three boxes read left to right, 'Today' then 'What has changed' then 'What we propose', joined by arrows."
+      },
+      "scr-situation-facts": {
+        "answer": "yes",
+        "evidence": "The 'Today' box states accepted facts - 40 stores earn 70% of profit, sales up about 2% a year - with no recommendation."
+      },
+      "scr-complication-reason": {
+        "answer": "yes",
+        "evidence": "The 'What has changed' box gives the trigger for action: online orders up 38%, rivals delivering same day, store visits down 6%."
+      },
+      "scr-resolution-action": {
+        "answer": "yes",
+        "evidence": "The 'What we propose' box gives a concrete action: turn 12 city stores into delivery hubs by end 2027, funded by closing 5 weakest sites."
+      },
+      "scr-resolution-weight": {
+        "answer": "yes",
+        "evidence": "The resolution box has the most words and a blue accent border, while the two setup boxes have no border."
+      },
+      "scr-plain-labels": {
+        "answer": "yes",
+        "evidence": "Labels are 'Today', 'What has changed' and 'What we propose' - no Situation/Complication/Resolution or S/C/R names."
+      },
+      "scr-short-setup": {
+        "answer": "yes",
+        "evidence": "Each of the first two boxes contains exactly two sentences."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial exhibit appears on this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark slate-blue box fills over the dark navy background reads with strong contrast."
+      }
+    },
+    "neutral": {
+      "scr-order": {
+        "answer": "yes",
+        "evidence": "Three boxes read left to right, 'Today' then 'What has changed' then 'What we propose', joined by arrows."
+      },
+      "scr-situation-facts": {
+        "answer": "yes",
+        "evidence": "The 'Today' box states accepted facts - 40 stores earn 70% of profit, sales up about 2% a year - with no recommendation."
+      },
+      "scr-complication-reason": {
+        "answer": "yes",
+        "evidence": "The 'What has changed' box gives the trigger for action: online orders up 38%, rivals delivering same day, store visits down 6%."
+      },
+      "scr-resolution-action": {
+        "answer": "yes",
+        "evidence": "The 'What we propose' box gives a concrete action: turn 12 city stores into delivery hubs by end 2027, funded by closing 5 weakest sites."
+      },
+      "scr-resolution-weight": {
+        "answer": "yes",
+        "evidence": "The resolution box has the most words and a blue accent border, while the two setup boxes have no border."
+      },
+      "scr-plain-labels": {
+        "answer": "yes",
+        "evidence": "Labels are 'Today', 'What has changed' and 'What we propose' - no Situation/Complication/Resolution or S/C/R names."
+      },
+      "scr-short-setup": {
+        "answer": "yes",
+        "evidence": "Each of the first two boxes contains exactly two sentences."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial exhibit appears on this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale gray-blue box fills over the white background reads with strong contrast."
+      }
+    },
+    "technical": {
+      "scr-order": {
+        "answer": "yes",
+        "evidence": "Three boxes read left to right, 'Today' then 'What has changed' then 'What we propose', joined by arrows."
+      },
+      "scr-situation-facts": {
+        "answer": "yes",
+        "evidence": "The 'Today' box states accepted facts - 40 stores earn 70% of profit, sales up about 2% a year - with no recommendation."
+      },
+      "scr-complication-reason": {
+        "answer": "yes",
+        "evidence": "The 'What has changed' box gives the trigger for action: online orders up 38%, rivals delivering same day, store visits down 6%."
+      },
+      "scr-resolution-action": {
+        "answer": "yes",
+        "evidence": "The 'What we propose' box gives a concrete action: turn 12 city stores into delivery hubs by end 2027, funded by closing 5 weakest sites."
+      },
+      "scr-resolution-weight": {
+        "answer": "yes",
+        "evidence": "The resolution box has the most words and a blue accent border, while the two setup boxes have no border."
+      },
+      "scr-plain-labels": {
+        "answer": "yes",
+        "evidence": "Labels are 'Today', 'What has changed' and 'What we propose' - no Situation/Complication/Resolution or S/C/R names."
+      },
+      "scr-short-setup": {
+        "answer": "yes",
+        "evidence": "Each of the first two boxes contains exactly two sentences."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial exhibit appears on this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-gray box fills over the very light background reads with strong contrast."
+      }
+    }
+  }
+}

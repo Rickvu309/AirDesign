@@ -356,6 +356,32 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     ],
     marker: "plain",
   },
+  "questions-and-answers": {
+    topic: "",
+    questions: [
+      { question: "Will prices rise?", answer: "No. Prices hold until the new contract in June." },
+      { question: "Who do I call with a problem?", answer: "Your account manager, as today." },
+    ],
+  },
+  "findings-and-implications": {
+    found: "What the survey found",
+    means: "What we should do",
+    pairs: [
+      { finding: "Half of customers order on a phone.", implication: "Fix the checkout on small screens first." },
+      {
+        finding: "Delivery costs rose 9% this year.",
+        implication: "Charge for next-day delivery\nKeep standard delivery free",
+      },
+    ],
+  },
+  "situation-complication-resolution": {
+    situationLabel: "Where we are",
+    situation: "We sell through 40 stores.",
+    complicationLabel: "What has changed",
+    complication: "Visits fell 6% this year.",
+    resolutionLabel: "What we propose",
+    resolution: "Open delivery hubs in 12 cities\nClose the 5 weakest stores",
+  },
   "the-ask": {
     figure: "",
     ask: "Approve closing the Leeds plant by June",

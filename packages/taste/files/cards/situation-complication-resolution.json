@@ -1,0 +1,137 @@
+{
+  "name": "situation-complication-resolution",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Open an argument in three parts read in order: where we are, what has changed or is at risk, and what we propose to do.",
+  "references": [
+    {
+      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018)",
+      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "page": 7,
+      "what was measured": "Executive summary in three labelled rows: “Vicious Economic Cycle” (the situation and what drives it), “Promising Future” (what Lebanon should do), “Focused Approach” (how). Labels in accent 36.7 px with an icon each in a left column x 28–217 px; text x 406–1419 px at 43.3 px with key phrases in accent. Page [706, 529] pt, k=2.041. Words per part 35, 30, 46. Measured scr-parts=3, scr-label-ratio=0.85."
+    },
+    {
+      "title": "McKinsey at the World Materials Forum, Challenges in Mining: Scarcity or Opportunity? (2015)",
+      "url": "https://worldmaterialsforum.com/files/downloads/5-Rare_20Raw_20Material_20Issues.pdf",
+      "page": 13,
+      "what was measured": "Executive summary written in situation, complication, resolution order without labels: forces at work and falling productivity (situation and complication), then companies turning to technology and the examples that prove it (resolution, the longest part). Page [706, 529] pt, k=2.041. Bullets x 43–1380 px at 35.8 px. Measured scr-parts=3, scr-label-ratio=null (no labels)."
+    },
+    {
+      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 34,
+      "what was measured": "Three equal columns read left to right under coloured headers “Where we were”, “Where we are”, “Where we aspire to be”, each with a quoted one-line name and five points; the last column is set apart by a yellow header. A then-now-next sequence, measured for its three-part geometry. Page [792, 612] pt, k=1.765. Columns x 64–450, 489–879, 932–1327 px; headers 35.2 px, text 31.8 px. Words per column 23, 25, 32. Measured scr-parts=3, scr-label-ratio=1.11."
+    }
+  ],
+  "rules": [
+    {
+      "id": "scr-order",
+      "rule": "Are the three parts in the order situation, complication, resolution, read left to right or top to bottom?",
+      "source": {
+        "id": "SW-7",
+        "section": "First outline the Situation, followed by the Complication(s), and then present your suggested Resolution(s)"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "scr-situation-facts",
+      "rule": "Does the first part state facts the audience already accepts, with no recommendation in it?",
+      "source": {
+        "id": "SW-7",
+        "section": "Situation: fact-based description of the current situation"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "scr-complication-reason",
+      "rule": "Does the second part say what changed or what is at risk, the reason action is needed now?",
+      "source": {
+        "id": "SW-7",
+        "section": "Complication: the reason the situation requires action; what is the problem (or opportunity)"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "scr-resolution-action",
+      "rule": "Does the third part say what to do, as an action someone can take?",
+      "source": {
+        "id": "SW-7",
+        "section": "Resolution: what we need to do to resolve this complication"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "scr-resolution-weight",
+      "rule": "Is the resolution given the most weight: the most words, or set apart by accent or position?",
+      "source": {
+        "id": "SW-5",
+        "section": "Spend the majority of the executive summary focusing on the solution or recommendation"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "scr-plain-labels",
+      "rule": "Are the parts free of the framework's own names (Situation, Complication, Resolution, or S, C, R), using plain labels or each part's own message instead?",
+      "source": {
+        "id": "SW-7",
+        "section": "You don't explicitly state which of your presentation components are the S, C and R; it is implied through context"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "scr-short-setup",
+      "rule": "Are the first two parts short, each two sentences or fewer?",
+      "source": {
+        "id": "SW-7",
+        "section": "Keep the Situation and Complication sections as clear and short as possible"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 632 px, the rows form: a label column of 219 px (“What has changed” in Inter Bold 24 px), a 24 px gap, and a text column holding the narrowest expert part line, 24 characters (Bain for UC Berkeley p. 34, about 330 px in Inter 28 px), inside 28 px insets. The three-columns form needs 1260 px (three 386 px boxes, each 330 px of text in 28 px insets, and two 51 px arrow gutters) and is drawn only in boxes that wide. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "A part with several points",
+      "expected": "Up to three short points under the part's first sentence; past that, move the detail to the following slides, which the resolution introduces."
+    },
+    {
+      "case": "An audience that already agrees",
+      "expected": "Put the resolution first and the situation and complication after it as its reasons (SW-7, resolution-situation-complication)."
+    },
+    {
+      "case": "A long situation",
+      "expected": "Cut to the facts the complication depends on; the situation never carries more words than the resolution."
+    },
+    {
+      "case": "Only two parts",
+      "expected": "Refuse: without a complication this is problem and solution or a statement; use those blocks."
+    },
+    {
+      "case": "Labels",
+      "expected": "Use plain role words (for example “Today”, “What has changed”, “What we propose”) or the parts' own one-line messages; never the framework's names."
+    }
+  ],
+  "measures": [
+    {
+      "id": "scr-parts",
+      "what": "Parts in the block",
+      "how": "Count the part layers.",
+      "min": 3,
+      "max": 3,
+      "unit": "parts",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry."
+    },
+    {
+      "id": "scr-label-ratio",
+      "what": "Label size relative to the part text",
+      "how": "Divide a part label's text size by the part text size.",
+      "min": 0.85,
+      "max": 1.15,
+      "unit": "ratio",
+      "basis": "Observed min–max from 2 measured PDF pages in 2 published decks. Each reference gives the page and sampled geometry. Thin: no expert slide in the corpus draws the framework as three labelled boxes; these are its closest published forms."
+    }
+  ]
+}
