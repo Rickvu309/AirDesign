@@ -110,7 +110,8 @@ function fitQuestions(tree: TreeNode, theme: Theme, variables: Variables): void 
 
 export const flowchart = defineBlock({
   name: "flowchart",
-  need: "Show a procedure that branches at yes-or-no decisions.",
+  need: "explain",
+  purpose: "Show a procedure that branches at yes-or-no decisions.",
   guidance:
     "List the main line in order, from its start to its end; write each decision as a question and give the answer that leads on. Give every decision one branch for its other answer: a branch step returns to an earlier step, rejoins a later one, or ends the flow when it goes nowhere.",
   layout: "grid",
