@@ -14,7 +14,7 @@ export const node = definePart({
     name: text("Node"),
     text: text(""),
     emphasis,
-    tone: choice(tones, "quiet"),
+    tone: choice([...tones, "plain"], "quiet"),
     kind: choice(kinds, "step"),
     outline: choice(outlines, "solid"),
     size: choice(["regular", "small", "detail"], "regular"),
@@ -25,7 +25,7 @@ export const node = definePart({
   },
   variants: [...emphases, ...kinds],
   settings: {
-    fills: { quiet: "background2", light: "accent1" },
+    fills: { quiet: "background2", light: "accent1", plain: "background" },
     light: "{part.node.done}",
     outline: "accent1",
     weight: "{part.node.weight}",

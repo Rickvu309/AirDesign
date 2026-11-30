@@ -7,6 +7,7 @@ import { axis } from "./axis.js"
 import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
 import { boundary } from "./boundary.js"
+import { bracket } from "./bracket.js"
 import { branch } from "./branch.js"
 import { caption } from "./caption.js"
 import { card } from "./card.js"
@@ -73,6 +74,7 @@ export const parts: readonly Part[] = [
   bar,
   bigNumber,
   boundary,
+  bracket,
   branch,
   caption,
   card,
