@@ -1,4 +1,4 @@
-import { type Branch, BlockPropertyError, type Finding, branches, blockRules, text } from "../block-props.js"
+import { type Branch, BlockPropertyError, type Finding, branches, blockRules, keysOf, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -38,11 +38,11 @@ const isLeaf = ({ branch }: Placed) => (branch.children ?? []).length === 0
 const lit = (branch: Branch): boolean =>
   (branch.children ?? []).length === 0 ? branch.status === "proven" : (branch.children ?? []).some(lit)
 
-function leafRow(kit: Kit, { branch, depth }: Placed, levels: number, small: boolean): Child {
+function leafRow(kit: Kit, { branch, depth }: Placed, key: string, levels: number, small: boolean): Child {
   const status = branch.status ?? "open"
   return {
     type: "frame",
-    name: `${branch.text} row`,
+    name: `${key} row`,
     props: {
       sizing: { w: "fill", h: "hug" },
       graph: { rank: depth, span: levels - depth + 1 },
@@ -55,14 +55,14 @@ function leafRow(kit: Kit, { branch, depth }: Placed, levels: number, small: boo
     },
     children: [
       kit.part("note", {
-        name: branch.text,
+        name: key,
         text: branch.text,
         emphasis: tones[status],
         size: small ? "small" : "regular",
       }),
       kit.part(
         "label",
-        { name: `${branch.text} status`, text: statusWords[status], size: "small", emphasis: tones[status] },
+        { name: `${key} status`, text: statusWords[status], size: "small", emphasis: tones[status] },
         { sizing: { w: "hug", h: "hug", minW: "{sizing.status}" } },
       ),
     ],
@@ -123,13 +123,16 @@ export const issueTree = defineBlock({
       )
     const small =
       leaves.length > rules.fullSizeLeaves || leaves.some(({ branch }) => branch.text.length > rules.fullSizeChars)
+    const keyed = keysOf(all.map(({ branch }) => branch.text))
+    const keys = new Map(all.map(({ branch }, at) => [branch.text, keyed[at]!]))
+    const keyOf = (said: string) => keys.get(said)!
     const nodes = all.map((each) =>
       isLeaf(each)
-        ? leafRow(kit, each, levels, small)
+        ? leafRow(kit, each, keyOf(each.branch.text), levels, small)
         : kit.part(
             "node",
             {
-              name: each.branch.text,
+              name: keyOf(each.branch.text),
               text: each.branch.text,
               emphasis: lit(each.branch) ? "emphasised" : "default",
               size: "small",
@@ -142,9 +145,9 @@ export const issueTree = defineBlock({
       .toSorted((one, two) => Number(lit(one.branch)) - Number(lit(two.branch)))
       .map((each) =>
         kit.part("branch", {
-          name: `${each.parent!} to ${each.branch.text}`,
-          from: each.parent!,
-          to: isLeaf(each) ? `${each.branch.text} row` : each.branch.text,
+          name: `${keyOf(each.parent!)} to ${keyOf(each.branch.text)}`,
+          from: keyOf(each.parent!),
+          to: isLeaf(each) ? `${keyOf(each.branch.text)} row` : keyOf(each.branch.text),
           emphasis: lit(each.branch) ? "emphasised" : "default",
         }),
       )

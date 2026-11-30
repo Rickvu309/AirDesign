@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./definition.js"
 
@@ -108,17 +108,27 @@ export const flowchart = defineBlock({
     const above = branches.some((each) => sideOf(each) === "above")
     const below = branches.some((each) => sideOf(each) === "below")
     const rowOf = { above: 0, main: above ? 1 : 0, below: above ? 2 : 1 } as const
+    const named = [...main, ...branches.map(({ name }) => name.trim())]
+    const keyed = keysOf(named)
+    const keys = new Map(named.map((name, at) => [name, keyed[at]!]))
+    const keyOf = (name: string) => keys.get(name.trim())!
     const nodeOf = (name: string, kind: Kind, row: number, col: number) =>
       kit.part(
         "node",
-        { name, text: name, kind, size: "detail", align: "center" },
+        { name: keyOf(name), text: name, kind, size: "detail", align: "center" },
         {
           sizing: { w: "fill", h: "fill", ...(kind === "decision" ? { minH: "{sizing.decision}" } : {}) },
           cell: { row, col },
         },
       )
     const linkOf = (from: string, to: string, direction: string, says = "") =>
-      kit.part("arrow", { name: `${from} to ${to}`, from, to, direction, label: says.trim() })
+      kit.part("arrow", {
+        name: `${keyOf(from)} to ${keyOf(to)}`,
+        from: keyOf(from),
+        to: keyOf(to),
+        direction,
+        label: says.trim(),
+      })
     const turns = {
       below: { back: "left-up", on: "right-up", out: "down" },
       above: { back: "left-down", on: "right-down", out: "up" },

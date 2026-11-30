@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, focusIn, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, focusIn, items, keysOf, text } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
 const row = (gap: `{${string}}`) =>
@@ -36,6 +36,7 @@ export const processFlow = defineBlock({
     const current = names.indexOf(focusIn("process-flow", focus, names))
     const roomy = steps.length <= rules.roomySteps
     const between = row(roomy ? "{space.1400}" : "{space.900}")
+    const keys = keysOf(names)
     return {
       type: "frame",
       name: "Process flow",
@@ -54,7 +55,7 @@ export const processFlow = defineBlock({
               kit.part(
                 "node",
                 {
-                  name,
+                  name: keys[at]!,
                   text: name,
                   tone: at <= current ? "light" : "quiet",
                   emphasis: at === current ? "emphasised" : "default",
@@ -63,16 +64,16 @@ export const processFlow = defineBlock({
                 { sizing: { w: "fill", h: "fill", minH: roomy ? "{sizing.step}" : "{sizing.step.small}" } },
               ),
             ),
-            ...names
+            ...keys
               .slice(1)
-              .map((name, at) => kit.part("arrow", { name: `${names[at]!} to ${name}`, from: names[at]!, to: name })),
+              .map((key, at) => kit.part("arrow", { name: `${keys[at]!} to ${key}`, from: keys[at]!, to: key })),
           ],
         },
         {
           type: "frame",
           name: "Hows",
           props: { sizing: { w: "fill", h: "hug" }, layout: between },
-          children: steps.map(({ name, how }) => kit.part("caption", { name: `${name} how`, text: how })),
+          children: steps.map(({ how }, at) => kit.part("caption", { name: `${keys[at]!} how`, text: how })),
         },
       ],
     }

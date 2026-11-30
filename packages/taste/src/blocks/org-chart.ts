@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Post, blockRules, filled, posts } from "../block-props.js"
+import { BlockPropertyError, type Post, blockRules, filled, keysOf, posts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -73,11 +73,13 @@ function placed(head: Post): readonly Placed[] {
 
 const postWidth = { minW: "{sizing.post}", maxW: "{sizing.post}" } as const
 
-function box(kit: Kit, post: Post, place: { readonly rank?: number; readonly h: "fill" | "hug" }): Child {
+type KeyOf = (post: Post) => string
+
+function box(kit: Kit, post: Post, key: string, place: { readonly rank?: number; readonly h: "fill" | "hug" }): Child {
   return kit.part(
     "node",
     {
-      name: roleOf(post),
+      name: key,
       text: roleOf(post),
       does: shownPerson(post),
       size: "detail",
@@ -91,18 +93,18 @@ function box(kit: Kit, post: Post, place: { readonly rank?: number; readonly h: 
   )
 }
 
-function slot(kit: Kit, { post, rank }: Placed): Child {
+function slot(kit: Kit, { post, rank }: Placed, keyOf: KeyOf): Child {
   const staff = staffOf(post)
-  if (staff === undefined) return box(kit, post, { rank, h: "fill" })
+  if (staff === undefined) return box(kit, post, keyOf(post), { rank, h: "fill" })
   return {
     type: "frame",
-    name: `${roleOf(post)} and staff`,
+    name: `${keyOf(post)} and staff`,
     props: {
       sizing: { w: "hug", h: "fill" },
       graph: { rank },
       layout: { mode: "row", gap: "{space.600}", padding: flat, align: "center-left" },
     },
-    children: [box(kit, post, { h: "fill" }), box(kit, staff, { h: "hug" })],
+    children: [box(kit, post, keyOf(post), { h: "fill" }), box(kit, staff, keyOf(staff), { h: "hug" })],
   }
 }
 
@@ -157,15 +159,22 @@ export const orgChart = defineBlock({
         `${heads.map(roleOf).join(" and ")} both head the chart: add the post they report to, or draw one chart for each`,
       )
     const all = placed(heads[0]!)
-    const slots = all.filter(({ post }) => post.staff !== true).map((each) => slot(kit, each))
+    const keyed = keysOf(
+      all.map(({ post }) => roleOf(post)),
+      (at) => `Post ${String(at + 1)}`,
+      ["Organisation", "Reporting lines", "Source"],
+    )
+    const keys = new Map(all.map(({ post }, at) => [roleOf(post), keyed[at]!]))
+    const keyOf = (post: Post) => keys.get(roleOf(post))!
+    const slots = all.filter(({ post }) => post.staff !== true).map((each) => slot(kit, each, keyOf))
     const lines = all.flatMap(({ post, manager }) =>
       manager === undefined
         ? []
         : [
             kit.part("branch", {
-              name: `${roleOf(manager)} to ${roleOf(post)}`,
-              from: roleOf(manager),
-              to: roleOf(post),
+              name: `${keyOf(manager)} to ${keyOf(post)}`,
+              from: keyOf(manager),
+              to: keyOf(post),
               direction: post.staff === true ? "right" : "down",
             }),
           ],
