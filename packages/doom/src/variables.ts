@@ -135,6 +135,7 @@ const fieldScopes: FieldScopes = {
   fills: { opacity: "opacity", color: "fill" },
   strokes: { opacity: "opacity", color: "stroke" },
   stroke: { weight: "strokeWidth", sides: "strokeWidth", dash: "dash" },
+  geometry: { gap: "gap" },
 }
 
 function scopeOfField(

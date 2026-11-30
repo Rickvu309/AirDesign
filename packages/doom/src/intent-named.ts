@@ -28,6 +28,7 @@ type Naming = { readonly variables: Variables; readonly named: Record<string, st
 const fieldOfLook = (look: string, frame: boolean): string => {
   const [key = "", inner] = look.split(".")
   if (key === "padding") return `${frame ? "layout" : "text"}.padding${inner === undefined ? "" : `.${inner}`}`
+  if (key === "gap") return frame ? "layout.gap" : "geometry.gap"
   return singleFields[key] ?? look
 }
 

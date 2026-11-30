@@ -75,6 +75,7 @@ export const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = {
     "to",
     "route",
     "lane",
+    "gap",
     ...labelWords,
     "labelAt",
   ],

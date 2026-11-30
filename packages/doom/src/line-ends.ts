@@ -156,16 +156,36 @@ export function lineRoute(
   }
   const start = resolve(line.start)
   const end = resolve(line.end)
-  const points =
+  const points = gapped(
+    line,
     line.route === "elbow"
       ? elbowPoints(start, end, line.channels)
       : line.route === "curve"
         ? curvePoints(start, end)
-        : [start.at, end.at]
+        : [start.at, end.at],
+  )
   const spots = routeSpots(points, line.route === "curve")
   const guided =
     line.labelAt === undefined && routed?.label !== undefined ? spotCrossing(spots, routed.label) : undefined
-  return { from: start.at, to: end.at, points, label: guided ?? spotAlong(spots, line.labelAt ?? 0.5) }
+  return { from: points[0]!, to: points.at(-1)!, points, label: guided ?? spotAlong(spots, line.labelAt ?? 0.5) }
+}
+
+function stepToward(at: Point, toward: Point, by: number): Point {
+  const length = Math.hypot(toward.x - at.x, toward.y - at.y)
+  if (length === 0) return at
+  const step = Math.min(by, length / 2)
+  return { x: at.x + ((toward.x - at.x) / length) * step, y: at.y + ((toward.y - at.y) / length) * step }
+}
+
+function gapped(line: Line, points: readonly Point[]): readonly Point[] {
+  const gap = line.gap ?? 0
+  const last = points.length - 1
+  if (gap === 0 || last < 1) return points
+  return points.map((point, at) => {
+    if (at === 0 && "node" in line.start) return stepToward(point, points[1]!, gap)
+    if (at === last && "node" in line.end) return stepToward(point, points[last - 1]!, gap)
+    return point
+  })
 }
 
 export function routeSpots(points: readonly Point[], curved: boolean): readonly Point[] {

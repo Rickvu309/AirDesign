@@ -96,6 +96,8 @@ describe("the before and after block", () => {
 
   it("pairs each aspect on one line, the arrow joining its two panels inside the gutter", () => {
     const { rows, named, nameOf, stored } = drawn({})
+    const gap = Number(variablesOf(style("consulting")!.theme, formats[0]!.size)["part.arrow.gap"])
+    expect(gap).toBeGreaterThan(0)
     expect(rows.children.map(nameOf)).toEqual(["Dispatch", "First visits", "Van stock", "Jobs a day"])
     for (const row of rows.children) {
       const name = nameOf(row)!
@@ -106,8 +108,9 @@ describe("the before and after block", () => {
       const arrow = named(row, `${name} arrow`)!
       const line = doom.propOf(stored(arrow), "geometry")!
       expect(line.kind).toBe("line")
-      expect(arrow.box.x).toBeGreaterThanOrEqual(before.box.x + before.box.w)
-      expect(arrow.box.x + arrow.box.w).toBeLessThanOrEqual(after.box.x)
+      expect(arrow.box.x).toBeCloseTo(before.box.x + before.box.w + gap, 6)
+      expect(arrow.box.x + arrow.box.w).toBeCloseTo(after.box.x - gap, 6)
+      expect(doom.propOf(stored(arrow), "bound")).toMatchObject({ "geometry.gap": "part.arrow.gap" })
     }
   })
 

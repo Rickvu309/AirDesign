@@ -50,7 +50,8 @@ const descriptions: Readonly<Record<string, string>> = {
   "$defs.change.properties.align":
     "Text alignment. In a frame with a layout: where its children sit across the layout.",
   "$defs.change.properties.layout": "How a frame places its children. none leaves them where they are.",
-  "$defs.change.properties.gap": "Space between the children of a row or column.",
+  "$defs.change.properties.gap":
+    "Space between the children of a row or column. On a line, the space each end keeps from the layer it joins.",
   "$defs.change.properties.padding":
     "Space in pixels between a text box and its words or a frame and its children. A number sets all sides. Use t, r, b, l to set individual sides.",
   "$defs.change.properties.icon": fieldForms["named-icon"],

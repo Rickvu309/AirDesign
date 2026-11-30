@@ -52,7 +52,7 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
     }
   }
   if (geometry?.kind !== "line") return undefined
-  const lined = (["startArrow", "arrow", "from", "to", "route", "lane", "labelAt"] as const).some(
+  const lined = (["startArrow", "arrow", "from", "to", "route", "lane", "labelAt", "gap"] as const).some(
     (field) => intent[field] !== undefined,
   )
   const box = intent.box === undefined ? undefined : { ...boxOf(node, draft.reading.boxes), ...intent.box }
@@ -70,6 +70,7 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
     arrows: [intent.startArrow ?? geometry.arrows[0], askedArrow(intent.arrow, geometry.arrows[1])],
     ...(intent.lane === undefined ? {} : { channels: laneOf(ends.start, ends.end, intent.lane) }),
     ...(intent.labelAt === undefined ? {} : { labelAt: intent.labelAt }),
+    ...(intent.gap === undefined ? {} : { gap: intent.gap }),
   }
 }
 
