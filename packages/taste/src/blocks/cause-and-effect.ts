@@ -65,17 +65,29 @@ export const causeAndEffect = defineBlock({
       [
         {
           name: "Driver turnover rose",
-          evidence: "31% of drivers left in Q3, against 22% a year before",
+          evidence: "HR records: 31% of drivers left in Q3, against 22% a year before",
           role: "contributing",
         },
-        { name: "Two carriers left the north", evidence: "Both contracts ended on 30 June", role: "main" },
         {
-          name: "Orders outgrew the depots",
-          evidence: "14,200 orders a day in August for 11,000 of capacity",
+          name: "Two carriers left the north",
+          evidence: "Contract register: both carrier contracts ended on 30 June",
           role: "main",
         },
-        { name: "Leeds scanners kept failing", evidence: "Nine hours of downtime a week from July", role: "main" },
-        { name: "Storms closed roads", evidence: "Weather warnings on 12 days in September", role: "contributing" },
+        {
+          name: "Orders outgrew the depots",
+          evidence: "Order logs: 14,200 orders a day in August for 11,000 of capacity",
+          role: "main",
+        },
+        {
+          name: "Leeds scanners kept failing",
+          evidence: "Scanner logs: nine hours of downtime a week from July",
+          role: "main",
+        },
+        {
+          name: "Storms closed roads",
+          evidence: "Highways agency: main routes shut on 12 days in September",
+          role: "contributing",
+        },
       ],
       { min: 2, max: rules.listed },
     ),
