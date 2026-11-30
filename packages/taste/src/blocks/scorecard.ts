@@ -5,7 +5,7 @@ import { ratingLevels } from "../parts/rating.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Minimum } from "./definition.js"
 import type { Need } from "./needs.js"
-import { fitTable, gridOf, none, readTable, ruledRows, stacked, underRule } from "./table.js"
+import { gridOf, none, readTable, ruledRows, stacked, underRule } from "./table.js"
 
 const scorecardRules = blockRules({ fewest: 3, criteria: 3, ungrouped: 10 })
 const scales = ["balls", "lights"] as const
@@ -230,15 +230,7 @@ export function scorecardBlock(definition: {
     props: scorecardProps(definition.rows),
     variants: [],
     build: (props, kit) => scorecardFrame(definition.name, definition.root, props, kit),
-    fit: (tree, theme, variables, room) =>
-      fitTable(
-        definition.name,
-        "Cut to the items the decision turns on and keep the rest in a backup slide on the same scale.",
-        tree,
-        theme,
-        variables,
-        room,
-      ),
+    advice: "Cut to the items the decision turns on and keep the rest in a backup slide on the same scale.",
   })
 }
 

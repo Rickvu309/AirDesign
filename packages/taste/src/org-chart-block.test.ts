@@ -176,7 +176,7 @@ describe("org chart", () => {
           ),
         ],
       },
-      /px and a slide's body holds/,
+      /px of height and a slide's body holds/,
     ],
     [
       "a rank wider than the slide",
@@ -188,7 +188,7 @@ describe("org chart", () => {
           ),
         ],
       },
-      /px across.*states the count/,
+      /px of width.*states the count/,
     ],
   ])("refuses %s", (_, props, message) => {
     expect(refused(props)).toThrow(message)

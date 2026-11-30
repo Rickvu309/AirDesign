@@ -101,16 +101,20 @@ describe("flowchart", () => {
     expect(flow.box("Order cancelled").y).toBeLessThan(flow.box("In stock?").y)
   })
 
-  it("grows a long question's diamond until its words fit inside it", () => {
-    const long = "Is the total of this claim within the limit agreed for this trip?"
-    const flow = drawn({
-      steps: claims.steps.map((step) => (step.name === "Within the limit?" ? { ...step, name: long } : step)),
+  it("grows a long question's diamond until its words fit inside it, and refuses one that grows past the body", () => {
+    const asking = (question: string) => ({
+      steps: claims.steps.map((step) => (step.name === "Within the limit?" ? { ...step, name: question } : step)),
       branches: claims.branches.map((branch) =>
-        branch.from === "Within the limit?" ? { ...branch, from: long } : branch,
+        branch.from === "Within the limit?" ? { ...branch, from: question } : branch,
       ),
     })
+    const long = "Is the claim within the limit agreed for this trip?"
+    const flow = drawn(asking(long))
     expect(flow.box(long).h).toBeGreaterThan(drawn(claims).box("Within the limit?").h)
     expect(flow.problems()).toEqual([])
+    expect(() => drawn(asking("Is the total of this claim within the limit agreed for this trip?"))).toThrow(
+      /a slide's body holds 680 px/,
+    )
   })
 
   const refused = (props: object) => () => block("flowchart", props, { theme, size })

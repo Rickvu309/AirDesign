@@ -1,10 +1,7 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-
-import { BlockPropertyError, blockRules, type Entry, filled, keysOf, picture, records, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Entry, filled, picture, records, text, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
-import { laidOut } from "./laid-out.js"
 
 export const contactRules = blockRules({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
 
@@ -98,15 +95,6 @@ function card(
   }
 }
 
-function fitContact(tree: TreeNode, theme: Theme, variables: Variables) {
-  const room = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, room)
-  if (drawn !== undefined && drawn.box.h > room)
-    refuse(
-      `these people need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(room))} px. List fewer people, or give a team address for the rest.`,
-    )
-}
-
 export const contact = defineBlock({
   name: "contact",
   need: "show",
@@ -148,5 +136,5 @@ export const contact = defineBlock({
       children: keysOf(listed.map(({ name }) => name)).map((key, at) => card(kit, listed[at]!, key, at, columns, size)),
     }
   },
-  fit: fitContact,
+  advice: "List fewer people, or give a team address for the rest.",
 })

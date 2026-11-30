@@ -1,17 +1,20 @@
 import {
+  type Doom,
   type End,
+  type LayoutProblem,
   type NodeId,
   type Props,
   type Theme,
   type TreeNode,
+  type Variables,
   boundValue,
   doomFromTree,
   layoutProblems,
   measureWith,
+  propOf,
   resolveSlide,
-  slidesOf,
 } from "@airdesign/doom"
-import { BlockPropertyError, type Schema, type Swap } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Schema, type Swap } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
@@ -23,7 +26,7 @@ import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { causeAndEffect } from "./cause-and-effect.js"
-import type { Room } from "./definition.js"
+import type { Laid, Room } from "./definition.js"
 import { column } from "./column.js"
 import { checklist } from "./checklist.js"
 import { columnWithLine } from "./column-with-line.js"
@@ -356,36 +359,115 @@ function drawing(definition: Definition, raw: unknown, deck: Deck) {
   }
 }
 
-function problemsIn(tree: TreeNode, room: Room, { theme, size }: Deck): number {
+type Measured = Laid & { readonly fault: string | undefined }
+type Choice = { readonly tree: TreeNode; readonly laid?: Measured }
+
+const search = blockRules({ widthStep: 8 })
+const px = (value: number) => `${String(Math.ceil(value))} px`
+
+function layerName(fold: Doom, id: NodeId): string {
+  const name = propOf(fold.nodes.get(id), "name")
+  return name === undefined || name === "" ? "a layer" : `"${name}"`
+}
+
+type ContentProblem = Exclude<LayoutProblem, { readonly code: "low-contrast" | "small-text" }>
+
+const causedByContent = (problem: LayoutProblem): problem is ContentProblem =>
+  problem.code !== "low-contrast" && problem.code !== "small-text"
+
+function problemWords(fold: Doom, problem: ContentProblem): string {
+  const it = layerName(fold, problem.node)
+  switch (problem.code) {
+    case "overflow":
+      return problem.ellipsis === undefined
+        ? `the words in ${it} need ${px(problem.need)} of ${problem.side === "w" ? "width" : "height"} and it holds ${px(problem.room)}`
+        : `the words in ${it} are cut short to fit`
+    case "overlap":
+      return `${it} overlaps ${layerName(fold, problem.with)}`
+    case "line-crosses-text":
+      return `${layerName(fold, problem.with)} crosses ${it}`
+    case "rule-crosses-text":
+      return `${layerName(fold, problem.with)} runs through ${it}`
+    case "off-slide":
+      return `${it} runs past the slide's edge`
+    case "lone-word":
+      return `${it} leaves one word alone on its last line`
+    case "broken-word":
+      return `${it} breaks "${problem.word}" across two lines`
+  }
+}
+
+function limitOf(fills: Definition["fills"], variables: Variables) {
+  const [w, h, name] =
+    fills === "slide"
+      ? ["layout.slide.w", "layout.slide.h", "the slide"]
+      : ["layout.region.body.w", "layout.region.body.h", "a slide's body"]
+  return { w: Number(variables[w]), h: Number(variables[h]), name }
+}
+
+function faultIn({ doom: fold, drawn, variables }: Laid, slides: readonly NodeId[], fills: Definition["fills"]) {
+  const limit = limitOf(fills, variables)
+  if (drawn.box.h > limit.h) return `this needs ${px(drawn.box.h)} of height and ${limit.name} holds ${px(limit.h)}`
+  const first = layoutProblems(fold, slides, estimate, problemRules).find(causedByContent)
+  return first === undefined ? undefined : problemWords(fold, first)
+}
+
+function measured(tree: TreeNode, room: Room, { theme, size }: Deck, fills: Definition["fills"]): Measured {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
-  const { doom } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
-  const slides = slidesOf(doom).map((slide) => slide.id)
-  const [drawn] = resolveSlide(doom, slides[0]!, estimate)
-  const pastTheBody = (drawn?.box.h ?? 0) > Number(variablesOf(theme, size)["layout.region.body.h"]) ? 1 : 0
-  return layoutProblems(doom, slides, estimate, problemRules).length + pastTheBody
+  const { doom: fold, slides } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
+  const [drawn] = resolveSlide(fold, slides[0]!, estimate)
+  const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size) }
+  return { ...laid, fault: faultIn(laid, slides, fills) }
 }
 
-function fitted({ forms, minimumOf }: Definition, draw: (form: string) => TreeNode, room: Room, deck: Deck): TreeNode {
-  if (forms.length === 1) return draw(forms[0]!)
-  const holds = (form: string, tree: TreeNode) => {
-    const { w, h = 0 } = minimumOf(form)
-    const { box } = tree.props as Settable
-    return (room.w ?? box?.w ?? 0) >= w && (room.h ?? box?.h ?? 0) >= h
+function chooser({ forms, fills }: Definition, draw: (form: string) => TreeNode, deck: Deck) {
+  const drawn = new Map<string, TreeNode>()
+  const treeOf = (form: string) => drawn.get(form) ?? drawn.set(form, draw(form)).get(form)!
+  return (room: Room): Choice => {
+    let tried: Choice | undefined
+    for (const form of forms) {
+      const tree = treeOf(form)
+      const { sizing } = tree.props as Settable
+      if ((room.w ?? Infinity) < (sizing?.minW ?? 0) || (room.h ?? Infinity) < (sizing?.minH ?? 0)) continue
+      const laid = measured(tree, room, deck, fills)
+      tried = { tree, laid }
+      if (laid.fault === undefined) return tried
+    }
+    return tried ?? { tree: treeOf(forms.at(-1)!) }
   }
-  let best: { readonly tree: TreeNode; readonly problems: number } | undefined
-  for (const form of forms) {
-    const tree = draw(form)
-    const problems = holds(form, tree) ? problemsIn(tree, room, deck) : Infinity
-    const narrowest = problems === Infinity && best?.problems === Infinity
-    if (best === undefined || problems < best.problems || narrowest) best = { tree, problems }
-    if (problems === 0) break
-  }
-  return best!.tree
 }
 
-function checked(definition: Definition, tree: TreeNode, room: Room, { theme, size }: Deck): TreeNode {
-  definition.fit?.(tree, theme, variablesOf(theme, size), room)
+function widthThatFits(choose: (room: Room) => Choice, room: Room, from: number, widest: number) {
+  const fits = (w: number) => {
+    const { laid } = choose({ ...room, w })
+    return laid !== undefined && laid.fault === undefined
+  }
+  if (from >= widest || !fits(widest)) return undefined
+  let [short, enough] = [from, widest]
+  while (enough - short > search.widthStep) {
+    const middle = Math.round((short + enough) / 2)
+    if (fits(middle)) enough = middle
+    else short = middle
+  }
+  return enough
+}
+
+function fitted(definition: Definition, draw: (form: string) => TreeNode, room: Room, deck: Deck): TreeNode {
+  const choose = chooser(definition, draw, deck)
+  const { tree, laid } = choose(room)
+  if (laid === undefined) return tree
+  definition.fit?.(laid)
+  if (laid.fault !== undefined) {
+    const at = Math.round(room.w ?? (tree.props as Settable).box?.w ?? 0)
+    const wider = widthThatFits(choose, room, at, limitOf(definition.fills, laid.variables).w)
+    const shorter = Object.values(definition.props).some(({ default: value }) => Array.isArray(value))
+      ? "Use shorter text or fewer items"
+      : "Use shorter text"
+    const fix = wider === undefined ? `${shorter}.` : `${shorter}, or a box at least ${String(wider)} px wide.`
+    const own = definition.advice === undefined ? "" : ` ${definition.advice}`
+    throw new BlockPropertyError("box", `${definition.name}: at ${String(at)} px wide ${laid.fault}. ${fix}${own}`)
+  }
   return tree
 }
 
@@ -408,7 +490,7 @@ export function picturesOf(name: unknown, raw: unknown, assets: ReadonlyMap<stri
 
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
   const definition = definitionOf(name)
-  return checked(definition, fitted(definition, drawing(definition, raw, deck), room, deck), room, deck)
+  return fitted(definition, drawing(definition, raw, deck), room, deck)
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
@@ -417,6 +499,6 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   return {
     base: drawing(definition, origin.props, deck)(was),
-    next: checked(definition, fitted(definition, drawing(definition, given, deck), room, deck), room, deck),
+    next: fitted(definition, drawing(definition, given, deck), room, deck),
   }
 }

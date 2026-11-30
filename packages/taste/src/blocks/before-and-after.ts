@@ -1,9 +1,7 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, filled, type Item, items } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
-import { laidOut } from "./laid-out.js"
 
 const rules = blockRules({ aspectShare: 0.36, gutterShare: 0.1, changeShare: 0.34 })
 
@@ -104,16 +102,6 @@ function rowOf(kit: Kit, { name, before, after, change }: Item<"name" | "before"
   }
 }
 
-function fitPairs(tree: TreeNode, theme: Theme, variables: Variables) {
-  const h = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, h)
-  if (drawn !== undefined && drawn.box.h > h)
-    throw new BlockPropertyError(
-      "aspects",
-      `before-and-after: the headings and these aspects need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Keep the aspects the change turns on, or split them across slides under the same headings in the same order.`,
-    )
-}
-
 export const beforeAndAfter = defineBlock({
   name: "before-and-after",
   need: "compare",
@@ -203,5 +191,6 @@ export const beforeAndAfter = defineBlock({
       ],
     }
   },
-  fit: fitPairs,
+  advice:
+    "Keep the aspects the change turns on, or split them across slides under the same headings in the same order.",
 })

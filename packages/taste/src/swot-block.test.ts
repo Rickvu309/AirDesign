@@ -70,11 +70,10 @@ describe("the SWOT", () => {
     expect((tree.props as { origin: { form?: string } }).origin.form).toBe("compact")
     expect(drawn(longer).root.box.h).toBeLessThanOrEqual(body)
     const narrow = refusal(longer, forms[1]!.minimum.w)
-    expect(narrow).toMatchObject({ field: "strengths" })
-    expect(narrow.message).toMatch(/px/)
-    expect(narrow.message).toMatch(/own slide/)
+    expect(narrow).toMatchObject({ field: "box" })
+    expect(narrow.message).toMatch(/a slide's body holds \d+ px\. .*own slide/)
     const six = { strengths: points(6), weaknesses: points(6), opportunities: points(6), threats: points(6) }
-    expect(refusal(six)).toMatchObject({ field: "strengths" })
+    expect(refusal(six)).toMatchObject({ field: "box" })
   })
 
   it("lays the four groups out two by two in S-W-O-T order, helpful on the left and internal on top", () => {

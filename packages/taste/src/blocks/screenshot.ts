@@ -1,18 +1,9 @@
-import {
-  type Resolved,
-  type Theme,
-  type TreeNode,
-  type Variables,
-  doomFromTree,
-  measureWith,
-  propOf,
-  resolveSlide,
-} from "@airdesign/doom"
+import { type Resolved, propOf } from "@airdesign/doom"
 
 import { BlockPropertyError, blockRules, choice, picture, spots, text } from "../block-props.js"
 import { joinLastWords } from "../last-words.js"
 import { devices } from "../parts/device-frame.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock, type Laid } from "./definition.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
@@ -20,30 +11,24 @@ const screenLeast = blockRules({ w: 820, h: 520 })
 const phoneLeast = blockRules({ w: 480, h: 640 })
 const rules = blockRules({ callouts: 2, characters: 24 })
 
-const estimate = measureWith({})
-
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
 const refuse = (note: string): never => {
   throw new BlockPropertyError("callouts", `screenshot: ${note}`)
 }
 
-function fitCallouts(tree: TreeNode, theme: Theme, variables: Variables): void {
-  const props = typeof tree.props === "object" ? tree.props : {}
-  const device = String(props.origin?.props.device ?? "none")
+function fitCallouts({ doom, drawn, variables }: Laid): void {
+  const device = String(propOf(doom.nodes.get(drawn.id as never), "origin")?.props.device ?? "none")
   const where = device === "none" ? "screen" : `${device} screen`
-  const at0 = props.box === undefined ? {} : { box: { ...props.box, x: 0, y: 0 } }
-  const size = { w: Number(variables["layout.slide.w"]), h: Number(variables["layout.slide.h"]) }
-  const grown = doomFromTree({ theme, size, slides: [{ children: [{ ...tree, props: { ...props, ...at0 } }] }] })
   const boxes = new Map<string, Box>()
   const walk = (nodes: readonly Resolved[], x: number, y: number): void => {
     for (const node of nodes) {
       const box = { x: x + node.box.x, y: y + node.box.y, w: node.box.w, h: node.box.h }
-      boxes.set(propOf(grown.doom.nodes.get(node.id as never), "name") ?? node.id, box)
+      boxes.set(propOf(doom.nodes.get(node.id as never), "name") ?? node.id, box)
       walk(node.children, box.x, box.y)
     }
   }
-  walk(resolveSlide(grown.doom, grown.slides[0]!, estimate), 0, 0)
+  walk([drawn], 0, 0)
   const screen = boxes.get("Screen picture")
   const reach = Number(variables["part.callout.reach"])
   if (screen === undefined) return

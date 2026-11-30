@@ -130,7 +130,7 @@ describe("the now next later block", () => {
     } catch (error) {
       crowded = error as Error & { field?: string }
     }
-    expect(crowded?.field).toBe("items")
+    expect(crowded?.field).toBe("box")
     expect(crowded?.message).toContain("a slide's body holds")
   })
 

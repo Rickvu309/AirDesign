@@ -1,20 +1,7 @@
-import {
-  type NodeId,
-  type Theme,
-  type TreeNode,
-  type Variables,
-  doomFromTree,
-  layoutProblems,
-  measureWith,
-  propOf,
-  resolveSlide,
-} from "@airdesign/doom"
-
 import { BlockPropertyError, type Item, blockRules, items, names } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
-import { problemRules } from "../problem-rules.js"
-import { defineBlock, type Room } from "./definition.js"
+import { defineBlock } from "./definition.js"
 
 const rules = blockRules({ layers: 3, across: 3, elements: 9, links: 12, path: 6, words: 2 })
 
@@ -74,32 +61,6 @@ function checkPath(path: readonly string[], links: readonly Link[]): void {
   const missing = steps.find((step) => !linked.has(step))
   if (missing !== undefined)
     refuse("path", `the path takes ${missing}, which no link joins: add the link, or fix the path`)
-}
-
-const estimate = measureWith({})
-
-function fitSystem(tree: TreeNode, theme: Theme, variables: Variables, room: Room): void {
-  const props = typeof tree.props === "object" ? tree.props : {}
-  const h = Number(variables["layout.region.body.h"])
-  const box = props.box === undefined ? undefined : { ...props.box, x: 0, y: 0, w: room.w ?? props.box.w }
-  const placed: TreeNode = { ...tree, props: { ...props, ...(box === undefined ? {} : { box }) } }
-  const grown = doomFromTree({ theme, size: { w: box?.w ?? 0, h }, slides: [{ children: [placed] }] })
-  const [drawn] = resolveSlide(grown.doom, grown.slides[0]!, estimate)
-  const nameOf = (id: NodeId | undefined) => (id === undefined ? undefined : propOf(grown.doom.nodes.get(id), "name"))
-  const isLink = (id: NodeId | undefined) => propOf(grown.doom.nodes.get(id as NodeId), "geometry")?.kind === "line"
-  const clash = layoutProblems(grown.doom, grown.slides, estimate, problemRules).find(
-    (problem) => isLink(problem.node) || ("with" in problem && isLink(problem.with)),
-  )
-  if (clash !== undefined)
-    refuse(
-      "links",
-      `the labels of ${[clash.node, "with" in clash ? clash.with : undefined].map(nameOf).filter(Boolean).join(" and ")} collide: let fewer links leave or reach one part, or split the system over two slides`,
-    )
-  if (drawn !== undefined && drawn.box.h > h)
-    refuse(
-      "elements",
-      `the system needs ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px: shorten the jobs, or split the system over two slides`,
-    )
 }
 
 function keyOf(kit: Kit, path: boolean): Child {
@@ -162,7 +123,7 @@ export const architecture = defineBlock({
     path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: rules.path }),
   },
   variants: [],
-  fit: fitSystem,
+  advice: "Let fewer links leave or reach one part, or split the system over two slides.",
   build: ({ elements, links, path }, kit) => {
     const layers = layersOf(elements)
     const rankOf = new Map(elements.map(({ name, layer }) => [name, layers.indexOf(layer.trim())]))

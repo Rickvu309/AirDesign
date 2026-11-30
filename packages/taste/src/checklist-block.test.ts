@@ -81,7 +81,7 @@ describe("the checklist", () => {
     }))
     expect(drawn({ items }).problems).toEqual([])
     const narrow = refusal({ items }, least)
-    expect(narrow).toMatchObject({ field: "items" })
+    expect(narrow).toMatchObject({ field: "box" })
     expect(narrow.message).toMatch(/a stage to a slide/)
   })
 
@@ -150,7 +150,7 @@ describe("the checklist", () => {
     })
     expect(split.message).toMatch(/one group after another/)
     const tall = refusal({ items: [...many(7), ...many(7, "Opening week"), ...many(6, "First month")] })
-    expect(tall).toMatchObject({ field: "items" })
+    expect(tall).toMatchObject({ field: "box" })
     expect(tall.message).toMatch(/a stage to a slide/)
   })
 })

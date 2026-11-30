@@ -149,7 +149,7 @@ describe("the contact block", () => {
     })
     expect(refusal({ people: Array.from({ length: 13 }, () => first) })).toMatchObject({ field: "people" })
     expect(refusal({ people: [...team, ...team.slice(0, 5)] }, standard)).toMatchObject({
-      field: "people",
+      field: "box",
       message: expect.stringContaining("team address"),
     })
   })

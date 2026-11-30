@@ -209,7 +209,7 @@ describe("the scorecard", () => {
         ]),
       ],
     })
-    expect(tall).toMatchObject({ field: "rows" })
-    expect(tall.message).toMatch(/backup slide/)
+    expect(tall).toMatchObject({ field: "box" })
+    expect(tall.message).toMatch(/a slide's body holds \d+ px\. .*backup slide/)
   })
 })

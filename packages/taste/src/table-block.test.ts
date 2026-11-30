@@ -118,9 +118,9 @@ describe("the table blocks", () => {
   it("refuses twenty rows that do not fit a slide's body, and props that name nothing", () => {
     const rows = [["Region", "Sales"], ...Array.from({ length: 20 }, (_, at) => [`Region ${String(at + 1)}`, "4.2"])]
     const tall = refusal("table", { rows })
-    expect(tall).toMatchObject({ field: "rows" })
+    expect(tall).toMatchObject({ field: "box" })
     expect(tall.message).toMatch(
-      /^table: the header and 20 rows need \d+ px and a slide's body holds 680 px\. Keep the rows/,
+      /^table: at \d+ px wide this needs \d+ px of height and a slide's body holds 680 px\. .*Keep the rows/,
     )
     expect(refusal("table", { widths: [1, 2] })).toMatchObject({ field: "widths" })
     expect(refusal("table", { focus: "Nowhere" })).toMatchObject({ field: "focus" })

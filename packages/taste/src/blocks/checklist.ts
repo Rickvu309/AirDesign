@@ -1,10 +1,8 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { answers } from "../parts/tick-box.js"
-import { defineBlock, type Room } from "./definition.js"
-import { laidOut } from "./laid-out.js"
+import { defineBlock } from "./definition.js"
 
 type Check = Item<"group" | "check" | "state">
 
@@ -131,13 +129,5 @@ export const checklist = defineBlock({
       children: groups,
     }
   },
-  fit: (tree: TreeNode, theme: Theme, variables: Variables, room: Room) => {
-    const h = Number(variables["layout.region.body.h"])
-    const drawn = laidOut(tree, theme, h, room)
-    if (drawn !== undefined && drawn.box.h > h)
-      throw new BlockPropertyError(
-        "items",
-        `checklist: these items need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Keep the checks this slide is about and put the rest on a slide of their own, a stage to a slide.`,
-      )
-  },
+  advice: "Keep the checks this slide is about and put the rest on a slide of their own, a stage to a slide.",
 })

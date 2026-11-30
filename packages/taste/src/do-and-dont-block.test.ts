@@ -74,7 +74,7 @@ describe("do and don't", () => {
     const five = Array.from({ length: 5 }, (_, at) => pair(`${long} ${String(at)}`, `${long} ${String(at)}`))
     expect(drawn({ pairs: five }).rows).toHaveLength(6)
     const crowded = refusal({ pairs: five }, least)
-    expect(crowded.field).toBe("rows")
+    expect(crowded.field).toBe("box")
     expect(crowded.message).toContain("a slide's body holds")
   })
 })

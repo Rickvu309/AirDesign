@@ -75,6 +75,36 @@ describe("a block's size", () => {
         )
       })
 
+  it("refuses content that runs past the slide's body in the box it is placed in, on insert and on update, naming the room and the fix", async () => {
+    const by = agent(formats[0]!.size)
+    const { deck, slides } = await by.made()
+    const { minimum } = blocks().find(({ name }) => name === "statement")!
+    const long = "We need $14M to open 40 stores in Benelux by the end of Q3 2027, ".repeat(2)
+    const box = { x: 120, y: 120, w: minimum.w }
+    const refusal = {
+      field: "box",
+      note: expect.stringMatching(
+        new RegExp(
+          `statement: at ${String(minimum.w)} px wide this needs \\d+ px of height and a slide's body holds 680 px\\. Use shorter text, or a box at least \\d+ px wide\\.`,
+        ),
+      ),
+    }
+    const inserted = await by.execute(
+      `insert({ kind: "block", block: "statement", parent: "${slides[0]}", box: ${JSON.stringify(box)}, statement: ${JSON.stringify(long)} })`,
+      deck,
+    )
+    expect(inserted.fields).toMatchObject({ verb: "insert", ...refusal })
+    const placed = await by.execute(
+      `insert({ kind: "block", block: "statement", parent: "${slides[0]}", box: ${JSON.stringify(box)} })`,
+      deck,
+    )
+    const updated = await by.execute(
+      `update({ target: "${placed.fields.result}", props: { statement: ${JSON.stringify(long)} } })`,
+      deck,
+    )
+    expect(updated.fields).toMatchObject({ verb: "update", ...refusal })
+  })
+
   it("refuses to place or resize a block below the minimum of its layout, naming it and the narrower layout", async () => {
     const by = agent(formats[0]!.size)
     const { deck, slides } = await by.made()

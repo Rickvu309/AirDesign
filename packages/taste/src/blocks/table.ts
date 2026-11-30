@@ -1,10 +1,8 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import type { states } from "../parts/status-mark.js"
-import { defineBlock, type Minimum, type Room } from "./definition.js"
-import { laidOut } from "./laid-out.js"
+import { defineBlock, type Minimum } from "./definition.js"
 import type { Need } from "./needs.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 
@@ -324,23 +322,6 @@ export function pairedFrame(
   }
 }
 
-export function fitTable(
-  block: string,
-  advice: string,
-  tree: TreeNode,
-  theme: Theme,
-  variables: Variables,
-  room: Room,
-) {
-  const h = Number(variables["layout.region.body.h"])
-  const table = laidOut(tree, theme, h, room)
-  if (table !== undefined && table.box.h > h)
-    throw new BlockPropertyError(
-      "rows",
-      `${block}: the header and ${String(table.children.length - 1)} rows need ${String(Math.ceil(table.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. ${advice}`,
-    )
-}
-
 export function tableBlock(definition: {
   readonly name: string
   readonly root: string
@@ -360,15 +341,7 @@ export function tableBlock(definition: {
     props: tableProps(definition.rows),
     variants: [],
     build: (props, kit) => tableFrame(definition.name, definition.root, props, kit),
-    fit: (tree, theme, variables, room) =>
-      fitTable(
-        definition.name,
-        "Keep the rows the title needs and total the rest in one row, or split the rows across slides.",
-        tree,
-        theme,
-        variables,
-        room,
-      ),
+    advice: "Keep the rows the title needs and total the rest in one row, or split the rows across slides.",
   })
 }
 
@@ -396,15 +369,8 @@ export function optionsBlock(definition: {
     ),
     variants: [],
     build: (props, kit) => optionsFrame(definition.name, definition.root, props, kit),
-    fit: (tree, theme, variables, room) =>
-      fitTable(
-        definition.name,
-        "Keep the criteria that decide on this slide, and move the rest to a second table with the options in the same order.",
-        tree,
-        theme,
-        variables,
-        room,
-      ),
+    advice:
+      "Keep the criteria that decide on this slide, and move the rest to a second table with the options in the same order.",
   })
 }
 
