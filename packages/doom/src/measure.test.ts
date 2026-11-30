@@ -111,6 +111,13 @@ describe("measureWith", () => {
     expect((nested?.x ?? 0) > (first?.x ?? 0)).toBe(true)
   })
 
+  it("marks a bullet apart from the bullet it sits under, at every level", () => {
+    const levels = [0, 1, 2, 3, 8]
+    const text = words(levels.map(String).join("\n"), { paras: levels.map((level) => ({ list: "bullet", level })) })
+    const marks = measure(text, plain, 400).lines.map((line) => line.label?.run.text)
+    expect(marks).toEqual(["•", "–", "•", "–", "•"])
+  })
+
   it("counts a numbered list on from the number its first item starts at", () => {
     const labels = (paras: Text["paras"]) =>
       measure(words("a\nb\nc", { paras }), plain, 400).lines.map((line) => line.label?.run.text)
@@ -119,7 +126,7 @@ describe("measureWith", () => {
       "3.",
       undefined,
     ])
-    expect(labels([{ list: "number" }, { list: "bullet", level: 1 }, { list: "number" }])).toEqual(["1.", "•", "2."])
+    expect(labels([{ list: "number" }, { list: "bullet", level: 1 }, { list: "number" }])).toEqual(["1.", "–", "2."])
     expect(labels([{ list: "number", startAt: 5 }, { list: "bullet" }, { list: "number", startAt: 5 }])).toEqual([
       "5.",
       "•",
