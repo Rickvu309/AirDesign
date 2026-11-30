@@ -6,12 +6,19 @@ export const listItem = definePart({
   name: "list-item",
   group: "text",
   tier: "simple",
-  props: { name: text("Points"), text: text(""), emphasis, size: choice(["regular", "small"], "regular") },
+  props: {
+    name: text("Points"),
+    text: text(""),
+    emphasis,
+    size: choice(["regular", "small"], "regular"),
+    marker: choice(["bullet", "number"], "bullet"),
+  },
   variants: emphases,
   settings: {
     styles: { regular: "body", small: "body2" },
     color: { var: "text2" },
-    para: { list: "bullet", spaceAfter: "{part.list-item.spaceAfter}" },
+    spaceAfter: "{part.list-item.spaceAfter}",
   },
-  build: ({ size, ...words }, { styles, color, para }) => textLayer(words, { style: styles[size], color, para }),
+  build: ({ size, marker, ...words }, { styles, color, spaceAfter }) =>
+    textLayer(words, { style: styles[size], color, para: { list: marker, spaceAfter } }),
 })

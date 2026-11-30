@@ -1,0 +1,528 @@
+{
+  "block": "list",
+  "definition": "sha256:8d93ffe0e2c1b6d6eb4261607c333cf596cd7bdca193f502a963cc3c1dccde46",
+  "checklist": "sha256:71f8ef5d2a8c89b32043875b1bc4018e04ddc73b17cbce21f756d597ec0247f3",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five dot-marked items appear below the heading."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All five bullets share the same indent and marker."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Delivery dates is the shortest at 6 words and the longest entries are 10 words."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "The first words are Delivery, Returns, App, Loyalty and Live."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each bullet reports a separate customer friction, with no chain of reasons across items."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "An interview-findings heading is visible above the bullets and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading says customers named five frictions and the list shows five, without any chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The list heading has seven words and there is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The heading states what customers found before giving the interview count, and there is no ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The interview count is part of the heading and the slide has neither a statistical chart nor its subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows five bullets, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading describes interview results and there is no IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark charcoal heading stands out on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five items are declarative clauses with a named subject followed by a verb."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The issues have no visible rank or step dependency that would call for numbering."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each independent observation begins with a round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading above the items identifies them as five frictions named in interviews."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet contains one sentence's worth of text without an additional sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The entries end with checkout, store, shelf, checkout and order, all unpunctuated."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same small solid dot repeats for all five items."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue item text and dark bullets are clearly legible on white."
+      }
+    },
+    "consulting": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "The list has five visible entries from delivery dates through live chat."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One left marker column serves all entries with no nested items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Every item fits on one line and the length range is 6 to 10 words."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Delivery, Returns, App, Loyalty and Live each start a different item."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "The items catalog independent complaints about dates, returns, prices, points and chat."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent serif line is a list heading and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies five customer frictions that the bullets enumerate, with no chart exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible seven-word line introduces a list, with no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The serif heading opens with customers naming five frictions and there is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The heading goes straight into the first bullet with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image contains a title and bullets, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading reports interview findings and no IBCS exhibit is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy serif heading is strongly differentiated from white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet names a subject such as returns by post or app prices and follows it with a present-tense observation."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The five complaints have no stated ranking or required sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Five matching solid bullets mark the unranked observations."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The serif heading tells the reader that the bullets are the five frictions identified in 42 interviews."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each line holds a single statement, ending before the next bullet."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet stops at its last content word without a comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The dark round marker is identical throughout the list."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Medium-dark gray items and navy bullets remain clearly visible on the white background."
+      }
+    },
+    "editorial": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "There are five bullets under the serif heading."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Every bullet sits at the same indentation, with no subordinate tier."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "The delivery item has 6 words and the returns and live chat items have 10 each."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "The lines open with five distinct words: Delivery, Returns, App, Loyalty and Live."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Every bullet stands on its own as a reported friction, such as app prices differing from shelf prices."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large line identifies the content of the list and no statistical chart is shown."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The five frictions identified by the headline appear directly below as text bullets, with no chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is an seven-word list heading and no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The visible heading gives the customer finding before the interview count, and there is no chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The 42-interview context is in the heading and there is no separate statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The warm slide has a list and no C4 boxes or connections."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no IBCS exhibit accompanying the interview observations."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The almost-black serif heading is clear against the cream background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All entries use a noun-phrase subject and a present-tense predicate."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Price mismatch, loyalty visibility and the other issues are separate observations without stated ranks."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A solid circular bullet introduces every independent point."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading names the source and count of the frictions before the first bullet."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is one sentence with no second statement attached."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No entry ends in punctuation or a joining word."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The five dots match in shape and color."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray item text and dark bullet marks stand out on the pale warm background."
+      }
+    },
+    "midnight": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five light bullet markers identify five entries."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All five light dots align vertically with a uniform text indent."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "The shortest and longest lines contain 6 and 10 words respectively."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "The starting words are Delivery, Returns, App, Loyalty and Live, each used once."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each entry names a distinct friction and no multi-step reasoning links the bullets."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bright heading is followed by five prose bullets and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading reports five named frictions and the list shows them without a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The seven-word heading belongs to a list with no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The heading puts the finding ahead of the interview count and no ONS-style title is present."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The heading is followed directly by the list without a statistical chart or subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The content below the title is a flat list with no C4 components."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The only heading concerns customer interviews and there is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-white heading is clear against the dark navy field."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item starts with a noun phrase and states what happens or is true of it."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The slide shows neither a rank nor a sequence for the five reported issues."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round white bullets mark each issue without numbering."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bright heading introduces the darker list as findings from 42 interviews."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every entry is a single declarative sentence, including the last about live chat."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The bullets end on their last content words with no trailing commas, semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The white circular markers are uniform from top to bottom."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The lighter blue-gray text and bright bullets are legible against the deep navy background."
+      }
+    },
+    "neutral": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five items sit beneath the heading, ending with live chat."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Each item starts at the same left indent and none has a sub-bullet."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "The shortest bullet has 6 words and even the longest has only 10."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Delivery, Returns, App, Loyalty and Live give the bullets distinct starts."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "The list names independent issues, including late chat and hard-to-find loyalty points, without building a causal argument."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is an identifiable heading for the interview list and no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading gives the five-friction finding and the bullets name all five, without a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The seven-word headline is above a text list and no ONS-style chart appears."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The list heading gives the customer finding first and there is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The five lines below the heading are bullets, with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The content consists of text and dots, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Customer interview observations are the subject and there is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold heading stands out against the white canvas."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The five observations use the same subject-then-verb sentence structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The findings are independent and the title gives a count without ranking them."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Solid dots introduce all five unranked entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The top line says the five bullets came from what customers named in interviews."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet expresses one complete observation without a second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The lines end on words such as checkout and order with no trailing punctuation or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same black dot is used for each entry."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray body text and near-black dots are clear on white."
+      }
+    },
+    "technical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "There are five distinct bullets under the interview heading."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "The bullets form one evenly indented level."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "All entries are single lines of 6 to 10 words, with the longest shorter than twice the shortest."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Delivery, Returns, App, Loyalty and Live begin the five rows."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Each item describes a stand-alone friction, such as longer postal returns or inconsistent app pricing."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large dark heading identifies the list and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading states the five-friction result seen in the bullets and there is no chart exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The seven-word heading introduces bullets and no ONS-style chart headline is shown."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The heading presents the customer result before the sample count and there is no ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The sample count is in the list heading and no chart subtitle appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram elements appear alongside the five bullet lines."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide reports customer interviews and contains no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy heading stands out on the very pale blue canvas."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item uses a noun-phrase subject followed by a present-tense verb and its complement."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "There are no stated priorities or instructions that depend on a sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each of the five items uses a small circular bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The dark heading frames the following lines as the frictions customers named in interviews."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each row is a single statement, from vague delivery dates through delayed chat answers."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All bullets end on unpunctuated content words without a trailing conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "One dark dot shape is used consistently down the list."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue body text and dark dots read clearly against the very pale blue canvas."
+      }
+    }
+  }
+}

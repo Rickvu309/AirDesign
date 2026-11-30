@@ -32,6 +32,7 @@ import { issueTree } from "./issue-tree.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { line } from "./line.js"
+import { list } from "./list.js"
 import { type Need, needs } from "./needs.js"
 import { optionsTable } from "./options-table.js"
 import { pie } from "./pie.js"
@@ -43,6 +44,7 @@ import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
 import { table } from "./table.js"
+import { takeaways } from "./takeaways.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 import { waterfall } from "./waterfall.js"
@@ -64,6 +66,7 @@ const definitions = [
   keyboardShortcuts,
   kpi,
   line,
+  list,
   optionsTable,
   pie,
   planTable,
@@ -74,6 +77,7 @@ const definitions = [
   stackedColumn,
   statement,
   table,
+  takeaways,
   timeline,
   twoByTwo,
   waterfall,

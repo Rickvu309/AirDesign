@@ -11,6 +11,7 @@ export const header = definePart({
     text: text(""),
     emphasis,
     size: choice(["smaller", "small", "regular", "large"], "regular"),
+    lastWords: choice(["apart", "together"], "apart"),
   },
   variants: emphases,
   settings: {
@@ -21,5 +22,6 @@ export const header = definePart({
       large: { style: "display" },
     },
   },
-  build: ({ size, ...words }, { sizes }) => textLayer(words, sizes[size]),
+  build: ({ size, lastWords, ...words }, { sizes }) =>
+    textLayer(words, { ...sizes[size], lastWordsTogether: lastWords === "together" }),
 })

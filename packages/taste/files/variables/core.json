@@ -235,6 +235,8 @@
   "part.picture-mask.weight": "{stroke.heavy}",
   "part.picture-with-caption.gap": "{space.200}",
   "part.picture-with-caption.room": "{space.600}",
+  "part.takeaway.gap": "{space.100}",
+  "part.takeaway.beside": "{gap.group}",
   "part.titled-box.radius": "{radius.card}",
   "part.titled-box.weight": "{stroke.thin}",
   "part.titled-box.outline": "{color.rule}",
