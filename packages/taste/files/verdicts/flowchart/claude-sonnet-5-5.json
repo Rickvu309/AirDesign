@@ -1,0 +1,432 @@
+{
+  "block": "flowchart",
+  "definition": "sha256:51d957ede585889b0b49f6a8aa2a5e8e168296b6633fb32728ab9baf8bbc9a0d",
+  "checklist": "sha256:be05cacb71e11b72a48f26719d76f91e4702ba59c441cd60959ce97f5af61287",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The diamond 'Receipts in order?' has two exits, Yes going right to 'Pay the claim' and No going down to 'Ask the employee to fix them'."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The diamond reads 'Receipts in order?', a yes/no question, and the two exits are Yes and No."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "Both exits carry a label, 'Yes' on the right link and 'No' on the downward link, so the yes/no question is fully covered."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "A thin-outlined oval 'Claim filed' starts the flow at far left and a thick-outlined oval 'Claim paid' ends it at far right; the No loop returns into 'Check the receipts' and so reaches the end via Yes."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The main path runs left to right; the fix step hangs below and its link goes back up into 'Check the receipts' as a return link, not as a second reading direction."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "All three steps (Check the receipts, Pay the claim, Ask the employee to fix them) are pale rectangles, the only decision is a diamond, and the start and end are ovals told apart by outline weight."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "Every link is the same slate line with the same filled arrow head; no second colour or style exists, so no key is needed."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "Links run in the gaps between nodes; the return link goes left along y~507 under 'Check the receipts' and up into its bottom edge, and the Yes and No labels sit in gaps of their own links without touching other labels."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "Claim filed, Check the receipts, the diamond, Pay the claim and Claim paid all centre on one horizontal line at y~343, with the fix step branching below."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, so it cannot break this; every node still shows a visible bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply; shape meaning (oval, rectangle, diamond) is also self-evident from the labels."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram; its one decision diamond does have a single thin outline."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply; all steps share the same pale grey-teal fill anyway."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate bold text on very pale grey-teal fills and on white for the Yes and No labels is far above 4.5:1."
+      }
+    },
+    "consulting": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The grey diamond 'Receipts in order?' sends one link right (Yes) and one down (No), so it truly splits."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The decision text is the question 'Receipts in order?' with the answers Yes and No on its exits."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "The right exit is labelled 'Yes' and the downward exit is labelled 'No'; both answers are present."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "The thin oval 'Claim filed' is the single start and the heavy-outlined oval 'Claim paid' is the end; the fix step loops back to the check rather than dangling."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "Reading runs left to right across one row; the only backward link is the return line from 'Ask the employee to fix them' up to 'Check the receipts'."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "Steps are all light-grey rectangles, the one decision is a diamond, and the two terminators are ovals; no shape is reused for another meaning."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "All links are the same mid-grey line with identical arrow heads, so there is nothing that needs a key."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "No link crosses a node; the return path runs below 'Check the receipts' and enters its bottom edge, and the labels Yes and No sit in line gaps without overlapping anything."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "The five main-path nodes share the same centre line at y~343; only 'Ask the employee to fix them' sits off it, below."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram; every node nonetheless carries a clear dark navy bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram; the decision diamond has a single thin grey outline in any case."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply; all rectangles and ovals use the same light grey fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light grey (about #f0f0f0) fills and on white is well above 4.5:1, including the Yes and No labels."
+      }
+    },
+    "editorial": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The beige diamond 'Receipts in order?' has two outgoing links, Yes to the right and No downward."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The diamond carries the question 'Receipts in order?' and its alternatives are Yes and No."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "Both exits are labelled, 'Yes' toward 'Pay the claim' and 'No' toward 'Ask the employee to fix them', covering the whole yes/no set."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "'Claim filed' is the one start oval on the left and 'Claim paid' is the heavier end oval on the right; the No branch returns into the check, so no path stops at a bare arrow head."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The flow reads left to right on one row, and the rework step goes back through a drawn return link into 'Check the receipts'."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "Every step is a beige rectangle, the single decision is a diamond, and start and end are ovals; no shape is used for two meanings."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "All links are one warm taupe line style with the same arrow head, so no key is needed."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "Links run between nodes and the return line passes under 'Check the receipts' without crossing any box; Yes and No labels sit in their own link gaps."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "Claim filed, Check the receipts, the diamond, Pay the claim and Claim paid all sit on the same y~343 line; the fix step branches below."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, so it cannot fail; each node has a visible near-black bold name anyway."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram; the decision diamond has one thin taupe outline regardless."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply; steps all share the same beige fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige (about #efe8dd) fills and on the cream page is well above 4.5:1, Yes and No labels included."
+      }
+    },
+    "midnight": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The outlined diamond 'Receipts in order?' has a Yes link going right and a No link going down."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The text 'Receipts in order?' is a yes/no question and its exits are Yes and No."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "Both the right exit ('Yes') and the downward exit ('No') carry white labels, so every answer is named."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "'Claim filed' oval opens the flow at left and the brighter-outlined 'Claim paid' oval closes it at right; the No branch loops back to the check."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "Main flow goes left to right; the fix step drops below and returns by a drawn link up into 'Check the receipts'."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "Steps are all dark-navy rectangles, the decision is the only diamond, and start and end are ovals; nothing shares a shape for another meaning."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "All links are the same pale blue-grey line with identical arrow heads, so no key is required."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "No link runs through a node; the return link goes along y~507 beneath 'Check the receipts' and up into its base, and the Yes and No labels do not overlap anything."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "All five main-path nodes are centred on y~343; the 'Ask the employee to fix them' step sits below as a branch."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram; every node nonetheless shows a visible white bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram; the one decision diamond has a single thin pale outline anyway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply; all steps use the same dark-navy fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy (about #1b2538 on a #0f1626 page) is far above 4.5:1, and Yes and No labels are white on the page background."
+      }
+    },
+    "neutral": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The grey diamond 'Receipts in order?' has two outgoing links, right for Yes and down for No."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The diamond is worded as the question 'Receipts in order?' and has the two answers Yes and No."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "'Yes' labels the right exit and 'No' labels the downward exit, so the exits cover both answers."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "One start oval 'Claim filed' at left and one heavy-outlined end oval 'Claim paid' at right; the rework loop re-enters the check, so no path ends at a loose arrow."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "Reading runs left to right along one row; the only backward movement is the drawn return link from the fix step to 'Check the receipts'."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "All steps are light grey rectangles, the one decision is a diamond, and start and end are ovals; each shape keeps a single meaning."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "Every link is the same dark grey line with the same arrow head, so no key is needed."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "Links stay in the gaps between nodes; the return line runs below 'Check the receipts' and enters its bottom, and the Yes and No labels do not collide with any line or label."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "The five main-path nodes are all centred on y~343 and the fix step branches off below."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram; each node still carries a visible near-black bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram; the decision diamond has a single thin grey outline regardless."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply; all steps share one pale grey fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale grey (about #f2f3f7) fills and on white is well above 4.5:1, Yes and No labels too."
+      }
+    },
+    "technical": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The pale blue diamond 'Receipts in order?' has two outgoing links, Yes to the right and No downward."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The diamond text, wrapped over two lines as 'Receipts in / order?', is a yes/no question with Yes and No exits."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "'Yes' sits on the right exit and 'No' on the downward exit, so both answers are labelled."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "The 'Claim filed' oval is the single start and the heavy-outlined 'Claim paid' oval is the end; the No branch returns to the check instead of stopping."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "The main row reads left to right, and the rework step returns through a drawn link up into 'Check the receipts'."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "Steps are all pale blue rectangles, the lone decision is a diamond, and start and end are ovals; no shape is reused for another role."
+      },
+      "flowchart-link-key": {
+        "answer": "yes",
+        "evidence": "All links share one navy line style and one arrow head, so no key is needed."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "No link crosses a node; the return link runs beneath 'Check the receipts' and up into its base, and Yes and No sit in gaps of their own links without overlap."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "Claim filed, Check the receipts, the diamond, Pay the claim and Claim paid are all centred on y~343, with the fix step below."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram; every node has a visible navy bold name regardless."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram; the decision diamond has a single thin navy outline in any case."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply; all steps share the same pale blue fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold text on pale blue (about #eef1f7) fills and on the near-white page is well above 4.5:1, Yes and No labels included."
+      }
+    }
+  }
+}
