@@ -1,0 +1,552 @@
+{
+  "block": "pyramid",
+  "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+  "checklist": "sha256:ed488327fa2728cab94ae8d17ecbaf16af7096cee9845253470768ad830a1a0c",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "The four tiers run from Everyday to Private through ascending invested-asset bands, one consistent measure."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "An up arrow beside the tiers is labelled 'Assets per client rise to the top'."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The tier widths step evenly as a plain pyramid silhouette while the invested bands and client counts are written as right-side labels."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "Four tiers are drawn: Everyday, Affluent, Premier and Private."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "All four blue tiers have nearly the same vertical depth; the narrow top tier is not squeezed."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "All four tier names are the same size and centred inside their tiers, with 'Private clients' fully visible."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "Every name is an adjective plus 'clients': Everyday, Affluent, Premier and Private clients."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "There is no bar, column or area chart in this image, only a pyramid."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "Only one pyramid is shown, so there are no comparable panels with axes to match."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "No numeric ticks or tick labels are drawn anywhere on the block."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "No time axis appears in this pyramid."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "There are no tick labels, and all visible text including the arrow caption is horizontal."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "This is a client-segment pyramid, not a Nature-style research figure with unit-labelled axes."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "White tier names on the solid blue and the dark grey labels on white are both clearly readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each right-side text line names its tier's invested band and client count at that tier's height."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use plain words like 'clients' and 'invested' with no separate exhibit text renaming the tiers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All tier names are short, such as 'Private clients', so none needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist; the tier labels are placed consistently to the right of each tier."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart; the labels are in a clean sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard currency notation such as $25k and $1M appears, with no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark grey labels on the white background and white text on blue are both legible."
+      }
+    },
+    "consulting": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "Tiers ascend from under $25k invested at the base to $1M or more at the top, the same measure throughout."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "The arrow at the left reads 'Assets per client rise to the top'."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Widths form a regular pyramid outline and the invested bands and client counts are spelled out as right-side labels."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "There are four tiers, between three and seven."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "Each bright blue tier has roughly the same height, including the narrow top tier."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "All four tier names are set at one size inside their tiers and the top name is not clipped."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "The names share the pattern adjective plus 'clients'."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "The block contains no bar, column or area chart that would need a zero baseline."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "There is a single pyramid and no side-by-side panels to compare."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "No labelled tick increments appear on any scale."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "Nothing in the image is a time axis."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal and there are no tick labels to tilt."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "This is a client pyramid rather than a Nature-style research figure."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "White names on the saturated blue tiers and dark grey labels on white are easily read."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each right-side label lines up with and describes the tier beside it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms 'clients' and 'invested' are used consistently with the tier names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label line is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category names are brief and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present in this block."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The block is not a UK government chart and its labels use a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only shorthand is conventional k and M currency notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey labels against white and white text against blue both read clearly."
+      }
+    },
+    "editorial": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "Every tier is a client band ordered by invested assets, rising from Everyday to Private."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "The vertical arrow is captioned 'Assets per client rise to the top'."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The brown tiers narrow regularly as pyramid shape while the invested bands and counts are given as side labels."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "Four tiers are visible."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "The four brown tiers each occupy about the same vertical band."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "All four white names are one size and fit inside their tiers, including the top one."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "Each tier name is an adjective followed by 'clients'."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "No bar, column or area chart is drawn."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "Only one pyramid is present, with no comparable panels."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "There are no numeric ticks or tick labels on the figure."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "No time axis is shown."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including the arrow caption, sits horizontally and there are no tick labels."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "This is not a Nature-style research figure with measurement-unit axes."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "White tier text on the brown fill and dark text on the cream background are comfortably legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each side label names the invested band and client count of its corresponding tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use the same plain client and investment language as the tiers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Label text runs horizontally throughout."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short and fully written out."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars to which a right-edge rule could apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation is invented; only familiar k and M amounts appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey labels on cream and white tier names on brown meet AA contrast."
+      }
+    },
+    "midnight": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "The tiers order clients by invested assets, from under $25k at the base to $1M or more at the top."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "The left arrow says 'Assets per client rise to the top'."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Widths simply form the dark-mode pyramid silhouette while all amounts and counts are written as side labels."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "Four tiers are drawn."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "Every light-blue tier has the same depth, and the top tier is not compressed."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "The four names share one size and fit inside their tiers without clipping."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "All names follow the same adjective-plus-clients form."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "There is no bar, column or area chart in the image."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "A single pyramid means no comparable panels with different bounds."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "No tick marks or labelled increments are shown."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "The figure has no time axis."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "There are no tick labels and all text is set horizontally."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "This is a client-segment pyramid, not a research figure with unit-labelled axes."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names on the light-blue tiers and light labels on the navy background are readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each side label identifies the invested band and client count of the tier beside it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain client and invested wording is used with no separate exhibit terminology."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The tier names are short and unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels use a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard k and M money notation is used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey labels on navy and dark text on light blue both have strong contrast."
+      }
+    },
+    "neutral": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "Moving up the neutral-blue tiers always means a higher invested-asset band."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "An arrow beside the tiers is labelled 'Assets per client rise to the top'."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "The tier widths make a simple pyramid shape and the quantities appear as right-side labels."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "There are four tiers, which is within the allowed range."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "All four tiers have about equal vertical depth, including the narrow top."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "Every tier name is the same size and fully visible inside its tier."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "The names are all adjective-plus-clients phrases."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "No bar or column chart is present."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "Only one block is drawn, so no panel axes need to be compared."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "No numeric tick labels are present."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "No time axis is visible."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal and there are no tick labels."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "It is not a Nature-style research figure."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "White names on blue and grey labels on white read clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each right-side label matches the tier at its level."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use the same plain terms as the tier names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All tier names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars in this pyramid."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; labels are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is introduced, only k and M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The grey side labels and white tier names are both clearly legible."
+      }
+    },
+    "technical": {
+      "pyramid-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "Each higher tier is a higher band of invested assets, from under $25k to $1M or more."
+      },
+      "pyramid-order-explained": {
+        "answer": "yes",
+        "evidence": "The arrow caption 'Assets per client rise to the top' states what the order means."
+      },
+      "pyramid-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Widths form only the stepped pyramid outline; invested bands and client counts are written as labels."
+      },
+      "pyramid-tier-count": {
+        "answer": "yes",
+        "evidence": "Four tiers are shown."
+      },
+      "pyramid-equal-depth": {
+        "answer": "yes",
+        "evidence": "The tiers are all about the same depth, with no squeeze at the top."
+      },
+      "pyramid-names-same-size": {
+        "answer": "yes",
+        "evidence": "All tier names share one size and sit inside their tiers without clipping."
+      },
+      "pyramid-parallel-names": {
+        "answer": "yes",
+        "evidence": "Every tier name is an adjective followed by 'clients'."
+      },
+      "axis-bar-zero": {
+        "answer": "yes",
+        "evidence": "There is no bar, column or area chart."
+      },
+      "axis-same-scale": {
+        "answer": "yes",
+        "evidence": "There is only one pyramid, so no comparable panels exist."
+      },
+      "axis-round-ticks": {
+        "answer": "yes",
+        "evidence": "No labelled tick increments are drawn."
+      },
+      "axis-time-direction": {
+        "answer": "yes",
+        "evidence": "No time axis appears."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal and no tick labels exist."
+      },
+      "axis-units": {
+        "answer": "yes",
+        "evidence": "This is not a Nature-style research figure with unit-labelled axes."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "White names on the muted blue and dark grey labels on white are legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each side label is positioned beside and names its tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain client and investment terms are used throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No tier name is long enough to need shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviations are conventional k and M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey side text on white and white tier text on blue are both readable."
+      }
+    }
+  }
+}

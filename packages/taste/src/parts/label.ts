@@ -15,6 +15,7 @@ export const label = definePart({
     align: choice(aligns, "left"),
     side: choice(["none", ...sides], "none"),
     fit: choice(["wrap", "hug"], "wrap"),
+    on: choice(["page", "accent"], "page"),
   },
   variants: emphases,
   settings: {
@@ -25,9 +26,12 @@ export const label = definePart({
       minor: { style: "body2", size: "{part.label.minor}" },
     },
     gap: "{part.label.gap}",
+    onAccent: { var: "background" },
   },
-  build: ({ size, side, fit, ...words }, { looks, gap }) =>
-    side === "none"
-      ? textLayer(words, { ...looks[size], hug: fit === "hug" })
-      : textBeside(words, looks[size], { ...beside(side, gap), hug: fit === "hug" }),
+  build: ({ size, side, fit, on, ...words }, { looks, gap, onAccent }) => {
+    const look = on === "accent" ? { ...looks[size], color: onAccent } : looks[size]
+    return side === "none"
+      ? textLayer(words, { ...look, hug: fit === "hug" })
+      : textBeside(words, look, { ...beside(side, gap), hug: fit === "hug" })
+  },
 })

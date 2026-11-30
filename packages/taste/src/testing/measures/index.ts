@@ -27,6 +27,7 @@ import { kpiWithTrend } from "./kpi-with-trend.js"
 import { layers } from "./layers.js"
 import { line } from "./line.js"
 import { list } from "./list.js"
+import { maturityLadder } from "./maturity-ladder.js"
 import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
 import { nextSteps } from "./next-steps.js"
@@ -45,6 +46,7 @@ import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
 import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
+import { pyramid } from "./pyramid.js"
 import { rankedList } from "./ranked-list.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
@@ -98,6 +100,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   layers,
   line,
   list,
+  "maturity-ladder": maturityLadder,
   "message-with-support": messageWithSupport,
   milestones,
   "next-steps": nextSteps,
@@ -116,6 +119,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "process-flow": processFlow,
   "progress-bars": progressBars,
   "pros-and-cons": prosAndCons,
+  pyramid,
   "ranked-list": rankedList,
   recommendation,
   roadmap,

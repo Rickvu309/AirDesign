@@ -1,0 +1,768 @@
+{
+  "block": "maturity-ladder",
+  "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+  "checklist": "sha256:401db667fc09c693aa22d6f2a9f3d9145c1834368c5b1dbbde56b774119f813f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four steps climb left to right and upward from Ad hoc to Automated, each higher than the last."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Numbered circles 1 to 4 beside Ad hoc, Repeatable, Defined, Automated, lowest first."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each level has a sentence, e.g. 'Each team keeps its own spreadsheets'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "'To move up:' lines above levels 1 to 3 (name an owner, agree one definition, automate checks)."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 has a 'Current' tag and outline; level 3 has a 'Target' tag, both worded."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four boxes are the same width and height (about 408x262); only level 2 is outlined as focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name and tag sits inside its box, so the tags clearly name the level."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms Current, Target, 'To move up' used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Level names are one or two short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey boxes and white on blue tags pass 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; it is a ladder diagram, so a statistical title does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a general-audience finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; no headline to measure."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used, not a statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text, dark on light grey and white on blue, is well above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags read 'Current' and 'Target', single words."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both tags render on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' are descriptive status words."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Tags are capitalised first letter only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is in the words Current and Target, not only the fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags are left-aligned with the description text inside their boxes."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Current and Target use the same blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark blue tags is clearly above 4.5:1."
+      }
+    },
+    "consulting": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Boxes step up in height left to right from Ad hoc to Automated."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Circled 1 to 4 with names Ad hoc, Repeatable, Defined, Automated."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each box has a description such as 'Checks flag bad data within a day'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "'To move up:' lines sit above levels 1, 2 and 3."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 tagged 'Current' with a blue outline, level 3 tagged 'Target'; words carry the meaning."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four boxes share one size; only level 2 carries an outline as focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and tags sit inside the box they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent Current, Target and 'To move up' wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short level names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on light grey and white on bright blue tags pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle, not statistical."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text is dark on pale grey or white on bright blue, above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' are one word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both tags on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Descriptive status words."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "First letter capital only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Text says Current or Target."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags align to the left edge of the box text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both tags use the same bright blue."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on #2450FF-style blue is about 5.7:1."
+      }
+    },
+    "editorial": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Beige boxes rise stepwise from Ad hoc up to Automated."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Numbered circles 1 to 4 next to each name, lowest first."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each level states what is true, e.g. 'Every report uses the same definitions'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "'To move up:' lines above the first three levels."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Rust 'Current' tag and outline on level 2, 'Target' tag on level 3; words used, not colour alone."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four boxes identical in size; only level 2 outlined as focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are inside the boxes they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same Current, Target and 'To move up' terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Level names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige and white on rust tags are above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on cream and white on rust pass."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Tags on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current and Target are status words."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Capital first letter only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words themselves say Current or Target."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags align with the left edge of the box text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both rust-filled."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark rust about 6:1."
+      }
+    },
+    "midnight": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Dark panels climb left to right from Ad hoc to Automated."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "White number circles 1 to 4 beside the names."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each level has a descriptive line, e.g. 'Owners update the key data sets monthly'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "'To move up:' text above levels 1 to 3."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Blue pill 'Current' on level 2 with outline; pill 'Target' on level 3."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four panels same size; only level 2 outlined."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and pills are inside their panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent Current, Target and 'To move up'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short level names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey on dark navy panels pass 4.5:1; the grey 'To move up' text on near-black is still legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on dark navy has high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word pill tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line each."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Status words Current and Target."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Capital first letter only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning comes from the words."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills align to the left text edge of each panel."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both pills use the same blue."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on bright blue pill is above 4.5:1."
+      }
+    },
+    "neutral": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Steps rise left to right from Ad hoc to Automated."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Black numbered circles 1 to 4 and names in order."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Every level has a descriptive sentence."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "'To move up:' above levels 1, 2 and 3."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "'Current' pill and blue outline on level 2, 'Target' pill on level 3."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "Boxes are identical in size; level 2 only outlined."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit inside their boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on pale grey and white on blue pills pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not finding-led."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light panels is high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current and Target."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Capital first letter only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Words carry meaning."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Aligned with box text left edge."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Same blue fill on both."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on medium blue about 6:1."
+      }
+    },
+    "technical": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four boxes step upward from Ad hoc to Automated."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Dark circles numbered 1 to 4 with names, lowest first."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each level carries a sentence like 'Checks flag bad data within a day'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "'To move up:' lines above levels 1 to 3."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four levels."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Level 2 outlined and tagged 'Current'; level 3 tagged 'Target'."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All boxes same size, only level 2 outlined."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and tags are inside their boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on pale blue-grey and white on dark blue tags pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not finding-led."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not ONS-style."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not ONS-style."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light panels high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current and Target."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Capital first letter only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Words carry meaning."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Aligned with box text left edge."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Same dark blue on both."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue above 7:1."
+      }
+    }
+  }
+}

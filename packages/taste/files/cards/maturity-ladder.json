@@ -1,0 +1,141 @@
+{
+  "name": "maturity-ladder",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Named, numbered levels that rise from basic to advanced, each saying what is true at that level, often with the subject's current and target level marked. Use it to show stages of capability; use a pyramid when levels rank but do not build on each other, phases when the steps are time, and a stage gate when the steps need approvals.",
+  "references": [
+    {
+      "title": "Paulk, Curtis, Chrissis and Weber, Capability Maturity Model for Software, Version 1.1 (CMU/SEI-93-TR-024, 1993)",
+      "url": "https://resources.sei.cmu.edu/asset_files/TechnicalReport/1993_005_001_16211.pdf",
+      "page": 25,
+      "what was measured": "Figure 2.1, \"The Five Levels of Software Process Maturity\": five equal level shapes rising as a staircase, each named and numbered (Initial (1), Repeatable (2), Defined (3), Managed (4), Optimizing (5)), with an arrow between each pair labelled with what is gained (Disciplined process, Standard consistent process ...). Page [612, 792] pt, fitted at 1.3636 px/pt. Level shapes 107.7 to 114.6 x 60.0 to 61.3 px; each step rises 102.3 to 103.6 px (ratio 0.99) and moves about 76 px right; level names 16.4 px, arrow labels 13.6 px."
+    },
+    {
+      "title": "KPMG for the City of Toronto, TTC Capital Program Delivery Review (2017)",
+      "url": "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-98219.pdf",
+      "page": 49,
+      "what was measured": "Figure 7, \"Investment for advancing maturity\": four maturity levels (Informal, Standardized, Monitored, Optimized) as a pyramid rising from the base, an \"Investment required\" column beside each level saying what it takes to reach it, and the text naming the TTC's current level. Page [612, 792] pt, fitted at 1.3636 px/pt. Level bands 53.6, 175.0, 66.0 and 66.0 px deep; the level the text discusses (Standardized) set at 69.1 px against 41.5 to 46.0 px for the others."
+    },
+    {
+      "title": "McKinsey & Company, Sovereign AI (Judge Business School talk, 2026)",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "page": 17,
+      "what was measured": "Slide 17, \"Today, Europe has strong foundations and several players across the 7 layers of the AI stack ...\": each of eight layers rated on a three-level maturity scale (Lagging, Maturing, Mature) by a filled track with a colour key, with the reasons and players beside. Page [960, 540] pt at 2 px/pt. Tracks 125.7 x 21.2 px filled 40.1, 69.4 or 114.3 px for the three levels (equal thirds of the scale); key and headers 28.1 px, layer names 24.0 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "mat-builds-upward",
+      "rule": "Do the levels rise in one direction from the most basic to the most advanced, each resting on the one below?",
+      "source": {
+        "id": "SEI-CMM-1993",
+        "section": "2 The Five Levels: \"Each maturity level provides a layer in the foundation for continuous process improvement\"; 2.5 Skipping Maturity Levels: \"each level forms a necessary foundation from which to achieve the next level\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mat-named-and-numbered",
+      "rule": "Is every level named and numbered in order, lowest first?",
+      "source": {
+        "id": "SEI-CMM-1993",
+        "section": "Figure 2.1 names and numbers the five levels, Initial (1) to Optimizing (5); KPMG names four levels in order"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mat-level-described",
+      "rule": "Does each level say what is true of a subject at that level, not only give its name?",
+      "source": {
+        "id": "SEI-CMM-1993",
+        "section": "2 The Five Levels: \"A maturity level is a well-defined evolutionary plateau ... Each level comprises a set of process goals that, when satisfied, stabilize an important component of the software process\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mat-what-it-takes",
+      "rule": "Does the block say what it takes to move up from one level to the next?",
+      "source": {
+        "id": "SEI-CMM-1993",
+        "section": "Figure 2.1 labels the arrow between each pair of levels with what is gained (Disciplined process, Standard consistent process, Predictable process, Continuously improving process); KPMG prints the investment required beside each level"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mat-level-count",
+      "rule": "Does the ladder show at least 3 and at most 6 levels?",
+      "source": {
+        "id": "SEI-CMM-1993",
+        "section": "Five levels in the CMM; four (KPMG) and three (McKinsey) in the other references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "mat-current-marked",
+      "rule": "If the block places a subject on the ladder, is its current level (and target, if any) marked in words or with a marker, not by colour alone?",
+      "source": {
+        "id": "REF-KPMG-TTC-2017",
+        "section": "KPMG's text and its rating table (current rating Standardized, target rating Monitored, p. 120) name the level; McKinsey keys its three fills with words (Lagging, Maturing, Mature). Observed in 2 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "mat-equal-steps",
+      "rule": "Are the steps the same size, so no level looks bigger than it is, with a level set apart only as the focus?",
+      "source": {
+        "id": "SEI-CMM-1993",
+        "section": "Figure 2.1's five shapes are equal and rise by equal steps (102.3 to 103.6 px); McKinsey's scale is in equal thirds; KPMG enlarges the level its text is about"
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1010 x 400 px",
+      "expected": "Fit four levels as a rising staircase, each a numbered name and a two-line description, and refuse a smaller box naming the minimum. Derived: a step is 240 px wide (a 28 px name and two lines of 24 px text, about 18 characters a line) and 140 px tall; four steps with 16 px gaps are 4 x 240 + 3 x 16 = 1008 px wide; each step rises 64 px, so the top step sits 192 px above the first and the ladder is 192 + 140 = 332 px tall, plus a 48 px row for the what-it-takes labels, about 400 px. Five levels need 1264 px."
+    },
+    {
+      "case": "Two levels",
+      "expected": "Use before and after (current state against target state)."
+    },
+    {
+      "case": "Seven or more levels",
+      "expected": "Six is the cap. Merge neighbouring levels, or move the descriptions to a table with one row per level."
+    },
+    {
+      "case": "Long level names",
+      "expected": "Keep the model's own names at one size, wrapped to two lines."
+    },
+    {
+      "case": "A level not yet described",
+      "expected": "Keep the step with its name and \"To be defined\"."
+    },
+    {
+      "case": "Levels that rank without building on each other",
+      "expected": "Use a pyramid."
+    },
+    {
+      "case": "Steps in time with approvals between them",
+      "expected": "Use a stage gate, or phases without approvals."
+    }
+  ],
+  "measures": [
+    {
+      "id": "mat-level-count",
+      "what": "Levels on the ladder",
+      "how": "Count the levels.",
+      "min": 3,
+      "max": 5,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in the cited exhibits: 5 (CMM), 4 (KPMG), 3 (McKinsey)."
+    },
+    {
+      "id": "mat-step-evenness",
+      "what": "How even the steps are",
+      "how": "Divide the smallest step (rise between levels, or a level's share of the scale) by the largest.",
+      "min": 0.98,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed in the cited exhibits: 0.99 (CMM) and 1.0 (McKinsey's equal thirds); KPMG's enlarged focus level is left out as a focus, not a step."
+    }
+  ]
+}
