@@ -1,4 +1,5 @@
 import { type Child, checkLayout, markPart, type TemplateNode } from "../block-tree.js"
+import { agendaItem } from "./agenda-item.js"
 import { area } from "./area.js"
 import { arrow } from "./arrow.js"
 import { avatar } from "./avatar.js"
@@ -60,6 +61,7 @@ type Part = {
 }
 
 export const parts: readonly Part[] = [
+  agendaItem,
   area,
   arrow,
   avatar,

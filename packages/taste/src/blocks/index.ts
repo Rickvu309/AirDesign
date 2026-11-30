@@ -17,6 +17,7 @@ import { bindingProblem, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
 import { variablesOf } from "../variables.js"
 import { architecture } from "./architecture.js"
+import { agenda } from "./agenda.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { causeAndEffect } from "./cause-and-effect.js"
@@ -51,6 +52,7 @@ import { twoByTwo } from "./two-by-two.js"
 import { waterfall } from "./waterfall.js"
 
 const definitions = [
+  agenda,
   architecture,
   area,
   bar,

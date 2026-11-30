@@ -1,4 +1,5 @@
 import type { Layer } from "../layers.js"
+import { agenda } from "./agenda.js"
 import { architecture } from "./architecture.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
@@ -38,6 +39,7 @@ export type MeasureOf = (
 ) => readonly number[]
 
 export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf>>>> = {
+  agenda,
   architecture,
   area,
   bar,
