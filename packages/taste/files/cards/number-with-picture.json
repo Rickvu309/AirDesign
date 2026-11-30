@@ -1,0 +1,143 @@
+{
+  "name": "number with picture",
+  "kind": "block",
+  "layout": "grid",
+  "job": "One big figure beside a picture. Use it to give a figure a human face.",
+  "references": [
+    {
+      "title": "McKinsey, Brazil Digital Report (webinar)",
+      "url": "https://assets.ctfassets.net/ws3ue388i71x/rgMP6ZtBa56TKYnrL7VLJ/c5438055755c274fdb565d0ee30d51f7/Brazil_Digital_Report_-_Webinar_V8__3_.pdf",
+      "page": 17,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “54%” at 132 px with its label “of Brazilian start-ups begin their businesses with the founders, family and friends funding” beside a full-height photo of a founder; the figure sits on dark background to the right of the person, not over his face. Photo visible 1080 px high; picture height 8.18 figure sizes."
+    },
+    {
+      "title": "McKinsey Global Institute, Outperformers: high-growth emerging economies and the companies that propel them, PIIE 2018",
+      "url": "https://www.piie.com/sites/default/files/documents/madgavkar20181017ppt.pdf",
+      "page": 10,
+      "what was measured": "Fitted proportionally at 2.04 px/pt (page [940.9, 529.2] pt). “4:1” with its label “Reliance Jio’s capital investment by quarter outpaces its next largest competitor” beside a 431 × 796 px photo of the Jio phone the figure is about, with a market-share chart at the right and a photo credit in the source line. The figure is drawn as a picture, not text, so its size was not measured."
+    },
+    {
+      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
+      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "page": 17,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Four figures (72%, 65%, 75%, 62%) at 80 px, each on its own darkened photo tile of 537 × 256 px with its label inside the tile. Picture height 3.20 figure sizes."
+    },
+    {
+      "title": "Global Fashion Group, Capital Markets Day 2023",
+      "url": "https://irpages2.eqs.com/download/companies/globalfashion/Presentations/GFG_2023CMD_presentation.pdf",
+      "page": 12,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “~50M social media followers” and “~150M monthly visits” at 108 px above a collage of the company’s own content screenshots and photos spanning y 445 to 905. Picture height 4.26 figure sizes."
+    }
+  ],
+  "rules": [
+    {
+      "id": "npic-real-subject",
+      "rule": "Does the picture show the real subject the figure is about (the product, place or people counted), not a generic stock image?",
+      "source": {
+        "id": "NNPH",
+        "section": "People Photos = Good (If They're Real People) and Product Details = Good"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "npic-figure-first",
+      "rule": "Is the figure the most prominent text on the block, read before its label?",
+      "source": {
+        "id": "IBM-BA",
+        "section": "Design guidelines checklist / Visual design"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "npic-label",
+      "rule": "Does the figure carry a label saying what it counts, with its unit, directly under or beside it?",
+      "source": {
+        "id": "IBM-BA",
+        "section": "Design guidelines checklist / Information design"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "npic-contrast",
+      "rule": "Where the figure or label sits over the picture, does the text keep at least 4.5:1 contrast (3:1 for large text) against what is behind it?",
+      "source": {
+        "id": "GOVIMG",
+        "section": "Essential text in images / Show HTML text over an image"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "npic-live-text",
+      "rule": "Are the figure and label live text, not part of the image?",
+      "source": {
+        "id": "GOVIMG",
+        "section": "Avoid images that contain text / Show text as written content, instead of images"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "npic-clear-subject",
+      "rule": "Does the figure stay clear of the picture’s subject (faces, the product), sitting beside it or on a plain or darkened area?",
+      "source": {
+        "id": "REF-MCK-BRAZIL-DIGITAL",
+        "section": "PDF p. 17, figure beside the founder, not over his face. Observed in 4 of 4 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "npic-credit",
+      "rule": "Is the picture credited in the source line when it is not the presenter’s own?",
+      "source": {
+        "id": "GOVIMG2",
+        "section": "Copyright standards and attributing images / Attributing images"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 640 × 280 px: a picture at least 3.2 figure sizes tall (the smallest reference ratio) beside an 80 px figure and its label. Below it, refuse and name the minimum; a small box takes the KPI block without the picture."
+    },
+    {
+      "case": "Two figures",
+      "expected": "Give each figure its own picture tile, as BCG does, or one picture with both figures stacked beside it; never two figures over one subject’s face."
+    },
+    {
+      "case": "More than four figures",
+      "expected": "Refuse; use a stat strip, where icons stand in for pictures."
+    },
+    {
+      "case": "A long label",
+      "expected": "Wrap the label beside or under the figure on word boundaries; crop the picture rather than shrink the figure."
+    },
+    {
+      "case": "No picture available",
+      "expected": "Refuse the block and draw the KPI block; a placeholder or unrelated stock photo is not a picture of the subject."
+    },
+    {
+      "case": "A picture with text in it",
+      "expected": "Keep the figure and label as live text outside the picture’s text areas; never bake the figure into the image."
+    }
+  ],
+  "measures": [
+    {
+      "id": "npic-figure-size",
+      "what": "Figure font size",
+      "how": "Read the figure text layer’s font size at 1920 × 1080.",
+      "min": 80.0,
+      "max": 132.0,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits (McKinsey, BCG, GFG); the McKinsey “4:1” is a picture and was not measured."
+    },
+    {
+      "id": "npic-picture-ratio",
+      "what": "Picture height relative to the figure",
+      "how": "Divide the visible height of the picture layer by the figure’s font size.",
+      "min": 3.2,
+      "max": 8.19,
+      "unit": "figure sizes",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits; the top of the range is a full-bleed photo."
+    }
+  ]
+}

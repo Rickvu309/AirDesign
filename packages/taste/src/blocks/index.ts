@@ -46,6 +46,7 @@ import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
 import { type Need, needs } from "./needs.js"
 import { nowNextLater } from "./now-next-later.js"
+import { numberWithPicture } from "./number-with-picture.js"
 import { optionsTable } from "./options-table.js"
 import { orgChart } from "./org-chart.js"
 import { phases } from "./phases.js"
@@ -100,6 +101,7 @@ const definitions = [
   messageWithSupport,
   milestones,
   nowNextLater,
+  numberWithPicture,
   optionsTable,
   orgChart,
   phases,
