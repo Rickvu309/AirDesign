@@ -30,6 +30,7 @@ import { numberWithPicture } from "./number-with-picture.js"
 import { optionsTable } from "./options-table.js"
 import { orgChart } from "./org-chart.js"
 import { phases } from "./phases.js"
+import { pictureGrid } from "./picture-grid.js"
 import { pie } from "./pie.js"
 import { pictureWithCaption } from "./picture-with-caption.js"
 import { planTable } from "./plan-table.js"
@@ -92,6 +93,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "org-chart": orgChart,
   phases,
   pie,
+  "picture-grid": pictureGrid,
   "picture-with-caption": pictureWithCaption,
   "plan-table": planTable,
   "problem-and-solution": problemAndSolution,

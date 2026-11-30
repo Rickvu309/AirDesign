@@ -107,4 +107,39 @@ describe("a picture an agent gives a block", () => {
     })
     expect(doom.childrenOf(by.decks.decks.get(deck as never)!, slides[0] as doom.NodeId)).toEqual([])
   })
+
+  it("fetches every tile's picture once, keeps a tile without one, and names the tile of a picture it could not use", async () => {
+    const by = agent()
+    const { deck, slides } = (await by.execute("createDeck()")).fields as { deck: string; slides: string[] }
+    const grid = (tiles: object) =>
+      by.execute(
+        `insert({ kind: "block", block: "picture-grid", parent: "${slides[0]}", tiles: ${JSON.stringify(tiles)} })`,
+        deck,
+      )
+    const placed = await grid([
+      { picture: harbour, label: "Quay" },
+      { picture: kept, label: "Yard" },
+      { label: "Gate" },
+      { picture: harbour, label: "Berth" },
+    ])
+    expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
+    expect(by.asked).toEqual([[harbour, kept]])
+    const fold = by.decks.decks.get(deck as never)!
+    const root = placed.fields.result as doom.NodeId
+    expect(doom.propOf(fold.nodes.get(root), "origin")?.props).toMatchObject({
+      tiles: [
+        { picture: fetched, label: "Quay" },
+        { picture: kept, label: "Yard" },
+        { label: "Gate" },
+        { picture: fetched, label: "Berth" },
+      ],
+    })
+    expect(fillsUnder(fold, root)).toEqual([fetched, kept, fetched])
+    expect(
+      (await grid([{ label: "Quay" }, { label: "Yard" }, { picture: unknown, label: "Gate" }])).fields,
+    ).toMatchObject({
+      field: "tiles.2.picture",
+      note: expect.stringContaining("this deck holds no picture with that hash"),
+    })
+  })
 })

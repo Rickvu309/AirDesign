@@ -115,6 +115,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "screen.h",
       "phone.w",
       "phone.h",
+      "tiles.h",
       "source.y",
     ]),
     ...each("layout.grid", ["columns", "gutter"]),
