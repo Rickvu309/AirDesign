@@ -1,8 +1,8 @@
-import type { Props, TreeNode } from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { block, partsOf } from "../blocks/index.js"
 import { filesDir, fs, nodePath } from "../package-files.js"
 import { styles } from "../styles.js"
-import { formats } from "../variables.js"
+import { type Format, formats } from "../variables.js"
 import { addressed } from "./sample-pictures.js"
 import { sampleOf } from "./samples.js"
 
@@ -137,19 +137,34 @@ export function digest(value: unknown): string {
     .digest("hex")}`
 }
 
-const judgedFormat = formats[0]!
-
-function drawn({ props, children, ...node }: TreeNode): TreeNode {
-  const { bound: _bound, ...shown } = (props ?? {}) as Readonly<Record<string, unknown>>
-  return { ...node, props: shown, ...(children === undefined ? {} : { children: children.map(drawn) }) }
+export type DrawingCode = {
+  readonly block: typeof block
+  readonly sampleOf: typeof sampleOf
+  readonly styles: readonly { readonly id: string; readonly theme: doom.Theme }[]
+  readonly format: Format
+  readonly doom: Pick<typeof doom, "doomFromTree" | "measureWith" | "resolveSlide" | "slideBackground">
 }
 
-function atOwnBox(tree: TreeNode): TreeNode {
-  const {
-    sizing: { minW: _minW, minH: _minH, ...sizing },
-    ...props
-  } = tree.props as Props
-  return { ...tree, props: { ...props, sizing } }
+export const ownCode: DrawingCode = { block, sampleOf, styles, format: formats[0]!, doom }
+
+const shown = ({ id: _id, children, ...layer }: doom.Resolved): unknown => ({ ...layer, children: children.map(shown) })
+
+export function drawingsOf(name: string, { block, sampleOf, styles, format, doom }: DrawingCode = ownCode) {
+  const measure = doom.measureWith({})
+  return styles.map(({ id, theme }) => {
+    const tree = block(name, sampleOf(name), { theme, size: format.size })
+    const props = tree.props as doom.Props
+    const atOrigin = { ...tree, props: { ...props, box: { ...props.box, x: 0, y: 0 } } }
+    const grown = doom.doomFromTree({ theme, size: format.size, slides: [{ children: [atOrigin] }] })
+    const slide = grown.slides[0]!
+    return [
+      id,
+      {
+        background: doom.slideBackground(grown.doom, slide),
+        layers: doom.resolveSlide(grown.doom, slide, measure).map(shown),
+      },
+    ] as const
+  })
 }
 
 export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards()): readonly Check[] {
@@ -167,15 +182,11 @@ export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards
 
 export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()): Sheet {
   const rules = checklistOf(name, all)
-  const drawings = styles.map(({ id, theme }) => [
-    id,
-    drawn(atOwnBox(block(name, sampleOf(name), { theme, size: judgedFormat.size }))),
-  ])
   return {
     block: name,
-    format: judgedFormat.name,
-    styles: styles.map(({ id }) => id),
-    definition: digest(drawings),
+    format: ownCode.format.name,
+    styles: ownCode.styles.map(({ id }) => id),
+    definition: digest(drawingsOf(name)),
     checklist: digest(rules),
     rules,
     props: addressed(sampleOf(name)),

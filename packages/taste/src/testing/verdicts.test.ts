@@ -64,7 +64,7 @@ describe("a block's standing with its judges", () => {
   it("fails a verdict given for another block definition or checklist, so a changed block is judged again", () => {
     const changed = verdict("codex", [], { definition: "sha256:older" })
     expect(standing(sheet, [verdict("sonnet"), changed, verdict("hunyuan")])).toEqual([
-      "kpi/codex.json is stale: the block or its checklist changed after gpt-6.2-sol judged it. Judge it again and replace the file.",
+      "kpi/codex.json is stale: the block's drawing or its checklist changed after gpt-6.2-sol judged it. Judge it again and replace the file.",
     ])
     expect(standing(sheet, [verdict("sonnet"), verdict("codex", [], { checklist: "sha256:older" })])).toHaveLength(2)
   })

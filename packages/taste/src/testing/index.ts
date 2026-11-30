@@ -1,1 +1,1 @@
-export { type Sheet, sheetOf } from "./cards.js"
+export { type Sheet, digest, drawingsOf, sheetOf } from "./cards.js"
