@@ -315,9 +315,7 @@ export function pairedFrame(
     name: root,
     props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
     children: ruledRows(kit, {
-      header: headings.map((words, at) =>
-        kit.part("header", { name: sides[at], text: words, size: "small" }, { sizing: { w: "fill", h: "fill" } }),
-      ),
+      header: headings.map((words, at) => kit.part("cell", { name: sides[at], text: words, weight: "bold" })),
       body: pairs.map((pair) => pair.map((words, at) => kit.part("cell", { name: sides[at], text: words }))),
       rowNames: pairs.map((_, at) => `Pair ${String(at + 1)}`),
       total: false,
