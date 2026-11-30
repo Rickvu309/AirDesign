@@ -1,0 +1,235 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import {
+  BlockPropertyError,
+  block,
+  blocks,
+  formats,
+  placementRules,
+  rebuildOf,
+  startRules,
+  styles,
+  variablesOf,
+} from "./index.js"
+import { sampleOf } from "./testing/samples.js"
+
+const { theme } = styles[0]!
+const { size } = formats[0]!
+const measure = doom.measureWith({})
+let edits = 0
+let minted = 0
+
+const by = (): doom.LandBy => ({
+  author: { kind: "person", id: "quan" },
+  once: `hand-${String((edits += 1))}`,
+  measure,
+  starts: startRules,
+  variables: variablesOf,
+})
+
+function landed(fold: doom.Doom, writes: readonly doom.Write[]): doom.Doom {
+  const landing = doom.land(fold, writes, by())
+  if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+  return landing.after
+}
+
+type Room = { readonly w?: number; readonly h?: number }
+
+function placed(name: string, props: object, room: Room = {}): doom.Doom {
+  const tree = block(name, props, { theme, size, room })
+  return doom.doomFromTree({ theme, size, slides: [{ name, children: [tree] }] }).doom
+}
+
+const rootOf = (fold: doom.Doom) => doom.childrenOf(fold, doom.slidesOf(fold)[0]!.id)[0]!
+
+function layersOf(fold: doom.Doom, node: doom.Node = rootOf(fold)): readonly doom.Node[] {
+  return [node, ...doom.childrenOf(fold, node.id).flatMap((child) => layersOf(fold, child))]
+}
+
+const textOf = (node: doom.Node) => doom.propOf(node, "text")?.chars
+const textsOf = (fold: doom.Doom): readonly string[] => layersOf(fold).flatMap((node) => textOf(node) ?? [])
+
+const plain = (words: string) => words.replace(/\s+/gu, " ").trim()
+
+function holdersOf(fold: doom.Doom, words: string): readonly doom.Node[] {
+  const layers = layersOf(fold).filter((each) => textOf(each) !== undefined)
+  const exact = layers.filter((each) => plain(textOf(each)!) === plain(words))
+  return exact.length > 0 ? exact : layers.filter((each) => plain(textOf(each)!).includes(plain(words)))
+}
+
+function typedOver(fold: doom.Doom, shown: string, typed: string): doom.Doom {
+  const [node] = holdersOf(fold, shown)
+  if (node === undefined) throw new Error(`no layer shows ${shown}`)
+  const text = doom.propOf(node, "text")!
+  const spans = text.spans.slice(0, 1).map((span) => ({ ...span, end: typed.length }))
+  return landed(fold, [
+    { node: node.id, prop: "text", value: { ...text, chars: typed, spans, paras: text.paras.slice(0, 1) } },
+  ])
+}
+
+function rebuilt(fold: doom.Doom, props: object): doom.Doom {
+  const root = rootOf(fold)
+  const { w, h } = doom.propOf(root, "box")!
+  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, props, { theme, size, room: { w, h } })
+  const compiled = doom.intentWrites(fold, [{ op: "rebuild", target: root.id, base, next }], {
+    mint: () => doom.nodeId(`rebuilt:${String((minted += 1))}`),
+    placement: placementRules,
+    starts: startRules,
+    measure,
+  })
+  if (doom.isRefusal(compiled)) throw new Error(JSON.stringify(compiled))
+  return landed(fold, compiled.writes)
+}
+
+function rowOf(fold: doom.Doom, shown: string): number {
+  const middles = new Map<string, number>()
+  const walk = (layer: doom.Resolved, top: number) => {
+    const y = top + layer.box.y
+    const chars = textOf(fold.nodes.get(layer.id as doom.NodeId)!)
+    if (layer.text !== null && chars !== undefined) middles.set(chars, Math.round(y + layer.box.h / 2))
+    layer.children.forEach((child) => walk(child, y))
+  }
+  doom.resolveSlide(fold, doom.slidesOf(fold)[0]!.id, measure).forEach((layer) => walk(layer, 0))
+  const middle = middles.get(shown)
+  if (middle === undefined) throw new Error(`nothing draws ${shown}`)
+  return middle
+}
+
+function refusedOr<T>(draw: () => T): T | undefined {
+  try {
+    return draw()
+  } catch (error) {
+    if (error instanceof BlockPropertyError) return undefined
+    throw error
+  }
+}
+
+const stringsIn = (value: unknown): readonly string[] =>
+  typeof value === "string"
+    ? [value]
+    : typeof value === "object" && value !== null
+      ? Object.values(value).flatMap(stringsIn)
+      : []
+
+type Change = {
+  readonly change: string
+  readonly base: readonly unknown[]
+  readonly next: readonly unknown[]
+  readonly moved: readonly unknown[]
+}
+
+function changesOf(list: readonly unknown[], header: number): readonly Change[] {
+  const [head, items] = [list.slice(0, header), list.slice(header)]
+  const without = (gone: number) => [...head, ...items.filter((_, at) => at !== gone)]
+  const middle = Math.floor(items.length / 2)
+  const turned = items.length % 2 === 1 ? items.filter((_, at) => at !== middle) : items
+  return [
+    ...[0, 1].map((gone) => ({
+      change: `item ${String(gone + 1)} inserted`,
+      base: without(gone),
+      next: list,
+      moved: items.slice(gone + 1),
+    })),
+    { change: "a middle item deleted", base: list, next: without(middle), moved: items.slice(middle + 1) },
+    { change: "the items reversed", base: list, next: [...head, ...items.toReversed()], moved: turned },
+  ]
+}
+
+function drawnOnceAlone(fold: doom.Doom, words: string, others: ReadonlySet<string>) {
+  const holding = holdersOf(fold, words).map((node) => plain(textOf(node)!))
+  return (
+    holding.length === 1 &&
+    (holding[0] === plain(words) || [...others].every((other) => !holding[0]!.includes(plain(other))))
+  )
+}
+
+const typedWords = "Typed by hand"
+
+function seen(name: string, key: string, list: readonly unknown[], { change, base, next, moved }: Change) {
+  const props = (items: readonly unknown[]) => ({ ...sampleOf(name), [key]: items })
+  const before = refusedOr(() => placed(name, props(base)))
+  if (before === undefined) return undefined
+  const { w, h } = doom.propOf(rootOf(before), "box")!
+  const fresh = refusedOr(() => placed(name, props(next), { w, h }))
+  if (fresh === undefined) return undefined
+  const labelOf = (item: unknown) => {
+    const others = new Set(list.filter((each) => each !== item).flatMap(stringsIn))
+    return stringsIn(item).find(
+      (words) =>
+        words.trim() !== "" &&
+        !others.has(words) &&
+        drawnOnceAlone(before, words, others) &&
+        drawnOnceAlone(fresh, words, others),
+    )
+  }
+  const label = moved.map(labelOf).find((each) => each !== undefined)
+  if (label === undefined) return undefined
+  return {
+    rebuilt: textsOf(rebuilt(typedOver(before, label, typedWords), props(next))),
+    fresh: textsOf(typedOver(fresh, label, typedWords)),
+    change: `${name} ${key}: ${change}, ${JSON.stringify(label)} typed over`,
+  }
+}
+
+const places: ReadonlySet<string> = new Set(["do-and-dont headings", "pros-and-cons headings", "two-by-two quadrants"])
+
+const withoutRepeatedItems: ReadonlySet<string> = new Set([
+  "flowchart",
+  "kpi",
+  "list",
+  "number-with-picture",
+  "org-chart",
+  "picture-with-caption",
+  "pros-and-cons",
+  "screenshot",
+  "share-box",
+  "statement",
+  "swot",
+  "two-by-two",
+])
+
+describe("every block's rebuild keeps a hand edit with the item it was made on", () => {
+  for (const { name, props } of blocks())
+    it(`${name} when its items are inserted, deleted or reordered`, () => {
+      let checked = 0
+      for (const [key, { type, default: value }] of Object.entries(props)) {
+        if (!Array.isArray(value) || places.has(`${name} ${key}`)) continue
+        const header = type.includes("the header first") ? 1 : 0
+        if (value.length - header < 2) continue
+        for (const change of changesOf(value, header)) {
+          const drawn = seen(name, key, value, change)
+          if (drawn === undefined) continue
+          checked += 1
+          expect(drawn.rebuilt, drawn.change).toEqual(drawn.fresh)
+        }
+      }
+      expect(checked > 0, `${name}: no insert, delete or reorder of its items could be checked`).toBe(
+        !withoutRepeatedItems.has(name),
+      )
+    })
+})
+
+describe("a rebuild that reorders a block's items", () => {
+  it("keeps a ranked list row's typed name beside that row's value when a new value reorders the rows", () => {
+    const typed = typedOver(placed("ranked-list", {}), "Paris", "Paris, head office")
+    const rows = [
+      ["London", 412],
+      ["Paris", 196],
+      ["Berlin", 250],
+      ["Madrid", 138],
+    ]
+    const after = rebuilt(typed, { rows })
+    expect(rowOf(after, "Paris, head office")).toBe(rowOf(after, "196"))
+    expect(rowOf(after, "Berlin")).toBe(rowOf(after, "250"))
+  })
+
+  it("keeps a hand edit on the second of two rows with the same name when a row is inserted above both", () => {
+    const header = ["Region", "Stores"]
+    const twice = [header, ["North", "11"], ["North", "22"], ["West", "33"]]
+    const inserted = [header, ["South", "44"], ...twice.slice(1)]
+    const after = rebuilt(typedOver(placed("table", { rows: twice }), "22", typedWords), { rows: inserted })
+    const fresh = typedOver(placed("table", { rows: inserted }), "22", typedWords)
+    expect(textsOf(after)).toEqual(textsOf(fresh))
+  })
+})
