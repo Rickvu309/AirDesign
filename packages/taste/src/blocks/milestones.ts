@@ -190,13 +190,15 @@ export const milestones = defineBlock({
     const mixed = reached.every((state) => marks.some((mark) => mark.state === state))
     const below = (index: number) => twoSided && index % 2 === 1
 
-    const wordsRow = (name: string, own: readonly Mark[], under: boolean): readonly LayoutFrame[] => {
+    const wordsRow = (side: "above" | "below"): readonly LayoutFrame[] => {
+      const under = side === "below"
+      const own = marks.filter((_, index) => below(index) === under)
       if (own.length === 0) return []
       const rooms = roomsOf(own, span)
       return [
-        roomGrid(name, rooms, span, (cell) =>
-          rooms.map((room): LayoutFrame => {
-            const mark = own.find(({ at }) => at === room.at)!
+        roomGrid(under ? "Below" : "Above", rooms, span, (cell) =>
+          rooms.map((room, index): LayoutFrame => {
+            const mark = own[index]!
             const light = lightOf(focus, mark.label)
             const words = [
               kit.part("label", {
@@ -245,8 +247,8 @@ export const milestones = defineBlock({
         },
         children: [kit.part("track")],
       },
-      ...places.map((place): LayoutFrame => {
-        const mark = marks[place.at - 1]!
+      ...places.map((place, index): LayoutFrame => {
+        const mark = marks[index]!
         return {
           type: "frame",
           name: `Point ${String(mark.at)}`,
@@ -274,19 +276,7 @@ export const milestones = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: "{space.200}", padding: none, align: "top-left" },
       },
-      children: [
-        ...wordsRow(
-          "Above",
-          marks.filter((_, index) => !below(index)),
-          false,
-        ),
-        markers,
-        ...wordsRow(
-          "Below",
-          marks.filter((_, index) => below(index)),
-          true,
-        ),
-      ],
+      children: [...wordsRow("above"), markers, ...wordsRow("below")],
     }
   },
 })
