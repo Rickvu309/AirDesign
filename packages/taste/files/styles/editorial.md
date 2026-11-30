@@ -1,54 +1,51 @@
 # Editorial
 
-For decks that tell a story or argue in sentences: research findings, strategy narratives, culture and brand, annual letters, talks.
+For research, strategy, culture, brand, annual letters and talks in stories or arguments.
 
 ## Identity
 
-A long-form magazine feature. Warm paper, serif headlines, room to breathe. The reader is won by one well-made sentence and one strong piece of evidence, not by density. It feels considered, human and unhurried.
+Magazine feature. Warm paper, serif headlines, space. Use a sentence and evidence, not density. Feel considered, human, unhurried.
 
 ## Layout
 
-- Asymmetric. Words sit in a column about half `layout.region.body.w` wide on the left; evidence or a picture takes the right. Not everything spans the full width.
-- Open the deck, and each new part of the argument, with a statement slide: one sentence in `display`, left-aligned, centred in the body area.
-- A quote or a single number may take a whole slide.
-- Charts are simple: one series, labels on the bars, no legend.
-- Pictures from the material go full-bleed or fill a clean half, never as small thumbnails.
+- Asymmetric: left word column about half `layout.region.body.w`; evidence or picture right. Do not span slides.
+- Open the deck and each new part with one left-aligned `display` sentence centred in a statement slide.
+- A quote or number may take a whole slide.
+- Simple charts: one series, bar labels, no legend.
+- Material pictures: full-bleed or a clean half, never thumbnails.
 
 ## Token map
 
-- `background`: warm paper on every slide.
+- `background`: warm paper every slide.
 - `text`: headlines and body.
-- `text2`: secondary words: captions, notes, the source line.
-- `accent1`: terracotta, the one point: a bar, a figure, a phrase. One per slide.
-- `text+70`: every other bar or series.
-- `text+80`: hairline rules between columns and above the source line.
-- `background2`: a quiet panel behind a quote or an aside.
-- `accent2`: a second series only. Keep `accent3` off text: it is too pale on paper.
-- Type: `display` for statements, `title`, `heading` for a column head, `body`, `body2` for a long passage, `caption` for the source, `label` for the kicker, `bigNumber` for a single figure.
+- `text2`: captions, notes and source.
+- `accent1`: terracotta: one bar, figure or phrase. One per slide.
+- `text+70`: other bars or series.
+- `text+80`: hairline column dividers and the rule above source.
+- `background2`: quiet quote/aside panel.
+- `accent2`: second series only. Keep `accent3` off text: too pale on paper.
+- Type: `display` statements; `title`; `heading` columns; `body`; `body2` long passages; `caption` source; `label` kicker; `bigNumber` one figure.
 
 ## Decoration
 
-- Allowed: hairline rules, square corners, a kicker above the title (see parameters), italic for quotes.
-- Not allowed: cards, rounded corners, shadows or any `effect`, gradients, icons, white backgrounds, more than one accent on a slide.
+- Allowed: hairline rules, square corners, a title kicker (see parameters), italic quotes.
+- Not allowed: cards, rounded corners, shadows or `effect`, gradients, icons, white backgrounds, multiple accents on a slide.
 
 ## Hierarchy
 
-1. The headline sentence.
-2. The one piece of evidence, with the accent on the part that matters.
-3. The supporting passage.
-4. Caption and source.
+1. Headline. 2. Evidence, accent on its key part. 3. Supporting passage. 4. Caption and source.
 
 ## Typography
 
-- Headlines in Source Serif 4 SemiBold. Titles in `title` at 56, sentence case, two lines at most.
-- Body in Inter at `body`. Keep text lines under about 60 characters.
-- Quotes in the heading font, italic, at `heading`, with the speaker in `caption` below.
+- Source Serif 4 SemiBold. `title` at 56, sentence case, at most two lines.
+- Inter `body`; lines under about 60 characters.
+- Quotes: italic `heading` in the heading font; speaker in `caption` below.
 - Nothing under `caption`.
 
 ## Parameters
 
 - `accent`: the colour for the point that matters. Default `accent1`, terracotta.
-- `kicker`: `on` puts a short section label above each title in `label`, upper case, in the accent: "FINDING 2". `off` (default) leaves titles alone.
-- `density`: `airy` (default): one passage or one piece of evidence per slide. `standard`: up to four points, for a read-ahead deck.
-- `variant`: a change to the whole deck's theme, set with `variables({ style: "editorial", variant })`. Without one, the point is terracotta.
-  - `research`: steel blue for the point and links instead of terracotta, for a cooler research tone.
+- `kicker`: `on` adds a short upper-case section label above each title in `label` and the accent: "FINDING 2". Default `off` leaves titles alone.
+- `density`: `airy` (default): one passage or evidence piece per slide. `standard`: at most four points for a read-ahead.
+- `variant`: whole-deck theme with `variables({ style: "editorial", variant })`. Default: terracotta point.
+  - `research`: steel blue point and links, not terracotta, for a cooler research tone.

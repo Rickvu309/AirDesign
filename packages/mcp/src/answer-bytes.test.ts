@@ -14,11 +14,13 @@ type SkillDetail = { readonly name: string; readonly ok: boolean }
 async function largestAnswers(): Promise<{
   readonly largest: Readonly<Record<string, number>>
   readonly largestCalls: Readonly<Record<string, unknown>>
+  readonly styleSizes: Readonly<Record<string, number>>
   readonly skillIndex: Answer
   readonly skillDetails: readonly SkillDetail[]
 }> {
   const largest: Record<string, number> = {}
   const largestCalls: Record<string, unknown> = {}
+  const styleSizes: Record<string, number> = {}
   const skillDetails: SkillDetail[] = []
   let calls = 0
   const session: Session = { agent: "eval", mint: () => `call${String((calls += 1))}` }
@@ -54,8 +56,11 @@ async function largestAnswers(): Promise<{
     skillDetails.push({ name, ok: detail.ok })
   }
   await call(decks, "airdesign_get_style", {})
-  for (const { id: name } of styles) await call(decks, "airdesign_get_style", { name })
-  return { largest, largestCalls, skillIndex, skillDetails }
+  for (const { id: name } of styles) {
+    const answer = await call(decks, "airdesign_get_style", { name })
+    styleSizes[name] = sizeOf(answer)
+  }
+  return { largest, largestCalls, styleSizes, skillIndex, skillDetails }
 }
 
 const statedBytes = {
@@ -114,22 +119,32 @@ async function executeFieldBytes(): Promise<readonly number[]> {
   return sizes
 }
 
-const [largest, kit, executeSizes] = await Promise.all([largestAnswers(), kitPages(), executeFieldBytes()])
+const [measured, kit, executeSizes] = await Promise.all([largestAnswers(), kitPages(), executeFieldBytes()])
 
 it("keeps the largest answer of each tool on the eval decks under its stated size", () => {
-  expect(JSON.stringify(encode(largest.skillIndex))).not.toContain("principles/")
-  for (const { name, ok } of largest.skillDetails) expect(ok, name).toBe(true)
-  expect(Object.keys(largest.largest).sort()).toEqual(Object.keys(statedBytes))
+  expect(JSON.stringify(encode(measured.skillIndex))).not.toContain("principles/")
+  for (const { name, ok } of measured.skillDetails) expect(ok, name).toBe(true)
+  expect(Object.keys(measured.largest).sort()).toEqual(Object.keys(statedBytes))
   for (const [tool, stated] of Object.entries(statedBytes)) {
-    const size = largest.largest[tool]!
+    const size = measured.largest[tool]!
     if (size > stated * warnedShare) {
-      const input = JSON.stringify(largest.largestCalls[tool]).slice(0, 80)
+      const input = JSON.stringify(measured.largestCalls[tool]).slice(0, 80)
       console.warn(
         `${tool} ${input} answers ${String(size)} bytes, ${String(Math.round((100 * size) / stated))}% of its ${String(stated)}-byte cap.`,
       )
     }
     expect(size, tool).toBeLessThanOrEqual(stated)
   }
+})
+
+it("keeps every style answer at least 20% under its cap", () => {
+  const cap = statedBytes.airdesign_get_style
+  console.log(
+    `style answers: ${Object.entries(measured.styleSizes)
+      .map(([name, size]) => `${name} ${String(size)}`)
+      .join(", ")}`,
+  )
+  for (const [name, size] of Object.entries(measured.styleSizes)) expect(size, name).toBeLessThanOrEqual(cap * 0.8)
 })
 
 it("builds its answers from the guide and taste folders, so a change there runs it in the gate", () => {
