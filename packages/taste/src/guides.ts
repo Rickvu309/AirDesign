@@ -1,4 +1,4 @@
-import { blockGuide, blocks } from "./blocks/index.js"
+import { blockGuide, needGuide, needMap } from "./blocks/index.js"
 import { filesDir, fs, nodePath } from "./package-files.js"
 
 type GuideFile = {
@@ -16,12 +16,7 @@ export type Guide = {
 }
 
 const manifest = "SKILL.md"
-const blockList = "{{blocks}}"
-
-const listBlocks = () =>
-  blocks()
-    .map(({ name, need, layout }) => `- \`${name}\` (${layout}). ${need}`)
-    .join("\n")
+const needList = "{{needs}}"
 
 const frontmatterPattern = /^---\nname: ([a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ("[^\n]*")\n---\n/
 
@@ -59,7 +54,7 @@ function readFolder(root: string, name: string): Guide {
     throw new Error(`${name}/${manifest} must open with "name: ${folder}" and a quoted description.`)
   }
   const body = text.slice(matched[0].length).trim()
-  const markdown = name === "kit" ? body.replace(blockList, listBlocks) : body
+  const markdown = name === "kit" ? body.replace(needList, needMap) : body
   if (name === "kit") files[0] = guideFile(manifest, new TextEncoder().encode(matched[0] + "\n" + markdown + "\n"))
   return {
     name,
@@ -79,10 +74,10 @@ export function guides(root = filesDir()): readonly Guide[] {
 
 export function guide(name: string): Guide | undefined {
   if (!name.startsWith("kit/")) return guides().find((candidate) => candidate.name === name)
-  const block = name.slice("kit/".length)
-  const detail = blockGuide(block)
+  const page = name.slice("kit/".length)
+  const detail = needGuide(page) ?? blockGuide(page)
   if (detail === undefined) return undefined
   const { description, markdown } = detail
-  const text = `---\nname: ${block}\ndescription: ${JSON.stringify(description)}\n---\n\n${markdown}\n`
+  const text = `---\nname: ${page}\ndescription: ${JSON.stringify(description)}\n---\n\n${markdown}\n`
   return { name, description, markdown, files: [guideFile(manifest, new TextEncoder().encode(text))] }
 }

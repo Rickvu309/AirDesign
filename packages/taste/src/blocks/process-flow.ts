@@ -8,7 +8,8 @@ const rules = blockRules({ roomySteps: 4 })
 
 export const processFlow = defineBlock({
   name: "process-flow",
-  need: "Connect process steps.",
+  need: "explain",
+  purpose: "Connect process steps.",
   guidance:
     "Name each step with a verb and its object. Focus marks the current step and the preceding steps read as done.",
   layout: "sequence",

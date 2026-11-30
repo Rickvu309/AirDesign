@@ -17,7 +17,8 @@ const half = 1 / 2
 
 export const column = defineBlock({
   name: "column",
-  need: "Chart values over time.",
+  need: "prove",
+  purpose: "Chart values over time.",
   layout: "plot",
   minimum: blockRules({ w: 624, h: 340 }),
   props: {

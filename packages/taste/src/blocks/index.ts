@@ -25,6 +25,7 @@ import { issueTree } from "./issue-tree.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { line } from "./line.js"
+import { type Need, needs } from "./needs.js"
 import { optionsTable } from "./options-table.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
@@ -64,9 +65,10 @@ const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
 )
 
 export function blocks() {
-  return definitions.map(({ name, need, layout, minimum, minimumOf, forms, props, variants }) => ({
+  return definitions.map(({ name, need, purpose, layout, minimum, minimumOf, forms, props, variants }) => ({
     name,
     need,
+    purpose,
     layout,
     minimum,
     forms: forms.map((form) => ({ form, minimum: minimumOf(form) })),
@@ -96,11 +98,11 @@ export function blockGuide(name: string) {
   const variants = definition.variants.length === 0 ? [] : ["", `Variants: ${definition.variants.join(", ")}.`]
   const guidance = definition.guidance === undefined ? [] : ["", definition.guidance]
   return {
-    description: definition.need,
+    description: definition.purpose,
     markdown: [
       `# ${name}`,
       "",
-      `${definition.need} Layout: ${definition.layout}.`,
+      `${definition.purpose} Layout: ${definition.layout}.`,
       ...guidance,
       "",
       `Minimum box. ${minimum}`,
@@ -112,6 +114,36 @@ export function blockGuide(name: string) {
       ...variants,
     ].join("\n"),
   }
+}
+
+const isNeed = (name: string): name is Need => Object.hasOwn(needs, name)
+
+export function needGuide(name: string) {
+  if (!isNeed(name)) return undefined
+  const held = definitions.filter((definition) => definition.need === name)
+  return {
+    description: needs[name],
+    markdown: [
+      `# ${name[0]!.toUpperCase()}${name.slice(1)}`,
+      "",
+      needs[name],
+      "",
+      'Read a block\'s properties with `airdesign_read_skill({ name: "kit/<block>" })`, then place it with `insert({ kind: "block", block, parent, box?, ...props })`.',
+      "",
+      ...(held.length === 0
+        ? ["No blocks yet."]
+        : held.map(({ name: block, layout, purpose }) => `- \`${block}\` (${layout}). ${purpose}`)),
+    ].join("\n"),
+  }
+}
+
+export function needMap(): string {
+  return Object.entries(needs)
+    .map(([need, when]) => {
+      const count = definitions.filter((definition) => definition.need === need).length
+      return `- \`kit/${need}\` (${String(count)} ${count === 1 ? "block" : "blocks"}). ${when}`
+    })
+    .join("\n")
 }
 
 export function partsOf(name: string): readonly string[] {

@@ -4,7 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
-import { blocks, guide, guides } from "./index.js"
+import { blocks, guide, guides, needs } from "./index.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 
@@ -16,6 +16,11 @@ function guideFoldersIn(dir: string, prefix = ""): string[] {
     else if (entry.name === "SKILL.md") found.push(prefix)
   }
   return found.sort()
+}
+
+const needLine = (need: string, when: string) => {
+  const count = blocks().filter((block) => block.need === need).length
+  return `- \`kit/${need}\` (${String(count)} ${count === 1 ? "block" : "blocks"}). ${when}`
 }
 
 const sha256 = (bytes: Uint8Array) => `sha256:${createHash("sha256").update(bytes).digest("hex")}`
@@ -32,18 +37,39 @@ describe("guides", () => {
     }
   })
 
-  it("reads each guide body and fills the kit’s block list", () => {
+  it("reads each guide body and fills the kit’s map of needs", () => {
     for (const each of guides()) {
       const raw = readFileSync(path.join(filesDir, each.name, "SKILL.md"), "utf8")
       const body = raw.slice(raw.indexOf("\n---\n", 4) + 5).trim()
       expect(guide(each.name)).toEqual(each)
       if (each.name === "kit") {
-        const [before, after] = body.split("{{blocks}}")
+        const [before, after] = body.split("{{needs}}")
         expect(each.markdown.startsWith(before!)).toBe(true)
         expect(each.markdown.endsWith(after!)).toBe(true)
-        for (const { name, need, layout } of blocks())
-          expect(each.markdown).toContain(`- \`${name}\` (${layout}). ${need}`)
+        for (const [need, when] of Object.entries(needs)) expect(each.markdown).toContain(needLine(need, when))
+        for (const { name } of blocks()) expect(each.markdown).not.toContain(`\`${name}\``)
       } else expect(each.markdown).toBe(body)
+    }
+  })
+
+  it("lists each need's blocks on its own page, one line each", () => {
+    const listed = guides().map((each) => each.name)
+    for (const [need, when] of Object.entries(needs)) {
+      expect(listed).not.toContain(`kit/${need}`)
+      const page = guide(`kit/${need}`)
+      expect(page?.description).toBe(when)
+      const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
+      const held = blocks().filter((block) => block.need === need)
+      expect(lines).toEqual(held.map(({ name, layout, purpose }) => `- \`${name}\` (${layout}). ${purpose}`))
+    }
+    expect(guide("kit/prove")?.markdown).toContain("- `bar` (plot). Rank categories.")
+    expect(guide("kit/compare")?.markdown).toContain("- `options-table` (grid).")
+  })
+
+  it("names no block after a need", () => {
+    for (const { name, need } of blocks()) {
+      expect(Object.keys(needs), name).not.toContain(name)
+      expect(Object.keys(needs), name).toContain(need)
     }
   })
 
@@ -70,9 +96,9 @@ describe("guides", () => {
         if (each.name === "kit" && file.path === "SKILL.md") {
           expect(new TextDecoder().decode(file.bytes)).toBe(
             bytes.toString().replace(
-              "{{blocks}}",
-              blocks()
-                .map(({ name, need, layout }) => `- \`${name}\` (${layout}). ${need}`)
+              "{{needs}}",
+              Object.entries(needs)
+                .map(([need, when]) => needLine(need, when))
                 .join("\n"),
             ),
           )

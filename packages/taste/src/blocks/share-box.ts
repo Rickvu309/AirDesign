@@ -3,7 +3,8 @@ import { defineBlock } from "./definition.js"
 
 export const shareBox = defineBlock({
   name: "share-box",
-  need: "Show part of a whole.",
+  need: "prove",
+  purpose: "Show part of a whole.",
   guidance: "Write the share as a figure in the label.",
   layout: "plot",
   minimum: blockRules({ w: 624 }),
