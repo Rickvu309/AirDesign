@@ -28,6 +28,7 @@ import { goalTree } from "./goal-tree.js"
 import { heroPicture } from "./hero-picture.js"
 import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
+import { hypothesis } from "./hypothesis.js"
 import { issueTree } from "./issue-tree.js"
 import { kanban } from "./kanban.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
@@ -121,6 +122,7 @@ export const definitions = [
   heroPicture,
   histogram,
   howItWorks,
+  hypothesis,
   issueTree,
   kanban,
   keyboardShortcuts,

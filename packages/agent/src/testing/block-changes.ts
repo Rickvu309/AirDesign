@@ -406,6 +406,10 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     meaning: "The share of customers who stop paying in a month.",
     source: "Finance glossary, 2026",
   },
+  hypothesis: {
+    hypotheses: [{ hypothesis: "Loyalty members spend more after a price cut", test: "", status: "testing" }],
+    basis: "Tests run by the pricing team",
+  },
   "the-ask": {
     figure: "",
     ask: "Approve closing the Leeds plant by June",

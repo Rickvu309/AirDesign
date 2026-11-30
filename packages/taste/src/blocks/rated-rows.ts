@@ -1,0 +1,92 @@
+import { keysOf } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
+import { type Column, gridOf, ruledRows, stacked, underRule } from "./table.js"
+
+const gutter = "{space.200}"
+const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
+
+export type RatedRow = { readonly claim: string; readonly detail: string; readonly rating: string }
+export type Heads = readonly [claim: string, detail: string, rating: string]
+
+const padding = (col: number, kind: "head" | "body") =>
+  ({ t: kind === "head" ? gutter : "{space.150}", r: gutter, b: "{space.150}", l: col === 0 ? 0 : gutter }) as const
+
+function holder(name: string, col: number, kind: "head" | "body", children: readonly Child[]): LayoutFrame {
+  return {
+    type: "frame",
+    name,
+    props: {
+      cell: { row: 0, col },
+      sizing: { w: "fill", h: "fill" },
+      layout: {
+        mode: "column",
+        gap: 0,
+        padding: padding(col, kind),
+        align: kind === "head" ? "bottom-left" : "top-left",
+      },
+    },
+    children,
+  }
+}
+
+export function ratedRows(
+  kit: Kit,
+  {
+    root,
+    heads,
+    columns,
+    rows,
+    role,
+    basis,
+    detailAlign,
+  }: {
+    readonly root: string
+    readonly heads: Heads
+    readonly columns: readonly [Column, Column, Column]
+    readonly rows: readonly RatedRow[]
+    readonly role: string
+    readonly basis: string
+    readonly detailAlign: "start" | "end"
+  },
+): LayoutFrame {
+  const names = heads.map((head) => head.trim())
+  const keys = keysOf(rows.map(({ claim }) => claim))
+  const table: Child = {
+    type: "frame",
+    name: "Rows",
+    props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
+    children: ruledRows(kit, {
+      header: names.map((head, col) =>
+        holder(`Head: ${head}`, col, "head", [
+          kit.part("cell", { name: "Name", text: head, role: "head", align: col === 1 ? detailAlign : "start" }),
+        ]),
+      ),
+      body: rows.map(({ claim, detail, rating }, at) => [
+        holder(`${role}: ${keys[at]!}`, 0, "body", [
+          kit.part("cell", { name: "Words", text: claim.trim(), weight: "bold" }),
+        ]),
+        holder(
+          `Detail: ${keys[at]!}`,
+          1,
+          "body",
+          detail.trim() === "" ? [] : [kit.part("cell", { name: "Words", text: detail.trim(), align: detailAlign })],
+        ),
+        holder(`Rating: ${keys[at]!}`, 2, "body", [kit.part("tag", { name: "Rated", text: rating })]),
+      ]),
+      rowNames: keys.map((key) => `Row: ${key}`),
+      total: false,
+      grid: gridOf(columns, 0, underRule),
+    }),
+  }
+  return {
+    type: "frame",
+    name: root,
+    props: {
+      box: bodyBox,
+      sizing: { w: "fixed", h: "hug" },
+      layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+    },
+    children: [table, ...(basis.trim() === "" ? [] : [kit.part("caption", { name: "Basis", text: basis.trim() })])],
+  }
+}

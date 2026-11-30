@@ -29,6 +29,7 @@ import { funnel } from "./funnel.js"
 import { gantt } from "./gantt.js"
 import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
+import { hypothesis } from "./hypothesis.js"
 import { issueTree } from "./issue-tree.js"
 import { kanban } from "./kanban.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
@@ -127,6 +128,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   gantt,
   histogram,
   "how-it-works": howItWorks,
+  hypothesis,
   "issue-tree": issueTree,
   kanban,
   "keyboard-shortcuts": keyboardShortcuts,
