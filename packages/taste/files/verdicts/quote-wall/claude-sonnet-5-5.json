@@ -1,0 +1,576 @@
+{
+  "block": "quote-wall",
+  "definition": "sha256:b688436d03c1fffaf5a38d803dc5103d5ac3c5115ae9e5fca665606bf58a0715",
+  "checklist": "sha256:389ea7fbb4bdf005f023d90ec63ca8ba00717d9e7a88aa3815c9fa5461578b88",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "All four quotes describe waiting at the gate or missing a gate window, backing the header 'Drivers lose their time at the gate, not under the cranes'."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Each quote has a role line directly under it in the same slate grey, such as 'Dispatcher, haulage firm'."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "Each quoted text reads as one natural speaker statement with no ellipses or stitched fragments."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Every quote is one or two sentences and at most two lines."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "All four sit on identical grey-blue cards with the same text size and left rule; none is enlarged."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "Curly quote marks are at text size at the start and end of each quote; no large decorative glyph."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "No photos or portraits on any card."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Headline 'Drivers lose their time at the gate, not under the cranes' is above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the four quotes support."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the subject and the main claim, 'Drivers lose their time at the gate'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; only a source line below the cards, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on white reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Attribution lines such as 'Truck driver for 11 years' name who is speaking."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No chart; attributions use plain role words that match the source line 'truck drivers, dispatchers and gate staff'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the slide is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; the longest attribution fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headline, quotes and attributions are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear in the attributions or source line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey attributions and source line on pale grey-blue and white are clearly readable."
+      }
+    },
+    "consulting": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "All four quotes are about delay at the gate, matching the header about losing time at the gate."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Every quote has a role line below it in the same grey, e.g. 'Owner-driver, regional haulier'."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "Quotes read as complete natural statements with no visible splicing or ellipsis."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is one or two sentences and two lines at most."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "Four identical light grey cards with the same text size and grey left bar."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "Curly quote marks are set inline at body size; no oversized quote glyph."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "No photos on any card."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy headline above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the quotes illustrate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It starts with the main claim, 'Drivers lose their time at the gate'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is present; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on white has strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role lines such as 'Dispatcher, haulage firm' make clear who speaks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role words; no chart terms, and the source line uses matching words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long enough to need shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on this slide; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey attributions on light grey cards and the grey source line on white are readable."
+      }
+    },
+    "editorial": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "All four quotes show time lost at the gate, supporting the header."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Each quote has a brown-grey role line under it, such as 'Truck driver, shipping line contract'."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "Each quote reads as a continuous natural statement with no ellipsis or splice."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Every quote is one or two sentences, at most two lines."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "Four identical beige cards, same text size, same brown left rule."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "Quote marks are inline at text size; no large decorative glyph."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "No portraits on any card."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Headline 'Drivers lose their time at the gate, not under the cranes' sits at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the quotes support."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The main claim comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Warm near-black headline on cream reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role lines say who spoke, for example 'Owner-driver, regional haulier'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role words are used and match the source line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headline, quotes, attributions and source line are all sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey attributions on beige cards and the source line on cream are legible."
+      }
+    },
+    "midnight": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "All four quotes describe delay at the gate, backing the header."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Each quote has a grey role line below it in the same position, e.g. 'Dispatcher, haulage firm'."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "Quotes read as intact statements with no sign of altered meaning."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is one or two sentences and two lines or fewer."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "Four identical dark navy rounded cards, same text size and light left rule."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "Quote marks are inline at the text size; none is a large ornament."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "No photos on any card."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold headline at top left above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the quotes illustrate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the main claim about drivers losing time at the gate."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle shown; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline on very dark navy has very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role lines name who each quote comes from."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role words are used, consistent with the source line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on the slide; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Everything is set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue attributions and source line on dark navy are readable."
+      }
+    },
+    "neutral": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "All four quotes show time lost waiting at the gate, supporting the header."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Each quote has a grey role line under it in the same place and form."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "Quotes read as continuous natural speech with no splice marks."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Every quote is one or two sentences."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "Four identical pale grey rounded cards with the same text size and grey left bar."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "Quote marks are small curly marks inline with the text."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "No portraits appear on any card."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline above the quote grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the quotes illustrate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It leads with 'Drivers lose their time at the gate'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is present; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on white reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role lines such as 'Truck driver for 11 years' say who speaks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role terms match the source line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey attributions on pale grey cards and the source line on white are legible."
+      }
+    },
+    "technical": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "All four quotes describe delay at the gate, supporting the header."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Each quote has a slate role line under it in the same place, e.g. 'Owner-driver, regional haulier'."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "Quotes read as unbroken natural statements with no ellipsis."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is one or two sentences and two lines."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "Four identical pale blue-grey cards with the same text size and navy left bar."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "Quote marks are inline at text size; no big decorative glyph."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "No photos are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy headline above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the quotes illustrate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the main claim about drivers losing time at the gate."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on near-white reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Role lines such as 'Dispatcher, haulage firm' identify each speaker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role words, consistent with the source line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on the slide; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey attributions on pale blue-grey cards are clearly legible."
+      }
+    }
+  }
+}

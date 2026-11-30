@@ -1,0 +1,152 @@
+{
+  "name": "case-card",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Prove past work with one or two client cases, each naming or describing the client, saying what was done, and giving the result as a figure. Use it when a result someone already got is the evidence.",
+  "references": [
+    {
+      "title": "SSAB, Capital Markets Day 2025",
+      "url": "https://mb.cision.com/Public/980/4261157/965abf8f2340da67.pdf",
+      "page": 36,
+      "what was measured": "Two customer cases side by side, each headed by a navy bar ('Case 1' bold + what was upgraded, 31.9 px), then a product photo, a 'Solution scope' heading (31.9 bold) with 28.1 px body, then three result figures: Case 1 as three navy tiles (figure 79.9 px bold white over a 28.1 px label), Case 2 as a stack of figure + 32 px label. Page 960x540 pt, k=2.0; card rects [70,211,939,942] and [980,211,1852,942] from fills and text. Measured case-items=2, case-figure-size=79.9, case-figure-ratio=2.84, case-logo-height=null (clients anonymised: no name or logo), case-words min 8 max 23, case-gutter-share=4.7, case-balance=99.6. Order: case label + headline, picture, action (solution scope), results."
+    },
+    {
+      "title": "Samsara, Q4 FY2024 Investor Presentation",
+      "url": "https://s29.q4cdn.com/853855404/files/doc_presentations/2024/Mar/07/q4-fy24-investor-presentation-final.pdf",
+      "page": 5,
+      "what was measured": "One customer case filling the slide: the client described in a 66.7 px bold headline ('Leading Provider of Underground Public Utility Location Services'), three result pills (figure 34.7 px bold white in a blue pill + 26.7 px label, e.g. '92% Reduction in mobile phone usage'), and a right blue panel with a photo, the client logo (USIC) in a white tile and three scale facts (24 px). Page 720x405 pt, k=2.667. USIC logo trimmed to ink by colour (navy and green pixels): [1422,654,1588,735], 81 px tall. Measured case-items=1, case-figure-size=34.7, case-figure-ratio=1.30, case-logo-height=81, case-words=null (no action text; only the 6-word footnote 'Results from initial pilot with customer'), case-gutter-share=null, case-balance=null. Order: client, results, client logo and scale, source note. The companion page 6 uses the same template with the client anonymised and no logo."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 89,
+      "what was measured": "Two grey cards, one per ad format, each: format title 32 px, 26 px description, then '<client> case study' 26 px, the result figure 100 px in brand red-brown, and a 26 px result line; a phone screenshot fills the right column of each card. Page 1920x1080 pt, k=1.0; card fills [40,240,940,880] and [980,240,1880,880]. Measured case-items=2, case-figure-size=100, case-figure-ratio=3.85, case-logo-height=null (client named in text, e.l.f. and L'Oreal Paris, no logo), case-words: description 12-15, result line 7-16, case-gutter-share=4.4, case-balance=100. Order: what was offered, client, result figure, result line. Pages 90-92 repeat the template."
+    },
+    {
+      "title": "Moody's, 1Q 2024 Investor Presentation",
+      "url": "https://s203.q4cdn.com/694693571/files/doc_presentations/2024/1q-2024-investor-presentation-final.pdf",
+      "page": 22,
+      "what was measured": "'Banking Customer Spotlight': an anonymised client ('Case Study: A North American Bank') with the use cases sold listed left (category heads 28.1 px, items 22.1 px), a stacked growth chart of the relationship from $0.5M in 2019, and the result figure '5x' (40.1 px bold) over 'Initial ARR' (24 px) at top right, plus share donuts. Page 960x540 pt, k=2.0. Measured case-items=1, case-figure-size=40.1, case-figure-ratio=1.81, case-logo-height=null (client anonymised), case-words=42 (use-case list), case-gutter-share=null, case-balance=null. Order: what was done (use cases), how it grew (chart), result figure. A chart-led variant of the block."
+    }
+  ],
+  "rules": [
+    {
+      "id": "case-card-order",
+      "rule": "Does each case read in order: who the client is, what was done, then the result?",
+      "source": {
+        "id": "CDC-CASE",
+        "section": "Case study structure: Introduction (who, what problem), Case details (how the problem was addressed), then \"What was the outcome?\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "case-card-figure-first",
+      "rule": "Is the result a figure with its unit and a short label, and the largest text in the case?",
+      "source": {
+        "id": "IBM-BA",
+        "section": "Design guidelines checklist / Visual design"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "case-card-comparison",
+      "rule": "Does each result say what changed against what (a reduction, a multiple, a before and after) and over what period?",
+      "source": {
+        "id": "IBM-BA",
+        "section": "Design guidelines checklist / Information design"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "case-card-client",
+      "rule": "Is the client named by logo or name, or described by sector, region and size when it is confidential (\"A North American bank\")?",
+      "source": {
+        "id": "REF-SAMSARA-Q4-FY24-INVESTOR-PRESENTATION",
+        "section": "p. 5, client described in the headline and shown by logo. Observed in 4 of 4 references (logo, name in text, or description)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "case-card-marked-estimates",
+      "rule": "Is a result from a pilot, an estimate or a projection marked as such in a note on the card?",
+      "source": {
+        "id": "SW-22",
+        "section": "Footnotes explain where figures were estimated"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "case-card-equal",
+      "rule": "When two cases sit side by side, do they have the same size and the same parts in the same places?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups: tiles in a group share height and width"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 560 × 420 px for one case: the client line at 28 px, what was done in up to 23 words at 24 px on four lines, and a result figure at 80 px with a two-line label at 24 px (SSAB Capital Markets Day 2025 p. 36). Two cases side by side need 1160 × 420 px. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "One case and two cases",
+      "expected": "One case fills the box; two sit side by side at equal size with a gap about 4-5% of a card's width. A third case is refused: use a table of cases or one slide per case."
+    },
+    {
+      "case": "Several results for one case",
+      "expected": "Up to three figures, each with its label, in one row at one size; more are refused: keep the three the point needs."
+    },
+    {
+      "case": "A confidential client",
+      "expected": "Describe the client by sector, region and size and show no logo; never a placeholder logo."
+    },
+    {
+      "case": "A long description of the work",
+      "expected": "Cut what was done to 23 words or fewer; the rest goes to the speaker notes."
+    },
+    {
+      "case": "A result with no figure",
+      "expected": "Refuse the case: a result without a figure goes to customer quote or a list of outcomes."
+    }
+  ],
+  "measures": [
+    {
+      "id": "case-card-items",
+      "what": "Cases shown",
+      "how": "Count the case card layers.",
+      "min": 1,
+      "max": 2,
+      "unit": "cases",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "case-card-figure-size",
+      "what": "Result figure size",
+      "how": "Read the result figure text layer's font size on a 1920 × 1080 slide.",
+      "min": 34.7,
+      "max": 100.0,
+      "unit": "px",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "case-card-figure-ratio",
+      "what": "Result figure relative to body text",
+      "how": "Divide the result figure text size by the body text size in the same case.",
+      "min": 1.3,
+      "max": 3.85,
+      "unit": "ratio",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "case-card-words",
+      "what": "Words describing what was done",
+      "how": "Count the words in the text layers that say what was done, excluding the client line and the result.",
+      "min": 8,
+      "max": 42,
+      "unit": "words",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Samsara p. 5 has no action text."
+    }
+  ]
+}
