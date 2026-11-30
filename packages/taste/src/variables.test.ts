@@ -136,7 +136,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
   strokeStyle: each("line", ["solid", "dashed", "dotted"]),
   shadow: each("shadow", ["soft", "lifted", "glow"]),
   opacity: each("opacity", [100, 200, 300, 400]),
-  chart: each("chart", ["barShare", "barMax", "columnMax", "stackShare", "stackMax", "rankBar"]),
+  chart: each("chart", ["barShare", "barMax", "columnMax", "stackShare", "stackMax", "rankBar", "binShare"]),
   blur: each("blur", ["soft", "strong"]),
   part: partSettings,
 }

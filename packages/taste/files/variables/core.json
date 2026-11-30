@@ -129,6 +129,7 @@
   "chart.stackShare": 0.65,
   "chart.stackMax": 200,
   "chart.rankBar": 32,
+  "chart.binShare": 0.75,
   "part.agenda-item.gap": "{gap.group}",
   "part.area.shade.darkest": "{opacity.400}",
   "part.area.shade.dark": "{opacity.300}",

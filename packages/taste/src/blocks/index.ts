@@ -41,6 +41,7 @@ import { driverEquation } from "./driver-equation.js"
 import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
+import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
 import { issueTree } from "./issue-tree.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
@@ -85,6 +86,7 @@ import { themes } from "./themes.js"
 import { theAsk } from "./the-ask.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
+import { varianceChart } from "./variance-chart.js"
 import { waterfall } from "./waterfall.js"
 
 const definitions = [
@@ -108,6 +110,7 @@ const definitions = [
   heroPicture,
   flowchart,
   funnel,
+  histogram,
   howItWorks,
   issueTree,
   keyboardShortcuts,
@@ -151,6 +154,7 @@ const definitions = [
   themes,
   timeline,
   twoByTwo,
+  varianceChart,
   waterfall,
 ]
 const registered: ReadonlyMap<string, (typeof definitions)[number]> = new Map(
