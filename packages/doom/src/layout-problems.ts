@@ -8,7 +8,7 @@ import { type Backing, type Contrast, lowContrast, slideBase } from "./layout-co
 import { routeCrosses, strokeCrosses, strokeRoute, type StrokeRoute } from "./layout-line-crossing.js"
 import { routeSpots } from "./line-ends.js"
 import type { Measure } from "./measure.js"
-import { textArea } from "./preset-geometry.js"
+import { boxAroundWords, textArea } from "./preset-geometry.js"
 import { resolveSlide, slideBackground } from "./resolve-slide.js"
 import type { Rgb } from "./color.js"
 import type { Resolved, ResolvedLine } from "./resolved.js"
@@ -311,8 +311,9 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
   const stored = slide.doom.nodes.get(node.id as NodeId)
   const text = stored === undefined ? undefined : propOf(stored, "text")
   if (stored === undefined || text === undefined || node.text === null) return
-  if (text.resize === "fixed" && measured) {
-    const area = textArea(propOf(stored, "geometry"), box.w, box.h)
+  const geometry = propOf(stored, "geometry")
+  if (measured && geometry?.kind !== "line") {
+    const area = textArea(geometry, box.w, box.h)
     if (text.overflow === "ellipsis") {
       if (node.text.sourceLines !== undefined) {
         const excess = Math.max(0, ...node.text.sourceLines.map((line) => line.ink - line.w))
@@ -321,13 +322,14 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
         slide.found.push({ code: "overflow", node: stored.id, need, room, ellipsis: excess > 0 ? "w" : "h" })
       }
     } else {
-      const need = Math.ceil(slide.measure(text, slide.theme, area.w).h)
-      const room = Math.round(area.h)
+      const words = (width: number | null) => slide.measure(text, slide.theme, width)
+      const need = Math.ceil(boxAroundWords(geometry, box.w, null, words).h)
+      const room = Math.round(box.h)
       if (need > room + spill) slide.found.push({ code: "overflow", node: stored.id, need, room })
     }
   }
   if (measured && node.text.sourceLines === undefined) {
-    const width = propOf(stored, "geometry")?.kind === "preset" ? Infinity : box.w
+    const width = geometry?.kind === "preset" ? Infinity : box.w
     judgeLastLine(slide, stored.id, text, node.text.lines, width)
     judgeBrokenWord(slide, stored.id, text, node.text.lines)
   }

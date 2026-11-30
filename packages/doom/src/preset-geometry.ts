@@ -141,6 +141,40 @@ export function textArea(shaped: Shaped | null | undefined, w: number, h: number
   }
 }
 
+type Size = { readonly w: number; readonly h: number }
+
+const growRounds = 4
+
+export function boxAroundWords(
+  shaped: Shaped | null | undefined,
+  w: number | null,
+  h: number | null,
+  words: (width: number | null) => Size,
+): Size {
+  let width = w
+  let need = words(width)
+  let box = { w: w ?? need.w, h: h ?? need.h }
+  for (let round = 0; round < growRounds; round += 1) {
+    const area = textArea(shaped, box.w, box.h)
+    if (w !== null && area.w !== width) need = words((width = area.w))
+    const wide = w !== null || area.w >= need.w
+    const tall = h !== null || area.h >= need.h
+    if (wide && tall) return box
+    box = {
+      w: wide ? box.w : grownTo(shaped, box, "w", need.w),
+      h: tall ? box.h : grownTo(shaped, box, "h", need.h),
+    }
+  }
+  return box
+}
+
+function grownTo(shaped: Shaped | null | undefined, box: Size, side: keyof Size, need: number): number {
+  const room = textArea(shaped, box.w, box.h)[side]
+  const doubled = { ...box, [side]: 2 * box[side] }
+  const rate = (textArea(shaped, doubled.w, doubled.h)[side] - room) / box[side]
+  return rate > 0 ? box[side] + (need - room) / rate : box[side]
+}
+
 const facing: Readonly<Record<Exclude<Site, "c">, Point>> = {
   t: { x: 0, y: -1 },
   r: { x: 1, y: 0 },

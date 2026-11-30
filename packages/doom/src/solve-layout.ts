@@ -9,6 +9,8 @@ import type { Box, GroupFit, LayoutBox } from "./resolved.js"
 import { cellsOf, offsetOf, spanOf, tracksOf } from "./grid-cells.js"
 import { graphEdges } from "./graph-routes.js"
 import { platesOf } from "./line-label.js"
+import { boxAroundWords } from "./preset-geometry.js"
+import { type Range, fillShares, held } from "./fill-shares.js"
 import { type GraphChild, graphBoxes } from "./solve-graph.js"
 import { plotBoxes } from "./solve-plot.js"
 import type { Node, Doom } from "./doom.js"
@@ -17,7 +19,6 @@ import type { Theme } from "./theme.js"
 type LayoutMeasure = (...args: [...Parameters<Measure>, NodeId]) => ReturnType<Measure>
 
 type Size = { readonly w: number; readonly h: number; readonly fit?: GroupFit }
-type Range = readonly [least: number, most: number]
 type Mode = Sizing["w"]
 type Context = {
   readonly doom: Doom
@@ -92,8 +93,6 @@ function rangesOf(node: Node): { readonly w: Range; readonly h: Range } {
   return { w: [sizing?.minW ?? 0, sizing?.maxW ?? Infinity], h: [sizing?.minH ?? 0, sizing?.maxH ?? Infinity] }
 }
 
-const held = (value: number, [least, most]: Range) => Math.min(Math.max(value, least), most)
-
 function naturalSize(context: Context, node: Node, forcedW: number | null, forcedH: number | null): Size {
   if ((forcedW !== null || forcedH !== null) && freeGroup(node)) return sizeOf(context, node, null, null)
   const mode = modes(node)
@@ -114,27 +113,9 @@ function contentSize(context: Context, node: Node, w: number | null, h: number |
   const text = prop(node, "text")
   const stored = storedBox(node)
   if (text === undefined) return { w: w ?? stored.w, h: h ?? stored.h }
-  const measured = context.measure(text, context.theme, w, undefined, node.id)
-  return { w: w ?? measured.w, h: h ?? measured.h }
-}
-
-function fillShares<T>(fills: readonly T[], room: number, range: (fill: T) => Range): ReadonlyMap<T, number> {
-  const shares = new Map<T, number>()
-  let open = fills
-  let left = room
-  for (;;) {
-    const even = open.length === 0 ? 0 : Math.max(0, left) / open.length
-    const stopped = open.filter((fill) => held(even, range(fill)) !== even)
-    if (stopped.length === 0) {
-      for (const fill of open) shares.set(fill, even)
-      return shares
-    }
-    for (const fill of stopped) {
-      shares.set(fill, held(even, range(fill)))
-      left -= shares.get(fill)!
-    }
-    open = open.filter((fill) => !shares.has(fill))
-  }
+  return boxAroundWords(prop(node, "geometry"), w, h, (width) =>
+    context.measure(text, context.theme, width, undefined, node.id),
+  )
 }
 
 function place(node: Node, x: number, y: number, size: Size, flowing = false): Placed {
