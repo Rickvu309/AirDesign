@@ -1,5 +1,5 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { answers } from "../parts/tick-box.js"
@@ -14,11 +14,11 @@ const quoted = (said: string) => JSON.stringify(said)
 const wording = answers.map(quoted).join(", ")
 const isAnswer = (state: string): state is (typeof answers)[number] => answers.some((each) => each === state)
 
-function checkRow({ check, state }: Check, at: number, kit: Kit): LayoutFrame {
+function checkRow({ check, state }: Check, key: string, kit: Kit): LayoutFrame {
   const open = state === "to do"
   return {
     type: "frame",
-    name: `Check ${String(at)}`,
+    name: `Check: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "row", gap: "{space.250}", padding: flat, align: "top-left" },
@@ -103,12 +103,15 @@ export const checklist = defineBlock({
   },
   variants: [],
   build: ({ items: given }, kit) => {
+    const keys = keysOf(given.map(({ check }) => check))
     let at = 0
-    const groups = read(given).map((group, index): Child => {
-      const rows = group.checks.map((check) => checkRow(check, (at += 1), kit))
+    const stages = read(given)
+    const stageKeys = keysOf(stages.map(({ name }) => name))
+    const groups = stages.map((group, index): Child => {
+      const rows = group.checks.map((check) => checkRow(check, keys[at++]!, kit))
       return {
         type: "frame",
-        name: `Group ${String(index + 1)}`,
+        name: `Group: ${stageKeys[index]!}`,
         props: {
           sizing: { w: "fill", h: "hug" },
           layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },

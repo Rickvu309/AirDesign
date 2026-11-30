@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, type Row, series, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, names, type Row, series, text, keysOf } from "../block-props.js"
 import { niceTicks } from "../nice-ticks.js"
 import {
   chartFrame,
@@ -56,6 +56,7 @@ export const line = defineBlock({
       )
     const ends: readonly Row[] = given.map(([name, values]) => [name, values[lastOf(values)]!])
     const emphasis = lit("line", ends, focus)
+    const keys = keysOf(given.map(([name]) => name))
     const values = given.flatMap(([, each]) => each.flatMap((value) => (value === null ? [] : [value])))
     const digits = digitsOf(values)
     const ticks = niceTicks(values)
@@ -101,13 +102,14 @@ export const line = defineBlock({
               ]),
           ...given
             .toSorted(([a], [b]) => Number(a === focus) - Number(b === focus))
-            .map(([name, values]) =>
-              kit.part("line", {
-                name: `Series ${String(given.findIndex(([each]) => each === name) + 1)}`,
+            .map((each) => {
+              const [name, values] = each
+              return kit.part("line", {
+                name: `Series: ${keys[given.indexOf(each)]!}`,
                 emphasis: emphasis.mark(name),
                 points: values.map((value, i) => (value === null ? null : [across(i), down(value)])),
-              }),
-            ),
+              })
+            }),
           ...(gap === undefined
             ? []
             : [
@@ -121,7 +123,7 @@ export const line = defineBlock({
             kit.part(
               "label",
               {
-                name: `Label ${String(s + 1)}`,
+                name: `Label: ${keys[s]!}`,
                 text: `**${shown(values[lastOf(values)]!, digits, suffix)}** ${name}`,
                 size: "caption",
                 side: "right",

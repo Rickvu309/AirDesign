@@ -73,7 +73,7 @@ describe("the agenda block", () => {
     const map = drawn(board)
     expect(map.texts("Number")).toEqual(["1", "2", "3", "4"])
     expect(map.texts("Topic")).toEqual(board.items.map(({ topic }) => topic))
-    expect(map.at("Item 1").y).toBeLessThan(map.at("Item 4").y)
+    expect(map.at("Item: Nordic pilot results").y).toBeLessThan(map.at("Item: Germany hiring plan").y)
     expect(map.boxes("Topic")[0]!.x).toBeGreaterThan(right(map.boxes("Number")[0]!))
     expect(map.problems()).toEqual([])
   })

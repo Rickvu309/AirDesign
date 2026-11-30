@@ -1,12 +1,12 @@
 import type { Layer } from "../layers.js"
-import { numbered, spanOf } from "./marks.js"
+import { itemsOf, spanOf } from "./marks.js"
 
 const timeline = (layers: readonly Layer[]) => layers.find(({ name }) => name === "Periods")
 
 export const roadmap = {
   "roadmap-timeline-width-share": (layers: readonly Layer[]) => {
     const time = timeline(layers)
-    const body = [...numbered(layers, "Band"), ...numbered(layers, "Name")]
+    const body = [...itemsOf(layers, "Band"), ...itemsOf(layers, "Name")]
     if (time === undefined || body.length === 0) return []
     const { from, to } = spanOf(
       [time, ...body].map(({ box }) => box),
@@ -17,7 +17,7 @@ export const roadmap = {
   },
   "roadmap-time-header-height-share": (layers: readonly Layer[]) => {
     const time = timeline(layers)
-    const bands = numbered(layers, "Band")
+    const bands = itemsOf(layers, "Band")
     if (time === undefined || bands.length === 0) return []
     const { to } = spanOf(
       bands.map(({ box }) => box),

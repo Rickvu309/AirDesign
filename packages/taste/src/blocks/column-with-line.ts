@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, series, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, names, series, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
   digitsOf,
@@ -90,6 +90,7 @@ export const columnWithLine = defineBlock({
     const lineDigits = digitsOf(rates)
     const lastColumn = lastOf(heights)
     const lastPoint = lastOf(rates)
+    const keys = keysOf(periods)
     return chartFrame(
       "Column with line chart",
       "{layout.region.body.w}",
@@ -113,7 +114,7 @@ export const columnWithLine = defineBlock({
               : [
                   kit.part(
                     "bar",
-                    { name: `Column ${String(i + 1)}`, orientation: "vertical" },
+                    { name: `Column: ${keys[i]!}`, orientation: "vertical" },
                     { plot: { x: i, y: [0, height] } },
                   ),
                 ],
@@ -129,7 +130,7 @@ export const columnWithLine = defineBlock({
             points: rates.map((rate, i) => (rate === null ? null : [across(i), down(lineAt(rate))])),
           }),
           ...heights.flatMap((height, i) => {
-            const at = String(i + 1)
+            const key = keys[i]!
             const down = height !== null && height < 0
             return [
               ...(height === null
@@ -138,7 +139,7 @@ export const columnWithLine = defineBlock({
                     kit.part(
                       "value-label",
                       {
-                        name: `Value ${at}`,
+                        name: `Value: ${key}`,
                         text: shown(height, columnDigits, columnSuffix),
                         side: down ? "below" : "above",
                       },
@@ -148,7 +149,7 @@ export const columnWithLine = defineBlock({
               kit.part(
                 "label",
                 {
-                  name: `Name ${at}`,
+                  name: `Name: ${key}`,
                   text: periods[i],
                   emphasis: "muted",
                   size: "caption",
@@ -162,7 +163,7 @@ export const columnWithLine = defineBlock({
             kit.part(
               "value-label",
               {
-                name: `Point ${String(i + 1)}`,
+                name: `Point: ${keys[i]!}`,
                 text: shown(rates[i]!, lineDigits, lineSuffix),
                 side: sideOf(rates, i),
               },

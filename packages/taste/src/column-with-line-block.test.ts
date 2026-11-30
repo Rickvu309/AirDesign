@@ -5,6 +5,7 @@ import { accent, type Box, bottom, centre, drawn, middle, right } from "./testin
 
 const revenue = [412, 455, 398, 486, 571, 634, 702, 768]
 const margin = [14.2, 15.1, 9.8, 13.6, 16.0, 17.4, 18.1, 18.9]
+const years = ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"]
 
 type Spot = { readonly x: number; readonly y: number }
 
@@ -39,16 +40,17 @@ describe("the column with line block", () => {
   it("draws a column per period from the zero line in the accent, each labelled above, with no value axis", () => {
     const chart = drawn("column-with-line", {})
     const zero = chart.at("Zero line")
-    const scale = chart.at("Column 8").h / 768
+    const scale = chart.at("Column: 2025").h / 768
+    expect(years.toSorted((a, b) => chart.at(`Column: ${a}`).x - chart.at(`Column: ${b}`).x)).toEqual(years)
     revenue.forEach((value, i) => {
-      const at = String(i + 1)
-      const column = chart.at(`Column ${at}`)
+      const at = years[i]!
+      const column = chart.at(`Column: ${at}`)
       expect(column.h).toBeCloseTo(value * scale)
       expect(bottom(column)).toBeCloseTo(zero.y)
-      expect(chart.fill(`Column ${at}`)).toEqual(accent)
-      expect(chart.text(`Value ${at}`).chars).toBe(String(value))
-      expect(bottom(chart.at(`Value ${at}`))).toBeCloseTo(column.y)
-      expect(centre(chart.at(`Name ${at}`))).toBeCloseTo(centre(column))
+      expect(chart.fill(`Column: ${at}`)).toEqual(accent)
+      expect(chart.text(`Value: ${at}`).chars).toBe(String(value))
+      expect(bottom(chart.at(`Value: ${at}`))).toBeCloseTo(column.y)
+      expect(centre(chart.at(`Name: ${at}`))).toBeCloseTo(centre(column))
     })
     expect(chart.has("Tick 1")).toBe(false)
     expect(chart.has("Gridline 2")).toBe(false)
@@ -61,8 +63,8 @@ describe("the column with line block", () => {
     expect(doom.propOf(chart.node("Line")!, "stroke")).toMatchObject({ weight: 3 })
     const [points] = pointsOf(chart)
     expect(points).toHaveLength(8)
-    points!.forEach(({ x }, i) => expect(x).toBeCloseTo(centre(chart.at(`Column ${String(i + 1)}`))))
-    const lowestLabel = Math.min(...revenue.map((_, i) => chart.at(`Value ${String(i + 1)}`).y))
+    points!.forEach(({ x }, i) => expect(x).toBeCloseTo(centre(chart.at(`Column: ${years[i]!}`))))
+    const lowestLabel = Math.min(...years.map((year) => chart.at(`Value: ${year}`).y))
     for (const { y } of points!) expect(y).toBeLessThan(lowestLabel)
     const low = points![2]!.y
     const high = points![7]!.y
@@ -71,17 +73,15 @@ describe("the column with line block", () => {
 
   it("labels the line at its first, last, highest and lowest points only, each on the side the line leaves open", () => {
     const chart = drawn("column-with-line", {})
-    const labelled = margin.flatMap((_, i) => (chart.has(`Point ${String(i + 1)}`) ? [i + 1] : []))
-    expect(labelled).toEqual([1, 3, 8])
-    expect(labelled.map((at) => chart.text(`Point ${String(at)}`).chars)).toEqual(["14.2%", "9.8%", "18.9%"])
+    const labelled = years.filter((year) => chart.has(`Point: ${year}`))
+    expect(labelled).toEqual(["2018", "2020", "2025"])
+    expect(labelled.map((at) => chart.text(`Point: ${at}`).chars)).toEqual(["14.2%", "9.8%", "18.9%"])
     const [points] = pointsOf(chart)
-    expect(chart.at("Point 1").y).toBeCloseTo(points![0]!.y)
-    expect(chart.at("Point 3").y).toBeCloseTo(points![2]!.y)
-    expect(bottom(chart.at("Point 8"))).toBeCloseTo(points![7]!.y)
+    expect(chart.at("Point: 2018").y).toBeCloseTo(points![0]!.y)
+    expect(chart.at("Point: 2020").y).toBeCloseTo(points![2]!.y)
+    expect(bottom(chart.at("Point: 2025"))).toBeCloseTo(points![7]!.y)
     for (const at of labelled)
-      points!
-        .slice(1)
-        .forEach((to, i) => expect(crosses(points![i]!, to, inkOf(chart, `Point ${String(at)}`))).toBe(false))
+      points!.slice(1).forEach((to, i) => expect(crosses(points![i]!, to, inkOf(chart, `Point: ${at}`))).toBe(false))
   })
 
   it("names both series at the right end, the columns beside the last column and the line beside its last point", () => {
@@ -91,7 +91,7 @@ describe("the column with line block", () => {
     expect(chart.text("Columns label").chars).toBe("Revenue, $M")
     expect(chart.text("Line label").chars).toBe("Operating margin, %")
     for (const label of ["Columns label", "Line label"]) expect(chart.at(label).x).toBeCloseTo(right(area))
-    expect(middle(chart.at("Columns label"))).toBeCloseTo(middle(chart.at("Column 8")))
+    expect(middle(chart.at("Columns label"))).toBeCloseTo(middle(chart.at("Column: 2025")))
     expect(middle(chart.at("Line label"))).toBeCloseTo(points![7]!.y)
   })
 
@@ -103,15 +103,15 @@ describe("the column with line block", () => {
       note: "2023: no audited figures",
     })
     const zero = chart.at("Zero line")
-    expect(chart.at("Column 2").y).toBeCloseTo(zero.y)
-    expect(chart.at("Value 2").y).toBeCloseTo(bottom(chart.at("Column 2")))
-    expect(bottom(chart.at("Name 2"))).toBeCloseTo(zero.y)
-    expect(chart.has("Column 3")).toBe(false)
-    expect(chart.has("Value 3")).toBe(false)
-    expect(chart.text("Name 3").chars).toBe("2023")
+    expect(chart.at("Column: 2022").y).toBeCloseTo(zero.y)
+    expect(chart.at("Value: 2022").y).toBeCloseTo(bottom(chart.at("Column: 2022")))
+    expect(bottom(chart.at("Name: 2022"))).toBeCloseTo(zero.y)
+    expect(chart.has("Column: 2023")).toBe(false)
+    expect(chart.has("Value: 2023")).toBe(false)
+    expect(chart.text("Name: 2023").chars).toBe("2023")
     const runs = pointsOf(chart)
     expect(runs.map((run) => run.length)).toEqual([2, 1])
-    expect(runs[1]![0]!.x).toBeCloseTo(centre(chart.at("Column 4")))
+    expect(runs[1]![0]!.x).toBeCloseTo(centre(chart.at("Column: 2024")))
     expect(chart.text("Note").chars.replace("\u00a0", " ")).toBe("2023: no audited figures")
     expect(chart.problems()).toEqual([])
   })

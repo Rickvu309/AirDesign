@@ -1,5 +1,5 @@
 import type { Resolved, Theme, TreeNode, Variables } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, focusIn, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, focusIn, items, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -52,21 +52,21 @@ const standing = (dates: string, dated: boolean, state: string) =>
 
 const detail = (
   { dates, activities }: { readonly dates: string; readonly activities: string },
-  at: number,
+  key: string,
   { dated, state }: { readonly dated: boolean; readonly state: string },
   kit: Kit,
 ): Child => {
   const line = standing(dates, dated, state)
   return {
     type: "frame",
-    name: `Detail ${String(at + 1)}`,
+    name: `Detail: ${key}`,
     props: { sizing: { w: "fill", h: "hug" }, layout: under },
     children: [
       ...(line === ""
         ? []
-        : [kit.part("label", { name: `Standing ${String(at + 1)}`, text: line, size: "small", emphasis: "muted" })]),
+        : [kit.part("label", { name: `Standing: ${key}`, text: line, size: "small", emphasis: "muted" })]),
       kit.part("list-item", {
-        name: `Activities ${String(at + 1)}`,
+        name: `Activities: ${key}`,
         text: activities.trim() === "" ? toBeDefined : activities,
         size: "caption",
       }),
@@ -115,6 +115,7 @@ export const phases = defineBlock({
       throw new BlockPropertyError("phases", `phases: two phases are named "${twice}"; give each phase its own name`)
     const now = names.indexOf(focusIn("phases", focus, names))
     const dated = phases.some(({ dates }) => dates.trim() !== "")
+    const keys = keysOf(names)
     return {
       type: "frame",
       name: "Phases",
@@ -128,7 +129,7 @@ export const phases = defineBlock({
           "Band",
           phases.map(({ name }, at) =>
             kit.part("chevron", {
-              name: `Phase ${String(at + 1)}`,
+              name: `Phase: ${keys[at]!}`,
               text: name,
               tail: at === 0 ? "flat" : "notched",
               tone: now >= 0 && at <= now ? "light" : "quiet",
@@ -138,7 +139,7 @@ export const phases = defineBlock({
         ),
         rowOf(
           "Details",
-          phases.map((phase, at) => detail(phase, at, { dated, state: stateOf(at, now) }, kit)),
+          phases.map((phase, at) => detail(phase, keys[at]!, { dated, state: stateOf(at, now) }, kit)),
         ),
       ],
     }

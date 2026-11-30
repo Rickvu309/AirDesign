@@ -63,6 +63,8 @@ const targets = {
   suffix: "%",
 }
 
+const [materials, power] = ["Sustainable materials", "Renewable power"]
+
 const many = Array.from({ length: 8 }, (_, at) => ({
   goal: `Goal number ${String(at + 1)}`,
   period: "by 2030",
@@ -73,26 +75,32 @@ const many = Array.from({ length: 8 }, (_, at) => ({
 describe("the progress bars block", () => {
   it("fills each track to its own target and gives every goal the same track", () => {
     const map = drawn(targets)
-    expect(map.share("Bar 1")).toBeCloseTo(15 / 60)
-    expect(map.share("Bar 2")).toBeCloseTo(72 / 90)
-    expect(map.at("Bar 2").w).toBeCloseTo(map.at("Bar 1").w)
-    expect(map.at("Bar 2").x).toBeCloseTo(map.at("Bar 1").x)
+    expect(map.share(`Bar: ${materials}`)).toBeCloseTo(15 / 60)
+    expect(map.share(`Bar: ${power}`)).toBeCloseTo(72 / 90)
+    expect(map.at(`Bar: ${power}`).w).toBeCloseTo(map.at(`Bar: ${materials}`).w)
+    expect(map.at(`Bar: ${power}`).x).toBeCloseTo(map.at(`Bar: ${materials}`).x)
     expect(map.problems()).toEqual([])
   })
 
   it("states each goal's current value and its target with the period, beside the track", () => {
     const map = drawn(targets)
-    expect([map.text("Value 1"), map.text("Target 1")]).toEqual(["15%", "60% target by 2030"])
-    expect([map.text("Value 2"), map.text("Target 2")]).toEqual(["72%", "90% target by 2027"])
-    expect(map.at("Value 1").x).toBeGreaterThanOrEqual(map.at("Bar 1").x + map.at("Bar 1").w)
-    expect(map.text("Name 1")).toBe("Sustainable materials")
+    expect([map.text(`Value: ${materials}`), map.text(`Target: ${materials}`)]).toEqual(["15%", "60% target by 2030"])
+    expect([map.text(`Value: ${power}`), map.text(`Target: ${power}`)]).toEqual(["72%", "90% target by 2027"])
+    expect(map.at(`Value: ${materials}`).x).toBeGreaterThanOrEqual(
+      map.at(`Bar: ${materials}`).x + map.at(`Bar: ${materials}`).w,
+    )
+    expect(map.text(`Name: ${materials}`)).toBe("Sustainable materials")
   })
 
   it("sets each goal's name against its track, so the names share a right edge", () => {
     const map = drawn(targets)
-    expect([map.align("Name 1"), map.align("Name 2")]).toEqual([["right"], ["right"]])
-    expect(map.at("Name 1").x + map.at("Name 1").w).toBeCloseTo(map.at("Name 2").x + map.at("Name 2").w)
-    expect(map.at("Name 1").x + map.at("Name 1").w).toBeLessThanOrEqual(map.at("Bar 1").x)
+    expect([map.align(`Name: ${materials}`), map.align(`Name: ${power}`)]).toEqual([["right"], ["right"]])
+    expect(map.at(`Name: ${materials}`).x + map.at(`Name: ${materials}`).w).toBeCloseTo(
+      map.at(`Name: ${power}`).x + map.at(`Name: ${power}`).w,
+    )
+    expect(map.at(`Name: ${materials}`).x + map.at(`Name: ${materials}`).w).toBeLessThanOrEqual(
+      map.at(`Bar: ${materials}`).x,
+    )
   })
 
   it("fills the whole track and says the target is exceeded when a goal is past it", () => {
@@ -100,8 +108,11 @@ describe("the progress bars block", () => {
       ...targets,
       goals: [{ goal: "Packaging recyclable", period: "by 2030", value: 91, target: 90 }],
     })
-    expect(map.share("Bar 1")).toBeCloseTo(1)
-    expect([map.text("Value 1"), map.text("Target 1")]).toEqual(["91%", "90% target exceeded"])
+    expect(map.share("Bar: Packaging recyclable")).toBeCloseTo(1)
+    expect([map.text("Value: Packaging recyclable"), map.text("Target: Packaging recyclable")]).toEqual([
+      "91%",
+      "90% target exceeded",
+    ])
     expect(map.problems()).toEqual([])
   })
 
@@ -110,8 +121,11 @@ describe("the progress bars block", () => {
       ...targets,
       goals: [{ goal: "Water drawn from stressed basins", period: "by 2030", value: null, target: 40 }],
     })
-    expect(map.share("Bar 1")).toBeCloseTo(0)
-    expect([map.text("Value 1"), map.text("Target 1")]).toEqual(["No data yet", "40% target by 2030"])
+    expect(map.share("Bar: Water drawn from stressed basins")).toBeCloseTo(0)
+    expect([
+      map.text("Value: Water drawn from stressed basins"),
+      map.text("Target: Water drawn from stressed basins"),
+    ]).toEqual(["No data yet", "40% target by 2030"])
     expect(map.problems()).toEqual([])
   })
 
@@ -125,9 +139,11 @@ describe("the progress bars block", () => {
         { goal: "Packaging recyclable", period: "by 2030", value: 41, target: 95 },
       ],
     })
-    expect(two.at("Goal 1").h).toBeCloseTo(four.at("Goal 1").h)
-    expect(two.at("Bar 1").h).toBeCloseTo(four.at("Bar 1").h)
-    expect(two.at("Goal 2").y - two.at("Goal 1").y).toBeCloseTo(four.at("Goal 2").y - four.at("Goal 1").y)
+    expect(two.at(`Goal: ${materials}`).h).toBeCloseTo(four.at(`Goal: ${materials}`).h)
+    expect(two.at(`Bar: ${materials}`).h).toBeCloseTo(four.at(`Bar: ${materials}`).h)
+    expect(two.at(`Goal: ${power}`).y - two.at(`Goal: ${materials}`).y).toBeCloseTo(
+      four.at(`Goal: ${power}`).y - four.at(`Goal: ${materials}`).y,
+    )
   })
 
   it("wraps a long goal name in its column and leaves every track the same length", () => {
@@ -143,16 +159,17 @@ describe("the progress bars block", () => {
         ...targets.goals.slice(1),
       ],
     })
-    expect(map.at("Name 1").h).toBeGreaterThan(map.at("Name 2").h)
-    expect(map.at("Bar 1").w).toBeCloseTo(map.at("Bar 2").w)
+    const long = "Sustainable materials in net merchandise value across every"
+    expect(map.at(`Name: ${long}`).h).toBeGreaterThan(map.at(`Name: ${power}`).h)
+    expect(map.at(`Bar: ${long}`).w).toBeCloseTo(map.at(`Bar: ${power}`).w)
     expect(map.problems()).toEqual([])
   })
 
   it("lights the goal in focus and mutes the rest", () => {
     const map = drawn({ ...targets, focus: "Renewable power" })
-    expect(map.fill("Bar 2")).toMatchObject({ color: { var: "accent1" } })
-    expect(map.fill("Bar 1")).toMatchObject({ color: { var: "text2" } })
-    expect(drawn(targets).fill("Bar 1")).toEqual(drawn(targets).fill("Bar 2"))
+    expect(map.fill(`Bar: ${power}`)).toMatchObject({ color: { var: "accent1" } })
+    expect(map.fill(`Bar: ${materials}`)).toMatchObject({ color: { var: "text2" } })
+    expect(drawn(targets).fill(`Bar: ${materials}`)).toEqual(drawn(targets).fill(`Bar: ${power}`))
   })
 
   it("draws the block with no header when the title and subtitle are empty", () => {

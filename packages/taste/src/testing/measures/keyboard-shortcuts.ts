@@ -1,4 +1,5 @@
 import { isText, type Layer, type TextLayer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
 const median = (values: readonly number[]) => {
   const sorted = values.toSorted((a, b) => a - b)
@@ -9,7 +10,7 @@ const median = (values: readonly number[]) => {
 const keycaps = (layers: readonly Layer[]) => layers.filter(isText).filter(({ name }) => name.startsWith("Key "))
 
 const rowsOf = (layers: readonly Layer[]) => {
-  const rows = layers.filter(({ name }) => name.startsWith("Shortcut "))
+  const rows = itemsOf(layers, "Shortcut")
   const within = (row: Layer, layer: Layer): boolean => {
     const parent = layers.find(({ id }) => id === layer.parent)
     return parent !== undefined && (parent.id === row.id || within(row, parent))

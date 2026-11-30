@@ -1,4 +1,4 @@
-import { blockRules, focusIn, type Item, items, text } from "../block-props.js"
+import { blockRules, focusIn, type Item, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
 const slots = ["time", "lead", "purpose"] as const
@@ -45,6 +45,7 @@ export const agenda = defineBlock({
       topics.map(({ topic }) => topic),
     )
     const meeting = isMeeting(topics)
+    const keys = keysOf(topics.map(({ topic }) => topic))
     return {
       type: "frame",
       name: "Agenda",
@@ -55,7 +56,7 @@ export const agenda = defineBlock({
       },
       children: topics.map((item, at) =>
         kit.part("agenda-item", {
-          name: `Item ${String(at + 1)}`,
+          name: `Item: ${keys[at]!}`,
           number: at + 1,
           topic: item.topic,
           detail: detailOf(item, meeting),

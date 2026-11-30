@@ -1,9 +1,9 @@
 import { isText, type Layer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
 export const kpiWithTrend = {
   "kpit-number-size": (layers: readonly Layer[]) =>
-    layers
+    itemsOf(layers, "Number")
       .filter(isText)
-      .filter(({ name }) => name.startsWith("Number"))
       .map(({ fontSize }) => fontSize),
 }

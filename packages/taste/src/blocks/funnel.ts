@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Stage, stages } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Stage, stages, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -44,7 +44,7 @@ function checked(given: readonly Stage[]): readonly Stage[] {
   return given
 }
 
-function lane(kit: Kit, at: number, count: number, words: string, form: Form): LayoutFrame {
+function lane(kit: Kit, key: string, at: number, count: number, words: string, form: Form): LayoutFrame {
   const step = (1 - rules.neck) / (count - 1)
   const top = 1 - at * step
   const neck = at === count - 1
@@ -58,7 +58,7 @@ function lane(kit: Kit, at: number, count: number, words: string, form: Form): L
   const last = kept.findLast(({ track }) => track > 0 && track < tracks.length - 1)!.track
   return {
     type: "frame",
-    name: `Lane ${String(at + 1)}`,
+    name: `Lane: ${key}`,
     props: {
       sizing: { w: "fill", h: "fill" },
       cell: { row: at * 2, col: columns[form].lanes, rowSpan: 2 },
@@ -73,7 +73,7 @@ function lane(kit: Kit, at: number, count: number, words: string, form: Form): L
     children: [
       kit.part(
         "tier",
-        { name: `Tier ${String(at + 1)}`, taper: slant / top },
+        { name: `Tier: ${key}`, taper: slant / top },
         { cell: { row: 0, col: column(first), colSpan: column(last) - column(first) + 1 } },
       ),
       ...(words === ""
@@ -81,7 +81,7 @@ function lane(kit: Kit, at: number, count: number, words: string, form: Form): L
         : [
             {
               type: "frame",
-              name: `Count ${String(at + 1)}`,
+              name: `Count: ${key}`,
               props: {
                 sizing: { w: "fill", h: "fill" },
                 cell: { row: 0, col: column(2) },
@@ -89,7 +89,7 @@ function lane(kit: Kit, at: number, count: number, words: string, form: Form): L
               },
               children: [
                 kit.part("value-label", {
-                  name: `Value ${String(at + 1)}`,
+                  name: `Value: ${key}`,
                   text: words,
                   on: "accent",
                   size: "large",
@@ -103,7 +103,7 @@ function lane(kit: Kit, at: number, count: number, words: string, form: Form): L
   }
 }
 
-function drop(kit: Kit, given: readonly Stage[], at: number, form: Form): readonly Child[] {
+function drop(kit: Kit, given: readonly Stage[], key: string, at: number, form: Form): readonly Child[] {
   const { count, reason = "" } = given[at]!
   const before = given[at - 1]?.count
   const lost = typeof count === "number" && typeof before === "number" ? before - count : 0
@@ -111,7 +111,7 @@ function drop(kit: Kit, given: readonly Stage[], at: number, form: Form): readon
     ...(lost > 0
       ? [
           kit.part("delta", {
-            name: `Lost ${String(at + 1)}`,
+            name: `Lost: ${key}`,
             value: grouped.format(lost),
             direction: "down",
             better: "up",
@@ -120,13 +120,13 @@ function drop(kit: Kit, given: readonly Stage[], at: number, form: Form): readon
           }),
         ]
       : []),
-    ...(reason.trim() === "" ? [] : [kit.part("caption", { name: `Reason ${String(at + 1)}`, text: reason })]),
+    ...(reason.trim() === "" ? [] : [kit.part("caption", { name: `Reason: ${key}`, text: reason })]),
   ]
   if (said.length === 0) return []
   return [
     {
       type: "frame",
-      name: `Drop ${String(at + 1)}`,
+      name: `Drop: ${key}`,
       props: {
         sizing: { w: "fill", h: "fill" },
         cell: { row: at * 2 - 1, col: form === "beside" ? columns.beside.drops : columns.compact.names, rowSpan: 2 },
@@ -164,6 +164,7 @@ export const funnel = defineBlock({
   build: ({ stages: raw }, kit, form) => {
     const given = checked(raw)
     const counted = given.some(({ count }) => typeof count === "number")
+    const keys = keysOf(given.map(({ name }) => name))
     return {
       type: "frame",
       name: "Funnel",
@@ -190,10 +191,11 @@ export const funnel = defineBlock({
         },
       },
       children: given.flatMap(({ name, count }, at) => {
-        const dropped = drop(kit, given, at, form)
+        const key = keys[at]!
+        const dropped = drop(kit, given, key, at, form)
         const stage: LayoutFrame = {
           type: "frame",
-          name: `Stage ${String(at + 1)}`,
+          name: `Stage: ${key}`,
           props: {
             sizing: { w: "fill", h: "fill" },
             cell: { row: at * 2, col: columns[form].names, rowSpan: 2 },
@@ -206,14 +208,14 @@ export const funnel = defineBlock({
           },
           children: [
             kit.part("label", {
-              name: `Name ${String(at + 1)}`,
+              name: `Name: ${key}`,
               text: name,
               align: form === "beside" ? "right" : "left",
             }),
           ],
         }
         const words = !counted ? "" : typeof count === "number" ? grouped.format(count) : notMeasured
-        return [stage, lane(kit, at, given.length, words, form), ...dropped]
+        return [stage, lane(kit, key, at, given.length, words, form), ...dropped]
       }),
     }
   },

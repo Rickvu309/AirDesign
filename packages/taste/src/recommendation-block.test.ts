@@ -45,7 +45,7 @@ describe("recommendation", () => {
     it(`sets the statement and its reasons at one size, the statement bold in the only box, in ${id}`, () => {
       const drawing = drawn({}, { theme, size: wide!.size })
       const statement = drawing.layer("Statement")
-      const reasons = drawing.names.filter((name) => /^Reason \d+$/.test(name)).map(drawing.layer)
+      const reasons = drawing.names.filter((name) => name.startsWith("Reason: ")).map(drawing.layer)
       expect(reasons).toHaveLength(3)
       for (const reason of reasons) expect(statement.size).toBe(reason.size)
       expect(doom.propOf(statement.stored, "text")!.spans.every(({ bold }) => bold === true)).toBe(true)

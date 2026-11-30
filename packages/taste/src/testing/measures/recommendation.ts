@@ -1,7 +1,8 @@
 import { isText, type Layer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
 const statement = (layers: readonly Layer[]) => layers.filter(isText).filter(({ name }) => name === "Statement")
-const reasons = (layers: readonly Layer[]) => layers.filter(isText).filter(({ name }) => /^Reason \d+$/.test(name))
+const reasons = (layers: readonly Layer[]) => itemsOf(layers.filter(isText), "Reason")
 
 export const recommendation = {
   "recommendation-reasons": (layers: readonly Layer[]) => [reasons(layers).length],

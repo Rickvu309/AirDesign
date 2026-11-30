@@ -1,10 +1,10 @@
 import { isText, type Layer } from "../layers.js"
-import { numbered } from "./marks.js"
+import { itemsOf } from "./marks.js"
 
 const figures = (layers: readonly Layer[]) => {
   const texts = layers.filter(isText)
-  return numbered(texts, "Number").flatMap((number) => {
-    const label = numbered(texts, "Label").find(({ parent }) => parent === number.parent)
+  return itemsOf(texts, "Number").flatMap((number) => {
+    const label = itemsOf(texts, "Label").find(({ parent }) => parent === number.parent)
     return label === undefined ? [] : [{ number, label }]
   })
 }

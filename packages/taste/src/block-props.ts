@@ -376,6 +376,24 @@ export function records(
   }
 }
 
+const keyLength = 60
+
+export function keysOf(
+  labels: readonly string[],
+  fallback: (at: number) => string = (at) => String(at + 1),
+  taken: readonly string[] = [],
+): readonly string[] {
+  const used = new Set(taken)
+  return labels.map((label, at) => {
+    const said = [...label.replace(/\s+/gu, " ").trim()].slice(0, keyLength).join("").trim()
+    const base = said === "" || taken.includes(said) ? fallback(at) : said
+    let key = base
+    for (let count = 2; used.has(key); count += 1) key = `${base} ${String(count)}`
+    used.add(key)
+    return key
+  })
+}
+
 export function focusIn(block: string, focus: string, names: readonly string[]): string {
   if (focus === "" || names.includes(focus)) return focus
   const listed = names.map((name) => JSON.stringify(name)).join(", ")

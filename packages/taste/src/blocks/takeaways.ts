@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, items, keysOf } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
 const counts = blockRules({ fewest: 3, withSupport: 5, most: 9, leadWords: 20 })
@@ -56,6 +56,7 @@ export const takeaways = defineBlock({
         "points",
         "takeaways: six or more points take leads only. Empty every support, or keep five points.",
       )
+    const keys = keysOf(points.map(({ lead }) => lead))
     return {
       type: "frame",
       name: "Takeaways",
@@ -67,13 +68,13 @@ export const takeaways = defineBlock({
       children: points.map(({ lead, support }, at) =>
         kit.part(
           "rule",
-          { name: `Takeaway ${String(at + 1)}` },
+          { name: `Takeaway: ${keys[at]!}` },
           {
             sizing: { w: "fill", h: "hug" },
             layout: { mode: "column", gap: 0, padding: { t: "{space.300}", r: 0, b: 0, l: 0 }, align: "top-left" },
             children: [
               kit.part("takeaway", {
-                name: `Point ${String(at + 1)}`,
+                name: `Point: ${keys[at]!}`,
                 lead,
                 support: support.trim(),
                 marker: marker === "number" ? "number" : "none",

@@ -1,4 +1,4 @@
-import { blockRules, choice, type Emphasis, focusIn, type Row } from "../block-props.js"
+import { blockRules, choice, type Emphasis, focusIn, type Row, keysOf } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/definition.js"
@@ -38,12 +38,13 @@ export const valueTicks = (ticks: Ticks, kit: Kit) =>
 
 export function periodLabels(periods: readonly string[], y: number, kit: Kit) {
   const named = namedPeriods(periods.length)
+  const keys = keysOf(periods)
   return periods.flatMap((period, i) =>
     named.has(i)
       ? [
           kit.part(
             "label",
-            { name: `Period ${String(i + 1)}`, text: period, emphasis: "muted", size: "caption", side: "below" },
+            { name: `Period: ${keys[i]!}`, text: period, emphasis: "muted", size: "caption", side: "below" },
             { plot: { x: i, y } },
           ),
         ]

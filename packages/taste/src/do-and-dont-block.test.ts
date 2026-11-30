@@ -38,7 +38,12 @@ describe("do and don't", () => {
     const [header, ...pairs] = rows
     expect(header!.children.map(nameOf)).toEqual(["Do", "Don’t"])
     expect(header!.children.map(textOf)).toEqual(["Do", "Don’t"])
-    expect(pairs.map(nameOf)).toEqual(["Pair 1", "Pair 2", "Pair 3", "Pair 4"])
+    expect(pairs.map(nameOf)).toEqual([
+      "Pair: State the finding in the title: “Churn fell 4 points after t",
+      "Pair: Round to what the decision needs: $4.2M",
+      "Pair: Start bars at zero so their lengths compare",
+      "Pair: Name the source and its date under each chart",
+    ])
     for (const { children } of pairs) {
       const [right, wrong] = children
       expect(right!.box.x).toBeLessThan(wrong!.box.x)

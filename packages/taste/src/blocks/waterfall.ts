@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, row, rows, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, row, rows, text, keysOf } from "../block-props.js"
 import { chartFrame, digitsOf, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./definition.js"
 
@@ -56,6 +56,7 @@ export const waterfall = defineBlock({
       }),
       { name: end, from: 0, to: level, value: level, tone: "total" },
     ]
+    const keys = keysOf(names)
     const levels = bars.flatMap(({ from, to }) => [from, to])
     const lowest = Math.min(0, ...levels)
     const high = Math.max(0, ...levels)
@@ -83,12 +84,12 @@ export const waterfall = defineBlock({
             .map((_, i) =>
               kit.part(
                 "step-line",
-                { name: `Step line ${String(i + 1)}` },
+                { name: `Step line: ${keys[i]!} to ${keys[i + 1]!}` },
                 { plot: { x: [i, i + 1], y: bars[i]!.to, align: "center-center", between: "marks" } },
               ),
             ),
           ...bars.flatMap(({ name, from, to, value, tone }, i) => {
-            const at = String(i + 1)
+            const key = keys[i]!
             const total = tone === "total"
             const falls = to < from
             return [
@@ -97,14 +98,14 @@ export const waterfall = defineBlock({
                 : [
                     kit.part(
                       "bar",
-                      { name: `Bar ${at}`, orientation: "vertical", tone },
+                      { name: `Bar: ${key}`, orientation: "vertical", tone },
                       { plot: { x: i, y: [from, to] } },
                     ),
                   ]),
               kit.part(
                 "value-label",
                 {
-                  name: `Value ${at}`,
+                  name: `Value: ${key}`,
                   text: total ? shown(value, digits, suffix) : signed(value, digits, suffix),
                   emphasis: total ? "emphasised" : "default",
                   side: falls ? "below" : "above",
@@ -113,7 +114,7 @@ export const waterfall = defineBlock({
               ),
               kit.part(
                 "label",
-                { name: `Name ${at}`, text: name, emphasis: "muted", size: "caption", side: "below" },
+                { name: `Name: ${key}`, text: name, emphasis: "muted", size: "caption", side: "below" },
                 { plot: { x: [i - half, i + half], y: low } },
               ),
             ]

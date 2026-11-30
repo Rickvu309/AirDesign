@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./definition.js"
 
@@ -54,11 +54,12 @@ export const statStrip = defineBlock({
       )
     const icons = figures.every(({ icon = "" }) => icon.trim() !== "")
     const size = sizes[form]
+    const keys = keysOf(figures.map(({ label }) => label))
     const factOf = ({ figure, label, source = "", icon = "" }: Figure, at: number): Child => {
-      const n = String(at + 1)
+      const key = keys[at]!
       return kit.part(
         "rule",
-        { name: `Figure ${n}` },
+        { name: `Figure: ${key}` },
         {
           cell: { row: 0, col: at },
           sizing: { w: "fill", h: "hug" },
@@ -69,12 +70,12 @@ export const statStrip = defineBlock({
             align: "top-left",
           },
           children: [
-            ...(icons ? [kit.part("icon-badge", { name: `Icon ${n}`, icon, size: size.icon })] : []),
-            kit.part("big-number", { name: `Number ${n}`, text: figure, size: size.figure }),
-            kit.part("label", { name: `Label ${n}`, text: label, size: size.label }),
+            ...(icons ? [kit.part("icon-badge", { name: `Icon: ${key}`, icon, size: size.icon })] : []),
+            kit.part("big-number", { name: `Number: ${key}`, text: figure, size: size.figure }),
+            kit.part("label", { name: `Label: ${key}`, text: label, size: size.label }),
             ...(source.trim() === ""
               ? []
-              : [kit.part("label", { name: `Source ${n}`, text: source, size: "caption", emphasis: "muted" })]),
+              : [kit.part("label", { name: `Source: ${key}`, text: source, size: "caption", emphasis: "muted" })]),
           ],
         },
       )

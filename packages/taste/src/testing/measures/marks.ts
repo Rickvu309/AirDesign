@@ -1,7 +1,7 @@
 import type { Layer } from "../layers.js"
 
-export const numbered = <T extends Layer>(layers: readonly T[], prefix: string): readonly T[] =>
-  layers.filter(({ name }) => new RegExp(`^${prefix} [0-9]+$`).test(name))
+export const itemsOf = <T extends Layer>(layers: readonly T[], role: string): readonly T[] =>
+  layers.filter(({ name }) => name.startsWith(`${role}: `))
 
 export function median(values: readonly number[]): number {
   const sorted = values.toSorted((a, b) => a - b)

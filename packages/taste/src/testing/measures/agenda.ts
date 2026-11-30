@@ -1,4 +1,5 @@
 import { isText, type Layer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
 const median = (values: readonly number[]) => {
   const sorted = values.toSorted((a, b) => a - b)
@@ -19,7 +20,7 @@ const details = (layers: readonly Layer[]) =>
     .toSorted((a, b) => a.box.y - b.box.y)
 
 export const agenda = {
-  "agenda-item-count": (layers: readonly Layer[]) => [layers.filter(({ name }) => /^Item \d+$/.test(name)).length],
+  "agenda-item-count": (layers: readonly Layer[]) => [itemsOf(layers, "Item").length],
   "agenda-item-size": (layers: readonly Layer[]) => topics(layers).map(({ fontSize }) => fontSize),
   "agenda-detail-offset": (layers: readonly Layer[]) => {
     const names = topics(layers)

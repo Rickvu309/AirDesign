@@ -1,13 +1,13 @@
 import type { Layer } from "../layers.js"
-import { median, spanOf } from "./marks.js"
+import { itemsOf, median, spanOf } from "./marks.js"
 
 const percent = 100
 
 const stacksOf = (layers: readonly Layer[]) => {
-  const stacks = new Map<string, Layer["box"][]>()
-  for (const { name, box } of layers) {
-    const period = /^Segment ([0-9]+)\.[0-9]+$/.exec(name)?.[1]
-    if (period !== undefined) stacks.set(period, [...(stacks.get(period) ?? []), box])
+  const stacks = new Map<number, Layer["box"][]>()
+  for (const { box } of itemsOf(layers, "Segment")) {
+    const column = Math.round(box.x)
+    stacks.set(column, [...(stacks.get(column) ?? []), box])
   }
   return [...stacks.values()]
     .map((boxes) => ({ x: spanOf(boxes, "x", "w"), y: spanOf(boxes, "y", "h") }))

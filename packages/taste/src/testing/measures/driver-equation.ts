@@ -4,8 +4,8 @@ const row = (layers: readonly Layer[]) => {
   const root = layers.find(({ name }) => name === "Driver equation")
   return layers.filter(({ parent }) => parent === root?.id).toSorted((a, b) => a.box.x - b.box.x)
 }
-const isTerm = ({ name }: Layer) => /^Driver \d+$/.test(name)
-const isOperator = ({ name }: Layer) => /^(Times|Plus|Minus|Over) \d+$/.test(name) || name === "Equals"
+const isTerm = ({ name }: Layer) => name.startsWith("Driver: ")
+const isOperator = ({ name }: Layer) => /^(Times|Plus|Minus|Over): /.test(name) || name === "Equals"
 
 export const driverEquation = {
   "term-count": (layers: readonly Layer[]) => [row(layers).filter(isTerm).length],

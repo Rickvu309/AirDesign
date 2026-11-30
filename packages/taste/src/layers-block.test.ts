@@ -46,6 +46,13 @@ const refusal = (props: object) => {
   throw new Error(`layers drew ${JSON.stringify(props)}`)
 }
 
+const levels = [
+  { band: "Channels", part: "Mobile app" },
+  { band: "Products", part: "Payments" },
+  { band: "Data", part: "Customer record" },
+  { band: "Infrastructure", part: "Cloud hosting" },
+] as const
+
 const stack = [
   { name: "Apps", parts: "Web\nMobile", gives: "" },
   { name: "Services", parts: "Orders\nBilling", gives: "One API for every app" },
@@ -62,26 +69,26 @@ describe("the layers block", () => {
 
   it("stacks one full-width band per level in the order given, the last at the bottom, each name level with its parts and larger than the words inside", () => {
     const layers = drawn({})
-    const bands = [1, 2, 3, 4].map((at) => layers.box(`Band ${String(at)}`)!)
+    const bands = levels.map(({ band }) => layers.box(`Band: ${band}`)!)
     for (const [at, band] of bands.entries()) {
       expect(band.x).toBe(bands[0]!.x)
       expect(band.w).toBe(bands[0]!.w)
       if (at > 0) expect(band.y).toBeGreaterThan(bands[at - 1]!.y + bands[at - 1]!.h)
     }
-    expect(layers.text("Band name 4")!.chars).toBe("Infrastructure")
-    for (const at of [1, 2, 3, 4]) {
-      const name = layers.box(`Band name ${String(at)}`)!
-      const part = layers.box(`Part ${String(at)}.1`)!
+    expect(layers.text("Band name: Infrastructure")!.chars).toBe("Infrastructure")
+    for (const { band, part: first } of levels) {
+      const name = layers.box(`Band name: ${band}`)!
+      const part = layers.box(`Part: ${first}`)!
       expect(name.x + name.w).toBeLessThan(part.x)
-      expect(layers.text(`Band name ${String(at)}`)!.size).toBeGreaterThan(layers.text(`Part ${String(at)}.1`)!.size)
+      expect(layers.text(`Band name: ${band}`)!.size).toBeGreaterThan(layers.text(`Part: ${first}`)!.size)
     }
     const middle = ({ y, h }: Box) => y + h / 2
-    for (const at of [1, 2, 3, 4]) {
-      const name = layers.box(`Band name ${String(at)}`)!
-      const part = layers.box(`Part ${String(at)}.1`)!
+    for (const { band, part: first } of levels) {
+      const name = layers.box(`Band name: ${band}`)!
+      const part = layers.box(`Part: ${first}`)!
       expect(middle(name)).toBeCloseTo(middle(part), 0)
-      const gives = layers.box(`Gives ${String(at)}`)!
-      expect(layers.text(`Gives ${String(at)}`)!.size).toBeLessThan(layers.text(`Band name ${String(at)}`)!.size)
+      const gives = layers.box(`Gives: ${band}`)!
+      expect(layers.text(`Gives: ${band}`)!.size).toBeLessThan(layers.text(`Band name: ${band}`)!.size)
       expect(gives.x).toBe(part.x)
       expect(gives.y).toBeGreaterThan(part.y + part.h)
     }
@@ -90,7 +97,7 @@ describe("the layers block", () => {
   it("keeps a band with no parts and says it is empty", () => {
     const layers = drawn({ bands: stack.map((band, at) => (at === 1 ? { ...band, parts: "" } : band)) })
     expect(layers.problems).toEqual([])
-    expect(layers.text("Parts 2")!.chars).toBe("Nothing at this level yet")
+    expect(layers.text("Parts: Services")!.chars).toBe("Nothing at this level yet")
   })
 
   it("brackets neighbouring bands beside the stack and names the group", () => {
@@ -99,13 +106,13 @@ describe("the layers block", () => {
       groups: [{ name: "Run by the platform team", from: "Services", to: "Platform" }],
     })
     expect(layers.problems).toEqual([])
-    const bracket = layers.box("Bracket 1")!
-    const upper = layers.box("Band 2")!
-    const lower = layers.box("Band 3")!
+    const bracket = layers.box("Bracket: Run by the platform team")!
+    const upper = layers.box("Band: Services")!
+    const lower = layers.box("Band: Platform")!
     expect(bracket.x).toBeGreaterThan(upper.x + upper.w)
     expect(bracket.y).toBeCloseTo(upper.y, 0)
     expect(bracket.y + bracket.h).toBeCloseTo(lower.y + lower.h, 0)
-    expect(layers.box("Group name 1")!.x).toBeGreaterThan(bracket.x + bracket.w)
+    expect(layers.box("Group name: Run by the platform team")!.x).toBeGreaterThan(bracket.x + bracket.w)
   })
 
   it("refuses a band named twice, too many parts in a band, and groups that miss, reverse or share bands", () => {

@@ -1,5 +1,5 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values } from "../block-props.js"
+import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import type { states } from "../parts/status-mark.js"
@@ -20,17 +20,6 @@ const tableProps = (
 
 type TableProps = Values<ReturnType<typeof tableProps>>
 export type Grid = (kind: "head" | "body" | "last") => LayoutProps
-
-function unique(names: readonly string[], fallback: (at: number) => string, taken: readonly string[] = []) {
-  const used = new Set(taken)
-  return names.map((name, at) => {
-    const base = name.trim() === "" || used.has(name.trim()) ? fallback(at) : name.trim()
-    let chosen = base
-    for (let count = 2; used.has(chosen); count += 1) chosen = `${base} ${String(count)}`
-    used.add(chosen)
-    return chosen
-  })
-}
 
 function sharesOf(columns: readonly (readonly string[])[], aligns: readonly ("start" | "end")[]): readonly number[] {
   const texts = columns.map(isTextColumn)
@@ -57,8 +46,8 @@ export function readTable(
     )
   const padded = rows.map((row) => Array.from({ length: columns }, (_, at) => row[at] ?? ""))
   const [header = [], ...body] = padded
-  const names = unique(header, (at) => `Column ${String(at + 1)}`, taken)
-  const rowNames = unique(
+  const names = keysOf(header, (at) => `Column ${String(at + 1)}`, taken)
+  const rowNames = keysOf(
     body.map((row) => row[0] ?? ""),
     (at) => `Row ${String(at + 1)}`,
     reserved,
@@ -190,9 +179,10 @@ function itemsOf(words: string, kit: Kit): readonly Child[] {
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => line !== "")
-  const item = (at: number, state: (typeof states)[number] | undefined, said: string, muted: boolean): Child => ({
+  const keys = keysOf(lines.map((line) => marked.exec(line)?.[2] ?? line))
+  const item = (key: string, state: (typeof states)[number] | undefined, said: string, muted: boolean): Child => ({
     type: "frame",
-    name: `Item ${String(at + 1)}`,
+    name: `Item: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
@@ -211,10 +201,10 @@ function itemsOf(words: string, kit: Kit): readonly Child[] {
       ...(said === "" ? [] : [kit.part("cell", { name: "Words", text: said, emphasis: muted ? "muted" : "default" })]),
     ],
   })
-  if (lines.length === 0) return [item(0, undefined, notAssessed, true)]
+  if (lines.length === 0) return [item(notAssessed, undefined, notAssessed, true)]
   return lines.map((line, at) => {
     const [, sign, said = ""] = marked.exec(line) ?? []
-    return sign === undefined ? item(at, undefined, line, false) : item(at, marks[sign], said, false)
+    return sign === undefined ? item(keys[at]!, undefined, line, false) : item(keys[at]!, marks[sign], said, false)
   })
 }
 
@@ -313,6 +303,7 @@ export function pairedFrame(
     readonly pairs: readonly (readonly [string, string])[]
   },
 ): LayoutFrame {
+  const keys = keysOf(pairs.map(([first]) => first))
   const grid = gridOf(shared([1, 1]), "{space.600}", (kind) => ({
     t: kind === "head" ? 0 : "{space.250}",
     r: 0,
@@ -326,7 +317,7 @@ export function pairedFrame(
     children: ruledRows(kit, {
       header: headings.map((words, at) => kit.part("cell", { name: sides[at], text: words, weight: "bold" })),
       body: pairs.map((pair) => pair.map((words, at) => kit.part("cell", { name: sides[at], text: words }))),
-      rowNames: pairs.map((_, at) => `Pair ${String(at + 1)}`),
+      rowNames: keys.map((key) => `Pair: ${key}`),
       total: false,
       grid,
     }),

@@ -18,11 +18,12 @@ const online = [1.2, 1.6, 2.1, 2.7, 4.3, 4.9, 5.2, 5.6, 6.1, 6.6]
 const stores = [7.4, 7.5, 7.5, 7.4, 5.8, 6.4, 6.8, 7.0, 7.1, 7.2]
 const phone = [1.4, 1.3, 1.3, 1.2, 1.4, 1.2, 1.1, 1.0, 0.9, 0.8]
 const years = Array.from({ length: 10 }, (_, i) => String(2016 + i))
+const channels = ["Online", "Stores", "Phone"]
 
 describe("the area block", () => {
   it("stacks each series on the one below from the zero line, the focus on the baseline in the accent", () => {
     const chart = drawn("area", {})
-    const layers = [1, 2, 3].map((k) => runsOf(pathOf(chart, `Area ${String(k)}`)))
+    const layers = channels.map((name) => runsOf(pathOf(chart, `Area: ${name}`)))
     expect(layers.map((runs) => runs.length)).toEqual([1, 1, 1])
     const [first, second, third] = layers
     const top = (values: readonly number[], below: readonly number[]) =>
@@ -50,22 +51,24 @@ describe("the area block", () => {
     middleLayer.upper.forEach((y, i) => expect(y).toBeCloseTo(storesTop[i]!))
     middleLayer.lower.forEach((y, i) => expect(y).toBeCloseTo(onlineTop[i]!))
     edges(third![0]!).upper.forEach((y, i) => expect(y).toBeCloseTo(phoneTop[i]!))
-    expect(chart.fill("Area 1")).toEqual(accent)
-    expect(chart.opacity("Area 1")).toBeUndefined()
-    expect([2, 3].map((k) => chart.fill(`Area ${String(k)}`))).toEqual([
+    expect(chart.fill("Area: Online")).toEqual(accent)
+    expect(chart.opacity("Area: Online")).toBeUndefined()
+    expect(["Stores", "Phone"].map((name) => chart.fill(`Area: ${name}`))).toEqual([
       { kind: "solid", color: { var: "text" } },
       { kind: "solid", color: { var: "text" } },
     ])
-    expect([2, 3].map((k) => chart.opacity(`Area ${String(k)}`))).toEqual([0.4, 0.3])
-    expect(doom.propOf(chart.node("Area 2")!, "strokes")).toEqual([{ kind: "solid", color: { var: "background" } }])
-    expect(doom.propOf(chart.node("Area 1")!, "strokes")).toEqual([])
-    expect(chart.order("Area 1")).toBeLessThan(chart.order("Area 2"))
+    expect(["Stores", "Phone"].map((name) => chart.opacity(`Area: ${name}`))).toEqual([0.4, 0.3])
+    expect(doom.propOf(chart.node("Area: Stores")!, "strokes")).toEqual([
+      { kind: "solid", color: { var: "background" } },
+    ])
+    expect(doom.propOf(chart.node("Area: Online")!, "strokes")).toEqual([])
+    expect(chart.order("Area: Online")).toBeLessThan(chart.order("Area: Stores"))
     expect(chart.problems()).toEqual([])
   })
 
   it("draws round ticks from zero with gridlines, a zero line and every year below the plot", () => {
     const chart = drawn("area", {})
-    const area = chart.at("Area 1")
+    const area = chart.at("Area: Online")
     expect([1, 2, 3, 4].map((at) => chart.text(`Tick ${String(at)}`).chars)).toEqual(["0", "5", "10", "15"])
     expect(chart.has("Gridline 1")).toBe(false)
     for (const at of [2, 3, 4]) {
@@ -74,22 +77,23 @@ describe("the area block", () => {
       expect(right(chart.at(`Tick ${String(at)}`))).toBeCloseTo(area.x)
     }
     expect(chart.at("Zero line").y).toBeCloseTo(bottom(area))
-    expect(years.map((_, i) => chart.text(`Period ${String(i + 1)}`).chars)).toEqual(years)
-    expect(chart.at("Period 1").y).toBeGreaterThanOrEqual(bottom(area))
+    expect(years.map((year) => chart.text(`Period: ${year}`).chars)).toEqual(years)
+    expect(years.toSorted((a, b) => chart.at(`Period: ${a}`).x - chart.at(`Period: ${b}`).x)).toEqual(years)
+    expect(chart.at("Period: 2016").y).toBeGreaterThanOrEqual(bottom(area))
   })
 
   it("names each layer at the right end, beside the middle of its last value, the focus in bold", () => {
     const chart = drawn("area", {})
-    const area = chart.at("Area 1")
+    const area = chart.at("Area: Online")
     const middles = [online[9]! / 2, online[9]! + stores[9]! / 2, online[9]! + stores[9]! + phone[9]! / 2]
-    expect([1, 2, 3].map((k) => chart.text(`Label ${String(k)}`).chars)).toEqual(["Online", "Stores", "Phone"])
+    expect(channels.map((name) => chart.text(`Label: ${name}`).chars)).toEqual(channels)
     middles.forEach((value, k) => {
-      const name = chart.at(`Label ${String(k + 1)}`)
+      const name = chart.at(`Label: ${channels[k]!}`)
       expect(middle(name)).toBeCloseTo(area.y + area.h * (1 - value / 15))
       expect(name.x).toBeCloseTo(right(area))
     })
-    expect(bold(chart.text("Label 1"))).toBe(true)
-    expect(bold(chart.text("Label 2"))).toBe(false)
+    expect(bold(chart.text("Label: Online"))).toBe(true)
+    expect(bold(chart.text("Label: Stores"))).toBe(false)
   })
 
   it("puts the focus on the baseline and Other on top whatever order the series come in", () => {
@@ -101,20 +105,24 @@ describe("the area block", () => {
       ],
       focus: "Stores",
     })
-    expect([1, 2, 3].map((k) => chart.text(`Label ${String(k)}`).chars)).toEqual(["Stores", "Online", "Other"])
-    expect(chart.fill("Area 1")).toEqual(accent)
+    const upward = ["Other", "Stores", "Online"].toSorted(
+      (a, b) => middle(chart.at(`Label: ${b}`)) - middle(chart.at(`Label: ${a}`)),
+    )
+    expect(upward).toEqual(["Stores", "Online", "Other"])
+    expect(chart.fill("Area: Stores")).toEqual(accent)
+    expect(chart.order("Area: Stores")).toBeLessThan(chart.order("Area: Online"))
   })
 
   it("draws one series as an accent tint with a line along its top, the first series on the baseline when no focus is given", () => {
     const chart = drawn("area", { series: [["Orders", online]], focus: "" })
-    expect(chart.fill("Area 1")).toEqual(accent)
-    expect(chart.opacity("Area 1")).toBe(0.2)
+    expect(chart.fill("Area: Orders")).toEqual(accent)
+    expect(chart.opacity("Area: Orders")).toBe(0.2)
     expect(doom.propOf(chart.node("Top line")!, "strokes")).toEqual([accent])
     const [line] = runsOf(pathOf(chart, "Top line"))
-    const [filled] = runsOf(pathOf(chart, "Area 1"))
+    const [filled] = runsOf(pathOf(chart, "Area: Orders"))
     expect(line).toEqual(filled!.slice(0, 10))
-    expect(chart.order("Top line")).toBeGreaterThan(chart.order("Area 1"))
-    expect(chart.text("Label 1").chars).toBe("Orders")
+    expect(chart.order("Top line")).toBeGreaterThan(chart.order("Area: Orders"))
+    expect(chart.text("Label: Orders").chars).toBe("Orders")
     expect(chart.problems()).toEqual([])
   })
 
@@ -127,7 +135,7 @@ describe("the area block", () => {
       ],
       note: "2020: stores closed, no count",
     })
-    for (const layer of ["Area 1", "Area 2"]) {
+    for (const layer of ["Area: Online", "Area: Stores"]) {
       const runs = runsOf(pathOf(chart, layer))
       expect(
         runs.map((run) => run.map(({ x }) => Math.round(x * 9)).filter((x, i, all) => all.indexOf(x) === i)),
@@ -137,7 +145,7 @@ describe("the area block", () => {
       ])
     }
     expect(chart.text("Note").chars.replace("\u00a0", " ")).toBe("2020: stores closed, no count")
-    expect(chart.at("Note").y).toBeGreaterThan(bottom(chart.at("Period 1")))
+    expect(chart.at("Note").y).toBeGreaterThan(bottom(chart.at("Period: 2016")))
     expect(chart.problems()).toEqual([])
   })
 
@@ -146,7 +154,7 @@ describe("the area block", () => {
     expect(() => drawn("area", { series: five, focus: "" })).toThrow(
       /area: stack at most four series, five for an ordered scale such as age bands; combine the smallest as Other/,
     )
-    expect(drawn("area", { series: five, focus: "", scale: "ordered" }).has("Area 5")).toBe(true)
+    expect(drawn("area", { series: five, focus: "", scale: "ordered" }).has("Area: 55+")).toBe(true)
   })
 
   it("refuses five periods, negative values, a gap without a note, a series of another length and an unknown focus", () => {

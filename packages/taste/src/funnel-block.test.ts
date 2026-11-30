@@ -65,7 +65,7 @@ describe("the funnel", () => {
 
   it("narrows its tiers at a steady rate to a neck two fifths as wide, every tier the same depth", () => {
     const funnel = drawn({ stages: pipeline })
-    const tiers = pipeline.map((_, at) => funnel.box(`Tier ${String(at + 1)}`)!)
+    const tiers = pipeline.map(({ name }) => funnel.box(`Tier: ${name}`)!)
     const widths = tiers.map(({ w }) => w)
     const steps = widths.slice(1).map((w, at) => widths[at]! - w)
     for (const step of steps) expect(step).toBeCloseTo(steps[0]!, 0)
@@ -76,22 +76,17 @@ describe("the funnel", () => {
 
   it("keeps every count inside its tier and states the drop and its reason beside each stage after the first", () => {
     const funnel = drawn({ stages: pipeline })
-    expect(pipeline.map((_, at) => funnel.words(`Value ${String(at + 1)}`))).toEqual(["12,400", "3,720", "890", "214"])
-    expect(pipeline.map((_, at) => funnel.words(`Lost ${String(at + 1)}`))).toEqual([
-      undefined,
-      "−8,680",
-      "−2,830",
-      "−676",
-    ])
-    expect(funnel.words("Reason 2")).toBe("Outside the target segment")
+    expect(pipeline.map(({ name }) => funnel.words(`Value: ${name}`))).toEqual(["12,400", "3,720", "890", "214"])
+    expect(pipeline.map(({ name }) => funnel.words(`Lost: ${name}`))).toEqual([undefined, "−8,680", "−2,830", "−676"])
+    expect(funnel.words("Reason: Qualified")).toBe("Outside the target segment")
     for (const at of [1, 2, 3, 4]) {
-      const tier = funnel.box(`Tier ${String(at)}`)!
-      const value = funnel.box(`Value ${String(at)}`)!
+      const tier = funnel.box(`Tier: ${pipeline[at - 1]!.name}`)!
+      const value = funnel.box(`Value: ${pipeline[at - 1]!.name}`)!
       expect(value.x).toBeGreaterThan(tier.x)
       expect(value.x + value.w).toBeLessThan(tier.x + tier.w)
-      const drop = funnel.box(`Drop ${String(at)}`)
+      const drop = funnel.box(`Drop: ${pipeline[at - 1]!.name}`)
       if (drop !== undefined) expect(drop.x).toBeGreaterThan(tier.x + tier.w)
-      const name = funnel.box(`Name ${String(at)}`)!
+      const name = funnel.box(`Name: ${pipeline[at - 1]!.name}`)!
       expect(name.x + name.w).toBeLessThan(tier.x)
     }
   })
@@ -100,14 +95,14 @@ describe("the funnel", () => {
     const funnel = drawn({ stages: pipeline })
     const middle = ({ y, h }: Box) => y + h / 2
     for (const at of [1, 2, 3, 4]) {
-      const tier = funnel.box(`Tier ${String(at)}`)!
-      expect(middle(funnel.box(`Name ${String(at)}`)!)).toBeCloseTo(middle(tier), 0)
-      expect(middle(funnel.box(`Value ${String(at)}`)!)).toBeCloseTo(middle(tier), 0)
+      const tier = funnel.box(`Tier: ${pipeline[at - 1]!.name}`)!
+      expect(middle(funnel.box(`Name: ${pipeline[at - 1]!.name}`)!)).toBeCloseTo(middle(tier), 0)
+      expect(middle(funnel.box(`Value: ${pipeline[at - 1]!.name}`)!)).toBeCloseTo(middle(tier), 0)
     }
     for (const at of [2, 3, 4]) {
-      const above = funnel.box(`Tier ${String(at - 1)}`)!
-      const below = funnel.box(`Tier ${String(at)}`)!
-      expect(middle(funnel.box(`Drop ${String(at)}`)!)).toBeCloseTo((above.y + above.h + below.y) / 2, 0)
+      const above = funnel.box(`Tier: ${pipeline[at - 2]!.name}`)!
+      const below = funnel.box(`Tier: ${pipeline[at - 1]!.name}`)!
+      expect(middle(funnel.box(`Drop: ${pipeline[at - 1]!.name}`)!)).toBeCloseTo((above.y + above.h + below.y) / 2, 0)
     }
   })
 
@@ -120,23 +115,23 @@ describe("the funnel", () => {
       ],
     })
     expect(screen.problems).toEqual([])
-    expect(screen.words("Value 1")).toBeUndefined()
-    expect(screen.words("Lost 2")).toBeUndefined()
-    expect(screen.words("Reason 2")).toBe("Margin above 20%")
+    expect(screen.words("Value: Long list")).toBeUndefined()
+    expect(screen.words("Lost: Strategic fit")).toBeUndefined()
+    expect(screen.words("Reason: Strategic fit")).toBe("Margin above 20%")
     const gap = drawn({ stages: pipeline.map((stage, at) => (at === 2 ? { ...stage, count: null } : stage)) })
-    expect(gap.words("Value 3")).toBe("n/a")
-    expect(gap.words("Lost 3")).toBeUndefined()
-    expect(gap.words("Lost 4")).toBeUndefined()
-    expect(gap.words("Reason 3")).toBe("No budget this year")
+    expect(gap.words("Value: Proposal sent")).toBe("n/a")
+    expect(gap.words("Lost: Proposal sent")).toBeUndefined()
+    expect(gap.words("Lost: Won")).toBeUndefined()
+    expect(gap.words("Reason: Proposal sent")).toBe("No budget this year")
   })
 
   it("puts the words beside the funnel in a narrow box", () => {
     const narrow = drawn({}, "consulting", formats[0]!, minimum.w)
     expect(narrow.form).toBe("compact")
     expect(narrow.problems).toEqual([])
-    const tier = narrow.box("Tier 2")!
-    expect(narrow.box("Name 2")!.x).toBeGreaterThan(tier.x + tier.w)
-    expect(narrow.box("Drop 2")!.x).toBeGreaterThan(tier.x + tier.w)
+    const tier = narrow.box("Tier: Qualified leads")!
+    expect(narrow.box("Name: Qualified leads")!.x).toBeGreaterThan(tier.x + tier.w)
+    expect(narrow.box("Drop: Qualified leads")!.x).toBeGreaterThan(tier.x + tier.w)
   })
 
   it("refuses two stages, more than six, a stage that grows, and a name used twice, saying what to use instead", () => {

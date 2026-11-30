@@ -1,4 +1,4 @@
-import { blockRules, focusIn, items, text } from "../block-props.js"
+import { blockRules, focusIn, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
 export const timeline = defineBlock({
@@ -30,6 +30,7 @@ export const timeline = defineBlock({
       focus,
       steps.map(({ label }) => label),
     )
+    const keys = keysOf(steps.map(({ label }) => label))
     return {
       type: "frame",
       name: "Timeline",
@@ -40,7 +41,7 @@ export const timeline = defineBlock({
       },
       children: steps.map(({ date, label, note }, at) => ({
         type: "frame",
-        name: `Step ${String(at + 1)}`,
+        name: `Step: ${keys[at]!}`,
         props: {
           sizing: { w: "fill", h: "hug" },
           layout: { mode: "column", gap: "{space.350}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },

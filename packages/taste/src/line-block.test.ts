@@ -11,8 +11,8 @@ describe("the line block", () => {
     const chart = drawn("line", {})
     expect([1, 2, 3, 4].map((at) => chart.text(`Tick ${String(at)}`).chars)).toEqual(["0", "2", "4", "6"])
     expect(chart.has("Gridline 1")).toBe(false)
-    const area = chart.at("Series 1")
-    expect(chart.at("Series 2")).toEqual(area)
+    const area = chart.at("Series: Pilot stores")
+    expect(chart.at("Series: Control stores")).toEqual(area)
     for (const at of [2, 3, 4]) {
       const tick = (at - 1) / 3
       expect(middle(chart.at(`Gridline ${String(at)}`))).toBeCloseTo(area.y + area.h * (1 - tick))
@@ -21,27 +21,27 @@ describe("the line block", () => {
     }
     expect(chart.at("Zero line").y).toBeCloseTo(bottom(area) - chart.at("Zero line").h / 2)
     const pilot = [3.1, 3.0, 3.2, 3.9, 4.2, 4.3, 4.4, 4.5]
-    const points = pointsOf((doom.propOf(chart.node("Series 1")!, "geometry") as { d: string }).d)
+    const points = pointsOf((doom.propOf(chart.node("Series: Pilot stores")!, "geometry") as { d: string }).d)
     expect(points.map(({ x }) => x)).toEqual(pilot.map((_, i) => i / 7))
     points.forEach(({ y }, i) => expect(y).toBeCloseTo(1 - pilot[i]! / 6))
-    expect(doom.propOf(chart.node("Series 1")!, "strokes")).toEqual([accent])
-    expect(chart.opacity("Series 1")).toBeUndefined()
-    expect(chart.opacity("Series 2")).toBe(0.4)
-    expect(chart.order("Series 1")).toBeGreaterThan(chart.order("Series 2"))
+    expect(doom.propOf(chart.node("Series: Pilot stores")!, "strokes")).toEqual([accent])
+    expect(chart.opacity("Series: Pilot stores")).toBeUndefined()
+    expect(chart.opacity("Series: Control stores")).toBe(0.4)
+    expect(chart.order("Series: Pilot stores")).toBeGreaterThan(chart.order("Series: Control stores"))
     expect(chart.problems()).toEqual([])
   })
 
   it("names each line at its end with its last value in bold, and labels the gap between two lines", () => {
     const chart = drawn("line", {})
-    const area = chart.at("Series 1")
-    expect(chart.text("Label 1")).toMatchObject({
+    const area = chart.at("Series: Pilot stores")
+    expect(chart.text("Label: Pilot stores")).toMatchObject({
       chars: "4.5 Pilot stores",
       spans: [{ end: 3, bold: true }, { end: 16 }],
     })
-    expect(chart.text("Label 2").chars).toBe("3.3 Control stores")
+    expect(chart.text("Label: Control stores").chars).toBe("3.3 Control stores")
     for (const [label, value] of [
-      ["Label 1", 4.5],
-      ["Label 2", 3.3],
+      ["Label: Pilot stores", 4.5],
+      ["Label: Control stores", 3.3],
     ] as const) {
       expect(chart.at(label).x).toBeCloseTo(right(area))
       expect(middle(chart.at(label))).toBeCloseTo(area.y + area.h * (1 - value / 6))
@@ -59,7 +59,7 @@ describe("the line block", () => {
 
   it("marks the period a change began with a solid line over the plot and its name above", () => {
     const chart = drawn("line", {})
-    const area = chart.at("Series 1")
+    const area = chart.at("Series: Pilot stores")
     const at = area.x + (area.w * 3) / 7
     expect(centre(chart.at("Marker"))).toBeCloseTo(at)
     expect(chart.at("Marker")).toMatchObject({ y: area.y, h: area.h })
@@ -77,9 +77,9 @@ describe("the line block", () => {
       focus: "",
       marker: "",
     })
-    const points = pointsOf((doom.propOf(chart.node("Series 1")!, "geometry") as { d: string }).d)
+    const points = pointsOf((doom.propOf(chart.node("Series: Orders")!, "geometry") as { d: string }).d)
     expect(points.map(({ move, x }) => `${move}${String(x * 5)}`)).toEqual(["M0", "L1", "M3", "L4"])
-    expect(chart.text("Label 1").chars).toBe("18 Orders")
+    expect(chart.text("Label: Orders").chars).toBe("18 Orders")
     expect(chart.has("Gap")).toBe(false)
     expect(chart.problems()).toEqual([])
   })
@@ -92,7 +92,7 @@ describe("the line block", () => {
       focus: "",
       marker: "",
     })
-    const named = periods.flatMap((_, i) => (chart.has(`Period ${String(i + 1)}`) ? [i + 1] : []))
+    const named = periods.flatMap((period, i) => (chart.has(`Period: ${period}`) ? [i + 1] : []))
     expect(named).toEqual([1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 36])
     expect(chart.problems()).toEqual([])
   })

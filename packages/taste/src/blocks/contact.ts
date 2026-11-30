@@ -1,6 +1,6 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 
-import { BlockPropertyError, blockRules, type Entry, filled, picture, records, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Entry, filled, keysOf, picture, records, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -33,8 +33,15 @@ function personOf(entry: Entry, at: number): Person {
   return { name, role: (entry.role ?? "").trim(), lines, picture: entry.picture ?? "" }
 }
 
-function card(kit: Kit, person: Person, at: number, columns: number, size: (typeof faceSizes)[number]): Child {
-  const label = `Person ${String(at + 1)}`
+function card(
+  kit: Kit,
+  person: Person,
+  key: string,
+  at: number,
+  columns: number,
+  size: (typeof faceSizes)[number],
+): Child {
+  const label = `Person: ${key}`
   const words: Child = {
     type: "frame",
     name: `${label} words`,
@@ -138,7 +145,7 @@ export const contact = defineBlock({
           padding: flat,
         },
       },
-      children: listed.map((person, at) => card(kit, person, at, columns, size)),
+      children: keysOf(listed.map(({ name }) => name)).map((key, at) => card(kit, listed[at]!, key, at, columns, size)),
     }
   },
   fit: fitContact,

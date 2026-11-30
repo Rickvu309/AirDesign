@@ -125,7 +125,11 @@ describe("the stat strip", () => {
 
   it("gives every figure a column of one width, one figure size and one label size", () => {
     const { facts, nameOf, texts, root } = drawn({})
-    expect(facts.map(nameOf)).toEqual(["Figure 1", "Figure 2", "Figure 3"])
+    expect(facts.map(nameOf)).toEqual([
+      "Figure: Online sales in FY26",
+      "Figure: Loyalty members in the Nordics",
+      "Figure: Average delivery rating out of 5",
+    ])
     expect(new Set(facts.map(({ box }) => Math.round(box.w))).size).toBe(1)
     expect(facts.every(({ box }) => box.y === facts[0]!.box.y)).toBe(true)
     const numbers = texts.filter(({ name }) => name.startsWith("Number"))
@@ -215,10 +219,10 @@ describe("the stat strip", () => {
     const wide = drawn(five)
     const narrow = drawn(five, "consulting", formats[0]!, minimum.w + 200)
     expect(narrow.texts.map(({ name }) => name)).toEqual(wide.texts.map(({ name }) => name))
-    const small = narrow.text("Number 1")
-    expect(small.size).toBeLessThan(wide.text("Number 1").size)
+    const small = narrow.text("Number: Online sales in FY26")
+    expect(small.size).toBeLessThan(wide.text("Number: Online sales in FY26").size)
     expect(small.size).toBeGreaterThanOrEqual(36)
-    expect(small.size / narrow.text("Label 1").size).toBeGreaterThanOrEqual(1.28)
+    expect(small.size / narrow.text("Label: Online sales in FY26").size).toBeGreaterThanOrEqual(1.28)
     expect(new Set(narrow.texts.filter(({ name }) => name.startsWith("Number")).map(({ size }) => size)).size).toBe(1)
     expect(narrow.facts.map(({ box }) => Math.round(box.y))).toEqual(
       narrow.facts.map(() => Math.round(narrow.facts[0]!.box.y)),
@@ -227,8 +231,8 @@ describe("the stat strip", () => {
     expect(minimum.w).toBe(720)
     expect(strip).toBe(880)
     for (const { id } of styles)
-      expect(drawn({}, id, formats[0]!, strip).text("Number 1").size, id).toBe(
-        drawn({}, id, formats[0]!).text("Number 1").size,
+      expect(drawn({}, id, formats[0]!, strip).text("Number: Online sales in FY26").size, id).toBe(
+        drawn({}, id, formats[0]!).text("Number: Online sales in FY26").size,
       )
   })
 })

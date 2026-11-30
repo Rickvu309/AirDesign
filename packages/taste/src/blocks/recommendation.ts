@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, list, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, filled, list, text, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./definition.js"
 
@@ -76,6 +76,7 @@ export const recommendation = defineBlock({
   build: ({ title, statement, status, heading, reasons }, kit, form) => {
     const said = checkStatement(statement)
     const why = checkReasons(reasons)
+    const keys = keysOf(why)
     const decided: Child[] = [
       kit.part("header", { name: "Statement", text: said, size: "small" }),
       ...(status.trim() === "" ? [] : [kit.part("tag", { name: "Status", text: status.trim() })]),
@@ -107,7 +108,7 @@ export const recommendation = defineBlock({
           },
           children: [
             kit.part("header", { name: "Heading", text: heading, size: "small" }),
-            ...why.map((reason, at) => kit.part("list-item", { name: `Reason ${String(at + 1)}`, text: reason })),
+            ...why.map((reason, at) => kit.part("list-item", { name: `Reason: ${keys[at]!}`, text: reason })),
           ],
         },
       ],

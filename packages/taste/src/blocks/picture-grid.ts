@@ -1,4 +1,14 @@
-import { BlockPropertyError, blockRules, choice, type Entry, filled, picture, records, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  type Entry,
+  filled,
+  keysOf,
+  picture,
+  records,
+  text,
+} from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { titleMeaning } from "./chart.js"
@@ -32,9 +42,16 @@ function counted(tiles: readonly Entry[]) {
   return tiles
 }
 
-function row(tiles: readonly Entry[], first: number, columns: number, shape: Shape, kit: Kit): LayoutFrame {
+function row(
+  tiles: readonly Entry[],
+  keys: readonly string[],
+  first: number,
+  columns: number,
+  shape: Shape,
+  kit: Kit,
+): LayoutFrame {
   const tile = ({ picture: shown = "", label = "" }: Entry, at: number): readonly Child[] => {
-    const name = `Tile ${String(first + at + 1)}`
+    const name = `Tile: ${keys[first + at]!}`
     return [
       kit.part("picture-mask", { name: `${name} picture`, picture: shown, shape }, { cell: { row: 0, col: at } }),
       kit.part("label", { name: `${name} label`, text: label, size: "small" }, { cell: { row: 1, col: at } }),
@@ -77,8 +94,9 @@ export const pictureGrid = defineBlock({
   build: ({ title, tiles: given, shape }, kit) => {
     const shown = counted(given)
     const columns = shown.length <= tileRules.oneRow ? shown.length : tileRules.columnsInTwoRows
+    const keys = keysOf(shown.map(({ label = "" }) => label))
     const rows = Array.from({ length: Math.ceil(shown.length / columns) }, (_, at) =>
-      row(shown.slice(at * columns, (at + 1) * columns), at * columns, columns, shape, kit),
+      row(shown.slice(at * columns, (at + 1) * columns), keys, at * columns, columns, shape, kit),
     )
     const tall = shown.length === tileRules.fewest || rows.length > 1
     return {

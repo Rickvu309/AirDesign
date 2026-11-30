@@ -1,4 +1,4 @@
-import { blockRules, choice, focusIn, rows, text } from "../block-props.js"
+import { blockRules, choice, focusIn, rows, text, keysOf } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { shades } from "../parts/segment.js"
@@ -20,7 +20,7 @@ const swatch = {
   flipV: false,
 } as const
 
-type Look = { readonly focus: string; readonly unlit: readonly Part[] }
+type Look = { readonly focus: string; readonly unlit: readonly Part[]; readonly keys: readonly string[] }
 
 const shadeOf = (name: string, { focus, unlit }: Look) => ({
   emphasis: name === focus ? ("emphasised" as const) : ("default" as const),
@@ -47,7 +47,12 @@ function namesUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
       },
     },
     children: parts.map((part, k) =>
-      kit.part("label", { name: `Name ${String(k + 1)}`, text: wordsOf(part, look), size: "caption", align: "center" }),
+      kit.part("label", {
+        name: `Name: ${look.keys[k]!}`,
+        text: wordsOf(part, look),
+        size: "caption",
+        align: "center",
+      }),
     ),
   }
 }
@@ -62,7 +67,7 @@ function keyUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
     },
     children: parts.map((part, k) => ({
       type: "frame",
-      name: `Key ${String(k + 1)}`,
+      name: `Key: ${look.keys[k]!}`,
       props: {
         sizing: { w: "hug", h: "hug" },
         layout: { mode: "row", gap: "{space.100}", padding: flat, align: "center-left" },
@@ -70,12 +75,12 @@ function keyUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
       children: [
         kit.part(
           "segment",
-          { name: `Swatch ${String(k + 1)}`, ...shadeOf(part.name, look) },
+          { name: `Swatch: ${look.keys[k]!}`, ...shadeOf(part.name, look) },
           { box: swatch, sizing: { w: "fixed", h: "fixed" } },
         ),
         kit.part(
           "label",
-          { name: `Name ${String(k + 1)}`, text: wordsOf(part, look), size: "caption" },
+          { name: `Name: ${look.keys[k]!}`, text: wordsOf(part, look), size: "caption" },
           { sizing: { w: "hug", h: "hug" } },
         ),
       ],
@@ -117,7 +122,11 @@ export const compositionBar = defineBlock({
       order,
       other: "group the rest under at most four named groups, or combine the smallest as Other",
     })
-    const look = { focus, unlit: parts.filter(({ name }) => name !== focus) }
+    const look = {
+      focus,
+      unlit: parts.filter(({ name }) => name !== focus),
+      keys: keysOf(parts.map(({ name }) => name)),
+    }
     const frame = chartFrame(
       "Composition bar",
       "{layout.region.body.w}",
@@ -144,13 +153,13 @@ export const compositionBar = defineBlock({
               },
             },
             children: parts.flatMap(({ name, printed, from, to, share }, k) => {
-              const at = String(k + 1)
+              const key = look.keys[k]!
               const lit = name === focus
               return [
                 kit.part(
                   "segment",
                   {
-                    name: `Segment ${at}`,
+                    name: `Segment: ${key}`,
                     ...shadeOf(name, look),
                     on: k === 0 ? "zero" : "segment",
                     orientation: "horizontal",
@@ -163,7 +172,7 @@ export const compositionBar = defineBlock({
                       kit.part(
                         "value-label",
                         {
-                          name: `Value ${at}`,
+                          name: `Value: ${key}`,
                           text: printed,
                           side: "inside",
                           emphasis: lit ? "emphasised" : "default",

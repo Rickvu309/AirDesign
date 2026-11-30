@@ -55,24 +55,26 @@ function drawn(props: object, style = "consulting", room: { readonly w?: number 
 
 const right = (box: Box) => box.x + box.w
 const bottom = (box: Box) => box.y + box.h
+const only = "of boxes in our Antwerp yard now move by straddle carrier, u"
 
 describe("the number with picture block", () => {
   it.each(styles.map(({ id }) => id))("sets the figure beside the picture, clear of it, in %s", (style) => {
     const map = drawn({ picture: photo }, style)
     const picture = map.at("Picture")
     expect(map.fill("Picture")).toMatchObject({ kind: "image", asset: photo })
-    for (const name of ["Figure 1", "Label 1", "Credit"]) expect(map.at(name).x).toBeGreaterThan(right(picture))
-    expect(map.at("Figure 1").y).toBeGreaterThanOrEqual(picture.y)
+    for (const name of [`Figure: ${only}`, `Label: ${only}`, "Credit"])
+      expect(map.at(name).x).toBeGreaterThan(right(picture))
+    expect(map.at(`Figure: ${only}`).y).toBeGreaterThanOrEqual(picture.y)
     expect(bottom(map.at("Credit"))).toBeLessThanOrEqual(bottom(picture) + 0.01)
     expect(map.problems()).toEqual([])
   })
 
   it("reads the figure before its label: larger, and directly above it", () => {
     const map = drawn({ picture: photo })
-    expect(map.size("Figure 1")).toBeGreaterThan(2 * map.size("Label 1")!)
-    expect(map.at("Label 1").y).toBeGreaterThanOrEqual(bottom(map.at("Figure 1")))
-    expect(map.at("Label 1").y - bottom(map.at("Figure 1"))).toBeLessThan(map.size("Label 1")!)
-    expect(map.text("Figure 1")).toBe("62%")
+    expect(map.size(`Figure: ${only}`)).toBeGreaterThan(2 * map.size(`Label: ${only}`)!)
+    expect(map.at(`Label: ${only}`).y).toBeGreaterThanOrEqual(bottom(map.at(`Figure: ${only}`)))
+    expect(map.at(`Label: ${only}`).y - bottom(map.at(`Figure: ${only}`))).toBeLessThan(map.size(`Label: ${only}`)!)
+    expect(map.text(`Figure: ${only}`)).toBe("62%")
   })
 
   it("stacks a second figure under the first beside the one picture, and drops an empty credit", () => {
@@ -84,8 +86,9 @@ describe("the number with picture block", () => {
         { figure: "19 min", label: "average truck turn time, down from 34" },
       ],
     })
-    expect(map.at("Figure 2").y).toBeGreaterThan(bottom(map.at("Label 1")))
-    expect(map.at("Figure 2").x).toBeCloseTo(map.at("Figure 1").x)
+    const [carriers, turns] = ["of boxes now move by straddle carrier", "average truck turn time, down from 34"]
+    expect(map.at(`Figure: ${turns}`).y).toBeGreaterThan(bottom(map.at(`Label: ${carriers}`)))
+    expect(map.at(`Figure: ${turns}`).x).toBeCloseTo(map.at(`Figure: ${carriers}`).x)
     expect(map.has("Credit")).toBe(false)
     expect(map.problems()).toEqual([])
   })
@@ -94,10 +97,10 @@ describe("the number with picture block", () => {
     const map = drawn({ picture: photo }, style, { w: 640 })
     const whole = map.at("Number with picture")
     expect(whole.w).toBe(640)
-    for (const name of ["Figure 1", "Label 1", "Credit"])
+    for (const name of [`Figure: ${only}`, `Label: ${only}`, "Credit"])
       expect(bottom(map.at(name))).toBeLessThanOrEqual(bottom(whole) + 0.01)
-    expect(map.at("Figure 1").y).toBeGreaterThanOrEqual(whole.y)
-    expect(bottom(map.at("Label 1"))).toBeLessThanOrEqual(map.at("Credit").y)
+    expect(map.at(`Figure: ${only}`).y).toBeGreaterThanOrEqual(whole.y)
+    expect(bottom(map.at(`Label: ${only}`))).toBeLessThanOrEqual(map.at("Credit").y)
     expect(map.at("Picture").h).toBeCloseTo(whole.h)
     expect(map.problems()).toEqual([])
   })

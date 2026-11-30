@@ -1,12 +1,12 @@
 import type { Layer } from "../layers.js"
-import { median, numbered } from "./marks.js"
+import { median, itemsOf } from "./marks.js"
 
 const percent = 100
 const judged = 1080
 
 export const columnWithLine = {
   "combo-column-fill": (layers: readonly Layer[]) => {
-    const columns = numbered(layers, "Column")
+    const columns = itemsOf(layers, "Column")
       .map(({ box }) => box)
       .toSorted((a, b) => a.x - b.x)
     const pitches = columns.slice(1).map((next, i) => next.x - columns[i]!.x)

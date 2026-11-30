@@ -1,10 +1,10 @@
 import type { Layer } from "../layers.js"
-import { numbered, spanOf } from "./marks.js"
+import { itemsOf, spanOf } from "./marks.js"
 
 const percent = 100
 
 const columnsOf = (layers: readonly Layer[]) =>
-  numbered(layers, "Column")
+  itemsOf(layers, "Column")
     .map(({ box }) => box)
     .toSorted((a, b) => a.x - b.x)
 

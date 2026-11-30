@@ -32,9 +32,9 @@ function drawn(props: object, look = "neutral") {
   walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 }, "")
   const named = (pattern: RegExp) => [...boxes].filter(([name]) => pattern.test(name)).map(([, box]) => box)
   return {
-    supports: named(/^Message with support\/Supports\/Support \d$/),
-    headings: named(/^Message with support\/Supports\/Heading \d$/),
-    bodies: named(/^Message with support\/Supports\/Body \d$/),
+    supports: named(/^Message with support\/Supports\/Support: [^/]+$/),
+    headings: named(/^Message with support\/Supports\/Heading: [^/]+$/),
+    bodies: named(/^Message with support\/Supports\/Body: [^/]+$/),
     icons: named(/\/Icon$/),
     size: (name: string) => sizes.get(name),
     problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
@@ -79,9 +79,9 @@ describe("message with support", () => {
   it("sets the message larger than every support heading, and each body at its heading's size", () => {
     for (const { id } of styles) {
       const drawing = drawn({}, id)
-      const heading = drawing.size("Message with support/Supports/Heading 1/Heading")!
+      const heading = drawing.size("Message with support/Supports/Heading: Strong demand/Heading")!
       expect(drawing.size("Message with support/Message")!, id).toBeGreaterThan(heading)
-      expect(drawing.size("Message with support/Supports/Body 1/Body")!, id).toBe(heading)
+      expect(drawing.size("Message with support/Supports/Body: Strong demand/Body")!, id).toBe(heading)
     }
   })
 

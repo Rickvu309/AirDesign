@@ -3,7 +3,7 @@ import type { Layer } from "../layers.js"
 function horizonColumns(layers: readonly Layer[]) {
   const root = layers.find(({ parent }) => parent === undefined)
   return layers
-    .filter(({ parent, name }) => root !== undefined && parent === root.id && name.startsWith("Horizon "))
+    .filter(({ parent, name }) => root !== undefined && parent === root.id && name.startsWith("Horizon: "))
     .map(({ box }) => box)
     .toSorted((left, right) => left.x - right.x)
 }

@@ -1,7 +1,5 @@
 import type { Layer } from "../layers.js"
-
-const side = (layers: readonly Layer[], role: "Problem" | "Solution") =>
-  layers.filter(({ name }) => new RegExp(`^${role} \\d+$`).test(name))
+import { itemsOf } from "./marks.js"
 
 const spanOf = (points: readonly Layer[]) => {
   const left = Math.min(...points.map(({ box }) => box.x))
@@ -11,20 +9,20 @@ const spanOf = (points: readonly Layer[]) => {
 
 export const problemAndSolution = {
   "problem-solution-balance": (layers: readonly Layer[]) => {
-    const problems = side(layers, "Problem")
-    const solutions = side(layers, "Solution")
+    const problems = itemsOf(layers, "Problem")
+    const solutions = itemsOf(layers, "Solution")
     if (problems.length === 0 || solutions.length === 0) return []
     const widths = [spanOf(problems).width, spanOf(solutions).width]
     return [(Math.min(...widths) / Math.max(...widths)) * 100]
   },
   "problem-solution-points": (layers: readonly Layer[]) => [
-    side(layers, "Problem").length,
-    side(layers, "Solution").length,
+    itemsOf(layers, "Problem").length,
+    itemsOf(layers, "Solution").length,
   ],
   "problem-solution-gutter-share": (layers: readonly Layer[]) => {
     const block = layers.find(({ name }) => name === "Problem and solution")
-    const problems = side(layers, "Problem")
-    const solutions = side(layers, "Solution")
+    const problems = itemsOf(layers, "Problem")
+    const solutions = itemsOf(layers, "Solution")
     if (block === undefined || problems.length === 0 || solutions.length === 0) return []
     return [((spanOf(solutions).left - spanOf(problems).right) / block.box.w) * 100]
   },

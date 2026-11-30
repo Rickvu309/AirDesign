@@ -1,7 +1,7 @@
 import type { Layer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
-const columns = (layers: readonly Layer[]) =>
-  layers.filter(({ name }) => /^Option [A-Z]$/.test(name)).toSorted((a, b) => a.box.x - b.box.x)
+const columns = (layers: readonly Layer[]) => itemsOf(layers, "Option").toSorted((a, b) => a.box.x - b.box.x)
 
 export const comparison = {
   "comparison-column-balance": (layers: readonly Layer[]) => {

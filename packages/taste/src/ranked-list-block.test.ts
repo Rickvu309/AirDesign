@@ -34,6 +34,11 @@ function drawn(props: object, room?: { readonly w: number }) {
   return {
     at: (name: string) => one(name).box,
     has: (name: string) => layers.some((layer) => layer.name === name),
+    down: (role: string) =>
+      layers
+        .filter((layer) => layer.name.startsWith(`${role}: `))
+        .toSorted((a, b) => a.box.y - b.box.y)
+        .map((layer) => doom.propOf(layer.node, "text")!.chars),
     text: (name: string) => doom.propOf(one(name).node, "text")!.chars,
     align: (name: string) => doom.propOf(one(name).node, "text")!.paras.map((para) => para.align ?? "left"),
     fill: (name: string) => doom.propOf(one(name).node, "fills")?.[0],
@@ -59,15 +64,9 @@ const right = (box: Box) => box.x + box.w
 describe("the ranked list block", () => {
   it("runs the rows from the largest down, numbering each one from the top", () => {
     const map = drawn(cities)
-    expect([1, 2, 3, 4, 5].map((at) => map.text(`Name ${String(at)}`))).toEqual([
-      "London",
-      "Paris",
-      "Berlin",
-      "Madrid",
-      "Milan",
-    ])
-    expect([1, 2, 3, 4, 5].map((at) => map.text(`Rank ${String(at)}`))).toEqual(["1", "2", "3", "4", "5"])
-    expect(map.at("Item 2").y).toBeGreaterThan(map.at("Item 1").y)
+    expect(map.down("Name")).toEqual(["London", "Paris", "Berlin", "Madrid", "Milan"])
+    expect(map.down("Rank")).toEqual(["1", "2", "3", "4", "5"])
+    expect(map.at("Item: Paris").y).toBeGreaterThan(map.at("Item: London").y)
     expect(map.problems()).toEqual([])
   })
 
@@ -79,7 +78,7 @@ describe("the ranked list block", () => {
       order: "least first",
       focus: "Milan",
     })
-    expect([1, 2].map((at) => map.text(`Name ${String(at)}`))).toEqual(["Milan", "Madrid"])
+    expect(map.down("Name").slice(0, 2)).toEqual(["Milan", "Madrid"])
   })
 
   it("gives tied items one rank and orders them by name", () => {
@@ -93,13 +92,13 @@ describe("the ranked list block", () => {
       ],
       focus: "",
     })
-    expect([1, 2, 3, 4].map((at) => map.text(`Name ${String(at)}`))).toEqual(["London", "Berlin", "Madrid", "Milan"])
-    expect([1, 2, 3, 4].map((at) => map.text(`Rank ${String(at)}`))).toEqual(["1", "2", "2", "4"])
+    expect(map.down("Name")).toEqual(["London", "Berlin", "Madrid", "Milan"])
+    expect(map.down("Rank")).toEqual(["1", "2", "2", "4"])
   })
 
   it("starts every bar at one zero line and draws its length on one shared scale", () => {
     const map = drawn(cities)
-    const bars = [1, 2, 3, 4, 5].map((at) => map.at(`Bar ${String(at)}`))
+    const bars = ["London", "Paris", "Berlin", "Madrid", "Milan"].map((city) => map.at(`Bar: ${city}`))
     expect(new Set(bars.map(({ x }) => x.toFixed(2))).size).toBe(1)
     const unit = bars[0]!.w / 412
     expect(bars[1]!.w).toBeCloseTo(196 * unit)
@@ -113,21 +112,25 @@ describe("the ranked list block", () => {
       rows: [...cities.rows, ["Lisbon", null]],
       subtitle: "Top 6 of 86 European cities by store sales, FY26, $M",
     })
-    expect([1, 2, 5].map((at) => map.text(`Value ${String(at)}`))).toEqual(["412", "196", "121"])
-    expect(map.text("Value 6")).toBe("n/a")
-    expect(map.has("Bar 6")).toBe(false)
-    expect(map.at("Value 1").x).toBeGreaterThanOrEqual(right(map.at("Bar 1")))
-    expect(right(map.at("Value 1"))).toBeLessThanOrEqual(right(map.at("Track 1")) + 0.01)
+    expect(["London", "Paris", "Milan"].map((city) => map.text(`Value: ${city}`))).toEqual(["412", "196", "121"])
+    expect(map.text("Value: Lisbon")).toBe("n/a")
+    expect(map.has("Bar: Lisbon")).toBe(false)
+    expect(map.at("Value: London").x).toBeGreaterThanOrEqual(right(map.at("Bar: London")))
+    expect(right(map.at("Value: London"))).toBeLessThanOrEqual(right(map.at("Track: London")) + 0.01)
   })
 
   it("right-aligns the names against the bars in a column beside their rank, under a third of the width", () => {
     const map = drawn(cities)
-    expect([1, 2, 3].map((at) => map.align(`Name ${String(at)}`))).toEqual([["right"], ["right"], ["right"]])
-    expect(right(map.at("Name 1"))).toBeCloseTo(right(map.at("Name 5")))
-    expect(map.at("Rank 1").x).toBeCloseTo(map.at("Rank 5").x)
-    expect(right(map.at("Name 1"))).toBeLessThanOrEqual(map.at("Track 1").x)
-    expect(map.at("Track 1").x).toBeCloseTo(map.at("Track 5").x)
-    expect((map.at("Track 1").x - map.at("Rows").x) / map.at("Rows").w).toBeLessThan(1 / 3)
+    expect(["London", "Paris", "Berlin"].map((city) => map.align(`Name: ${city}`))).toEqual([
+      ["right"],
+      ["right"],
+      ["right"],
+    ])
+    expect(right(map.at("Name: London"))).toBeCloseTo(right(map.at("Name: Milan")))
+    expect(map.at("Rank: London").x).toBeCloseTo(map.at("Rank: Milan").x)
+    expect(right(map.at("Name: London"))).toBeLessThanOrEqual(map.at("Track: London").x)
+    expect(map.at("Track: London").x).toBeCloseTo(map.at("Track: Milan").x)
+    expect((map.at("Track: London").x - map.at("Rows").x) / map.at("Rows").w).toBeLessThan(1 / 3)
   })
 
   it("wraps a long name on its word boundaries and grows that row, keeping the bars on one scale", () => {
@@ -140,10 +143,13 @@ describe("the ranked list block", () => {
       ],
       focus: "",
     })
-    expect(map.at("Name 1").h).toBeGreaterThan(map.at("Name 2").h)
-    expect(map.at("Item 2").y - map.at("Item 1").y).toBeGreaterThan(map.at("Item 3").y - map.at("Item 2").y)
-    expect(map.at("Bar 1").x).toBeCloseTo(map.at("Bar 3").x)
-    expect(map.at("Bar 1").h).toBeCloseTo(map.at("Bar 3").h)
+    const greater = "Greater London and the South East"
+    expect(map.at(`Name: ${greater}`).h).toBeGreaterThan(map.at("Name: Paris").h)
+    expect(map.at("Item: Paris").y - map.at(`Item: ${greater}`).y).toBeGreaterThan(
+      map.at("Item: Berlin").y - map.at("Item: Paris").y,
+    )
+    expect(map.at(`Bar: ${greater}`).x).toBeCloseTo(map.at("Bar: Berlin").x)
+    expect(map.at(`Bar: ${greater}`).h).toBeCloseTo(map.at("Bar: Berlin").h)
     expect(map.problems()).toEqual([])
   })
 
@@ -153,29 +159,29 @@ describe("the ranked list block", () => {
       rows: [...cities.rows, ["Rest of Europe", 288]],
       subtitle: "Top 5 of 86 European cities by store sales, FY26, $M",
     })
-    expect(map.text("Name 6")).toBe("Rest of Europe")
-    expect(map.has("Rank 6")).toBe(false)
-    const pitch = map.at("Name 3").y - map.at("Name 2").y
-    expect(map.at("Name 6").y - map.at("Name 5").y).toBeGreaterThan(pitch)
-    expect(map.at("Bar 6").x).toBeCloseTo(map.at("Bar 1").x)
+    expect(map.down("Name").at(-1)).toBe("Rest of Europe")
+    expect(map.has("Rank: Rest of Europe")).toBe(false)
+    const pitch = map.at("Name: Berlin").y - map.at("Name: Paris").y
+    expect(map.at("Name: Rest of Europe").y - map.at("Name: Milan").y).toBeGreaterThan(pitch)
+    expect(map.at("Bar: Rest of Europe").x).toBeCloseTo(map.at("Bar: London").x)
     expect(map.problems()).toEqual([])
   })
 
   it("lights the row the title names and leaves every other row in one neutral colour", () => {
     const map = drawn(cities)
-    expect(map.fill("Bar 1")).toMatchObject({ color: { var: "accent1" } })
-    expect(map.fill("Bar 2")).toMatchObject({ color: { var: "text" } })
-    expect(map.fill("Bar 2")).toEqual(map.fill("Bar 5"))
-    expect(map.fill("Rank 1")).toMatchObject({ color: { var: "accent1" } })
-    expect(map.fill("Rank 2")).toEqual(map.fill("Rank 5"))
-    expect(map.fill("Rank 2")).not.toEqual(map.fill("Rank 1"))
+    expect(map.fill("Bar: London")).toMatchObject({ color: { var: "accent1" } })
+    expect(map.fill("Bar: Paris")).toMatchObject({ color: { var: "text" } })
+    expect(map.fill("Bar: Paris")).toEqual(map.fill("Bar: Milan"))
+    expect(map.fill("Rank: London")).toMatchObject({ color: { var: "accent1" } })
+    expect(map.fill("Rank: Paris")).toEqual(map.fill("Rank: Milan"))
+    expect(map.fill("Rank: Paris")).not.toEqual(map.fill("Rank: London"))
   })
 
   it("draws its default top ten inside a slide's body, at a pitch and bar thickness its card allows", () => {
     const map = drawn({})
-    const pitch = map.at("Item 2").y - map.at("Item 1").y
-    const bar = map.at("Bar 1").h
-    expect(map.text("Value 10")).toBe("47")
+    const pitch = map.at("Item: Paris").y - map.at("Item: London").y
+    const bar = map.at("Bar: London").h
+    expect(map.text("Value: Copenhagen")).toBe("47")
     expect(pitch / 24).toBeGreaterThanOrEqual(1.59)
     expect(pitch / 24).toBeLessThanOrEqual(3.32)
     expect(bar / pitch).toBeGreaterThanOrEqual(0.55)
@@ -187,10 +193,10 @@ describe("the ranked list block", () => {
   it("keeps the whole words and one scale at its minimum width, leaving room for the longest bar's value", () => {
     const map = drawn({}, { w: 624 })
     expect(map.problems()).toEqual([])
-    const unit = map.at("Bar 1").w / 412
-    expect(map.at("Bar 2").w).toBeCloseTo(196 * unit)
-    expect(map.at("Bar 10").w).toBeCloseTo(47 * unit)
-    expect(right(map.at("Value 1"))).toBeLessThanOrEqual(right(map.at("Track 1")) + 0.01)
+    const unit = map.at("Bar: London").w / 412
+    expect(map.at("Bar: Paris").w).toBeCloseTo(196 * unit)
+    expect(map.at("Bar: Copenhagen").w).toBeCloseTo(47 * unit)
+    expect(right(map.at("Value: London"))).toBeLessThanOrEqual(right(map.at("Track: London")) + 0.01)
   })
 
   it.each([

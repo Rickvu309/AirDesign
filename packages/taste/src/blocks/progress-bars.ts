@@ -1,5 +1,5 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, focusIn, type Goal, goals, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, focusIn, type Goal, goals, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
@@ -106,12 +106,13 @@ export const progressBars = defineBlock({
     )
     const digits = digitsOf(given.flatMap(({ value, target }) => [value, target]))
     const dim = (goal: string) => focus !== "" && goal !== focus
+    const keys = keysOf(given.map(({ goal }) => goal))
     const rowOf = (each: Goal, at: number): LayoutFrame => {
-      const number = String(at + 1)
+      const key = keys[at]!
       const faded = dim(each.goal)
       return {
         type: "frame",
-        name: `Goal ${number}`,
+        name: `Goal: ${key}`,
         props: {
           sizing: { w: "fill", h: "hug" },
           layout: {
@@ -125,7 +126,7 @@ export const progressBars = defineBlock({
         children: [
           cell("Name", 0, "center-right", [
             kit.part("label", {
-              name: `Name ${number}`,
+              name: `Name: ${key}`,
               text: each.goal,
               align: "right",
               emphasis: faded ? "muted" : "default",
@@ -133,7 +134,7 @@ export const progressBars = defineBlock({
           ]),
           cell("Track", 1, "center-left", [
             kit.part("progress-bar", {
-              name: `Bar ${number}`,
+              name: `Bar: ${key}`,
               share: shareOf(each),
               emphasis: faded ? "muted" : "emphasised",
               size: "small",
@@ -141,13 +142,13 @@ export const progressBars = defineBlock({
           ]),
           cell("Words", 2, "center-left", [
             kit.part("value-label", {
-              name: `Value ${number}`,
+              name: `Value: ${key}`,
               text: each.value === null ? noFigure : shown(each.value, digits, suffix),
               emphasis: faded || each.value === null ? "muted" : "emphasised",
               side: "none",
             }),
             kit.part("threshold-label", {
-              name: `Target ${number}`,
+              name: `Target: ${key}`,
               text: targetWords(each, shown(each.target, digits, suffix)),
               side: "none",
             }),

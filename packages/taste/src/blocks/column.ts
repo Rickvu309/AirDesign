@@ -1,4 +1,4 @@
-import { blockRules, rows, text } from "../block-props.js"
+import { blockRules, rows, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
   focusMeaning,
@@ -43,6 +43,7 @@ export const column = defineBlock({
     const emphasis = lit("column", given, focus)
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
+    const keys = keysOf(given.map(([name]) => name))
     return chartFrame(
       "Column chart",
       "{layout.region.body.w}",
@@ -62,7 +63,7 @@ export const column = defineBlock({
         children: [
           ...shown.flatMap((row, i) => {
             const [name, value] = row
-            const at = i + 1
+            const key = keys[given.indexOf(row)]!
             const down = value !== null && value < 0
             return [
               ...(value === null || value === 0
@@ -70,18 +71,29 @@ export const column = defineBlock({
                 : [
                     kit.part(
                       "bar",
-                      { name: `Column ${at}`, emphasis: emphasis.mark(name), orientation: "vertical" },
+                      { name: `Column: ${key}`, emphasis: emphasis.mark(name), orientation: "vertical" },
                       { plot: { x: i, y: [0, value] } },
                     ),
                   ]),
               kit.part(
                 "value-label",
-                { name: `Value ${at}`, text: values[i], emphasis: emphasis.value(row), side: down ? "below" : "above" },
+                {
+                  name: `Value: ${key}`,
+                  text: values[i],
+                  emphasis: emphasis.value(row),
+                  side: down ? "below" : "above",
+                },
                 { plot: { x: i, y: value ?? 0 } },
               ),
               kit.part(
                 "label",
-                { name: `Name ${at}`, text: name, emphasis: "muted", size: "caption", side: down ? "above" : "below" },
+                {
+                  name: `Name: ${key}`,
+                  text: name,
+                  emphasis: "muted",
+                  size: "caption",
+                  side: down ? "above" : "below",
+                },
                 { plot: { x: [i - half, i + half], y: 0 } },
               ),
             ]

@@ -1,6 +1,10 @@
 import { isText, type Layer } from "../layers.js"
 
-const people = (layers: readonly Layer[]) => layers.filter(({ name }) => /^Person \d+$/.test(name))
+const people = (layers: readonly Layer[]) => {
+  const named = layers.filter(({ name }) => name.startsWith("Person: "))
+  const inside = new Set(named.map(({ id }) => id))
+  return named.filter(({ parent }) => !inside.has(parent ?? ""))
+}
 
 const partOf = (layers: readonly Layer[], person: Layer, part: RegExp) =>
   layers.filter(({ name }) => name.startsWith(`${person.name} `) && part.test(name.slice(person.name.length + 1)))

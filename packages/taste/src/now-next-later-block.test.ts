@@ -54,12 +54,21 @@ describe("the now next later block", () => {
 
   it("gives each horizon a column of one width, its name as the heading, and its items in one numbered order", () => {
     const { columns, priorities, nameOf, textOf, root, stored } = drawn({})
-    expect(columns.map(nameOf)).toEqual(["Horizon 1", "Horizon 2", "Horizon 3"])
+    expect(columns.map(nameOf)).toEqual(["Horizon: Now", "Horizon: Next", "Horizon: Later"])
     const titles = columns.map((column) => textOf(column.children[0]!))
     expect(titles).toEqual(["Now", "Next", "Later"])
     expect(new Set(columns.map(({ box }) => Math.round(box.w))).size).toBe(1)
     const items = columns.flatMap((column) => priorities(column))
-    expect(items.map(nameOf)).toEqual(Array.from({ length: 6 }, (_, at) => `Item ${String(at + 1)}`))
+    expect(items.map(nameOf)).toEqual(
+      [
+        "40 Benelux stores opened",
+        "Nordic margin held at plan",
+        "Every till staffed at peak",
+        "German shoppers reached online",
+        "Online orders doubled in Benelux",
+        "Germany opened at Nordic margins",
+      ].map((outcome) => `Item: ${outcome}`),
+    )
     expect(columns.map((column) => priorities(column).length)).toEqual([3, 2, 1])
     const numbers = items.map((item) => doom.propOf(stored(item.children[0]!), "text")?.paras[0]?.startAt)
     expect(numbers).toEqual([undefined, 2, 3, 4, 5, 6])
@@ -91,7 +100,7 @@ describe("the now next later block", () => {
 
   it("draws two horizons as two equal columns, and says nothing is planned yet in an empty one", () => {
     const { columns, nameOf } = drawn(twoColumns)
-    expect(columns.map(nameOf)).toEqual(["Horizon 1", "Horizon 2"])
+    expect(columns.map(nameOf)).toEqual(["Horizon: Today", "Horizon: Mid-term"])
     expect(new Set(columns.map(({ box }) => Math.round(box.w))).size).toBe(1)
     const empty = drawn({
       ...twoColumns,

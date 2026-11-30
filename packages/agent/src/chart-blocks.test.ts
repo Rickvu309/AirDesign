@@ -166,15 +166,16 @@ describe("an agent places a bar chart block", () => {
         expect(chart.problems).toEqual([])
         const order = ranked(data.rows)
         const zero = chart.at("Zero line")
-        order.forEach(([name, value], i) => {
-          const at = String(i + 1)
-          expect(chart.chars(`Name ${at}`)).toBe(name)
-          expect(chart.chars(`Value ${at}`)).toBe(`${String(value)}${data.suffix ?? ""}`)
-          expect(chart.at(`Bar ${at}`).x).toBeCloseTo(right(zero))
-          expect(chart.at(`Bar ${at}`).w).toBeCloseTo((chart.at("Bar 1").w * value) / order[0]![1])
-          expect(chart.at(`Value ${at}`).x).toBeCloseTo(right(chart.at(`Bar ${at}`)))
-          expect(right(chart.at(`Value ${at}`))).toBeLessThanOrEqual(chart.plot.w + 1e-9)
-          expect(chart.lit(`Bar ${at}`), name).toBe(name === data.focus)
+        const names = order.map(([name]) => name)
+        expect(names.toSorted((a, b) => chart.at(`Name: ${a}`).y - chart.at(`Name: ${b}`).y)).toEqual(names)
+        order.forEach(([name, value]) => {
+          expect(chart.chars(`Name: ${name}`)).toBe(name)
+          expect(chart.chars(`Value: ${name}`)).toBe(`${String(value)}${data.suffix ?? ""}`)
+          expect(chart.at(`Bar: ${name}`).x).toBeCloseTo(right(zero))
+          expect(chart.at(`Bar: ${name}`).w).toBeCloseTo((chart.at(`Bar: ${names[0]!}`).w * value) / order[0]![1])
+          expect(chart.at(`Value: ${name}`).x).toBeCloseTo(right(chart.at(`Bar: ${name}`)))
+          expect(right(chart.at(`Value: ${name}`))).toBeLessThanOrEqual(chart.plot.w + 1e-9)
+          expect(chart.lit(`Bar: ${name}`), name).toBe(name === data.focus)
         })
       })
 })
@@ -187,14 +188,15 @@ describe("an agent places a column chart block", () => {
         expect(chart.problems).toEqual([])
         const zero = chart.at("Zero line")
         const tallest = Math.max(...data.rows.map(([, value]) => value))
-        const top = Math.max(...data.rows.map((_, i) => chart.at(`Column ${String(i + 1)}`).h))
-        data.rows.forEach(([name, value], i) => {
-          const at = String(i + 1)
-          expect(chart.chars(`Name ${at}`)).toBe(name)
-          expect(bottom(chart.at(`Column ${at}`))).toBeCloseTo(zero.y)
-          expect(chart.at(`Column ${at}`).h).toBeCloseTo((top * value) / tallest)
-          expect(bottom(chart.at(`Value ${at}`))).toBeCloseTo(chart.at(`Column ${at}`).y)
-          expect(chart.lit(`Column ${at}`), name).toBe(name === data.focus)
+        const names = data.rows.map(([name]) => name)
+        expect(names.toSorted((a, b) => chart.at(`Name: ${a}`).x - chart.at(`Name: ${b}`).x)).toEqual(names)
+        const top = Math.max(...names.map((name) => chart.at(`Column: ${name}`).h))
+        data.rows.forEach(([name, value]) => {
+          expect(chart.chars(`Name: ${name}`)).toBe(name)
+          expect(bottom(chart.at(`Column: ${name}`))).toBeCloseTo(zero.y)
+          expect(chart.at(`Column: ${name}`).h).toBeCloseTo((top * value) / tallest)
+          expect(bottom(chart.at(`Value: ${name}`))).toBeCloseTo(chart.at(`Column: ${name}`).y)
+          expect(chart.lit(`Column: ${name}`), name).toBe(name === data.focus)
         })
       })
 })
@@ -251,16 +253,18 @@ describe("an agent places a line chart block", () => {
       it(`${variant}, ${id}: no problems, every line named at its end level with its last value`, async () => {
         const chart = await placed(id, "line", data)
         expect(chart.problems).toEqual([])
-        const area = chart.at("Series 1")
-        data.series.forEach(([name], s) => {
-          const at = String(s + 1)
-          expect(chart.at(`Series ${at}`)).toEqual(area)
-          expect(chart.chars(`Label ${at}`)).toContain(name)
-          expect(chart.at(`Label ${at}`).x).toBeCloseTo(right(area))
-          expect(chart.opacity(`Series ${at}`), name).toBe(data.focus === "" || name === data.focus ? undefined : 0.4)
+        const area = chart.at(`Series: ${data.series[0]![0]}`)
+        data.series.forEach(([name]) => {
+          expect(chart.at(`Series: ${name}`)).toEqual(area)
+          expect(chart.chars(`Label: ${name}`)).toContain(name)
+          expect(chart.at(`Label: ${name}`).x).toBeCloseTo(right(area))
+          expect(chart.opacity(`Series: ${name}`), name).toBe(
+            data.focus === "" || name === data.focus ? undefined : 0.4,
+          )
         })
-        expect(chart.chars("Period 1")).toBe(data.periods[0])
-        expect(chart.chars(`Period ${String(data.periods.length)}`)).toBe(data.periods.at(-1))
+        expect(chart.chars(`Period: ${data.periods[0]!}`)).toBe(data.periods[0])
+        expect(chart.chars(`Period: ${data.periods.at(-1)!}`)).toBe(data.periods.at(-1))
+        expect(chart.at(`Period: ${data.periods[0]!}`).x).toBeLessThan(chart.at(`Period: ${data.periods.at(-1)!}`).x)
       })
 })
 
@@ -316,17 +320,21 @@ describe("an agent places a stacked column chart block", () => {
         expect(chart.problems).toEqual([])
         const zero = chart.at("Zero line")
         const stack = data.parts.toSorted(([a], [b]) => Number(b === data.focus) - Number(a === data.focus))
-        const scale = chart.at("Segment 1.1").h / stack[0]![1][0]!
+        const [base] = stack[0]!
+        const [top] = stack.at(-1)!
+        const scale = chart.at(`Segment: ${base} in ${data.periods[0]!}`).h / stack[0]![1][0]!
+        expect(data.periods.toSorted((a, b) => chart.at(`Name: ${a}`).x - chart.at(`Name: ${b}`).x)).toEqual(
+          data.periods,
+        )
         data.periods.forEach((period, i) => {
-          const at = String(i + 1)
           const total = stack.reduce((sum, [, values]) => sum + values[i]!, 0)
-          expect(chart.chars(`Name ${at}`)).toBe(period)
-          expect(chart.chars(`Total ${at}`)).toBe(String(total))
-          expect(bottom(chart.at(`Segment ${at}.1`))).toBeCloseTo(zero.y)
-          expect(zero.y - chart.at(`Segment ${at}.${String(stack.length)}`).y).toBeCloseTo(total * scale)
-          expect(chart.lit(`Segment ${at}.1`)).toBe(true)
+          expect(chart.chars(`Name: ${period}`)).toBe(period)
+          expect(chart.chars(`Total: ${period}`)).toBe(String(total))
+          expect(bottom(chart.at(`Segment: ${base} in ${period}`))).toBeCloseTo(zero.y)
+          expect(zero.y - chart.at(`Segment: ${top} in ${period}`).y).toBeCloseTo(total * scale)
+          expect(chart.lit(`Segment: ${base} in ${period}`)).toBe(true)
         })
-        stack.forEach(([name], k) => expect(chart.chars(`Part ${String(k + 1)}`)).toBe(name))
+        stack.forEach(([name]) => expect(chart.chars(`Part: ${name}`)).toBe(name))
       })
 })
 
@@ -406,19 +414,19 @@ describe("an agent places a waterfall chart block", () => {
         const chart = await placed(id, "waterfall", data)
         expect(chart.problems).toEqual([])
         const zero = chart.at("Zero line").y
-        const scale = chart.at("Bar 1").h / Math.abs(data.start[1])
+        const scale = chart.at(`Bar: ${data.start[0]}`).h / Math.abs(data.start[1])
+        const names = [data.start[0], ...data.steps.map(([name]) => name), data.end]
+        expect(names.toSorted((a, b) => chart.at(`Name: ${a}`).x - chart.at(`Name: ${b}`).x)).toEqual(names)
         let level = data.start[1]
-        data.steps.forEach(([name, value], i) => {
-          const at = String(i + 2)
-          const bar = chart.at(`Bar ${at}`)
-          expect(chart.chars(`Name ${at}`)).toBe(name)
+        data.steps.forEach(([name, value]) => {
+          const bar = chart.at(`Bar: ${name}`)
+          expect(chart.chars(`Name: ${name}`)).toBe(name)
           expect(bar.h).toBeCloseTo(Math.abs(value) * scale)
           expect(Math.max(zero - bar.y, zero - bottom(bar))).toBeCloseTo(Math.max(level, level + value) * scale)
           level += value
         })
-        const end = String(data.steps.length + 2)
-        expect(chart.chars(`Value ${end}`)).toBe(String(level).replace("-", "−"))
-        expect(chart.at(`Bar ${end}`).h).toBeCloseTo(Math.abs(level) * scale)
+        expect(chart.chars(`Value: ${data.end}`)).toBe(String(level).replace("-", "−"))
+        expect(chart.at(`Bar: ${data.end}`).h).toBeCloseTo(Math.abs(level) * scale)
       })
 })
 
