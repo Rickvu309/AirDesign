@@ -63,6 +63,7 @@ export type MeasureLayout = (
 
 const fallbackAdvance = 0.55
 const listStep = 1.2
+const bulletMarks = ["•", "–"] as const
 const space = " "
 
 type Look = Omit<ResolvedRun, "text">
@@ -348,7 +349,12 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
       const paragraphEnd = chars.at(-1)?.end ?? paragraphStart
       const firstLine = lines.length
       const { case: _case, lineHeight: _lineHeight, styleWeight: _styleWeight, ...labelLook } = base
-      const label = para?.list === undefined ? undefined : para.list === "bullet" ? "•" : `${String(numbers[index])}.`
+      const label =
+        para?.list === undefined
+          ? undefined
+          : para.list === "bullet"
+            ? bulletMarks[level % bulletMarks.length]
+            : `${String(numbers[index])}.`
       const labelLayout =
         label === undefined
           ? undefined

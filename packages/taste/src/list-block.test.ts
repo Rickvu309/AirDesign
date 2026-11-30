@@ -77,6 +77,20 @@ describe("the list", () => {
     expect(paras.every((para) => para.startAt === undefined)).toBe(true)
   })
 
+  it("marks the sub-points under a bulleted item apart from the items", () => {
+    const { theme } = style("consulting")!
+    const points = itemsOf({ items: ["Procurement\nFewer suppliers\n- Shorter contracts", "IT"] })
+    expect(points.paras.map(({ list, level }) => [list, level ?? 0])).toEqual([
+      ["bullet", 0],
+      ["bullet", 1],
+      ["bullet", 1],
+      ["bullet", 0],
+    ])
+    const marks = estimate(points, theme, 800).lines.map((line) => line.label?.run.text)
+    expect(marks[1]).not.toBe(marks[0])
+    expect(marks).toEqual([marks[0], marks[1], marks[1], marks[0]])
+  })
+
   it("keeps a bold lead written into an item", () => {
     const { spans } = itemsOf({ items: ["**Security** has two open findings", "**Network** runs at 92% capacity"] })
     expect(spans.filter((span) => span.bold === true)).toHaveLength(2)
@@ -86,7 +100,7 @@ describe("the list", () => {
     expect(drawn({ heading: "" }).named("Heading")).toBeUndefined()
   })
 
-  it("refuses fewer than two items or more than seven, sub-points under bullets, a third level and an empty item", () => {
+  it("refuses fewer than two items or more than seven, a third level and an empty item", () => {
     expect(refusal({ items: ["Only one"] })).toMatchObject({
       field: "items",
       message: expect.stringContaining("statement"),
@@ -94,10 +108,6 @@ describe("the list", () => {
     expect(refusal({ items: Array.from({ length: 8 }, (_, at) => `Item ${String(at)}`) })).toMatchObject({
       field: "items",
       message: expect.stringContaining("Group"),
-    })
-    expect(refusal({ items: ["Procurement\nFewer suppliers", "IT"] })).toMatchObject({
-      field: "items",
-      message: expect.stringContaining("Number the items"),
     })
     expect(refusal({ marker: "number", items: ["Procurement\nFewer suppliers\n  - In Europe", "IT"] })).toMatchObject({
       field: "items",

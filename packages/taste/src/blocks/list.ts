@@ -10,11 +10,6 @@ function itemLines(items: readonly string[], marker: "bullet" | "number"): strin
     .map((item, at) => {
       const [head = "", ...under] = item.split("\n").filter((line) => line.trim() !== "")
       if (head.trim() === "") throw new BlockPropertyError("items", `list: item ${String(at + 1)} is empty`)
-      if (under.length > 0 && marker === "bullet")
-        throw new BlockPropertyError(
-          "items",
-          `list: item ${String(at + 1)} has sub-points, and a bulleted list cannot mark a second level apart. Number the items (marker "number") or fold the sub-points into their item.`,
-        )
       const deeper = under.find((line) => /^\s{2,}/.test(line))
       if (deeper !== undefined)
         throw new BlockPropertyError(
@@ -32,7 +27,7 @@ export const list = defineBlock({
   need: "state",
   purpose: "List points of equal weight.",
   guidance:
-    "Two to seven items of similar length that start with different words, under a heading that introduces them. Number them when the order or a stated count is part of the claim. A long item leads with **bold words**. Under a numbered item, its next lines are sub-points, one level deep.",
+    "Two to seven items of similar length that start with different words, under a heading that introduces them. Number them when the order or a stated count is part of the claim. A long item leads with **bold words**. An item's next lines are its sub-points, one level deep.",
   layout: "sequence",
   minimum: blockRules({ w: 640 }),
   props: {
