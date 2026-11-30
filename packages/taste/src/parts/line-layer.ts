@@ -3,9 +3,17 @@ import { type ColorVar, type NodeId, textFromMarkdown } from "@airdesign/doom"
 import type { Emphasis } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 
-export const directions = ["right", "down", "up"] as const
+export const directions = ["right", "down", "up", "left-up", "left-down", "right-up", "right-down"] as const
 
-const sites = { right: ["r", "l"], down: ["b", "t"], up: ["t", "b"] } as const
+const sites = {
+  right: ["r", "l"],
+  down: ["b", "t"],
+  up: ["t", "b"],
+  "left-up": ["l", "b"],
+  "left-down": ["l", "t"],
+  "right-up": ["r", "b"],
+  "right-down": ["r", "t"],
+} as const
 
 type Joins = {
   readonly name: string
