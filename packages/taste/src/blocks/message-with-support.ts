@@ -12,6 +12,8 @@ const iconName = icon("lightbulb")
 
 const setOf = (name: string) => (name.includes("/") ? name.slice(0, name.indexOf("/")) : "lucide")
 
+const headingLines = blockRules({ "one line": 1, "two lines": 2, "three lines": 3 })
+
 export const messageWithSupport = defineBlock({
   name: "message-with-support",
   need: "state",
@@ -37,7 +39,8 @@ export const messageWithSupport = defineBlock({
     ),
   },
   variants: [],
-  build: ({ message, supports }, kit) => {
+  forms: ["one line", "two lines", "three lines"],
+  build: ({ message, supports }, kit, form) => {
     if (message.trim() === "") refuse("message", "write the message: one sentence that states the conclusion")
     const unnamed = supports.findIndex(({ heading }) => heading.trim() === "")
     if (unnamed !== -1) refuse("supports", `give support ${String(unnamed + 1)} a heading of one to three words`)
@@ -50,44 +53,40 @@ export const messageWithSupport = defineBlock({
     const unknown = icons.find((name) => !iconName.accepts(name))
     if (unknown !== undefined) refuse("supports", `${JSON.stringify(unknown)} is no icon name; ${iconName.type}`)
     if (new Set(icons.map(setOf)).size > 1) refuse("supports", "take every icon from one icon set")
-    const withBody = bodies !== 0
     const inset = "{inset.card}"
-    const holder = (name: string, row: number, col: number, children: readonly Child[]): Child => ({
-      type: "frame",
-      name,
-      props: {
-        cell: { row, col },
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "column",
-          gap: "{gap.related}",
-          padding: { t: row === 0 ? inset : 0, r: inset, b: row === 0 && withBody ? 0 : inset, l: inset },
-          align: "top-left",
-        },
-      },
-      children,
-    })
+    const column = (gap: `{${string}}`, padding: `{${string}}` | 0) =>
+      ({ mode: "column", gap, padding: { t: padding, r: padding, b: padding, l: padding }, align: "top-left" }) as const
     const keys = keysOf(supports.map(({ heading }) => heading))
-    const children: Child[] = supports.flatMap(({ heading, body }, at) => [
-      kit.part(
+    const children: Child[] = supports.map(({ heading, body }, at) => {
+      const title = kit.part("header", { name: "Heading", text: heading, size: "minor", lines: headingLines[form] })
+      const top: Child =
+        icons.length === 0
+          ? title
+          : {
+              type: "frame",
+              name: "Header",
+              props: { sizing: { w: "fill", h: "hug" }, layout: column("{gap.related}", 0) },
+              children: [
+                kit.part("icon-badge", { name: "Icon", icon: icons[at]!, size: "small", emphasis: "emphasised" }),
+                title,
+              ],
+            }
+      return kit.part(
         "card",
         { name: `Support: ${keys[at]!}`, corners: "round" },
-        { cell: { row: 0, col: at, ...(withBody ? { rowSpan: 2 } : {}) }, sizing: { w: "fill", h: "fill" } },
-      ),
-      holder(`Heading: ${keys[at]!}`, 0, at, [
-        ...(icons.length === 0
-          ? []
-          : [kit.part("icon-badge", { name: "Icon", icon: icons[at]!, size: "small", emphasis: "emphasised" })]),
-        kit.part("header", { name: "Heading", text: heading, size: "minor" }),
-      ]),
-      ...(withBody
-        ? [
-            holder(`Body: ${keys[at]!}`, 1, at, [
-              kit.part("label", { name: "Body", text: body, size: "minor", emphasis: "muted" }),
-            ]),
-          ]
-        : []),
-    ])
+        {
+          cell: { row: 0, col: at },
+          sizing: { w: "fill", h: "fill" },
+          layout: column("{space.400}", inset),
+          children: [
+            top,
+            ...(body.trim() === ""
+              ? []
+              : [kit.part("label", { name: "Body", text: body, size: "minor", emphasis: "muted" })]),
+          ],
+        },
+      )
+    })
     return {
       type: "frame",
       name: "Message with support",
@@ -106,7 +105,7 @@ export const messageWithSupport = defineBlock({
             layout: {
               mode: "grid",
               columns: supports.map(() => ({ fr: 1 })),
-              rows: withBody ? ["hug", "hug"] : ["hug"],
+              rows: ["hug"],
               gap: "{space.400}",
               padding: { t: 0, r: 0, b: 0, l: 0 },
             },

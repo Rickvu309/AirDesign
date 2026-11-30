@@ -15,6 +15,7 @@ import type { Rgb } from "./color.js"
 import type { Resolved, ResolvedLine } from "./resolved.js"
 import { strokeDash } from "./stroke-dash.js"
 import type { Text, TextStyleName } from "./text.js"
+import { paragraphCuts } from "./text-ellipsis.js"
 import type { Theme } from "./theme.js"
 
 export type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -26,6 +27,7 @@ export type LayoutProblem = { readonly node: NodeId } & (
       readonly room: number
       readonly ellipsis?: "w" | "h"
       readonly side?: "w"
+      readonly lines?: number
     }
   | { readonly code: "overlap"; readonly with: NodeId; readonly area: Rect }
   | { readonly code: "line-crosses-text"; readonly with: NodeId }
@@ -309,7 +311,18 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
       const words = (width: number | null) => slide.measure(text, slide.theme, width)
       const need = Math.ceil(boxAroundWords(geometry, box.w, null, words).h)
       const room = Math.round(box.h)
+      const { lines } = node.text
+      const cuts = paragraphCuts(text, lines)
+      const past = [...cuts].reduce((sum, at) => sum + lines[at]!.h, 0)
       if (need > room + spill) slide.found.push({ code: "overflow", node: stored.id, need, room })
+      else if (past > 0)
+        slide.found.push({
+          code: "overflow",
+          node: stored.id,
+          need,
+          room: Math.round(need - past),
+          lines: lines.length - cuts.size,
+        })
     }
   }
   if (measured && node.text.sourceLines === undefined) {

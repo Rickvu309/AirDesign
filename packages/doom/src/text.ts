@@ -32,6 +32,7 @@ export type Para = {
   readonly spaceBefore?: Px
   readonly spaceAfter?: Px
   readonly wrap?: "none" | "pretty"
+  readonly minLines?: number
   readonly maxLines?: number
 }
 import { readLanguage } from "./language.js"
@@ -85,6 +86,7 @@ const readPara = object(
     spaceBefore: size,
     spaceAfter: size,
     wrap: literal(["none", "pretty"]),
+    minLines: integer(1, 16),
     maxLines: integer(1, 16),
   },
 )

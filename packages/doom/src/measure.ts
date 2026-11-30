@@ -440,6 +440,8 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
         })
         y += h
       }
+      const missing = (para?.minLines ?? 0) - (lines.length - firstLine)
+      if (missing > 0) y += missing * (lines.at(-1)?.h ?? base.size * lineScale)
       if (paragraph !== undefined) probe?.({ ...paragraph, lines: lines.slice(firstLine) })
       y += index === text.paras.length - 1 ? 0 : (para?.spaceAfter ?? 0)
       paragraphStart = paragraphEnd + 1

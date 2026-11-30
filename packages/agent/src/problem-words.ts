@@ -10,7 +10,9 @@ function named(fold: doom.Doom, id: doom.NodeId): string {
 }
 
 function overflowNote(fold: doom.Doom, problem: Extract<Measured, { code: "overflow" }>): string {
-  const { node, need, room, ellipsis, side } = problem
+  const { node, need, room, ellipsis, side, lines } = problem
+  if (lines !== undefined)
+    return `${node}: its words run past the ${String(lines)} ${lines === 1 ? "line" : "lines"} they keep; cut words.`
   if (fold.nodes.get(node)?.type === "frame") {
     const across = side === "w" ? "width" : "height"
     return `${named(fold, node)}: the words it holds need ${String(need)} px of ${across} and it has ${String(room)}, so they spill out; give it ${String(need - room)} px more ${across} or cut words.`

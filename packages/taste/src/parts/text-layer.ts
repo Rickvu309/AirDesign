@@ -31,6 +31,7 @@ export type TextLook = {
   readonly hug?: boolean
   readonly lastWordsTogether?: boolean
   readonly pretty?: boolean
+  readonly lines?: number
 }
 
 const colors = { default: undefined, emphasised: { var: "accent1" }, muted: { var: "text2" } } as const
@@ -58,9 +59,11 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
   const spans =
     made.chars.length === 0 || Object.keys(run).length === 0 ? made.spans : runs.map((span) => ({ ...span, ...run }))
   const aligned = placed?.align ?? align
+  const band = look.lines === undefined ? {} : { minLines: look.lines, maxLines: look.lines }
   const paras = made.paras.map((para) => ({
     ...look.para,
     ...para,
+    ...band,
     ...(aligned === "left" ? {} : { align: aligned }),
     ...(look.pretty === true ? { wrap: "pretty" as const } : {}),
   }))
