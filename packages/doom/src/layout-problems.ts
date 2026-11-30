@@ -19,7 +19,13 @@ import type { Theme } from "./theme.js"
 export type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
 export type LayoutProblem = { readonly node: NodeId } & (
-  | { readonly code: "overflow"; readonly need: number; readonly room: number; readonly ellipsis?: "w" | "h" }
+  | {
+      readonly code: "overflow"
+      readonly need: number
+      readonly room: number
+      readonly ellipsis?: "w" | "h"
+      readonly side?: "w"
+    }
   | { readonly code: "overlap"; readonly with: NodeId; readonly area: Rect }
   | { readonly code: "line-crosses-text"; readonly with: NodeId }
   | { readonly code: "rule-crosses-text"; readonly with: NodeId }
@@ -190,7 +196,23 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
       : union(laid.flatMap((kid) => (kid.content === null ? kid.inks : [kid.content])))
   const bounds = union([frame, ...inks, ...laid.map((kid) => kid.bounds)]) ?? frame
   judgeOwn(slide, node, box, measured)
+  judgeHeld(slide, node, box, laid)
   return { node, box, inks, content, bounds }
+}
+
+function judgeHeld(slide: Slide, node: Resolved, box: Rect, laid: readonly Placed[]): void {
+  const id = readNodeId(node.id)
+  const worded = laid.filter((kid) => kid.inks.length > 0).map((kid) => kid.box)
+  const layout = id === undefined ? undefined : propOf(slide.doom.nodes.get(id), "layout")
+  if (id === undefined || worded.length === 0 || layout === undefined || layout.mode === "none") return
+  const lane = layout.mode === "graph" ? { [layout.direction === "right" ? "t" : "l"]: 0 } : {}
+  const { t, r, b, l } = { ...layout.padding, ...lane }
+  const inner = { x: box.x + l, y: box.y + t, w: box.w - l - r, h: box.h - t - b }
+  const held = union([inner, ...worded]) ?? inner
+  const tall = { need: Math.ceil(held.h + t + b), room: Math.round(box.h) }
+  const wide = { need: Math.ceil(held.w + l + r), room: Math.round(box.w) }
+  if (tall.need > tall.room + spill) slide.found.push({ code: "overflow", node: id, ...tall })
+  if (wide.need > wide.room + spill) slide.found.push({ code: "overflow", node: id, ...wide, side: "w" })
 }
 
 function placeStroke(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain: readonly Spin[]): void {

@@ -9,8 +9,12 @@ function named(fold: doom.Doom, id: doom.NodeId): string {
   return label ? `${label} (${id})` : id
 }
 
-function overflowNote(problem: Extract<Measured, { code: "overflow" }>): string {
-  const { node, need, room, ellipsis } = problem
+function overflowNote(fold: doom.Doom, problem: Extract<Measured, { code: "overflow" }>): string {
+  const { node, need, room, ellipsis, side } = problem
+  if (fold.nodes.get(node)?.type === "frame") {
+    const across = side === "w" ? "width" : "height"
+    return `${named(fold, node)}: the words it holds need ${String(need)} px of ${across} and it has ${String(room)}, so they spill out; give it ${String(need - room)} px more ${across} or cut words.`
+  }
   if (ellipsis === undefined)
     return `${node}: its words need ${String(need)} px of height and its box holds ${String(room)}, so they spill out; make the box at least ${String(need)} tall or cut words.`
   const resize = ellipsis === "w" ? " or make the box wider" : need > room ? " or make the box taller" : ""
@@ -21,7 +25,7 @@ export function problemNote(fold: doom.Doom, problem: Measured): string {
   const { node } = problem
   switch (problem.code) {
     case "overflow":
-      return overflowNote(problem)
+      return overflowNote(fold, problem)
     case "overlap": {
       const { x, y, w, h } = problem.area
       return `${node}: its words and ${problem.with} overlap over ${String(w)}x${String(h)} px at ${String(x)},${String(y)}; move one clear of the other.`

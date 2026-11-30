@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { rules } from "./testing/problem-rules.js"
-import { block, column, label, measure, plainTheme, spot } from "./testing/doom-fixtures-art.js"
+import { block, column, label, measure, plainTheme, row, spot } from "./testing/doom-fixtures-art.js"
 import { type TreeNode, doomFromTree } from "./doom-tree.js"
 import { layoutProblems, touchedSlides, unmeasuredTexts } from "./layout-problems.js"
 
@@ -53,6 +53,32 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
       },
     ])
     expect(problems).toEqual([{ code: "overflow", node: ids.figures, need: 60, room: 30 }])
+  })
+
+  it("names a card whose words run into its padding, by the height its words and padding need", () => {
+    const { ids, problems } = found([
+      {
+        type: "frame",
+        name: "card",
+        props: { box: spot(100, 100, 200, 80), layout: column({}, 0, { t: 16, r: 0, b: 16, l: 0 }) },
+        children: [label("words", "aaaa bbbb cccc dddd", { sizing: { w: "fill", h: "hug" } })],
+      },
+    ])
+    expect(problems).toEqual([{ code: "overflow", node: ids.card, need: 92, room: 80 }])
+  })
+
+  it("names a row too narrow for the words it lays side by side, by the width they need", () => {
+    const tag = (name: string) =>
+      label(name, "aaaaaaaa", { sizing: { w: "hug", h: "hug" } }, { resize: "widthAndHeight", wrap: "none" })
+    const { ids, problems } = found([
+      {
+        type: "frame",
+        name: "tags",
+        props: { box: spot(100, 100, 150, 30), layout: row() },
+        children: [tag("one"), tag("two")],
+      },
+    ])
+    expect(problems).toEqual([{ code: "overflow", node: ids.tags, need: 176, room: 150, side: "w" }])
   })
 
   it("finds no overflow in a box that grows with its words", () => {
