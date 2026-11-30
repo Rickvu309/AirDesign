@@ -53,7 +53,8 @@ const causeOf = (kit: Kit, cause: Cause) => {
 
 export const causeAndEffect = defineBlock({
   name: "cause-and-effect",
-  need: "Argue which causes produced one effect.",
+  need: "explain",
+  purpose: "Argue which causes produced one effect.",
   guidance:
     "State the effect as what happened and when, with its number. Give each cause the evidence that shows it; leave evidence empty for a cause you only assume, and it is drawn dashed with a question mark. Mark background factors as contributing; they sit above and below the main causes and are drawn lighter.",
   layout: "sequence",
