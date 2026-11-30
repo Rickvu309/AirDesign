@@ -91,6 +91,7 @@ import { twoByTwo } from "./two-by-two.js"
 import { varianceChart } from "./variance-chart.js"
 import { waterfall } from "./waterfall.js"
 import { weightedScoring } from "./weighted-scoring.js"
+import { workstreams } from "./workstreams.js"
 
 export const definitions = [
   agenda,
@@ -186,4 +187,5 @@ export const definitions = [
   varianceChart,
   waterfall,
   weightedScoring,
+  workstreams,
 ]

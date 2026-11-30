@@ -112,6 +112,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "bubble.w",
       "barNames.w",
       "roadmapNames.w",
+      "laneNames.w",
       "stack.w",
       "steps.w",
       "kpi.w",
