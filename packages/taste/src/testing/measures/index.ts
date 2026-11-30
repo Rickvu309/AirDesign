@@ -11,6 +11,7 @@ import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
 import { cycle } from "./cycle.js"
+import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
 import { flowchart } from "./flowchart.js"
@@ -25,6 +26,7 @@ import { line } from "./line.js"
 import { list } from "./list.js"
 import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
+import { nextSteps } from "./next-steps.js"
 import { nowNextLater } from "./now-next-later.js"
 import { numberWithPicture } from "./number-with-picture.js"
 import { optionsTable } from "./options-table.js"
@@ -73,6 +75,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   comparison,
   "composition-bar": compositionBar,
   cycle,
+  "decisions-needed": decisionsNeeded,
   "do-and-dont": doAndDont,
   "driver-equation": driverEquation,
   flowchart,
@@ -87,6 +90,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   list,
   "message-with-support": messageWithSupport,
   milestones,
+  "next-steps": nextSteps,
   "now-next-later": nowNextLater,
   "number-with-picture": numberWithPicture,
   "options-table": optionsTable,

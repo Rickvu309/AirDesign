@@ -1,0 +1,137 @@
+{
+  "name": "decisions needed",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Ask a group to decide: a short list of decisions, each stated so it can be answered, with the options and the recommendation, who decides and by when.",
+  "references": [
+    {
+      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026, \"Nations need to make key decision points when designing a national sovereign AI strategy\"",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "page": 21,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt. Nine numbered decisions, each a short label and a question (\"Why sovereign: what objectives do you want to optimize for?\"), grouped into objectives, stack and enablers; the options for each in a row of boxes and the trade-offs at the right. Number badges 30.4 px. Decision column x=89.1–458.1 px of a block x=89.1–1813.8 px. Question text 18.0 px. Measured decisions=9, decision-column-share=21.4%."
+    },
+    {
+      "title": "Deloitte, Town of Tillsonburg IT Strategic Review: Council Update, \"IT operating model options\"",
+      "url": "https://www.tillsonburg.ca/media/v3gnjreo/h21cb3ub_deloitte-it-strategic-review-2014.pdf",
+      "page": 15,
+      "what was measured": "Printed slide 14, fitted at 1.765 px/pt; the table text is not machine-readable, so widths were read from a 640 px render and rounded. One decision asked of management above a table of four options (Option, Risk, Benefits, Cost, Decision), with the decision column giving the verdict per option (\"Pursue in 3-5 year term\", \"Not a viable option\"). Option column about 17% of the table width. Measured decisions=1, decision-column-share about 17%."
+    },
+    {
+      "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic, \"Where are the next steps for Carolina?\"",
+      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+      "page": 15,
+      "what was measured": "Fitted at 1.843 px/pt. The first step names who decides: \"Chancellor to lead selection of options\", with the alignment it needs as a sub-point. Text 44.2 px. Measured decisions=1 (with an owner)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "decisions-ask-explicit",
+      "rule": "Does each decision say exactly what the group is asked to approve or choose, as a question or a recommendation it can answer?",
+      "source": {
+        "id": "OTC-BOARD",
+        "section": "Recommendation(s): clarity on what you are asking the Board to approve"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "decisions-options-shown",
+      "rule": "Where the group must choose, are the options considered shown, with the recommended one marked?",
+      "source": {
+        "id": "OTC-BOARD",
+        "section": "Recommendation(s): the options that were considered and how the recommendation is justified"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "decisions-only",
+      "rule": "Does the block hold only items that need a decision, leaving updates and items for noting elsewhere?",
+      "source": {
+        "id": "OTC-BOARD",
+        "section": "Recommendation(s): only required when presenting recommendation(s) for which a decision is needed"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "decisions-who",
+      "rule": "Does each decision name who decides, a person or body with the authority to decide it?",
+      "source": {
+        "id": "WSU-BOARD",
+        "section": "Recommendation: approval sought from a decision maker with authority"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "decisions-when",
+      "rule": "Does each decision say when it is needed, such as the meeting or the deadline?",
+      "source": {
+        "id": "OTC-BOARD",
+        "section": "Template header: Date of TC Board, the meeting the paper is decided at"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "decisions-stand-alone",
+      "rule": "Can each decision be understood on its own, without phrases such as \"approve the proposal above\"?",
+      "source": {
+        "id": "WSU-BOARD",
+        "section": "Recommendation: simple, specific and stand alone; avoid self-referencing constructions"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "decisions-count",
+      "rule": "Does the block hold at most seven decisions?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: lists of two to seven items (list length per block, D11)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1112 px, with the decision text as the widest column. The four columns fit in 880 px, but there the sample's three decisions run 862 to 940 px tall, past the slide's 680 px body, and at 1104 px they still need 684 to 691 px; they fit from 1112 px in every style. Stacking each decision does not fit a narrower box either: at 624 px the sample stacks to 768 to 828 px. Refuse a narrower box and name the minimum."
+    },
+    {
+      "case": "One decision",
+      "expected": "Keep the block; one decision with its options and recommendation may fill it, as Deloitte's operating model table does."
+    },
+    {
+      "case": "Twelve decisions",
+      "expected": "Show the seven that are needed soonest and move the rest to a backup slide or the next meeting. Refuse more than seven and say so."
+    },
+    {
+      "case": "A long decision or many options",
+      "expected": "Wrap the decision text in its own column; with more than four options, show the recommended one and the closest alternative and move the rest to backup."
+    },
+    {
+      "case": "A decision with no owner or date yet",
+      "expected": "Print \"Decision maker to be confirmed\" or \"Date to be agreed\". Never leave it blank."
+    },
+    {
+      "case": "A decision already taken",
+      "expected": "Take it out of the block and record it under next steps or as noted; do not show it as open."
+    }
+  ],
+  "measures": [
+    {
+      "id": "decisions-count",
+      "what": "Number of decisions in the block",
+      "how": "Count the decision rows.",
+      "min": 1,
+      "max": 7,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in 3 references (9, 1, 1). The rule caps the block at seven on a tier 1 standard (MSL lists of two to seven, D11); the nine-decision McKinsey overview is the dense end that cap leaves out, and the block refuses it, naming where the rest go."
+    },
+    {
+      "id": "decisions-column-share",
+      "what": "Width of the decision text column over the block width",
+      "how": "Read the box width of the column that holds the decision statements. Divide by the union width of the block. Multiply by 100.",
+      "min": 17,
+      "max": 21.4,
+      "unit": "%",
+      "basis": "Measured, no published source. Two tabular references (about 17% read from a render, 21.4% vector). Thin."
+    }
+  ]
+}
