@@ -170,9 +170,9 @@ const full = checkSteps.affectedGateStages({
   packages: ["apps/web", "packages/render"],
 })
 same(
-  "the cheap checks are the steps that wait for nothing, the worktree sweep, and the typecheck of every project, which writes built output and so ends before the build starts",
+  "the cheap checks are the steps that wait for nothing, the worktree sweep, the typecheck of every project, and typed values",
   named(cheap),
-  [...preflight, "actionlint", "copy-in-tests", "sweep-list", "typecheck"],
+  [...preflight, "actionlint", "copy-in-tests", "sweep-list", "typecheck", "typed-values"],
 )
 same("then the gate builds and tests what the diff reaches", named(full), ["build", "unit-tests", "script-tests"])
 for (const name of [
@@ -289,7 +289,7 @@ same("the build can run while sweep lists worktrees, and the stamp waits for swe
   stamps: 0,
 })
 
-for (const failing of ["format", "lint", "file-growth", "package-boundaries", "typecheck"]) {
+for (const failing of ["format", "lint", "file-growth", "package-boundaries", "typecheck", "typed-values"]) {
   const early = await gateOf([failing])
   same(`a ${failing} failure stamps nothing`, early.stamped, 0)
   same(
