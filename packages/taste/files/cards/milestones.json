@@ -1,0 +1,128 @@
+{
+  "name": "milestones",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Show only the key dates of a plan as markers on one track, each with its date and name. Use a timeline for a history of events and a roadmap when durations and workstreams matter.",
+  "references": [
+    {
+      "title": "BCG, Growth Gateway masterclass: Fundraising in Africa (UK Government Growth Gateway), \"Strategic milestones\"",
+      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "page": 10,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Five stage milestones (Seed, Series A, Series B, Series C/D/E, Growth) as 117.7 px circles on one rising track, labels above, stage activities and required milestones in rows below. Track x=450.7–1821.0 px; block from the row labels at x=79.7 to 1821.0 px. Marker centres 308.6 px apart, evenly spaced (stages, not dates). Labels 28.1 px. Measured markers=5, track-span=78.7%."
+    },
+    {
+      "title": "PwC, e-mobility in India: recent activity in battery manufacturing (published in Slideworks' timeline examples)",
+      "url": "https://slideworks-cms.imgix.net/image_355_9725a8dba3.png",
+      "page": "A slide of the PwC e-mobility Point of View (page number not legible), published as an image in Slideworks' timeline article",
+      "what was measured": "Raster 2798 × 1573, read from a 640 px-wide copy and rounded. Nine numbered circle markers on one dated axis (October 2018 to January 2021) ending in a double chevron, a month-and-year date and a boxed description at every marker, alternating above and below. Axis about 93% of the block width. Measured markers=9, track-span about 93%."
+    },
+    {
+      "title": "Bread Financial, investor presentation 2022, \"Milestone Events\" (published in Slideworks' timeline examples)",
+      "url": "https://slideworks-cms.imgix.net/image_354_62109c9072.png",
+      "page": "Slide 3, published as an image in Slideworks' timeline article",
+      "what was measured": "Raster 2552 × 1433, read from a 640 px-wide copy and rounded. Ten milestones over 2020–2022 on one arrow track that carries only the years; each milestone a logo or picture with a short caption, five above and five below. Track spans nearly the whole block. Measured markers=10, track-span about 98%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "milestones-one-track",
+      "rule": "Do all milestones sit on one track in date order, earliest at the left?",
+      "source": {
+        "id": "REF-BCG-GROWTH-GATEWAY-2025",
+        "section": "P. 10, five milestones on one track. Observed in 3 of 3 references; the timeline card holds the same rule for events."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "milestones-key-dates-only",
+      "rule": "Does the block show only the key dates, about a dozen at most, leaving tasks and durations to a roadmap or Gantt?",
+      "source": {
+        "id": "SW-17",
+        "section": "FAQ: few milestones, clear labels, one visual axis"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "milestones-point-markers",
+      "rule": "Is every milestone drawn as a point marker (diamond, flag, circle) and never as a bar?",
+      "source": {
+        "id": "ATG",
+        "section": "Milestones: markers for major progress or a phase end, distinct from task bars"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "milestones-date-at-marker",
+      "rule": "If milestones are dated, can each one's date or period be read at its marker or directly above it on the track?",
+      "source": {
+        "id": "REF-PWC-SW17-BATTERY",
+        "section": "A date at every marker. Observed in both dated references (PwC, Bread Financial)."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "milestones-to-scale",
+      "rule": "Are milestones placed in proportion to time, or does the block say it is not to scale?",
+      "source": {
+        "id": "SW-17",
+        "section": "Common mistakes: inconsistent time scales (settled as D15 on the timeline card)"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "milestones-now",
+      "rule": "If the block mixes past and planned milestones, is today marked or are done milestones set apart from planned ones?",
+      "source": {
+        "id": "SW-16",
+        "section": "Roadmap elements: highlighting your current position"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1168 px, the timeline's minimum, since both draw labels along one track. Below it, refuse and name the minimum; a narrow box takes a vertical list of dates (a plan table) instead."
+    },
+    {
+      "case": "Two milestones",
+      "expected": "Keep the track with both markers at their dates and their labels on one side."
+    },
+    {
+      "case": "Twenty milestones",
+      "expected": "Keep the dozen that matter to the audience and move the rest to a Gantt or backup slide. Refuse more than twelve and say so."
+    },
+    {
+      "case": "Long milestone names or dates close together",
+      "expected": "Wrap within the space between same-side markers and alternate labels above and below the track. Never overlap labels or shrink them below the type floor."
+    },
+    {
+      "case": "A milestone with no date yet",
+      "expected": "Place it at its best estimate and label it \"Date to be confirmed\" or with its quarter. Never invent an exact day."
+    },
+    {
+      "case": "Milestones across several years",
+      "expected": "Print the year in each date or as track headers, and keep spacing in proportion to time."
+    }
+  ],
+  "measures": [
+    {
+      "id": "milestones-per-track",
+      "what": "Number of milestone markers on one track",
+      "how": "Count the milestone parts on the track.",
+      "min": 5,
+      "max": 10,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in 3 references (5, 9, 10). The timeline card's 6–13 events per axis covers history; plans show fewer."
+    },
+    {
+      "id": "milestones-track-span",
+      "what": "Track length over block width",
+      "how": "Measure the track from its first to its last drawn point, including an end arrow. Divide by the union width of all the block's layers. Multiply by 100.",
+      "min": 78.7,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. One vector value (78.7%, with row labels at the left) and two raster estimates (about 93% and 98%), rounded up to 100."
+    }
+  ]
+}

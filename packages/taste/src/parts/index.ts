@@ -50,6 +50,7 @@ import { takeaway } from "./takeaway.js"
 import { thresholdLabel } from "./threshold-label.js"
 import { timeAxis } from "./time-axis.js"
 import { titledBox } from "./titled-box.js"
+import { track } from "./track.js"
 import { valueLabel } from "./value-label.js"
 
 type Part = {
@@ -111,6 +112,7 @@ export const parts: readonly Part[] = [
   thresholdLabel,
   timeAxis,
   titledBox,
+  track,
   valueLabel,
 ]
 
