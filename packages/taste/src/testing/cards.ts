@@ -4,7 +4,7 @@ import { filesDir, fs, nodePath } from "../package-files.js"
 import { styles } from "../styles.js"
 import { type Format, formats } from "../variables.js"
 import { addressed } from "./sample-pictures.js"
-import { sampleOf } from "./samples.js"
+import { type Companion, companionOf, sampleOf } from "./samples.js"
 
 export const bases = ["standard", "references", "measured, no published source", "convention"] as const
 const readable = ["full", "summary"]
@@ -40,6 +40,7 @@ export type Sheet = {
   readonly checklist: string
   readonly rules: readonly Check[]
   readonly props: unknown
+  readonly companion?: Companion
 }
 
 export class CardError extends Error {}
@@ -182,6 +183,7 @@ export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards
 
 export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()): Sheet {
   const rules = checklistOf(name, all)
+  const companion = companionOf(name)
   return {
     block: name,
     format: ownCode.format.name,
@@ -190,5 +192,6 @@ export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()):
     checklist: digest(rules),
     rules,
     props: addressed(sampleOf(name)),
+    ...(companion === undefined ? {} : { companion }),
   }
 }

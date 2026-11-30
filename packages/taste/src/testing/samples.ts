@@ -21,3 +21,15 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
 }
 
 export const sampleOf = (block: string): Readonly<Record<string, unknown>> => samples[block] ?? {}
+
+export type Companion = {
+  readonly block: string
+  readonly h: number
+  readonly props: Readonly<Record<string, unknown>>
+}
+
+const companions: Readonly<Record<string, Companion>> = {
+  "callout-box": { block: "column", h: 440, props: {} },
+}
+
+export const companionOf = (block: string): Companion | undefined => companions[block]

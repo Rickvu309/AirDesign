@@ -115,6 +115,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "scorecard.w",
       "rating.w",
       "statement.w",
+      "reading.w",
       "matrix.w",
       "pie.w",
       "picture.w",

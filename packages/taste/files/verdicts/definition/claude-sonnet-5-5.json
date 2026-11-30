@@ -1,0 +1,576 @@
+{
+  "block": "definition",
+  "definition": "sha256:e71bf9f9749e577dea7c2b01031d5f7315b97ca9758f6cbf2ef8e99eaa6ca603",
+  "checklist": "sha256:e275af29aff8b01e641e711207b1dd3ee7ac37540d03f60d23b3a946aab99e61",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "def-term-first": {
+        "answer": "yes",
+        "evidence": "Bold 'NRR' at top on its own line, with the expansion in grey beneath and the meaning below that."
+      },
+      "def-plain": {
+        "answer": "yes",
+        "evidence": "Meaning starts 'It measures how much of last year's recurring revenue...' in everyday words and never repeats NRR."
+      },
+      "def-sentence": {
+        "answer": "yes",
+        "evidence": "Two full sentences, each starting with a capital ('It measures', 'Above 100%') and ending with a full stop."
+      },
+      "def-class-and-difference": {
+        "answer": "yes",
+        "evidence": "It says it is a measure of revenue kept, and what sets it apart: same customers, after upgrades, downgrades and cancellations, no new customers."
+      },
+      "def-source": {
+        "answer": "yes",
+        "evidence": "Small line 'Our working definition' says it is the company's own, so no outside source is needed."
+      },
+      "def-alone": {
+        "answer": "yes",
+        "evidence": "Only this term and meaning on the white slide; no chart, table or list."
+      },
+      "def-glance": {
+        "answer": "yes",
+        "evidence": "The meaning is about 31 words over three lines."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on the slide, rule not applicable; the term NRR works as the heading."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart, rule not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; the heading is one word."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart title; the term comes first anyway."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle, rule not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram on this slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit on this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black slate text on white, and the slate grey sub-lines still clear about 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Net revenue retention' directly under NRR makes clear what the term stands for."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The expansion 'Net revenue retention' and the meaning's 'recurring revenue' use consistent plain words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the slide is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories on this slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; all text is sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NRR is spelled out right below as 'Net revenue retention', so it is not an unexplained abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey sub-lines on white remain above 4.5:1."
+      }
+    },
+    "consulting": {
+      "def-term-first": {
+        "answer": "yes",
+        "evidence": "Bold serif 'NRR' on its own line at the top, then a grey expansion, then the larger meaning below."
+      },
+      "def-plain": {
+        "answer": "yes",
+        "evidence": "Wording like 'how much of last year's recurring revenue the same customers still pay' is plain and does not use the term itself."
+      },
+      "def-sentence": {
+        "answer": "yes",
+        "evidence": "Two sentences, each capitalised and closed with a full stop."
+      },
+      "def-class-and-difference": {
+        "answer": "yes",
+        "evidence": "It is described as a measure of retained revenue, set apart by counting the same customers after upgrades, downgrades and cancellations and no new customers."
+      },
+      "def-source": {
+        "answer": "yes",
+        "evidence": "'Our working definition' marks it as the firm's own wording, not borrowed from an outside body."
+      },
+      "def-alone": {
+        "answer": "yes",
+        "evidence": "Nothing else on the white slide competes with the definition."
+      },
+      "def-glance": {
+        "answer": "yes",
+        "evidence": "Around 31 words in three lines."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart on this slide, rule not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart; the heading is a single word anyway."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title; the term leads the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram on this slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit on this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white, and the mid grey sub-lines still read near 5.7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Net revenue retention' under the NRR heading says exactly what is being defined."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Expansion and meaning use the same plain words about revenue and customers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every text line is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories here."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels are sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NRR is expanded immediately beneath it, so it is not invented or unexplained."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey labels on white are around 5.7:1."
+      }
+    },
+    "editorial": {
+      "def-term-first": {
+        "answer": "yes",
+        "evidence": "Bold serif 'NRR' first on its own line, followed by a warm grey expansion and a larger sans meaning."
+      },
+      "def-plain": {
+        "answer": "yes",
+        "evidence": "Plain words about last year's recurring revenue and customers; the term is not repeated."
+      },
+      "def-sentence": {
+        "answer": "yes",
+        "evidence": "Two complete sentences, capitalised and ending in full stops."
+      },
+      "def-class-and-difference": {
+        "answer": "yes",
+        "evidence": "Says it measures retained revenue and sets itself apart by the same customers, after upgrades, downgrades and cancellations, with no new customers."
+      },
+      "def-source": {
+        "answer": "yes",
+        "evidence": "The line 'Our working definition' shows it is the author's own wording, no outside source to cite."
+      },
+      "def-alone": {
+        "answer": "yes",
+        "evidence": "The definition is the only thing on the cream slide."
+      },
+      "def-glance": {
+        "answer": "yes",
+        "evidence": "About 31 words across three lines."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart on this slide, rule not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; heading is one word."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title; the term leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit here."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream and warm grey sub-lines (about 5.5:1) all pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Net revenue retention' under NRR names what the term means."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The expansion and meaning use the same plain words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels are sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NRR is spelled out right below it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey labels on cream sit above 4.5:1."
+      }
+    },
+    "midnight": {
+      "def-term-first": {
+        "answer": "yes",
+        "evidence": "Bold white 'NRR' on its own line first, then a lighter blue-grey expansion, then the meaning."
+      },
+      "def-plain": {
+        "answer": "yes",
+        "evidence": "Everyday wording about recurring revenue and customers; it does not repeat NRR."
+      },
+      "def-sentence": {
+        "answer": "yes",
+        "evidence": "Two full sentences with capitals and full stops."
+      },
+      "def-class-and-difference": {
+        "answer": "yes",
+        "evidence": "It says it measures retained recurring revenue and what differs: same customers, net of upgrades, downgrades and cancellations, no new customers."
+      },
+      "def-source": {
+        "answer": "yes",
+        "evidence": "'Our working definition' marks the wording as the speaker's own, no outside source to name."
+      },
+      "def-alone": {
+        "answer": "yes",
+        "evidence": "Only the definition appears on the dark navy slide."
+      },
+      "def-glance": {
+        "answer": "yes",
+        "evidence": "About 31 words in three lines."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart on this slide, rule not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; heading is one word."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title; the term comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle here."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black navy, and the pale blue-grey sub-lines on navy are roughly 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Net revenue retention' beneath NRR says what it stands for."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Expansion and meaning share plain revenue and customer words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All lines horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; type is sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NRR is expanded straight away in the line under it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-grey labels on dark navy are above 4.5:1."
+      }
+    },
+    "neutral": {
+      "def-term-first": {
+        "answer": "yes",
+        "evidence": "Bold near-black 'NRR' first on its own line, grey expansion below, larger meaning under that."
+      },
+      "def-plain": {
+        "answer": "yes",
+        "evidence": "Plain words about last year's recurring revenue and customers; no repeat of the term."
+      },
+      "def-sentence": {
+        "answer": "yes",
+        "evidence": "Two sentences, each starting with a capital and ending with a full stop."
+      },
+      "def-class-and-difference": {
+        "answer": "yes",
+        "evidence": "States it measures retained revenue and sets it apart: same customers, after upgrades, downgrades and cancellations, with no new customers."
+      },
+      "def-source": {
+        "answer": "yes",
+        "evidence": "'Our working definition' shows it is the author's own wording, so no outside source applies."
+      },
+      "def-alone": {
+        "answer": "yes",
+        "evidence": "No chart, table or list on the white slide, just the definition."
+      },
+      "def-glance": {
+        "answer": "yes",
+        "evidence": "Around 31 words over three lines."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart on this slide, rule not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; heading is one word."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title; the term leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white, and mid grey sub-lines still around 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Net revenue retention' under NRR makes the target clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Expansion and meaning use consistent plain words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the type is sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NRR is spelled out right under it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey labels on white clear 4.5:1."
+      }
+    },
+    "technical": {
+      "def-term-first": {
+        "answer": "yes",
+        "evidence": "Bold navy 'NRR' on its own line first, slate expansion next, then the meaning."
+      },
+      "def-plain": {
+        "answer": "yes",
+        "evidence": "Everyday wording; the meaning says 'It measures' and never repeats NRR."
+      },
+      "def-sentence": {
+        "answer": "yes",
+        "evidence": "Two complete sentences, capitalised, each closed by a full stop."
+      },
+      "def-class-and-difference": {
+        "answer": "yes",
+        "evidence": "It names what it measures (retained recurring revenue) and what sets it apart: same customers, net of upgrades, downgrades, cancellations, no new customers."
+      },
+      "def-source": {
+        "answer": "yes",
+        "evidence": "'Our working definition' marks it as in-house, so there is no outside source to name."
+      },
+      "def-alone": {
+        "answer": "yes",
+        "evidence": "Nothing but the definition on the pale blue-white slide."
+      },
+      "def-glance": {
+        "answer": "yes",
+        "evidence": "About 31 words in three lines."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart on this slide, rule not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; heading is one word."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title; the term is first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on very pale background, and slate sub-lines around 7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Net revenue retention' under NRR names the thing defined."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The expansion and the meaning share plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; type is sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NRR is spelled out immediately beneath, nothing newly invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate labels on pale blue-white are above 4.5:1."
+      }
+    }
+  }
+}

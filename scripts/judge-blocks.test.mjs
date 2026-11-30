@@ -112,6 +112,10 @@ assert.equal(
   judgeText([{ block: "kpi", styles: ["standard"], rules: [{ id: "kpi.rule", rule: "Is it clear?" }] }]).split("\n")[0],
   firstLine,
 )
+const alone = { block: "kpi", styles: ["standard"], rules: [{ id: "kpi.rule", rule: "Is it clear?" }] }
+const qualifying = { ...alone, block: "callout-box", companion: { block: "column", h: 440, props: {} } }
+assert.equal(judgeText([alone]).includes("content above the block"), false)
+assert.equal(judgeText([qualifying]).includes("Judge only the block `images.json` names"), true)
 
 const history = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-history-"))
 roots.push(history)

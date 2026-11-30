@@ -28,6 +28,7 @@ import { beforeAndAfter } from "./before-and-after.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import type { Laid, Room } from "./define-block.js"
 import { column } from "./column.js"
+import { calloutBox } from "./callout-box.js"
 import { checklist } from "./checklist.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
@@ -36,6 +37,7 @@ import { contact } from "./contact.js"
 import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { decisionsNeeded } from "./decisions-needed.js"
+import { definition } from "./definition.js"
 import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
 import { heroPicture } from "./hero-picture.js"
@@ -67,6 +69,7 @@ import { planTable } from "./plan-table.js"
 import { principles } from "./principles.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
+import { question } from "./question.js"
 import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { rankedList } from "./ranked-list.js"
@@ -95,6 +98,7 @@ const definitions = [
   area,
   bar,
   beforeAndAfter,
+  calloutBox,
   causeAndEffect,
   checklist,
   column,
@@ -105,6 +109,7 @@ const definitions = [
   customerQuote,
   cycle,
   decisionsNeeded,
+  definition,
   doAndDont,
   driverEquation,
   heroPicture,
@@ -135,6 +140,7 @@ const definitions = [
   principles,
   problemAndSolution,
   processFlow,
+  question,
   progressBars,
   prosAndCons,
   rankedList,
