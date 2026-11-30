@@ -48,6 +48,7 @@ import { pictureWithCaption } from "./picture-with-caption.js"
 import { planTable } from "./plan-table.js"
 import { principles } from "./principles.js"
 import { problemAndSolution } from "./problem-and-solution.js"
+import { priorityBuckets } from "./priority-buckets.js"
 import { processFlow } from "./process-flow.js"
 import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
@@ -55,6 +56,7 @@ import { pyramid } from "./pyramid.js"
 import { rankedList } from "./ranked-list.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
+import { scenarioComparison } from "./scenario-comparison.js"
 import { scorecard } from "./scorecard.js"
 import { screenshot } from "./screenshot.js"
 import { shareBox } from "./share-box.js"
@@ -69,6 +71,8 @@ import { targetAgainstActual } from "./target-against-actual.js"
 import { textColumns } from "./text-columns.js"
 import { theAsk } from "./the-ask.js"
 import { themes } from "./themes.js"
+import { thenAndNow } from "./then-and-now.js"
+import { tiers } from "./tiers.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 import { varianceChart } from "./variance-chart.js"
@@ -128,6 +132,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "picture-with-caption": pictureWithCaption,
   "plan-table": planTable,
   principles,
+  "priority-buckets": priorityBuckets,
   "problem-and-solution": problemAndSolution,
   "process-flow": processFlow,
   "progress-bars": progressBars,
@@ -136,6 +141,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "ranked-list": rankedList,
   recommendation,
   roadmap,
+  "scenario-comparison": scenarioComparison,
   scorecard,
   screenshot,
   "share-box": shareBox,
@@ -150,6 +156,8 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "text-columns": textColumns,
   "the-ask": theAsk,
   themes,
+  "then-and-now": thenAndNow,
+  tiers,
   timeline,
   "two-by-two": twoByTwo,
   "variance-chart": varianceChart,

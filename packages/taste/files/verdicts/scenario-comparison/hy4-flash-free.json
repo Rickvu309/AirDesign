@@ -1,0 +1,792 @@
+{
+  "block": "scenario-comparison",
+  "definition": "sha256:bfc85370b38868fb575e2e261cad250942e7901467289936000301d26ff33887",
+  "checklist": "sha256:9d179ff40509aa2999a339a5a2f12110aa888620c5392f72ecd240a3fe769e28",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "All three cards forecast operating profit for 2028 from one plan under different volume, price and cost assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "There are three cases, Downside, Base case and Upside, within the two-to-four range."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Each card is named Downside, Base case or Upside, which says which case it is."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an Assumes heading followed by the volume, price and steel cost assumptions behind its figure."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each card shows a dollar figure followed by 'Operating profit, 2028' in the same order and unit."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three cards are the same size and the figures use the same type size and weight; none is highlighted as the likely case."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Every card carries a likelihood line in the same format: 25% likely, 50% likely, 25% likely."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Cards run Downside, Base case, Upside left to right, with the middle case between the other two along the volume-growth assumption."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a card comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; each card names its own case."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented; m is the standard millions unit in the figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each Assumes list uses the same pattern, for example Volume falls 3% a year, Prices stay flat, Steel costs rise 5% a year."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The assumptions are not sequential or ranked, so bullets rather than numbers are used."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The assumption order is immaterial and the entries use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold Assumes heading introduces each set of bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short sentence or phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists are bullet-led, not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      }
+    },
+    "consulting": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "All three cards forecast operating profit for 2028 from one plan under different volume, price and cost assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "There are three cases, Downside, Base case and Upside, within the two-to-four range."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Each card is named Downside, Base case or Upside, which says which case it is."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an Assumes heading followed by the volume, price and steel cost assumptions behind its figure."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each card shows a dollar figure followed by 'Operating profit, 2028' in the same order and unit."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three cards are the same size and the figures use the same type size and weight; none is highlighted as the likely case."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Every card carries a likelihood line in the same format: 25% likely, 50% likely, 25% likely."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Cards run Downside, Base case, Upside left to right, with the middle case between the other two along the volume-growth assumption."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a card comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the light gray cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; each card names its own case."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented; m is the standard millions unit in the figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the light gray cards clears WCAG AA."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each Assumes list uses the same pattern, for example Volume falls 3% a year, Prices stay flat, Steel costs rise 5% a year."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The assumptions are not sequential or ranked, so bullets rather than numbers are used."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The assumption order is immaterial and the entries use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold Assumes heading introduces each set of bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short sentence or phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists are bullet-led, not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the light gray cards clears WCAG AA."
+      }
+    },
+    "editorial": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "All three cards forecast operating profit for 2028 from one plan under different volume, price and cost assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "There are three cases, Downside, Base case and Upside, within the two-to-four range."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Each card is named Downside, Base case or Upside, which says which case it is."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an Assumes heading followed by the volume, price and steel cost assumptions behind its figure."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each card shows a dollar figure followed by 'Operating profit, 2028' in the same order and unit."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three cards are the same size and the figures use the same type size and weight; none is highlighted as the likely case."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Every card carries a likelihood line in the same format: 25% likely, 50% likely, 25% likely."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Cards run Downside, Base case, Upside left to right, with the middle case between the other two along the volume-growth assumption."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a card comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the cream cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; each card names its own case."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented; m is the standard millions unit in the figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the cream cards clears WCAG AA."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each Assumes list uses the same pattern, for example Volume falls 3% a year, Prices stay flat, Steel costs rise 5% a year."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The assumptions are not sequential or ranked, so bullets rather than numbers are used."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The assumption order is immaterial and the entries use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold Assumes heading introduces each set of bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short sentence or phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists are bullet-led, not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the cream cards clears WCAG AA."
+      }
+    },
+    "midnight": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "All three cards forecast operating profit for 2028 from one plan under different volume, price and cost assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "There are three cases, Downside, Base case and Upside, within the two-to-four range."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Each card is named Downside, Base case or Upside, which says which case it is."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an Assumes heading followed by the volume, price and steel cost assumptions behind its figure."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each card shows a dollar figure followed by 'Operating profit, 2028' in the same order and unit."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three cards are the same size and the figures use the same type size and weight; none is highlighted as the likely case."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Every card carries a likelihood line in the same format: 25% likely, 50% likely, 25% likely."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Cards run Downside, Base case, Upside left to right, with the middle case between the other two along the volume-growth assumption."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a card comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; each card names its own case."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented; m is the standard millions unit in the figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark cards clears WCAG AA."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each Assumes list uses the same pattern, for example Volume falls 3% a year, Prices stay flat, Steel costs rise 5% a year."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The assumptions are not sequential or ranked, so bullets rather than numbers are used."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The assumption order is immaterial and the entries use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold Assumes heading introduces each set of bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short sentence or phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists are bullet-led, not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark cards clears WCAG AA."
+      }
+    },
+    "neutral": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "All three cards forecast operating profit for 2028 from one plan under different volume, price and cost assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "There are three cases, Downside, Base case and Upside, within the two-to-four range."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Each card is named Downside, Base case or Upside, which says which case it is."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an Assumes heading followed by the volume, price and steel cost assumptions behind its figure."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each card shows a dollar figure followed by 'Operating profit, 2028' in the same order and unit."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three cards are the same size and the figures use the same type size and weight; none is highlighted as the likely case."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Every card carries a likelihood line in the same format: 25% likely, 50% likely, 25% likely."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Cards run Downside, Base case, Upside left to right, with the middle case between the other two along the volume-growth assumption."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a card comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; each card names its own case."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented; m is the standard millions unit in the figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each Assumes list uses the same pattern, for example Volume falls 3% a year, Prices stay flat, Steel costs rise 5% a year."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The assumptions are not sequential or ranked, so bullets rather than numbers are used."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The assumption order is immaterial and the entries use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold Assumes heading introduces each set of bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short sentence or phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists are bullet-led, not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      }
+    },
+    "technical": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "All three cards forecast operating profit for 2028 from one plan under different volume, price and cost assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "There are three cases, Downside, Base case and Upside, within the two-to-four range."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Each card is named Downside, Base case or Upside, which says which case it is."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an Assumes heading followed by the volume, price and steel cost assumptions behind its figure."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each card shows a dollar figure followed by 'Operating profit, 2028' in the same order and unit."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three cards are the same size and the figures use the same type size and weight; none is highlighted as the likely case."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Every card carries a likelihood line in the same format: 25% likely, 50% likely, 25% likely."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Cards run Downside, Base case, Upside left to right, with the middle case between the other two along the volume-growth assumption."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a card comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the very pale cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; each card names its own case."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented; m is the standard millions unit in the figures."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the very pale cards clears WCAG AA."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each Assumes list uses the same pattern, for example Volume falls 3% a year, Prices stay flat, Steel costs rise 5% a year."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The assumptions are not sequential or ranked, so bullets rather than numbers are used."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The assumption order is immaterial and the entries use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold Assumes heading introduces each set of bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short sentence or phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The lists are bullet-led, not icon-led."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the very pale cards clears WCAG AA."
+      }
+    }
+  }
+}

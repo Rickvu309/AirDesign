@@ -173,6 +173,7 @@
   "part.cycle-arc.weight.default": "{stroke.regular}",
   "part.cycle-arc.weight.emphasised": "{stroke.heavy}",
   "part.cycle-arc.weight.muted": "{stroke.thin}",
+  "part.big-number.medium": "{size.64}",
   "part.bracket.weight": "{stroke.thin}",
   "part.bracket.width": "{space.200}",
   "part.list-item.spaceAfter": "{gap.related}",

@@ -1,0 +1,165 @@
+{
+  "name": "tiers",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Present two to five packages of one offer as side-by-side cards, ordered by price, each with its name, who it is for, its price on a shared row and what it adds over the tier before it. Use it for plans, editions or service levels a buyer picks one of.",
+  "references": [
+    {
+      "title": "Verizon, myPlan national retail brochure (NRBROCH1124EN), October 2024",
+      "url": "https://www.verizon.com/support/pdf/collateral/2024/eng-national-retail-10-23-24.pdf",
+      "page": 2,
+      "what was measured": "Step 1, Choose your unlimited option: three plan cards, Unlimited Ultimate, Unlimited Plus and Unlimited Welcome, dearest first. Source page is a 792.0 x 612.0 pt spread fitted at 1.7647 px/pt to 1397.6 x 1080 px. Name bands [47.3, 350.0, 224.3, 412.9], [261.1, 350.0, 438.0, 412.9] and [474.8, 350.0, 651.8, 412.9], each 177.0 px wide with 36.8 px gaps; names 26.5 px; one-line descriptions 14.0 px from y 423.6; prices $55, $45 and $30 at 26.5 px, all with top 518.3, each followed by '/line for 4 lines' at 14.1 px; the Ultimate description opens 'Everything in Plus'. No tier is tagged. Measured card-balance 100.0, price-emphasis 1.89 (26.5/14.0), price-to-name 1.00."
+    },
+    {
+      "title": "GitHub, Plans and pricing page",
+      "url": "https://github.com/pricing",
+      "page": "Web page captured 2026-11-30 at a 1920 x 1080 viewport; boxes in CSS px, no scaling",
+      "what was measured": "Three plan columns, Free, Team and Enterprise, cheapest first, in one ruled grid. Content boxes [345.0, 513.6, 712.3, 1832.0], [776.3, 513.6, 1143.7, 1832.0] and [1207.7, 513.6, 1575.0, 1832.0], each 367.3 px wide; names 28 px at top 553.6; one-line descriptions 16 px at 607; prices $0, $4 and $21 at 28 px, all with top 675.4, then 'per user / month' at 16 px; features 16 px, the Team and Enterprise lists opening 'Everything from Free, plus:' and 'Everything from Team, plus:'; a RECOMMENDED band over Enterprise only. Measured card-balance 100.0, price-emphasis 1.75 (28/16), price-to-name 1.00."
+    },
+    {
+      "title": "Slack, Pricing page",
+      "url": "https://slack.com/pricing",
+      "page": "Web page captured 2026-11-30 at a 1920 x 1080 viewport; boxes in CSS px, no scaling",
+      "what was measured": "Four plan cards, Free, Pro, Business+ and Enterprise+, cheapest first. Cards [345.0, 405.5, 651.8, 1319.5], [651.8, 405.5, 958.5, 1319.5], [958.5, 394.5, 1268.3, 1330.5] and [1268.3, 405.5, 1575.0, 1319.5]: 306.8, 306.8, 309.8 and 306.8 px wide, Business+ raised 11 px under a BEST VALUE band, the only tag. Names 18 px at top 422.5; one-line descriptions 14 px; paid prices 40 px with top 538.5 and the free tier's 28 px $0 on the same baseline (top 551.5), then 'per user / month' at 12 px; features 14 px with a tick, features a tier lacks shown muted with a dash. Measured card-balance 99.0 (306.8/309.8), price-emphasis 2.86 (40/14), price-to-name 2.22 (40/18)."
+    },
+    {
+      "title": "Atlassian, Jira pricing page",
+      "url": "https://www.atlassian.com/software/jira/pricing",
+      "page": "Web page captured 2026-11-30 at a 1920 x 1080 viewport; boxes in CSS px, no scaling",
+      "what was measured": "Four plan columns, Free, Standard, Premium and Enterprise, cheapest first, in one ruled frame. Columns [414, 386, 687, 689], [687, 386, 960, 689], [960, 386, 1233, 689] and [1233, 386, 1506, 689], each 273 px wide; names 24 px at top 432.9; one-line descriptions 14 px; prices $0, $8.48 and $15.56 at 40 px, all with top 529, then 'per user / month' at 14 px; Enterprise holds 'Billed annually' and Contact sales in the price slot; features 14 px under 'Includes:', 'Everything from Free, plus:', 'Everything from Standard, plus:' and 'Everything from Premium, plus:'; a RECOMMENDED band over Premium only. Measured card-balance 100.0, price-emphasis 2.86 (40/14), price-to-name 1.67 (40/24)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "tiers-levels-of-one-offer",
+      "rule": "Is every tier a level of the same offer, each higher tier keeping what the one below has, rather than unrelated options weighed against criteria rows?",
+      "source": {
+        "id": "REF-JIRA-PRICING-2026",
+        "section": "Observed in 4 of 4 references: Jira and GitHub open each higher list with 'Everything from <tier below>, plus:', Verizon's Ultimate with 'Everything in Plus', Slack carries every tick upward. Options compared on criteria go to the options table."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "tiers-at-most-five",
+      "rule": "Does the block put at most five tiers side by side?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Use Comparison Tables for Up to 5 Items: \"If you can't keep a static table down to at most 5 comparable options, reconsider if it should be a static comparison table at all.\" Static Comparison Tables: \"Static comparison tables usually work well for membership levels or pricing packages.\" The references carry three or four."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tiers-price-order",
+      "rule": "Are the tiers ordered by price in one direction, cheapest to dearest or dearest to cheapest, with no tier out of order?",
+      "source": {
+        "id": "REF-VERIZON-MYPLAN-2024",
+        "section": "Observed in 4 of 4 references: GitHub, Slack and Jira run cheapest first; Verizon runs dearest first ($55, $45, $30). Either direction, never mixed."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "tiers-same-price-unit",
+      "rule": "Does every price carry the same unit and billing period, such as per user per month, so the prices compare directly?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Be Consistent: \"When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.\" All four references print one unit under every price ('per user / month', '/line for 4 lines')."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tiers-differences-visible",
+      "rule": "Can a reader see what each tier adds over the one before it, from an 'Everything in <tier>, plus' line or from features marked as missing, without comparing every line?",
+      "source": {
+        "id": "BAYMARD-SUBS",
+        "section": "The Plan Matrix: the plan matrix should be \"designed to facilitate comparison; in particular, by ensuring that it's easy to get an overview of all the plans, that all features are defined\"; a tested user: \"There's really too few bullets there to really explain the difference from one package to the next.\" Observed in 4 of 4 references."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tiers-who-it-is-for",
+      "rule": "Does each tier carry a one-line description of who or what it is for, under its name?",
+      "source": {
+        "id": "REF-GITHUB-PRICING-2026",
+        "section": "Observed in 4 of 4 references: GitHub 'The basics for individuals and organizations', Slack 'A simpler way to chat and collaborate', Jira 'Free forever for 10 users', Verizon 'Our reliable, fast 5G.'"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "tiers-price-row",
+      "rule": "Do the prices of all tiers sit on one shared row, so the reader can read them across?",
+      "source": {
+        "id": "REF-SLACK-PRICING-2026",
+        "section": "Observed in 4 of 4 references: price tops at 518.3 (Verizon), 675.4 (GitHub), 538.5 (Slack, its 28 px $0 sharing the baseline) and 529 (Jira) px in every tier, including a tier whose description runs to two lines."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "tiers-one-recommended",
+      "rule": "If a tier is recommended, is it the only tier marked as the pick?",
+      "source": {
+        "id": "REF-JIRA-PRICING-2026",
+        "section": "Measured in 3 of 4 references: GitHub (RECOMMENDED over Enterprise), Slack (BEST VALUE over Business+) and Jira (RECOMMENDED over Premium) each mark exactly one tier with a worded band; Verizon marks none."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 936 px. Sample: Starter $0, Team $8 tagged Recommended, Enterprise $16, each 'per user per month' with a one-line description and three features, the Team and Enterprise lists opening 'Everything in Starter, plus' and 'Everything in Team, plus'. Longest unbreakable words in Inter: 'Enterprise' as a 40 px bold header 202.5 px, the 'Recommended' tag 176.5 + 24 px inset, the $16 big number 138.8 px. Column 202.5 + 2 x 28 card inset = 258.5; three columns + two 24 px gaps + 48 px slack = 871.5, so words fit from 872 px. Height: at 872-920 px the Enterprise card wraps to 754-717 px, past the 680 px body; at 928 px it is 685 px; from 936 px the tallest card is 656 px. Refuse a narrower box and name 936 px."
+    },
+    {
+      "case": "Two tiers",
+      "expected": "Draw two cards at the normal card width, not stretched to fill the box, with the price row and the one-line description kept. If the two differ in one feature only, a sentence or a comparison block says it better."
+    },
+    {
+      "case": "Five or more tiers",
+      "expected": "Show at most five; the references carry three or four. Four tiers of the sample fit from about 1344 px. Above five, drop tiers few buyers choose or merge add-ons into a note, and move the full feature list to a feature matrix block."
+    },
+    {
+      "case": "Long tier names or long feature lines",
+      "expected": "Wrap feature lines inside the card and let every card grow to the tallest, keeping the price row level across tiers. Keep tier names to one or two words; refuse a name that breaks mid-word at the box width."
+    },
+    {
+      "case": "A tier with no list price",
+      "expected": "Put 'Contact sales' or 'Custom' in the price slot on the shared price row, as the Jira Enterprise column does. Never leave the slot empty or drop the row; a free tier shows $0 or Free in the same slot."
+    },
+    {
+      "case": "Prices on different units or periods",
+      "expected": "Restate every price on one unit and period before drawing, for example per user per month billed annually, and say the billing basis once. Refuse a mix such as per user beside per account."
+    },
+    {
+      "case": "Options that are not levels of one offer",
+      "expected": "Use the options table for a shortlist weighed on criteria rows with a pick, the feature matrix for many features ticked across products, and the competitor grid for rival offers."
+    }
+  ],
+  "measures": [
+    {
+      "id": "tiers-card-balance",
+      "what": "Narrowest tier card width relative to the widest",
+      "how": "Take each tier's card or column box width. Divide the narrowest by the widest. Multiply by 100.",
+      "min": 99.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min-max in 4 references (one print brochure, three pricing pages). The 99.0 end is Slack's raised Business+ card, 3 px wider than the rest."
+    },
+    {
+      "id": "tiers-price-emphasis",
+      "what": "Price figure size relative to the feature text",
+      "how": "Divide the font size of a paid tier's price figure by the font size of its feature lines.",
+      "min": 1.7,
+      "max": 2.9,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed 1.75 (GitHub), 1.89 (Verizon), 2.86 (Slack, Jira) in 4 references, min rounded down and max rounded up. Our big number over body2 features runs 2.86 (neutral) to 3.43 (midnight): the builder sets features at body or a smaller price size in the larger styles."
+    },
+    {
+      "id": "tiers-price-to-name",
+      "what": "Price figure size relative to the tier name",
+      "how": "Divide the font size of a paid tier's price figure by the font size of its tier name.",
+      "min": 1.0,
+      "max": 2.3,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed 1.00 (GitHub, Verizon), 1.67 (Jira) and 2.22 (Slack) in 4 references, max rounded up. The price is never smaller than the name."
+    }
+  ]
+}

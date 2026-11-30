@@ -1,0 +1,159 @@
+import { agenda } from "./agenda.js"
+import { architecture } from "./architecture.js"
+import { area } from "./area.js"
+import { bar } from "./bar.js"
+import { beforeAndAfter } from "./before-and-after.js"
+import { causeAndEffect } from "./cause-and-effect.js"
+import { checklist } from "./checklist.js"
+import { column } from "./column.js"
+import { columnWithLine } from "./column-with-line.js"
+import { comparison } from "./comparison.js"
+import { compositionBar } from "./composition-bar.js"
+import { contact } from "./contact.js"
+import { customerQuote } from "./customer-quote.js"
+import { cycle } from "./cycle.js"
+import { decisionTree } from "./decision-tree.js"
+import { decisionsNeeded } from "./decisions-needed.js"
+import { doAndDont } from "./do-and-dont.js"
+import { dotPlot } from "./dot-plot.js"
+import { driverEquation } from "./driver-equation.js"
+import { flowchart } from "./flowchart.js"
+import { funnel } from "./funnel.js"
+import { gantt } from "./gantt.js"
+import { goalTree } from "./goal-tree.js"
+import { heroPicture } from "./hero-picture.js"
+import { histogram } from "./histogram.js"
+import { howItWorks } from "./how-it-works.js"
+import { issueTree } from "./issue-tree.js"
+import { keyboardShortcuts } from "./keyboard-shortcuts.js"
+import { kpi } from "./kpi.js"
+import { kpiWithTrend } from "./kpi-with-trend.js"
+import { layers } from "./layers.js"
+import { line } from "./line.js"
+import { list } from "./list.js"
+import { maturityLadder } from "./maturity-ladder.js"
+import { messageWithSupport } from "./message-with-support.js"
+import { milestones } from "./milestones.js"
+import { nextSteps } from "./next-steps.js"
+import { nowNextLater } from "./now-next-later.js"
+import { numberWithPicture } from "./number-with-picture.js"
+import { optionsTable } from "./options-table.js"
+import { orgChart } from "./org-chart.js"
+import { phases } from "./phases.js"
+import { pictureAndText } from "./picture-and-text.js"
+import { pictureGrid } from "./picture-grid.js"
+import { pictureWithCaption } from "./picture-with-caption.js"
+import { pie } from "./pie.js"
+import { planTable } from "./plan-table.js"
+import { principles } from "./principles.js"
+import { priorityBuckets } from "./priority-buckets.js"
+import { problemAndSolution } from "./problem-and-solution.js"
+import { processFlow } from "./process-flow.js"
+import { progressBars } from "./progress-bars.js"
+import { prosAndCons } from "./pros-and-cons.js"
+import { pyramid } from "./pyramid.js"
+import { rankedList } from "./ranked-list.js"
+import { recommendation } from "./recommendation.js"
+import { roadmap } from "./roadmap.js"
+import { scenarioComparison } from "./scenario-comparison.js"
+import { scorecard } from "./scorecard.js"
+import { screenshot } from "./screenshot.js"
+import { shareBox } from "./share-box.js"
+import { slope } from "./slope.js"
+import { stackedColumn } from "./stacked-column.js"
+import { statStrip } from "./stat-strip.js"
+import { statement } from "./statement.js"
+import { swot } from "./swot.js"
+import { table } from "./table.js"
+import { takeaways } from "./takeaways.js"
+import { targetAgainstActual } from "./target-against-actual.js"
+import { textColumns } from "./text-columns.js"
+import { theAsk } from "./the-ask.js"
+import { themes } from "./themes.js"
+import { thenAndNow } from "./then-and-now.js"
+import { tiers } from "./tiers.js"
+import { timeline } from "./timeline.js"
+import { twoByTwo } from "./two-by-two.js"
+import { varianceChart } from "./variance-chart.js"
+import { waterfall } from "./waterfall.js"
+
+export const definitions = [
+  agenda,
+  architecture,
+  area,
+  bar,
+  beforeAndAfter,
+  causeAndEffect,
+  checklist,
+  column,
+  columnWithLine,
+  comparison,
+  compositionBar,
+  contact,
+  customerQuote,
+  cycle,
+  decisionsNeeded,
+  decisionTree,
+  doAndDont,
+  dotPlot,
+  driverEquation,
+  flowchart,
+  funnel,
+  gantt,
+  goalTree,
+  heroPicture,
+  histogram,
+  howItWorks,
+  issueTree,
+  keyboardShortcuts,
+  kpi,
+  kpiWithTrend,
+  layers,
+  line,
+  list,
+  maturityLadder,
+  messageWithSupport,
+  milestones,
+  nextSteps,
+  nowNextLater,
+  numberWithPicture,
+  optionsTable,
+  orgChart,
+  phases,
+  pictureAndText,
+  pictureGrid,
+  pictureWithCaption,
+  pie,
+  planTable,
+  principles,
+  priorityBuckets,
+  problemAndSolution,
+  processFlow,
+  progressBars,
+  prosAndCons,
+  pyramid,
+  rankedList,
+  recommendation,
+  roadmap,
+  scenarioComparison,
+  scorecard,
+  screenshot,
+  shareBox,
+  slope,
+  stackedColumn,
+  statement,
+  statStrip,
+  swot,
+  table,
+  takeaways,
+  targetAgainstActual,
+  textColumns,
+  theAsk,
+  themes,
+  thenAndNow,
+  tiers,
+  timeline,
+  twoByTwo,
+  varianceChart,
+  waterfall,
+]

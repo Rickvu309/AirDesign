@@ -1,0 +1,141 @@
+{
+  "name": "then-and-now",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Set two or three generations of one subject side by side, earliest at the left and the present at the right, each named and dated and describing the same aspects, with what changed marked between them. Use it to show how something evolved to where it is now; a planned future state goes to before and after.",
+  "references": [
+    {
+      "title": "McKinsey Global Institute for UNCTAD, Investment and industrial policy: a perspective on the future, 2018",
+      "url": "https://unctad.org/system/files/non-official-document/tdb65pt2_item5_presentation_LKrstic_en.pdf",
+      "page": 5,
+      "what was measured": "Globalization: Then vs. Now, from MGI's Digital Globalization report: two eras, 20TH CENTURY left and 21ST CENTURY right, eight aspects as rows, each row one shared band pairing the then-statement with its now-statement in the same order, icons at the outer edges, no arrows. Raster exhibit [137.4, 51.0, 559.9, 506.9] pt on a 705.6 x 529.2 pt page fitted at 2.041 px/pt to 1440 x 1080 px. Columns from icon to text edge, measured from white text and icon pixels: then [335.1, 665.0] px and now [751.7, 1083.0] px, 329.9 and 331.3 px wide with an 86.7 px gap. Measured generation-balance 99.6, gutter-share 11.6."
+    },
+    {
+      "title": "Intuit, Investor Day 2023 presentation",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 7,
+      "what was measured": "History of self-disruption and reimagination: eras of DOS (1980s), Windows (1990s), Web (2000s), Mobile and cloud (2010s) and the present Era of artificial intelligence (2019-2023), each listing the same three facts, employees, customers and revenue, at 20 px; decade labels at 24 px sit on a band that ends in an arrowhead at the present. Page 960 x 540 pt at 2.0 px/pt. Past-era columns [0.0, 176.6], [179.6, 363.4], [366.4, 554.2] and [557.2, 752.2] px, 176.6 to 195.0 px wide, split by 3.0 px rules; the present era [752.2, 1919.5] px in a dark fill. Five eras, so it reads close to a timeline. Measured generation-balance 90.56 over the four past eras (176.6/195.0), gutter-share 0.40 (3.0/752.2)."
+    },
+    {
+      "title": "SSAB, Capital Markets Day 2025 presentations",
+      "url": "https://mb.cision.com/Public/980/4261157/965abf8f2340da67.pdf",
+      "page": 109,
+      "what was measured": "Foundation built for the next phase: three programme generations, RC 1.0 Fix the structure, RC 2.0 Focus on the core and RC 3.0 Growth, named at 28.1 px in dashed boxes over the same three measures per year (net sales, EBITDA, headcount) at the same row positions, with a red arrow running left to right above. Page 960 x 540 pt at 2.0 px/pt. Era boxes [710.8, 997.9], [999.7, 1526.5] and [1528.7, 1867.5] px, 287.1, 526.8 and 338.8 px wide, abutting with a 1.8 px gap. Widths follow the years each era spans, so the generation-balance measure leaves it out; gutter-share 0.16 (1.8/1156.7)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "thennow-same-subject",
+      "rule": "Are all the generations the same subject at different times, rather than different things set side by side?",
+      "source": {
+        "id": "AF-QUC",
+        "section": "Understanding the concepts: \"Change is the difference in measures of the same phenomenon between two distinct time points.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "thennow-time-order",
+      "rule": "Do the generations run in time order, the earliest at the left and the latest at the right?",
+      "source": {
+        "id": "IBCS",
+        "section": "UN 4.1 Unify scenario analyses / Scenario comparisons: \"Arrange scenarios of different time periods (mainly years) in temporal ascending order either from left to right (horizontal axes) or from above to below (vertical axes)\". The UN 4.1 section was read in full in the archived v1.1 text. Observed in 3 of 3 references."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "thennow-ends-now",
+      "rule": "Is the last generation the present state, with no planned or forecast state among the columns?",
+      "source": {
+        "id": "REF-MCK-UNCTAD-2018",
+        "section": "Convention from the split between this block and before and after (trail D42: before and after owns now against a planned future). The present closes every reference: 21st century (MGI), the 2019-2023 era (Intuit), RC 3.0 to Q3/R12 (SSAB)."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "thennow-named-and-dated",
+      "rule": "Does each generation carry its name and its date or period?",
+      "source": {
+        "id": "REF-INTUIT-INVESTOR-DAY-2023",
+        "section": "Measured in 3 of 3 references: 20th / 21st century (MGI), Era of DOS 1980s to Era of AI 2019-2023 (Intuit), RC 1.0 to RC 3.0 over their years (SSAB)."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "thennow-same-aspects",
+      "rule": "Does every generation describe the same aspects in the same order, so each point has its counterpart in the other generations or an explicit none?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Be Consistent: \"When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.\" Observed in 3 of 3 references: eight paired rows (MGI), employees, customers and revenue per era (Intuit), net sales, EBITDA and headcount per year (SSAB)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "thennow-change-marked",
+      "rule": "Does the block say what changed between generations, with an arrow and its label, a change figure or a 'what changed' line, rather than leaving the reader to spot it?",
+      "source": {
+        "id": "AF-QUC",
+        "section": "Plain language and transparency: \"Describe the direction of change, its absolute size and its relative size over time.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "thennow-two-or-three",
+      "rule": "Does the block show two or three generations?",
+      "source": {
+        "id": "REF-SSAB-CMD-2025",
+        "section": "Convention from the block's job (two or three generations). The MGI slide carries two and SSAB three; Intuit's five eras read as a timeline, the block for four or more."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 864 px. Sample: Sensor 1 (launched 2015), Sensor 2 (2019) and Sensor 3 (2024), each with four matching aspects such as 'Lasts 7 days' / 'Lasts 10 days' / 'Lasts 15 days' and 'Calibrated by finger prick' / 'Factory calibrated', an arrow in each gap. Longest unbreakable item in Inter: 'Calibrated' at 28 px, 135.8 px plus a 36 px list indent = 171.8 px; column 171.8 + 2 x 28 card inset = 227.8; three columns + two 64 px arrow gaps + 48 px slack = 859.4, so 864 px. Height at 864 px: the tallest card is 672 px, inside the 680 px body. Refuse a narrower box and name 864 px."
+    },
+    {
+      "case": "Two generations",
+      "expected": "Two equal cards with one arrow between them, as the MGI slide pairs the 20th and 21st centuries. Keep both names and dates."
+    },
+    {
+      "case": "Four or more generations",
+      "expected": "Refuse above three and point to the timeline block for dated eras, or keep the earliest, a middle and the present generation. Intuit's five eras with a decade band are a timeline."
+    },
+    {
+      "case": "Many aspects or long aspect lines",
+      "expected": "Keep each aspect on the same row position in every card and wrap inside the card, letting all cards grow together. Above five aspects, set the aspects as shared rows across the generations, as the MGI slide does with eight, or keep only the aspects that changed."
+    },
+    {
+      "case": "An aspect missing in one generation",
+      "expected": "Write 'None' or 'Not offered' in that generation's slot and keep the row; never leave a gap that reads as unchanged."
+    },
+    {
+      "case": "A measure defined differently in an earlier generation",
+      "expected": "Keep the figure and say beside it how the definition changed, as the Analysis Function asks for tables (\"clearly indicate changes in definitions, methods of collection\")."
+    },
+    {
+      "case": "A planned future state or a single before-and-after change",
+      "expected": "Use before and after for the present against a planned state of the same subject (D42), phases or roadmap for planned stages, and the timeline for events on dates."
+    }
+  ],
+  "measures": [
+    {
+      "id": "thennow-generation-balance",
+      "what": "Narrowest generation card width relative to the widest",
+      "how": "Take each generation's card or column box width, leaving out a present generation the exhibit deliberately widens. Divide the narrowest by the widest. Multiply by 100.",
+      "min": 90.5,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed 99.57 (MGI) and 90.56 (Intuit's four past eras), min rounded down, in 2 references. SSAB sizes eras by their years (54.5) and is left out, being a timeline layout."
+    },
+    {
+      "id": "thennow-gutter-share",
+      "what": "Gap between adjacent generation columns relative to their union width",
+      "how": "Subtract the facing edges of adjacent generation boxes or text columns. Divide by the union width of the generations measured. Multiply by 100.",
+      "min": 0.1,
+      "max": 11.6,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed 0.16 (SSAB, abutting boxes), 0.40 (Intuit, rule-separated columns) and 11.59 (MGI, open gap between mirrored text columns) in 3 references, min rounded down and max rounded up. A gap holding an arrow sits toward the open end."
+    }
+  ]
+}

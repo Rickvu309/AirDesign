@@ -1,0 +1,132 @@
+{
+  "name": "priority-buckets",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Sort the items of one scope into Must have, Should have, Could have and Won't have this time, so the reader sees what is guaranteed, what may slip and what is out of scope for the named release or period.",
+  "references": [
+    {
+      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 7,
+      "what was measured": "\"Project scope covered back-office functions, not front-line\": two equal columns headed In-scope and Out-of-scope, the in-scope column holding 12 functions of which 8 carry a star for deep-dive support, explained in a key at the foot; the out-of-scope column holds 6 functions. Source page [756.1, 540.0] pt fitted at 2.0 px/pt to 1512.2 x 1080 px. Heading boxes [121.9, 191.2, 730.4, 253.8] and [781.9, 191.0, 1390.3, 253.5], each 608.5 px wide, headings 28.1 px; items 24.0 px; stars 30.2 x 27.9 px. Measured bucket-balance 100.0."
+    },
+    {
+      "title": "McKinsey for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK",
+      "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
+      "page": 3,
+      "what was measured": "\"The scope of the project was very focused\": a Scope box beside the objectives, holding an In scope group of 4 items, the first in bold, above an Out of scope group of 8 items. Source page [705.6, 529.2] pt fitted at 2.0408 px/pt to 1440 x 1080 px. Scope box [612.5, 177.3, 1416.3, 1042.1], 803.8 px wide, header band 57.4 px; group headings In scope [625.3, 247.4, 713.2, 271.6] and Out of scope [625.3, 582.9, 755.3, 607.1] at 20.3 px bold; items 26.4 px. Both groups share the box width. Measured bucket-balance 100.0."
+    },
+    {
+      "title": "City of Vincent (Western Australia), Audit Committee minutes 2 March 2023, Attachment D Project Prioritisation",
+      "url": "https://www.vincent.wa.gov.au/Profiles/vincent/Assets/ClientData/Documents/Council/Agendas/2023/Audit_Committee_Minutes_2_March_2023.pdf",
+      "page": 23,
+      "what was measured": "A four-part disc labelled Must Have (top left), Should Have (top right), Could Have (bottom left) and Won't Have this Time (bottom right), each part opening onto a box that holds the DSDM definition of the bucket rather than project items; the fills pale from Must to Won't. Source page [841.9, 595.3] pt fitted at 1.8142 px/pt to 1527.4 x 1080 px. Boxes [619.4, 246.2, 948.1, 458.5], [949.1, 245.2, 1277.8, 457.5], [619.4, 527.4, 948.1, 739.7], [949.1, 527.4, 1277.8, 739.7], each 328.7 x 212.3; bucket names 22.0-23.5 px; Won't fill RGB (0.83, 0.92, 0.94) against Must (0.02, 0.29, 0.41). Measured bucket-balance 100.0."
+    }
+  ],
+  "rules": [
+    {
+      "id": "priority-buckets-named-for-the-promise",
+      "rule": "Are the buckets named for what each promises, Must have, Should have, Could have and Won't have, rather than High, Medium and Low or bare numbers?",
+      "source": {
+        "id": "DSDM-MOSCOW",
+        "section": "Introduction: \"The use of a simple high, medium or low classification is weaker because definitions of these priorities are missing or need to be defined ... The specific use of Must Have, Should Have, Could Have or Won't Have this time, provides a clear indication of that item and the expectations for its completion.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "priority-buckets-wont-shown",
+      "rule": "Is the Won't have bucket drawn with its items, so what is out of scope is written on the slide rather than left out?",
+      "source": {
+        "id": "DSDM-MOSCOW",
+        "section": "The MoSCoW Rules / Won't Have this time: \"They are recorded in the Prioritised Requirements List where they help clarify the scope of the project. This avoids them being informally reintroduced at a later date.\" Observed in 3 of 3 references."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "priority-buckets-timeframe",
+      "rule": "Does the block name the release or period the priorities hold for, in the Won't heading (Won't have this release) or in a line above the buckets?",
+      "source": {
+        "id": "DSDM-MOSCOW",
+        "section": "MoSCoW Relating to a Specific Timeframe; and Won't Have this time: \"requirements which the project team has agreed will not be delivered (as part of this timeframe)\"."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "priority-buckets-not-all-must",
+      "rule": "Do the Should have and Could have buckets hold items, so that not everything in scope is a Must?",
+      "source": {
+        "id": "DSDM-MOSCOW",
+        "section": "Making MoSCoW Work: \"If all requirements were genuinely Must Haves, then the flexibility derived from the MoSCoW prioritisation would no longer work ... Believing everything is a Must Have is often symptomatic of insufficient decomposition of requirements.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "priority-buckets-one-bucket-each",
+      "rule": "Does every item appear in exactly one bucket, with no item repeated across buckets?",
+      "source": {
+        "id": "DSDM-MOSCOW",
+        "section": "When to Prioritise: \"Every item of work has a priority.\" and The MoSCoW Rules, which define the four buckets as exclusive by the question \"what happens if this requirement is not met?\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "priority-buckets-order",
+      "rule": "Do the buckets run from Must to Won't in reading order, left to right or top to bottom, with the out-of-scope bucket last?",
+      "source": {
+        "id": "REF-BCG-NYCHA",
+        "section": "Printed slide 6, In-scope left of Out-of-scope. Measured in 3 of 3 references: the DECC slide puts In scope above Out of scope, the Vincent disc runs Must, Should, Could, Won't in reading order."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "priority-buckets-priority-not-time",
+      "rule": "Do the buckets sort items by priority within one scope and period, rather than by time horizon (Now, Next, Later), by work state (To do, Doing, Done) or by two scores?",
+      "source": {
+        "id": "DSDM-MOSCOW",
+        "section": "MoSCoW Relating to a Specific Timeframe: priorities are set for one timeframe (the project, the increment or the timebox); the horizons and states named in this rule come from the now next later, kanban and two-by-two blocks."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1048 px. Sample: Must have (Online booking, Card payments, Booking confirmation email), Should have (Text reminders, Staff calendar sync), Could have (Gift vouchers, Loyalty points), Won't have this release (Mobile app, Pricing in other currencies). Buckets are equal columns, so each takes the widest: confirmation at 28 px (166.5 px) plus a 32 px list marker and 16 px padding each side, 230.5 px. Four columns, three 24 px gaps and 48 px slack make 1042, rounded up to 1048 (992 in Source Sans 3). Height at 1048 px: bucket titles up to two lines at 32 px bold and items up to seven lines at 28 px, about 420 px, inside the 680 px body. Refuse a narrower box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Put each in its bucket and keep all four buckets; an empty bucket reads \"None this release\" so the reader sees the choice was made. Two items with no priority between them are a plain list."
+    },
+    {
+      "case": "The most items",
+      "expected": "Hold up to eight one-line items a bucket inside the 680 px body. Above that, group items into named themes or move the detail to a backup slide; the BCG reference lists 12 in-scope functions only by setting its text at 24 px."
+    },
+    {
+      "case": "Long item names",
+      "expected": "Wrap inside the bucket on word boundaries; split an item that runs past three lines into its parts, which DSDM also asks for when everything looks like a Must."
+    },
+    {
+      "case": "A missing value: an item with no agreed priority",
+      "expected": "Do not put it in a bucket. List it under the buckets as \"To be prioritised\", with who decides and by when; every item in a bucket must carry an agreed priority."
+    },
+    {
+      "case": "Items with effort tags, or everything marked Must",
+      "expected": "When tags give effort, Must items take no more than 60% of the in-scope effort and Could items about 20%, with Won't items left out of the sum (DSDM). When every item is a Must, refuse and say to break the items down or move some to Should and Could."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Work sorted by time horizon goes to now next later. Items scored on value and effort go to the two-by-two. Work tracked by state goes to kanban. A strict order of importance goes to a numbered list. Tasks to tick off go to the checklist."
+    }
+  ],
+  "measures": [
+    {
+      "id": "priority-buckets-balance",
+      "what": "Width of the narrowest bucket against the widest",
+      "how": "Take each bucket's box or heading width. Divide the narrowest by the widest. Multiply by 100.",
+      "min": 99.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed 100.0 in all 3 references (BCG NYCHA columns 608.5 px each, McKinsey DECC groups sharing one box, City of Vincent boxes 328.7 px each). The minimum is set one point below to absorb sub-pixel rounding of equal columns. Thin: three references, none a full MoSCoW sort of real items."
+    }
+  ]
+}
