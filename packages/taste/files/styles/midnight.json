@@ -122,6 +122,7 @@
   },
   "variables": {
     "color.palette.followedLink": "#c3a9ff",
+    "color.palette.caution": "#f5b54a",
     "radius.card": "{radius.xlarge}",
     "font.mono": "JetBrains Mono",
     "color.rule": "background2+12",

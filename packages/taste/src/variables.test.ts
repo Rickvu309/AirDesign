@@ -19,6 +19,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       ...each("accent", [1, 2, 3, 4, 5, 6]).map((name) => name.replace(".", "")),
       "link",
       "followedLink",
+      "caution",
       "positive",
       "negative",
       "total",
@@ -27,7 +28,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("color.surface", ["default", "raised"]),
     "color.emphasis",
     "color.rule",
-    ...each("color.status", ["positive", "negative", "total"]),
+    ...each("color.status", ["positive", "negative", "total", "caution", "neutral"]),
     ...each("color.series", [1, 2, 3, 4, 5, 6, "muted"]),
   ],
   fontFamily: each("font", ["heading", "body", "mono"]),
@@ -120,9 +121,9 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("variables", () => {
-  it("lists 166 names in 17 categories and each part's settings in the part category", () => {
+  it("lists 169 names in 17 categories and each part's settings in the part category", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(166 + partSettings.length)
+    expect(Object.values(namesByCategory).flat()).toHaveLength(169 + partSettings.length)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {
