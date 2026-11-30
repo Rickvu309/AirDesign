@@ -13,6 +13,7 @@ const sheet: Sheet = {
     { card: "kpi", id: "kpi-unit", rule: "Does each figure show its unit?" },
     { card: "label", id: "label-horizontal", rule: "Is label text horizontal?" },
   ],
+  props: {},
 }
 const judges = {
   sonnet: { vendor: "anthropic", model: "claude-sonnet" },

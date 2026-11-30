@@ -10,7 +10,7 @@ import {
   measureWith,
   slidesOf,
 } from "@airdesign/doom"
-import { BlockPropertyError } from "../block-props.js"
+import { BlockPropertyError, type Schema, type Swap } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
@@ -46,6 +46,7 @@ import { optionsTable } from "./options-table.js"
 import { orgChart } from "./org-chart.js"
 import { phases } from "./phases.js"
 import { pie } from "./pie.js"
+import { pictureWithCaption } from "./picture-with-caption.js"
 import { planTable } from "./plan-table.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
@@ -96,6 +97,7 @@ const definitions = [
   orgChart,
   phases,
   pie,
+  pictureWithCaption,
   planTable,
   problemAndSolution,
   processFlow,
@@ -361,6 +363,23 @@ function fitted({ forms, minimumOf }: Definition, draw: (form: string) => TreeNo
 function checked(definition: Definition, tree: TreeNode, { theme, size }: Deck): TreeNode {
   definition.fit?.(tree, theme, variablesOf(theme, size))
   return tree
+}
+
+type NamedPicture = { readonly name: string; readonly field: string }
+
+export function picturesOf(name: unknown, raw: unknown, assets: ReadonlyMap<string, string> = new Map()) {
+  const schema: Schema | undefined = typeof name === "string" ? registered.get(name)?.props : undefined
+  const named: NamedPicture[] = []
+  const swap: Swap = (picture, field) => {
+    named.push({ name: picture, field })
+    return assets.get(picture) ?? picture
+  }
+  if (schema === undefined || typeof raw !== "object" || raw === null || Array.isArray(raw))
+    return { named, props: raw }
+  const props = Object.fromEntries(
+    Object.entries(raw).map(([key, value]) => [key, schema[key]?.pictures?.(value, key, swap) ?? value]),
+  )
+  return { named, props }
 }
 
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {

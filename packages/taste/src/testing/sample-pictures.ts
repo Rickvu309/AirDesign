@@ -1,0 +1,21 @@
+export const sampleHost = "images.verify.test"
+
+export const samplePictures = {
+  "rotterdam-ship-at-night.jpg": "8c70d2ffe20c8acb9f0b9ec5c89769e8b4218ad4daa7bf1958a753ca85d33abf",
+  "hamburg-terminal-at-night.jpg": "60c3df6cab2a8821d3433c6e66945f3e8c207a373410a3ccba292826a4763119",
+  "koper-container-ship.jpg": "320a548440c65ba05d229f4cfcf81e9a3c6ab0cbeba9365c620fd46bef003518",
+  "ship-to-shore-crane.jpg": "70e86b98b4d4d349fe54d13279277ae8d5d9fdd866a4160bdb5571c27c2c4623",
+  "straddle-carrier.jpg": "7da7d1396058eac27d7dcddb9b2bcd4a9226d954f929089c0f0f6db72af5a634",
+  "reach-stacker.jpg": "7cd4bf196b207c00ab71d22f5861a658deba27c4466f6324f16480e101bcd93a",
+  "yard-tractor.jpg": "c2f3695f7aa09d0cb7bbd1c91ef916857ac24008b9c6cd52fddd6c61b05911ba",
+} as const
+
+const files: ReadonlyMap<string, string> = new Map(Object.entries(samplePictures).map(([file, asset]) => [asset, file]))
+
+export function addressed(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(addressed)
+  if (typeof value === "object" && value !== null)
+    return Object.fromEntries(Object.entries(value).map(([key, each]) => [key, addressed(each)]))
+  const file = typeof value === "string" ? files.get(value) : undefined
+  return file === undefined ? value : `https://${sampleHost}/${file}`
+}
