@@ -12,6 +12,7 @@ import { comparison } from "./comparison.js"
 import { competitorGrid } from "./competitor-grid.js"
 import { compositionBar } from "./composition-bar.js"
 import { contact } from "./contact.js"
+import { costBenefit } from "./cost-benefit.js"
 import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { decisionTree } from "./decision-tree.js"
@@ -73,6 +74,7 @@ import { shareBox } from "./share-box.js"
 import { situationComplicationResolution } from "./situation-complication-resolution.js"
 import { sparklineTable } from "./sparkline-table.js"
 import { slope } from "./slope.js"
+import { spectrum } from "./spectrum.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statStrip } from "./stat-strip.js"
 import { statement } from "./statement.js"
@@ -107,6 +109,7 @@ export const definitions = [
   competitorGrid,
   compositionBar,
   contact,
+  costBenefit,
   customerQuote,
   cycle,
   decisionsNeeded,
@@ -168,6 +171,7 @@ export const definitions = [
   situationComplicationResolution,
   sparklineTable,
   slope,
+  spectrum,
   stackedColumn,
   statement,
   statStrip,

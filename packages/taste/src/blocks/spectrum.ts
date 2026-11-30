@@ -1,0 +1,124 @@
+import { BlockPropertyError, blockRules, filled, focusIn, items, keysOf, text } from "../block-props.js"
+import type { Child } from "../block-tree.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({ fewest: 3, most: 7 })
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const thick = "{sizing.marker}"
+
+export const spectrum = defineBlock({
+  name: "spectrum",
+  need: "compare",
+  purpose: "Place options along one scale between two opposite ends.",
+  guidance:
+    "Name the two opposite ends of one quality in left and right, such as Manual and Automated. Give three to seven positions in order from the left end, each with a short name and a one-line caption; the block spaces them evenly along a thick band and pins each to it. Set focus to the one position to single out, such as where we stand today, and the block marks it Current. Leave a position whose place is not known off the line and name it in the caption under the block. Positions in time go to the timeline, items scored on two criteria to the two-by-two.",
+  layout: "sequence",
+  minimum: blockRules({ w: 984 }),
+  props: {
+    left: filled("Manual", "the left end of the scale"),
+    right: filled("Automated", "the right end, the opposite of the left end"),
+    items: items(
+      ["name", "caption"],
+      [
+        { name: "Manual handling", caption: "Staff key in every claim" },
+        { name: "Digital forms", caption: "Customers file online" },
+        { name: "Rule-based triage", caption: "Rules route simple claims" },
+        { name: "Assisted decisions", caption: "Model suggests, staff decide" },
+        { name: "Full automation", caption: "Claims settle unaided" },
+      ],
+      { min: rules.fewest, max: rules.most },
+    ),
+    focus: text("Rule-based triage", 'the one position to single out, or "" for none'),
+  },
+  variants: [],
+  build: ({ left, right, items: positions, focus }, kit) => {
+    const keys = keysOf(positions.map(({ name }) => name))
+    const wanted = focusIn(
+      "spectrum",
+      focus.trim(),
+      positions.map(({ name }) => name.trim()),
+    )
+    const blank = positions.findIndex(({ name }) => name.trim() === "")
+    if (blank >= 0)
+      throw new BlockPropertyError(
+        "items",
+        `spectrum: position ${String(blank + 1)} has no name. Name every position on the line.`,
+      )
+    const count = positions.length
+    const half = Math.ceil(count / 2)
+    const pole = (words: string, at: number, span: number, align: "left" | "right"): Child => ({
+      type: "frame",
+      name: align === "left" ? "Left end" : "Right end",
+      props: {
+        cell: { row: 0, col: at, colSpan: span },
+        sizing: { w: "fill", h: "hug" },
+        layout: { mode: "row", gap: 0, padding: flat, align: align === "left" ? "bottom-left" : "bottom-right" },
+      },
+      children: [kit.part("label", { name: "Words", text: words, size: "small", align, fit: "hug" })],
+    })
+    const band = kit.part(
+      "bar",
+      { name: "Band", emphasis: "muted", orientation: "horizontal" },
+      {
+        cell: { row: 1, col: 0, colSpan: count },
+        box: { x: 0, y: 0, w: 0, h: thick, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fill", h: "fixed" },
+      },
+    )
+    const lit = (at: number) => wanted !== "" && positions[at]!.name.trim() === wanted
+    const pins = positions.map((_, at): Child => ({
+      type: "frame",
+      name: `Pin: ${keys[at]!}`,
+      props: {
+        cell: { row: 1, col: at },
+        sizing: { w: "fill", h: "fill" },
+        layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
+      },
+      children: [kit.part("milestone", { name: "Point", state: "done", emphasis: lit(at) ? "emphasised" : "default" })],
+    }))
+    const words = positions.map(({ name, caption }, at): Child => ({
+      type: "frame",
+      name: `Position: ${keys[at]!}`,
+      props: {
+        cell: { row: 2, col: at },
+        sizing: { w: "fill", h: "hug" },
+        layout: {
+          mode: "column",
+          gap: "{space.100}",
+          padding: { ...flat, l: "{space.100}", r: "{space.100}" },
+          align: "top-center",
+        },
+      },
+      children: [
+        kit.part("label", {
+          name: "Name",
+          text: name.trim(),
+          size: "small",
+          align: "center",
+          emphasis: lit(at) ? "emphasised" : "default",
+        }),
+        ...(caption.trim() === ""
+          ? []
+          : [kit.part("label", { name: "Caption", text: caption.trim(), size: "caption", align: "center" })]),
+        ...(lit(at) ? [kit.part("tag", { name: "Current", text: "Current", emphasis: "emphasised" })] : []),
+      ],
+    }))
+    return {
+      type: "frame",
+      name: "Spectrum",
+      props: {
+        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        layout: {
+          mode: "grid",
+          columns: positions.map(() => ({ fr: 1 })),
+          rows: ["hug", "hug", "hug"],
+          gap: "{space.200}",
+          padding: flat,
+        },
+      },
+      children: [pole(left, 0, half, "left"), pole(right, half, count - half, "right"), band, ...pins, ...words],
+    }
+  },
+  advice: "Group neighbouring positions into at most three named tiers, or cut to the positions the message needs.",
+})

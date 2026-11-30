@@ -1,0 +1,147 @@
+{
+  "name": "spectrum",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Place several options or cases along one line between two named opposite ends, so the reader sees how far each sits toward one end. Use it for a range of positions on one quality, not for time and not for two criteria.",
+  "references": [
+    {
+      "title": "World Economic Forum with Deloitte, From the Margins to the Mainstream: Assessment of the Impact Investment Sector (2013)",
+      "url": "https://www3.weforum.org/docs/WEF_II_FromMarginsMainstream_Report_2013.pdf",
+      "page": 9,
+      "what was measured": "Table 2, Spectrum of Business Model Risk: three positions on a pale-to-dark blue track, each a circle with a fill level (full, half, empty), a label above and three caption rows below. Source page [595.3, 841.9] pt fitted at 1.2828 px/pt to 763.6 x 1080 px. Track image [246.3, 781.2, 615.7, 796.6], 15.4 px thick; circles [220.9, 774.8, 249.3, 803.5], [411.1, 776.0, 439.5, 804.3], [601.6, 774.9, 630.2, 803.5], 28.4-28.6 px, centres at x 235.1, 425.3, 615.9; labels and captions 11.5 px. The end items name the poles (High ... Limited business-model risk). Measured track-weight 1.34 em, spacing-balance 99.8."
+    },
+    {
+      "title": "McKinsey, Using Artificial Intelligence to prevent healthcare errors from occurring (Second Global Ministerial Summit on Patient Safety, 2017)",
+      "url": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/P/Patientensicherheit/WS3-2017/01_WS3_Henke_20170328_Using_AI_to_prevent_healthcare_errors_from_occuring.pdf",
+      "page": 24,
+      "what was measured": "Four data-governance archetypes as columns under a grey double-headed arrow with the poles written inside it, the third column shaded as the one that applies. Source page [705.6, 529.2] pt fitted at 2.0408 px/pt to 1440 x 1080 px. Arrow outline [132.2, 234.6, 1395.9, 331.3], shaft y 258.8-307.2 (48.4 px); pole words De-centralized [183.4, 271.3, 330.5, 295.4] and Centralized [1193.1, 271.3, 1309.1, 295.4] at 21.6 px; dashed column dividers at x 458.0, 770.7, 1083.4; item labels 21.6 px starting at x 169.4, 464.9, 777.8, 1090.6. Measured track-weight 2.24 em, spacing-balance 94.4."
+    },
+    {
+      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
+      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "page": 529,
+      "what was measured": "Degree of government participation in telecoms: four country groups pinned to a red-to-green double-headed arrow, alternating above and below it, with no words at the arrow ends. Source page [705.6, 529.2] pt fitted at 2.0408 px/pt to 1440 x 1080 px. Arrow image [220.4, 577.5, 1220.4, 714.3], shaft 612-680 (68 px, pixel scan at x 400 and 720); pin stems 12.2 px wide at x centres 292.2, 538.8, 857.9, 1140.8; item text and the dimension heading 28.7 px. Measured track-weight 2.37 em, spacing-balance 77.3."
+    },
+    {
+      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "page": 13,
+      "what was measured": "Seven sovereign AI offers as equal cards above a light-to-dark blue band reading High, Sovereignty level, Low, grouped under three tier brackets. Source page [960.0, 540.0] pt fitted at 2.0 px/pt to 1920 x 1080 px. Band image [86.0, 914.0, 1834.0, 996.0], 82 px; pole words High [106.5, 940.6, 162.7, 971.8] and Low [1765.7, 940.6, 1816.2, 971.8] at 28.1 px, Sovereignty level at 31.9 px; item labels 31.9 px centred at x 206.0, 458.8, 711.7, 964.6, 1217.4, 1470.4, 1722.9. Measured track-weight 2.57 em, spacing-balance 99.8."
+    }
+  ],
+  "rules": [
+    {
+      "id": "spectrum-poles-named",
+      "rule": "Are both ends of the line named, by words at each end or by the items that sit at the ends, so a reader can tell which end is which?",
+      "source": {
+        "id": "NNRS",
+        "section": "Semantic Differential: \"The two ends of the scale host antonym adjectives\"; Likert vs. Semantic Differential, Labels for scale points: \"The two polar sides are labeled\"."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "spectrum-true-opposites",
+      "rule": "Are the two ends true opposites of one quality, such as manual and automated or high and low, rather than two unrelated ideas?",
+      "source": {
+        "id": "NNRS",
+        "section": "Tips for Using Rating Scales in UX Surveys: \"Ensure your polar adjectives are true opposites ... go for well-accepted pairs like interesting vs. boring, as opposed to odd pairings such as cool vs. strange.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "spectrum-anchored-positions",
+      "rule": "Does every item sit on the one line in order between the ends, tied to its place by a point, a pin or a column directly over or under the track?",
+      "source": {
+        "id": "REF-WEF-MARGINS-2013",
+        "section": "Table 2, a circle on the track for each position. Observed in 4 of 4 references: circles on the WEF track, columns under the 2017 McKinsey arrow, pins on the Lebanon arrow, cards over the Sovereign AI band."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "spectrum-even-spacing",
+      "rule": "Are neighbouring items evenly spaced along the line, unless the block places them by a measured score and says so?",
+      "source": {
+        "id": "REF-MCK-SOVEREIGN-AI-2026",
+        "section": "Page 13, seven centres 252.5-253.0 px apart. Measured in 3 of 4 references (spacing balance 99.8, 94.4, 99.8); the Lebanon exhibit staggers items above and below the arrow at 77.3."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "spectrum-shade-one-hue",
+      "rule": "If the track or the items are shaded to show position, does the shade run in one hue from pale to dark in the direction of the scale, rather than switching between hues such as red to green?",
+      "source": {
+        "id": "AF-K",
+        "section": "Sequential data colour palette / Choosing colours for sequential data: \"it is best to use a single hue, or small set of closely related hues. You should change the lightness from pale to dark, rather than alternating between hues ... Colours should also progress in the direction a user would expect.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "spectrum-not-colour-alone",
+      "rule": "Can each item's position and the meaning of each end be read without colour, from where the item sits, its words or a fill level?",
+      "source": {
+        "id": "AF-K",
+        "section": "What to consider when using colour in charts / Do not rely on colour alone: \"Colour should not be used as the only way to communicate information. This is stated in accessibility success criterion 1.4.1.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "spectrum-one-focus",
+      "rule": "If one position is singled out, such as the recommendation or where we stand today, is it the only highlighted item, with every other item in one neutral treatment?",
+      "source": {
+        "id": "AF-K",
+        "section": "What to consider when using colour in charts / Limit the number of colours you use: \"You should only use different colours when they show helpful differences in the data.\""
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 984 px. Sample: five positions between Manual and Automated (Manual handling, Digital forms, Rule-based triage, Assisted decisions, Full automation), each with a one-line caption such as Rules route simple claims. Positions are evenly spaced, so every column takes the widest column's width: the longest unbreakable word is Rule-based at 24 px semibold (134.7 px), plus 16 px padding each side, 166.7 px; five columns, four 24 px gaps and 48 px slack make 977.3, rounded up to 984. At 880 px Rule-based and automation break mid-word. Height at 984 px: pole words 31 px, track up to 62 px (2.6 x 24), labels two lines, captions up to four lines at 24 px, about 330 px, inside the 680 px body. Refuse a narrower box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Two positions are just the two poles and show no range. One marker between two goods goes to the trade-off scale; two options compared point by point go to comparison."
+    },
+    {
+      "case": "The most items",
+      "expected": "Keep up to seven positions on one line, as the Sovereign AI slide does. Above seven, group neighbouring positions into at most three named tiers under brackets, or cut to the positions the message needs; refuse more than seven ungrouped positions and say to group them."
+    },
+    {
+      "case": "Long item names",
+      "expected": "Wrap a label inside its column on word boundaries, up to two lines, and move detail into the caption. Keep every column the same width so the spacing stays even; a label that still breaks a word needs a wider box."
+    },
+    {
+      "case": "A missing value: an item whose position is not known",
+      "expected": "Leave it off the line and name it in a note under the block, such as \"Not placed: claims in dispute\". Never park it at an end or in the middle, where it would read as a position."
+    },
+    {
+      "case": "Positions from a measured score, or two items at one position",
+      "expected": "When positions come from a score, place each item at its value on a linear track, write the values at the ends and say \"Placed by score\"; uneven gaps are then the finding. Two items with the same position share one point and stack their labels; never offset one to fake a difference."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Positions in time go to the timeline. Items scored on two criteria go to the two-by-two. One marker between two goods goes to the trade-off scale. Stages that build on each other go to the maturity ladder. Several areas, each with a current and a target position, go to the maturity assessment."
+    }
+  ],
+  "measures": [
+    {
+      "id": "spectrum-track-weight",
+      "what": "Thickness of the track against the item label size",
+      "how": "Take the thickness of the drawn track: the band, or the shaft of an arrow without its heads. Divide by the font size of the item labels.",
+      "min": 1.3,
+      "max": 2.6,
+      "unit": "em",
+      "basis": "Measured, no published source. Observed min-max in 4 references: 1.34 (WEF line between points), 2.24 (McKinsey 2017 arrow), 2.37 (McKinsey Lebanon arrow), 2.57 (McKinsey Sovereign AI band). Every reference draws the track as a band; a 4 px stroke under 24 px labels (0.17 em) falls far below."
+    },
+    {
+      "id": "spectrum-spacing-balance",
+      "what": "Evenness of the gaps between neighbouring positions",
+      "how": "Take the distance between neighbouring item anchors: point or pin centres, or column starts where items are columns. Divide the smallest distance by the largest. Multiply by 100.",
+      "min": 77.3,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min-max in 4 references: 99.8, 94.4, 77.3 and 99.8. Only the Lebanon exhibit, which staggers items above and below the arrow, spaces unevenly; even spacing is the norm."
+    }
+  ]
+}

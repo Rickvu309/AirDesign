@@ -13,6 +13,7 @@ import { comparison } from "./comparison.js"
 import { competitorGrid } from "./competitor-grid.js"
 import { compositionBar } from "./composition-bar.js"
 import { contact } from "./contact.js"
+import { costBenefit } from "./cost-benefit.js"
 import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { decisionTree } from "./decision-tree.js"
@@ -74,6 +75,7 @@ import { situationComplicationResolution } from "./situation-complication-resolu
 import { shareBox } from "./share-box.js"
 import { slope } from "./slope.js"
 import { sparklineTable } from "./sparkline-table.js"
+import { spectrum } from "./spectrum.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
 import { statStrip } from "./stat-strip.js"
@@ -113,6 +115,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "competitor-grid": competitorGrid,
   "composition-bar": compositionBar,
   contact,
+  "cost-benefit": costBenefit,
   "customer-quote": customerQuote,
   cycle,
   "decision-tree": decisionTree,
@@ -174,6 +177,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "share-box": shareBox,
   slope,
   "sparkline-table": sparklineTable,
+  spectrum,
   "stacked-column": stackedColumn,
   statement,
   "stat-strip": statStrip,
