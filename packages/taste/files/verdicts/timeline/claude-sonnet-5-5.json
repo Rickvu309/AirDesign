@@ -1,6 +1,6 @@
 {
   "block": "timeline",
-  "definition": "sha256:e9071149d0ecd5ad99b70c8e7c38d60f54efc4941e0844e1df95f8d8ca71fc12",
+  "definition": "sha256:f42198e4a052c6db9162b131288fc9c315715360601a6a7caa896aeeac022166",
   "checklist": "sha256:c6b5b13c62bf2f9ca504e3a98130c3a3854cc915960aa121037020bf26f09048",
   "judge": {
     "vendor": "anthropic",
@@ -11,415 +11,39 @@
     "clinical": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six dots sit on one straight horizontal line at y=290 with no second line or break."
+        "evidence": "Six dots sit on one straight horizontal line at y=290, unbroken."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "Q1 2027 through Q2 2028 run left to right in order."
+        "evidence": "Q1 2027 to Q2 2028 run left to right in order."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "Each dot has its quarter label directly beneath it, e.g. 'Q3 2027'."
+        "evidence": "Each marker has its quarter label directly beneath it."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each label block is left-aligned under its own dot and columns are 280px apart, so none could belong to a neighbour."
+        "evidence": "Each text block starts directly under its own dot, in separate 280px columns."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "Only one sequence is shown, so no parallel axes are needed."
+        "evidence": "Only one sequence is shown, so one axis is correct."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "Points are dated events such as 'Board vote in December' and 'Open in Benelux', not durations."
+        "evidence": "Six dated milestones as points, no duration bars."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All markers are identical dark dots, so no key is needed."
+        "evidence": "All markers are identical dark dots; no key needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold event name plus date clearly names the event at its dot."
+        "evidence": "Event titles such as 'Open in Benelux' name what happens at each marker."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain terms like 'Review the pilot' and '120 roles in two hubs'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; titles are short and wrap onto two lines at most."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars; rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; text is sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q1-Q4 and $14M/M-style figures appear; no invented abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate titles and grey-slate details on white exceed 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A timeline block, not a statistical chart, with no title drawn; rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline; not ONS-style; rule cannot apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; rule cannot apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; rule cannot apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; rule cannot apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; rule cannot apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Essential text is dark on white, well above 4.5:1."
-      }
-    },
-    "consulting": {
-      "timeline-one-axis": {
-        "answer": "yes",
-        "evidence": "Six dots on a single unbroken grey line."
-      },
-      "timeline-date-order": {
-        "answer": "yes",
-        "evidence": "Dates run Q1 2027 to Q2 2028, left to right."
-      },
-      "timeline-date-readable": {
-        "answer": "yes",
-        "evidence": "Each marker has its quarter label directly below it."
-      },
-      "timeline-label-marker": {
-        "answer": "yes",
-        "evidence": "Each label is left-aligned under its dot with wide gutters between columns."
-      },
-      "timeline-parallel-axes": {
-        "answer": "yes",
-        "evidence": "One sequence only."
-      },
-      "timeline-events-not-workstreams": {
-        "answer": "yes",
-        "evidence": "Entries are dated milestones such as 'Decide on Germany', not workstreams with durations."
-      },
-      "timeline-marker-key": {
-        "answer": "yes",
-        "evidence": "All markers are the same dark dot; no key needed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each event title is paired with its date and detail under its own dot."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording such as 'Margin and visits against plan'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No very long names; titles wrap to two short lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only quarter codes and $14M are used; nothing invented."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy titles and #666 grey details on white exceed 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart and no title drawn; rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not finding-led; rule cannot apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline; rule cannot apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; rule cannot apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; rule cannot apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS; rule cannot apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white exceeds 4.5:1."
-      }
-    },
-    "editorial": {
-      "timeline-one-axis": {
-        "answer": "yes",
-        "evidence": "All six dots are on one straight line on the cream slide."
-      },
-      "timeline-date-order": {
-        "answer": "yes",
-        "evidence": "Q1 2027 to Q2 2028 in order, left to right."
-      },
-      "timeline-date-readable": {
-        "answer": "yes",
-        "evidence": "Each dot has a quarter label immediately beneath it."
-      },
-      "timeline-label-marker": {
-        "answer": "yes",
-        "evidence": "Labels are left-aligned beneath their own dot, with column gaps keeping them distinct."
-      },
-      "timeline-parallel-axes": {
-        "answer": "yes",
-        "evidence": "Single sequence, so no parallel axes needed."
-      },
-      "timeline-events-not-workstreams": {
-        "answer": "yes",
-        "evidence": "Dated events like 'Hire in Germany' appear as points, not bars."
-      },
-      "timeline-marker-key": {
-        "answer": "yes",
-        "evidence": "Markers are uniform dark dots; no key needed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each event title is clearly tied to its dot and date."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms like 'Board vote in December'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; two-line titles stay short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars shown."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only quarter codes and $14M appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black titles and brown-grey details on cream exceed 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart, no title drawn; rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not finding-led; rule cannot apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline; rule cannot apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; rule cannot apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; rule cannot apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS; rule cannot apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream is above 4.5:1."
-      }
-    },
-    "midnight": {
-      "timeline-one-axis": {
-        "answer": "yes",
-        "evidence": "Six white dots on a single thin line on navy."
-      },
-      "timeline-date-order": {
-        "answer": "yes",
-        "evidence": "Quarters run Q1 2027 to Q2 2028 left to right."
-      },
-      "timeline-date-readable": {
-        "answer": "yes",
-        "evidence": "Each dot has its quarter label right below it."
-      },
-      "timeline-label-marker": {
-        "answer": "yes",
-        "evidence": "Each label block starts directly under its dot, 280px from its neighbours."
-      },
-      "timeline-parallel-axes": {
-        "answer": "yes",
-        "evidence": "Only one sequence is shown."
-      },
-      "timeline-events-not-workstreams": {
-        "answer": "yes",
-        "evidence": "Dated milestone events shown as dots, not duration bars."
-      },
-      "timeline-marker-key": {
-        "answer": "yes",
-        "evidence": "All markers are identical white dots; no key needed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Event names and dates sit under their own dots."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain phrases such as '40 stores in the Nordics'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No overly long names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; type is sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q1-Q4 and $14M used."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White titles and light blue-grey details on dark navy exceed 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart and no title drawn; rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not finding-led; rule cannot apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No headline; rule cannot apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title; rule cannot apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; rule cannot apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS; rule cannot apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Light text on dark navy is far above 4.5:1."
-      }
-    },
-    "neutral": {
-      "timeline-one-axis": {
-        "answer": "yes",
-        "evidence": "One straight line carries all six dots."
-      },
-      "timeline-date-order": {
-        "answer": "yes",
-        "evidence": "Dates ascend from Q1 2027 to Q2 2028 left to right."
-      },
-      "timeline-date-readable": {
-        "answer": "yes",
-        "evidence": "Quarter labels appear directly beneath each dot."
-      },
-      "timeline-label-marker": {
-        "answer": "yes",
-        "evidence": "Each label is left-aligned under its own marker with clear gutters."
-      },
-      "timeline-parallel-axes": {
-        "answer": "yes",
-        "evidence": "A single sequence, so no parallel axes."
-      },
-      "timeline-events-not-workstreams": {
-        "answer": "yes",
-        "evidence": "Dated events such as 'Open in Benelux' shown as points."
-      },
-      "timeline-marker-key": {
-        "answer": "yes",
-        "evidence": "Identical black dots, no key needed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each title and detail clearly name the event at their dot."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording such as 'Board vote in December'."
+        "evidence": "Plain verbs and places; no conflicting terms."
       },
       "label-horizontal": {
         "answer": "yes",
@@ -427,149 +51,525 @@
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No very long names."
+        "evidence": "Titles are short and wrapped to two lines, not obscured."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars appear."
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; text is sans serif regardless."
+        "evidence": "Not UK government; labels are sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only quarter codes and $14M."
+        "evidence": "Only Q1-Q4 and $14M appear, standard."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black titles and mid-grey details on white exceed 4.5:1."
+        "evidence": "Dark bold titles and slate-grey detail text on white exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; no title drawn; rule does not apply."
+        "evidence": "Not a statistical chart; no title rule applies."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not finding-led; rule cannot apply."
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "No headline; rule cannot apply."
+        "evidence": "No ONS-style chart."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "No title; rule cannot apply."
+        "evidence": "No ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle; rule cannot apply."
+        "evidence": "No subtitle or statistical chart."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
+        "evidence": "No C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not IBCS; rule cannot apply."
+        "evidence": "No IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white exceeds 4.5:1."
+        "evidence": "Essential text is dark on white, above 4.5:1."
+      }
+    },
+    "consulting": {
+      "timeline-one-axis": {
+        "answer": "yes",
+        "evidence": "All six dots lie on one straight grey line, no break."
+      },
+      "timeline-date-order": {
+        "answer": "yes",
+        "evidence": "Quarters run Q1 2027 through Q2 2028 left to right."
+      },
+      "timeline-date-readable": {
+        "answer": "yes",
+        "evidence": "A quarter label sits under every marker."
+      },
+      "timeline-label-marker": {
+        "answer": "yes",
+        "evidence": "Each label block begins directly under its own dot in its own column."
+      },
+      "timeline-parallel-axes": {
+        "answer": "yes",
+        "evidence": "One sequence only."
+      },
+      "timeline-events-not-workstreams": {
+        "answer": "yes",
+        "evidence": "Dated milestones as dots; no durations."
+      },
+      "timeline-marker-key": {
+        "answer": "yes",
+        "evidence": "All markers are the same navy dot; no key needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles like 'Decide on Germany' say what each marker is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Titles wrap to two short lines with nothing truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not UK government; sans serif used."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q labels and $14M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bold titles and grey detail text on white pass 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Essential text is dark on white, above 4.5:1."
+      }
+    },
+    "editorial": {
+      "timeline-one-axis": {
+        "answer": "yes",
+        "evidence": "Six dots on a single straight line across the cream slide."
+      },
+      "timeline-date-order": {
+        "answer": "yes",
+        "evidence": "Quarters ascend left to right from Q1 2027 to Q2 2028."
+      },
+      "timeline-date-readable": {
+        "answer": "yes",
+        "evidence": "Quarter label sits right under each dot."
+      },
+      "timeline-label-marker": {
+        "answer": "yes",
+        "evidence": "Each text column is left-aligned under exactly one dot."
+      },
+      "timeline-parallel-axes": {
+        "answer": "yes",
+        "evidence": "Single sequence, single axis."
+      },
+      "timeline-events-not-workstreams": {
+        "answer": "yes",
+        "evidence": "Milestones as points; no durations."
+      },
+      "timeline-marker-key": {
+        "answer": "yes",
+        "evidence": "Markers are all identical; no key needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each title names its event, such as 'Hire in Germany'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms, nothing conflicting."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Titles short, wrapped to two lines, not cut."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not UK government; labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q labels and $14M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black titles and warm grey detail on cream exceed 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, above 4.5:1."
+      }
+    },
+    "midnight": {
+      "timeline-one-axis": {
+        "answer": "yes",
+        "evidence": "Six white dots on one thin straight line over navy."
+      },
+      "timeline-date-order": {
+        "answer": "yes",
+        "evidence": "Q1 2027 to Q2 2028 in order, left to right."
+      },
+      "timeline-date-readable": {
+        "answer": "yes",
+        "evidence": "Each dot has its quarter label directly below."
+      },
+      "timeline-label-marker": {
+        "answer": "yes",
+        "evidence": "Every text block starts under its own dot with clear gaps to the next."
+      },
+      "timeline-parallel-axes": {
+        "answer": "yes",
+        "evidence": "One sequence only."
+      },
+      "timeline-events-not-workstreams": {
+        "answer": "yes",
+        "evidence": "Dated milestones as points, no duration bars."
+      },
+      "timeline-marker-key": {
+        "answer": "yes",
+        "evidence": "All markers identical white dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Event titles say what happens at each marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short titles wrapped, nothing truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not UK government; sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q labels and $14M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White titles and light blue-grey detail on dark navy exceed 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on dark navy, above 4.5:1."
+      }
+    },
+    "neutral": {
+      "timeline-one-axis": {
+        "answer": "yes",
+        "evidence": "Six dots on one straight line at y=290."
+      },
+      "timeline-date-order": {
+        "answer": "yes",
+        "evidence": "Quarters increase left to right from Q1 2027 to Q2 2028."
+      },
+      "timeline-date-readable": {
+        "answer": "yes",
+        "evidence": "Quarter label under every dot."
+      },
+      "timeline-label-marker": {
+        "answer": "yes",
+        "evidence": "Each label column begins under exactly one dot."
+      },
+      "timeline-parallel-axes": {
+        "answer": "yes",
+        "evidence": "Single sequence."
+      },
+      "timeline-events-not-workstreams": {
+        "answer": "yes",
+        "evidence": "Milestones as points, no durations."
+      },
+      "timeline-marker-key": {
+        "answer": "yes",
+        "evidence": "All dots identical; no key needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles like 'Open in Germany' name each event."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short titles, two-line wraps, none truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not UK government; sans serif used."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q labels and $14M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black titles and grey detail on white exceed 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white, above 4.5:1."
       }
     },
     "technical": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "Six navy dots on one continuous line."
+        "evidence": "Six navy dots on one unbroken straight line."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "Q1 2027 through Q2 2028 in order from left to right."
+        "evidence": "Q1 2027 through Q2 2028, left to right."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "Each dot has its quarter label directly under it."
+        "evidence": "Each dot has its quarter directly beneath."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Labels sit beneath and left-aligned with their own dot, columns evenly separated."
+        "evidence": "Each label column is left-aligned under its own dot, spaced clear of neighbours."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "Only one sequence is shown."
+        "evidence": "One sequence, one axis."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "Dated events like 'Decide on Germany' shown as points."
+        "evidence": "Dated milestones as points only."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All markers are identical; no key needed."
+        "evidence": "All markers identical."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Event titles and details are clearly attached to their dots."
+        "evidence": "Each title names its event, e.g. 'Review the pilot'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain terms like 'Margin and visits against plan'."
+        "evidence": "Plain wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No very long names; titles fit in two lines."
+        "evidence": "Titles short and wrapped, none cut."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars appear."
+        "evidence": "No bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; type is sans serif regardless."
+        "evidence": "Not UK government; sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only Q1-Q4 and $14M appear."
+        "evidence": "Only Q labels and $14M."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy titles and slate details on near-white exceed 4.5:1."
+        "evidence": "Dark navy titles and slate detail on off-white exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; no title drawn; rule does not apply."
+        "evidence": "Not a statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not finding-led; rule cannot apply."
+        "evidence": "Not a finding-led chart."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "No headline; rule cannot apply."
+        "evidence": "No ONS-style chart."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "No title; rule cannot apply."
+        "evidence": "No ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle; rule cannot apply."
+        "evidence": "No chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
+        "evidence": "No C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not IBCS; rule cannot apply."
+        "evidence": "No IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on near-white exceeds 4.5:1."
+        "evidence": "Dark text on off-white, above 4.5:1."
       }
     }
   }

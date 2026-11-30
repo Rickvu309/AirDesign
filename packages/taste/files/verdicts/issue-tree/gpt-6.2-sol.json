@@ -1,575 +1,575 @@
 {
   "block": "issue-tree",
-  "definition": "sha256:3bf7b4cdbacb06dda2446e3dd65f0be4c1d1b365aef9bbcf266ed8edc0f52452",
+  "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
   "checklist": "sha256:5a915ca551b145c85a993421d125e0582f4c19ca34f787519d84dd0ca89c07ab",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "The lone far-left box asks why operating profit fell 12% in Q3."
+        "evidence": "The leftmost outlined box asks why operating profit fell 12% in Q3."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Revenue and costs sit on separate limbs, and the revenue limb separates price, volume and product mix."
+        "evidence": "The first split separates revenue from costs, and the revenue split separates price, volume and mix."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Revenue and costs cover operating profit, price, volume and mix cover revenue, cost of goods and operating costs cover costs, and customer count and orders per customer cover volume."
+        "evidence": "The tree covers revenue and costs, breaking them down into price, volume and mix and into cost of goods and operating costs."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The revenue limb narrows to volume, then to fewer ordering customers with active accounts down 9%."
+        "evidence": "The revenue path narrows from revenue to volume to a measurable 9% drop in active accounts."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "Each text leaf has one incoming elbow, and each elbow joins the stem of a single parent box."
+        "evidence": "Each leaf has one attachment, and every attachment leads through one parent back to the root."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose share the same column immediately to the right of the root."
+        "evidence": "Revenue fell and Costs rose share a column immediately to the right of the separate root column."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The blue and gray elbows run in the gaps between columns and stop before the leaf text."
+        "evidence": "The revenue and cost fork lines stay in separate gaps without crossing nodes or unrelated branches."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "The boxes name profit hypotheses such as Revenue fell in a financial issue tree."
+        "evidence": "Each branch box and leaf has a visible business hypothesis or problem label."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "The boxes contain financial questions or causes and there are no C4 node types."
+        "evidence": "The tree concerns profit and its drivers, with no C4 element types."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "The leaf about supplier invoices describes a cost hypothesis in a financial tree."
+        "evidence": "The boxes are financial hypotheses such as Revenue fell and Costs rose."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "The diagram contains operating-profit drivers and no software containers or components."
+        "evidence": "There is no technical container or component among the profit hypotheses."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The gray rectangles hold financial issues and the slide has no C4 notation."
+        "evidence": "Box outlines emphasize the profit tree's highlighted branch, with no C4 shape encoding."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "The orthogonal stems split financial hypotheses without any BPMN gateway nodes."
+        "evidence": "The forks break down causes and contain no BPMN gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Blue outlines highlight the path from profit to volume in an issue tree."
+        "evidence": "Blue follows the highlighted hypothesis path in this business issue tree."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text in the root, revenue, costs and volume boxes sits on very pale gray fills."
+        "evidence": "Dark root text contrasts with pale fill and slate leaf text remains distinct on near-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each hypothesis sits at its connector tip, and each right-column verdict lines up with its own hypothesis."
+        "evidence": "Each hypothesis follows its connector, and its status aligns on the same row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Costs rose is broken down in the visible text into cost of goods and operating costs."
+        "evidence": "The leaves retain business terms such as prices, costs and customers used in their visible explanations."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The multiline root and all hypothesis and verdict labels read horizontally."
+        "evidence": "Every label is set horizontally, including the wrapped customer leaf."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The long active-accounts line wraps as issue-tree text and there are no chart categories."
+        "evidence": "The longer customer hypothesis wraps into two complete lines and retains the active-account figure."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The right-hand words are verdicts beside branches and there are no horizontal bars."
+        "evidence": "The horizontal strokes are tree connectors and the slide shows no bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The text names financial hypotheses in a tree with no UK government chart categories."
+        "evidence": "The root, branches and status labels all use sans-serif lettering."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Q3 and $41M appear as ordinary financial shorthand in the question and its evidence."
+        "evidence": "The only shorthand is standard period and amount notation such as Q3 and $41M."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark slate leaf text and dark blue Proven verdict stand out against the white field."
+        "evidence": "Slate Disproven and blue Proven are both clearly differentiated from the near-white background."
       }
     },
     "consulting": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "One blue-bordered box on the left asks what drove the 12% Q3 operating profit decline."
+        "evidence": "One blue-outlined box at far left asks about the 12% Q3 drop in operating profit."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "The top and bottom splits distinguish revenue from costs, and the volume split distinguishes customer count from what each customer ordered."
+        "evidence": "Revenue and costs are separate peers, and the volume subtree distinguishes fewer customers from less per customer."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "The tree shows revenue and costs, then price, volume and mix, cost of goods and operating costs, and the two volume drivers of customer count and orders per customer."
+        "evidence": "The visible forks cover revenue versus costs, price versus volume versus mix, and cost of goods versus operating costs."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The cost branch narrows from Costs rose to cost of goods and then names supplier invoices as evidence to investigate."
+        "evidence": "Costs rose narrows into cost of goods and operating costs, with a specific invoice or expense observation for each."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "The two rightmost hypotheses attach to Volume fell, which attaches only to Revenue fell and then to the root."
+        "evidence": "The two volume leaves join only Volume fell, and the other leaves attach solely to their own revenue or cost branch."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "The revenue and cost rectangles have matching left and right edges in the column beside the standalone root."
+        "evidence": "The two first-level boxes align on one vertical rank one column to the right of the root."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "Each vertical trunk sits between node columns, including the blue volume connector nested inside the revenue branch."
+        "evidence": "The blue and gray forks travel through the whitespace between nodes and meet only at their own branch junctions."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "The named rectangles show business issues such as Costs rose in a financial issue tree."
+        "evidence": "Visible text names every boxed node and terminal cause in the issue tree."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Revenue fell and Volume fell are hypotheses, and no C4 elements appear."
+        "evidence": "The nodes describe business questions and explanations without C4 entities."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "The cost nodes break down spending and there are no C4 elements with system responsibilities."
+        "evidence": "The diagram breaks down an operating profit problem into hypotheses."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "The slide names financial drivers and contains no C4 containers or components."
+        "evidence": "The revenue, volume and cost boxes do not represent software components."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The highlighted rectangles mark the profit-to-volume path in a financial issue tree with no C4 notation."
+        "evidence": "Outline emphasis highlights issue-tree nodes in a profit investigation."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "The profit question splits via an elbow connector with no BPMN gateways present."
+        "evidence": "The visual contains cause branches, with no BPMN decision symbols."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "The bright blue accents trace the highlighted financial issue path in a diagram without C4 types."
+        "evidence": "Bright blue traces the proven hypothesis in a financial tree."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy lettering sits on light gray in each of the four filled boxes."
+        "evidence": "Dark navy text on pale gray and medium gray leaf labels on white remain distinct."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The blue Proven label is aligned with the bold active-accounts finding, and the gray verdict below aligns with the basket-size finding."
+        "evidence": "Proven aligns with the two-line Fewer customers ordered leaf, and the other statuses align with their own leaves."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The customer-count branch uses the plain phrase Fewer customers ordered and reports the change in active accounts on the same line."
+        "evidence": "Branch and leaf text use ordinary terms such as Costs rose, Cost of goods and Operating costs."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The price, mix and cost hypotheses all read left to right, as do the verdicts."
+        "evidence": "Every word reads left to right, including the status column at the far right."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest leaf wraps onto a second line in an issue tree with no chart categories."
+        "evidence": "Long hypotheses are written out and Fewer customers ordered wraps with its full evidence intact."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The far-right column lists verdicts and the diagram has no horizontal bars."
+        "evidence": "The exhibit uses tree branches and no horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The category-like terms are financial branch names in an issue tree, with no UK government chart present."
+        "evidence": "The hypothesis text and the blue Proven status use sans-serif lettering."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The financial exhibit uses Q3 for the quarter and $41M for operating costs, with no technical figure labels."
+        "evidence": "The findings are written in full words apart from familiar Q3 and $41M notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The gray Disproven text and saturated dark blue Proven text are clearly legible on white."
+        "evidence": "Gray findings and vivid blue Proven contrast with the white background."
       }
     },
     "editorial": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "The leftmost beige box contains the single question about the 12% drop in Q3 operating profit."
+        "evidence": "The single left box asks why operating profit fell 12% in Q3."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "List prices and discounts, total volume, and the share of cheaper products are distinct hypotheses under Revenue fell."
+        "evidence": "Revenue and costs are separate drivers, with prices, volume and mix occupying distinct revenue branches."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "The branches span revenue and costs, with drivers for price, mix, volume, both cost categories, and both customer activity and ordering per customer."
+        "evidence": "Price, volume and mix account for the revenue split, while cost of goods and operating costs account for the cost split."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The highlighted path goes from operating profit to revenue to volume to a 9% decline in active accounts."
+        "evidence": "The rust-highlighted revenue branch leads to volume, then to fewer customers and the 9% account figure."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "The cost-of-goods and operating-cost leaves share only the Costs rose trunk, while the customer leaves join the Volume fell trunk."
+        "evidence": "The root fork leads to two separate trunks and each terminal label attaches to just one."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell is directly above Costs rose in the next column, and the question sits alone to their left."
+        "evidence": "Revenue fell and Costs rose have aligned left edges in the next column, with only the root in the first column."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The rust and brown elbows clear the adjacent boxes and end in the spaces before the labels."
+        "evidence": "The taupe and rust lines turn in the column gaps and stop next to their own child labels."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "The named boxes are financial explanations such as Volume fell in an issue tree."
+        "evidence": "Every box and connected leaf names a visible financial issue or explanation."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "The root and its branches represent a question and potential causes, with no C4 nodes."
+        "evidence": "All nodes are financial drivers or observations with no C4 system types shown."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "The text in the boxes states financial hypotheses in a diagram with no software responsibilities."
+        "evidence": "The text names causes and evidence for a profit change rather than software responsibilities."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "The leaves name factors such as product mix and invoice timing, and there are no C4 containers or components."
+        "evidence": "The boxes concern operating profit, revenue, volume and costs, with no technology components."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The rust borders pick out the financial path ending at the proven finding in a diagram without C4 shapes."
+        "evidence": "The boxes and colored outlines belong to a financial issue tree."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "The tree uses plain junctions to split the revenue and cost branches, with no BPMN gateways."
+        "evidence": "The exhibit uses parent-child cause forks and shows no BPMN gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Rust highlights the operating-profit, revenue and volume path in a financial issue tree."
+        "evidence": "Rust indicates the emphasized cause path in the issue tree."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Almost-black box text stands out against the pale beige interiors."
+        "evidence": "Deep brown boxed text and dark taupe leaf text stand out on beige and cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Open appears on the supplier-invoice row, and Proven is centered alongside the two-line active-accounts finding."
+        "evidence": "Each far-right status is horizontally aligned to one hypothesis, such as Open beside the invoice line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The Costs rose heading leads to leaves that explicitly name cost of goods and operating costs."
+        "evidence": "The text expands Volume fell into familiar phrases about customer counts and basket size."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The root question wraps across three horizontal lines and the leaf labels and verdicts stay horizontal."
+        "evidence": "The labels and accompanying evidence all read horizontally on the cream slide."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The wrapped active-accounts finding is an issue-tree leaf, and no chart categories appear."
+        "evidence": "The longer customer-count evidence wraps while retaining the complete claim and percentage."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The leaf labels follow short connector tips and there are no bars."
+        "evidence": "All thin lines belong to the hierarchy, with no horizontal bars or bar labels."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The exhibit is a financial issue tree with no UK government chart categories."
+        "evidence": "Both the bold node names and the lighter leaf text are sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Q3 and $41M are familiar financial shorthand in the root and operating-cost leaf."
+        "evidence": "The cost and customer explanations stay spelled out, with standard Q3 and $41M notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The rust Proven label and the brown-gray Disproven labels are dark against the cream canvas."
+        "evidence": "The rust Proven and dark taupe Disproven labels contrast with the surrounding cream."
       }
     },
     "midnight": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "Only the far-left blue-outlined box asks why operating profit fell 12% in Q3."
+        "evidence": "The solitary far-left bright-bordered box states the Q3 operating-profit question."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "The two leaves under Volume fell distinguish fewer active customers from reduced ordering by each customer."
+        "evidence": "Revenue and costs form distinct top branches, and the volume split separates number of customers from amount per customer."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Revenue and cost drivers sit under profit, with price, volume and mix under revenue, goods and operating costs under costs, and customer count and ordering per customer under volume."
+        "evidence": "The visible scope breaks operating profit into revenue and cost drivers, and the next branches cover their main components."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The revenue branch narrows to cheaper product mix and gives premium share as the measure to check."
+        "evidence": "Revenue fell narrows to Volume fell and then to specifically testable account count and basket-size explanations."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "Every leaf is preceded by a single connector tip, with both customer leaves tracing back through the Volume fell fork."
+        "evidence": "The bright route and the gray routes attach each child to one parent through distinct vertical forks."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "The Revenue fell and Costs rose boxes are vertically aligned at the same distance from the lone root."
+        "evidence": "Revenue fell sits above Costs rose in the same column, while the question stays alone in the column to their left."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The blue and gray strokes run through the dark gutters outside the rectangles and end before the text."
+        "evidence": "Each light or blue connector goes around nearby boxes and touches only its attached branch."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "The labeled boxes are business hypotheses such as Revenue fell in an issue tree."
+        "evidence": "All filled boxes and endpoint hypotheses have readable names."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "The nodes ask about financial performance and there are no C4 elements."
+        "evidence": "The visible hierarchy is an operating-profit investigation rather than a system architecture."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "The boxes name business causes and there are no C4 elements with software responsibilities."
+        "evidence": "Revenue and cost boxes identify hypotheses in a cause tree."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "The diagram mentions customer counts and supplier invoices, with no C4 containers or components."
+        "evidence": "No C4 container or component appears among the business causes."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The blue-edged rectangles highlight the question and its supporting financial causes in a tree without C4 shapes."
+        "evidence": "The shapes box the question and key branches of an issue tree."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "A plain elbow leads to each financial cause, and no BPMN gateway appears."
+        "evidence": "All forks are cause splits with no BPMN gateways visible."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Blue accents identify the proven financial path in an issue tree without C4 types."
+        "evidence": "Bright blue traces the emphasized profit driver and the nodes are business hypotheses."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The root and its filled descendants use near-white type on dark slate boxes."
+        "evidence": "Near-white boxed text and muted light-blue leaf text stand out on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The blue Proven verdict lines up with the highlighted active-accounts result, and Open sits beside the invoice hypothesis."
+        "evidence": "The line next to each leaf identifies its parent and its far-right status shares the same row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The label Volume fell is explained by ordinary wording about how many customers ordered and how much they ordered."
+        "evidence": "The labels use direct business language such as Costs rose and Fewer customers ordered."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every heading, leaf and verdict reads from left to right along a horizontal baseline."
+        "evidence": "Every hypothesis and status is horizontal, including the second line of the account-count finding."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The two-line account finding is a leaf of the tree and there are no plotted categories."
+        "evidence": "The longest bold leaf wraps across two complete lines without abbreviation of its customer finding."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The fixed right column has verdict text for the hypotheses and no horizontal bars."
+        "evidence": "The slide contains tree edges and text, with no bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide shows a profit issue tree without UK government chart labels."
+        "evidence": "The visible white, gray and blue labels use sans-serif type."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The question and evidence use ordinary period and currency shorthand, Q3 and $41M."
+        "evidence": "The labels spell out causes and use familiar quarter and million notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light gray secondary text, near-white findings and medium-light blue Proven text stand out on the deep navy background."
+        "evidence": "The pale blue-gray Disproven, blue Proven and white Open are visibly distinct from the navy canvas."
       }
     },
     "neutral": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "One question about the 12% Q3 fall in operating profit anchors the diagram on the left."
+        "evidence": "The blue-bordered box at left states the single question about the 12% operating-profit fall in Q3."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "Cost of goods and operating costs are separate leaves, and the revenue side separates price, volume and mix."
+        "evidence": "Price, volume and mix are separate siblings under revenue, and cost of goods and operating costs are separate under costs."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "The root splits into revenue and costs, whose descendants cover price, mix, customer count, orders per customer, cost of goods and operating costs."
+        "evidence": "Revenue and cost branches cover the operating-profit drivers, with the visible splits taking each into its main components."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "Tracing Revenue fell through Volume fell reaches a measurable change in the number of active accounts."
+        "evidence": "The diagram progresses from operating profit to revenue to volume and then to customer count and order amount."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "The price and mix leaves share the revenue stem, and each of the volume leaves reaches it through the Volume fell box."
+        "evidence": "Each leaf connects to one right-facing fork, and those forks lead back along a single chain to the question."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "The revenue and cost peers both start at the same left edge in the second column after the solitary root."
+        "evidence": "The Revenue fell and Costs rose boxes occupy a shared column to the right of the question box."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The short orthogonal connectors fit between their boxes and labels, including the fork beside Volume fell."
+        "evidence": "The forks sit in open gutters between the boxes and do not cross unrelated lines or text."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Boxes labeled Revenue fell and Costs rose represent financial issues in a tree."
+        "evidence": "Visible labels identify all boxed causes and all connected leaves."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "All branches describe potential profit drivers and there are no C4 nodes."
+        "evidence": "The diagram shows profit drivers and no C4 architecture nodes."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "The boxes state hypotheses about revenue, volume and costs, with no C4 responsibilities shown."
+        "evidence": "The nodes represent causes such as Revenue fell and Volume fell in an issue tree."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "The exhibit contains a profit question and business data, with no software components or containers."
+        "evidence": "No node represents a software container or technical component."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The rectangular boxes organize the financial hypotheses in a diagram with no C4 shapes."
+        "evidence": "Blue outlines emphasize the root, Revenue fell and Volume fell."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "Revenue and costs emerge from a plain fork, and no BPMN symbols appear."
+        "evidence": "The branch junctions decompose questions and show no BPMN gateway symbols."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "The blue outlines follow the path toward the proven financial explanation in an issue tree."
+        "evidence": "The blue border is used to emphasize the path to the Proven leaf."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The black question and box headings sit on light gray backgrounds."
+        "evidence": "Dark node text on pale gray and medium-dark leaf text on white are readily legible."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The connector tips identify the hypothesis they reach, and each verdict sits directly to the right of its hypothesis."
+        "evidence": "Open is on the same line as the supplier-invoice leaf, and the other statuses follow the same alignment."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The price leaf uses the plain label Prices fell and refers directly to list prices and discounts in its evidence."
+        "evidence": "The branch and evidence wording uses familiar terms like customer, basket size and operating costs."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All words are set horizontally, including the wrapped lines in the root and proven leaf."
+        "evidence": "All label lines read horizontally across the slide."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The slide has financial hypothesis labels and no chart categories."
+        "evidence": "The multiline customer hypothesis retains the full reason and the 9% evidence."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The horizontal marks are connectors between nodes, and the exhibit contains no bar chart."
+        "evidence": "The visible horizontal marks are issue-tree connectors, with no bar series."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The labels are part of a financial issue tree and there is no UK government chart."
+        "evidence": "The root and all status text are set in sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The root uses familiar quarter shorthand and the bottom leaf uses familiar currency shorthand in this financial exhibit."
+        "evidence": "Q3 and $41M are standard notation and the hypotheses otherwise appear in full words."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The slate leaf labels and blue Proven status have clear contrast against the nearly white background."
+        "evidence": "Dark gray Disproven and medium-blue Proven contrast with the near-white status column."
       }
     },
     "technical": {
       "issue-root": {
         "answer": "yes",
-        "evidence": "The diagram begins at one boxed question about the 12% Q3 decline in operating profit."
+        "evidence": "The tree starts with one outlined question about the 12% Q3 operating-profit decline."
       },
       "issue-sibling-separation": {
         "answer": "yes",
-        "evidence": "The revenue fork distinguishes shifts in price, total volume and product mix, and the cost fork separates goods from operating costs."
+        "evidence": "The leaves separate prices and product mix from volume and distinguish cost of goods from operating costs."
       },
       "issue-sibling-coverage": {
         "answer": "yes",
-        "evidence": "Revenue and costs account for operating profit, with price, volume and mix for revenue, goods and operating costs for costs, and customer count and ordering per customer for volume."
+        "evidence": "The root breakdown has revenue and costs, the revenue fork has prices, volume and mix, and the cost fork shows goods and operating costs."
       },
       "issue-decomposition": {
         "answer": "yes",
-        "evidence": "The blue path narrows from operating profit to revenue to volume to active accounts down 9%."
+        "evidence": "The emphasized route reaches the specific active-accounts measure beneath the broader Volume fell node."
       },
       "issue-single-parent": {
         "answer": "yes",
-        "evidence": "The wrapped basket-size hypothesis connects only to Volume fell, whose single incoming line comes from Revenue fell."
+        "evidence": "The volume pair attaches to Volume fell alone, and the lower cost pair attaches to Costs rose alone."
       },
       "issue-rank": {
         "answer": "yes",
-        "evidence": "Revenue fell and Costs rose share the first branch column, one level to the right of the isolated root."
+        "evidence": "Revenue fell and Costs rose share the next vertical column to the right of the lone question box."
       },
       "issue-routing": {
         "answer": "yes",
-        "evidence": "The straight blue segment between Revenue fell and Volume fell meets the revenue fork at its junction and stays in the gap between boxes."
+        "evidence": "The connectors leave the boxes into clear gutters and the wrapped leaves begin just beyond their branch tips."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "The named nodes show financial hypotheses such as Costs rose in an issue tree."
+        "evidence": "The boxes and leaves all have visible financial labels."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "The tree shows an operating profit question and financial drivers, with no C4 elements."
+        "evidence": "The nodes concern operating-profit drivers and contain no C4 architecture types."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "The leaf about list prices and discounts supports a financial hypothesis in a diagram without C4 nodes."
+        "evidence": "The text gives financial hypotheses and their evidence in a cause tree."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "The shown nodes concern revenue, volume and costs, with no C4 containers or components."
+        "evidence": "There are no containers or components among the revenue, cost and volume nodes."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The thin blue borders emphasize the proven path in the issue tree, which has no C4 notation."
+        "evidence": "The blue outlines highlight specific branches of a business issue tree."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "The cost fork is an orthogonal connector, and no BPMN gateways appear."
+        "evidence": "The connected rectangles and text leaves show no BPMN gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Blue highlights a chain of financial hypotheses in a tree without C4 node types."
+        "evidence": "Blue emphasizes the customer-volume hypothesis path, with no C4 color coding."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy text appears on pale blue-gray inside the question and hypothesis boxes."
+        "evidence": "Dark navy branch text and slate leaf text are visible on very light blue-gray."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The Proven and Disproven verdicts are each centered beside the corresponding two-line volume hypothesis."
+        "evidence": "The two multiline volume findings each have a separate connector and their own aligned status."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The cost-of-goods label keeps the language of the Costs rose parent and names supplier invoices as evidence."
+        "evidence": "The text expresses costs, customer counts and order size in ordinary financial language."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The two wrapped customer findings and the other labels all run horizontally."
+        "evidence": "The line break in Each customer ordered less keeps both lines horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The two long customer lines wrap as leaves of the issue tree, with no chart categories present."
+        "evidence": "Both longer volume leaves wrap cleanly and retain their full evidence phrases."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The lines entering the labels are branch connectors and there are no horizontal bars."
+        "evidence": "No horizontal bars are present beside the cause labels."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The exhibit is a financial issue tree without UK government chart categories."
+        "evidence": "The technical-style root and the smaller status labels both use sans-serif letterforms."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Q3 and $41M are conventional shorthand for the period and dollar amount in this financial exhibit."
+        "evidence": "No specialized initialism appears in the labels beyond standard quarter and amount notation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate secondary hypotheses and deep blue verdict text stand out against the pale blue-white background."
+        "evidence": "The dark blue Proven and slate Disproven labels have strong contrast against the light blue-gray canvas."
       }
     }
   }

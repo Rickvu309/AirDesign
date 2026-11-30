@@ -1,6 +1,6 @@
 {
   "block": "milestones",
-  "definition": "sha256:52e66175afb4b895e50c26990fba3331cf822182b5ba0360c76f310f16d41428",
+  "definition": "sha256:58d2960d9e17ec6d5bddcdad04497dd04b8a7c8837767aab63c10112a2a34fc0",
   "checklist": "sha256:0a15814c142e59fcd808f61ee688b9168ae635ff78835c14b8701af3630846d3",
   "judge": {
     "vendor": "openai",
@@ -11,349 +11,349 @@
     "clinical": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "One light gray line carries the six circles in chronological order from Nov 2026 at left to Jun 2028 at right."
+        "evidence": "Six circles share one line running from Nov 2026 at left to Jun 2028 at right."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "Six dated events cover the approval, openings, pilot review and board decision without listing tasks or durations."
+        "evidence": "There are six dates for decisions, a review and store openings."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "The approval is a solid disk and each of the five later events is an outlined circle."
+        "evidence": "Each event has a circular point on the gray track."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "All six blue-gray month-year labels sit next to their dots, with Mar 2027, Sep 2027 and Jun 2028 immediately below theirs."
+        "evidence": "The month and year sit immediately beside each circle, alternating above and below."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "The three-month intervals from Mar through Dec 2027 are equal, and the final six-month interval is about twice as wide."
+        "evidence": "Mar to Jun and Jun to Sep are equal spans, and Dec to the following Jun is about twice as wide."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The completed Plan approved event has a dark filled circle and the later milestones have white centers."
+        "evidence": "The Plan approved circle is filled and all five later circles are outlined."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Pilot review and Jun 2027 are stacked above the third circle, and 40 stores open in Benelux and Sep 2027 are immediately below the fourth."
+        "evidence": "Sep 2027 and 40 stores open in Benelux sit together below their circle."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plan approved and First Nordic store opens use everyday terms, and the slide has no separate exhibit prose to reconcile."
+        "evidence": "The marker text uses plain wording such as First Nordic store opens, with no separate exhibit prose visible."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The date and event caption at each end of the track are upright and read horizontally, as do the four interior pairs."
+        "evidence": "Both rows of event names and dates read horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Board decides on Germany fits on one line as a short, complete phrase."
+        "evidence": "Even Board decides on Germany fits in one line within its space."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The gray horizontal line connects points, so there are no horizontal bars with category labels."
+        "evidence": "The gray line carries point markers and there are no horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The store-opening captions have plain sans-serif strokes."
+        "evidence": "The dates and event names use sans-serif lettering."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The approval and opening labels are spelled out, with only conventional month abbreviations in their dates."
+        "evidence": "Nov, Mar and the other shortened dates use standard month names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark slate event names measure about 14.4:1 and the blue-gray dates about 6.4:1 against white."
+        "evidence": "Dark names and slate dates are clearly visible on the near-white canvas."
       }
     },
     "consulting": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "The solid November approval and the five subsequent rings share one baseline, ending with the June 2028 German opening."
+        "evidence": "The points run left to right along one line from Plan approved to First German store opens."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "The strip stops at six calendar checkpoints, including a pilot review and a board decision, with no work breakdown."
+        "evidence": "The timeline shows six checkpoints, including Pilot review and the Germany decision."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "Each milestone has a small round navy mark centered on the line, either filled or outlined."
+        "evidence": "A filled navy dot and five outlined circles mark the events."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "The dates form the text row closest to the track above or below each ring, including the right-aligned Jun 2028 at the endpoint."
+        "evidence": "Each date is the text nearest its circle, such as Jun 2027 above the pilot point and Mar 2027 below the Nordic point."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "Nov to Mar spans about four months of space, the next three steps span three months each, and Dec to Jun spans about six."
+        "evidence": "The three consecutive three-month intervals match, while the six-month interval after Dec is nearly double."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The navy fill on the November approval singles it out from the hollow rings for the upcoming events."
+        "evidence": "Only Nov 2026 Plan approved has a solid marker, separating it from the five later ones."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The alternating caption positions make the Nordic opening under the second point and the pilot review over the third individually traceable."
+        "evidence": "The Jun 2028 date and First German store opens are both positioned by the rightmost circle."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Board decides on Germany states the event in plain language, and there is no other exhibit wording on the slide."
+        "evidence": "Labels such as Pilot review use ordinary terms, and no accompanying prose uses another name."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Even the wide captions for the two store openings are on level, unrotated baselines."
+        "evidence": "The larger navy names and smaller gray dates are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The Benelux caption is a single compact phrase that preserves both the store count and the region."
+        "evidence": "The full First German store opens label fits at the right edge."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Every label belongs to a circle on the shared line, leaving no bar categories to align."
+        "evidence": "There are circles along a track and no bars with category labels."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The large navy lettering in Pilot review has the plain terminals of a sans serif."
+        "evidence": "Plan approved and the remaining event labels are sans-serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The Nordic opening and Germany decision are written out, and Nov, Mar, Jun, Sep and Dec are standard calendar abbreviations."
+        "evidence": "Place names are written out and only conventional month shortenings appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The smaller gray dates reach about 5.8:1 on white, and the navy captions reach about 17.4:1."
+        "evidence": "The navy event labels and darker gray dates stand out against white."
       }
     },
     "editorial": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "The warm gray track runs straight from Plan approved in Nov 2026 to First German store opens in Jun 2028, with all dates increasing to the right."
+        "evidence": "All points occupy the same horizontal rule and the dates advance from November 2026 through June 2028."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "The image uses six dated outcomes and decision points, with no spans for the work between them."
+        "evidence": "Six discrete events are shown, from approval through the first German opening."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "The approval is shown as a filled round point and the other events as five small dark rings."
+        "evidence": "Each of the six positions is marked with a small circle on the line."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "The warm brown dates occupy the row nearest each circle, such as Sep 2027 just under the Benelux point and Dec 2027 just over the next one."
+        "evidence": "Dec 2027 is directly above its circle and Sep 2027 immediately below its own, with the same date placement pattern along the line."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "Three nearly identical gaps cover Mar through Dec 2027, followed by a visibly doubled gap for the half-year to Jun 2028."
+        "evidence": "Nov to Mar spans a little more than each three-month gap, and Dec to Jun spans almost two such gaps."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The leftmost approval marker is solid black, while the five later circles show the cream background through their centers."
+        "evidence": "The dark filled approval marker is visibly distinct from the hollow future-event markers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "First German store opens and its date share the right edge at the last circle, linked visually to that endpoint."
+        "evidence": "Each name is grouped with its nearest date and circle, as with the December board decision."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The slide uses direct wording such as 40 stores open in Benelux and contains no additional text using different terms."
+        "evidence": "Board decides on Germany is stated directly and no secondary prose gives the event a different name."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The cream-ground date rows and larger milestone captions are all set horizontally."
+        "evidence": "Both the warm-gray dates and the event labels run left to right."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "First German store opens fits in full on one line, retaining both the location and the fact that it is the first."
+        "evidence": "The Benelux store count and the board decision both fit at their full lengths."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The single beige-gray stroke is the timeline, and the figure has no bars beside label boxes."
+        "evidence": "The timeline has a connecting rule and circles, with no horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The black event lettering, including Plan approved, is sans serif."
+        "evidence": "The event names and dates are sans-serif on the cream slide."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Benelux and Germany are written as place names, with abbreviated text confined to ordinary month labels."
+        "evidence": "Germany and Benelux appear in full and dates use familiar month abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "On the cream field, the warm brown dates measure about 6.0:1 and the near-black event text about 15.4:1."
+        "evidence": "The near-black names and brown-gray dates stand out from the cream background."
       }
     },
     "midnight": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "The white circles share one muted line, and the dates run from Nov 2026 on the left through Jun 2028 on the right."
+        "evidence": "All six points sit on a single gray line with Nov 2026 at the far left and Jun 2028 at the far right."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "The dark slide shows just six month-year checkpoints for approvals, review and store openings, without task-level detail."
+        "evidence": "Six event dates appear without any task breakdown or duration."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "Six small white circles indicate discrete events on the track, with the first one filled."
+        "evidence": "The events appear as one solid white disc and five white rings."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "The lighter blue-gray dates are right by their points, including Mar 2027 under the Nordic opening marker and Jun 2027 above the pilot review marker."
+        "evidence": "Every blue-gray date is beside its ring or disc, before the longer event label."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "The three quarter-length steps from Mar to Dec 2027 are evenly spaced, and the jump to the German opening is nearly two such steps."
+        "evidence": "The equal Mar–Jun, Jun–Sep and Sep–Dec gaps are about half the distance from Dec to the final Jun."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The approval is the only solid white dot on the navy canvas, visually set apart from the hollow future markers."
+        "evidence": "The approved plan has a filled white disc and the later items use hollow rings."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The large Benelux caption is centered under the fourth ring with Sep 2027 between the caption and the ring."
+        "evidence": "Pilot review and Jun 2027 line up just above the third marker."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The visible wording uses ordinary event names such as Pilot review, and the slide carries no accompanying prose."
+        "evidence": "The slide uses direct event names such as Plan approved and shows no competing exhibit wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The white names and blue-gray dates all read left to right at their normal orientation."
+        "evidence": "All light labels and dates are level."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "First Nordic store opens is short enough to display fully and includes the event, region and first-store qualifier."
+        "evidence": "The longest names remain intact on one line above or below their points."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slate line carries rings and a filled dot, with no bars or related category boxes."
+        "evidence": "The line joins white points and carries no bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The pale event names on navy are set in a sans-serif face."
+        "evidence": "The white labels use sans-serif letterforms."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Phrases such as 40 stores open in Benelux contain no coined shorthand, and the dates use recognized short month names."
+        "evidence": "Date labels shorten months conventionally, and the event names use full words."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The white event names measure about 16.7:1 and the lighter blue-gray dates about 7.4:1 against the navy background."
+        "evidence": "White event names and light slate dates both stand out on dark navy."
       }
     },
     "neutral": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "All six black circles touch the same thin gray track and progress from the November approval to the following June 2028 opening."
+        "evidence": "The six markers lie on one rule, ordered Nov, Mar, Jun, Sep, Dec and the following Jun."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "The slide names six month-level milestones and gives each the space of one point, with no tasks or durations shown."
+        "evidence": "The slide gives six moments, including the review, the board decision and three opening checkpoints."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "A disk marks the first event and a ring marks each of the remaining five."
+        "evidence": "Black circular symbols mark each event at a single position."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "The date sits closer to the track than the event name for every dot, including Jun 2028 under the final ring."
+        "evidence": "Mar 2027 and Sep 2027 sit just beneath their markers and the upper dates sit just above theirs."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "The final Dec 2027 to Jun 2028 span is roughly twice the preceding Sep to Dec 2027 span, matching six months versus three."
+        "evidence": "The roughly equal three-month steps through 2027 are followed by a gap roughly twice as wide to June 2028."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "Plan approved has a black center, and the remaining points have white centers and black outlines."
+        "evidence": "The approved plan uses the only black filled point. The five subsequent circles have white centers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Board decides on Germany is centered over its Dec 2027 ring and remains visually separate from the neighboring events below the track."
+        "evidence": "The Nordic opening label is paired with Mar 2027 immediately below the second point."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "First Nordic store opens and First German store opens use parallel plain wording, and the slide has no other exhibit text."
+        "evidence": "The event labels use phrases such as First German store opens and no separate prose appears."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every event caption and month-year label is horizontal on the white field."
+        "evidence": "All of the black names and lighter dates are set horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "All event names fit on one line, including the full phrase 40 stores open in Benelux."
+        "evidence": "40 stores open in Benelux is fully visible and stays on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The diagram has points and a connector only, so no horizontal bar labels need a common right edge."
+        "evidence": "The line shows discrete points and there are no labeled horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The letters in Board decides on Germany have clean sans-serif forms."
+        "evidence": "The track labels use sans-serif type."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Each event reads as an ordinary phrase, and the only shortened words are standard month names such as Sep and Dec."
+        "evidence": "The only shortened terms are familiar month labels such as Sep and Dec."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "On white, the near-black event labels measure about 17.6:1 and the muted gray dates about 6.0:1."
+        "evidence": "Near-black names and darker gray dates contrast with the near-white slide."
       }
     },
     "technical": {
       "milestones-one-track": {
         "answer": "yes",
-        "evidence": "The navy markers occupy one gray-blue line, with Nov 2026 on the far left and each later month farther right through Jun 2028."
+        "evidence": "Dates increase left to right from the solid November point to the hollow June 2028 point on the same track."
       },
       "milestones-key-dates-only": {
         "answer": "yes",
-        "evidence": "The approval, pilot review, board decision and three opening milestones make six checkpoints without subtasks."
+        "evidence": "Six month-and-year checkpoints mark openings, review and approvals."
       },
       "milestones-point-markers": {
         "answer": "yes",
-        "evidence": "Every listed event is plotted as a compact circular point, including the hollow ring at the June 2028 endpoint."
+        "evidence": "One navy disc and five circular outlines mark positions along the track."
       },
       "milestones-date-at-marker": {
         "answer": "yes",
-        "evidence": "Every blue month-year label is next to its matching circle, with Nov 2026 and Dec 2027 above the line and the corresponding opening dates below."
+        "evidence": "The period appears next to each symbol, with Nov 2026 just above the first and Jun 2028 just below the last."
       },
       "milestones-to-scale": {
         "answer": "yes",
-        "evidence": "The four-month journey from Nov to Mar is wider than the quarter from Mar to Jun and shorter than the six months at the right end."
+        "evidence": "The evenly spaced quarter-year intervals and the nearly doubled final half-year interval visibly track elapsed time."
       },
       "milestones-now": {
         "answer": "yes",
-        "evidence": "The filled navy marker for the completed approval is visually distinct from the five circles with pale centers."
+        "evidence": "The Plan approved marker is filled, and the later milestones have open centers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "First Nordic store opens is centered beneath the Mar 2027 marker, giving the second point a clear date and name."
+        "evidence": "The December date and Germany board decision align with the fifth circle."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels such as Plan approved and Board decides on Germany use familiar words, with no separate exhibit text to compare against."
+        "evidence": "Pilot review and the other names use plain wording, and the image has no accompanying prose."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The approval, review and decision captions are level above the line, and the opening captions read horizontally below it."
+        "evidence": "Each label and date follows a horizontal baseline."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The German opening label stays short and keeps all the information needed to identify the event."
+        "evidence": "Longer phrases such as Board decides on Germany are fully legible on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The line charts a sequence of dated dots, so there are no labels beside horizontal bars."
+        "evidence": "The exhibit shows circles on a track with no bar categories."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The navy captions use sans-serif lettering, visible in the plain strokes of Pilot review."
+        "evidence": "All of the date and name labels appear in sans-serif type."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The event text uses full terms such as Pilot review and First German store opens, with only familiar calendar abbreviations in the dates."
+        "evidence": "Standard abbreviations such as Jun are confined to dates and the event labels are written out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The pale blue-white background gives the navy names about 15.9:1 contrast and the smaller slate dates about 7.2:1."
+        "evidence": "Navy names and slate dates are clearly distinct from the pale blue-gray background."
       }
     }
   }

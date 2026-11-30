@@ -1,289 +1,41 @@
 {
   "block": "kpi",
-  "definition": "sha256:ea95f9fb3805df60ae30a99e3e737a9ab825ead71129c53a93d4521237546b6c",
+  "definition": "sha256:7361b541c813ba463f2f173b367cb0d87f43b78ccedf4e153cd91d8e3dc10b2c",
   "checklist": "sha256:ae0098dfe0815f48fcec44169eefc47c8b1a09cefa713f6c33f2194b03234130",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "kpi-comparison": {
         "answer": "yes",
-        "evidence": "Line under the label reads '+6 pts vs 35% target, +12 pts vs FY25', with plus signs showing direction and both a target and a prior period."
+        "evidence": "Line under the label reads '+6 pts vs 35% target, +12 pts vs FY25', giving target and prior period with signed direction."
       },
       "kpi-unit": {
         "answer": "yes",
-        "evidence": "The number is '41%' and the comparison line uses 'pts' and '%'."
+        "evidence": "The figure is '41%' with the percent sign on the number, and the label says Gross margin."
       },
       "kpi-consistent": {
         "answer": "yes",
-        "evidence": "Only one figure is shown, so it has a single number style and a single label style."
+        "evidence": "Only one figure on the slide, so one number style and one label style are used."
       },
       "kpi-focal": {
         "answer": "yes",
-        "evidence": "'41%' is a large bold dark number, clearly bigger and heavier than the label and the grey-blue comparison line."
+        "evidence": "41% is set in large bold type, far bigger than the label and comparison lines."
       },
       "kpi-pairing": {
         "answer": "yes",
-        "evidence": "'Gross margin in the Nordics' sits directly under '41%' with a small gap, and it is the only number."
+        "evidence": "'Gross margin in the Nordics' sits directly under 41% with no other number nearby."
       },
       "kpi-no-gauge": {
         "answer": "yes",
-        "evidence": "The figure is plain text; there is no gauge, dial or traffic light, only a thin rule above."
+        "evidence": "The figure is plain text; no gauge, dial or traffic light is drawn."
       },
       "kpi-count": {
         "answer": "yes",
-        "evidence": "One figure in the block, which is within four."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label 'Gross margin in the Nordics' names the measure and the region."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit text appears; the label and comparison line use plain terms (gross margin, target, FY25)."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including the label, runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The label is short and fits on one line; no long category name needs shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are in the image, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the label is set in a sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The label has no abbreviation; 'pts', 'vs' and 'FY25' are common and not invented to fit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white; the lightest text, the slate-grey comparison line, is well above 4.5:1."
-      }
-    },
-    "consulting": {
-      "kpi-comparison": {
-        "answer": "yes",
-        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' sits under the label, with signed deltas against a target and the prior year."
-      },
-      "kpi-unit": {
-        "answer": "yes",
-        "evidence": "The number is '41%' and the delta line uses 'pts' and '%'."
-      },
-      "kpi-consistent": {
-        "answer": "yes",
-        "evidence": "A single figure, so number style and label style are trivially consistent."
-      },
-      "kpi-focal": {
-        "answer": "yes",
-        "evidence": "'41%' in a large dark navy serif is clearly the most prominent text; the label and grey delta line are smaller and lighter."
-      },
-      "kpi-pairing": {
-        "answer": "yes",
-        "evidence": "The label sits directly beneath '41%', with no other number nearby."
-      },
-      "kpi-no-gauge": {
-        "answer": "yes",
-        "evidence": "The figure is a plain numeral; there is no gauge or traffic light."
-      },
-      "kpi-count": {
-        "answer": "yes",
-        "evidence": "Only one figure is shown."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Gross margin in the Nordics' says what is measured and where."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit text; the label and delta line use ordinary terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The label is short and fully readable on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are shown, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the label is set in a sans serif regardless, though the number is serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviation in the label; 'pts', 'vs' and 'FY25' are standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy and mid-grey text on white; the grey delta line looks to be about 5:1 or higher, above 4.5:1."
-      }
-    },
-    "editorial": {
-      "kpi-comparison": {
-        "answer": "yes",
-        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' shows the target and prior period, with signs giving the direction."
-      },
-      "kpi-unit": {
-        "answer": "yes",
-        "evidence": "The number is '41%' and the delta line has 'pts' and '%'."
-      },
-      "kpi-consistent": {
-        "answer": "yes",
-        "evidence": "One figure only, so one number style and one label style."
-      },
-      "kpi-focal": {
-        "answer": "yes",
-        "evidence": "'41%' in a large dark serif dominates; the label and the muted brown-grey delta line are smaller."
-      },
-      "kpi-pairing": {
-        "answer": "yes",
-        "evidence": "The label sits directly under '41%', with no other number nearby."
-      },
-      "kpi-no-gauge": {
-        "answer": "yes",
-        "evidence": "The figure is plain text with no gauge or traffic light."
-      },
-      "kpi-count": {
-        "answer": "yes",
-        "evidence": "A single figure is shown."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Gross margin in the Nordics' names the measure and region."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit text; terms are plain."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The label is short and fits on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are in the image, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the label is set in a sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviation; 'pts', 'vs' and 'FY25' are standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on an off-white background; the muted brown-grey delta line is about 5:1 or higher, above 4.5:1."
-      }
-    },
-    "midnight": {
-      "kpi-comparison": {
-        "answer": "yes",
-        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' gives a target and a prior period, with signs for direction."
-      },
-      "kpi-unit": {
-        "answer": "yes",
-        "evidence": "The number is '41%' and the delta line uses 'pts' and '%'."
-      },
-      "kpi-consistent": {
-        "answer": "yes",
-        "evidence": "A single figure, so style is consistent by default."
-      },
-      "kpi-focal": {
-        "answer": "yes",
-        "evidence": "'41%' in very large bold white is the most prominent text on the dark navy slide; the label and grey delta line are smaller."
-      },
-      "kpi-pairing": {
-        "answer": "yes",
-        "evidence": "The label sits directly under '41%', with no other number nearby."
-      },
-      "kpi-no-gauge": {
-        "answer": "yes",
-        "evidence": "The figure is plain text with no gauge or traffic light."
-      },
-      "kpi-count": {
-        "answer": "yes",
-        "evidence": "Only one figure is shown."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Gross margin in the Nordics' says what the number measures."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "No separate exhibit text; terms are plain."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The label is short and fits on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars are shown, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the label is set in a sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviation; 'pts', 'vs' and 'FY25' are standard."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White label on dark navy has very high contrast; the light grey-blue delta line is about 7:1 against the navy."
-      }
-    },
-    "neutral": {
-      "kpi-comparison": {
-        "answer": "yes",
-        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' under the label gives a target and prior period, with signed direction."
-      },
-      "kpi-unit": {
-        "answer": "yes",
-        "evidence": "The number is '41%' and the delta line uses 'pts' and '%'."
-      },
-      "kpi-consistent": {
-        "answer": "yes",
-        "evidence": "One figure, so one number style and one label style."
-      },
-      "kpi-focal": {
-        "answer": "yes",
-        "evidence": "'41%' in large bold near-black is clearly bigger and heavier than the label and the grey delta line."
-      },
-      "kpi-pairing": {
-        "answer": "yes",
-        "evidence": "The label is directly under '41%', with no other number nearby."
-      },
-      "kpi-no-gauge": {
-        "answer": "yes",
-        "evidence": "The figure is plain text with no gauge or traffic light."
-      },
-      "kpi-count": {
-        "answer": "yes",
-        "evidence": "A single figure is shown."
+        "evidence": "One figure only, below the limit of four."
       },
       "label-identifies-target": {
         "answer": "yes",
@@ -291,7 +43,69 @@
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No separate exhibit text; terms are plain."
+        "evidence": "Label and comparison line use plain words (gross margin, target, FY25) with no clashing term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category name; the label is short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the label is in a sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only common 'pts' and 'FY25' appear, no invented abbreviation to fit the label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text and mid slate comparison line on white; both look well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Gray line '+6 pts vs 35% target, +12 pts vs FY25' gives target and prior period with signs."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "Number is '41%' with the percent sign attached."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "A single figure with one serif number style and one label style."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large navy serif 41% dominates over the smaller label and comparison text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label 'Gross margin in the Nordics' is directly beneath the 41%."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge or dial, only text."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label states gross margin in the Nordics, clear what the 41% is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms used throughout; the comparison line repeats target and FY25 without synonyms for the label."
       },
       "label-horizontal": {
         "answer": "yes",
@@ -299,61 +113,247 @@
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The label is short and fits on one line."
+        "evidence": "No long category name appears."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars are in the image, so the rule does not apply."
+        "evidence": "No bars, rule not applicable."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the label is set in a sans serif regardless."
+        "evidence": "Not a UK government chart; label itself is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviation; 'pts', 'vs' and 'FY25' are standard."
+        "evidence": "'pts' and 'FY25' are standard, nothing invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on white; the mid-grey delta line looks about 5:1, just above the 4.5:1 minimum."
+        "evidence": "Near-black navy and mid gray text on white; gray comparison line still clearly over 4.5:1."
+      }
+    },
+    "editorial": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' under the label shows target and prior period with direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The big number reads 41% with a percent sign."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "Only one figure, so styles are trivially shared."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large serif 41% is by far the biggest text."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label sits right under the number, and nothing else competes."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No gauge or traffic light, just a number."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Gross margin in the Nordics' tells the reader what 41% measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is plain and consistent between label and comparison line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No overly long category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; label is in a sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'pts' and 'FY25', no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; brown-gray comparison line looks about 5:1 or better."
+      }
+    },
+    "midnight": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' in muted blue-gray gives two comparisons with signs."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "41% carries its percent sign."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "One figure; number and label styles are uniform."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "White oversized 41% is clearly the most prominent text on the navy slide."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label 'Gross margin in the Nordics' is immediately under 41%."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "No dial or light; plain text number."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "A single figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label names gross margin and the Nordics."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording, no conflicting terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category name to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the text is sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'pts' and 'FY25' are conventional, no new abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light blue-gray on dark navy; even the muted comparison line is well over 4.5:1."
+      }
+    },
+    "neutral": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' states target and prior period with signed direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "41% has the percent unit on the number."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "One figure only, so one style."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large bold 41% is the dominant element."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Label sits directly under the number."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "Plain number, no gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Gross margin in the Nordics' clearly names the measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms with no inconsistent synonyms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category name appears."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not UK government; label is sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'pts' and 'FY25'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black and mid-gray text on white, gray line about 5:1 or better."
       }
     },
     "technical": {
       "kpi-comparison": {
         "answer": "yes",
-        "evidence": "'+6 pts vs 35% target, +12 pts vs FY25' shows the target and prior period, with signs for direction."
+        "evidence": "Slate line '+6 pts vs 35% target, +12 pts vs FY25' supplies target and prior period with signs."
       },
       "kpi-unit": {
         "answer": "yes",
-        "evidence": "The number is '41%' and the delta line uses 'pts' and '%'."
+        "evidence": "41% shows its percent sign."
       },
       "kpi-consistent": {
         "answer": "yes",
-        "evidence": "A single figure, so style is consistent."
+        "evidence": "A single figure in one bold number style and one label style."
       },
       "kpi-focal": {
         "answer": "yes",
-        "evidence": "'41%' in a large bold dark navy face is the most prominent text; the label and slate delta line are smaller and lighter."
+        "evidence": "Heavy navy 41% is the largest, boldest text."
       },
       "kpi-pairing": {
         "answer": "yes",
-        "evidence": "The label sits directly below '41%', with no other number nearby."
+        "evidence": "'Gross margin in the Nordics' is directly below 41%."
       },
       "kpi-no-gauge": {
         "answer": "yes",
-        "evidence": "The figure is plain text with no gauge or traffic light."
+        "evidence": "No gauge or traffic light, only text."
       },
       "kpi-count": {
         "answer": "yes",
-        "evidence": "Only one figure is shown."
+        "evidence": "One figure."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Gross margin in the Nordics' says what is measured and where."
+        "evidence": "Label names gross margin in the Nordics."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No separate exhibit text; terms are plain."
+        "evidence": "Plain wording used for the same thing throughout."
       },
       "label-horizontal": {
         "answer": "yes",
@@ -361,23 +361,23 @@
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The label is short and fits on one line."
+        "evidence": "No long category name."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars are shown, so the rule does not apply."
+        "evidence": "No horizontal bars, so n/a."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the label is set in a sans serif regardless."
+        "evidence": "Not UK government; the label is sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviation in the label; 'pts', 'vs' and 'FY25' are standard and the label itself is spelled out."
+        "evidence": "'pts' and 'FY25' are standard; none invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on a very pale background; the slate delta line is about 7:1, above 4.5:1."
+        "evidence": "Dark navy and slate text on near-white; contrast clearly passes 4.5:1."
       }
     }
   }

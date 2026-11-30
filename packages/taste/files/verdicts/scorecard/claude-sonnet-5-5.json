@@ -1,6 +1,6 @@
 {
   "block": "scorecard",
-  "definition": "sha256:0759cb2a6a00801ac02dac65fd3e80a549626e8d299a0572c968ee05bc54ecc9",
+  "definition": "sha256:418df545f310c64e08dceef07458748fc7c371aba85db37a4a0d274e8724b1ff",
   "checklist": "sha256:e3cf789a909b7e690fca785dd0323b049e550b1a84aa4d3fc480595b6eedc7e3",
   "judge": {
     "vendor": "anthropic",
@@ -11,541 +11,541 @@
     "clinical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "All 7 white-slide rows have blue balls under Value and Ease; the one gap, Store format trial / Strategic fit, reads 'Not assessed'."
+        "evidence": "All 21 cells carry a mark except Store format trial's Strategic fit, which says 'Not assessed'."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Every ball is the same blue; ratings differ by filled share (full, three-quarter, half, quarter), which reads without hue."
+        "evidence": "Ratings are read from fill level (full, three-quarter, half, quarter, empty), all in one blue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "Value, Ease of delivery and Strategic fit all use the same blue quarter-fill balls, with more fill meaning higher as in the key."
+        "evidence": "The same five-step circle fill family is used in all three rating columns."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Value falls from full (top three rows) to three-quarter (two rows) to half (bottom two), so rows run from strongest to weakest."
+        "evidence": "Rows run from Dynamic pricing (very high) down to Store format trial (moderate/low), ordered by rating."
       },
       "scorecard-shading-not-the-message": {
         "answer": "yes",
-        "evidence": "No row band or cell is shaded; rows are split only by thin grey rules on white."
+        "evidence": "No row bands or shaded cells; only thin divider lines."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "One key above the header spells out five balls: Very high, High, Moderate, Low, Very low."
+        "evidence": "A key above the table maps each circle to Very high, High, Moderate, Low, Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Equal-size balls stack on centres near x=820, 1020 and 1220; 'Not assessed' is centred on the same third-column line."
+        "evidence": "Circles in each column are the same size and centred on one vertical line."
       },
       "scorecard-grouped-items": {
         "answer": "yes",
-        "evidence": "Only seven initiatives are listed, under the ten-item point where grouping is needed."
+        "evidence": "Only seven initiatives, below the ten-item threshold, so no groups are needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each initiative name sits on its own ruled row, and each column header is centred over its ball column."
+        "evidence": "Row labels like 'Warehouse automation' and column heads Value, Ease of delivery, Strategic fit are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headers 'Value', 'Ease of delivery', 'Strategic fit' and the key words are plain, with no competing term elsewhere on the slide."
+        "evidence": "Plain terms are used; the key words match the ratings."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Key words, headers and initiative names are all set level; nothing is rotated."
+        "evidence": "All labels and headers are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest name, 'Supplier consolidation', is written in full with ample room in the wide first column."
+        "evidence": "No label is overly long; 'Supplier consolidation' fits on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide is a ball table with no horizontal bars, so the rule cannot apply."
+        "evidence": "No bars; row labels are left-aligned together."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Initiative names and headers are set in a sans serif face with unserifed letterforms."
+        "evidence": "Labels are set in a sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Every label is spelled in whole words, including 'Ease of delivery'; no abbreviation appears."
+        "evidence": "No abbreviations are used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names and slate blue-grey headers and key text stand clearly on white, above 4.5:1 by eye."
+        "evidence": "Slate-grey headers and near-black labels on white meet 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No numeric cells exist; the rating cells hold balls or the words 'Not assessed'."
+        "evidence": "No numeric cells; ratings are symbols centred in their columns."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "All seven initiative names share the left edge at x=120 under the left-aligned 'Initiative' header."
+        "evidence": "Initiative names are left-aligned."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "The table shows no numbers, so there is no precision to differ."
+        "evidence": "No numbers appear in the cells."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimals appear anywhere in the table."
+        "evidence": "No decimals appear."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Seven data rows follow at an even pitch with no empty row or blank column between them."
+        "evidence": "Rows are separated by thin rules; no empty spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark cell text and the grey 'Not assessed' are both plainly legible on the white ground."
+        "evidence": "Blue circles and the grey 'Not assessed' text on white have enough contrast."
       }
     },
     "consulting": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Twenty bright-blue balls plus 'Not assessed' in the last Strategic fit cell fill all 21 rating positions."
+        "evidence": "Every cell has a circle except Store format trial's Strategic fit, marked 'Not assessed'."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The single bright blue never changes; each level is told by how many quarters of the circle are filled."
+        "evidence": "Fill level of the circle carries the rating, in one bright blue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "All three columns use identical bright-blue quarter-step balls in the same fill direction as the key."
+        "evidence": "One five-level circle family is used in every column."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Dynamic pricing leads with two full balls and Store format trial ends with half and quarter; Value never rises going down."
+        "evidence": "Initiatives descend from the strongest ratings (Dynamic pricing) to the weakest (Store format trial)."
       },
       "scorecard-shading-not-the-message": {
         "answer": "yes",
-        "evidence": "The background stays plain white behind every row, with only hairline separators."
+        "evidence": "No shaded bands or cells, only hairline dividers."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "A single line of five bright-blue balls with words from 'Very high' to 'Very low' sits above the table."
+        "evidence": "The key above the table spells out the five fill levels."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Each column's bright-blue balls are the same diameter and line up vertically at about x=820, 1020 and 1220."
+        "evidence": "Marks in each column are the same size on one centre line."
       },
       "scorecard-grouped-items": {
         "answer": "yes",
-        "evidence": "Seven rows are shown, so splitting into named groups is not called for."
+        "evidence": "Seven rows, below ten, so grouping is not needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names align with their row of balls and the three headers sit directly over their columns."
+        "evidence": "Row names and column heads are unambiguous."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headers and key use everyday words and each concept is named only one way."
+        "evidence": "Plain wording is used in labels and key."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, from the key to 'Store format trial', runs horizontally."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "'Warehouse automation' and 'Supplier consolidation' fit on one line unshortened."
+        "evidence": "No long labels that need shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bars are drawn beside the names, only circular rating marks, so this does not apply."
+        "evidence": "No bars; labels share a left edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The row names are in a clean sans serif with near-black strokes and no serifs."
+        "evidence": "Sans serif throughout."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Nothing is abbreviated in the headers, key or initiative names."
+        "evidence": "No abbreviations at all."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Neutral mid-grey header and key text and near-black names read clearly against white."
+        "evidence": "Mid-grey headers and black labels on white exceed 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "The cells contain circles and one text note, never a number."
+        "evidence": "No numeric cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "The Initiative column text starts flush left on one edge from 'Dynamic pricing' to 'Store format trial'."
+        "evidence": "Text cells in the Initiative column are left-aligned."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No comparable figures are printed in any column."
+        "evidence": "No numbers shown."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "There is no decimal value on this slide."
+        "evidence": "No decimals shown."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are separated by single grey rules and padding, with no blank spacer row or column."
+        "evidence": "Hairline rules separate rows; no empty spacer rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Row names are near-black on white and the grey 'Not assessed' is still clearly readable."
+        "evidence": "Blue marks and grey 'Not assessed' on white read clearly."
       }
     },
     "editorial": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Rust balls fill every rating cell except Store format trial's Strategic fit, which says 'Not assessed'."
+        "evidence": "All cells have a rust-coloured mark except one that says 'Not assessed'."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "All marks are one rust colour and carry their level in the filled portion of the circle."
+        "evidence": "Ratings are shown by how much of the circle is filled, in a single rust hue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The same rust quarter-fill balls appear in all three columns and in the key."
+        "evidence": "The same five circle fills are used in all three columns."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "The Value column steps down full, full, full, three-quarter, three-quarter, half, half from top to bottom."
+        "evidence": "Rows are sorted from highest to lowest overall rating."
       },
       "scorecard-shading-not-the-message": {
         "answer": "yes",
-        "evidence": "The cream ground is uniform; no row or cell is tinted differently."
+        "evidence": "No shading; the cream background is uniform with thin rules."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The rust key at the top names all five fill levels once, 'Very high' through 'Very low'."
+        "evidence": "A legend above the table names Very high to Very low with their circles."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Rust balls of one size share a vertical centre in each column, and 'Not assessed' centres under Strategic fit."
+        "evidence": "Circles share one size and a vertical centre per column."
       },
       "scorecard-grouped-items": {
         "answer": "yes",
-        "evidence": "The table lists seven initiatives, fewer than the roughly ten that would need group bands."
+        "evidence": "Seven items, so no grouping is required."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Thin rules tie each name to its balls, and headers are placed over the matching columns."
+        "evidence": "Each row and column label names its target clearly."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Initiative', 'Value', 'Ease of delivery' and 'Strategic fit' are plain terms with no inconsistent synonym visible."
+        "evidence": "Labels use plain words consistent with the key."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The letter-spaced headers and all row names are set horizontally."
+        "evidence": "All text runs horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No name is long enough to crowd the first column; 'Supplier consolidation' appears whole."
+        "evidence": "No label is long enough to need shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The exhibit has no bars, so there are no bar labels to right-align."
+        "evidence": "No bars; labels left-aligned."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Both headers and initiative names use a sans serif despite the warm editorial palette."
+        "evidence": "Labels are sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "All wording is written out; no shortened forms were invented."
+        "evidence": "No abbreviations used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Warm brown-grey headers and key text on cream remain distinct, and the black names are very strong."
+        "evidence": "Brown-grey headers and dark labels on cream clear 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No column holds numbers, only balls and one 'Not assessed' entry."
+        "evidence": "No numeric cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Initiative names are all flush left at the same x position as the 'Initiative' header."
+        "evidence": "Initiative names are left-aligned."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Nothing numeric is displayed that could vary in precision."
+        "evidence": "No numbers shown."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No value below one is written as a decimal."
+        "evidence": "No decimals shown."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The seven rows are evenly ruled with no empty rows or filler columns."
+        "evidence": "Only hairline rules between rows; no empty spacer rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black row text and brown-grey 'Not assessed' are legible on the cream background."
+        "evidence": "Rust marks and grey 'Not assessed' on cream are legible."
       }
     },
     "midnight": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "On the navy slide every rating cell has a light-blue ball, apart from one explicit 'Not assessed'."
+        "evidence": "Every cell has a light-blue circle except one marked 'Not assessed'."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Fill share of the outlined circle, not hue, separates the levels; all balls are the same light blue."
+        "evidence": "Ratings come from circle fill level, in one blue hue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "Each column uses the same light-blue quarter-step ball, with fuller meaning higher."
+        "evidence": "One five-level circle family across all columns."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "The three full-Value initiatives come first and the two half-Value ones last, a descending rating order."
+        "evidence": "Rows run from strongest to weakest ratings."
       },
       "scorecard-shading-not-the-message": {
         "answer": "yes",
-        "evidence": "The dark navy ground is even across all rows; faint rules only separate them."
+        "evidence": "No shaded rows or cells; dark background with thin dividers."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "A light-blue five-step key with words sits once above the white header rule."
+        "evidence": "A key above the table maps circles to Very high through Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Light-blue balls match in diameter and align on one centre line per column near x=820, 1020 and 1220."
+        "evidence": "Marks are equal in size and centred per column."
       },
       "scorecard-grouped-items": {
         "answer": "yes",
-        "evidence": "With seven rows the list is short enough to stand without groups."
+        "evidence": "Seven rows, under ten, so no groups needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each white name reads straight across to its balls, and grey headers cap their own columns."
+        "evidence": "Row and column names are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key and header wording is everyday language and consistent across the slide."
+        "evidence": "Plain wording that matches the key."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No label on the dark slide is angled or vertical."
+        "evidence": "All labels are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "'Shared service centre' and the other names are shown in full on single lines."
+        "evidence": "No label is overlong."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars on this slide, only circle marks."
+        "evidence": "No bars; labels left-aligned."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The white row labels and grey headers are sans serif."
+        "evidence": "Sans serif text."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviation appears in any of the labels."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue headers and key text and near-white names contrast well with the very dark navy."
+        "evidence": "Light grey headers and white labels on dark navy clear 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Rating cells are graphic marks; no numbers need a shared right edge."
+        "evidence": "No numeric cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "The white initiative names form a straight left edge at x=120."
+        "evidence": "Initiative names left-aligned."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No numeric data appears in the dark table."
+        "evidence": "No numbers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimals are present on the slide."
+        "evidence": "No decimals."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows follow evenly between faint rules, with no blank row or column inserted."
+        "evidence": "Thin rules separate rows; no empty spacer rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-white names and the grey 'Not assessed' are readable against navy."
+        "evidence": "Light blue marks and grey 'Not assessed' on dark navy read clearly."
       }
     },
     "neutral": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Royal-blue balls cover all rating cells but one, and that one states 'Not assessed'."
+        "evidence": "Every cell has a blue circle, except Store format trial's Strategic fit, which reads 'Not assessed'."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The rating is carried by the filled wedge of each circle, readable in greyscale."
+        "evidence": "Fill level of each circle carries the rating, in a single blue."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "One royal-blue ball family with one fill direction serves Value, Ease of delivery and Strategic fit."
+        "evidence": "The same five-step circle scale appears in all three columns."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Rows descend from Dynamic pricing's mostly full balls to Store format trial's half and quarter."
+        "evidence": "Rows descend from Dynamic pricing to Store format trial by rating."
       },
       "scorecard-shading-not-the-message": {
         "answer": "yes",
-        "evidence": "No cell carries a tint; the white table relies on light grey dividers."
+        "evidence": "No shading; only hairline row dividers."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "The top-left key defines the full, three-quarter, half, quarter and empty balls in words."
+        "evidence": "The legend above the table spells out each of the five levels."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Balls in each column are uniform in size and vertically centred on one another, with the text note on the same axis."
+        "evidence": "Circles are one size and centred in each column."
       },
       "scorecard-grouped-items": {
         "answer": "yes",
-        "evidence": "Seven items are below the threshold for named groups."
+        "evidence": "Only seven items, so grouping is not needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names and column headers each point unambiguously to one row or column of balls."
+        "evidence": "Row names and column headers clearly name what they label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The slide's terms are simple words such as 'Value' and 'Moderate', each used for one thing."
+        "evidence": "Plain words used throughout."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Headers, key and names all sit on level baselines."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Names are two words at most or a short phrase, none truncated or squeezed."
+        "evidence": "No label needs shortening."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bar chart is present beside the labels."
+        "evidence": "No bars; labels left-aligned."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Text such as 'Warehouse automation' is set in a plain sans serif."
+        "evidence": "Sans serif throughout."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels contain no initials or clipped words."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Mid-grey headers and key words and near-black names are clearly legible on white."
+        "evidence": "Grey headers and black labels on white exceed 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "The table has no numeric column to align."
+        "evidence": "No numeric cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "The first column's names are all left-aligned beneath 'Initiative'."
+        "evidence": "Initiative names left-aligned."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "No figures are shown, so precision cannot vary."
+        "evidence": "No numbers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "The cells hold no decimal numbers."
+        "evidence": "No decimals."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Spacing comes from row padding and grey rules, not empty rows or columns."
+        "evidence": "Rows divided by hairlines; no empty spacers."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names and the grey 'Not assessed' stand out adequately on white."
+        "evidence": "Blue marks and grey 'Not assessed' on white are legible."
       }
     },
     "technical": {
       "scorecard-complete-ratings": {
         "answer": "yes",
-        "evidence": "Deep-blue balls fill the grid and the single missing rating is written as 'Not assessed' in the bottom right."
+        "evidence": "All cells carry a navy circle except one labelled 'Not assessed'."
       },
       "scorecard-rating-not-colour-alone": {
         "answer": "yes",
-        "evidence": "All marks are the same deep blue; the level is the fraction of each circle filled."
+        "evidence": "Circle fill level conveys the rating; hue is constant."
       },
       "scorecard-one-scale": {
         "answer": "yes",
-        "evidence": "The three columns repeat the key's deep-blue balls with identical meaning and fill direction."
+        "evidence": "One five-level circle family in every column."
       },
       "scorecard-item-order": {
         "answer": "yes",
-        "evidence": "Value goes from three full balls through two three-quarter to two half, ordering rows by rating."
+        "evidence": "Rows are ordered from highest to lowest ratings."
       },
       "scorecard-shading-not-the-message": {
         "answer": "yes",
-        "evidence": "The pale blue-white background is the same everywhere, with no highlighted row or cell."
+        "evidence": "No shaded bands or cells."
       },
       "scorecard-rating-key": {
         "answer": "yes",
-        "evidence": "A single key line above the headers labels five balls from 'Very high' to 'Very low'."
+        "evidence": "A legend above the table maps circles to Very high through Very low."
       },
       "scorecard-marks-on-one-centre": {
         "answer": "yes",
-        "evidence": "Same-size deep-blue balls line up down each column, and 'Not assessed' is centred beneath the third."
+        "evidence": "Marks are the same size and centred in each column."
       },
       "scorecard-grouped-items": {
         "answer": "yes",
-        "evidence": "Only seven initiatives appear, so no grouping band is required."
+        "evidence": "Seven rows, fewer than ten, so no groups needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every name has its own ruled row and every header stands over its ball column."
+        "evidence": "Row and column labels are clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording like 'Ease of delivery' and 'Strategic fit' is plain and not duplicated by another term."
+        "evidence": "Plain terms that match the key."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal, including the three rating headers."
+        "evidence": "All text horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "'Supplier consolidation' and 'Warehouse automation' are complete and unwrapped."
+        "evidence": "No label too long."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The block contains no bars, so a shared label right edge is not relevant."
+        "evidence": "No bars; labels left-aligned."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The names use a sans serif grotesque face."
+        "evidence": "Sans serif typeface."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No acronym or abbreviation is used on the slide."
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate headers and key text and navy-black names read clearly on the pale ground."
+        "evidence": "Slate headers and dark labels on near-white clear 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "No numbers appear in any cell of this table."
+        "evidence": "No numeric cells."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Initiative names all begin at the same left edge as their header."
+        "evidence": "Initiative names left-aligned."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "There are no numeric values whose decimal places could differ."
+        "evidence": "No numbers."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal smaller than one is shown."
+        "evidence": "No decimals."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Seven contiguous ruled rows contain no spacer rows, and no empty columns are inserted."
+        "evidence": "Hairline rules only; no spacer rows."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Navy-black row text and slate 'Not assessed' are easily read on the near-white blue background."
+        "evidence": "Navy marks and grey 'Not assessed' on near-white are legible."
       }
     }
   }

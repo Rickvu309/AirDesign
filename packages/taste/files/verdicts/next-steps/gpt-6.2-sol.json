@@ -1,0 +1,744 @@
+{
+  "block": "next-steps",
+  "definition": "sha256:e5531d649964e21c54b56fb5658e2f86c8b0724cac7a13a48da26572d66bd9c7",
+  "checklist": "sha256:960b770149e9523dfd05eb4234ef85087f3d32664afccefb6d4590d8143da266",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "The five starts are Sign, Size, Price, Bring and Appoint, all imperative verbs."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "The dark circles number five top-level steps."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Every row has a date and lists Jonas, Ana, Lea, Ana or Owner to be agreed."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Signing staffing agencies and sizing demand are concrete launch preparation actions."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Step 2 has one indented bullet about Nordic pilot data, with no deeper indentation."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "The right-hand labels give individuals and an open assignment, with no separate organizations owning groups of steps."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Jonas and 15 Jan 2027 align with the staffing-agency action on the first row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heading and actions use the same Benelux launch wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names, dates and action text all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide has action rows rather than chart categories, and even Owner to be agreed fits."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide uses numbered rows without bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The action and owner labels are sans-serif, and no government chart appears."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month shortenings appear in the date column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark row text and slate dates stand out on the white background."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each numbered item uses an imperative followed by its object."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbers 1 through 5 follow the due dates from January to March."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The dated actions are numbered, and the lone supporting point uses a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading Five steps set up the Benelux launch by March introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each action has a single imperative clause, as does the bullet under step 2."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The only bullet ends at basket data without trailing punctuation or a conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The circle shape repeats for all five numbers and the indented dot denotes supporting detail."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The white numbers stand out in the dark circles, and the action and support text are dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "One prominent line names the five-step launch plan above the list."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading summarizes the dated list, which is an action plan with no plotted findings."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible title contains nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The action-plan title opens with Five steps and has no statistical chart to summarize."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is one heading over the tasks and no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide contains a launch checklist and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title introduces an action plan with no financial measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark headline is clearly visible against white."
+      }
+    },
+    "consulting": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price, Bring and Appoint open the rows in the same command form."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "The serif heading promises five steps, and the circular markers run from 1 to 5."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Dates appear at the right on all five rows, including 12 Mar 2027 beside Owner to be agreed."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Pricing the first ten leases and bringing the launch plan to the board are specific actions."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only the demand-sizing row has a child bullet, Use the Nordic pilot's basket data."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "Jonas, Ana and Lea appear as individual owners, and no organization-specific step sets are shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lea and 12 Feb 2027 are horizontally aligned with Price the first ten store leases."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's Benelux launch matches the Benelux and launch plan wording in the actions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The serif heading, step text, owners and dates are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The visible text is a task list with no long chart category, and the action text fits."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Rows are marked by navy circles, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The row labels use sans-serif type and there is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The body names Benelux and Nordic in full and only shortens familiar month names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The row labels are navy and the date column is dark gray on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Sign the two agencies and Appoint the country manager bookend five imperative phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The navy circles show the five dated actions' sequence from January to March."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Numbering follows the dated order, and the pilot-data sub-point has a dot."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A prominent serif heading introduces what the five steps are for and when they lead to launch preparation."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "The supporting bullet is one clause, and the numbered actions are also single clauses."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The supporting bullet ends with data and has no trailing mark or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "One numbered-circle design marks all main rows and the dot distinguishes the nested note."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy main text and gray supporting text are clear on white, with white digits on navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Five steps set up the Benelux launch by March heads the list."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title describes the launch work below, and the content shows no statistical finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The serif headline is nine words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Five steps appears first in the title of this action list."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The heading leads directly into step 1 without a subtitle or statistical exhibit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The rows form a checklist and there is no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Pricing leases is an action in the list and the slide presents no financial report."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif headline has strong contrast on white."
+      }
+    },
+    "editorial": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "The first row starts with Sign, the last with Appoint, and the intervening rows also start with commands."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "There are five numbered rows and one supporting bullet."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Each row has its own date and owner field, with Owner to be agreed explicitly on the last row."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "The tasks include sizing demand using pilot data and pricing the first ten leases."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "The basket-data point is the only indent beneath any numbered row."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "The slide assigns actions to named people or an owner to be agreed and shows no separate party groups."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Ana and 29 Jan 2027 line up with Size demand by city and income band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Benelux and launch remain recognizable in both the headline and the list."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All task, name and date text sits on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide has no chart categories, and the longest action stays fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only row markers are numbered circles and a bullet, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The task and owner labels are sans-serif below the serif heading."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Jan, Feb and Mar are familiar month labels, and the task names use full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels and brown-gray dates stand out against cream."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each same-level entry begins with a command such as Price or Bring."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The black numbered circles increase from 1 to 5 as the dates progress."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The dated list shows order and the unordered basket-data detail uses a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The lead-in names the Benelux launch and the March timeframe above the first action."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Use the Nordic pilot's basket data is a single-clause bullet."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "There is nothing after basket data at the end of the indented bullet."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All five main actions use the same filled circle, and a plain dot marks the nested level."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals contrast with black circles, and both black and brown-gray body copy are legible on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The only title is the large serif sentence directly above the list."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a sequence of launch actions and the heading states its purpose."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading from Five through March spans nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The action-list title starts by giving the number of steps."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No secondary headline or statistical chart appears between the title and the list."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The body consists of launch tasks, owners and dates with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide lists launch preparations and shows no financial exhibit title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black serif title stands out against the cream slide."
+      }
+    },
+    "midnight": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price, Bring and Appoint are the first words of the five actions."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Five white discs number the main actions."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "All five actions have a date, and the unassigned fifth has the explicit label Owner to be agreed."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "The list specifies near-term work such as signing two agencies, sizing demand and pricing ten leases."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only the second action has a sub-point, and it stops after that one bullet."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "The list has individual names in the owner column and gives no organizational step groupings."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Ana and 26 Feb 2027 align with Bring the launch plan to the board."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heading refers to the Benelux launch, and the list names Benelux and the launch plan in the same terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Dates and owners are horizontal beside the horizontal action labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The exhibit uses concrete action names rather than chart categories, and none is cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rows have white number discs and no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The owners and sequence labels are sans-serif on the dark slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The visible shortened words are standard month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The main labels are white, and the slate date column remains distinct on navy."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each main item is an imperative action applied to an object."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The white discs show 1 to 5 in the same order as the January-to-March dates."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Numbers convey the dated order, and the supporting note uses a plain dot."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The white heading about five launch steps by March sits above the rows."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each task is one command, and the pilot-data bullet is also one command."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The indented line ends cleanly after basket data."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical white discs carry the row numbers, and the small dot shows the one supporting detail."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White task text and slate sub-point text contrast with navy, and the numerals are dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large white heading identifies the launch plan."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading summarizes the five dated actions, and the slide contains no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single-line heading is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Five steps opens the launch checklist title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The title sits alone above the checklist, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows a plan in dated rows and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is an action about pricing leases, with no financial exhibit above or below it."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold white headline stands out against the deep navy background."
+      }
+    },
+    "neutral": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "Every action starts with a bare verb, including Size, Price and Bring."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "The sequence ends at number 5."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Five dates line up with four named assignments and a fifth marked Owner to be agreed."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "The actions specify staffing-agency signing, demand sizing and other direct preparations for launch."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "The Nordic pilot's basket data appears in one indented bullet below step 2."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "Owner labels are people or a pending assignment, with no client-side or project-side groups displayed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Owner to be agreed and 12 Mar 2027 appear level with the country-manager appointment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Benelux and launch plan in the list correspond directly to the Benelux launch in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All step and metadata text reads left to right at zero rotation."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The rows contain action phrases without a chart category axis, and the long appointment action remains intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit contains five numbered action rows and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The step names and dates are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Conventional three-letter months occur in the dates, with no shortened technical term in the rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and gray dates are legible on near-white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Sign, Size, Price, Bring and Appoint introduce matching command phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbers 1 through 5 carry the sequence from 15 Jan to 12 Mar."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The numbered main rows follow their dates, and the sub-point has a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading tells the reader the list is about setting up the Benelux launch."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item and the lone supporting bullet consist of one command."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The bullet about the pilot ends with the word data and no trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The five black discs share a shape, while the plain dot separates a supporting item."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Task text is near-black and the pilot text is dark gray on white, with white digits in black circles."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "One bold line appears above and identifies the five-step list."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The body contains actions and deadlines, and the headline gives their shared launch goal."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading uses nine words through March."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Five steps comes first in the title of the action list."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide has one heading and no subtitle or statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The numbered content is a launch checklist with no system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading names launch preparation and the slide shows no financial reporting figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black heading is distinct against white."
+      }
+    },
+    "technical": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "All five steps open with imperatives, from Sign at the top through Appoint at the bottom."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "There are five main actions, each with its own navy numbered disc."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Each action has a January, February or March date, and the only missing name is explicitly Owner to be agreed."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Every row gives specific setup work, such as signing two agencies or bringing the plan to the board."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Use the Nordic pilot's basket data is the sole child bullet and has no children."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "Jonas, Ana and Lea are individual row owners, with no separate organizations shown owning groups."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The owner and date share each action's line, as Lea and 12 Feb 2027 do on step 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The rows use the same Benelux and launch wording introduced by the heading."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All three text columns are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide has no chart categories, and the task, owner and date text fit their rows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The main row markers are circles, and there are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Action names, owners and dates are sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month shortenings such as Feb appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy actions and slate dates stand out on the pale blue-gray slide."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each same-level item uses an imperative verb with its object."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The five discs increase in step with the ascending dates from January to March."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Date-ordered steps use numbers, and the subordinate pilot-data note has a plain dot."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading explicitly introduces five steps for setting up the Benelux launch by March."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every main action is one clause, as is the only bullet."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Nothing follows basket data in the indented bullet."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same filled navy circle holds each main number, and the smaller dot denotes the subordinate level."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The white numbers contrast with navy discs, and the action and pilot text are dark against pale blue-gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold headline sits above the first step."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title summarizes the purpose and timeframe of an action list with no statistical finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible heading has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with Five steps and introduces an action checklist."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The only text above the numbered steps is the title, with no chart or statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit lists dated launch actions and has no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and list describe work to do, with no IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy title stands out on the pale blue-gray background."
+      }
+    }
+  }
+}

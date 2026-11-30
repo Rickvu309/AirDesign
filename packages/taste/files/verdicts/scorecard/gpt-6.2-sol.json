@@ -1,0 +1,552 @@
+{
+  "block": "scorecard",
+  "definition": "sha256:418df545f310c64e08dceef07458748fc7c371aba85db37a4a0d274e8724b1ff",
+  "checklist": "sha256:e3cf789a909b7e690fca785dd0323b049e550b1a84aa4d3fc480595b6eedc7e3",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "Every rating position contains a circle or, in the last Strategic fit cell, the words Not assessed."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The blue circles encode ratings through how much of the disc is filled."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "The same three-quarter-filled circle appears in all three rating columns and has one shared key."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "Value ratings descend from three full circles to two three-quarter circles and then two half circles."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "yes",
+        "evidence": "Cells use a uniform white background with thin lines between rows."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "The key above the header pairs full, three-quarter, half, quarter and empty circles with named levels."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "The equal-diameter circles align down the center of each rating column."
+      },
+      "scorecard-grouped-items": {
+        "answer": "yes",
+        "evidence": "Seven initiatives are visible, from Dynamic pricing through Store format trial."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left labels name the initiatives and the three centered headers identify what each rating column measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Ease of delivery and Strategic fit are written in full, and the fill levels have plain names in the key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The initiative names, column headings and rating key all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Supplier consolidation and Warehouse automation fit on single lines at full length."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The row names are beside circles in a matrix without horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The letters in the Initiative labels are visibly sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The categories and rating columns are spelled out without abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The key and headings are dark slate and the initiative names are darker still against white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The rating cells contain circles or words, with no printed numeric values."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All ordinary text cells in the Initiative column start at the same left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The ratings are encoded by discs and there are no numeric cells."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No cell prints any decimal number."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Each visible row and column carries data, with padding and subtle rules providing separation."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The initiative names and the dark slate Not assessed cell stand out against white."
+      }
+    },
+    "consulting": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "Every row has all three rating positions filled, including Not assessed for Store format trial's Strategic fit."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Full circles, partial circles and an empty outline differ by fill area, using the same blue."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "All three columns use the same circle marks, and the scale at the top defines each fill once."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "Value progresses downward from full to three-quarter to half circles."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "yes",
+        "evidence": "The white rows have identical backgrounds, with rules separating the initiatives."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "One horizontal key above the table names each of the five circle fills from Very high to Very low."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "The blue circles in each rating column keep the same diameter and center alignment."
+      },
+      "scorecard-grouped-items": {
+        "answer": "yes",
+        "evidence": "The table has seven initiative rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Initiative header heads the row names and the other headers sit above their respective marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The column labels use Value, Ease of delivery and Strategic fit in full, and the legend explains ratings in words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every row label, column label and legend entry reads left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The long row names are fully visible on one line inside the wide first column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The initiative labels name table rows whose ratings are circles, with no bars alongside them."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The initiative names appear in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headers, names and key use full terms throughout."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray headings and legend text are readable on white, and row labels are near-black."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There are no numbers in the cells, which show circle marks, initiative names or Not assessed."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Dynamic pricing and the six other initiative names share a left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No comparable numbers are printed in a table column."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "There are no decimal strings in the cells."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin dividers and cell padding create spacing between the seven populated rows and four populated columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and a dark gray Not assessed label sit on white."
+      }
+    },
+    "editorial": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "The lower-right cell reads Not assessed and each other rating cell shows a rust circle."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The wedge or open area of each circle indicates the rating without needing to identify its rust hue."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "The rust fill marks use one consistent direction across Value, Ease of delivery and Strategic fit."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "The Value symbols run full in the first three rows, three-quarter in the next two and half in the last two."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "yes",
+        "evidence": "Row backdrops use the same cream tone and the row boundaries are fine gray lines."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "At top left, five illustrated fill levels run from Very high to Very low."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "Each circle keeps the same size and stacks on the center of its column."
+      },
+      "scorecard-grouped-items": {
+        "answer": "yes",
+        "evidence": "The visible list comprises seven named initiatives."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Initiative labels align with their rows and the three headings sit centered over their ratings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend uses words such as High and Moderate and the headers spell out the criteria."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The key, column headers and initiative names are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Warehouse automation and Supplier consolidation are both fully displayed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The left labels identify rows of circular ratings without any horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The row labels use a sans serif face despite the warm palette."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headers and key are written out, including Ease of delivery and Very low."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black row labels and dark brown-gray headings and legend text appear on cream."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The ratings use filled wedges and there are no numeric text cells."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The Initiative entries all line up on the left."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The table does not use printed numbers for its ratings."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No table entry is written as a decimal."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Every row contains an initiative and its ratings, with fine dividers and no blank separator cells forming an extra row or column."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The initiative names use near-black and Not assessed uses dark brown-gray against the pale cream surface."
+      }
+    },
+    "midnight": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "Each rating position is occupied by a pale blue circle except the final Strategic fit entry, which reads Not assessed."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Solid, partial and empty-circle marks can be distinguished by filled area."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "The same blue three-quarter and half-circle marks recur beneath multiple headers and share the same key."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "Reading down Value, the fills step from full to three-quarter to half without increasing again."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "yes",
+        "evidence": "All rows share the navy background and thin lines mark their boundaries."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "The upper key maps each of five light-blue fills to its rating name."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "The blue rating discs are equally sized and aligned vertically beneath each heading."
+      },
+      "scorecard-grouped-items": {
+        "answer": "yes",
+        "evidence": "There are seven rows, from Dynamic pricing to Store format trial."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The row names sit with their marks and the centered criteria labels are directly above each rating column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend names levels in plain words, and the three rating criteria are spelled out."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal, including the longest column heading, Ease of delivery."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Shared service centre and Warehouse automation fit without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Blue discs are the rating marks and there are no horizontal bars beside the row names."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The white initiative labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Initiative names, criteria and key levels are all given in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white row names and pale slate legends and headings stand out on deep navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The grid has no printed numbers to align."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The seven initiative names share a left edge under Initiative."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The rating cells contain circle marks and one written status, with no numeric series."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear in the table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Regular row padding and thin rules separate the populated rows, with no blank column or row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White initiative text and pale slate Not assessed are clear against the navy cells."
+      }
+    },
+    "neutral": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "The seven rows have a symbol in every assessed cell, with Not assessed written in the remaining cell."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The marks use visibly different fractions of the same blue circular area."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "Value, Ease of delivery and Strategic fit all use the same family of blue circles and share one key."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "The Value column is sorted downward by circle fill, starting solid and ending half-filled."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "yes",
+        "evidence": "The white cell interiors are uniform across initiatives and ratings, with light divider lines."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "Five named examples in the top key explain every fill level."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "Each stack of blue rating circles follows a single centerline with consistent diameter."
+      },
+      "scorecard-grouped-items": {
+        "answer": "yes",
+        "evidence": "Seven initiatives are listed in the left column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The column words identify the three criteria and each initiative label aligns with one row of marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The criteria use plain terms such as Value and Ease of delivery, and the scale names are written out."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The key and table labels all sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The broad Initiative column holds the full names, including Supplier consolidation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The left column labels rows of circular marks, with no bar categories."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The row and column labels have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "There are no visible shortened terms in the row labels, headings or legend."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray labels and near-black initiative names sit on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The table cells contain words or circular marks instead of numeric text."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The first letters of all seven initiative names share a left boundary."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No column contains numerical text with decimal places to compare."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal values are printed in any cell."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Populated rows are separated with thin rules and each of the four columns has content."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark initiative names and dark gray status wording are set against white."
+      }
+    },
+    "technical": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "The sole unrated position is explicitly marked Not assessed and all other rating cells have dark blue circles."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The symbols represent ratings through their solid, partial or empty interiors."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "The same orientation and fill levels recur across all three rating columns, using the one key above."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "Dynamic pricing through Warehouse automation have full Value circles, the next two are three-quarter and the bottom two are half."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "yes",
+        "evidence": "The pale blue-gray backdrop is uniform and fine horizontal rules divide the rows."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "The top line lists a named symbol for Very high, High, Moderate, Low and Very low."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "The dark blue circles have matching diameters and line up beneath the same column centers."
+      },
+      "scorecard-grouped-items": {
+        "answer": "yes",
+        "evidence": "Only seven items are shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each initiative is named at the left of its ratings and the rating headers align over their own columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The criteria and the legend use full wording, including Strategic fit and Very high."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All displayed category, column and key labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest initiative names remain intact and fit on single lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rows use circular rating glyphs with no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The initiative labels are set in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No label shortens or initialises a criterion or initiative name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate headers and legend text and near-black initiative names appear on a very pale blue-gray surface."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "None of the cells prints a numeral."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The initiative names begin flush left at the same position."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Rating comparisons use circles rather than printed numeric values."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The table contains no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine rules and consistent padding separate complete data rows, and every column has a purpose."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black initiative names and dark slate Not assessed both stand out against pale blue-gray."
+      }
+    }
+  }
+}

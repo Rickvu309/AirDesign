@@ -1,6 +1,6 @@
 {
   "block": "pros-and-cons",
-  "definition": "sha256:400ab9fe0201bb397baf9a491ff19df46864df99b8cae99f0c8567d3fcb56099",
+  "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
   "checklist": "sha256:9e36f7f5c9fd9773729e45aab3d56c70bf9d8068643dbf0e352644c2a9696b4d",
   "judge": {
     "vendor": "openai",
@@ -11,613 +11,613 @@
     "clinical": {
       "pros-and-cons-one-subject": {
         "answer": "yes",
-        "evidence": "The title names moving every service to one cloud provider once, above the two lists."
+        "evidence": "The title names moving every service to one cloud provider once, and the bullets describe its effects."
       },
       "pros-and-cons-subjects-become-rows": {
         "answer": "yes",
-        "evidence": "Only the single-provider migration is weighed, in one pair of panels."
+        "evidence": "Both cards assess a single cloud consolidation decision."
       },
       "pros-and-cons-both-sides-present": {
         "answer": "yes",
-        "evidence": "Four advantages and three disadvantages are visible."
+        "evidence": "There are four advantages and three disadvantages."
       },
       "pros-and-cons-sides-named": {
         "answer": "yes",
-        "evidence": "The two header bands read Advantages and Disadvantages."
+        "evidence": "The two gray bands read Advantages and Disadvantages."
       },
       "pros-and-cons-mark-pair": {
         "answer": "yes",
-        "evidence": "The words in the header bands carry the distinction, and both sides use ordinary dots."
+        "evidence": "The headings establish the polarity of the two lists."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
-        "evidence": "Advantages and Disadvantages identify the sides even with the same pale fill."
+        "evidence": "Advantages and Disadvantages are written above the bullets."
       },
       "pros-and-cons-parallel-headings": {
         "answer": "yes",
-        "evidence": "Advantages and Disadvantages are directly opposed plural nouns."
+        "evidence": "Advantages and Disadvantages are opposing plural nouns."
       },
       "pros-and-cons-for-first": {
         "answer": "yes",
-        "evidence": "The Advantages panel is left of the Disadvantages panel."
+        "evidence": "Advantages occupies the left card."
       },
       "pros-and-cons-items-carry-the-point": {
         "answer": "yes",
-        "evidence": "The entries spell out the benefits and burdens, such as a $1.4M annual cut and nine months of migration."
+        "evidence": "The bullets spell out effects such as a $1.4M cut and two release freezes."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The text exhibit has a bold migration title above both lists."
+        "evidence": "The titled block is a two-column comparison of trade-offs."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title names the decision and the panels relay its tradeoffs as text."
+        "evidence": "The title names a decision and the two lists describe its implications."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Moving every service to one cloud provider has seven words."
+        "evidence": "The cloud-provider title has eight words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The title opens with the action, Moving every service, and states the destination in the same line."
+        "evidence": "Moving every service opens the title and identifies the action."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The title is followed by the side headings, with no subtitle."
+        "evidence": "The title goes straight into the Advantages and Disadvantages panels."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The two named panels contain bullets about migration tradeoffs."
+        "evidence": "The slide presents two lists about a move to one provider, with no architecture diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The display weighs one migration choice, and the savings bullet identifies dollars and a yearly period."
+        "evidence": "The $1.4M figure is one benefit in a decision comparison."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark lettering measures 14.4:1 on the title background and 13.0:1 on both pale heading bands."
+        "evidence": "Dark lettering stands out against white and the pale gray heading bands."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Both lists use noun phrases, such as a hosting-cost cut, one security model and nine months of migration."
+        "evidence": "All seven bullets are noun phrases, including A $1.4M cut and Nine months of migration."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The text describes separate tradeoffs with no rank or list-wide sequence."
+        "evidence": "The bullets enumerate effects without indicating a sequence or rank."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Dots mark all four benefits and all three drawbacks."
+        "evidence": "A round bullet precedes each benefit and drawback."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list begins below a band naming the side it covers."
+        "evidence": "Each column has a heading immediately above its items."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each bullet is a compact phrase with no second sentence."
+        "evidence": "Each bullet is a single phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The comma in the security-model item is internal, and no bullet ends in punctuation or a conjunction."
+        "evidence": "The entries end with their final words, such as cost, down and first."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Small filled circular markers are consistent across both lists."
+        "evidence": "All seven entries use the same small round dot."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The charcoal list copy on white measures 14.4:1 in both panels."
+        "evidence": "Nearly black item text is set against white inside both cards."
       }
     },
     "consulting": {
       "pros-and-cons-one-subject": {
         "answer": "yes",
-        "evidence": "The heading gives one shared subject, moving every service to one cloud provider."
+        "evidence": "The heading names the one-provider move once, and neither list repeats that heading in its items."
       },
       "pros-and-cons-subjects-become-rows": {
         "answer": "yes",
-        "evidence": "The one title introduces a single migration choice and a single pair of lists."
+        "evidence": "Hosting, auditing and migration are consequences of the single decision named above the cards."
       },
       "pros-and-cons-both-sides-present": {
         "answer": "yes",
-        "evidence": "Each side has content, with four points for and three against."
+        "evidence": "Four entries fill the left list and three fill the right list."
       },
       "pros-and-cons-sides-named": {
         "answer": "yes",
-        "evidence": "Both gray bands have explicit side labels, Advantages and Disadvantages."
+        "evidence": "Each card has a named heading, Advantages on the left and Disadvantages on the right."
       },
       "pros-and-cons-mark-pair": {
         "answer": "yes",
-        "evidence": "The two headings label the sides and the dots are identical."
+        "evidence": "Advantages and Disadvantages determine the meaning of the otherwise identical bullets."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The heading words distinguish for from against in bands of the same gray."
+        "evidence": "Both gray bands use explicit wording to distinguish the sides."
       },
       "pros-and-cons-parallel-headings": {
         "answer": "yes",
-        "evidence": "The side labels are the matched nouns Advantages and Disadvantages."
+        "evidence": "The paired plural terms are Advantages and Disadvantages."
       },
       "pros-and-cons-for-first": {
         "answer": "yes",
-        "evidence": "Advantages occupies the left-hand panel."
+        "evidence": "The leftmost column is Advantages."
       },
       "pros-and-cons-items-carry-the-point": {
         "answer": "yes",
-        "evidence": "The 18% discount and the lack of a rival bid are stated in the respective item text."
+        "evidence": "The text gives concrete consequences, including an 18% volume discount and the loss of a rival bid."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold navy title spans the subject of the two text panels."
+        "evidence": "Moving every service to one cloud provider visibly heads the comparison."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The visible title names the decision being weighed in the two lists."
+        "evidence": "The headline introduces a choice evaluated in two text lists."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The migration headline contains seven words."
+        "evidence": "The title fits on one line in eight words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The title puts the service move and its single-provider destination immediately above the details."
+        "evidence": "The first words identify the move and its coverage of every service."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The only lines below the topic heading are the two panel titles and their items."
+        "evidence": "The content below the title starts with side headings and has no statistical subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The slide lists advantages and disadvantages of migration without a system diagram."
+        "evidence": "Two lists of trade-offs occupy the slide, with no system diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The exhibit lists migration tradeoffs, with an annual dollar saving given as one advantage."
+        "evidence": "Hosting savings and the discount appear alongside staffing and migration points in a decision exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy text measures 17.4:1 against white for the title and 15.2:1 against the gray heading bands."
+        "evidence": "The heavy dark title and labels sit on white or light gray."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The items use noun phrases including an 18% volume discount, no rival bid and two legacy systems."
+        "evidence": "Both sides use noun phrases, such as One security model to audit and Two legacy systems to rework first."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The slide lists independent impacts and gives no rank or ordered procedure."
+        "evidence": "Nine months and year two describe individual entries, with no ordered procedure across the bullets."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The advantages and disadvantages both use small round bullets."
+        "evidence": "The seven entries each have a simple bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold band labels introduce the lists inside their respective panels."
+        "evidence": "The large section names introduce the lists below them."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each point is written as one phrase, including the combined migration and release-freeze item."
+        "evidence": "Each point is one short line of text without multiple sentences."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All points end on content words such as cost, three and first."
+        "evidence": "The internal comma in One security model to audit, not three is followed by text and all bullets end in words."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "A navy dot precedes every entry in both panels."
+        "evidence": "The mark before every item is the same dark dot."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The navy item text against white measures 17.4:1 on each side."
+        "evidence": "The dark list text reads clearly against the white card interiors."
       }
     },
     "editorial": {
       "pros-and-cons-one-subject": {
         "answer": "yes",
-        "evidence": "Moving every service to one cloud provider appears once as a title over both columns."
+        "evidence": "One shared title names the cloud consolidation, and the items state its pros and cons without restating the move."
       },
       "pros-and-cons-subjects-become-rows": {
         "answer": "yes",
-        "evidence": "The slide shows one move and the corresponding pair of panels."
+        "evidence": "A single decision sits above both lists."
       },
       "pros-and-cons-both-sides-present": {
         "answer": "yes",
-        "evidence": "There are four bullets under Advantages and three under Disadvantages."
+        "evidence": "Both headed panels contain bullets, with four on the left and three on the right."
       },
       "pros-and-cons-sides-named": {
         "answer": "yes",
-        "evidence": "The beige heading bands explicitly name both sides."
+        "evidence": "The beige bands explicitly name Advantages and Disadvantages."
       },
       "pros-and-cons-mark-pair": {
         "answer": "yes",
-        "evidence": "The side names are written in headings and the items use matching round dots."
+        "evidence": "The two written headings carry the side distinction."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The words Advantages and Disadvantages distinguish the two equally coloured header bands."
+        "evidence": "The words in the matching beige bands distinguish the two sides."
       },
       "pros-and-cons-parallel-headings": {
         "answer": "yes",
-        "evidence": "Advantages and Disadvantages use the same plural noun structure and opposite meanings."
+        "evidence": "Advantages and Disadvantages use the same grammatical form and express opposite meanings."
       },
       "pros-and-cons-for-first": {
         "answer": "yes",
-        "evidence": "The left panel contains the benefits and the right panel contains the drawbacks."
+        "evidence": "The left panel contains the benefits."
       },
       "pros-and-cons-items-carry-the-point": {
         "answer": "yes",
-        "evidence": "The bullets state concrete effects, including fewer platform skills to hire and two legacy systems to rework."
+        "evidence": "Fewer platform skills to hire and Two legacy systems to rework first state the effects directly."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "An identifiable migration heading sits above the two lists of text."
+        "evidence": "A bold subject title appears above the two panels."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names the migration decision whose advantages and disadvantages are listed."
+        "evidence": "The slide is a comparison of consequences of a named cloud decision."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The title about moving every service uses seven words."
+        "evidence": "The visible headline is eight words long."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The main line gets straight to the move and specifies one cloud provider."
+        "evidence": "The first phrase, Moving every service, names the action immediately."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subject title sits immediately above the two side headings without a subtitle."
+        "evidence": "The heading introduces trade-offs with no statistical-chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The body is a pair of lists about cloud migration with no architecture diagram."
+        "evidence": "The two panels hold prose lists about one decision."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The two panels cover operational and financial tradeoffs for a migration, including a labelled annual saving."
+        "evidence": "The title identifies a cloud hosting decision whose bullets mix money, effort and staffing."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark title on cream measures 15.4:1 and the dark headings on beige measure 13.4:1."
+        "evidence": "The headings are nearly black against the cream canvas and pale beige bands."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The items are all noun phrases, such as a cut, a discount, no rival bid and two legacy systems."
+        "evidence": "The bullets use noun phrases throughout, including An 18% volume discount and No rival bid."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The items are separate impacts without a rank, and first refers only to the legacy rework within one item."
+        "evidence": "Cost, security, staffing and migration are listed as separate considerations with no indicated sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The four advantages and three disadvantages all use round bullets."
+        "evidence": "Each of the seven lines starts with a round bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each beige band names the type of point its panel lists."
+        "evidence": "The headings in the tinted bands sit right above their respective bullets."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "The items are single compact phrases, with no second sentence in any bullet."
+        "evidence": "Every item is a single short phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No punctuation or conjunction appears at the end of any bullet."
+        "evidence": "Each bullet ends on its last content word, such as hire or first."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Filled dark dots of the same shape mark the entries in both panels."
+        "evidence": "The visible dot shape stays the same on both sides."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark text on cream in both panel bodies measures 15.4:1."
+        "evidence": "The list lettering is nearly black on the light cream panel interiors."
       }
     },
     "midnight": {
       "pros-and-cons-one-subject": {
         "answer": "yes",
-        "evidence": "One bold heading names the move to a single cloud provider for both lists."
+        "evidence": "Moving every service to one cloud provider appears once above both lists, whose entries describe the outcomes."
       },
       "pros-and-cons-subjects-become-rows": {
         "answer": "yes",
-        "evidence": "The two panels cover just the single-provider decision."
+        "evidence": "The migration, savings and staffing points all relate to the titled move."
       },
       "pros-and-cons-both-sides-present": {
         "answer": "yes",
-        "evidence": "Both dark panels are populated with four left-hand and three right-hand bullets."
+        "evidence": "The two dark cards hold four favorable points and three unfavorable points."
       },
       "pros-and-cons-sides-named": {
         "answer": "yes",
-        "evidence": "The light headings read Advantages on the left and Disadvantages on the right."
+        "evidence": "The labels Advantages and Disadvantages are visible in the header bands."
       },
       "pros-and-cons-mark-pair": {
         "answer": "yes",
-        "evidence": "Words carry the polarity, with simple round bullets in both panels."
+        "evidence": "The lists use literal headings to carry polarity."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The matching dark bands use opposite heading words to distinguish the lists."
+        "evidence": "The panels share a palette and the written labels distinguish them."
       },
       "pros-and-cons-parallel-headings": {
         "answer": "yes",
-        "evidence": "Advantages and Disadvantages are the plural names of opposite sides of the same decision."
+        "evidence": "Advantages and Disadvantages are parallel plural labels with opposite meanings."
       },
       "pros-and-cons-for-first": {
         "answer": "yes",
-        "evidence": "The Advantages panel is the first panel from the left."
+        "evidence": "Advantages is left of Disadvantages."
       },
       "pros-and-cons-items-carry-the-point": {
         "answer": "yes",
-        "evidence": "For example, the copy itself describes one security model to audit and two release freezes during migration."
+        "evidence": "The text specifies the savings, audit simplification and migration burdens in plain words."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold light migration title is visible over both panels of text."
+        "evidence": "A bright heading names the subject of the two lists."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The exhibit weighs a named cloud migration using text lists."
+        "evidence": "The content consists of pros and cons for a named move."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The main heading has seven words."
+        "evidence": "The title occupies one line and has eight words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The heading gives the single-provider move before any of its individual consequences."
+        "evidence": "The heading starts with Moving every service and then gives the destination."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The dark panel headings follow the title directly, without a subtitle."
+        "evidence": "Below the heading are two lists, introduced directly by their side labels."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Two bullet panels weigh a decision and show no system architecture."
+        "evidence": "The slide depicts textual trade-offs for a cloud move."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Costs are one element of a migration decision that also covers security, hiring and release freezes."
+        "evidence": "The top line frames the operational move, with cost figures appearing as two of the bullets."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Light text measures 16.7:1 for the title and 14.3:1 in both dark blue heading bands."
+        "evidence": "The white title and section labels stand out on deep navy."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every bullet is a noun phrase, from a cut in hosting cost to two legacy systems to rework."
+        "evidence": "All bullets are noun phrases, from A $1.4M cut to Two legacy systems to rework first."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The points describe distinct consequences and do not give an ordered series of actions."
+        "evidence": "The points describe independent advantages and disadvantages with no rank markers."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Light round bullets introduce every point in both panels."
+        "evidence": "Each entry is marked by a round white bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The words Advantages and Disadvantages introduce the bullets within their respective panels."
+        "evidence": "The side labels in the dark header bands precede each group."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Both lists use short phrases, and every item is within one sentence."
+        "evidence": "Each dot introduces a single phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each item ends plainly, including the last disadvantage ending in first."
+        "evidence": "The bullets end in words such as three, two and down."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Every item uses the same light filled dot."
+        "evidence": "All marks are identical white dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-white text on the dark navy panel bodies measures 16.7:1 on both sides."
+        "evidence": "White item text sits on the deep navy card interiors."
       }
     },
     "neutral": {
       "pros-and-cons-one-subject": {
         "answer": "yes",
-        "evidence": "The single-provider move is named once in the heading shared by both sides."
+        "evidence": "The title names the one-provider move once, above bullets that only describe its effects."
       },
       "pros-and-cons-subjects-become-rows": {
         "answer": "yes",
-        "evidence": "The two rounded panels weigh the one action named in the title."
+        "evidence": "Each panel addresses the same decision to move every service."
       },
       "pros-and-cons-both-sides-present": {
         "answer": "yes",
-        "evidence": "The left panel has four entries and the right panel has three."
+        "evidence": "Four benefit bullets and three drawback bullets appear in the two rounded cards."
       },
       "pros-and-cons-sides-named": {
         "answer": "yes",
-        "evidence": "Bold Advantages and Disadvantages labels sit above their respective items."
+        "evidence": "The two card heads say Advantages and Disadvantages."
       },
       "pros-and-cons-mark-pair": {
         "answer": "yes",
-        "evidence": "Explicit headings identify the sides, and each entry uses an ordinary bullet."
+        "evidence": "The names at the tops of the cards establish the sides."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The opposing heading words distinguish the sides with identical light-gray fills."
+        "evidence": "The sides are distinguished by the headings in matching gray bands."
       },
       "pros-and-cons-parallel-headings": {
         "answer": "yes",
-        "evidence": "Advantages and Disadvantages are a parallel pair of directly opposed nouns."
+        "evidence": "The plural nouns Advantages and Disadvantages constitute a matched pair."
       },
       "pros-and-cons-for-first": {
         "answer": "yes",
-        "evidence": "The left box is headed Advantages and the right box is headed Disadvantages."
+        "evidence": "The pro list is on the left under Advantages."
       },
       "pros-and-cons-items-carry-the-point": {
         "answer": "yes",
-        "evidence": "The text gives specific impacts, such as an 18% discount from year two and nine months of migration."
+        "evidence": "The bullet wording identifies specific benefits and costs, such as fewer skills to hire and two legacy systems to rework."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold line naming the migration sits above the two text lists."
+        "evidence": "The decision is stated in bold above the panels."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title identifies the decision being weighed, and the lists show both sides in text."
+        "evidence": "The heading introduces an option whose upsides and downsides are presented as text."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The single-cloud-provider title has seven words."
+        "evidence": "The title is eight words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The main line states the proposed move directly before the consequence lists."
+        "evidence": "The title puts the action, Moving every service, first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle appears between the subject title and the paired heading bands."
+        "evidence": "The title is followed by card headings and there is no subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The exhibit contains two lists of tradeoffs and no system diagram."
+        "evidence": "The exhibit uses two bullet lists for the decision."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The slide is a migration decision exhibit and provides an annual cost saving as one bullet."
+        "evidence": "Hiring, auditing and migration share the slide with financial impacts of the cloud option."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text measures 17.6:1 for the title and 16.0:1 for the labels on pale gray."
+        "evidence": "The near-black headings are on white and pale gray surfaces."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All of the items are noun phrases, including fewer platform skills and no rival bid."
+        "evidence": "The entries are noun phrases, including Fewer platform skills to hire and No rival bid to hold prices down."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The benefits and risks are unranked and the bullets do not describe consecutive steps."
+        "evidence": "The two columns contain separate considerations without a stated rank or sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Filled circular bullets precede the text of all seven items."
+        "evidence": "All seven points use round bullet markers."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The rounded panels each begin with a heading that introduces the kind of items shown."
+        "evidence": "Advantages and Disadvantages introduce the respective lists."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each item gives a single phrase, with no multi-sentence entries."
+        "evidence": "The items each occupy a single phrase with no sentence break."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The security-model bullet has a comma inside it, and every bullet ends on an unpunctuated word."
+        "evidence": "Every entry ends with a word, including freezes, down and first in the right card."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Each panel uses the same dark round marker for all entries."
+        "evidence": "The same dark dot marks items throughout."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The near-black item text on white measures 17.6:1 in both panels."
+        "evidence": "The text is dark and both list backgrounds are white."
       }
     },
     "technical": {
       "pros-and-cons-one-subject": {
         "answer": "yes",
-        "evidence": "The shared heading names moving every service to one cloud provider."
+        "evidence": "The one-provider decision is named above the shared pair of lists, whose items describe consequences."
       },
       "pros-and-cons-subjects-become-rows": {
         "answer": "yes",
-        "evidence": "One shared title and one pair of lists weigh a single cloud-provider decision."
+        "evidence": "There is one subject, the migration of all services to one cloud provider."
       },
       "pros-and-cons-both-sides-present": {
         "answer": "yes",
-        "evidence": "Four advantages and three disadvantages fill the two sides."
+        "evidence": "The advantages panel is populated with four items and the disadvantages panel with three."
       },
       "pros-and-cons-sides-named": {
         "answer": "yes",
-        "evidence": "Both light-blue header bands have explicit text labels."
+        "evidence": "Both panels have explicit labels, Advantages and Disadvantages."
       },
       "pros-and-cons-mark-pair": {
         "answer": "yes",
-        "evidence": "Advantages and Disadvantages supply the distinction, with the same dot shape in both lists."
+        "evidence": "The polarity is stated in the headings over the lists."
       },
       "pros-and-cons-not-colour-alone": {
         "answer": "yes",
-        "evidence": "The labels Advantages and Disadvantages directly state which panel is for or against."
+        "evidence": "Both sides have the same color scheme and carry different written labels."
       },
       "pros-and-cons-parallel-headings": {
         "answer": "yes",
-        "evidence": "The two headings are opposite plural noun forms, Advantages and Disadvantages."
+        "evidence": "Advantages and Disadvantages form an opposite pair of plural nouns."
       },
       "pros-and-cons-for-first": {
         "answer": "yes",
-        "evidence": "The benefits are in the left panel, ahead of the drawbacks."
+        "evidence": "The first card in left-to-right order is Advantages."
       },
       "pros-and-cons-items-carry-the-point": {
         "answer": "yes",
-        "evidence": "The entries themselves name the savings, audit and hiring effects as well as the migration and vendor risks."
+        "evidence": "Each bullet names an outcome in text, including the audit change and the release freezes."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The text panels sit below a bold, identifiable subject title."
+        "evidence": "A bold title identifies the subject before the two lists."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The exhibit is a pair of tradeoff lists introduced by the name of the cloud migration decision."
+        "evidence": "The visual compares trade-offs of a proposed action through prose."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline through cloud provider is seven words long."
+        "evidence": "Moving every service to one cloud provider contains eight words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The action and destination of the proposed move are given in the title before the lists."
+        "evidence": "The headline starts with the action and says every service is involved."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Below the subject title are the panel labels and bullets, with no subtitle line."
+        "evidence": "The next lines after the decision title are the two side headings."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The body shows lists of impacts without architectural components or relationships."
+        "evidence": "The cloud movement is explained with lists of consequences."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The subject is a cloud migration with several tradeoffs, one of which is a dollar-denominated annual saving."
+        "evidence": "The title frames a cloud decision and the lists include operational as well as financial points."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy measures 15.9:1 on the title background and 14.8:1 on both light-blue header bands."
+        "evidence": "The near-black title and headings stand out against pale blue-gray."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All entries use noun phrases, including a $1.4M cut, nine months of migration and two legacy systems."
+        "evidence": "All items are noun phrases, such as An 18% volume discount from year two and Nine months of migration and two release freezes."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The separate tradeoffs carry no visible rank or sequence."
+        "evidence": "The numerals in the bullets describe costs and durations, with no indicated cross-item order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All points in both columns use small circular bullets."
+        "evidence": "Every list item begins with a dot."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each bold panel label introduces the respective group of bullets."
+        "evidence": "The blue-gray bands hold the headings for the items immediately below."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every point fits in one phrase, with no bullet extending into another sentence."
+        "evidence": "Each listed consideration is one phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The points end in plain words including cost, hire and first, without trailing punctuation."
+        "evidence": "Bullets end on content words such as cost, hire and first."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "All bullets are the same small dark filled dots."
+        "evidence": "Each item uses the same small dot marker."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Both sets of dark item text measure 15.9:1 against the pale-blue panel bodies."
+        "evidence": "Dark body lettering is clearly visible on the very pale blue-gray list backgrounds."
       }
     }
   }
