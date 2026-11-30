@@ -1,0 +1,576 @@
+{
+  "block": "now-next-later",
+  "definition": "sha256:d6422386a63541e4339099cb12f80c0fdedeacfe67df551b6aedb1ee5677f0a6",
+  "checklist": "sha256:cbb24dfc983f46912857e50ebdf526a70d9fbb773cff0f661ad64bb1b2a485ba",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "Three column headings read Now, Next, Later from left to right, with no dates in the headings."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Items are results such as '40 Benelux stores opened' and 'Every till staffed at peak', not features or tasks."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Each of the nine items has a tag under it naming its team: Stores, Commercial, People, Supply chain or Digital."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "No calendar dates or months on any item; 'in two days' is a delivery speed, not a date."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Now holds four items with concrete counts, Next three, Later two with broad aims like 'City orders delivered same day'."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Items are numbered 1 to 9 down Now, then Next, then Later, so each column runs from most to least important."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "The three cards are the same width with equal gaps, and each has an identical light grey-blue heading band."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every item is a noun phrase followed by a past-tense result, e.g. 'Nordic margin held at plan', 'Online orders doubled in Benelux'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The ranked items carry numerals 1 to 9 that continue across the three columns."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The items are ranked, so bullets are not required; they correctly use numerals instead of bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a bold column heading (Now, Next, Later) that introduces it."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is a single short phrase on one line, none longer than one sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No item ends in a semicolon, comma or conjunction; none carries any trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The list uses numerals and text tags with no icons, so there is no icon change to judge."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey item text on white is clearly readable and well above 4.5:1; the headings are near-black."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one or two words, the longest being 'Supply chain' at 12 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every tag, including 'Supply chain', sits on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags are team names rather than status tags, so the status-wording rule does not apply."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels such as 'Supply chain' and 'Commercial' are in sentence case with no capitals mid-label."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "All tags share one pale grey fill and the team is read from the bold text alone."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags in every column start at the same left edge as the item numeral and sit in a regular row under each item."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Repeated tags (Stores twice, Supply chain three times) all use the same pale grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black tag text on a pale grey chip is strongly contrasting, well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "Headings Now, Next, Later run left to right in bold dark type; no date headings."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Items such as 'Nordic margin held at plan' and 'Shelves kept full in Benelux' state results, not tasks or features."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "A tag under every item names the owning team (Stores, Commercial, People, Supply chain, Digital)."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "No dates appear on any item; 'two days' and 'same day' describe delivery speed only."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Item counts fall from four in Now to three in Next to two in Later, and wording widens to 'City orders delivered same day'."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Numerals 1 to 9 rank the items continuously, most important first within each column."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "Three equal-width cards with identical grey heading bands and the same height."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All nine items follow subject plus past-tense result, e.g. 'German shoppers reached online', 'Germany opened at Nordic margins'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked items are numbered 1 to 9 in sequence across the columns."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The list is ranked so numerals are right; there are no bullets to misuse."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each column's list is introduced by its bold heading band (Now, Next, Later)."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a single short phrase, one line each."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No item ends with a semicolon, comma, or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "There are no icons in the list, only numerals and text tags."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey item text on white reads clearly and is comfortably above 4.5:1; headings are near-black."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag labels are one or two words, 12 characters at most."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag renders on one line, including 'Supply chain'."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "These are team tags, not status tags, so the status-wording rule does not apply."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels like 'Supply chain' are sentence case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "All tags have the same light grey fill, so the team is carried by the label text alone."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags share the numeral's left edge in every column and sit in an even rhythm below each item."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Stores (items 1 and 8) and Supply chain (items 4, 7, 9) use the identical light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy text on light grey chips has very high contrast."
+      }
+    },
+    "editorial": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "Beige heading bands read Now, Next, Later in order from the left; no date labels."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Items like '40 Benelux stores opened' and 'Every till staffed at peak' read as outcomes rather than tasks."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Every item has a beige tag naming its team: Stores, Commercial, People, Supply chain or Digital."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "No dates on any item; 'two days' is a service level, not a date."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Four items in Now, three in Next, two in Later, moving from store counts to broad aims like 'Germany opened at Nordic margins'."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Numbers 1 to 9 run down each column and on across Next and Later, showing rank."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "The three cards have the same width and the same beige heading band height."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are subject plus past-tense result phrases, e.g. 'Shelves kept full in Benelux', 'Online orders doubled in Benelux'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked entries are numbered 1 to 9 with period numerals."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Items are ranked, so numerals are used and bullets are not called for."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits beneath a bold column heading that introduces it."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is one short phrase; item 4 wraps to two lines but is still one phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No item has a trailing semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons are used; items lead with numerals only."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Warm brown-grey item text on cream is readable and clearly above 4.5:1; headings and tags are near-black."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one or two words, at most 12 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All tags render on one line, including 'Supply chain' under the wrapped item 4."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags name teams, not statuses, so the status-wording rule does not apply."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels are in sentence case ('Supply chain', 'Commercial')."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Every tag has the same beige fill; meaning is read only from the bold label."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags align on the left edge with the numerals and are evenly placed under each item, including under the two-line item 4."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Repeated Stores and Supply chain tags share the same beige fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale beige chips has high contrast."
+      }
+    },
+    "midnight": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "White headings Now, Next, Later on dark bands, ordered nearest first from the left."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Items such as 'Benelux orders delivered in two days' and 'Nordic margin held at plan' state outcomes."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "A rounded tag under each item names the owning team (Stores, Commercial, People, Supply chain, Digital)."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "No dates appear on any item."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Item counts go 4, 3, 2 from Now to Later and the wording broadens, e.g. 'Germany opened at Nordic margins'."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Numerals 1 to 9 rank the items in order across all three columns."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "Three cards are the same width with equal gaps, each with the same dark slate heading band."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item is subject plus past-tense result, e.g. 'German shoppers reached online', 'City orders delivered same day'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked items carry numerals 1 to 9."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The list is ranked, so numerals fit and bullets are not needed."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each column's list is introduced by its heading band."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is one short phrase, item 4 wrapping to two lines."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No item ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons are used in the list."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue item text on very dark navy is clearly legible, well above 4.5:1; headings are white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one or two words, at most 12 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every pill tag stays on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags are team names, not status tags, so the status-wording rule does not apply."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels use sentence case, e.g. 'Supply chain'."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "All pills share one dark fill; the team is read from the white label text."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills align at the numeral's left edge in each column and are evenly spaced under each item."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Stores and Supply chain pills that repeat all share the same dark slate fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on dark slate pills has very high contrast."
+      }
+    },
+    "neutral": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "Headings Now, Next, Later appear left to right in bold; no dates used."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Items such as 'Online orders doubled in Benelux' and 'Every till staffed at peak' are outcomes, not tasks."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Each item has a pill tag naming its team (Stores, Commercial, People, Supply chain, Digital)."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "No dates on any item."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Four items in Now, three in Next, two in Later, moving from '40 Benelux stores opened' to 'City orders delivered same day'."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Numerals 1 to 9 show rank continuously through the three columns."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "Cards are equal in width and each has the same pale grey heading band."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are subject plus past-tense result phrases, e.g. 'Germany opened at Nordic margins', 'Shelves kept full in Benelux'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked entries are numbered 1 to 9."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The list is ranked, so numerals are used and bullets are not required."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by a bold heading in its band."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is a single short phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions on any item."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons appear in the list."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Medium-dark grey item text on white reads clearly and is above 4.5:1; headings are near-black."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one or two words, the longest 'Supply chain'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All pills render on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags name teams, not statuses, so the status-wording rule does not apply."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels are sentence case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Every pill has the same light grey fill, so meaning comes from the label text."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills line up on the numeral's left edge and sit evenly below each item, including under the wrapped item 4."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Repeated tags (Stores, Supply chain) use the same light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale grey pills has strong contrast."
+      }
+    },
+    "technical": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "Headings read Now, Next, Later left to right on pale blue-grey bands; no date headings."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Items like 'Nordic margin held at plan' and 'Benelux orders delivered in two days' read as outcomes."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Every item has a tag naming the team: Stores, Commercial, People, Supply chain or Digital."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "No dates appear on any item."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Four items in Now, three in Next, two in Later, and the Later items are wider in scope, with 'Germany opened at Nordic margins' wrapping to two lines."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Numerals 1 to 9 run in order down and across the columns."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "Three cards share one width and the same heading band height."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items follow subject plus past-tense result, e.g. 'Every till staffed at peak', 'German shoppers reached online'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked items are numbered 1 to 9."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Items are ranked, so numerals are appropriate and no bullets are needed."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by its bold column heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is one short phrase; items 4 and 8 wrap to two lines but remain one phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No item has a trailing semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons are used in the list."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate item text on near-white is easy to read and well above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one or two words, 12 characters at most."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All tags render on one line, including the ones under wrapped items 4 and 8."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "These are team tags, not status tags, so the status-wording rule does not apply."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels such as 'Supply chain' are sentence case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "All tags share the same pale fill and are read by their bold text."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags start at the numeral's left edge in each column and sit consistently under each item, wrapped or not."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Repeated Stores and Supply chain tags have the same pale grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale grey chips has high contrast."
+      }
+    }
+  }
+}

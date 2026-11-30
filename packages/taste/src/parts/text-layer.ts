@@ -19,7 +19,11 @@ export type TextLook = {
   readonly figures?: Span["figures"]
   readonly bold?: boolean
   readonly size?: `{${string}}`
-  readonly para?: { readonly list: NonNullable<Para["list"]>; readonly spaceAfter: `{${string}}` }
+  readonly para?: {
+    readonly list: NonNullable<Para["list"]>
+    readonly startAt?: number
+    readonly spaceAfter: `{${string}}`
+  }
   readonly alignV?: Text["alignV"]
   readonly inset?: `{${string}}`
   readonly fill?: boolean
