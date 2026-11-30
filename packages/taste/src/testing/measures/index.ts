@@ -55,6 +55,7 @@ import { priorityBuckets } from "./priority-buckets.js"
 import { processFlow } from "./process-flow.js"
 import { questionsAndAnswers } from "./questions-and-answers.js"
 import { progressBars } from "./progress-bars.js"
+import { progressTracker } from "./progress-tracker.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
 import { rankedList } from "./ranked-list.js"
@@ -148,6 +149,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "process-flow": processFlow,
   "questions-and-answers": questionsAndAnswers,
   "progress-bars": progressBars,
+  "progress-tracker": progressTracker,
   "pros-and-cons": prosAndCons,
   pyramid,
   "ranked-list": rankedList,

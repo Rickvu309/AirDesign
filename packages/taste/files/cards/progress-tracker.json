@@ -1,0 +1,138 @@
+{
+  "name": "progress-tracker",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Report where a plan stands: its steps in their fixed order on one track, the finished ones marked done, the current one most prominent and the position stated in words. Use it for a status update. Phases describe each stage's activities, a checklist holds items done in any order, and progress bars show how far toward a numeric target.",
+  "references": [
+    {
+      "title": "Bain & Company, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report (2010), \"We have just completed the Diagnostic stage of the three-stage OE process\"",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 7,
+      "what was measured": "Page [792, 612] pt fitted at 1.765 px/pt (vector). Three chevrons on one row (Diagnostic, Detailed Solution Design, Implementation) x=66.5-1356.6 px, 134.7 px high; a \"We are here\" call-out (35.2 px) with an arrow at the end of the first; the finished stage set off by a tinted column behind it; durations above; step names 42.4 px; the title states the position in words. Measured steps=3."
+    },
+    {
+      "title": "Deloitte MCS for the Accelerated Access Review, Mapping the pathway for medicines, devices and diagnostics in the UK (2015), \"Stakeholder Views\"",
+      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "page": 65,
+      "what was measured": "Page [720, 540] pt fitted at 2.000 px/pt; the tracker is drawn from images, so read from a 110 dpi render and estimated. A compact strip of four chevrons at the top right, about 79 x 30 px each, the current one filled and the others outlined, with no step names (the slide's section icon sits beside it). Measured steps=4."
+    },
+    {
+      "title": "Munich Re, Ambition 2030 Investor Day (11 December 2025), \"Munich Re Ambition 2025\"",
+      "url": "https://www.munichre.com/content/dam/munichre/mrwebsiteslaunches/2025-investors-day/MunichRe-Ambition-2030_Investor-Day.pdf/_jcr_content/renditions/original./MunichRe-Ambition-2030_Investor-Day.pdf",
+      "page": 4,
+      "what was measured": "Page [720, 405] pt fitted at 2.667 px/pt (vector text over a photograph). Three goals each led by a tick (\"Scaled\", \"Shaped\", \"Succeeded\", 42.6 px) under the title and repeated with their meaning at the right (37.5 px), above a period track 2018-2020 (grey, past) to 2021-2025 (white, current) with net result points. Done is shown by a tick, not by colour. Measured steps=3."
+    },
+    {
+      "title": "Haibo Chen et al. (Huawei), \"Microkernel Goes General: Performance and Compatibility in the HongMeng Production Microkernel\", OSDI 2024 talk slides, \"Outline\"",
+      "url": "https://www.usenix.org/system/files/osdi24_slides-chen-haibo.pdf",
+      "page": 8,
+      "what was measured": "Page [800, 450] pt fitted at 2.400 px/pt (vector). Three sections in one column at a 115.2 px pitch, names 48.1 px; the current section red and bold, the later ones in pale grey; every line led by the same tick glyph, so the tick does not mean done here. Measured steps=3."
+    }
+  ],
+  "rules": [
+    {
+      "id": "progress-tracker-fixed-order",
+      "rule": "Are the steps stages that follow one another in a fixed order on one track (left to right, or top to bottom), rather than items that could be done in any order?",
+      "source": {
+        "id": "USSI",
+        "section": "When to use: a linear process of three or more steps; when to consider something else: processes completed in any order (GOVTASK: a task list is for any order)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "progress-tracker-count",
+      "rule": "Does the tracker show at least 3 and at most 7 steps?",
+      "source": {
+        "id": "CPI",
+        "section": "Overview, when not to use: fewer than three steps (USSI agrees); the upper limit is MSL's two to seven list items (D11)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "progress-tracker-current",
+      "rule": "Is the current step the most prominent, the finished steps marked as done, and the later steps the plainest but still readable, not greyed out as disabled?",
+      "source": {
+        "id": "USSI",
+        "section": "Usability guidance: current step most prominent; pending steps least prominent but not disabled-looking"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "progress-tracker-done-mark",
+      "rule": "Is every finished step marked by a tick, a filled shape or the word \"Done\", so done is never shown by colour alone?",
+      "source": {
+        "id": "CPI",
+        "section": "Behaviors, states: completed shows a checkmark, current a half-filled circle, not started an outline (WCAG-COLOR: never colour alone)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "progress-tracker-step-names",
+      "rule": "Is each step named in one or two words, a noun or a verb and noun such as \"Design\" or \"Roll out\", worded the same way across steps?",
+      "source": {
+        "id": "CPI",
+        "section": "Content, label: one or two words stating what is accomplished, verb plus noun; avoid vague terms"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "progress-tracker-position-in-words",
+      "rule": "Does the block state the position in words, such as \"Step 3 of 4\" or \"We are here\", beside the marks?",
+      "source": {
+        "id": "USSI",
+        "section": "Usability guidance: show \"[step] of [total]\" next to the heading; the segments alone are not enough"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "progress-tracker-status-only",
+      "rule": "Does each step carry only its name and status, leaving activity lists to phases, dates to milestones and percentages to progress bars?",
+      "source": {
+        "id": "REF-DELOITTE-AAR-UK",
+        "section": "Slide 65, four chevrons with nothing under them. Observed in 2 of 4 references (Deloitte, OSDI); Bain adds an activity per stage and Munich Re a line of meaning per goal."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 696 px. Sample: \"Step 3 of 4\" above a horizontal track of four steps, Diagnose (Done), Design (Done), Build (In progress), Roll out (Not started), each a 32 px marker with its name and status word under it at 24 px. Each step's slot needs its widest word, \"In progress\" 129 px (Inter, widest of four fonts), + 2 x 16 px = 161 px; four slots = 643 px + 48 px real-font margin = 691, rounded up to 696 px. Height: 31 px heading + 16 + 32 px marker + 12 + two 31 px lines = 153 px, far inside the 680 px body. Below 696 px refuse and name the minimum, or draw the vertical form (Carbon's preferred alignment for reading)."
+    },
+    {
+      "case": "Two steps",
+      "expected": "Refuse: a two-step process needs no tracker (USSI, Carbon). State the position in a sentence, or use before and after."
+    },
+    {
+      "case": "Seven steps (the most)",
+      "expected": "Seven slots of 161 px take 1127 px, inside the 1680 px body; in a box narrower than 1175 px draw the vertical form, seven rows of about 75 px = 525 px. Refuse an eighth step: group steps into stages and show the stages, as phases do."
+    },
+    {
+      "case": "A long step name",
+      "expected": "Shorten it to one or two words (Carbon); wrap a second line within the step's slot only if needed, and give every step the same number of lines. Never shrink one name."
+    },
+    {
+      "case": "A step whose status is unknown",
+      "expected": "Mark it \"Not started\" only if that is true; otherwise print \"Status to be confirmed\" under it. Never leave a step unmarked so it reads as done or pending by accident."
+    },
+    {
+      "case": "A step that failed or is blocked",
+      "expected": "Mark it with an error shape and a short word (\"Blocked\"), as Carbon's error state does, and keep it in its place on the track."
+    },
+    {
+      "case": "Items done in any order, or progress toward a number (outside the range)",
+      "expected": "Refuse the tracker: items in any order go to a checklist, stages with their activities to phases, progress toward a target to progress bars."
+    }
+  ],
+  "measures": [
+    {
+      "id": "progress-tracker-steps",
+      "what": "Number of steps on the track",
+      "how": "Count the step markers or chevrons on the track.",
+      "min": 3,
+      "max": 4,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in 4 references (3, 4, 3, 3); the default sample keeps four. The rule's 3 to 7 is the written limit; the measure applies to the default only."
+    }
+  ]
+}
