@@ -5,6 +5,7 @@ import { area } from "./area.js"
 import { assumptions } from "./assumptions.js"
 import { bar } from "./bar.js"
 import { butterfly } from "./butterfly.js"
+import { benchmarkTable } from "./benchmark-table.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { bubble } from "./bubble.js"
 import { calloutBox } from "./callout-box.js"
@@ -129,6 +130,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   assumptions,
   bar,
   butterfly,
+  "benchmark-table": benchmarkTable,
   "before-and-after": beforeAndAfter,
   bubble,
   "callout-box": calloutBox,
