@@ -1,6 +1,6 @@
 {
   "block": "now-next-later",
-  "definition": "sha256:5d7ddf56da2efb506402f9a223e70ec01b56a701b807f904211acfbe71da31bc",
+  "definition": "sha256:a6d3f220ed8093353c471cdd0be1a4eb2522829c3bf39d6c226892c667ed81af",
   "checklist": "sha256:cbb24dfc983f46912857e50ebdf526a70d9fbb773cff0f661ad64bb1b2a485ba",
   "judge": {
     "vendor": "tencent",
@@ -11,521 +11,521 @@
     "clinical": {
       "nnl-horizons": {
         "answer": "yes",
-        "evidence": "The three columns are headed Now, Next and Later from left to right, with no dates in the headings."
+        "evidence": "Three columns headed Now, Next and Later from left to right, naming time horizons rather than dates."
       },
       "nnl-outcomes": {
         "answer": "yes",
-        "evidence": "Each numbered line is a past-tense result such as '40 Benelux stores opened' or 'Nordic margin held at plan', not a task or feature."
+        "evidence": "Each item is a past-tense result such as '40 Benelux stores opened' and 'Nordic margin held at plan', not a task or feature."
       },
       "nnl-owner": {
         "answer": "yes",
-        "evidence": "Every one of the nine items has a team tag beneath it: Stores, Commercial, People, Supply chain or Digital."
+        "evidence": "Every item has a tag naming its owning function: Stores, Commercial, People or Digital."
       },
       "nnl-no-dates": {
         "answer": "yes",
-        "evidence": "No item carries a calendar date; 'in two days' and 'same day' are durations rather than dates."
+        "evidence": "No dates appear on any item; only horizon headings and outcome wording."
       },
       "nnl-detail-falls": {
         "answer": "yes",
-        "evidence": "Now holds four specific items, Next three and Later two broader ones such as 'Germany opened at Nordic margins'."
+        "evidence": "Now has three specific items, Next has two and Later has one broader item, so detail thins and items grow further out."
       },
       "nnl-priority-order": {
         "answer": "yes",
-        "evidence": "Items are numbered 1 through 9 in ascending order: 1-4 in Now, 5-7 in Next and 8-9 in Later."
+        "evidence": "Items are numbered 1-2-3 in Now, 4-5 in Next and 6 in Later, putting the nearest and most urgent first."
       },
       "nnl-equal-columns": {
         "answer": "yes",
-        "evidence": "The three cards are the same width and each has an identical pale heading band."
+        "evidence": "All three cards share the same width and the same pale blue-grey heading band."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every item uses the same subject-plus-past-participle phrasing, for example 'Shelves kept full' and 'Online orders doubled'."
+        "evidence": "Every item is a subject plus past-tense verb, e.g. 'Every till staffed at peak' and 'Online orders doubled in Benelux'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The items carry sequential numbers 1 to 9 that make their order explicit."
+        "evidence": "The items are numbered 1 through 6 across the columns, matching their sequence."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Sequence and priority are material here because the items are numbered, so bullets do not apply."
+        "evidence": "Order is material here and the items are numbered, so bullets are not required."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each column heading, Now, Next and Later, introduces the list of items beneath it."
+        "evidence": "The column headings Now, Next and Later introduce each numbered list."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each item is a single short sentence or phrase, with no second sentence."
+        "evidence": "Each numbered item is a single short clause with no second sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or trailing conjunction."
+        "evidence": "No item ends with a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The list uses numerals and text tags rather than icons, so no icon change carries meaning."
+        "evidence": "No icons are used in this list, only numbers and text tags."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Item text is dark navy on a white card and heading text is dark on pale grey, both well above 4.5:1."
+        "evidence": "Dark navy item text on the white card background is well above 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "The longest tag, 'Supply chain', is twelve characters; all tags are a word or two."
+        "evidence": "Tags are single short words: Stores, Commercial, People and Digital."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag pill renders on a single line."
+        "evidence": "Each tag sits on one line beneath its item."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "The labels are team and category names such as Stores and People rather than status tags, so this rule does not apply."
+        "evidence": "The tags name functions rather than statuses, so this status-tag rule does not apply."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "There is no GOV.UK-style status tag; the category labels use sentence case, for example 'Supply chain'."
+        "evidence": "These are category tags, not GOV.UK status tags; each label is a single capitalised word."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Each tag can be read as text, such as 'Digital' or 'Supply chain', without relying on its fill colour."
+        "evidence": "Stores, Commercial, People and Digital are readable as text, so meaning does not rest on the fill colour."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Each tag's left edge lines up with its item's number, consistently down each column."
+        "evidence": "These are not Carbon-style tags; each is left-aligned beneath its own item text."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "Repeated tags such as 'Stores', 'Commercial' and 'Supply chain' all use the same pale grey fill."
+        "evidence": "The repeated Commercial tags and repeated Stores tags all use the same pale grey fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy tag text on the pale grey pill is well above 4.5:1."
+        "evidence": "Bold dark tag text on the pale grey pill is well above 4.5:1."
       }
     },
     "consulting": {
       "nnl-horizons": {
         "answer": "yes",
-        "evidence": "The three columns are headed Now, Next and Later from left to right, with no dates in the headings."
+        "evidence": "Three columns headed Now, Next and Later from left to right, naming horizons instead of dates."
       },
       "nnl-outcomes": {
         "answer": "yes",
-        "evidence": "Each numbered line is a past-tense result such as 'German shoppers reached online' or 'Shelves kept full in Benelux', not a task or feature."
+        "evidence": "All six items are achieved results such as 'German shoppers reached online' rather than tasks or features."
       },
       "nnl-owner": {
         "answer": "yes",
-        "evidence": "Every item has a team tag beneath it: Stores, Commercial, People, Supply chain or Digital."
+        "evidence": "Each item is followed by a team tag: Stores, Commercial, People or Digital."
       },
       "nnl-no-dates": {
         "answer": "yes",
-        "evidence": "No dates appear anywhere; 'two days' and 'same day' describe durations, not calendar dates."
+        "evidence": "There are no dates in the items, only horizon headings and results."
       },
       "nnl-detail-falls": {
         "answer": "yes",
-        "evidence": "Now has four specific items, Next three and Later just two broader items, so detail falls over the horizon."
+        "evidence": "The columns hold three, two and one items respectively, with the Later item broader than the Now items."
       },
       "nnl-priority-order": {
         "answer": "yes",
-        "evidence": "The numbers run 1-4 in Now, 5-7 in Next and 8-9 in Later, showing a clear order."
+        "evidence": "Items are numbered 1, 2, 3 then 4, 5 then 6, so order within each column is explicit."
       },
       "nnl-equal-columns": {
         "answer": "yes",
-        "evidence": "All three cards are equal in width and share the same grey heading band."
+        "evidence": "The three cards have equal widths and identical grey heading bands."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All items follow the same subject plus past-verb form, for example 'Nordic margin held at plan' and 'Online orders doubled in Benelux'."
+        "evidence": "Each item follows the same subject-plus-past-verb pattern, e.g. 'Online orders doubled in Benelux'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Sequential numbers 1 to 9 mark the order of the items."
+        "evidence": "Numbering 1 to 6 runs continuously in reading order across the three columns."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The numbered, ranked sequence makes bullets inapplicable here."
+        "evidence": "These items are ordered, so numbered entries are appropriate and bullets are not called for."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The Now, Next and Later headings lead into the grouped items."
+        "evidence": "The bold Now, Next and Later headings introduce their respective lists."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every item is one short sentence with no additional sentence."
+        "evidence": "Every numbered entry is one clause only."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No line ends in a semicolon, comma or conjunction."
+        "evidence": "No trailing semicolon, comma or conjunction appears on any item."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "There are no icons in the list, only numbers and text tags, so no icon change conveys meaning."
+        "evidence": "The list uses numbers and text tags, no icons, so there is no icon change to interpret."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark charcoal item text on white and dark headings on the light grey band are both comfortably above 4.5:1."
+        "evidence": "Dark text on the white card faces is strongly contrasted."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Tags are short: the longest, 'Supply chain', is twelve characters."
+        "evidence": "All tags are single words well under 20 characters."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag sits on one line inside its pill."
+        "evidence": "Each tag is rendered on a single line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "These are owner and category tags, not status tags, so the status-phrase rule cannot apply."
+        "evidence": "The tags denote functions, not statuses, so no status wording is required."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "No GOV.UK-style status tag exists; the labels are in sentence case, such as 'Supply chain'."
+        "evidence": "Not a GOV.UK status tag; each one-word label is capitalised consistently."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The tag text itself, for example 'Commercial' and 'Digital', gives the category independent of the fill."
+        "evidence": "The category words themselves say Stores, Commercial, People or Digital."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Each tag is left-aligned with its item number, keeping a consistent vertical axis in the column."
+        "evidence": "No Carbon-style tags are present; the tags line up with the left edge of their item text."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "Tags that repeat, such as 'Stores' and 'Commercial', keep the same light grey fill each time."
+        "evidence": "Both Commercial tags and both Stores tags share the same light fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold tag text on the light grey pill is well above 4.5:1."
+        "evidence": "Dark bold tag labels on the light pill clear 4.5:1."
       }
     },
     "editorial": {
       "nnl-horizons": {
         "answer": "yes",
-        "evidence": "The columns are headed Now, Next and Later left to right as time horizons, with no dates."
+        "evidence": "Columns are headed Now, Next and Later in nearest-first order, not with dates."
       },
       "nnl-outcomes": {
         "answer": "yes",
-        "evidence": "Items are results like 'Every till staffed at peak' and 'Germany opened at Nordic margins', not features or tasks."
+        "evidence": "The entries describe results such as 'Nordic margin held at plan' and 'Every till staffed at peak', not features or tasks."
       },
       "nnl-owner": {
         "answer": "yes",
-        "evidence": "Each item carries a team label below it: Stores, Commercial, People, Supply chain or Digital."
+        "evidence": "Each item carries a tag for its owning team, for example Stores, Commercial, People or Digital."
       },
       "nnl-no-dates": {
         "answer": "yes",
-        "evidence": "There are no dates; 'two days' and 'same day' are durations."
+        "evidence": "No calendar dates appear anywhere on the items."
       },
       "nnl-detail-falls": {
         "answer": "yes",
-        "evidence": "Now lists four detailed items, Next three and Later two broad ones, with fewer items further out."
+        "evidence": "Item counts fall from three in Now to two in Next to one in Later, with the broadest item furthest out."
       },
       "nnl-priority-order": {
         "answer": "yes",
-        "evidence": "Numbers ascend 1-4, 5-7 and 8-9 across the three columns, showing priority order."
+        "evidence": "Numbers 1-6 run in order across the columns, presenting the Now items first."
       },
       "nnl-equal-columns": {
         "answer": "yes",
-        "evidence": "The three cards are the same width and each has the same cream heading band."
+        "evidence": "All three cards are the same width with the same warm-grey heading band."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every item is phrased as subject plus past participle or verb, for example 'Shelves kept full in Benelux'."
+        "evidence": "All items are parallel past-tense statements, e.g. '40 Benelux stores opened' and 'Germany opened at Nordic margins'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The items are explicitly numbered 1 through 9, showing their sequence."
+        "evidence": "The visible numbers 1 through 6 show the item order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Because the items are ordered by number, the bullets rule does not apply."
+        "evidence": "Order matters and is shown by numbers, so the lack of bullets is correct."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each cream heading, Now, Next and Later, introduces the items in that column."
+        "evidence": "The Now, Next and Later column heads act as lead-ins to the lists below them."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Even the wrapped item, 'Benelux orders delivered in two days', is one sentence."
+        "evidence": "Each entry is one sentence-length clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or conjunction."
+        "evidence": "There are no trailing semicolons, commas or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The list contains no icons, so there is no icon change that could convey meaning."
+        "evidence": "No icon-led list is used here, so the rule does not apply."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-grey text on the cream cards and dark headings on the beige band are well above 4.5:1."
+        "evidence": "Dark text on the cream background has ample contrast."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "All tags are short, the longest being 'Supply chain' at twelve characters."
+        "evidence": "Tags are concise single words such as Stores and Digital."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each beige tag pill renders on a single line."
+        "evidence": "Every tag fits neatly on one line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "The labels are team and category names rather than status tags, so this rule does not apply."
+        "evidence": "The tags are category labels rather than status tags."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "No GOV.UK-style status tag is present; 'Supply chain' is in sentence case."
+        "evidence": "Not a GOV.UK status tag; the single-word labels use initial capitals only."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Tag text such as 'People' and 'Digital' states the category without needing the beige fill."
+        "evidence": "Each tag's category is stated in its text, independent of the beige fill."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Tags align to the left edge of the item number in each column, consistently down the list."
+        "evidence": "No Carbon-style tags; each tag is aligned to the start of its item."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "Repeated tags including 'Stores' and 'Supply chain' use the same beige fill every time."
+        "evidence": "Repeated Stores and Commercial tags use the same beige pill colour."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold text on the beige tag pill is comfortably above 4.5:1."
+        "evidence": "Bold dark tag text on the light beige pill is comfortably above 4.5:1."
       }
     },
     "midnight": {
       "nnl-horizons": {
         "answer": "yes",
-        "evidence": "The headings Now, Next and Later run left to right as time horizons, with no dates."
+        "evidence": "The three columns read Now, Next and Later left to right, which are horizons rather than dates."
       },
       "nnl-outcomes": {
         "answer": "yes",
-        "evidence": "Each item is an achieved result such as 'Online orders doubled in Benelux' or 'City orders delivered same day', not a task."
+        "evidence": "Items state achieved outcomes like '40 Benelux stores opened' and 'Online orders doubled in Benelux'."
       },
       "nnl-owner": {
         "answer": "yes",
-        "evidence": "Every item has a team tag underneath: Stores, Commercial, People, Supply chain or Digital."
+        "evidence": "Each item has an owner tag: Stores, Commercial, People or Digital."
       },
       "nnl-no-dates": {
         "answer": "yes",
-        "evidence": "No dates appear; 'two days' and 'same day' are durations."
+        "evidence": "No dates are shown on any of the six items."
       },
       "nnl-detail-falls": {
         "answer": "yes",
-        "evidence": "Now has four specific items, Next three and Later two broader ones, so the detail falls with distance."
+        "evidence": "There are three Now items, two Next items and one Later item, with later items broader."
       },
       "nnl-priority-order": {
         "answer": "yes",
-        "evidence": "The numbers progress 1-4 in Now, 5-7 in Next and 8-9 in Later."
+        "evidence": "Items are numbered 1 to 6 in sequence, with Now first and Later last."
       },
       "nnl-equal-columns": {
         "answer": "yes",
-        "evidence": "The three dark cards are the same width and each has the same lighter heading band."
+        "evidence": "The three dark cards are equal in width and share the same heading band."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All items share the subject plus past-verb construction, for example 'German shoppers reached online'."
+        "evidence": "Each item uses the same past-tense subject-verb construction, e.g. 'Nordic margin held at plan'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Sequential numbers 1 to 9 show the order of the items."
+        "evidence": "Numbering 1, 2, 3, 4, 5, 6 marks the order across all columns."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Order and priority are explicit through numbering, so bullets do not apply."
+        "evidence": "Sequence is significant and numbers are used, so bullets would be wrong here."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each column's Now, Next or Later heading introduces its list."
+        "evidence": "The Now, Next and Later headings introduce each numbered group."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every item, including the wrapped 'Benelux orders delivered in two days', is a single sentence."
+        "evidence": "Each numbered item is a single clause with no extra sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or conjunction."
+        "evidence": "No item ends in a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "There are no icons in the list, only numerals and tag pills, so no icon change conveys meaning."
+        "evidence": "There are no icons in the list, only numbers and text tags."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Light grey item text on the near-black navy cards and white headings on the lighter band are well above 4.5:1."
+        "evidence": "Light grey item text on the dark navy cards is well above 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Tags are brief, the longest being the twelve-character 'Supply chain'."
+        "evidence": "All tags are short single words such as Commercial and People."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each dark pill keeps its tag on one line."
+        "evidence": "Each tag sits on one line below its item."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "The pills name teams and categories, not statuses, so the status-phrase rule cannot apply."
+        "evidence": "Tags name functions, not statuses, so this rule does not apply."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "There is no GOV.UK-style status tag; the category labels such as 'Supply chain' are in sentence case."
+        "evidence": "These are function tags, not GOV.UK status tags; each is a single capitalised word."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The white tag text, for example 'Stores' and 'Digital', names the category regardless of the dark fill."
+        "evidence": "The tag words are legible white text, so their meaning is clear without the fill colour."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Each tag's left edge lines up with its item number, consistent down the column."
+        "evidence": "No Carbon-style tags are present; the tags align with the item text they follow."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "Repeated tags such as 'Stores' and 'Supply chain' all use the same dark navy pill fill."
+        "evidence": "Both Stores tags and both Commercial tags have identical slate pill fills."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "White bold tag text on the dark navy pill is well above 4.5:1."
+        "evidence": "White bold tag text on the slate pill has strong contrast."
       }
     },
     "neutral": {
       "nnl-horizons": {
         "answer": "yes",
-        "evidence": "Now, Next and Later head the columns left to right, naming horizons rather than dates."
+        "evidence": "Columns are labelled Now, Next and Later from left to right rather than by date."
       },
       "nnl-outcomes": {
         "answer": "yes",
-        "evidence": "All nine items are outcomes, for instance 'Nordic margin held at plan' and 'Shelves kept full in Benelux'."
+        "evidence": "Each entry is an outcome such as 'Every till staffed at peak' or 'Online orders doubled in Benelux'."
       },
       "nnl-owner": {
         "answer": "yes",
-        "evidence": "Each item has an owner tag beneath it: Stores, Commercial, People, Supply chain or Digital."
+        "evidence": "Every item is tagged with its owner team: Stores, Commercial, People or Digital."
       },
       "nnl-no-dates": {
         "answer": "yes",
-        "evidence": "No dates are shown; 'two days' and 'same day' are durations, not dates."
+        "evidence": "No dates appear on the items; only the outcome text and horizon headings."
       },
       "nnl-detail-falls": {
         "answer": "yes",
-        "evidence": "The columns shrink from four specific Now items to two broad Later items."
+        "evidence": "The columns go from three items to two to one, with fewer and broader items further out."
       },
       "nnl-priority-order": {
         "answer": "yes",
-        "evidence": "Numbering runs 1-4, then 5-7, then 8-9, showing priority order in each column."
+        "evidence": "Items are numbered 1-6 across the columns, most immediate first."
       },
       "nnl-equal-columns": {
         "answer": "yes",
-        "evidence": "The three cards have equal width and the same pale grey heading band."
+        "evidence": "All three rounded cards are the same width with the same grey heading band."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Items consistently use subject plus past participle or verb, such as 'Benelux orders delivered in two days'."
+        "evidence": "All items share the pattern of subject plus past-tense verb, e.g. 'German shoppers reached online'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Items are numbered 1 through 9, making their order visible."
+        "evidence": "The visible numbers 1 to 6 show sequential order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The items are ranked by number, so the bullet rule does not apply."
+        "evidence": "Because ordering is material and numbers are present, bullets are not appropriate."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The Now, Next and Later headers introduce the items listed under them."
+        "evidence": "The Now, Next and Later headings lead into their item lists."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each item is one sentence, including the one that wraps onto a second line."
+        "evidence": "Each item is one short sentence-length statement."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "There are no trailing semicolons, commas or conjunctions on the items."
+        "evidence": "No semicolon, comma or conjunction trails any item."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "No icons appear in the list, so there is no icon change to interpret."
+        "evidence": "This is not an icon-led list, so the rule does not apply."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey item text on white and dark headings on the pale band are both above 4.5:1."
+        "evidence": "Dark grey text on the white cards has plenty of contrast."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Tags are short labels; 'Supply chain' is the longest at twelve characters."
+        "evidence": "Tags are single words under 20 characters."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each pale pill holds its tag on one line."
+        "evidence": "All tags are on one line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "These are category and team labels, not status tags, so this rule does not apply."
+        "evidence": "The tags represent functions rather than statuses."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "No GOV.UK-style status tag is present; the labels use sentence case such as 'Supply chain'."
+        "evidence": "Not a GOV.UK status tag; the labels are single capitalised words."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Tag wording like 'People' and 'Commercial' conveys the category without the fill colour."
+        "evidence": "The words Stores, Commercial, People and Digital convey the category in text alone."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Each tag is aligned to the item number's left edge down the column."
+        "evidence": "No Carbon-style tags; each tag is left-aligned under its item."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "Repeated tags such as 'Stores' and 'Supply chain' keep the same pale fill."
+        "evidence": "Repeated Stores and Commercial tags keep the same light grey fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark tag text on the pale grey pill is comfortably above 4.5:1."
+        "evidence": "Bold dark tag text on the pale pill is above 4.5:1."
       }
     },
     "technical": {
       "nnl-horizons": {
         "answer": "yes",
-        "evidence": "The columns are headed Now, Next and Later left to right rather than by dates."
+        "evidence": "The columns are headed Now, Next and Later in that left-to-right order, not with dates."
       },
       "nnl-outcomes": {
         "answer": "yes",
-        "evidence": "Items are past-tense outcomes such as '40 Benelux stores opened' and 'City orders delivered same day', not tasks or features."
+        "evidence": "Items are results such as '40 Benelux stores opened' and 'Germany opened at Nordic margins', not features or tasks."
       },
       "nnl-owner": {
         "answer": "yes",
-        "evidence": "Every item has a team tag below it: Stores, Commercial, People, Supply chain or Digital."
+        "evidence": "Each item has a team tag beneath it: Stores, Commercial, People or Digital."
       },
       "nnl-no-dates": {
         "answer": "yes",
-        "evidence": "There are no dates; 'in two days' and 'same day' express durations."
+        "evidence": "No dates are attached to any item."
       },
       "nnl-detail-falls": {
         "answer": "yes",
-        "evidence": "Now contains four specific items, Next three and Later two larger, broader ones."
+        "evidence": "Now contains three items, Next two and Later one, so the later columns are broader and sparser."
       },
       "nnl-priority-order": {
         "answer": "yes",
-        "evidence": "Numbers ascend 1-4, 5-7, 8-9 across the columns, showing priority."
+        "evidence": "Numbering 1 through 6 runs in priority order across the columns."
       },
       "nnl-equal-columns": {
         "answer": "yes",
-        "evidence": "All three cards are the same width and share the same pale heading band."
+        "evidence": "The three cards are equal in width and share one heading band style."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every item follows the same subject plus past-verb form, for example 'Every till staffed at peak'."
+        "evidence": "All entries are parallel past-tense clauses, e.g. 'Nordic margin held at plan' and 'Online orders doubled in Benelux'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The items are numbered 1 through 9, which shows their sequence."
+        "evidence": "The numbers 1-6 appear in order, with item 6 in the Later column."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Sequence and priority are material because the items are numbered, so bullets are not used and not required."
+        "evidence": "Entries are numbered and ordered, so bullets are not needed."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each column's Now, Next or Later heading introduces its items."
+        "evidence": "The Now, Next and Later column headings introduce the lists."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each item is a single sentence, including the wrapped 'Benelux orders delivered in two days'."
+        "evidence": "Each item, including the wrapped item 6, is a single sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -533,43 +533,43 @@
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The list has no icons, only numbers and text tags, so no icon change conveys meaning."
+        "evidence": "No icons are used in this list."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy item text on white and dark headings on the pale band are well above 4.5:1."
+        "evidence": "Dark navy item text on white and the pale card faces exceeds 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "The tags are short, with 'Supply chain' the longest at twelve characters."
+        "evidence": "All tags are short single words: Stores, Commercial, People, Digital."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag renders on one line in its pill."
+        "evidence": "Each tag, including the one under the wrapped item 6, renders on one line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "The tags name teams and categories rather than statuses, so the status-phrase rule cannot apply."
+        "evidence": "These tags name functions rather than statuses."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "There is no GOV.UK-style status tag; the labels are in sentence case, for example 'Supply chain'."
+        "evidence": "Not a GOV.UK status tag; single-word labels with an initial capital."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The tag text itself, such as 'Digital' and 'Stores', gives the category independently of fill colour."
+        "evidence": "The category is spelled out in each tag's text, not encoded in its fill."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Each tag's left edge aligns with its item number, consistently within each column."
+        "evidence": "No Carbon-style tags are used; tags align under their items."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "Tags that appear more than once, like 'Stores' and 'Commercial', use the same pale grey fill."
+        "evidence": "Both occurrences of Stores and of Commercial use the same pale fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold tag text on the pale grey pill is well above 4.5:1."
+        "evidence": "Bold dark tag text on the grey pill is above 4.5:1."
       }
     }
   }
