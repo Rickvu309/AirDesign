@@ -19,10 +19,12 @@ const by = () => {
   } as doom.LandBy
 }
 
-function placed(theme: doom.Theme, size: doom.Props["size"]): readonly doom.Doom[] {
-  return names.map(
-    (name) => doom.doomFromTree({ theme, size, slides: [{ name, children: [block(name, {}, { theme, size })] }] }).doom,
-  )
+type Style = (typeof styles)[number]
+type Rebuild = ReturnType<typeof rebuildOf>
+
+function remembered<T>(known: Map<string, T>, key: string, make: () => T): T {
+  if (!known.has(key)) known.set(key, make())
+  return known.get(key)!
 }
 
 const deckNode = (fold: doom.Doom) => [...fold.nodes.values()].find((node) => node.type === "deck")!.id
@@ -52,11 +54,15 @@ function treeOf(fold: doom.Doom, node: doom.Node): Readonly<Record<string, unkno
   }
 }
 
-function rebuilt(fold: doom.Doom, name: string): doom.Doom {
+function rebuilt(fold: doom.Doom, name: string, rebuilds: Map<string, Rebuild>): doom.Doom {
   const { theme, size } = doom.deckOf(fold)
   const root = rootOf(fold, name)
   const { w, h } = doom.propOf(root, "box")!
-  const { base, next } = rebuildOf(doom.propOf(root, "origin")!, {}, { theme, size, room: { w, h } })
+  const origin = doom.propOf(root, "origin")!
+  const room = { w, h }
+  const { base, next } = remembered(rebuilds, JSON.stringify([origin, theme, size, room]), () =>
+    rebuildOf(origin, {}, { theme, size, room }),
+  )
   let minted = 0
   const compiled = doom.intentWrites(fold, [{ op: "rebuild", target: root.id, base, next }], {
     mint: () => doom.nodeId(`rebuilt${String((minted += 1))}`),
@@ -70,49 +76,35 @@ function rebuilt(fold: doom.Doom, name: string): doom.Doom {
   return landing.after
 }
 
-function expectFresh(folds: readonly doom.Doom[], fresh: readonly doom.Doom[], label: string) {
-  folds.forEach((fold, at) => {
-    const name = names[at]!
-    const { theme, size } = doom.deckOf(fold)
-    expect(doom.staleBindings(fold, variablesOf(theme, size)), `${name} ${label}`).toEqual([])
-    expect(treeOf(fold, rootOf(fold, name)), `${name} ${label}`).toEqual(treeOf(fresh[at]!, rootOf(fresh[at]!, name)))
-  })
+function expectFresh(fold: doom.Doom, fresh: doom.Doom, name: string, label: string) {
+  const { theme, size } = doom.deckOf(fold)
+  expect(doom.staleBindings(fold, variablesOf(theme, size)), `${name} ${label}`).toEqual([])
+  expect(treeOf(fold, rootOf(fold, name)), `${name} ${label}`).toEqual(treeOf(fresh, rootOf(fresh, name)))
 }
 
-const switchedAll = (folds: readonly doom.Doom[], prop: "theme" | "size", value: unknown) =>
-  folds.map((fold) => switched(fold, prop, value))
+describe.each(names)("%s after a style or format switch", (name) => {
+  const placements = new Map<string, doom.Doom>()
+  const rebuilds = new Map<string, Rebuild>()
 
-const rebuiltAll = (folds: readonly doom.Doom[]) => folds.map((fold, at) => rebuilt(fold, names[at]!))
+  const placed = ({ id, theme }: Style, size: doom.Props["size"]) =>
+    remembered(
+      placements,
+      `${id} ${String(size.w)}x${String(size.h)}`,
+      () => doom.doomFromTree({ theme, size, slides: [{ name, children: [block(name, {}, { theme, size })] }] }).doom,
+    )
 
-describe("every block after a style or format switch", () => {
-  const wideDecks = new Map<string, readonly doom.Doom[]>()
-  const wideDeck = ({ id, theme }: (typeof styles)[number]) => {
-    let deck = wideDecks.get(id)
-    if (deck === undefined) {
-      deck = placed(theme, wide)
-      wideDecks.set(id, deck)
-    }
-    return deck
+  const expectSwitched = (from: doom.Doom, prop: "theme" | "size", value: unknown, fresh: doom.Doom, label: string) => {
+    const after = switched(from, prop, value)
+    expectFresh(after, fresh, name, label)
+    expectFresh(rebuilt(after, name, rebuilds), fresh, name, `${label}, rebuilt`)
   }
 
-  for (const from of styles) {
-    for (const to of styles.filter((each) => each !== from)) {
-      it(`equals the block placed fresh, and rebuilt, after switching from ${from.id} to ${to.id}`, () => {
-        const after = switchedAll(wideDeck(from), "theme", to.theme)
-        const fresh = wideDeck(to)
-        expectFresh(after, fresh, `${from.id} to ${to.id}`)
-        expectFresh(rebuiltAll(after), fresh, `${from.id} to ${to.id}, rebuilt`)
-      })
-    }
-  }
-
-  for (const style of styles) {
-    const { id, theme } = style
-    it(`equals the block placed fresh, and rebuilt, after switching ${id} from wide to 4:3`, () => {
-      const after = switchedAll(wideDeck(style), "size", standard)
-      const fresh = placed(theme, standard)
-      expectFresh(after, fresh, `${id} wide to 4:3`)
-      expectFresh(rebuiltAll(after), fresh, `${id} wide to 4:3, rebuilt`)
-    })
-  }
+  it.each(styles)(
+    "equals the block placed fresh, and rebuilt, after switching from $id to every other style and to 4:3",
+    (from) => {
+      for (const to of styles.filter((each) => each !== from))
+        expectSwitched(placed(from, wide), "theme", to.theme, placed(to, wide), `${from.id} to ${to.id}`)
+      expectSwitched(placed(from, wide), "size", standard, placed(from, standard), `${from.id} wide to 4:3`)
+    },
+  )
 })
