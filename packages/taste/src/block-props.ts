@@ -238,25 +238,30 @@ export function fraction(fallback: number): Property<number> {
   }
 }
 
-export type Item<F extends string> = { readonly [K in F]: string }
+export type Item<F extends string, O extends string = never> = { readonly [K in F]: string } & {
+  readonly [K in O]?: string
+}
 
-export function items<const F extends string>(
+export function items<const F extends string, const O extends string = never>(
   fields: readonly F[],
-  fallback: readonly Item<F>[],
+  fallback: readonly Item<F, O>[],
   count: Count,
-): Property<readonly Item<F>[]> {
+  optional: readonly O[] = [],
+): Property<readonly Item<F, O>[]> {
   const words = text("")
-  const allowed: ReadonlySet<string> = new Set(fields)
-  const isItem = (item: unknown): item is Item<F> =>
+  const allowed: ReadonlySet<string> = new Set([...fields, ...optional])
+  const isItem = (item: unknown): item is Item<F, O> =>
     typeof item === "object" &&
     item !== null &&
     !Array.isArray(item) &&
     Object.keys(item).every((key) => allowed.has(key)) &&
-    fields.every((key) => words.accepts((item as Record<string, unknown>)[key]))
+    fields.every((key) => words.accepts((item as Record<string, unknown>)[key])) &&
+    optional.every((key) => !Object.hasOwn(item, key) || words.accepts((item as Record<string, unknown>)[key]))
+  const named = [...fields, ...optional.map((key) => `${key}?`)]
   return {
-    type: `a list of ${counted(count)} items, each { ${fields.join(", ")} } in text`,
+    type: `a list of ${counted(count)} items, each { ${named.join(", ")} } in text`,
     default: fallback,
-    accepts: (value): value is readonly Item<F>[] =>
+    accepts: (value): value is readonly Item<F, O>[] =>
       Array.isArray(value) && value.length >= count.min && value.length <= count.max && value.every(isItem),
   }
 }

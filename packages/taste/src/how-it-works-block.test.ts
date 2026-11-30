@@ -1,0 +1,149 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { block, formats, problemRules, styles } from "./index.js"
+import { problemsWithoutIcons } from "./testing/icons.js"
+
+const estimate = doom.measureWith({})
+const { theme } = styles.find(({ id }) => id === "neutral")!
+const { size } = formats[0]!
+
+type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+function drawn(props: object, room?: { readonly w: number }, look: doom.Theme = theme) {
+  const tree = block("how-it-works", props, { theme: look, size, ...(room === undefined ? {} : { room }) })
+  const placed =
+    room === undefined
+      ? tree
+      : { ...tree, props: { ...(tree.props as object), box: { ...(tree.props as { box: Box }).box, w: room.w } } }
+  const grown = doom.doomFromTree({ theme: look, size, slides: [{ children: [placed as doom.TreeNode] }] })
+  const boxes = new Map<string, Box>()
+  const nodes = new Map<string, doom.Node>()
+  const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
+    for (const node of resolved) {
+      const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      const stored = grown.doom.nodes.get(node.id as doom.NodeId)!
+      boxes.set(doom.propOf(stored, "name") ?? "", box)
+      nodes.set(doom.propOf(stored, "name") ?? "", stored)
+      walk(node.children, box)
+    }
+  }
+  walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
+  return {
+    has: (name: string) => boxes.has(name),
+    box: (name: string) => boxes.get(name)!,
+    text: (name: string) => doom.propOf(nodes.get(name), "text")?.chars ?? "",
+    joins: (name: string) => {
+      const geometry = doom.propOf(nodes.get(name), "geometry")
+      if (geometry?.kind !== "line" || !("node" in geometry.start) || !("node" in geometry.end)) return []
+      const named = (id: doom.NodeId) => doom.propOf(grown.doom.nodes.get(id), "name")
+      return [named(geometry.start.node), named(geometry.end.node)]
+    },
+    problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
+  }
+}
+
+const steps = (count: number) =>
+  Array.from({ length: count }, (_, at) => ({ label: `Step ${String(at + 1)} here`, caption: "One short line" }))
+
+describe("how it works", () => {
+  it("draws four numbered steps across in equal columns on one top edge, joined left to right", () => {
+    const flow = drawn({})
+    const columns = [1, 2, 3, 4].map((n) => flow.box(`Step ${String(n)}`))
+    for (const column of columns) {
+      expect(column.w).toBeCloseTo(columns[0]!.w)
+      expect(column.y).toBeCloseTo(columns[0]!.y)
+    }
+    for (const n of [1, 2, 3, 4]) {
+      expect(flow.text(`Marker ${String(n)}`)).toBe(String(n))
+      expect(flow.box(`Label ${String(n)}`).y).toBeCloseTo(flow.box("Label 1").y)
+      expect(flow.box(`Caption ${String(n)}`).y).toBeCloseTo(flow.box("Caption 1").y)
+    }
+    expect(flow.joins("Marker 1 to Marker 2")).toEqual(["Marker 1", "Marker 2"])
+    expect(flow.joins("Marker 3 to Marker 4")).toEqual(["Marker 3", "Marker 4"])
+    expect(flow.has("Marker 4 to Marker 5")).toBe(false)
+    expect(flow.problems()).toEqual([])
+  })
+
+  it("starts every caption level when one label wraps to two lines", () => {
+    const given = steps(4).map((step, at) =>
+      at === 1 ? { ...step, label: "A much longer step label that has to wrap" } : step,
+    )
+    const flow = drawn({ steps: given })
+    expect(flow.box("Label 2").h).toBeGreaterThan(flow.box("Label 1").h)
+    for (const n of [2, 3, 4]) expect(flow.box(`Caption ${String(n)}`).y).toBeCloseTo(flow.box("Caption 1").y)
+    expect(flow.box("Step 2").w).toBeCloseTo(flow.box("Step 1").w)
+  })
+
+  it("keeps a step with no caption, its number, label and column width", () => {
+    const given = steps(4).map((step, at) => (at === 2 ? { ...step, caption: "" } : step))
+    const flow = drawn({ steps: given })
+    expect(flow.text("Label 3")).toBe("Step 3 here")
+    expect(flow.has("Caption 3")).toBe(false)
+    expect(flow.box("Step 3").w).toBeCloseTo(flow.box("Step 1").w)
+    expect(flow.problems()).toEqual([])
+  })
+
+  it("draws no icon by default, and puts a given icon inside its own step beside the label", () => {
+    expect(drawn({}).has("Icon 1")).toBe(false)
+    const given = steps(3).map((step, at) => ({ ...step, icon: ["credit-card", "percent", "wallet"][at]! }))
+    const flow = drawn({ steps: given })
+    for (const n of [1, 2, 3]) {
+      const icon = flow.box(`Icon ${String(n)}`)
+      const label = flow.box(`Label ${String(n)}`)
+      const step = flow.box(`Step ${String(n)}`)
+      expect(icon.x + icon.w).toBeLessThanOrEqual(label.x)
+      expect(icon.y).toBeLessThan(label.y + label.h)
+      expect(label.y).toBeLessThan(icon.y + icon.h)
+      expect(icon.x).toBeGreaterThanOrEqual(step.x)
+      expect(icon.x + icon.w).toBeLessThanOrEqual(step.x + step.w)
+    }
+    expect(problemsWithoutIcons("how-it-works", { steps: given })).toEqual([])
+  })
+
+  it("runs the steps top to bottom in a box too narrow for them across, dropping the icons", () => {
+    const given = steps(4).map((step) => ({ ...step, icon: "check" }))
+    const flow = drawn({ steps: given }, { w: 624 })
+    for (const n of [2, 3, 4]) {
+      expect(flow.box(`Marker ${String(n)}`).x).toBeCloseTo(flow.box("Marker 1").x)
+      expect(flow.box(`Marker ${String(n)}`).y).toBeGreaterThan(flow.box(`Caption ${String(n - 1)}`).y)
+    }
+    expect(flow.has("Icon 1")).toBe(false)
+    expect(flow.joins("Marker 1 to Marker 2")).toEqual(["Marker 1", "Marker 2"])
+    expect(flow.problems()).toEqual([])
+  })
+
+  it("starts each caption under its label when the steps run top to bottom, in every style", () => {
+    for (const look of styles) {
+      const flow = drawn({}, { w: 624 }, look.theme)
+      for (const n of [1, 2, 3, 4])
+        expect(flow.box(`Caption ${String(n)}`).x, look.id).toBeCloseTo(flow.box(`Label ${String(n)}`).x)
+    }
+  })
+
+  const refused = (props: object) => () => block("how-it-works", props, { theme, size })
+
+  it.each([
+    ["two steps", { steps: steps(2) }, /before-and-after/],
+    ["six steps", { steps: steps(6) }, /process-flow/],
+    [
+      "a step with no label",
+      { steps: steps(3).map((step, at) => (at === 0 ? { ...step, label: " " } : step)) },
+      /label/,
+    ],
+    [
+      "icons on some steps only",
+      { steps: steps(3).map((step, at) => (at === 0 ? { ...step, icon: "check" } : step)) },
+      /every step an icon or none/,
+    ],
+    [
+      "icons from two families",
+      { steps: steps(3).map((step, at) => ({ ...step, icon: at === 0 ? "phosphor/check" : "check" })) },
+      /one icon family/,
+    ],
+    ["an icon that is not an icon name", { steps: steps(3).map((step) => ({ ...step, icon: "Credit Card" })) }, /icon/],
+  ])("refuses %s, naming steps and what to do instead", (_, props, said) => {
+    expect(refused(props)).toThrow(said)
+    expect(refused(props)).toThrow(expect.objectContaining({ field: "steps" }))
+  })
+})

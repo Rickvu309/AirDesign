@@ -6,10 +6,20 @@ export const header = definePart({
   name: "header",
   group: "text",
   tier: "simple",
-  props: { name: text("Header"), text: text(""), emphasis, size: choice(["small", "regular", "large"], "regular") },
+  props: {
+    name: text("Header"),
+    text: text(""),
+    emphasis,
+    size: choice(["smaller", "small", "regular", "large"], "regular"),
+  },
   variants: emphases,
   settings: {
-    sizes: { small: { style: "body", bold: true }, regular: { style: "heading" }, large: { style: "display" } },
+    sizes: {
+      smaller: { style: "body2", bold: true },
+      small: { style: "body", bold: true },
+      regular: { style: "heading" },
+      large: { style: "display" },
+    },
   },
   build: ({ size, ...words }, { sizes }) => textLayer(words, sizes[size]),
 })

@@ -1,0 +1,165 @@
+import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
+import type { Child, LayoutProps } from "../block-tree.js"
+import type { Kit } from "../parts/definition.js"
+import { defineBlock } from "./definition.js"
+
+const rules = blockRules({ fewest: 3, most: 5 })
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const iconName = /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/
+
+type Step = Item<"label" | "caption", "icon">
+type Form = "across" | "down"
+type Places = {
+  readonly root: LayoutProps
+  readonly step: (at: number, row: number) => LayoutProps
+  readonly note: (at: number, row: number) => LayoutProps
+  readonly direction: "right" | "down"
+}
+
+const refuse = (note: string): never => {
+  throw new BlockPropertyError("steps", `how-it-works: ${note}`)
+}
+
+function iconsOf(steps: readonly Step[]): readonly string[] {
+  if (steps.length < rules.fewest)
+    refuse("show three steps or more; show two states as before-and-after, or write one sentence with an arrow")
+  if (steps.length > rules.most)
+    refuse("show five steps at most; use process-flow for six or more, or group them into three to five phases")
+  steps.forEach(({ label }, at) => {
+    if (label.trim() === "") refuse(`give step ${String(at + 1)} a label`)
+  })
+  const icons = steps.map(({ icon = "" }) => icon.trim())
+  const given = icons.filter((icon) => icon !== "")
+  if (given.length === 0) return []
+  if (given.length < icons.length) refuse("give every step an icon or none")
+  const wrong = given.find((icon) => !iconName.test(icon))
+  if (wrong !== undefined) refuse(`the icon ${JSON.stringify(wrong)} must be a Lucide icon name, such as credit-card`)
+  const families = new Set(given.map((icon) => (icon.includes("/") ? icon.slice(0, icon.indexOf("/")) : "lucide")))
+  if (families.size > 1) refuse("draw every icon from one icon family")
+  return icons
+}
+
+function placesOf(form: Form, count: number): Places {
+  if (form === "across")
+    return {
+      root: {
+        layout: {
+          mode: "grid",
+          columns: Array.from({ length: count }, () => ({ fr: 1 })),
+          rows: ["hug", "hug"],
+          gap: "{gap.related}",
+          padding: flat,
+        },
+      },
+      step: (at) => ({
+        cell: { row: 0, col: at },
+        layout: { mode: "column", gap: "{space.300}", padding: { ...flat, r: "{space.400}" }, align: "top-left" },
+      }),
+      note: (at) => ({
+        cell: { row: 1, col: at },
+        layout: { mode: "column", gap: 0, padding: { ...flat, r: "{space.400}" }, align: "top-left" },
+      }),
+      direction: "right",
+    }
+  return {
+    root: { layout: { mode: "grid", columns: [{ fr: 1 }], rows: ["hug"], gap: "{gap.related}", padding: flat } },
+    step: (at, row) => ({
+      cell: { row, col: 0 },
+      layout: {
+        mode: "row",
+        gap: "{space.250}",
+        padding: { ...flat, t: at === 0 ? 0 : "{gap.group}" },
+        align: "center-left",
+      },
+    }),
+    note: (_, row) => ({
+      cell: { row, col: 0 },
+      layout: { mode: "column", gap: 0, padding: { ...flat, l: "{space.800}" }, align: "top-left" },
+    }),
+    direction: "down",
+  }
+}
+
+function titleOf(kit: Kit, n: string, label: string, icon: string): Child {
+  const named = kit.part("header", { name: `Label ${n}`, text: label, size: "smaller" })
+  if (icon === "") return named
+  return {
+    type: "frame",
+    name: `Title ${n}`,
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
+    },
+    children: [kit.part("icon-badge", { name: `Icon ${n}`, icon, size: "small" }), named],
+  }
+}
+
+export const howItWorks = defineBlock({
+  name: "how-it-works",
+  need: "explain",
+  purpose: "Explain how something works in a few numbered steps.",
+  guidance:
+    "Give three to five steps in the order they happen: a short label in the same grammatical form, and a caption of one or two lines saying what happens. Icons are optional: give every step one or none. For two states use before-and-after; for six or more steps use process-flow; for work with owners and dates use next-steps. A narrow box runs the steps top to bottom without icons.",
+  layout: "sequence",
+  minimum: { across: blockRules({ w: 1200 }), down: blockRules({ w: 624 }) },
+  props: {
+    steps: items(
+      ["label", "caption"],
+      [
+        { label: "Pay by card", caption: "Anywhere that takes Visa" },
+        { label: "Earn cashback", caption: "2% back on every purchase" },
+        { label: "Watch it add up", caption: "See it in the app the next day" },
+        { label: "Get paid monthly", caption: "Sent to your bank on the 1st" },
+      ],
+      { min: 2, max: 6 },
+      ["icon"],
+    ),
+  },
+  variants: [],
+  forms: ["across", "down"],
+  build: ({ steps }, kit, form) => {
+    const given = iconsOf(steps)
+    const icons = form === "across" ? given : []
+    const places = placesOf(form, steps.length)
+    const told = steps.map(({ caption }) => caption.trim() !== "")
+    const laid = steps.flatMap(({ label, caption }, at) => {
+      const n = String(at + 1)
+      const row = at + told.slice(0, at).filter(Boolean).length
+      const step: Child = {
+        type: "frame",
+        name: `Step ${n}`,
+        props: { sizing: { w: "fill", h: "hug" }, ...places.step(at, row) },
+        children: [
+          kit.part("marker-number", { name: `Marker ${n}`, number: at + 1, size: "large" }),
+          titleOf(kit, n, label, icons[at] ?? ""),
+        ],
+      }
+      if (!told[at]) return [step]
+      const note: Child = {
+        type: "frame",
+        name: `Note ${n}`,
+        props: { sizing: { w: "fill", h: "hug" }, ...places.note(at, row + 1) },
+        children: [kit.part("caption", { name: `Caption ${n}`, text: caption })],
+      }
+      return [step, note]
+    })
+    const joins = steps.slice(1).map((_, at) =>
+      kit.part("branch", {
+        name: `Marker ${String(at + 1)} to Marker ${String(at + 2)}`,
+        from: `Marker ${String(at + 1)}`,
+        to: `Marker ${String(at + 2)}`,
+        direction: places.direction,
+      }),
+    )
+    return {
+      type: "frame",
+      name: "How it works",
+      props: {
+        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        ...places.root,
+      },
+      children: [...laid, ...joins],
+    }
+  },
+})

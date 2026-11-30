@@ -223,6 +223,7 @@
   "part.icon-badge.radius.circle": "{radius.full}",
   "part.icon-badge.radius.square": "{radius.card}",
   "part.marker-number.size": "{space.500}",
+  "part.marker-number.size.large": "{sizing.marker}",
   "part.marker-number.radius": "{radius.full}",
   "part.avatar.size.small": "{sizing.avatar.small}",
   "part.avatar.size.medium": "{sizing.avatar.medium}",
