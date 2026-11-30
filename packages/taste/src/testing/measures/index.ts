@@ -4,6 +4,7 @@ import { architecture } from "./architecture.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { beforeAndAfter } from "./before-and-after.js"
+import { bubble } from "./bubble.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { checklist } from "./checklist.js"
 import { column } from "./column.js"
@@ -98,6 +99,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   area,
   bar,
   "before-and-after": beforeAndAfter,
+  bubble,
   "cause-and-effect": causeAndEffect,
   checklist,
   column,

@@ -40,6 +40,18 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     note: "Mar: till outage, no count",
     title: "",
   },
+  bubble: {
+    items: [
+      ["North", 4, 12, 90],
+      ["South", 7, 9, 40],
+      ["East", 2, 15, 60],
+      ["West", 5, 6, null],
+    ],
+    named: ["North"],
+    size: "headcount",
+    note: "West: headcount not yet counted",
+    title: "",
+  },
   "column-with-line": {
     periods: ["Q1", "Q2", "Q3", "Q4"],
     columns: [["Net cash flow, $B", [12, -8, 20, 15]]],

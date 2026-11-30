@@ -1,0 +1,744 @@
+{
+  "block": "bubble",
+  "definition": "sha256:8f9ddb07d9d04102cf71ce457f1e3973013782ae14161a0b4c069f89e848cf59",
+  "checklist": "sha256:c199d9714f10aa7f4761476c0577be220395a1bf9d5608fb7ed44fa720a9bfc5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "bubble-area": {
+        "answer": "yes",
+        "evidence": "Cloud (420) is about 75 px wide and Devices (380) about 71 px, a ratio near 0.95 that matches the square root of 380/420, not the plain value ratio of 0.90."
+      },
+      "bubble-third-measure-matters": {
+        "answer": "yes",
+        "evidence": "The subtitle names revenue as the third measure, the key says bubble area shows revenue, and the two named bubbles carry 420 and 380, so size is part of the message."
+      },
+      "bubble-size-key": {
+        "answer": "yes",
+        "evidence": "Text above the plot reads 'Bubble area shows revenue, $M; the largest, Cloud, is 420': measure, unit and a reference value."
+      },
+      "bubble-overlap-visible": {
+        "answer": "yes",
+        "evidence": "All ten grey and blue bubbles sit apart with clear white space between them, so no overlap hides an edge."
+      },
+      "bubble-labels": {
+        "answer": "yes",
+        "evidence": "The two blue bubbles the title is about are named 'Cloud 420' and 'Devices 380' directly above them; the grey bubbles are unnamed context."
+      },
+      "bubble-colour-groups": {
+        "answer": "yes",
+        "evidence": "Colour only separates two blue highlighted bubbles from grey ones and encodes no fourth measure, so no group key is required."
+      },
+      "bubble-positive-size": {
+        "answer": "yes",
+        "evidence": "Every bubble is drawn with a real positive area, and the labelled values 420 and 380 are positive."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars on this slide, only bubbles."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no vertical columns on this slide."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark appears in the chart."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The chart has no line series, only unconnected bubbles."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All axis ticks and labels (0 to 40, 0 to 15, 420, 380) are non-negative, so no negative format is in play."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The only value labels are 420 and 380, three digits each, and the axis ticks are 0, 5, 10, 15 and 0 to 40."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bubble labels and dark slate axis numbers sit on a white background and read easily, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Cloud 420' sits just above the right blue bubble and 'Devices 380' just above the left blue bubble, with no other bubble nearby to confuse them."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use Cloud and Devices, and the key and subtitle use the same word, revenue, for the sized measure."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Bubble labels, axis titles and tick labels are all set horizontally, including the y-axis title at the top left."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category names are the short words Cloud and Devices, so no long name needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so no label boxes need a shared right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a clean sans serif face with no serifs."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only FY25, $M and % appear, which are standard; no invented short forms are used to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Label text is black or dark slate on white with strong contrast, not pale grey."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline 'Cloud grows fast; the next-largest line barely grows' and a subtitle sit above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states a finding the plot shows: the Cloud bubble sits far right at about 14% growth while the Devices bubble sits far left at about 2%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with 'Cloud grows fast', the key point, before the contrast clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Product lines by revenue growth, margin and revenue, FY25' names the measures and period; geography does not apply to a product-line chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a bubble chart, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the subject (product lines), the measures and the period FY25, with units % and $M on the axes and key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold headline and slate-grey subtitle on white are both comfortably above 4.5:1."
+      }
+    },
+    "consulting": {
+      "bubble-area": {
+        "answer": "yes",
+        "evidence": "Cloud (420) measures about 75 px across and Devices (380) about 71 px, a ratio near 0.95 that fits an area scale rather than a diameter scale."
+      },
+      "bubble-third-measure-matters": {
+        "answer": "yes",
+        "evidence": "The subtitle and the key both put revenue on bubble size, and the labels 'Cloud 420' and 'Devices 380' make the size comparison the point."
+      },
+      "bubble-size-key": {
+        "answer": "yes",
+        "evidence": "The line 'Bubble area shows revenue, $M; the largest, Cloud, is 420' gives the measure, its unit and a reference value."
+      },
+      "bubble-overlap-visible": {
+        "answer": "yes",
+        "evidence": "No bubbles touch on this slide; each grey and blue disc has empty space around it."
+      },
+      "bubble-labels": {
+        "answer": "yes",
+        "evidence": "The two bright blue bubbles are named beside them with 'Cloud 420' and 'Devices 380'; the grey ones are background and left unnamed."
+      },
+      "bubble-colour-groups": {
+        "answer": "yes",
+        "evidence": "Colour is only emphasis, bright blue for the two subjects and grey for the rest, with no fourth measure encoded."
+      },
+      "bubble-positive-size": {
+        "answer": "yes",
+        "evidence": "All ten discs have positive area and the printed sizes 420 and 380 are positive."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns are drawn."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are present."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is shown."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every number on the slide is zero or positive, so no negative formatting occurs."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Value labels 420 and 380 are three digits and axis ticks are short round numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bubble labels and mid-grey axis numbers on white remain clearly readable, at or above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits right above its blue bubble, 'Cloud 420' over the right one and 'Devices 380' over the left."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same plain words, Cloud, Devices and revenue, are used in the labels, key and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including both axis titles, runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are one short word each, so there is nothing long to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars or bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the ordinary FY25, $M and % appear; no new abbreviation is coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels are black and mid-grey on white; none is pale enough to fall below 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark headline with a grey subtitle sits above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline 'Cloud grows fast; the next-largest line barely grows' matches the plot: Cloud far right near 14%, Devices far left near 2%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key claim, 'Cloud grows fast', comes first in the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle lists the measures (revenue growth, margin, revenue) and the period FY25; no geography is relevant here."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is a bubble chart rather than a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title block names product lines, the measures and FY25, and the units (% and $M) are given on the axes and key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A very dark navy headline and mid-grey subtitle on white both pass 4.5:1 at a glance."
+      }
+    },
+    "editorial": {
+      "bubble-area": {
+        "answer": "yes",
+        "evidence": "The rust Cloud bubble is about 75 px wide and Devices about 71 px, a 0.95 ratio that fits the square root of 380/420, so area carries the value."
+      },
+      "bubble-third-measure-matters": {
+        "answer": "yes",
+        "evidence": "The subtitle names revenue and the key says bubble area shows revenue; the two named bubbles show 420 and 380, so size belongs to the message."
+      },
+      "bubble-size-key": {
+        "answer": "yes",
+        "evidence": "'Bubble area shows revenue, $M; the largest, Cloud, is 420' sits above the plot with the measure, the unit and a reference value."
+      },
+      "bubble-overlap-visible": {
+        "answer": "yes",
+        "evidence": "The ten bubbles on the cream background are all separate, so no overlapping edges need showing."
+      },
+      "bubble-labels": {
+        "answer": "yes",
+        "evidence": "The two rust bubbles carry 'Cloud 420' and 'Devices 380' just above them; grey bubbles are unnamed background."
+      },
+      "bubble-colour-groups": {
+        "answer": "yes",
+        "evidence": "Rust versus grey is emphasis only and encodes no fourth measure, so no colour key is needed."
+      },
+      "bubble-positive-size": {
+        "answer": "yes",
+        "evidence": "All bubbles are drawn at positive size, and the printed values 420 and 380 are positive."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are in the exhibit."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns are in the exhibit."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark appears."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart, only bubbles."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All displayed numbers are zero or higher, so negative formatting does not arise."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The value labels are 420 and 380 and axis ticks are 0, 5, 10, 15 and 0 to 40, all short."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bubble labels and warm mid-grey axis numbers on the pale cream background read clearly, about 5:1 or better."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Cloud 420' sits over the right rust bubble and 'Devices 380' over the left rust bubble, so each name points to one thing."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels and key use the same terms, Cloud, Devices and revenue."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label and axis title is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are single short words, so no truncation is needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars exist, so there is no label alignment to judge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text, headline and labels alike, is in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard FY25, $M and % are used; nothing is abbreviated to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Label text is near-black or warm grey on cream and stays above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black headline and grey subtitle head the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says Cloud grows fast and the next-largest line barely grows, which the plot shows: Cloud at about 14% on the right, Devices at about 2% on the left."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Cloud grows fast' leads the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measures and the period FY25; geography is not applicable to product lines."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "It is a bubble chart and not a C4 diagram, so the rule is not in play."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle give the subject (product lines), the measures and FY25, with units % and $M shown on the axes and key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and grey subtitle on cream are above 4.5:1."
+      }
+    },
+    "midnight": {
+      "bubble-area": {
+        "answer": "yes",
+        "evidence": "The light blue Cloud disc is about 75 px across and Devices about 71 px, a 0.95 ratio consistent with area scaling for 420 and 380."
+      },
+      "bubble-third-measure-matters": {
+        "answer": "yes",
+        "evidence": "Subtitle and key both name revenue as the sized measure and the two highlighted bubbles carry 420 and 380, so size is part of what the slide says."
+      },
+      "bubble-size-key": {
+        "answer": "yes",
+        "evidence": "The grey-blue line 'Bubble area shows revenue, $M; the largest, Cloud, is 420' states measure, unit and reference value."
+      },
+      "bubble-overlap-visible": {
+        "answer": "yes",
+        "evidence": "On the navy background no bubbles overlap, so every edge is intact."
+      },
+      "bubble-labels": {
+        "answer": "yes",
+        "evidence": "The two light blue bubbles are named beside them, 'Cloud 420' and 'Devices 380' in white; dark grey bubbles are unnamed context."
+      },
+      "bubble-colour-groups": {
+        "answer": "yes",
+        "evidence": "Colour is emphasis only, light blue for the two subjects and dark grey for the rest, with no fourth measure."
+      },
+      "bubble-positive-size": {
+        "answer": "yes",
+        "evidence": "Every bubble has positive area and the sizes shown, 420 and 380, are positive."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear on this dark slide."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns appear."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line series is drawn."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All numbers shown are zero or positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Value labels are the three-digit 420 and 380; ticks are short round numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White bubble labels and light grey-blue axis numbers on dark navy are high contrast, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White 'Cloud 420' sits over the right light blue bubble and 'Devices 380' over the left one."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Cloud, Devices and revenue are the same plain terms in labels, key and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal, including the y-axis title at the top left."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are one short word each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, so no label boxes to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard FY25, $M and % appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey-blue text on dark navy stays well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline with a lighter grey-blue subtitle heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says Cloud grows fast and the next-largest line barely grows, and the plot has Cloud far right near 14% and Devices far left near 2%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the main point, 'Cloud grows fast'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measures and the period FY25; geographic coverage does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle names the subject (product lines), measures and FY25, with % and $M units on the axes and key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and light grey-blue subtitle on navy are clearly above 4.5:1."
+      }
+    },
+    "neutral": {
+      "bubble-area": {
+        "answer": "yes",
+        "evidence": "The cobalt Cloud bubble is about 75 px wide and Devices about 71 px, a 0.95 ratio that matches area scaling of 420 against 380."
+      },
+      "bubble-third-measure-matters": {
+        "answer": "yes",
+        "evidence": "The subtitle names revenue and the key says bubble area shows revenue; with 420 and 380 printed on the two bubbles, size is part of the message."
+      },
+      "bubble-size-key": {
+        "answer": "yes",
+        "evidence": "The line above the plot, 'Bubble area shows revenue, $M; the largest, Cloud, is 420', gives measure, unit and reference value."
+      },
+      "bubble-overlap-visible": {
+        "answer": "yes",
+        "evidence": "All ten bubbles stand apart on the white background; none overlap."
+      },
+      "bubble-labels": {
+        "answer": "yes",
+        "evidence": "The two cobalt bubbles are named 'Cloud 420' and 'Devices 380' right above them; the grey bubbles are unnamed background."
+      },
+      "bubble-colour-groups": {
+        "answer": "yes",
+        "evidence": "Colour is only emphasis, cobalt against grey, and encodes no fourth measure."
+      },
+      "bubble-positive-size": {
+        "answer": "yes",
+        "evidence": "All bubbles are drawn at positive size and the shown values 420 and 380 are positive."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark is shown."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is on the slide."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every number visible is zero or positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Only 420 and 380 appear as value labels and axis ticks are short round numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bubble labels and mid-grey axis numbers on pure white are clearly legible, at least 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits directly above its own cobalt bubble, with 'Cloud 420' at the right and 'Devices 380' at the left."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels, key and subtitle share the words Cloud, Devices and revenue."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and axis titles are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are single short words, so nothing is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, so nothing to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only FY25, $M and % are used, all standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Text is black or mid-grey on white, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline and a grey subtitle sit above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline claims Cloud grows fast while the next-largest line barely grows, and the plot confirms it with Cloud near 14% and Devices near 2% growth."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Cloud grows fast' opens the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the measures and period FY25; no geography applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is a bubble chart, not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the subject (product lines), measures and FY25, and units are on the axes and key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline and mid-grey subtitle on white pass 4.5:1."
+      }
+    },
+    "technical": {
+      "bubble-area": {
+        "answer": "yes",
+        "evidence": "The navy Cloud bubble is about 75 px wide and Devices about 71 px, a ratio near 0.95 that fits area scaling rather than diameter scaling."
+      },
+      "bubble-third-measure-matters": {
+        "answer": "yes",
+        "evidence": "Subtitle and key both say revenue is the sized measure, and the labels 'Cloud 420' and 'Devices 380' make size part of the claim."
+      },
+      "bubble-size-key": {
+        "answer": "yes",
+        "evidence": "'Bubble area shows revenue, $M; the largest, Cloud, is 420' is printed above the plot: measure, unit and reference value."
+      },
+      "bubble-overlap-visible": {
+        "answer": "yes",
+        "evidence": "No two bubbles touch on the pale background, so overlap edges are not an issue."
+      },
+      "bubble-labels": {
+        "answer": "yes",
+        "evidence": "The two navy bubbles are labelled 'Cloud 420' and 'Devices 380' above them; the grey bubbles are unlabelled context."
+      },
+      "bubble-colour-groups": {
+        "answer": "yes",
+        "evidence": "Navy against grey is emphasis only, with no fourth measure encoded in colour."
+      },
+      "bubble-positive-size": {
+        "answer": "yes",
+        "evidence": "All bubbles have positive area and the stated sizes 420 and 380 are positive."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns are drawn."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All numbers on the slide are non-negative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Value labels are three digits (420, 380) and axis ticks are short round numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bubble labels and slate axis numbers on the near-white blue-tinted background read clearly, above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label hovers directly over its navy bubble, 'Cloud 420' on the right and 'Devices 380' on the left."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels, key and subtitle use the same terms, Cloud, Devices and revenue."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal, including the y-axis title at the top left."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short single words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, so no label box alignment applies."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text uses a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only FY25, $M and % appear, none newly invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate text on a near-white background stays above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark navy headline and a slate subtitle head the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says Cloud grows fast and the next-largest line barely grows; the plot shows Cloud at about 14% and Devices at about 2% growth."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with the key point, 'Cloud grows fast'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle lists the measures and FY25; geography does not apply here."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a bubble chart and not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title block names product lines, the measures and FY25, with % and $M units on the axes and key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and slate subtitle on near-white are above 4.5:1."
+      }
+    }
+  }
+}
