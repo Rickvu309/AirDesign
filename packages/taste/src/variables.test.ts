@@ -104,6 +104,8 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "ring.4",
     "lane",
     "post",
+    "hub",
+    "hub.item",
     "dotRow",
     "dotRow.compact",
     "accent.w",

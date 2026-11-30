@@ -31,6 +31,7 @@ import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
 import { featureMatrix } from "./feature-matrix.js"
 import { findingsAndImplications } from "./findings-and-implications.js"
+import { fishbone } from "./fishbone.js"
 import { flowchart } from "./flowchart.js"
 import { framework } from "./framework.js"
 import { funnel } from "./funnel.js"
@@ -42,6 +43,7 @@ import { heroPicture } from "./hero-picture.js"
 import { histogram } from "./histogram.js"
 import { historyTimeline } from "./history-timeline.js"
 import { howItWorks } from "./how-it-works.js"
+import { hubAndSpoke } from "./hub-and-spoke.js"
 import { hypothesis } from "./hypothesis.js"
 import { iconGrid } from "./icon-grid.js"
 import { issueTree } from "./issue-tree.js"
@@ -98,6 +100,7 @@ import { spectrum } from "./spectrum.js"
 import { stackedColumn } from "./stacked-column.js"
 import { stageGate } from "./stage-gate.js"
 import { statStrip } from "./stat-strip.js"
+import { stakeholderMap } from "./stakeholder-map.js"
 import { statement } from "./statement.js"
 import { swimlaneFlow } from "./swimlane-flow.js"
 import { swot } from "./swot.js"
@@ -155,6 +158,7 @@ export const definitions = [
   driverEquation,
   featureMatrix,
   findingsAndImplications,
+  fishbone,
   flowchart,
   framework,
   funnel,
@@ -166,6 +170,7 @@ export const definitions = [
   histogram,
   historyTimeline,
   howItWorks,
+  hubAndSpoke,
   hypothesis,
   iconGrid,
   issueTree,
@@ -221,6 +226,7 @@ export const definitions = [
   spectrum,
   stackedColumn,
   stageGate,
+  stakeholderMap,
   statement,
   statStrip,
   swimlaneFlow,

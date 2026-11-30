@@ -115,6 +115,8 @@
   "sizing.ring.4": 150,
   "sizing.lane": 176,
   "sizing.post": 216,
+  "sizing.hub": 456,
+  "sizing.hub.item": 228,
   "sizing.dotRow": "{space.800}",
   "sizing.dotRow.compact": "{space.500}",
   "sizing.accent.w": 96,
