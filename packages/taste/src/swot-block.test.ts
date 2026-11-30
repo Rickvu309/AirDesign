@@ -30,9 +30,9 @@ function drawn(props: object, look = "consulting", format = formats[0]!, w?: num
   }
 }
 
-const refusal = (props: object) => {
+const refusal = (props: object, w?: number) => {
   try {
-    drawn(props)
+    drawn(props, "consulting", formats[0], w)
   } catch (error) {
     return error as Error & { field?: string }
   }
@@ -49,6 +49,33 @@ describe("the SWOT", () => {
         for (const { minimum } of forms)
           expect(drawn({}, id, format, minimum.w).problems, String(minimum.w)).toEqual([])
       })
+
+  it("stays inside the slide's body at its own width and at every form's minimum in every style and format", () => {
+    for (const format of formats)
+      for (const { id, theme } of styles) {
+        const body = Number(variablesOf(theme, format.size)["layout.region.body.h"])
+        for (const w of [undefined, ...forms.map(({ minimum }) => minimum.w)])
+          expect(drawn({}, id, format, w).root.box.h, `${id} ${format.name} ${String(w)}`).toBeLessThanOrEqual(body)
+      }
+  })
+
+  it("sets smaller words rather than run past the body, and refuses points that pass it even then in the box it is placed in", () => {
+    const { theme } = style("consulting")!
+    const size = formats[0]!.size
+    const body = Number(variablesOf(theme, size)["layout.region.body.h"])
+    const points = (count: number) =>
+      Array.from({ length: count }, (_, at) => `Finding ${String(at + 1)} that wraps in a narrow cell`).join("\n")
+    const longer = { strengths: points(4), weaknesses: points(4) }
+    const tree = block("swot", longer, { theme, size })
+    expect((tree.props as { origin: { form?: string } }).origin.form).toBe("compact")
+    expect(drawn(longer).root.box.h).toBeLessThanOrEqual(body)
+    const narrow = refusal(longer, forms[1]!.minimum.w)
+    expect(narrow).toMatchObject({ field: "strengths" })
+    expect(narrow.message).toMatch(/px/)
+    expect(narrow.message).toMatch(/own slide/)
+    const six = { strengths: points(6), weaknesses: points(6), opportunities: points(6), threats: points(6) }
+    expect(refusal(six)).toMatchObject({ field: "strengths" })
+  })
 
   it("lays the four groups out two by two in S-W-O-T order, helpful on the left and internal on top", () => {
     const { groups, nameOf } = drawn({})

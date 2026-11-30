@@ -1,6 +1,8 @@
+import type { Props, Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock, type Room } from "./definition.js"
+import { laidOut } from "./laid-out.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const counts = blockRules({ points: 6 })
@@ -28,6 +30,22 @@ const pointsIn = (property: string, written: string): readonly string[] => {
   return lines
 }
 
+function fitBody(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
+  const h = Number(variables["layout.region.body.h"])
+  const props = tree.props as Props
+  const drawn = laidOut({ ...tree, props: { ...props, box: { ...props.box, w: room.w ?? props.box.w } } }, theme, h)
+  if (drawn === undefined || drawn.box.h <= h) return
+  const origin = props.origin as { props: Readonly<Record<string, string>> }
+  const pointsOf = (property: string) => pointsIn(property, origin.props[property]!).length
+  const longest = groups
+    .map(({ property }) => property)
+    .reduce((most, each) => (pointsOf(each) > pointsOf(most) ? each : most))
+  throw new BlockPropertyError(
+    longest,
+    `swot: these points need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px, even in smaller words. Cut each group to the points that decide the position, or give ${longest} its own slide and keep the four groups as the summary.`,
+  )
+}
+
 const groupProperty = (title: string, sample: string) =>
   text(sample, `${title.toLowerCase()}, one point a line, up to ${String(counts.points)}`)
 
@@ -42,19 +60,16 @@ export const swot = defineBlock({
   forms: ["regular", "compact"],
   props: {
     subject: text("Westport Haulage, FY26", 'the subject these groups are about, or "" where the slide title names it'),
-    strengths: groupProperty(
-      "Strengths",
-      "Lowest cost per mile\nOwn fleet of 240 trucks\nOn-time delivery at 92%\nThree depots at the port",
-    ),
+    strengths: groupProperty("Strengths", "Lowest cost per mile\nOwn fleet of 240 trucks\nOn-time delivery at 92%"),
     weaknesses: groupProperty(
       "Weaknesses",
-      "One customer, 34% of sales\nNo tracking after pickup\nDriver turnover at 28%",
+      "One client, 34% of sales\nNo tracking after pickup\nDriver turnover at 28%",
     ),
     opportunities: groupProperty(
       "Opportunities",
-      "Port volumes up 6% a year\nTwo rivals up for sale\nRules favouring new fleets",
+      "Port volume up 6% a year\nTwo rivals up for sale\nGrants for new trucks",
     ),
-    threats: groupProperty("Threats", "Diesel up 18% this year\nA national rival nearby\n7,000 driver jobs unfilled"),
+    threats: groupProperty("Threats", "Diesel up 18% this year\nA national rival nearby\nA 7,000-driver shortage"),
   },
   variants: [],
   build: (props, kit, form) => {
@@ -102,4 +117,5 @@ export const swot = defineBlock({
       ],
     }
   },
+  fit: fitBody,
 })
