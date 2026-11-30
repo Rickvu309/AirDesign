@@ -1,12 +1,12 @@
 {
   "block": "process-flow",
-  "definition": "sha256:4170575f90a6970db55f39d4678c2ff7cc6cfeb75a02711cfd757a07135ba837",
+  "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
   "checklist": "sha256:1de30f62b356fa52bc1c4510ea7b0fc7ea01447aaf9a19a610c8c3810fd941a0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "process-step-count": {
@@ -15,35 +15,35 @@
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Order taken, then picked and packed, then handed to carrier, then delivered; each depends on the one before."
+        "evidence": "An order must be taken, packed, handed over, then delivered, so the sequence is fixed."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "All four steps run left to right on one row with right-pointing arrows."
+        "evidence": "All arrows point left to right along one row."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All four names are short imperative verb phrases and each sits on one line."
+        "evidence": "Headings are all verb-led (Take, Pick, Hand, Deliver) and each fits on one line inside its box."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Pick and pack has the only heavy outline, Take the order carries the filled blue tint, the two pending steps are pale but their dark text is 7.5:1 or better."
+        "evidence": "Pick and pack is the only box with a blue outline, step one shares its blue fill as done, and the two pending boxes are pale grey with dark readable text."
       },
       "process-link-key": {
         "answer": "yes",
-        "evidence": "Every link is the same plain arrow, so no key is needed."
+        "evidence": "Every link is the same thin arrow, so no key is needed."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four boxes share one row and one height, with an arrow from each box to the next."
+        "evidence": "All four boxes share y=280-415, same height, and an arrow touches each next box."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each detail caption starts at its box's left edge, sits just below it and stays within the box width."
+        "evidence": "Each detail sits directly below its box and inside its width, e.g. 'Warehouse team, within two hours' under Pick and pack."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box shows its step name in bold."
+        "evidence": "Each box carries a visible bold name."
       },
       "node-type": {
         "answer": "yes",
@@ -51,357 +51,357 @@
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; each box still has a one-line explanation below."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+        "evidence": "Not a C4 container or component diagram; rule cannot apply."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Shape and size carry no C4 meaning; all boxes are the same plain rectangle."
+        "evidence": "Not a C4 diagram; all nodes are same-size rectangles."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways appear."
+        "evidence": "Not a BPMN diagram and no gateways are drawn."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; fill only separates done and current steps from pending ones, applied consistently."
+        "evidence": "Not a C4 diagram; the same blue is used for both filled boxes and the same pale grey for pending."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Measured contrast is about 7.5:1 for step names on their fills and 6.4:1 for the detail text on the page."
+        "evidence": "Near-black bold names on light blue and pale grey, and slate descriptions on white, all exceed 4.5:1."
       }
     },
     "consulting": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+        "evidence": "Four steps are shown."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Order taken, then picked and packed, then handed to carrier, then delivered; each depends on the one before."
+        "evidence": "Order, pack, hand to carrier and deliver must happen in that order."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "All four steps run left to right on one row with right-pointing arrows."
+        "evidence": "Arrows all run left to right on a single row."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All four names are short imperative verb phrases and each sits on one line."
+        "evidence": "Verb-led headings, each on one line within its box."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Pick and pack has the only heavy outline, Take the order carries the filled periwinkle tint, the two pending steps are pale but their dark text is 9.1:1 or better."
+        "evidence": "Pick and pack has the bright blue outline; done step has the periwinkle fill; pending grey boxes have dark legible text."
       },
       "process-link-key": {
         "answer": "yes",
-        "evidence": "Every link is the same plain arrow, so no key is needed."
+        "evidence": "Only one arrow style is used."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four boxes share one row and one height, with an arrow from each box to the next."
+        "evidence": "Boxes share the same top, height and row, with arrows touching the next box."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each detail caption starts at its box's left edge, sits just below it and stays within the box width."
+        "evidence": "Each description sits below its box within the box width, e.g. 'Two carriers, one pickup a day' under Hand to carrier."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box shows its step name in bold."
+        "evidence": "Each node displays a bold name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not C4; rule does not apply."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not C4; each node has a short description anyway."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+        "evidence": "Not a C4 container or component; rule cannot apply."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Shape and size carry no C4 meaning; all boxes are the same plain rectangle."
+        "evidence": "Not C4; nodes are identical rectangles."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways appear."
+        "evidence": "Not BPMN; no gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; fill only separates done and current steps from pending ones, applied consistently."
+        "evidence": "Not C4; fill colours are used consistently for done versus pending."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Measured contrast is about 9.1:1 for step names on their fills and 5.8:1 for the detail text on the page."
+        "evidence": "Near-black navy names on periwinkle and light grey fill, grey descriptions on white, all exceed 4.5:1."
       }
     },
     "editorial": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+        "evidence": "Four steps on the cream slide."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Order taken, then picked and packed, then handed to carrier, then delivered; each depends on the one before."
+        "evidence": "The steps follow a necessary order from taking the order to delivery."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "All four steps run left to right on one row with right-pointing arrows."
+        "evidence": "All arrows point rightward on one line."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All four names are short imperative verb phrases and each sits on one line."
+        "evidence": "Verb-first headings, all on single lines."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Pick and pack has the only heavy outline, Take the order carries the filled terracotta tint, the two pending steps are pale but their dark text is 8.6:1 or better."
+        "evidence": "Pick and pack alone has a rust outline, step one shares the terracotta fill, pending boxes are pale beige with dark readable text."
       },
       "process-link-key": {
         "answer": "yes",
-        "evidence": "Every link is the same plain arrow, so no key is needed."
+        "evidence": "All links are the same thin arrow."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four boxes share one row and one height, with an arrow from each box to the next."
+        "evidence": "Four boxes share the same height and row, joined by touching arrows."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each detail caption starts at its box's left edge, sits just below it and stays within the box width."
+        "evidence": "Each description sits under its own box within its width, e.g. 'Next day for 94% of parcels' wraps under Deliver."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box shows its step name in bold."
+        "evidence": "Each node has a visible bold name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; rule does not apply."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not C4; descriptions are present anyway."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+        "evidence": "Not a C4 container or component; rule cannot apply."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Shape and size carry no C4 meaning; all boxes are the same plain rectangle."
+        "evidence": "Not C4; all nodes are same-size rectangles."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways appear."
+        "evidence": "Not BPMN; no gateways drawn."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; fill only separates done and current steps from pending ones, applied consistently."
+        "evidence": "Not C4; terracotta and beige are applied consistently."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Measured contrast is about 8.6:1 for step names on their fills and 6.0:1 for the detail text on the page."
+        "evidence": "Near-black names on #d9b3a0-ish and beige fills, brown-grey descriptions on cream, all above 4.5:1."
       }
     },
     "midnight": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+        "evidence": "Four steps on the navy slide."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Order taken, then picked and packed, then handed to carrier, then delivered; each depends on the one before."
+        "evidence": "The steps must run order, pack, carrier, delivery."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "All four steps run left to right on one row with right-pointing arrows."
+        "evidence": "Light arrows run left to right only."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All four names are short imperative verb phrases and each sits on one line."
+        "evidence": "Headings all begin with a verb and sit on one line."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Pick and pack has the only heavy outline, Take the order carries the filled navy tint, the two pending steps are pale but their dark text is 8.0:1 or better."
+        "evidence": "Pick and pack has a light blue outline; step one shares the mid-blue fill; pending boxes are dark navy but their white names stay clearly legible."
       },
       "process-link-key": {
         "answer": "yes",
-        "evidence": "Every link is the same plain arrow, so no key is needed."
+        "evidence": "Every link uses the same arrow style."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four boxes share one row and one height, with an arrow from each box to the next."
+        "evidence": "Boxes share one row and height with arrows touching the next box."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each detail caption starts at its box's left edge, sits just below it and stays within the box width."
+        "evidence": "Each grey description sits beneath its own box within its width."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box shows its step name in bold."
+        "evidence": "Each node shows a bold white name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not C4; rule does not apply."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not C4; descriptions are present anyway."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+        "evidence": "Not a C4 container or component; rule cannot apply."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Shape and size carry no C4 meaning; all boxes are the same plain rectangle."
+        "evidence": "Not C4; nodes are uniform rectangles."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways appear."
+        "evidence": "Not BPMN; no gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; fill only separates done and current steps from pending ones, applied consistently."
+        "evidence": "Not C4; fills are consistent for done and pending."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Measured contrast is about 8.0:1 for step names on their fills and 7.4:1 for the detail text on the page."
+        "evidence": "White names on #344b7a-ish and dark navy, and grey-blue descriptions on near-black navy, exceed 4.5:1."
       }
     },
     "neutral": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+        "evidence": "Four steps are drawn."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Order taken, then picked and packed, then handed to carrier, then delivered; each depends on the one before."
+        "evidence": "Take, pick, hand over and deliver must go in this order."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "All four steps run left to right on one row with right-pointing arrows."
+        "evidence": "All arrows go left to right."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All four names are short imperative verb phrases and each sits on one line."
+        "evidence": "All headings are verb-led and on one line."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Pick and pack has the only heavy outline, Take the order carries the filled blue tint, the two pending steps are pale but their dark text is 9.4:1 or better."
+        "evidence": "Pick and pack has the strongest blue outline; step one has the same lavender fill; pending boxes are pale grey with black readable names."
       },
       "process-link-key": {
         "answer": "yes",
-        "evidence": "Every link is the same plain arrow, so no key is needed."
+        "evidence": "Only one arrow style used."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four boxes share one row and one height, with an arrow from each box to the next."
+        "evidence": "Same-height boxes share a row with touching arrows."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each detail caption starts at its box's left edge, sits just below it and stays within the box width."
+        "evidence": "Each description sits right under its step inside its width."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box shows its step name in bold."
+        "evidence": "Each box has a bold visible name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; rule does not apply."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not C4; each box has a description anyway."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+        "evidence": "Not C4 container or component; rule cannot apply."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Shape and size carry no C4 meaning; all boxes are the same plain rectangle."
+        "evidence": "Not C4; nodes are uniform rectangles."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways appear."
+        "evidence": "Not BPMN; no gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; fill only separates done and current steps from pending ones, applied consistently."
+        "evidence": "Not C4; colours used consistently."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Measured contrast is about 9.4:1 for step names on their fills and 6.0:1 for the detail text on the page."
+        "evidence": "Near-black names on lavender and pale grey, grey descriptions on white, all above 4.5:1."
       }
     },
     "technical": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+        "evidence": "Four steps appear."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Order taken, then picked and packed, then handed to carrier, then delivered; each depends on the one before."
+        "evidence": "Order, pick, carrier, delivery is a necessary sequence."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "All four steps run left to right on one row with right-pointing arrows."
+        "evidence": "Arrows only point left to right."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All four names are short imperative verb phrases and each sits on one line."
+        "evidence": "Verb-first headings that each fit one line."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Pick and pack has the only heavy outline, Take the order carries the filled blue tint, the two pending steps are pale but their dark text is 8.1:1 or better."
+        "evidence": "Pick and pack has the navy outline; step one shares the blue-grey fill; pending steps are pale with dark legible names."
       },
       "process-link-key": {
         "answer": "yes",
-        "evidence": "Every link is the same plain arrow, so no key is needed."
+        "evidence": "All links are the same arrow."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four boxes share one row and one height, with an arrow from each box to the next."
+        "evidence": "Boxes share the same row and height, arrows touching each next box."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each detail caption starts at its box's left edge, sits just below it and stays within the box width."
+        "evidence": "Descriptions sit under their boxes within each box width."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box shows its step name in bold."
+        "evidence": "Every node has a visible bold name."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; rule does not apply."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not C4; descriptions are present anyway."
       },
       "node-technology": {
         "answer": "yes",
-        "evidence": "Not a C4 container or component diagram, so the rule does not apply."
+        "evidence": "Not a C4 container or component; rule cannot apply."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Shape and size carry no C4 meaning; all boxes are the same plain rectangle."
+        "evidence": "Not C4; uniform rectangles."
       },
       "node-gateway": {
         "answer": "yes",
-        "evidence": "No BPMN gateways appear."
+        "evidence": "Not BPMN; no gateways."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; fill only separates done and current steps from pending ones, applied consistently."
+        "evidence": "Not C4; fills are applied consistently."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Measured contrast is about 8.1:1 for step names on their fills and 7.2:1 for the detail text on the page."
+        "evidence": "Navy-black names on blue-grey and pale fills, slate descriptions on near-white, all above 4.5:1."
       }
     }
   }

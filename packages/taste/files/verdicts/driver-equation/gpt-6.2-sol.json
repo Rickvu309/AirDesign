@@ -1,407 +1,407 @@
 {
   "block": "driver-equation",
-  "definition": "sha256:a941d420fc53eaf449cab13404e3cccc980ac0084898bbdf9ab9fb685711f11c",
+  "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
   "checklist": "sha256:fb5e3838e3ec87f6d952c8f4c8155d971f3f5e5786c0d118e652ad2c9c24cd93",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One equals sign leads from Spend to the single Revenue result."
+        "evidence": "The sole equals sign connects Spend to the Revenue result."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+        "evidence": "Both gaps between the input cards contain a multiplication sign."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+        "evidence": "Both crosses and the equals sign sit between the top and bottom of the cards."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+        "evidence": "Revenue and $96M sit immediately right of the equals sign."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+        "evidence": "Each input has the same size bold name above a smaller value line."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+        "evidence": "Stores identifies 120, Visits identifies 40K per store annually, and Spend identifies $20 per visit."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+        "evidence": "The displayed factors reproduce $96M exactly."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+        "evidence": "120 × 40,000 × $20 gives the displayed $96M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+        "evidence": "The pale cards form a driver equation without a statistical plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+        "evidence": "The rightmost Revenue text is the output of the equation, with no finding-led chart on the slide."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+        "evidence": "The row starts with the input label Stores and has no ONS chart headline."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+        "evidence": "The visible words above the quantities are factor names in a calculation."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slide contains an equation with no statistical chart subtitle."
+        "evidence": "The text beneath Visits describes the factor and there is no statistical chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+        "evidence": "The row links retail revenue factors with arithmetic and contains no C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+        "evidence": "Revenue is an equation result label and there is no IBCS exhibit title."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The lowest sampled contrast is 5.75:1 for the smaller values against their cards."
+        "evidence": "Dark blue-gray detail text stands out on the pale gray cards and white result area."
       }
     },
     "consulting": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One equals sign leads from Spend to the single Revenue result."
+        "evidence": "One equals sign precedes a single Revenue figure."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+        "evidence": "A gray × appears between Stores and Visits and another between Visits and Spend."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+        "evidence": "The signs run through the central height of the three gray panels."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+        "evidence": "The Revenue heading and figure follow the equals sign horizontally."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+        "evidence": "Stores, Visits and Spend have matching serif headings with matching smaller text underneath."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+        "evidence": "The names printed over 120, 40K and $20 identify the store count, visit rate and spend."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+        "evidence": "There is no discrepancy between the visible factors and the revenue figure."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+        "evidence": "120 stores at 40K visits each gives 4.8M visits, and $20 each gives $96M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+        "evidence": "The slide shows a sequence of factor cards and a result, with no statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+        "evidence": "The $96M line is the calculated output of the arithmetic row."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+        "evidence": "There is no ONS headline above the three serif input labels."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+        "evidence": "The serif labels are internal to the equation, so the ONS title condition does not apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slide contains an equation with no statistical chart subtitle."
+        "evidence": "The 40K annual visit text is inside a factor card and there is no chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+        "evidence": "The blue-outlined Visits card sits between two multiplication signs in a retail equation."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+        "evidence": "The figure caption Revenue belongs to the right-hand result and no IBCS title is shown."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The lowest sampled contrast is 5.11:1 for the smaller values against their cards."
+        "evidence": "The dark serif labels and gray values are distinct against light gray and white."
       }
     },
     "editorial": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One equals sign leads from Spend to the single Revenue result."
+        "evidence": "There is one equals sign between the Spend panel and the sole Revenue result."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+        "evidence": "The two brown crosses are multiplication signs in the input gaps."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+        "evidence": "The crosses and equals sign run across the middle of the beige equation band."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+        "evidence": "The far-right Revenue text follows the equals sign on that row."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+        "evidence": "All three beige panels put a matching serif title over a line of smaller figures and detail."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+        "evidence": "The Stores, Visits and Spend headings are adjacent to the quantities they identify."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+        "evidence": "The product of the shown factors is exactly the $96M displayed."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+        "evidence": "Multiplying 120 by 40K and then by $20 gives $96M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+        "evidence": "The three beige inputs and the result compose an equation without a statistical plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+        "evidence": "The only revenue finding is printed as the right-hand output of the equation."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+        "evidence": "There is open space above the equation and no ONS chart headline."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+        "evidence": "Stores through Revenue are calculation labels, with no ONS title to order."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slide contains an equation with no statistical chart subtitle."
+        "evidence": "The smaller lines supply quantity and change details inside the equation, with no chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+        "evidence": "The rust-outlined card is a numeric driver and the slide contains no C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+        "evidence": "Revenue labels the $96M result in the equation and is outside the scope of the IBCS title rule."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The lowest sampled contrast is 5.21:1 for the smaller values against their cards."
+        "evidence": "Near-black labels and dark brown-gray values stand out on the cream and beige surfaces."
       }
     },
     "midnight": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One equals sign leads from Spend to the single Revenue result."
+        "evidence": "The only equals sign leads to the Revenue label and its $96M figure."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+        "evidence": "Two light gray × signs join the three dark input cards."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+        "evidence": "All three signs align at the central height of the dark panels."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+        "evidence": "Revenue is read immediately to the right of the pale equals sign."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+        "evidence": "Each dark card shows a large white driver name with smaller gray figures beneath."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+        "evidence": "120 is under Stores, 40K is under Visits and $20 is under Spend."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+        "evidence": "The visible multiplications give $96M without a rounding difference."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+        "evidence": "120 × 40K × $20 equals the displayed $96M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+        "evidence": "The dark slide depicts three inputs multiplied into a result without a statistical chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+        "evidence": "Revenue and its change appear as the result of the formula and there is no chart headline."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+        "evidence": "The navy space above the equation has no ONS headline."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+        "evidence": "The white headings name the factors and result, with no ONS title to assess."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slide contains an equation with no statistical chart subtitle."
+        "evidence": "The smaller gray text gives factor values and the equation has no statistical subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+        "evidence": "Stores, Visits and Spend are operands in the dark row with no C4 architecture."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+        "evidence": "The far-right $96M is the equation output and the slide has no IBCS exhibit title."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The lowest sampled contrast is 6.31:1 for the smaller values against their cards."
+        "evidence": "White names and light gray figures stand out on the dark navy surfaces."
       }
     },
     "neutral": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One equals sign leads from Spend to the single Revenue result."
+        "evidence": "The row contains one equals sign and one Revenue output."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+        "evidence": "A dark × is centered in each of the two input gaps."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+        "evidence": "The crosses and equals sign share a height inside the gray input band."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+        "evidence": "The unboxed Revenue result immediately follows the equals sign on the right."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+        "evidence": "The inputs share a bold sans serif heading and a smaller regular value line."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+        "evidence": "The headings link 120 with Stores, 40K with Visits and $20 with Spend."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+        "evidence": "The displayed inputs and the $96M output agree exactly."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+        "evidence": "4.8M visits from 120 × 40K at $20 each produce $96M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+        "evidence": "The light gray cards form a multiplication exhibit without a statistical plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+        "evidence": "The calculation concludes with Revenue and there is no general-audience finding-led chart."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+        "evidence": "The slide has no ONS headline above the calculation."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+        "evidence": "The visible headings name terms individually and there is no chart title for this rule."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slide contains an equation with no statistical chart subtitle."
+        "evidence": "The lines beneath the input heads give their values and there is no statistical subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+        "evidence": "Multiplication signs link retail figures, with no software architecture diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+        "evidence": "Revenue names the unboxed result and no IBCS exhibit title appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The lowest sampled contrast is 5.41:1 for the smaller values against their cards."
+        "evidence": "Near-black headings and dark gray values are clear on the gray cards and white canvas."
       }
     },
     "technical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One equals sign leads from Spend to the single Revenue result."
+        "evidence": "A single equals sign separates the input panels from Revenue."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A multiplication sign joins Stores to Visits and another joins Visits to Spend."
+        "evidence": "Visible × symbols join Stores to Visits and Visits to Spend."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The multiplication and equals signs sit near the middle of the horizontal band occupied by the inputs and result."
+        "evidence": "The symbols run along the middle of the shorter blue-gray panels."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue and its $96M value sit immediately right of the equals sign in the same row."
+        "evidence": "The $96M Revenue result occupies the right side of the equals sign."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three cards use a matching-sized name above a matching-sized line that begins with the value."
+        "evidence": "Each input shows a navy driver name of matching size with its smaller value below."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores labels 120, Visits labels 40K per store per year and Spend labels $20 per visit."
+        "evidence": "All three values have distinct driver names directly above them."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "The displayed values multiply to exactly $96M, so there is no mismatch to disclose."
+        "evidence": "The $96M shown needs no rounding reconciliation with the displayed factors."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × $20 comes to the displayed $96M."
+        "evidence": "The printed factors multiply as 120 × 40,000 × $20 = $96,000,000."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows an arithmetic equation with a Revenue result and no statistical chart."
+        "evidence": "The slide has an equation on a pale blue canvas and no statistical plot."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Revenue is shown as the outcome of the equation, and there is no finding-led chart."
+        "evidence": "The revenue change sits inside the equation's result line and there is no finding-led chart."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The slide contains a driver equation with no ONS-style chart headline."
+        "evidence": "There is no ONS headline above the pale blue panels."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The slide displays a driver equation with no ONS-style chart title."
+        "evidence": "The input and output labels are terms in the row and no ONS title is present."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slide contains an equation with no statistical chart subtitle."
+        "evidence": "Annual visits and spend per visit appear as operand units, with no statistical subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The three input cards and the result form an equation, with no C4 diagram."
+        "evidence": "The blue-gray panels hold quantities in a retail calculation and there are no C4 elements."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Revenue is the result of the driver equation, with no IBCS exhibit title or layout visible."
+        "evidence": "Revenue and dollars identify the equation output and the slide shows no IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The lowest sampled contrast is 6.71:1 for the smaller values against their cards."
+        "evidence": "Navy headings and slate-blue figures contrast with the very light blue-gray backgrounds."
       }
     }
   }

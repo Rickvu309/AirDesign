@@ -1,575 +1,575 @@
 {
   "block": "timeline",
-  "definition": "sha256:321019ac06bd7682d2979f8ea466b258b142e56d1f8d761910b575473c6db80d",
+  "definition": "sha256:e9071149d0ecd5ad99b70c8e7c38d60f54efc4941e0844e1df95f8d8ca71fc12",
   "checklist": "sha256:c6b5b13c62bf2f9ca504e3a98130c3a3854cc915960aa121037020bf26f09048",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six events sit as dots on one straight line at y=290, with no second line or break."
+        "evidence": "All six dots sit on one straight horizontal line at y=290 with no second line or break."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "Dates run Q1 2027, Q2 2027, Q3 2027, Q4 2027, Q1 2028, Q2 2028 from left to right."
+        "evidence": "Q1 2027 through Q2 2028 run left to right in order."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "Each event has its quarter printed directly under its dot."
+        "evidence": "Each dot has its quarter label directly beneath it, e.g. 'Q3 2027'."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each text column starts at its own dot's x position, with 280px between dots, so no label could belong to a neighbour."
+        "evidence": "Each label block is left-aligned under its own dot and columns are 280px apart, so none could belong to a neighbour."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "Only one sequence is shown, so a single axis is correct."
+        "evidence": "Only one sequence is shown, so no parallel axes are needed."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The block shows dated milestones as points (pilot, review, opening, decision) with no durations."
+        "evidence": "Points are dated events such as 'Board vote in December' and 'Open in Benelux', not durations."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All markers are the same dark dot, so no key is needed."
+        "evidence": "All markers are identical dark dots, so no key is needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Date, event name and detail sit stacked under one dot, so the label clearly names that event."
+        "evidence": "Each bold event name plus date clearly names the event at its dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain event names such as \"Open in Benelux\" and \"Decide on Germany\" are used consistently with the details."
+        "evidence": "Labels use plain terms like 'Review the pilot' and '120 roles in two hubs'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Event names are short and wrap onto two lines at most; none is cut."
+        "evidence": "No long category names; titles are short and wrap onto two lines at most."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "evidence": "There are no horizontal bars; rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans-serif face (and this is not a UK government chart)."
+        "evidence": "Not a UK government chart; text is sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only \"Q1\"-\"Q4\" and \"$14M\" appear, which are standard; no new abbreviation is invented."
+        "evidence": "Only Q1-Q4 and $14M/M-style figures appear; no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 6.4:1 and event names about 14:1, above 4.5:1."
+        "evidence": "Dark slate titles and grey-slate details on white exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The timeline is not a statistical chart, so a chart title is not required; none is shown."
+        "evidence": "A timeline block, not a statistical chart, with no title drawn; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The timeline is not a finding-led statistical chart, so this rule does not apply."
+        "evidence": "Not a finding-led chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a headline, so this rule does not apply."
+        "evidence": "No headline; not ONS-style; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a title, so this rule does not apply."
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The timeline shows no chart subtitle, so there is nothing to check."
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The timeline is not a C4 diagram, so this rule does not apply."
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The timeline is not an IBCS exhibit, so this rule does not apply."
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 6.4:1 and event names about 14:1, above 4.5:1."
+        "evidence": "Essential text is dark on white, well above 4.5:1."
       }
     },
     "consulting": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six events sit as dots on one straight line at y=290, with no second line or break."
+        "evidence": "Six dots on a single unbroken grey line."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "Dates run Q1 2027, Q2 2027, Q3 2027, Q4 2027, Q1 2028, Q2 2028 from left to right."
+        "evidence": "Dates run Q1 2027 to Q2 2028, left to right."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "Each event has its quarter printed directly under its dot."
+        "evidence": "Each marker has its quarter label directly below it."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each text column starts at its own dot's x position, with 280px between dots, so no label could belong to a neighbour."
+        "evidence": "Each label is left-aligned under its dot with wide gutters between columns."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "Only one sequence is shown, so a single axis is correct."
+        "evidence": "One sequence only."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The block shows dated milestones as points (pilot, review, opening, decision) with no durations."
+        "evidence": "Entries are dated milestones such as 'Decide on Germany', not workstreams with durations."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All markers are the same dark dot, so no key is needed."
+        "evidence": "All markers are the same dark dot; no key needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Date, event name and detail sit stacked under one dot, so the label clearly names that event."
+        "evidence": "Each event title is paired with its date and detail under its own dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain event names such as \"Open in Benelux\" and \"Decide on Germany\" are used consistently with the details."
+        "evidence": "Plain wording such as 'Margin and visits against plan'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "Every label is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Event names are short and wrap onto two lines at most; none is cut."
+        "evidence": "No very long names; titles wrap to two short lines."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "evidence": "No horizontal bars appear."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans-serif face (and this is not a UK government chart)."
+        "evidence": "Not a UK government chart; the labels are sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only \"Q1\"-\"Q4\" and \"$14M\" appear, which are standard; no new abbreviation is invented."
+        "evidence": "Only quarter codes and $14M are used; nothing invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 5.8:1 and event names about 17:1, above 4.5:1."
+        "evidence": "Near-black navy titles and #666 grey details on white exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The timeline is not a statistical chart, so a chart title is not required; none is shown."
+        "evidence": "Not a statistical chart and no title drawn; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The timeline is not a finding-led statistical chart, so this rule does not apply."
+        "evidence": "Not finding-led; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a headline, so this rule does not apply."
+        "evidence": "No headline; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a title, so this rule does not apply."
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The timeline shows no chart subtitle, so there is nothing to check."
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The timeline is not a C4 diagram, so this rule does not apply."
+        "evidence": "Not C4; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The timeline is not an IBCS exhibit, so this rule does not apply."
+        "evidence": "Not IBCS; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 5.8:1 and event names about 17:1, above 4.5:1."
+        "evidence": "Dark text on white exceeds 4.5:1."
       }
     },
     "editorial": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six events sit as dots on one straight line at y=290, with no second line or break."
+        "evidence": "All six dots are on one straight line on the cream slide."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "Dates run Q1 2027, Q2 2027, Q3 2027, Q4 2027, Q1 2028, Q2 2028 from left to right."
+        "evidence": "Q1 2027 to Q2 2028 in order, left to right."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "Each event has its quarter printed directly under its dot."
+        "evidence": "Each dot has a quarter label immediately beneath it."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each text column starts at its own dot's x position, with 280px between dots, so no label could belong to a neighbour."
+        "evidence": "Labels are left-aligned beneath their own dot, with column gaps keeping them distinct."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "Only one sequence is shown, so a single axis is correct."
+        "evidence": "Single sequence, so no parallel axes needed."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The block shows dated milestones as points (pilot, review, opening, decision) with no durations."
+        "evidence": "Dated events like 'Hire in Germany' appear as points, not bars."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All markers are the same dark dot, so no key is needed."
+        "evidence": "Markers are uniform dark dots; no key needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Date, event name and detail sit stacked under one dot, so the label clearly names that event."
+        "evidence": "Each event title is clearly tied to its dot and date."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain event names such as \"Open in Benelux\" and \"Decide on Germany\" are used consistently with the details."
+        "evidence": "Plain terms like 'Board vote in December'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All text runs horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Event names are short and wrap onto two lines at most; none is cut."
+        "evidence": "No long names; two-line titles stay short."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "evidence": "No horizontal bars shown."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans-serif face (and this is not a UK government chart)."
+        "evidence": "Not a UK government chart; labels are sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only \"Q1\"-\"Q4\" and \"$14M\" appear, which are standard; no new abbreviation is invented."
+        "evidence": "Only quarter codes and $14M appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 6.0:1 and event names about 15:1, above 4.5:1."
+        "evidence": "Near-black titles and brown-grey details on cream exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The timeline is not a statistical chart, so a chart title is not required; none is shown."
+        "evidence": "Not a statistical chart, no title drawn; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The timeline is not a finding-led statistical chart, so this rule does not apply."
+        "evidence": "Not finding-led; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a headline, so this rule does not apply."
+        "evidence": "No headline; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a title, so this rule does not apply."
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The timeline shows no chart subtitle, so there is nothing to check."
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The timeline is not a C4 diagram, so this rule does not apply."
+        "evidence": "Not C4; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The timeline is not an IBCS exhibit, so this rule does not apply."
+        "evidence": "Not IBCS; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 6.0:1 and event names about 15:1, above 4.5:1."
+        "evidence": "Dark text on cream is above 4.5:1."
       }
     },
     "midnight": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six events sit as dots on one straight line at y=290, with no second line or break."
+        "evidence": "Six white dots on a single thin line on navy."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "Dates run Q1 2027, Q2 2027, Q3 2027, Q4 2027, Q1 2028, Q2 2028 from left to right."
+        "evidence": "Quarters run Q1 2027 to Q2 2028 left to right."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "Each event has its quarter printed directly under its dot."
+        "evidence": "Each dot has its quarter label right below it."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each text column starts at its own dot's x position, with 280px between dots, so no label could belong to a neighbour."
+        "evidence": "Each label block starts directly under its dot, 280px from its neighbours."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "Only one sequence is shown, so a single axis is correct."
+        "evidence": "Only one sequence is shown."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The block shows dated milestones as points (pilot, review, opening, decision) with no durations."
+        "evidence": "Dated milestone events shown as dots, not duration bars."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All markers are the same dark dot, so no key is needed."
+        "evidence": "All markers are identical white dots; no key needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Date, event name and detail sit stacked under one dot, so the label clearly names that event."
+        "evidence": "Event names and dates sit under their own dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain event names such as \"Open in Benelux\" and \"Decide on Germany\" are used consistently with the details."
+        "evidence": "Plain phrases such as '40 stores in the Nordics'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Event names are short and wrap onto two lines at most; none is cut."
+        "evidence": "No overly long names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "evidence": "No horizontal bars appear."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans-serif face (and this is not a UK government chart)."
+        "evidence": "Not a UK government chart; type is sans serif regardless."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only \"Q1\"-\"Q4\" and \"$14M\" appear, which are standard; no new abbreviation is invented."
+        "evidence": "Only Q1-Q4 and $14M used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 7.4:1 and event names about 16:1, above 4.5:1."
+        "evidence": "White titles and light blue-grey details on dark navy exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The timeline is not a statistical chart, so a chart title is not required; none is shown."
+        "evidence": "Not a statistical chart and no title drawn; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The timeline is not a finding-led statistical chart, so this rule does not apply."
+        "evidence": "Not finding-led; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a headline, so this rule does not apply."
+        "evidence": "No headline; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a title, so this rule does not apply."
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The timeline shows no chart subtitle, so there is nothing to check."
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The timeline is not a C4 diagram, so this rule does not apply."
+        "evidence": "Not C4; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The timeline is not an IBCS exhibit, so this rule does not apply."
+        "evidence": "Not IBCS; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 7.4:1 and event names about 16:1, above 4.5:1."
+        "evidence": "Light text on dark navy is far above 4.5:1."
       }
     },
     "neutral": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six events sit as dots on one straight line at y=290, with no second line or break."
+        "evidence": "One straight line carries all six dots."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "Dates run Q1 2027, Q2 2027, Q3 2027, Q4 2027, Q1 2028, Q2 2028 from left to right."
+        "evidence": "Dates ascend from Q1 2027 to Q2 2028 left to right."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "Each event has its quarter printed directly under its dot."
+        "evidence": "Quarter labels appear directly beneath each dot."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each text column starts at its own dot's x position, with 280px between dots, so no label could belong to a neighbour."
+        "evidence": "Each label is left-aligned under its own marker with clear gutters."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "Only one sequence is shown, so a single axis is correct."
+        "evidence": "A single sequence, so no parallel axes."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The block shows dated milestones as points (pilot, review, opening, decision) with no durations."
+        "evidence": "Dated events such as 'Open in Benelux' shown as points."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All markers are the same dark dot, so no key is needed."
+        "evidence": "Identical black dots, no key needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Date, event name and detail sit stacked under one dot, so the label clearly names that event."
+        "evidence": "Each title and detail clearly name the event at their dot."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain event names such as \"Open in Benelux\" and \"Decide on Germany\" are used consistently with the details."
+        "evidence": "Plain wording such as 'Board vote in December'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All labels are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Event names are short and wrap onto two lines at most; none is cut."
+        "evidence": "No very long names."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "evidence": "No horizontal bars appear."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans-serif face (and this is not a UK government chart)."
+        "evidence": "Not a UK government chart; text is sans serif regardless."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only \"Q1\"-\"Q4\" and \"$14M\" appear, which are standard; no new abbreviation is invented."
+        "evidence": "Only quarter codes and $14M."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 6.0:1 and event names about 17:1, above 4.5:1."
+        "evidence": "Black titles and mid-grey details on white exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The timeline is not a statistical chart, so a chart title is not required; none is shown."
+        "evidence": "Not a statistical chart; no title drawn; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The timeline is not a finding-led statistical chart, so this rule does not apply."
+        "evidence": "Not finding-led; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a headline, so this rule does not apply."
+        "evidence": "No headline; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a title, so this rule does not apply."
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The timeline shows no chart subtitle, so there is nothing to check."
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The timeline is not a C4 diagram, so this rule does not apply."
+        "evidence": "Not C4; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The timeline is not an IBCS exhibit, so this rule does not apply."
+        "evidence": "Not IBCS; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 6.0:1 and event names about 17:1, above 4.5:1."
+        "evidence": "Dark text on white exceeds 4.5:1."
       }
     },
     "technical": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six events sit as dots on one straight line at y=290, with no second line or break."
+        "evidence": "Six navy dots on one continuous line."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "Dates run Q1 2027, Q2 2027, Q3 2027, Q4 2027, Q1 2028, Q2 2028 from left to right."
+        "evidence": "Q1 2027 through Q2 2028 in order from left to right."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "Each event has its quarter printed directly under its dot."
+        "evidence": "Each dot has its quarter label directly under it."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each text column starts at its own dot's x position, with 280px between dots, so no label could belong to a neighbour."
+        "evidence": "Labels sit beneath and left-aligned with their own dot, columns evenly separated."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "Only one sequence is shown, so a single axis is correct."
+        "evidence": "Only one sequence is shown."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The block shows dated milestones as points (pilot, review, opening, decision) with no durations."
+        "evidence": "Dated events like 'Decide on Germany' shown as points."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All markers are the same dark dot, so no key is needed."
+        "evidence": "All markers are identical; no key needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Date, event name and detail sit stacked under one dot, so the label clearly names that event."
+        "evidence": "Event titles and details are clearly attached to their dots."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain event names such as \"Open in Benelux\" and \"Decide on Germany\" are used consistently with the details."
+        "evidence": "Plain terms like 'Margin and visits against plan'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All label text is horizontal."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Event names are short and wrap onto two lines at most; none is cut."
+        "evidence": "No very long names; titles fit in two lines."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "evidence": "No horizontal bars appear."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All labels are set in a sans-serif face (and this is not a UK government chart)."
+        "evidence": "Not a UK government chart; type is sans serif regardless."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only \"Q1\"-\"Q4\" and \"$14M\" appear, which are standard; no new abbreviation is invented."
+        "evidence": "Only Q1-Q4 and $14M appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 7.2:1 and event names about 15:1, above 4.5:1."
+        "evidence": "Dark navy titles and slate details on near-white exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The timeline is not a statistical chart, so a chart title is not required; none is shown."
+        "evidence": "Not a statistical chart; no title drawn; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The timeline is not a finding-led statistical chart, so this rule does not apply."
+        "evidence": "Not finding-led; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a headline, so this rule does not apply."
+        "evidence": "No headline; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The timeline is not an ONS-style chart with a title, so this rule does not apply."
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The timeline shows no chart subtitle, so there is nothing to check."
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The timeline is not a C4 diagram, so this rule does not apply."
+        "evidence": "Not C4; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The timeline is not an IBCS exhibit, so this rule does not apply."
+        "evidence": "Not IBCS; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Date and detail text measure about 7.2:1 and event names about 15:1, above 4.5:1."
+        "evidence": "Dark text on near-white exceeds 4.5:1."
       }
     }
   }

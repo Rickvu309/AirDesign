@@ -1,575 +1,575 @@
 {
   "block": "timeline",
-  "definition": "sha256:321019ac06bd7682d2979f8ea466b258b142e56d1f8d761910b575473c6db80d",
+  "definition": "sha256:e9071149d0ecd5ad99b70c8e7c38d60f54efc4941e0844e1df95f8d8ca71fc12",
   "checklist": "sha256:c6b5b13c62bf2f9ca504e3a98130c3a3854cc915960aa121037020bf26f09048",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six circles sit on a single straight horizontal line."
+        "evidence": "All six dark markers sit on one continuous horizontal gray rule."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "The quarters advance left to right from Q1 2027 to Q2 2028."
+        "evidence": "The labels run from Q1 through Q4 2027 and continue with Q1 and Q2 2028."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "A quarter and year appear directly below each marker."
+        "evidence": "A quarter and year are printed underneath every dot."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each event is aligned beneath its own date and marker in a distinct column."
+        "evidence": "Each milestone text group starts directly beneath its own dot, separated from nearby groups by white space."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "The six markers form one sequence from the pilot to the German opening."
+        "evidence": "The pilot, Benelux and Germany entries form one ordered sequence on the single line."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The pilot, review, openings, decision, and hiring appear as dated points with no duration spans."
+        "evidence": "Each entry has one quarter marker, including the December board vote, and no duration bars are drawn."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All six markers use the same circular shape and color."
+        "evidence": "All six markers are matching dark filled circles."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each date and event name align beneath a single circle."
+        "evidence": "The single-line Review the pilot clearly names the milestone beneath Q2 2027."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Event labels and details use matching plain terms, such as “Open in Germany” above “First 30 stores.”"
+        "evidence": "The Germany decision label and its board-vote note describe the same action in plain terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All dates, event titles, and details read horizontally."
+        "evidence": "All quarters, milestone names and notes are set on horizontal lines."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Longer event titles fit in their columns and remain visible in full."
+        "evidence": "Names such as Pilot in two regions fit in two short lines without truncation."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The timeline uses point markers and has no horizontal bars."
+        "evidence": "There are no horizontal bars, only dot markers."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The date and event labels use sans-serif type."
+        "evidence": "The milestone and date labels are visibly sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The quarter labels and dollar amounts use standard Q and $M notation, with no custom shortened labels."
+        "evidence": "The only shorthand visible is standard quarter notation and the $14M currency figure on a business timeline."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 6.37:1 against their backgrounds."
+        "evidence": "Dark milestone heads and slate dates stand out on the white slide."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones and contains no statistical chart."
+        "evidence": "The line displays dated milestones without plotting a statistical measure."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones, with no finding-led chart."
+        "evidence": "The bold labels name events in a plan and there is no finding-led statistical exhibit."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "The whitespace above the timeline contains no ONS headline."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "The exhibit begins with a dated milestone and contains no ONS title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "The dates head individual events and no statistical chart subtitle appears."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The slide tracks planned store rollouts and does not depict C4 architecture."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The $14M is detail under the Benelux event and no IBCS title is shown."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 6.37:1 against their backgrounds."
+        "evidence": "All visible heading and supporting text uses dark blue-gray or darker on white."
       }
     },
     "consulting": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six circles sit on a single straight horizontal line."
+        "evidence": "The six navy dots lie on the same uninterrupted fine gray line."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "The quarters advance left to right from Q1 2027 to Q2 2028."
+        "evidence": "The quarters advance consecutively from the first quarter of 2027 to the second quarter of 2028."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "A quarter and year appear directly below each marker."
+        "evidence": "Every navy dot has its own legible quarter-year line below it."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each event is aligned beneath its own date and marker in a distinct column."
+        "evidence": "The six date-and-title groups sit below their corresponding dots on distinct left edges."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "The six markers form one sequence from the pilot to the German opening."
+        "evidence": "One chain of milestones goes from the pilot through the first German openings."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The pilot, review, openings, decision, and hiring appear as dated points with no duration spans."
+        "evidence": "Every milestone gets a point in a single quarter, with no spans between dates."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All six markers use the same circular shape and color."
+        "evidence": "The markers share one navy fill and circular shape across the row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each date and event name align beneath a single circle."
+        "evidence": "The last Open in Germany heading visibly belongs to the Q2 2028 marker."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Event labels and details use matching plain terms, such as “Open in Germany” above “First 30 stores.”"
+        "evidence": "The plain label Review the pilot is supported by the note about margin and visits against plan."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All dates, event titles, and details read horizontally."
+        "evidence": "The two-line headings and all smaller labels remain horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Longer event titles fit in their columns and remain visible in full."
+        "evidence": "The milestone names are short and readable in two lines, including Open in Benelux."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The timeline uses point markers and has no horizontal bars."
+        "evidence": "A rule connects the dates and the slide displays no horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The date and event labels use sans-serif type."
+        "evidence": "The navy milestone labels and gray date labels use sans serif lettering."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The quarter labels and dollar amounts use standard Q and $M notation, with no custom shortened labels."
+        "evidence": "Q and M are used as conventional date and currency shorthand on a store expansion timeline."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 5.83:1 against their backgrounds."
+        "evidence": "Navy titles and medium-dark gray dates are distinct against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones and contains no statistical chart."
+        "evidence": "The line sequences dates and events rather than charting statistics."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones, with no finding-led chart."
+        "evidence": "The slide contains milestone headings and no finding-led chart."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "There is no ONS title above the six navy dots."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "The first visible label is Q1 2027 and no ONS chart title is shown."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "The gray dates label milestones individually, with no statistical chart subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The content describes openings, hiring and a vote without a C4 view."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "Budget appears as one note and there is no IBCS reporting title."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 5.83:1 against their backgrounds."
+        "evidence": "The dark navy headings and gray notes retain strong contrast on the white canvas."
       }
     },
     "editorial": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six circles sit on a single straight horizontal line."
+        "evidence": "One straight line across the cream field carries all six dark circles."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "The quarters advance left to right from Q1 2027 to Q2 2028."
+        "evidence": "The row advances across 2027 in quarter order before Q1 and Q2 of 2028."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "A quarter and year appear directly below each marker."
+        "evidence": "Every marker has a readable brown-gray quarter label just below it."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each event is aligned beneath its own date and marker in a distinct column."
+        "evidence": "The milestone names sit in separate text groups beginning just beneath their individual markers."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "The six markers form one sequence from the pilot to the German opening."
+        "evidence": "The board decision, hiring and openings continue the same rollout sequence as the pilot."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The pilot, review, openings, decision, and hiring appear as dated points with no duration spans."
+        "evidence": "The timeline depicts a pilot, review, openings, decision and hiring as individual dated points."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All six markers use the same circular shape and color."
+        "evidence": "There is one dark circular marker style throughout the cream slide."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each date and event name align beneath a single circle."
+        "evidence": "Decide on Germany is grouped with the Q4 2027 marker and board vote note."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Event labels and details use matching plain terms, such as “Open in Germany” above “First 30 stores.”"
+        "evidence": "The label Hire in Germany is backed up in plain language by 120 roles in two hubs."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All dates, event titles, and details read horizontally."
+        "evidence": "Dates, labels and explanations all read left to right on horizontal baselines."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Longer event titles fit in their columns and remain visible in full."
+        "evidence": "The category wording is compact, with even Pilot in two regions taking just two lines."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The timeline uses point markers and has no horizontal bars."
+        "evidence": "The horizontal line is a time axis with dots and there are no bars to label."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The date and event labels use sans-serif type."
+        "evidence": "The event names and quarter labels use sans serif type on the cream slide."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The quarter labels and dollar amounts use standard Q and $M notation, with no custom shortened labels."
+        "evidence": "The rollout timeline spells out event terms and uses ordinary quarter and dollar shorthand."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 5.98:1 against their backgrounds."
+        "evidence": "Near-black events and brown-gray dates are clearly legible against cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones and contains no statistical chart."
+        "evidence": "One axis locates named events in time without plotting values."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones, with no finding-led chart."
+        "evidence": "The bold words name rollout milestones rather than a finding-led chart."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "The cream area above the timeline has no ONS headline."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "The labels are arranged by time and there is no ONS title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "Quarter-year text is part of each event label and the slide has no statistical subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The line and event labels present a store expansion timeline with no C4 structure."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The $14M appears as Benelux milestone detail outside an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 5.98:1 against their backgrounds."
+        "evidence": "The dark milestone headings and dark warm-gray supporting text stand out on the cream background."
       }
     },
     "midnight": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six circles sit on a single straight horizontal line."
+        "evidence": "All six white dots sit on the same straight gray axis on the navy canvas."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "The quarters advance left to right from Q1 2027 to Q2 2028."
+        "evidence": "The leftmost label reads Q1 2027 and the quarters progress in order through Q2 2028."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "A quarter and year appear directly below each marker."
+        "evidence": "The pale gray labels directly below each white marker show both quarter and year."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each event is aligned beneath its own date and marker in a distinct column."
+        "evidence": "Each white milestone heading starts in the same column as its date and its dot."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "The six markers form one sequence from the pilot to the German opening."
+        "evidence": "The pilot, review and expansions are shown as successive parts of a single rollout."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The pilot, review, openings, decision, and hiring appear as dated points with no duration spans."
+        "evidence": "Six discrete dots give the dates of milestones, with no duration marks."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All six markers use the same circular shape and color."
+        "evidence": "All six dots share the same white fill and round shape."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each date and event name align beneath a single circle."
+        "evidence": "The white Open in Benelux label appears directly under the Q3 2027 date group."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Event labels and details use matching plain terms, such as “Open in Germany” above “First 30 stores.”"
+        "evidence": "Open in Germany and First 30 stores use plain language to identify the final opening."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All dates, event titles, and details read horizontally."
+        "evidence": "All white and slate text is horizontal, including the wrapped event names."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Longer event titles fit in their columns and remain visible in full."
+        "evidence": "The event labels fit in short two-line phrases and no label is truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The timeline uses point markers and has no horizontal bars."
+        "evidence": "There are timeline circles on a line without horizontal bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The date and event labels use sans-serif type."
+        "evidence": "The white event names and gray quarter labels use sans serif lettering."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The quarter labels and dollar amounts use standard Q and $M notation, with no custom shortened labels."
+        "evidence": "The event labels are written out and the dates and amount use familiar Q and M abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 7.35:1 against their backgrounds."
+        "evidence": "White titles and light gray quarter labels are clearly visible on navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones and contains no statistical chart."
+        "evidence": "The dark slide uses a time axis to place milestones rather than plot statistics."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones, with no finding-led chart."
+        "evidence": "The white words report upcoming actions in sequence and no finding-led exhibit appears."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "There is no ONS chart headline in the blank navy area above the dots."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "The dated sequence begins at Q1 2027 and has no overarching ONS title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "The period text labels the individual events and there is no statistical subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The white dots mark business milestones, with no C4 architecture on the slide."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The one budget figure is an event note and the slide contains no IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 7.35:1 against their backgrounds."
+        "evidence": "Both white headings and pale slate details stand out on the dark canvas."
       }
     },
     "neutral": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six circles sit on a single straight horizontal line."
+        "evidence": "Six black dots align on one unbroken horizontal rule."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "The quarters advance left to right from Q1 2027 to Q2 2028."
+        "evidence": "Q4 2027 follows Q3 2027 and precedes Q1 2028 in the consecutive left-to-right sequence."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "A quarter and year appear directly below each marker."
+        "evidence": "The readable date under each black dot includes a quarter and year."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each event is aligned beneath its own date and marker in a distinct column."
+        "evidence": "The dates, bold names and notes line up by marker, with separate gutters between events."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "The six markers form one sequence from the pilot to the German opening."
+        "evidence": "The entries describe one expansion schedule running from pilot to German openings."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The pilot, review, openings, decision, and hiring appear as dated points with no duration spans."
+        "evidence": "The dates anchor individual events, such as the board vote, and no entry is drawn as a duration."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All six markers use the same circular shape and color."
+        "evidence": "There are six uniformly sized black circles without marker variations."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each date and event name align beneath a single circle."
+        "evidence": "The milestone headings clearly name each event, including the pilot review under Q2 2027."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Event labels and details use matching plain terms, such as “Open in Germany” above “First 30 stores.”"
+        "evidence": "The event text links the pilot with 40 stores in the Nordics in straightforward wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All dates, event titles, and details read horizontally."
+        "evidence": "Every date and event is typeset on ordinary horizontal baselines."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Longer event titles fit in their columns and remain visible in full."
+        "evidence": "All milestone names are short, complete phrases that fit inside their columns."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The timeline uses point markers and has no horizontal bars."
+        "evidence": "The single horizontal rule connects milestone dots and there are no bars."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The date and event labels use sans-serif type."
+        "evidence": "The event and quarter labels are sans serif in the white version."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The quarter labels and dollar amounts use standard Q and $M notation, with no custom shortened labels."
+        "evidence": "The text uses the usual quarter and currency abbreviations in an otherwise plain-language plan."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 5.96:1 against their backgrounds."
+        "evidence": "Dates are dark gray and event headings are nearly black against white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones and contains no statistical chart."
+        "evidence": "The slide places planned milestones on dates, with no statistical values plotted."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones, with no finding-led chart."
+        "evidence": "Each bold heading is an individual event and there is no finding-led chart."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "The area above the axis is blank and no ONS headline is shown."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "The sequence is ordered by date and no ONS chart title is present."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "Dates are attached to event groups and the exhibit lacks a statistical subtitle."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The dots represent an expansion plan, with no C4 diagram to title."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The Benelux amount is event detail and there is no IBCS reporting heading."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 5.96:1 against their backgrounds."
+        "evidence": "The black names and dark gray supporting lines stand out on white."
       }
     },
     "technical": {
       "timeline-one-axis": {
         "answer": "yes",
-        "evidence": "All six circles sit on a single straight horizontal line."
+        "evidence": "Every navy circle sits along a single straight slate axis."
       },
       "timeline-date-order": {
         "answer": "yes",
-        "evidence": "The quarters advance left to right from Q1 2027 to Q2 2028."
+        "evidence": "The dates increase quarter by quarter from Q1 2027 to Q2 2028."
       },
       "timeline-date-readable": {
         "answer": "yes",
-        "evidence": "A quarter and year appear directly below each marker."
+        "evidence": "Each navy dot has a legible blue-gray quarter and year just below it."
       },
       "timeline-label-marker": {
         "answer": "yes",
-        "evidence": "Each event is aligned beneath its own date and marker in a distinct column."
+        "evidence": "Every date, heading and detail group starts beneath its own marker without drifting into the next column."
       },
       "timeline-parallel-axes": {
         "answer": "yes",
-        "evidence": "The six markers form one sequence from the pilot to the German opening."
+        "evidence": "The markers track a single rollout plan, from the pilot to the German opening."
       },
       "timeline-events-not-workstreams": {
         "answer": "yes",
-        "evidence": "The pilot, review, openings, decision, and hiring appear as dated points with no duration spans."
+        "evidence": "Hiring, decisions and openings are dates on dots, and the timeline has no duration bars."
       },
       "timeline-marker-key": {
         "answer": "yes",
-        "evidence": "All six markers use the same circular shape and color."
+        "evidence": "The six dots are identical navy circles."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each date and event name align beneath a single circle."
+        "evidence": "The Q1 2028 column is clearly labeled Hire in Germany and contains its hiring details."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Event labels and details use matching plain terms, such as “Open in Germany” above “First 30 stores.”"
+        "evidence": "Decide on Germany is explained by the simple note Board vote in December."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All dates, event titles, and details read horizontally."
+        "evidence": "The slate date labels and dark milestone names are all horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Longer event titles fit in their columns and remain visible in full."
+        "evidence": "The category names use short action phrases and fit visibly in their allocated columns."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The timeline uses point markers and has no horizontal bars."
+        "evidence": "The only horizontal line is the milestone axis and no bar-category labels appear."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The date and event labels use sans-serif type."
+        "evidence": "The compact headings and dates are visibly sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The quarter labels and dollar amounts use standard Q and $M notation, with no custom shortened labels."
+        "evidence": "The timeline uses conventional Q1–Q4 notation and $14M without clipping or inventing event abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 7.22:1 against their backgrounds."
+        "evidence": "Dark navy event labels and slate date labels stand out from the pale blue background."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones and contains no statistical chart."
+        "evidence": "The axis displays event dates and does not plot a statistical measure."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows a sequence of dated expansion milestones, with no finding-led chart."
+        "evidence": "The six titles name business milestones and there is no finding-led chart."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart headline on the slide."
+        "evidence": "The pale blue area above the axis contains no ONS headline."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "There is no ONS-style chart title on the slide."
+        "evidence": "The sequence opens with a quarter label and there is no ONS title to assess."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no statistical chart subtitle on the slide."
+        "evidence": "Date labels locate each event in time and no statistical chart subtitle is present."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide."
+        "evidence": "The axis and labels show stores and hiring milestones without a C4 architecture view."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "There is no exhibit title presented in IBCS format."
+        "evidence": "The dollar figure is tied to the Benelux event and no IBCS exhibit title appears."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The quarter labels, event titles, and details have sampled contrast of at least 7.22:1 against their backgrounds."
+        "evidence": "Navy headlines and slate explanatory text remain distinct on the pale blue canvas."
       }
     }
   }
