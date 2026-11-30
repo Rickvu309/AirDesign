@@ -1,6 +1,6 @@
 {
   "block": "how-it-works",
-  "definition": "sha256:b1fc3d2d7fd145cf7ea7d07b006bc6ea985dbb84814a320034d2e515bf8fff25",
+  "definition": "sha256:2751d1d1420d2a79c959da5fb33b9479bb099b922e0113b2c106f3f85e7b0073",
   "checklist": "sha256:bead2aac5057a8636c7de9a282492e66bea51a411e6ccd9a69bf82e997261e2d",
   "judge": {
     "vendor": "anthropic",
@@ -11,291 +11,27 @@
     "clinical": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
-        "evidence": "Four numbered steps are visible: Pay by card, Earn cashback, Watch it add up, Get paid monthly."
+        "evidence": "Four steps are shown: Pay by card, Earn cashback, Watch it add up, Get paid monthly."
       },
       "how-it-works-step-ceiling": {
         "answer": "yes",
-        "evidence": "Only four steps, under the five-step ceiling."
+        "evidence": "Four steps, under the five-step ceiling."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
-        "evidence": "Dark circles read 1, 2, 3, 4 left to right with no gap, joined by a line; the steps are a real sequence from paying to getting paid."
+        "evidence": "Dark circles numbered 1 to 4 run left to right with no gap and the story is sequential."
       },
       "how-it-works-parallel-labels": {
         "answer": "yes",
-        "evidence": "All four labels are short imperative verb phrases (Pay, Earn, Watch, Get) and each sits on one line."
+        "evidence": "Labels are all verb-led imperatives and each fits on one line under its circle."
       },
       "how-it-works-equal-steps": {
         "answer": "yes",
-        "evidence": "Columns start at x=120, 543, 966 and 1389, evenly spaced, and all bold labels share the same top edge at y~365."
+        "evidence": "Columns start at x=120, 543, 966 and 1389 (equal 423px pitch) and all labels share one baseline near y=365."
       },
       "how-it-works-one-move-per-step": {
         "answer": "yes",
-        "evidence": "Each step has a one-line label and one short line of explanation; no step carries more than the others."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "No icons are used; the numbered circles are the only markers, so the rule does not apply."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Only numbered circles, the connecting line, labels and descriptions appear; the line shows sequence and nothing is decorative."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The block is not a statistical chart, so a chart title does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle is shown, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold labels and slate-grey descriptions on white; the grey is clearly above 4.5:1, white numerals on dark circles are high contrast."
-      }
-    },
-    "consulting": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four steps are shown, numbered 1 to 4."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Four steps, no more than five."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "Navy circles 1 to 4 run left to right with no gap and a connecting line; cashback follows paying, payout follows accrual."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Labels Pay by card, Earn cashback, Watch it add up, Get paid monthly are all verb-first phrases and fit on one line each."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Four columns are spaced 423 px apart and the bold labels share one top edge at y~366."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "Each step has one label and one short description of similar length; the load is even."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "There are no icons, only numbered circles, so the rule does not apply."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Nothing beyond circles, connecting line, labels and descriptions; white background is plain."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is shown, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle is shown, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy labels on white and mid-grey descriptions that still read well above 4.5:1; white numerals on navy circles."
-      }
-    },
-    "editorial": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four numbered steps are visible on the cream slide."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Only four steps are shown."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "Circles 1, 2, 3, 4 run left to right without a gap, joined by a thin line, and the steps are a true sequence."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "All labels begin with a verb (Pay, Earn, Watch, Get) and each fits on a single line within its column."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Columns begin at x=120, 543, 966 and 1389, equal in pitch; labels share one top edge at y~367."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "Each step pairs one short label with one short description; none is heavier than the others."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "No icons appear, so the rule does not apply."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Only the numbered circles, the connecting rule and the text; the cream background is flat and carries no shapes."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is shown, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle is shown, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels and a warm grey description on cream; the grey is dark enough to exceed 4.5:1, numerals are white on near-black circles."
-      }
-    },
-    "midnight": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four numbered steps on the dark navy slide."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Four steps, within the five-step limit."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "White circles numbered 1 to 4 run left to right, joined by a line, with no gap; the steps are a real order."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Labels are all imperative verb phrases and each fits on one line in white bold text."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Equal 423 px column pitch and the four labels sit on one shared top edge at y~367."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "Every step has one label and one brief description of similar weight."
-      },
-      "how-it-works-icon-inside-its-step": {
-        "answer": "yes",
-        "evidence": "No icons are present, so the rule does not apply."
-      },
-      "how-it-works-nothing-extra": {
-        "answer": "yes",
-        "evidence": "Only circles, the connecting line and text on a flat dark background; nothing decorative."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is shown, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle is shown, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on dark navy and light slate-grey descriptions that read clearly above 4.5:1; dark numerals on white circles."
-      }
-    },
-    "neutral": {
-      "how-it-works-three-steps-minimum": {
-        "answer": "yes",
-        "evidence": "Four numbered steps appear."
-      },
-      "how-it-works-step-ceiling": {
-        "answer": "yes",
-        "evidence": "Four steps, not more than five."
-      },
-      "how-it-works-numbers-mean-order": {
-        "answer": "yes",
-        "evidence": "Black circles 1 to 4 run left to right, joined by a line with no gap, and the steps follow a real sequence."
-      },
-      "how-it-works-parallel-labels": {
-        "answer": "yes",
-        "evidence": "Pay by card, Earn cashback, Watch it add up, Get paid monthly are all verb-first and each stays on one line."
-      },
-      "how-it-works-equal-steps": {
-        "answer": "yes",
-        "evidence": "Columns are evenly spaced at 423 px pitch; the labels share one top edge at y~366."
-      },
-      "how-it-works-one-move-per-step": {
-        "answer": "yes",
-        "evidence": "Each step holds one label and one short supporting line; the explanation is spread evenly."
+        "evidence": "Each step has one label and one short line of explanation of similar length."
       },
       "how-it-works-icon-inside-its-step": {
         "answer": "yes",
@@ -303,105 +39,369 @@
       },
       "how-it-works-nothing-extra": {
         "answer": "yes",
-        "evidence": "Only numbered circles, a connecting line and text on white; no decoration."
+        "evidence": "Only numbered circles, a connecting line and text appear; the line shows the sequence."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart is shown, so the rule does not apply."
+        "evidence": "Process steps block, not a statistical chart, with no title drawn; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
+        "evidence": "Not a finding-led chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
+        "evidence": "No headline and not ONS-style; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No statistical chart or subtitle is shown, so the rule does not apply."
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels and mid-grey descriptions on white; the grey is about #666 or darker, above 4.5:1; white numerals on black circles."
+        "evidence": "Dark slate labels and mid-grey descriptions on white exceed 4.5:1; white numerals on dark circles are high contrast."
+      }
+    },
+    "consulting": {
+      "how-it-works-three-steps-minimum": {
+        "answer": "yes",
+        "evidence": "Four numbered steps are visible."
+      },
+      "how-it-works-step-ceiling": {
+        "answer": "yes",
+        "evidence": "Only four steps, below the limit of five."
+      },
+      "how-it-works-numbers-mean-order": {
+        "answer": "yes",
+        "evidence": "Circles 1-4 appear left to right with no gap, linked by a line, for a real sequence."
+      },
+      "how-it-works-parallel-labels": {
+        "answer": "yes",
+        "evidence": "Pay by card / Earn cashback / Watch it add up / Get paid monthly all start with a verb and sit on one line."
+      },
+      "how-it-works-equal-steps": {
+        "answer": "yes",
+        "evidence": "Equal 423px column pitch and all bold labels aligned at y=366."
+      },
+      "how-it-works-one-move-per-step": {
+        "answer": "yes",
+        "evidence": "Each column holds a single action plus one short supporting line."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "No icons are present; rule does not apply."
+      },
+      "how-it-works-nothing-extra": {
+        "answer": "yes",
+        "evidence": "Every mark is a step number, connector or text; no decoration."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart and no title element is drawn; rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline; not ONS-style; rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy labels and #666 descriptions on white clear 4.5:1."
+      }
+    },
+    "editorial": {
+      "how-it-works-three-steps-minimum": {
+        "answer": "yes",
+        "evidence": "Four steps are laid out on the cream slide."
+      },
+      "how-it-works-step-ceiling": {
+        "answer": "yes",
+        "evidence": "Four steps, within the five-step maximum."
+      },
+      "how-it-works-numbers-mean-order": {
+        "answer": "yes",
+        "evidence": "Black circles 1 to 4 run left to right in order with no gaps."
+      },
+      "how-it-works-parallel-labels": {
+        "answer": "yes",
+        "evidence": "All four labels are verb-first phrases and each stays on one line."
+      },
+      "how-it-works-equal-steps": {
+        "answer": "yes",
+        "evidence": "Columns are evenly spaced at 423px and labels share one top edge at about y=367."
+      },
+      "how-it-works-one-move-per-step": {
+        "answer": "yes",
+        "evidence": "Each step carries one action and one short line; none is heavier than the others."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "No icons used, so the rule does not apply."
+      },
+      "how-it-works-nothing-extra": {
+        "answer": "yes",
+        "evidence": "Only numbered circles, a thin connector and text; nothing decorative."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart and no title drawn; rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline; rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels and brown-grey descriptions on cream are above 4.5:1."
+      }
+    },
+    "midnight": {
+      "how-it-works-three-steps-minimum": {
+        "answer": "yes",
+        "evidence": "Four steps are shown on the navy slide."
+      },
+      "how-it-works-step-ceiling": {
+        "answer": "yes",
+        "evidence": "Only four steps."
+      },
+      "how-it-works-numbers-mean-order": {
+        "answer": "yes",
+        "evidence": "White circles numbered 1 to 4 run left to right without gaps."
+      },
+      "how-it-works-parallel-labels": {
+        "answer": "yes",
+        "evidence": "Verb-led labels of similar length, each on a single line."
+      },
+      "how-it-works-equal-steps": {
+        "answer": "yes",
+        "evidence": "Even 423px column spacing; labels align at y=367."
+      },
+      "how-it-works-one-move-per-step": {
+        "answer": "yes",
+        "evidence": "Every step has one label and one short supporting line of comparable length."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "No icons present; rule does not apply."
+      },
+      "how-it-works-nothing-extra": {
+        "answer": "yes",
+        "evidence": "Only circles, the connecting line and text; no decorative shapes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; no title element, rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline; rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and light blue-grey descriptions on dark navy are well above 4.5:1; dark numerals on white circles are high contrast."
+      }
+    },
+    "neutral": {
+      "how-it-works-three-steps-minimum": {
+        "answer": "yes",
+        "evidence": "Four steps are visible."
+      },
+      "how-it-works-step-ceiling": {
+        "answer": "yes",
+        "evidence": "Four steps, fewer than six."
+      },
+      "how-it-works-numbers-mean-order": {
+        "answer": "yes",
+        "evidence": "Black circles 1-4 left to right, in order, with no gap."
+      },
+      "how-it-works-parallel-labels": {
+        "answer": "yes",
+        "evidence": "All labels begin with a verb and fit on one line."
+      },
+      "how-it-works-equal-steps": {
+        "answer": "yes",
+        "evidence": "Columns share a 423px pitch; labels sit on one edge at y=366."
+      },
+      "how-it-works-one-move-per-step": {
+        "answer": "yes",
+        "evidence": "Each step has a single action and one supporting line."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "yes",
+        "evidence": "There are no icons, so the rule does not apply."
+      },
+      "how-it-works-nothing-extra": {
+        "answer": "yes",
+        "evidence": "Only numerals, connector line and text appear."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart and no title is drawn; rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline; rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels and mid-grey descriptions on white exceed 4.5:1."
       }
     },
     "technical": {
       "how-it-works-three-steps-minimum": {
         "answer": "yes",
-        "evidence": "Four numbered steps are shown."
+        "evidence": "Four numbered steps appear."
       },
       "how-it-works-step-ceiling": {
         "answer": "yes",
-        "evidence": "Four steps, at most five."
+        "evidence": "Four steps, within the five maximum."
       },
       "how-it-works-numbers-mean-order": {
         "answer": "yes",
-        "evidence": "Navy circles 1, 2, 3, 4 run left to right with no gap and a connecting line; the steps are sequential."
+        "evidence": "Navy circles 1 through 4 run left to right with a connecting line and no gap."
       },
       "how-it-works-parallel-labels": {
         "answer": "yes",
-        "evidence": "All four labels are imperative verb phrases and each fits on one line, even the longest (Get paid monthly)."
+        "evidence": "Labels are all verb-led and each fits on one line at its column width."
       },
       "how-it-works-equal-steps": {
         "answer": "yes",
-        "evidence": "Columns start at x=120, 543, 966, 1389 with equal pitch; labels share one top edge at y~364."
+        "evidence": "Even column spacing from x=120 to 1389 and labels aligned at y=364."
       },
       "how-it-works-one-move-per-step": {
         "answer": "yes",
-        "evidence": "Each step has one label and one short description of comparable length."
+        "evidence": "Each column has one action and one short descriptor."
       },
       "how-it-works-icon-inside-its-step": {
         "answer": "yes",
-        "evidence": "No icons appear, so the rule does not apply."
+        "evidence": "No icons are drawn; rule does not apply."
       },
       "how-it-works-nothing-extra": {
         "answer": "yes",
-        "evidence": "Only numbered circles, connecting line and text on a pale flat background; nothing decorative."
+        "evidence": "Circles, connector and text only; no decoration."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart is shown, so the rule does not apply."
+        "evidence": "Not a statistical chart and no title drawn; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
+        "evidence": "Not a finding-led chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
+        "evidence": "No headline; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the rule does not apply."
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No statistical chart or subtitle is shown, so the rule does not apply."
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels and slate-blue descriptions on a near-white background, comfortably above 4.5:1; white numerals on navy circles."
+        "evidence": "Dark navy labels and slate descriptions on near-white background exceed 4.5:1."
       }
     }
   }

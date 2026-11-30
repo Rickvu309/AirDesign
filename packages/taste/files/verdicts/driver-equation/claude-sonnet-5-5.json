@@ -1,407 +1,407 @@
 {
   "block": "driver-equation",
-  "definition": "sha256:a941d420fc53eaf449cab13404e3cccc980ac0084898bbdf9ab9fb685711f11c",
+  "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
   "checklist": "sha256:fb5e3838e3ec87f6d952c8f4c8155d971f3f5e5786c0d118e652ad2c9c24cd93",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "answers": {
     "clinical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One '=' sign, between the Spend term and Revenue ($96M, up 15%), which is the only result"
+        "evidence": "One '=' sign sits between the Spend box and Revenue; only Revenue $96M follows it."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins between Stores, Visits and Spend are '×' signs, no arrows, lines or chevrons"
+        "evidence": "The two joins between Stores, Visits and Spend are bold grey-blue × signs, no arrows or lines."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both '×' and the '=' sit at about y=352 inside the 280 to 430 box band, level with the term text"
+        "evidence": "Both × signs and the = sign sit at about y=353, inside the 280-430 band of the term boxes."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue comes after '=' on the right of the same line, last in reading order"
+        "evidence": "Revenue $96M is to the right of the = on the same line."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend each have a name over a value line in the same type sizes (sans-serif, bold names over grey-blue values in light grey boxes, blue outline on Visits); only the Visits outline differs"
+        "evidence": "Stores, Visits and Spend each show a bold name over a lighter one-line value at identical sizes."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each box names its driver, Stores, Visits and Spend, beside its value line, and Revenue names the result"
+        "evidence": "Each box names its driver (Stores, Visits, Spend) above its value, e.g. '120, nine opened this year'."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "No rounding needed: 120 x 40K x $20 gives exactly $96M, so no note is required"
+        "evidence": "120 x 40K x $20 gives exactly $96M, so no rounding note is needed."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores x 40K visits x $20 a visit = $96M, matching the shown Revenue"
+        "evidence": "120 stores x 40K visits x $20 = $96M, matching the shown result."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "The image is an equation, not a statistical chart, and shows no title; the rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a finding-led general-audience chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not an ONS-style chart and there is no headline to count; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not an ONS-style chart with a title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No subtitle is drawn and it is not a statistical chart; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not an IBCS exhibit; the Revenue box does carry $96M, up 15%."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Essential text passes WCAG AA: dark names and grey-blue values read about 6:1 on pale grey boxes, signs dark slate"
+        "evidence": "Dark navy names and mid-grey values on pale grey boxes and white are well above 4.5:1."
       }
     },
     "consulting": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One '=' sign, between the Spend term and Revenue ($96M, up 15%), which is the only result"
+        "evidence": "A single thin '=' precedes Revenue $96M; no other equals sign."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins between Stores, Visits and Spend are '×' signs, no arrows, lines or chevrons"
+        "evidence": "Both joins are thin grey × glyphs between the three term boxes."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both '×' and the '=' sit at about y=353 inside the 280 to 427 box band, level with the term text"
+        "evidence": "The × and = glyphs are centred near y=354, inside the 280-428 box band."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue comes after '=' on the right of the same line, last in reading order"
+        "evidence": "Revenue and $96M, up 15% sit right of the = on the same row."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend each have a name over a value line in the same type sizes (serif navy names over grey sans values in light grey boxes, blue outline on Visits); only the Visits outline differs"
+        "evidence": "All three terms use a serif bold name above a grey sans value line at the same sizes."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each box names its driver, Stores, Visits and Spend, beside its value line, and Revenue names the result"
+        "evidence": "Stores, Visits and Spend are each named in the box beside their values."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "No rounding needed: 120 x 40K x $20 gives exactly $96M, so no note is required"
+        "evidence": "The inputs multiply exactly to $96M, so nothing needs stating."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores x 40K visits x $20 a visit = $96M, matching the shown Revenue"
+        "evidence": "120 x 40K x $20 = 96M, equal to the shown $96M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title is drawn; this is an equation block rather than a statistical chart, so the rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a finding-led chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No headline and not ONS-style; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title and not ONS-style; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No subtitle in the block; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not an IBCS exhibit title; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Essential text passes WCAG AA: navy names and mid grey values (about 5:1) on light grey boxes, grey signs"
+        "evidence": "Near-black serif names and #666-ish grey values on white and light grey boxes exceed 4.5:1."
       }
     },
     "editorial": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One '=' sign, between the Spend term and Revenue ($96M, up 15%), which is the only result"
+        "evidence": "Only one '=' appears, before Revenue $96M on the cream slide."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins between Stores, Visits and Spend are '×' signs, no arrows, lines or chevrons"
+        "evidence": "Both joins are thin brown × signs; no arrows or chevrons."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both '×' and the '=' sit at about y=355 inside the 280 to 430 box band, level with the term text"
+        "evidence": "The × and = signs sit around y=355 within the beige boxes' 280-431 span."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue comes after '=' on the right of the same line, last in reading order"
+        "evidence": "Revenue $96M, up 15% is to the right of the = on the same line."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend each have a name over a value line in the same type sizes (serif near-black names over warm grey values in beige boxes, rust outline on Visits); only the Visits outline differs"
+        "evidence": "Stores, Visits and Spend have the same serif name over sans value layout and size."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each box names its driver, Stores, Visits and Spend, beside its value line, and Revenue names the result"
+        "evidence": "Each term shows its name (Stores, Visits, Spend) above its number text."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "No rounding needed: 120 x 40K x $20 gives exactly $96M, so no note is required"
+        "evidence": "The values multiply exactly to the result, so no rounding note is required."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores x 40K visits x $20 a visit = $96M, matching the shown Revenue"
+        "evidence": "120 x 40,000 x $20 = $96M, matching Revenue."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Equation block with no title element; not a statistical chart, so the rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a finding-led chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No headline, not ONS-style; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title, not ONS-style; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No subtitle is used; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Essential text passes WCAG AA: near-black names and warm grey-brown values (about 4.8:1) on beige boxes, grey-brown signs"
+        "evidence": "Near-black serif and brown-grey sans text on cream/beige is above 4.5:1."
       }
     },
     "midnight": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One '=' sign, between the Spend term and Revenue ($96M, up 15%), which is the only result"
+        "evidence": "One '=' leads to the single result Revenue $96M on the navy slide."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins between Stores, Visits and Spend are '×' signs, no arrows, lines or chevrons"
+        "evidence": "Joins are bold light-grey × signs between the dark term boxes."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both '×' and the '=' sit at about y=358 inside the 280 to 430 box band, level with the term text"
+        "evidence": "The signs sit at about y=358, inside the 280-431 box band."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue comes after '=' on the right of the same line, last in reading order"
+        "evidence": "Revenue and its value sit right of the = on the same row."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend each have a name over a value line in the same type sizes (white names over light grey-blue values in dark navy boxes, light blue outline on Visits); only the Visits outline differs"
+        "evidence": "Stores, Visits and Spend share bold white name over grey value, same sizes."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each box names its driver, Stores, Visits and Spend, beside its value line, and Revenue names the result"
+        "evidence": "Each box carries its driver name above its value text."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "No rounding needed: 120 x 40K x $20 gives exactly $96M, so no note is required"
+        "evidence": "120 x 40K x $20 is exactly $96M, so no note is needed."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores x 40K visits x $20 a visit = $96M, matching the shown Revenue"
+        "evidence": "The product of 120, 40K and $20 is $96M, as shown."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title is drawn and it is not a statistical chart; rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a finding-led chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No headline; not ONS-style; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title; not ONS-style; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Essential text passes WCAG AA: white names and light grey-blue values (about 6:1) on dark navy boxes, light grey signs"
+        "evidence": "White names and light-grey values on dark navy (#101726-ish) are far above 4.5:1."
       }
     },
     "neutral": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One '=' sign, between the Spend term and Revenue ($96M, up 15%), which is the only result"
+        "evidence": "Exactly one '=' sign, followed by Revenue $96M, up 15%."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins between Stores, Visits and Spend are '×' signs, no arrows, lines or chevrons"
+        "evidence": "Both joins are dark grey × glyphs, not arrows or lines."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both '×' and the '=' sit at about y=357 inside the 280 to 430 box band, level with the term text"
+        "evidence": "Signs sit near y=357 inside the 280-430 span of the light grey boxes."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue comes after '=' on the right of the same line, last in reading order"
+        "evidence": "The result is at the right end of the same line, after the =."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend each have a name over a value line in the same type sizes (near-black names over grey values in light grey boxes, blue outline on Visits); only the Visits outline differs"
+        "evidence": "All three terms repeat the same bold name plus grey one-line value at matching sizes."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each box names its driver, Stores, Visits and Spend, beside its value line, and Revenue names the result"
+        "evidence": "Stores, Visits and Spend are labelled in each box with their values."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "No rounding needed: 120 x 40K x $20 gives exactly $96M, so no note is required"
+        "evidence": "Inputs reproduce $96M exactly; no rounding disclaimer required."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores x 40K visits x $20 a visit = $96M, matching the shown Revenue"
+        "evidence": "120 x 40K x $20 = $96M, matching the shown result."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title element; this equation is not a statistical chart, so the rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a finding-led chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No headline; not ONS-style; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No subtitle used; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Essential text passes WCAG AA: near-black names and grey values (about 5.5:1) on light grey boxes, grey signs"
+        "evidence": "Black names and #666-ish values on white/light grey exceed 4.5:1."
       }
     },
     "technical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One '=' sign, between the Spend term and Revenue ($96M, up 15%), which is the only result"
+        "evidence": "A single '=' leads to Revenue $96M, up 15%; no second equals sign."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both joins between Stores, Visits and Spend are '×' signs, no arrows, lines or chevrons"
+        "evidence": "Joins are bold slate × signs between the boxes."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both '×' and the '=' sit at about y=352 inside the 280 to 420 box band, level with the term text"
+        "evidence": "The signs sit at about y=353, inside the 280-420 band of the boxes."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue comes after '=' on the right of the same line, last in reading order"
+        "evidence": "Revenue is right of the = on the same line."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend each have a name over a value line in the same type sizes (navy names over slate values in pale blue boxes, blue outline on Visits); only the Visits outline differs"
+        "evidence": "Stores, Visits and Spend all use identical bold name over lighter value text at equal sizes."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each box names its driver, Stores, Visits and Spend, beside its value line, and Revenue names the result"
+        "evidence": "Each term states its name beside its figure, e.g. 'Visits / 40K a store each year, flat'."
       },
       "de-rounding-stated": {
         "answer": "yes",
-        "evidence": "No rounding needed: 120 x 40K x $20 gives exactly $96M, so no note is required"
+        "evidence": "The factors multiply exactly to the result, so no note is needed."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores x 40K visits x $20 a visit = $96M, matching the shown Revenue"
+        "evidence": "120 x 40K x $20 = $96M, the shown result."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title shown; not a statistical chart, so the rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a finding-led chart; rule cannot apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No headline; not ONS-style; rule cannot apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No title; rule cannot apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "No subtitle; rule cannot apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not a C4 diagram; rule cannot apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Image is an equation of driver terms, not a titled statistical chart, and no title is expected on it, so this header rule does not apply"
+        "evidence": "Not an IBCS exhibit; rule cannot apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Essential text passes WCAG AA: navy names and slate values (about 6:1) on pale blue boxes, slate signs"
+        "evidence": "Near-black names and slate-grey values on #f1f3f9-ish boxes and the pale background exceed 4.5:1."
       }
     }
   }
