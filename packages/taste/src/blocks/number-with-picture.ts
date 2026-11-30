@@ -1,4 +1,4 @@
-import { blockRules, items, picture, text } from "../block-props.js"
+import { blockRules, items, picture, text, keysOf } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -8,19 +8,18 @@ const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 function fact(
   kit: Kit,
   { figure, label }: { readonly figure: string; readonly label: string },
-  at: number,
+  key: string,
 ): LayoutFrame {
-  const count = String(at + 1)
   return {
     type: "frame",
-    name: `Fact ${count}`,
+    name: `Fact: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
     },
     children: [
-      kit.part("big-number", { name: `Figure ${count}`, text: figure }),
-      kit.part("label", { name: `Label ${count}`, text: label }),
+      kit.part("big-number", { name: `Figure: ${key}`, text: figure }),
+      kit.part("label", { name: `Label: ${key}`, text: label }),
     ],
   }
 }
@@ -71,7 +70,7 @@ export const numberWithPicture = defineBlock({
               sizing: { w: "fill", h: "fill" },
               layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-left" },
             },
-            children: figures.map((each, at) => fact(kit, each, at)),
+            children: keysOf(figures.map(({ label }) => label)).map((key, at) => fact(kit, figures[at]!, key)),
           },
           ...(credit === "" ? [] : [kit.part("caption", { name: "Credit", text: credit })]),
         ],

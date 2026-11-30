@@ -62,7 +62,12 @@ describe("decisions needed", () => {
 
   it("rules one row per decision under a header naming the decision, options, decider and date", () => {
     const { root, nameOf, wordsOf, named } = drawn({})
-    expect(root.children.map(nameOf)).toEqual(["Header", "Decision 1", "Decision 2", "Decision 3"])
+    expect(root.children.map(nameOf)).toEqual([
+      "Header",
+      "Decision: Fund the Benelux launch",
+      "Decision: Set the margin that opens Germany",
+      "Decision: Choose the Benelux delivery model",
+    ])
     const header = named(root, "Header")!
     expect(header.children.map(nameOf)).toEqual(["Decision", "Options", "Decides", "Needed by"])
     expect(header.children.map((cell) => wordsOf(named(cell, "Name")!))).toEqual([
@@ -71,7 +76,7 @@ describe("decisions needed", () => {
       "Decides",
       "Needed by",
     ])
-    const first = named(root, "Decision 1")!
+    const first = named(root, "Decision: Fund the Benelux launch")!
     expect(first.children.map(nameOf)).toEqual(["Decision", "Options", "Decides", "Needed by"])
     expect(wordsOf(named(named(first, "Decision")!, "Words")!)).toBe("Fund the Benelux launch")
     expect(wordsOf(named(named(first, "Decides")!, "Words")!)).toBe("Board")
@@ -80,36 +85,45 @@ describe("decisions needed", () => {
 
   it("marks the one recommended option and leaves an open choice unmarked", () => {
     const { root, nameOf, wordsOf, named } = drawn({})
-    const options = named(named(root, "Decision 1")!, "Options")!
-    expect(options.children.map(nameOf)).toEqual(["Recommended", "Option 1", "Option 2", "Option 3"])
+    const options = named(named(root, "Decision: Fund the Benelux launch")!, "Options")!
+    expect(options.children.map(nameOf)).toEqual([
+      "Recommended",
+      "Option: $14M for 40 stores",
+      "Option: $9M for 25 stores",
+      "Option: No launch before 2028",
+    ])
     expect(options.children.slice(1).map(wordsOf)).toEqual([
       "$14M for 40 stores",
       "$9M for 25 stores",
       "No launch before 2028",
     ])
     const mark = named(options, "Recommended")!
-    const first = named(options, "Option 1")!
+    const first = named(options, "Option: $14M for 40 stores")!
     expect(mark.box.y).toBeCloseTo(first.box.y, -1)
     expect(mark.box.x + mark.box.w).toBeLessThanOrEqual(first.box.x)
     const open = drawn({ decisions: [decision({ options: "$14M for 40 stores\n$9M for 25 stores" })] })
     expect(open.flat(open.root).map(open.nameOf)).not.toContain("Recommended")
-    const stacked = open.named(open.named(open.root, "Decision 1")!, "Options")!
-    expect(stacked.children.map(open.nameOf)).toEqual(["Option 1", "Option 2"])
+    const stacked = open.named(open.named(open.root, "Decision: Fund the launch")!, "Options")!
+    expect(stacked.children.map(open.nameOf)).toEqual(["Option: $14M for 40 stores", "Option: $9M for 25 stores"])
     expect(stacked.children[0]!.box.x).toBe(stacked.children[1]!.box.x)
   })
 
   it("sets the options inside their column as the other cells are, starting on the decision's first line", () => {
     for (const { id } of styles) {
-      const { root, named } = drawn({}, id)
+      const { root, nameOf, named } = drawn({}, id)
       const header = named(root, "Header")!
       const optionsHead = named(header, "Options")!
       const headWords = named(optionsHead, "Name")!
-      for (const name of ["Decision 1", "Decision 2", "Decision 3"]) {
+      for (const name of [
+        "Decision: Fund the Benelux launch",
+        "Decision: Set the margin that opens Germany",
+        "Decision: Choose the Benelux delivery model",
+      ]) {
         const row = named(root, name)!
         const statement = named(row, "Decision")!
         const options = named(row, "Options")!
         const mark = named(options, "Recommended")!
-        const first = named(options, "Option 1")!
+        const first = options.children.find((child) => nameOf(child).startsWith("Option: "))!
         expect(options.box.x + mark.box.x, `${id} ${name}`).toBeCloseTo(optionsHead.box.x + headWords.box.x, 0)
         expect(options.box.y + first.box.y, `${id} ${name}`).toBeCloseTo(
           statement.box.y + named(statement, "Words")!.box.y,
@@ -123,7 +137,7 @@ describe("decisions needed", () => {
 
   it("prints the decider and the date that are still open instead of leaving them blank", () => {
     const { root, named, wordsOf } = drawn({ decisions: [decision({ decides: "", date: "" })] })
-    const row = named(root, "Decision 1")!
+    const row = named(root, "Decision: Fund the launch")!
     expect(wordsOf(named(named(row, "Decides")!, "Words")!)).toBe("Decision maker to be confirmed")
     expect(wordsOf(named(named(row, "Needed by")!, "Words")!)).toBe("Date to be agreed")
   })

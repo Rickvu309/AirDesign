@@ -1,9 +1,9 @@
 import type { Layer } from "../layers.js"
-import { numbered, spanOf } from "./marks.js"
+import { itemsOf, spanOf } from "./marks.js"
 
 export const milestones = {
   "milestones-per-track": (layers: readonly Layer[]) => {
-    const marks = numbered(layers, "Marker")
+    const marks = itemsOf(layers, "Marker")
     return marks.length === 0 ? [] : [marks.length]
   },
   "milestones-track-span": (layers: readonly Layer[]) => {

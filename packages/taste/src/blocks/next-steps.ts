@@ -1,6 +1,6 @@
 import type { Resolved, Theme, TreeNode, Variables } from "@airdesign/doom"
 
-import { BlockPropertyError, blockRules, type Item, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock, type Room } from "./definition.js"
@@ -39,7 +39,7 @@ function partiesOf(steps: readonly Step[]) {
   return parties
 }
 
-function stepFrame(step: Step, at: number, kit: Kit): LayoutFrame {
+function stepFrame(step: Step, key: string, at: number, kit: Kit): LayoutFrame {
   const [action, ...points] = linesOf(step.step)
   if (action === undefined)
     throw new BlockPropertyError(
@@ -48,7 +48,7 @@ function stepFrame(step: Step, at: number, kit: Kit): LayoutFrame {
     )
   return {
     type: "frame",
-    name: `Step ${String(at)}`,
+    name: `Step: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
@@ -64,7 +64,9 @@ function stepFrame(step: Step, at: number, kit: Kit): LayoutFrame {
         },
         children: [
           kit.part("label", { name: "Action", text: action }),
-          ...points.map((point, index) => kit.part("list-item", { name: `Point ${String(index + 1)}`, text: point })),
+          ...keysOf(points).map((point, index) =>
+            kit.part("list-item", { name: `Point: ${point}`, text: points[index]! }),
+          ),
         ],
       },
       {
@@ -151,6 +153,9 @@ export const nextSteps = defineBlock({
         `next-steps: show at most ${String(stepRules.most)} steps. Keep the ones that start the work and give the rest a plan table with owners and dates, or a roadmap.`,
       )
     const parties = partiesOf(steps)
+    const stepKeys = new Map(
+      keysOf(steps.map(({ step }) => linesOf(step)[0] ?? "")).map((key, at) => [steps[at]!, key]),
+    )
     let at = 0
     const stacked = (name: string, children: readonly Child[]): LayoutFrame => ({
       type: "frame",
@@ -161,14 +166,15 @@ export const nextSteps = defineBlock({
       },
       children,
     })
-    const framed = (party: (typeof parties)[number]) => party.steps.map((step) => stepFrame(step, (at += 1), kit))
+    const framed = (party: (typeof parties)[number]) =>
+      party.steps.map((step) => stepFrame(step, stepKeys.get(step)!, (at += 1), kit))
     const listed: readonly Child[] =
       parties.length === 1 && parties[0]!.name === ""
         ? [stacked("Steps", framed(parties[0]!))]
-        : parties.map((party, index) =>
-            stacked(`Party ${String(index + 1)}`, [
-              kit.part("header", { name: "Name", text: party.name, size: "small" }),
-              ...framed(party),
+        : keysOf(parties.map(({ name }) => name)).map((key, index) =>
+            stacked(`Party: ${key}`, [
+              kit.part("header", { name: "Name", text: parties[index]!.name, size: "small" }),
+              ...framed(parties[index]!),
             ]),
           )
     return {

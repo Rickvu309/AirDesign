@@ -1,6 +1,6 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 
-import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock, type Room } from "./definition.js"
@@ -74,6 +74,7 @@ const cellPadding = (head: Head, kind: "head" | "body") =>
 
 function optionsFrame(decision: Decision, at: number, kit: Kit): LayoutFrame {
   const options = optionsOf(decision, at)
+  const keys = keysOf(options.map(({ text }) => text))
   const marked = options.some(({ pick }) => pick)
   return {
     type: "frame",
@@ -99,11 +100,11 @@ function optionsFrame(decision: Decision, at: number, kit: Kit): LayoutFrame {
             ),
             kit.part(
               "cell",
-              { name: `Option ${String(row + 1)}`, text, emphasis: "emphasised" },
+              { name: `Option: ${keys[row]!}`, text, emphasis: "emphasised" },
               { cell: { row, col: 1 } },
             ),
           ]
-        : [kit.part("cell", { name: `Option ${String(row + 1)}`, text }, { cell: { row, col: marked ? 1 : 0 } })],
+        : [kit.part("cell", { name: `Option: ${keys[row]!}`, text }, { cell: { row, col: marked ? 1 : 0 } })],
     ),
   }
 }
@@ -149,7 +150,7 @@ function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
         holder(deciderHead, "body", [kit.part("cell", { name: "Words", text: deciderOf(decision) })]),
         holder(dateHead, "body", [kit.part("cell", { name: "Words", text: dateOf(decision) })]),
       ]),
-      rowNames: decisions.map((_, index) => `Decision ${String(index + 1)}`),
+      rowNames: keysOf(decisions.map(({ decision }) => decision)).map((key) => `Decision: ${key}`),
       total: false,
       grid,
     }),

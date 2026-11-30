@@ -10,6 +10,14 @@ const parts = [
   ["Support", 10],
 ] as const
 
+const startOf = (chart: ReturnType<typeof drawn>, name: string) => {
+  const [x, y] = chart.path(`Slice: ${name}`).slice(1).split(" ").map(Number)
+  return (Math.atan2(x! - 0.5, 0.5 - y!) + turn) % turn
+}
+
+const clockwise = (chart: ReturnType<typeof drawn>, names: readonly string[]) =>
+  names.toSorted((a, b) => startOf(chart, a) - startOf(chart, b))
+
 describe("the pie block", () => {
   it("draws one ring of slices from 12 o'clock clockwise, largest first, the focus in the accent", () => {
     const chart = drawn("pie", {})
@@ -17,16 +25,12 @@ describe("the pie block", () => {
     expect(pie.w).toBe(pie.h)
     const starts = [0, 0.54, 0.75, 0.9]
     starts.forEach((start, k) => {
-      const [x, y] = chart
-        .path(`Slice ${String(k + 1)}`)
-        .slice(1)
-        .split(" ")
-        .map(Number)
+      const [x, y] = chart.path(`Slice: ${parts[k]![0]}`).slice(1).split(" ").map(Number)
       expect(x).toBeCloseTo(0.5 + 0.5 * Math.sin(start * turn))
       expect(y).toBeCloseTo(0.5 - 0.5 * Math.cos(start * turn))
     })
-    expect(chart.fill("Slice 1")).toEqual(accent)
-    expect([2, 3, 4].map((k) => chart.fill(`Slice ${String(k)}`))).toMatchObject([
+    expect(chart.fill("Slice: Cloud")).toEqual(accent)
+    expect(["Licences", "Services", "Support"].map((name) => chart.fill(`Slice: ${name}`))).toMatchObject([
       { opacity: 0.4 },
       { opacity: 0.3 },
       { opacity: 0.2 },
@@ -36,29 +40,28 @@ describe("the pie block", () => {
 
   it("cuts the donut's hole at 0.42 of the ring and names the whole inside it", () => {
     const chart = drawn("pie", {})
-    const radii = [...chart.path("Slice 2").matchAll(/A([0-9.]+) /g)].map(([, rx]) => Number(rx))
+    const radii = [...chart.path("Slice: Licences").matchAll(/A([0-9.]+) /g)].map(([, rx]) => Number(rx))
     expect(radii[1]! / radii[0]!).toBeCloseTo(0.42)
     expect(chart.text("Whole").chars).toBe("$240M\nrevenue")
     expect(centre(chart.at("Whole"))).toBeCloseTo(chart.at("Pie").w / 2)
     expect(drawn("pie", { variant: "pie" }).has("Whole")).toBe(false)
-    expect([...drawn("pie", { variant: "pie" }).path("Slice 2").matchAll(/A/g)]).toHaveLength(1)
+    expect([...drawn("pie", { variant: "pie" }).path("Slice: Licences").matchAll(/A/g)]).toHaveLength(1)
   })
 
   it("names and values each slice beside it, on the slice's side, joined by a leader to its middle", () => {
     const chart = drawn("pie", {})
     const pie = chart.at("Pie")
     parts.forEach(([name, value], k) => {
-      const at = String(k + 1)
-      const text = chart.text(`Name ${at}`)
+      const text = chart.text(`Name: ${name}`)
       expect(text.chars).toBe(`${String(value)}% ${name}`)
       const side = chart.at(k === 0 ? "Right names" : "Left names")
       expect(side.x >= right(pie) || right(side) <= pie.x).toBe(true)
-      const anchor = chart.at(`Anchor ${at}`)
-      expect(chart.node(`Leader ${at}`)).toBeDefined()
-      expect(Math.abs(middle(chart.at(`Name ${at}`)) - anchor.y)).toBeLessThan(pie.h / 4)
+      const anchor = chart.at(`Anchor: ${name}`)
+      expect(chart.node(`Leader: ${name}`)).toBeDefined()
+      expect(Math.abs(middle(chart.at(`Name: ${name}`)) - anchor.y)).toBeLessThan(pie.h / 4)
     })
-    expect(chart.text("Name 1").spans).toEqual([{ end: 9, bold: true }])
-    expect(chart.text("Name 2").spans).toEqual([{ end: 3, bold: true }, { end: 12 }])
+    expect(chart.text("Name: Cloud").spans).toEqual([{ end: 9, bold: true }])
+    expect(chart.text("Name: Licences").spans).toEqual([{ end: 3, bold: true }, { end: 12 }])
   })
 
   it("keeps a given natural order, puts Other last when ranked and spreads labels that would touch", () => {
@@ -71,7 +74,12 @@ describe("the pie block", () => {
       focus: "Medium",
       order: "given",
     })
-    expect([1, 2, 3].map((k) => given.text(`Name ${String(k)}`).chars)).toEqual(["20% Low", "50% Medium", "30% High"])
+    expect(clockwise(given, ["High", "Low", "Medium"])).toEqual(["Low", "Medium", "High"])
+    expect(["Low", "Medium", "High"].map((name) => given.text(`Name: ${name}`).chars)).toEqual([
+      "20% Low",
+      "50% Medium",
+      "30% High",
+    ])
     const ranked = drawn("pie", {
       parts: [
         ["Other", 4],
@@ -81,13 +89,14 @@ describe("the pie block", () => {
       ],
       focus: "Retail",
     })
-    expect([1, 2, 3, 4].map((k) => ranked.text(`Name ${String(k)}`).chars)).toEqual([
+    const order = clockwise(ranked, ["Other", "Retail", "Online", "Phone"])
+    expect(order.map((name) => ranked.text(`Name: ${name}`).chars)).toEqual([
       "60% Retail",
       "30% Online",
       "6% Phone",
       "4% Other",
     ])
-    expect(bottom(ranked.at("Name 4"))).toBeLessThanOrEqual(ranked.at("Name 3").y)
+    expect(bottom(ranked.at("Name: Other"))).toBeLessThanOrEqual(ranked.at("Name: Phone").y)
     expect(ranked.problems()).toEqual([])
   })
 

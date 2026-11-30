@@ -1,4 +1,13 @@
-import { BlockPropertyError, blockRules, type Emphasis, focusIn, type Item, items, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  type Emphasis,
+  focusIn,
+  type Item,
+  items,
+  text,
+  keysOf,
+} from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import { reached } from "../parts/milestone.js"
 import { defineBlock } from "./definition.js"
@@ -14,13 +23,13 @@ type Milestone = Item<"date" | "label" | "state">
 type Span = { readonly from: number; readonly to: number }
 type Cell = (span: Span) => NonNullable<LayoutProps["cell"]>
 type Mark = {
-  readonly at: number
+  readonly key: string
   readonly point: number
   readonly words: string
   readonly label: string
   readonly state: (typeof reached)[number]
 }
-type Room = { readonly at: number; readonly room: Span; readonly align: "left" | "center" | "right" }
+type Room = { readonly room: Span; readonly align: "left" | "center" | "right" }
 
 const named = (words: string) => JSON.stringify(words)
 
@@ -88,8 +97,9 @@ function marksOf(milestones: readonly Milestone[]): readonly Mark[] {
     for (let step = 1; step < steps; step += 1)
       points[anchor.at + step] = anchor.point + ((next.point - anchor.point) * step) / steps
   }
+  const keys = keysOf(given.map(({ label }) => label))
   return given.map((milestone, at) => ({
-    at: at + 1,
+    key: keys[at]!,
     point: points[at]! - first.point,
     words: milestone.dated?.words ?? unknownDate,
     label: milestone.label,
@@ -103,10 +113,10 @@ function roomsOf(marks: readonly Mark[], span: number): readonly Room[] {
     const after = marks[index + 1]
     const left = before === undefined ? mark.point : (mark.point - before.point) / 2
     const right = after === undefined ? span - mark.point : (after.point - mark.point) / 2
-    if (left === 0) return { at: mark.at, room: { from: mark.point, to: mark.point + right }, align: "left" }
-    if (right === 0) return { at: mark.at, room: { from: mark.point - left, to: mark.point }, align: "right" }
+    if (left === 0) return { room: { from: mark.point, to: mark.point + right }, align: "left" }
+    if (right === 0) return { room: { from: mark.point - left, to: mark.point }, align: "right" }
     const reach = Math.min(left, right)
-    return { at: mark.at, room: { from: mark.point - reach, to: mark.point + reach }, align: "center" }
+    return { room: { from: mark.point - reach, to: mark.point + reach }, align: "center" }
   })
 }
 
@@ -202,13 +212,13 @@ export const milestones = defineBlock({
             const light = lightOf(focus, mark.label)
             const words = [
               kit.part("label", {
-                name: `Name ${String(mark.at)}`,
+                name: `Name: ${mark.key}`,
                 text: mark.label,
                 align: room.align,
                 emphasis: light,
               }),
               kit.part("label", {
-                name: `Date ${String(mark.at)}`,
+                name: `Date: ${mark.key}`,
                 text: mark.words,
                 size: "caption",
                 align: room.align,
@@ -217,7 +227,7 @@ export const milestones = defineBlock({
             ]
             return {
               type: "frame",
-              name: `Words ${String(mark.at)}`,
+              name: `Words: ${mark.key}`,
               props: {
                 cell: cell(room.room),
                 sizing: { w: "fill", h: under ? "hug" : "fill" },
@@ -251,7 +261,7 @@ export const milestones = defineBlock({
         const mark = marks[index]!
         return {
           type: "frame",
-          name: `Point ${String(mark.at)}`,
+          name: `Point: ${mark.key}`,
           props: {
             cell: cell(place.room),
             sizing: { w: "fill", h: "fill" },
@@ -259,7 +269,7 @@ export const milestones = defineBlock({
           },
           children: [
             kit.part("milestone", {
-              name: `Marker ${String(mark.at)}`,
+              name: `Marker: ${mark.key}`,
               state: mixed ? mark.state : reached[0],
               emphasis: lightOf(focus, mark.label),
             }),

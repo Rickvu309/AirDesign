@@ -9,25 +9,26 @@ describe("the stacked column block", () => {
     ["Services", [18, 19, 20, 21, 22]],
     ["Support", [9, 10, 10, 11, 11]],
   ] as const
+  const years = ["2022", "2023", "2024", "2025", "2026E"]
 
   it("stacks each part on the one below in proportion, the focus on the zero line in the accent", () => {
     const chart = drawn("stacked-column", {})
     const zero = chart.at("Zero line")
-    const scale = chart.at("Segment 5.1").h / 60
+    const scale = chart.at("Segment: Cloud in 2026E").h / 60
     parts.forEach(([, values], k) =>
       values.forEach((value, i) => {
-        const segment = chart.at(`Segment ${String(i + 1)}.${String(k + 1)}`)
+        const segment = chart.at(`Segment: ${parts[k]![0]} in ${years[i]!}`)
         expect(segment.h).toBeCloseTo(value * scale)
-        expect(segment.w).toBeCloseTo(chart.at("Segment 1.1").w)
+        expect(segment.w).toBeCloseTo(chart.at("Segment: Cloud in 2022").w)
         if (k === 0) expect(bottom(segment)).toBeCloseTo(zero.y)
-        else expect(bottom(segment)).toBeCloseTo(chart.at(`Segment ${String(i + 1)}.${String(k)}`).y)
+        else expect(bottom(segment)).toBeCloseTo(chart.at(`Segment: ${parts[k - 1]![0]} in ${years[i]!}`).y)
       }),
     )
-    expect(chart.fill("Segment 1.1")).toEqual(accent)
-    expect(chart.opacity("Segment 1.1")).toBeUndefined()
-    expect([2, 3, 4].map((k) => chart.opacity(`Segment 1.${String(k)}`))).toEqual([0.4, 0.3, 0.2])
-    expect(chart.node("Segment 1.2")!.stroke).toMatchObject({ sides: { b: 2 } })
-    expect(chart.node("Segment 1.1")!.stroke).toBeUndefined()
+    expect(chart.fill("Segment: Cloud in 2022")).toEqual(accent)
+    expect(chart.opacity("Segment: Cloud in 2022")).toBeUndefined()
+    expect([2, 3, 4].map((k) => chart.opacity(`Segment: ${parts[k - 1]![0]} in 2022`))).toEqual([0.4, 0.3, 0.2])
+    expect(chart.node("Segment: Licences in 2022")!.stroke).toMatchObject({ sides: { b: 2 } })
+    expect(chart.node("Segment: Cloud in 2022")!.stroke).toBeUndefined()
     expect(chart.problems()).toEqual([])
   })
 
@@ -41,24 +42,28 @@ describe("the stacked column block", () => {
       ],
       focus: "Online",
     })
-    expect([1, 2, 3].map((k) => chart.text(`Part ${String(k)}`).chars)).toEqual(["Online", "Retail", "Other"])
+    const upward = ["Other", "Retail", "Online"].toSorted(
+      (a, b) => middle(chart.at(`Part: ${b}`)) - middle(chart.at(`Part: ${a}`)),
+    )
+    expect(upward).toEqual(["Online", "Retail", "Other"])
+    expect(bottom(chart.at("Segment: Online in 2025"))).toBeCloseTo(chart.at("Zero line").y)
   })
 
   it("prints each segment's value inside it, each total above its stack and names the parts beside the latest stack", () => {
     const chart = drawn("stacked-column", {})
-    expect(centre(chart.at("Value 3.2"))).toBeCloseTo(centre(chart.at("Segment 3.2")))
-    expect(middle(chart.at("Value 3.2"))).toBeCloseTo(middle(chart.at("Segment 3.2")))
-    expect(chart.text("Value 3.2").chars).toBe("36")
-    expect(chart.text("Value 3.1").spans[0]).toMatchObject({ color: { var: "background" } })
-    expect(chart.text("Total 5").chars).toBe("122")
-    expect(bottom(chart.at("Total 5"))).toBeCloseTo(chart.at("Segment 5.4").y)
-    expect(chart.at("Total 5").y).toBeCloseTo(0)
-    parts.forEach((_, k) => {
-      const part = chart.at(`Part ${String(k + 1)}`)
-      expect(middle(part)).toBeCloseTo(middle(chart.at(`Segment 5.${String(k + 1)}`)))
-      expect(part.x).toBeGreaterThan(right(chart.at("Segment 5.1")))
+    expect(centre(chart.at("Value: Licences in 2024"))).toBeCloseTo(centre(chart.at("Segment: Licences in 2024")))
+    expect(middle(chart.at("Value: Licences in 2024"))).toBeCloseTo(middle(chart.at("Segment: Licences in 2024")))
+    expect(chart.text("Value: Licences in 2024").chars).toBe("36")
+    expect(chart.text("Value: Cloud in 2024").spans[0]).toMatchObject({ color: { var: "background" } })
+    expect(chart.text("Total: 2026E").chars).toBe("122")
+    expect(bottom(chart.at("Total: 2026E"))).toBeCloseTo(chart.at("Segment: Support in 2026E").y)
+    expect(chart.at("Total: 2026E").y).toBeCloseTo(0)
+    parts.forEach(([name]) => {
+      const part = chart.at(`Part: ${name}`)
+      expect(middle(part)).toBeCloseTo(middle(chart.at(`Segment: ${name} in 2026E`)))
+      expect(part.x).toBeGreaterThan(right(chart.at("Segment: Cloud in 2026E")))
     })
-    expect(chart.text("Part 1").spans).toEqual([{ end: 5, bold: true }])
+    expect(chart.text("Part: Cloud").spans).toEqual([{ end: 5, bold: true }])
   })
 
   it("refuses one part, six parts, a negative or missing value and a focus that is not a part", () => {
@@ -92,10 +97,10 @@ describe("a stack's thin segments", () => {
       ],
       focus: "Cloud",
     })
-    expect(chart.has("Value 1.1")).toBe(false)
-    expect(chart.has("Segment 1.1")).toBe(true)
-    expect(chart.text("Total 1").chars).toBe("84")
-    expect(chart.text("Value 2.1").chars).toBe("30")
+    expect(chart.has("Value: Cloud in 2024")).toBe(false)
+    expect(chart.has("Segment: Cloud in 2024")).toBe(true)
+    expect(chart.text("Total: 2024").chars).toBe("84")
+    expect(chart.text("Value: Cloud in 2025").chars).toBe("30")
     expect(chart.problems()).toEqual([])
   })
 })

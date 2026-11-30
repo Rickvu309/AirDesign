@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, focusIn, rows, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, focusIn, rows, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -73,6 +73,7 @@ export const pie = defineBlock({
     if (similar(parts))
       throw new BlockPropertyError("parts", "pie: the parts are of similar size; compare them in a bar block")
     const hole = variant === "donut" ? rules.hole : 0
+    const keys = keysOf(parts.map(({ name }) => name))
     const placed = parts.map((part, at) => ({ ...part, at, middle: (part.from + part.to) * half }))
     const right = placed.filter(({ middle }) => middle <= half)
     const left = placed.filter(({ middle }) => middle > half)
@@ -90,7 +91,7 @@ export const pie = defineBlock({
         kit.part(
           "label",
           {
-            name: `Name ${String(at + 1)}`,
+            name: `Name: ${keys[at]!}`,
             text: name === focus ? `**${printed} ${name}**` : `**${printed}** ${name}`,
             size: "caption",
             side: beside,
@@ -110,7 +111,7 @@ export const pie = defineBlock({
       children: [
         ...placed.map(({ name, from, to, at }) =>
           kit.part("slice", {
-            name: `Slice ${String(at + 1)}`,
+            name: `Slice: ${keys[at]!}`,
             from,
             to,
             hole,
@@ -120,7 +121,7 @@ export const pie = defineBlock({
         ),
         ...placed.map(({ middle, at }): Child => ({
           type: "frame",
-          name: `Anchor ${String(at + 1)}`,
+          name: `Anchor: ${keys[at]!}`,
           props: {
             box: point,
             sizing: { w: "fixed", h: "fixed" },
@@ -156,9 +157,9 @@ export const pie = defineBlock({
           named(right, "right"),
           ...placed.map(({ middle, at }) =>
             kit.part("leader-line", {
-              name: `Leader ${String(at + 1)}`,
-              from: `Anchor ${String(at + 1)}`,
-              to: `Name ${String(at + 1)}`,
+              name: `Leader: ${keys[at]!}`,
+              from: `Anchor: ${keys[at]!}`,
+              to: `Name: ${keys[at]!}`,
               fromSite: "c",
               toSite: middle <= half ? "l" : "r",
             }),

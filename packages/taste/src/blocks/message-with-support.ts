@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, icon, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, icon, items, text, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./definition.js"
 
@@ -67,13 +67,14 @@ export const messageWithSupport = defineBlock({
       },
       children,
     })
+    const keys = keysOf(supports.map(({ heading }) => heading))
     const children: Child[] = supports.flatMap(({ heading, body }, at) => [
       kit.part(
         "card",
-        { name: `Support ${String(at + 1)}`, corners: "round" },
+        { name: `Support: ${keys[at]!}`, corners: "round" },
         { cell: { row: 0, col: at, ...(withBody ? { rowSpan: 2 } : {}) }, sizing: { w: "fill", h: "fill" } },
       ),
-      holder(`Heading ${String(at + 1)}`, 0, at, [
+      holder(`Heading: ${keys[at]!}`, 0, at, [
         ...(icons.length === 0
           ? []
           : [kit.part("icon-badge", { name: "Icon", icon: icons[at]!, size: "small", emphasis: "emphasised" })]),
@@ -81,7 +82,7 @@ export const messageWithSupport = defineBlock({
       ]),
       ...(withBody
         ? [
-            holder(`Body ${String(at + 1)}`, 1, at, [
+            holder(`Body: ${keys[at]!}`, 1, at, [
               kit.part("label", { name: "Body", text: body, size: "minor", emphasis: "muted" }),
             ]),
           ]

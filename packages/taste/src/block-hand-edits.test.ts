@@ -175,11 +175,14 @@ function seen(name: string, key: string, list: readonly unknown[], { change, bas
 const places: ReadonlySet<string> = new Set(["do-and-dont headings", "pros-and-cons headings", "two-by-two quadrants"])
 
 const withoutRepeatedItems: ReadonlySet<string> = new Set([
+  "customer-quote",
   "flowchart",
+  "hero-picture",
   "kpi",
   "list",
   "number-with-picture",
   "org-chart",
+  "picture-and-text",
   "picture-with-caption",
   "pros-and-cons",
   "screenshot",

@@ -79,11 +79,11 @@ describe("the roadmap block", () => {
     const map = drawn(plan)
     const time = map.at("Periods")
     const month = time.w / 12
-    expect(map.at("Bar 1").x).toBeCloseTo(time.x)
-    expect(map.at("Bar 2").x).toBeCloseTo(time.x + 6 * month)
-    expect(map.at("Bar 3").x).toBeCloseTo(time.x + 3 * month)
-    expect(right(map.at("Bar 2"))).toBeCloseTo(right(time))
-    expect(right(map.at("Bar 3"))).toBeCloseTo(time.x + 9 * month)
+    expect(map.at("Bar: Pilot").x).toBeCloseTo(time.x)
+    expect(map.at("Bar: Roll out").x).toBeCloseTo(time.x + 6 * month)
+    expect(map.at("Bar: New app").x).toBeCloseTo(time.x + 3 * month)
+    expect(right(map.at("Bar: Roll out"))).toBeCloseTo(right(time))
+    expect(right(map.at("Bar: New app"))).toBeCloseTo(time.x + 9 * month)
     expect(map.problems()).toEqual([])
   })
 
@@ -102,25 +102,27 @@ describe("the roadmap block", () => {
 
   it("keeps a sequence on one row and gives overlapping work its own row inside its workstream", () => {
     const map = drawn(plan)
-    expect(map.at("Bar 2").y).toBeCloseTo(map.at("Bar 1").y)
-    expect(map.at("Bar 4").y).toBeGreaterThanOrEqual(map.at("Bar 3").y + map.at("Bar 3").h)
-    expect(map.inside("Band 1", "Bar 2")).toBe(true)
-    expect(map.inside("Band 2", "Bar 4")).toBe(true)
-    expect(map.inside("Band 1", "Name 1")).toBe(true)
-    expect(map.text("Name 2")).toBe("Grow online")
-    expect(map.text("Label 4")).toBe("Click and collect")
-    expect(map.inside("Band 2", "Label 4")).toBe(true)
+    expect(map.at("Bar: Roll out").y).toBeCloseTo(map.at("Bar: Pilot").y)
+    expect(map.at("Bar: Click and collect").y).toBeGreaterThanOrEqual(
+      map.at("Bar: New app").y + map.at("Bar: New app").h,
+    )
+    expect(map.inside("Band: Open stores", "Bar: Roll out")).toBe(true)
+    expect(map.inside("Band: Grow online", "Bar: Click and collect")).toBe(true)
+    expect(map.inside("Band: Open stores", "Name: Open stores")).toBe(true)
+    expect(map.text("Name: Grow online")).toBe("Grow online")
+    expect(map.text("Label: Click and collect")).toBe("Click and collect")
+    expect(map.inside("Band: Grow online", "Label: Click and collect")).toBe(true)
   })
 
   it("sets each workstream's name against the timeline, so the names share a right edge", () => {
     const map = drawn(plan)
-    expect([map.align("Name 1"), map.align("Name 2"), map.align("Milestones name")]).toEqual([
+    expect([map.align("Name: Open stores"), map.align("Name: Grow online"), map.align("Milestones name")]).toEqual([
       ["right"],
       ["right"],
       ["right"],
     ])
-    expect(right(map.at("Name 1"))).toBeCloseTo(right(map.at("Name 2")))
-    expect(right(map.at("Name 1"))).toBeLessThan(map.at("Periods").x)
+    expect(right(map.at("Name: Open stores"))).toBeCloseTo(right(map.at("Name: Grow online")))
+    expect(right(map.at("Name: Open stores"))).toBeLessThan(map.at("Periods").x)
   })
 
   it("puts a short item's name beside its bar in a period of room, and keeps the next item clear of it", () => {
@@ -133,31 +135,33 @@ describe("the roadmap block", () => {
       ],
     })
     const month = map.at("Periods").w / 12
-    expect(map.at("Item 1").x).toBeCloseTo(right(map.at("Bar 1")))
-    expect(map.at("Item 1").w).toBeCloseTo(3 * month)
-    expect(map.at("Item 3").x).toBeCloseTo(map.at("Bar 3").x)
-    expect(map.at("Bar 2").y).toBeGreaterThanOrEqual(map.at("Bar 1").y + map.at("Bar 1").h)
+    expect(map.at("Item: Kick-off with every region").x).toBeCloseTo(right(map.at("Bar: Kick-off with every region")))
+    expect(map.at("Item: Kick-off with every region").w).toBeCloseTo(3 * month)
+    expect(map.at("Item: New app").x).toBeCloseTo(map.at("Bar: New app").x)
+    expect(map.at("Bar: Pilot").y).toBeGreaterThanOrEqual(
+      map.at("Bar: Kick-off with every region").y + map.at("Bar: Kick-off with every region").h,
+    )
     expect(map.problems()).toEqual([])
   })
 
   it("marks each milestone at the middle of its month on a track below the workstreams, its name under it", () => {
     const map = drawn(plan)
     const time = map.at("Periods")
-    const marker = map.at("Marker 1")
+    const marker = map.at("Marker: Pilot review")
     expect(centre(marker)).toBeCloseTo(time.x + 5.5 * (time.w / 12))
-    expect(marker.y).toBeGreaterThan(map.at("Band 2").y + map.at("Band 2").h)
-    expect(centre(map.at("Note 1"))).toBeCloseTo(centre(marker))
-    expect(map.at("Note 1").y).toBeGreaterThanOrEqual(marker.y + marker.h)
-    expect(map.text("Note 1")).toBe("Pilot review")
+    expect(marker.y).toBeGreaterThan(map.at("Band: Grow online").y + map.at("Band: Grow online").h)
+    expect(centre(map.at("Note: Pilot review"))).toBeCloseTo(centre(marker))
+    expect(map.at("Note: Pilot review").y).toBeGreaterThanOrEqual(marker.y + marker.h)
+    expect(map.text("Note: Pilot review")).toBe("Pilot review")
     expect(drawn({ ...plan, milestones: [] }).has("Milestones")).toBe(false)
   })
 
   it("lights the item in focus and mutes the rest", () => {
     const map = drawn({ ...plan, focus: "New app" })
-    expect(map.fill("Bar 3")).toMatchObject({ color: { var: "accent1" } })
-    expect(map.fill("Bar 1")).toMatchObject({ color: { var: "text" } })
-    expect(map.fill("Bar 1")).not.toEqual(map.fill("Bar 3"))
-    expect(drawn(plan).fill("Bar 1")).toEqual(drawn(plan).fill("Bar 3"))
+    expect(map.fill("Bar: New app")).toMatchObject({ color: { var: "accent1" } })
+    expect(map.fill("Bar: Pilot")).toMatchObject({ color: { var: "text" } })
+    expect(map.fill("Bar: Pilot")).not.toEqual(map.fill("Bar: New app"))
+    expect(drawn(plan).fill("Bar: Pilot")).toEqual(drawn(plan).fill("Bar: New app"))
   })
 
   it.each([

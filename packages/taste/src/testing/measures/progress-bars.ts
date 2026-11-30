@@ -1,12 +1,12 @@
 import { isText, type Layer } from "../layers.js"
-import { numbered } from "./marks.js"
+import { itemsOf } from "./marks.js"
 
 const slideWidth = 1920
 const percent = 100
 
 const tracks = (layers: readonly Layer[]) => {
-  const values = numbered(layers, "Value").filter(isText)
-  return numbered(layers, "Bar").flatMap((bar) => {
+  const values = itemsOf(layers, "Value").filter(isText)
+  return itemsOf(layers, "Bar").flatMap((bar) => {
     const value = values.find(({ name }) => name === bar.name.replace("Bar", "Value"))
     return value === undefined ? [] : [{ bar, value }]
   })

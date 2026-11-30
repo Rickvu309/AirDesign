@@ -48,6 +48,12 @@ const refusal = (props: object) => {
 }
 
 const point = (lead: string, support = "") => ({ lead, support })
+const leads = [
+  "Demand in Benelux can carry 40 stores",
+  "Net store costs land within 2 points of the Nordic average",
+  "The market leaders leave online sales to us",
+  "The stores pay back in 26 months, inside the 36-month limit",
+]
 const textOf = (node: doom.Node) => doom.propOf(node, "text")!
 
 describe("the takeaways", () => {
@@ -60,13 +66,13 @@ describe("the takeaways", () => {
 
   it("stacks one point per row in one column, each under its rule, its bold lead above its smaller support", () => {
     const { layer } = drawn({})
-    const rows = [1, 2, 3, 4].map((at) => layer(`Takeaway ${String(at)}`))
+    const rows = leads.map((lead) => layer(`Takeaway: ${lead}`))
     expect(new Set(rows.map(({ box }) => box.x)).size).toBe(1)
     rows.slice(1).forEach(({ box }, at) => expect(box.y).toBeGreaterThan(rows[at]!.box.y + rows[at]!.box.h))
-    const strokes = doom.propOf(layer("Takeaway 1").node, "stroke")!
+    const strokes = doom.propOf(layer(`Takeaway: ${leads[0]!}`).node, "stroke")!
     expect(strokes.sides).toEqual({ t: strokes.weight })
-    const lead = layer("Point 1 lead")
-    const support = layer("Point 1 support")
+    const lead = layer(`Point: ${leads[0]!} lead`)
+    const support = layer(`Point: ${leads[0]!} support`)
     expect(textOf(lead.node).spans.every((span) => span.bold === true)).toBe(true)
     expect(support.box.y).toBeGreaterThanOrEqual(lead.box.y + lead.box.h)
     expect(textOf(support.node).style).toBe("body2")
@@ -75,7 +81,7 @@ describe("the takeaways", () => {
 
   it("keeps a lead's last two words together so no line holds one word", () => {
     const { layer } = drawn({})
-    expect(textOf(layer("Point 1 lead").node).chars).toBe("Demand in Benelux can carry 40\u00a0stores")
+    expect(textOf(layer(`Point: ${leads[0]!} lead`).node).chars).toBe("Demand in Benelux can carry 40\u00a0stores")
   })
 
   it("drops the support of a point that has none and keeps the leads level at the left", () => {
@@ -86,15 +92,15 @@ describe("the takeaways", () => {
         point("Costs fell 6%", "Energy and freight"),
       ],
     })
-    expect(layers.has("Point 2 support")).toBe(false)
-    expect(layer("Point 2 lead").box.x).toBe(layer("Point 1 lead").box.x)
+    expect(layers.has("Point: Churn fell to 3% support")).toBe(false)
+    expect(layer("Point: Churn fell to 3% lead").box.x).toBe(layer("Point: Margins hold at 41% lead").box.x)
   })
 
   it("numbers the points from 1 only when asked, with the lead beside its number", () => {
-    expect(drawn({}).layers.has("Point 1 number")).toBe(false)
+    expect(drawn({}).layers.has(`Point: ${leads[0]!} number`)).toBe(false)
     const { layer } = drawn({ marker: "number" })
-    expect(textOf(layer("Point 3 number").node).chars).toBe("3")
-    expect(layer("Point 3 lead").box.x).toBeGreaterThan(layer("Point 3 number").box.x)
+    expect(textOf(layer(`Point: ${leads[2]!} number`).node).chars).toBe("3")
+    expect(layer(`Point: ${leads[2]!} lead`).box.x).toBeGreaterThan(layer(`Point: ${leads[2]!} number`).box.x)
   })
 
   it("takes six to nine points with leads only", () => {

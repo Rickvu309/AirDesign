@@ -1,4 +1,4 @@
-import { blockRules, choice, focusIn, items, text } from "../block-props.js"
+import { blockRules, choice, focusIn, items, text, keysOf } from "../block-props.js"
 import type { Child, LayoutProps } from "../block-tree.js"
 import { signs } from "../parts/operator.js"
 import { defineBlock } from "./definition.js"
@@ -111,11 +111,14 @@ export const driverEquation = defineBlock({
       drivers.map(({ name }) => name),
     )
     const places = placesOf(form, drivers.length)
+    const keys = keysOf(drivers.map(({ name }) => name))
     const terms = drivers.flatMap(({ name, note }, at): Child[] => [
-      ...(at === 0 ? [] : [kit.part("operator", { name: `${joins[sign]} ${String(at)}`, sign }, places.join(at))]),
+      ...(at === 0
+        ? []
+        : [kit.part("operator", { name: `${joins[sign]}: ${keys[at - 1]!} to ${keys[at]!}`, sign }, places.join(at))]),
       kit.part(
         "card",
-        { name: `Driver ${String(at + 1)}`, emphasis: name === lit ? "emphasised" : "default" },
+        { name: `Driver: ${keys[at]!}`, emphasis: name === lit ? "emphasised" : "default" },
         {
           sizing: { w: "fill", h: "fill" },
           ...places.term(at),

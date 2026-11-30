@@ -62,25 +62,27 @@ const refusal = (props: object) => {
   throw new Error("phases drew the block")
 }
 
+const nameAt = (at: number) => programme.phases[at - 1]!.name
+
 const named = (count: number, name: (at: number) => string) =>
   Array.from({ length: count }, (_, at) => ({ name: name(at), dates: "", activities: "Do the work" }))
 
 describe("the phases block", () => {
   it("runs the phases left to right, each with its own activities under its own chevron", () => {
     const map = drawn(programme)
-    expect([1, 2, 3].map((at) => map.text(`Phase ${String(at)}`))).toEqual([
+    expect([1, 2, 3].map((at) => map.text(`Phase: ${nameAt(at)}`))).toEqual([
       "Pilot in the Nordics",
       "Open in Benelux",
       "Enter Germany",
     ])
-    expect(map.at("Phase 2").x).toBeGreaterThan(map.at("Phase 1").x)
-    expect(map.at("Phase 3").x).toBeGreaterThan(map.at("Phase 2").x)
+    expect(map.at("Phase: Open in Benelux").x).toBeGreaterThan(map.at("Phase: Pilot in the Nordics").x)
+    expect(map.at("Phase: Enter Germany").x).toBeGreaterThan(map.at("Phase: Open in Benelux").x)
     for (const at of [1, 2, 3]) {
-      const chevron = map.at(`Phase ${String(at)}`)
-      const activities = map.at(`Activities ${String(at)}`)
-      expect(activities.y, `Activities ${String(at)}`).toBeGreaterThanOrEqual(chevron.y + chevron.h)
-      expect(activities.x, `Activities ${String(at)}`).toBeGreaterThanOrEqual(chevron.x)
-      expect(activities.x + activities.w, `Activities ${String(at)}`).toBeLessThanOrEqual(chevron.x + chevron.w + 0.01)
+      const chevron = map.at(`Phase: ${nameAt(at)}`)
+      const activities = map.at(`Activities: ${nameAt(at)}`)
+      expect(activities.y, `Activities: ${nameAt(at)}`).toBeGreaterThanOrEqual(chevron.y + chevron.h)
+      expect(activities.x, `Activities: ${nameAt(at)}`).toBeGreaterThanOrEqual(chevron.x)
+      expect(activities.x + activities.w, `Activities: ${nameAt(at)}`).toBeLessThanOrEqual(chevron.x + chevron.w + 0.01)
     }
     expect(map.problems()).toEqual([])
   })
@@ -90,44 +92,50 @@ describe("the phases block", () => {
     for (const { theme } of styles)
       for (const format of formats) {
         const narrow = drawn(programme, theme, format.size)
-        expect(narrow.at("Phase 1").w / narrow.at("Phase 1").h).toBeGreaterThan(3.58)
+        expect(narrow.at("Phase: Pilot in the Nordics").w / narrow.at("Phase: Pilot in the Nordics").h).toBeGreaterThan(
+          3.58,
+        )
       }
   })
 
   it("draws every chevron the same width and height, the first one flat and the rest notched", () => {
     const map = drawn(programme)
-    const boxes = [1, 2, 3].map((at) => map.at(`Phase ${String(at)}`))
+    const boxes = [1, 2, 3].map((at) => map.at(`Phase: ${nameAt(at)}`))
     expect(new Set(boxes.map(({ w }) => Math.round(w))).size).toBe(1)
     expect(new Set(boxes.map(({ h }) => Math.round(h))).size).toBe(1)
     expect(boxes[0]!.w / boxes[0]!.h).toBeGreaterThan(3.58)
     expect(boxes[0]!.w / boxes[0]!.h).toBeLessThan(5.9)
-    expect(map.shape("Phase 1")).toEqual({ kind: "preset", name: "homePlate" })
-    expect(map.shape("Phase 2")).toEqual({ kind: "preset", name: "chevron" })
+    expect(map.shape("Phase: Pilot in the Nordics")).toEqual({ kind: "preset", name: "homePlate" })
+    expect(map.shape("Phase: Open in Benelux")).toEqual({ kind: "preset", name: "chevron" })
   })
 
   it("fills the phase the programme is in now, tints the phases behind it and leaves the later ones plain", () => {
     const map = drawn(programme)
-    expect(map.fill("Phase 2")).toEqual({ kind: "solid", color: { var: "accent1" } })
-    expect(map.fill("Phase 1")).toMatchObject({ color: { var: "accent1" } })
-    expect((map.fill("Phase 1") as { opacity?: number }).opacity).toBeLessThan(1)
-    expect(map.fill("Phase 3")).toEqual({ kind: "solid", color: { var: "background2" } })
-    expect([1, 2, 3].map((at) => map.text(`Standing ${String(at)}`))).toEqual([
+    expect(map.fill("Phase: Open in Benelux")).toEqual({ kind: "solid", color: { var: "accent1" } })
+    expect(map.fill("Phase: Pilot in the Nordics")).toMatchObject({ color: { var: "accent1" } })
+    expect((map.fill("Phase: Pilot in the Nordics") as { opacity?: number }).opacity).toBeLessThan(1)
+    expect(map.fill("Phase: Enter Germany")).toEqual({ kind: "solid", color: { var: "background2" } })
+    expect([1, 2, 3].map((at) => map.text(`Standing: ${nameAt(at)}`))).toEqual([
       "Done · Q1–Q2 2027",
       "Now · Q3 2027",
       "Later · Q4 2027",
     ])
     const quiet = drawn({ ...programme, focus: "" })
     for (const at of [1, 2, 3])
-      expect(quiet.fill(`Phase ${String(at)}`)).toMatchObject({ color: { var: "background2" } })
-    expect(quiet.text("Standing 1")).toBe("Q1–Q2 2027")
+      expect(quiet.fill(`Phase: ${nameAt(at)}`)).toMatchObject({ color: { var: "background2" } })
+    expect(quiet.text("Standing: Pilot in the Nordics")).toBe("Q1–Q2 2027")
   })
 
   it("sets the activities smaller than the phase name in every style", () => {
     for (const { id, theme } of styles) {
       const map = drawn(programme, theme)
       const sizeOf = (style: string) => theme.textStyles[style as "body2"].size
-      expect([map.size("Phase 1"), map.size("Activities 1")], id).toEqual(["body2", "caption"])
-      const ratio = sizeOf(map.size("Activities 1")) / sizeOf(map.size("Phase 1"))
+      expect([map.size("Phase: Pilot in the Nordics"), map.size("Activities: Pilot in the Nordics")], id).toEqual([
+        "body2",
+        "caption",
+      ])
+      const ratio =
+        sizeOf(map.size("Activities: Pilot in the Nordics")) / sizeOf(map.size("Phase: Pilot in the Nordics"))
       expect(ratio, id).toBeGreaterThanOrEqual(0.82)
       expect(ratio, id).toBeLessThanOrEqual(0.89)
     }
@@ -142,10 +150,10 @@ describe("the phases block", () => {
       ],
       focus: "Open in Benelux",
     })
-    expect(map.text("Activities 3")).toBe("To be defined")
-    expect(map.text("Standing 2")).toBe("Now · To be confirmed")
+    expect(map.text("Activities: Enter Germany")).toBe("To be defined")
+    expect(map.text("Standing: Open in Benelux")).toBe("Now · To be confirmed")
     const undated = drawn({ phases: named(3, (at) => `Phase ${String(at + 1)}`), focus: "" })
-    expect(undated.has("Standing 1")).toBe(false)
+    expect(undated.has("Standing: Phase 1")).toBe(false)
   })
 
   it("keeps a two-line name inside its chevron and refuses a name that needs a third line", () => {

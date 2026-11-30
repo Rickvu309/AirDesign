@@ -31,8 +31,8 @@ const middle = ({ box }: Layer) => box.y + box.h / 2
 describe("the KPI with trend block", () => {
   it("prints each figure's latest value as its big number and marks that point on the trend", () => {
     const chart = drawn("kpi-with-trend", one)
-    expect(chart.text("Number 1").chars).toBe("90.2%")
-    const trend = chart.at("Trend 1")
+    expect(chart.text("Number: Europe").chars).toBe("90.2%")
+    const trend = chart.at("Trend: Europe")
     const dot = chart.at("Latest")
     const track = chart.at("Track")
     const lastPoint = pointsOf(chart, "Track").at(-1)!
@@ -64,17 +64,17 @@ describe("the KPI with trend block", () => {
       "Steady rise since Q4 2023",
     ])
     const chart = drawn("kpi-with-trend", {})
-    expect(chart.text("Delta 1").chars.startsWith("+")).toBe(true)
-    expect(chart.text("Delta 2").chars.startsWith("−")).toBe(true)
+    expect(chart.text("Delta: North America").chars.startsWith("+")).toBe(true)
+    expect(chart.text("Delta: Europe").chars.startsWith("−")).toBe(true)
   })
 
   it("compares with the first period and draws no target line when no target is given", () => {
     const chart = drawn("kpi-with-trend", { ...one, target: null })
-    expect(chart.text("Delta 1").chars).toBe("▶ 0.0 pts")
-    expect(chart.text("Against 1").chars).toBe("vs Q1 2023")
+    expect(chart.text("Delta: Europe").chars).toBe("▶ 0.0 pts")
+    expect(chart.text("Against: Europe").chars).toBe("vs Q1 2023")
     expect(chart.has("Reference")).toBe(false)
     const rising = drawn("kpi-with-trend", { ...one, series: [["North America", delivered.north]], target: null })
-    expect(rising.text("Delta 1").chars).toBe("▲ 7.7 pts")
+    expect(rising.text("Delta: North America").chars).toBe("▲ 7.7 pts")
     expect(rising.problems()).toEqual([])
   })
 
@@ -95,10 +95,10 @@ describe("the KPI with trend block", () => {
     expect(chart.problems()).toEqual([])
     const late = delivered.north.map((value, at) => (at === 9 ? null : value))
     const waiting = drawn("kpi-with-trend", { ...one, series: [["North America", late]] })
-    expect(waiting.text("Number 1").chars).toBe("95.2%")
-    expect(waiting.text("Against 1").chars).toBe("vs 95% target")
-    expect(waiting.text("Run 1").chars).toContain("Q2 2025 not yet available, shown as at Q1 2025")
-    expect(waiting.text("Last 1").chars).toBe("Q2 2025")
+    expect(waiting.text("Number: North America").chars).toBe("95.2%")
+    expect(waiting.text("Against: North America").chars).toBe("vs 95% target")
+    expect(waiting.text("Run: North America").chars).toContain("Q2 2025 not yet available, shown as at Q1 2025")
+    expect(waiting.text("Last: North America").chars).toBe("Q2 2025")
     expect(waiting.problems()).toEqual([])
   })
 
@@ -116,7 +116,7 @@ describe("the KPI with trend block", () => {
       better: "down",
       focus: "Leeds",
     })
-    const heights = ["Trend 1", "Trend 2", "Trend 3", "Trend 4"].map((trend) => plants.at(trend).y)
+    const heights = ["Lyon", "Porto", "Gdansk", "Leeds"].map((plant) => plants.at(`Trend: ${plant}`).y)
     expect(new Set(heights).size).toBe(1)
     expect(plants.problems()).toEqual([])
   })
@@ -131,10 +131,11 @@ describe("the KPI with trend block", () => {
       focus: "",
     })
     const plain = drawn("kpi-with-trend", {})
-    expect(long.text("Number 1").spans).toEqual(plain.text("Number 1").spans)
-    expect(long.at("Trend 1").x).toBeCloseTo(long.at("Number 1").x, 0)
-    expect(long.at("Name 1").h).toBeGreaterThan(plain.at("Name 1").h)
-    expect(long.at("Number 1").h).toBe(plain.at("Number 1").h)
+    const first = "Europe, the Middle East and Africa excluding Turkey"
+    expect(long.text(`Number: ${first}`).spans).toEqual(plain.text("Number: North America").spans)
+    expect(long.at(`Trend: ${first}`).x).toBeCloseTo(long.at(`Number: ${first}`).x, 0)
+    expect(long.at(`Name: ${first}`).h).toBeGreaterThan(plain.at("Name: North America").h)
+    expect(long.at(`Number: ${first}`).h).toBe(plain.at("Number: North America").h)
     expect(long.problems()).toEqual([])
   })
 

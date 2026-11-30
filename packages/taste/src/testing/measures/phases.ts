@@ -1,4 +1,5 @@
 import { isText, type Layer, type TextLayer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
 const under = (layers: readonly Layer[], parent: string): readonly TextLayer[] => {
   const frame = layers.find(({ name }) => name === parent)
@@ -10,7 +11,7 @@ const under = (layers: readonly Layer[], parent: string): readonly TextLayer[] =
 const chevrons = (layers: readonly Layer[]) => under(layers, "Band")
 
 const activities = (layers: readonly Layer[]) =>
-  layers.filter((layer): layer is TextLayer => isText(layer) && layer.name.startsWith("Activities "))
+  itemsOf(layers, "Activities").filter((layer): layer is TextLayer => isText(layer))
 
 export const phases = {
   "phases-chevron-aspect": (layers: readonly Layer[]) => {

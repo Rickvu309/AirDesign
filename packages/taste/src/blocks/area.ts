@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, focusIn, names, series, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, focusIn, names, series, text, keysOf } from "../block-props.js"
 import { niceTicks } from "../nice-ticks.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, noteMeaning, periodLabels, subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
@@ -70,6 +70,8 @@ export const area = defineBlock({
     const stack = given.toSorted(
       ([a], [b]) => Number(b === base) - Number(a === base) || Number(a === "Other") - Number(b === "Other"),
     )
+    const keyed = keysOf(given.map(([name]) => name))
+    const keys = stack.map((each) => keyed[given.indexOf(each)]!)
     const amounts = stack.map(([, values]) => values.map((value) => value ?? 0))
     const below = (k: number, i: number) => amounts.slice(0, k).reduce((sum, values) => sum + values[i]!, 0)
     const ticks = niceTicks(periods.map((_, i) => below(stack.length, i)))
@@ -98,7 +100,7 @@ export const area = defineBlock({
           ...periodLabels(periods, ticks.low, kit),
           ...stack.map((_, k) =>
             kit.part("area", {
-              name: `Area ${String(k + 1)}`,
+              name: `Area: ${keys[k]!}`,
               emphasis: k === 0 ? "emphasised" : "default",
               shade: k > 0 ? (shades[k - 1] ?? "lightest") : single ? "light" : "solid",
               on: k === 0 ? "zero" : "area",
@@ -124,7 +126,7 @@ export const area = defineBlock({
             kit.part(
               "label",
               {
-                name: `Label ${String(k + 1)}`,
+                name: `Label: ${keys[k]!}`,
                 text: k === 0 && !single ? `**${name}**` : name,
                 size: "caption",
                 side: "right",

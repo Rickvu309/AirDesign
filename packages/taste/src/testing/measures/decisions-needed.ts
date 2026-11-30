@@ -1,6 +1,6 @@
 import type { Layer } from "../layers.js"
 
-const rows = /^Decision [0-9]+$/
+const rows = /^Decision: /
 
 function headColumns(layers: readonly Layer[]) {
   const root = layers.find(({ parent }) => parent === undefined)

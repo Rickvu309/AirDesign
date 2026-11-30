@@ -31,6 +31,7 @@ function drawn(props: object, room?: { readonly w: number }, look: doom.Theme = 
   walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
   return {
     has: (name: string) => boxes.has(name),
+    named: (role: string) => [...boxes.keys()].filter((name) => name.startsWith(`${role}: `)),
     box: (name: string) => boxes.get(name)!,
     text: (name: string) => doom.propOf(nodes.get(name), "text")?.chars ?? "",
     joins: (name: string) => {
@@ -43,25 +44,31 @@ function drawn(props: object, room?: { readonly w: number }, look: doom.Theme = 
   }
 }
 
+const labelOf = (n: number) => `Step ${String(n)} here`
+const card = ["Pay by card", "Earn cashback", "Watch it add up", "Get paid monthly"]
+
 const steps = (count: number) =>
-  Array.from({ length: count }, (_, at) => ({ label: `Step ${String(at + 1)} here`, caption: "One short line" }))
+  Array.from({ length: count }, (_, at) => ({ label: labelOf(at + 1), caption: "One short line" }))
 
 describe("how it works", () => {
   it("draws four numbered steps across in equal columns on one top edge, joined left to right", () => {
     const flow = drawn({})
-    const columns = [1, 2, 3, 4].map((n) => flow.box(`Step ${String(n)}`))
+    const columns = card.map((label) => flow.box(`Step: ${label}`))
     for (const column of columns) {
       expect(column.w).toBeCloseTo(columns[0]!.w)
       expect(column.y).toBeCloseTo(columns[0]!.y)
     }
-    for (const n of [1, 2, 3, 4]) {
-      expect(flow.text(`Marker ${String(n)}`)).toBe(String(n))
-      expect(flow.box(`Label ${String(n)}`).y).toBeCloseTo(flow.box("Label 1").y)
-      expect(flow.box(`Caption ${String(n)}`).y).toBeCloseTo(flow.box("Caption 1").y)
-    }
-    expect(flow.joins("Marker 1 to Marker 2")).toEqual(["Marker 1", "Marker 2"])
-    expect(flow.joins("Marker 3 to Marker 4")).toEqual(["Marker 3", "Marker 4"])
-    expect(flow.has("Marker 4 to Marker 5")).toBe(false)
+    card.forEach((label, at) => {
+      expect(flow.text(`Marker: ${label}`)).toBe(String(at + 1))
+      expect(flow.box(`Label: ${label}`).y).toBeCloseTo(flow.box("Label: Pay by card").y)
+      expect(flow.box(`Caption: ${label}`).y).toBeCloseTo(flow.box("Caption: Pay by card").y)
+    })
+    expect(flow.joins("Join: Pay by card to Earn cashback")).toEqual(["Marker: Pay by card", "Marker: Earn cashback"])
+    expect(flow.joins("Join: Watch it add up to Get paid monthly")).toEqual([
+      "Marker: Watch it add up",
+      "Marker: Get paid monthly",
+    ])
+    expect(flow.named("Join")).toHaveLength(3)
     expect(flow.problems()).toEqual([])
   })
 
@@ -70,28 +77,30 @@ describe("how it works", () => {
       at === 1 ? { ...step, label: "A much longer step label that has to wrap" } : step,
     )
     const flow = drawn({ steps: given })
-    expect(flow.box("Label 2").h).toBeGreaterThan(flow.box("Label 1").h)
-    for (const n of [2, 3, 4]) expect(flow.box(`Caption ${String(n)}`).y).toBeCloseTo(flow.box("Caption 1").y)
-    expect(flow.box("Step 2").w).toBeCloseTo(flow.box("Step 1").w)
+    const long = "A much longer step label that has to wrap"
+    expect(flow.box(`Label: ${long}`).h).toBeGreaterThan(flow.box(`Label: ${labelOf(1)}`).h)
+    for (const label of [long, labelOf(3), labelOf(4)])
+      expect(flow.box(`Caption: ${label}`).y).toBeCloseTo(flow.box(`Caption: ${labelOf(1)}`).y)
+    expect(flow.box(`Step: ${long}`).w).toBeCloseTo(flow.box(`Step: ${labelOf(1)}`).w)
   })
 
   it("keeps a step with no caption, its number, label and column width", () => {
     const given = steps(4).map((step, at) => (at === 2 ? { ...step, caption: "" } : step))
     const flow = drawn({ steps: given })
-    expect(flow.text("Label 3")).toBe("Step 3 here")
-    expect(flow.has("Caption 3")).toBe(false)
-    expect(flow.box("Step 3").w).toBeCloseTo(flow.box("Step 1").w)
+    expect(flow.text(`Label: ${labelOf(3)}`)).toBe("Step 3 here")
+    expect(flow.has(`Caption: ${labelOf(3)}`)).toBe(false)
+    expect(flow.box(`Step: ${labelOf(3)}`).w).toBeCloseTo(flow.box(`Step: ${labelOf(1)}`).w)
     expect(flow.problems()).toEqual([])
   })
 
   it("draws no icon by default, and puts a given icon inside its own step beside the label", () => {
-    expect(drawn({}).has("Icon 1")).toBe(false)
+    expect(drawn({}).named("Icon")).toEqual([])
     const given = steps(3).map((step, at) => ({ ...step, icon: ["credit-card", "percent", "wallet"][at]! }))
     const flow = drawn({ steps: given })
     for (const n of [1, 2, 3]) {
-      const icon = flow.box(`Icon ${String(n)}`)
-      const label = flow.box(`Label ${String(n)}`)
-      const step = flow.box(`Step ${String(n)}`)
+      const icon = flow.box(`Icon: ${labelOf(n)}`)
+      const label = flow.box(`Label: ${labelOf(n)}`)
+      const step = flow.box(`Step: ${labelOf(n)}`)
       expect(icon.x + icon.w).toBeLessThanOrEqual(label.x)
       expect(icon.y).toBeLessThan(label.y + label.h)
       expect(label.y).toBeLessThan(icon.y + icon.h)
@@ -105,19 +114,22 @@ describe("how it works", () => {
     const given = steps(4).map((step) => ({ ...step, icon: "check" }))
     const flow = drawn({ steps: given }, { w: 624 })
     for (const n of [2, 3, 4]) {
-      expect(flow.box(`Marker ${String(n)}`).x).toBeCloseTo(flow.box("Marker 1").x)
-      expect(flow.box(`Marker ${String(n)}`).y).toBeGreaterThan(flow.box(`Caption ${String(n - 1)}`).y)
+      expect(flow.box(`Marker: ${labelOf(n)}`).x).toBeCloseTo(flow.box(`Marker: ${labelOf(1)}`).x)
+      expect(flow.box(`Marker: ${labelOf(n)}`).y).toBeGreaterThan(flow.box(`Caption: ${labelOf(n - 1)}`).y)
     }
-    expect(flow.has("Icon 1")).toBe(false)
-    expect(flow.joins("Marker 1 to Marker 2")).toEqual(["Marker 1", "Marker 2"])
+    expect(flow.named("Icon")).toEqual([])
+    expect(flow.joins(`Join: ${labelOf(1)} to ${labelOf(2)}`)).toEqual([
+      `Marker: ${labelOf(1)}`,
+      `Marker: ${labelOf(2)}`,
+    ])
     expect(flow.problems()).toEqual([])
   })
 
   it("starts each caption under its label when the steps run top to bottom, in every style", () => {
     for (const look of styles) {
       const flow = drawn({}, { w: 624 }, look.theme)
-      for (const n of [1, 2, 3, 4])
-        expect(flow.box(`Caption ${String(n)}`).x, look.id).toBeCloseTo(flow.box(`Label ${String(n)}`).x)
+      for (const label of card)
+        expect(flow.box(`Caption: ${label}`).x, look.id).toBeCloseTo(flow.box(`Label: ${label}`).x)
     }
   })
 

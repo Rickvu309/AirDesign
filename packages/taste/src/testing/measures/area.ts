@@ -1,10 +1,10 @@
 import type { Layer } from "../layers.js"
-import { numbered, spanOf } from "./marks.js"
+import { itemsOf, spanOf } from "./marks.js"
 
 const percent = 100
 
 function unionOf(layers: readonly Layer[]) {
-  const boxes = numbered(layers, "Area").map(({ box }) => box)
+  const boxes = itemsOf(layers, "Area").map(({ box }) => box)
   if (boxes.length === 0) return undefined
   const across = spanOf(boxes, "x", "w")
   const down = spanOf(boxes, "y", "h")

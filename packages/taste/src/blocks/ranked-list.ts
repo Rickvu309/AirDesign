@@ -1,5 +1,5 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, choice, type Emphasis, type Row, rows, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, type Emphasis, type Row, rows, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { chartHeader, focusMeaning, lit, printed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
@@ -53,21 +53,21 @@ function listed(given: readonly Row[], order: Order): readonly Listed[] {
   ]
 }
 
-const marksOf = (kit: Kit, item: Listed, at: number, light: Emphasis): readonly Child[] =>
+const marksOf = (kit: Kit, item: Listed, key: string, at: number, light: Emphasis): readonly Child[] =>
   item.rank === undefined
     ? []
     : [
         kit.part(
           "marker-number",
-          { name: `Rank ${String(at)}`, number: item.rank, emphasis: light },
+          { name: `Rank: ${key}`, number: item.rank, emphasis: light },
           { cell: { row: at - 1, col: 0 } },
         ),
       ]
 
-function nameOf(kit: Kit, item: Listed, at: number): Child {
+function nameOf(kit: Kit, item: Listed, key: string, at: number): Child {
   return {
     type: "frame",
-    name: `Item ${String(at)}`,
+    name: `Item: ${key}`,
     props: {
       cell: { row: at - 1, col: 1 },
       box: { x: 0, y: 0, w: "{layout.region.barNames.w}", h: 0, rotation: 0, flipH: false, flipV: false },
@@ -79,13 +79,14 @@ function nameOf(kit: Kit, item: Listed, at: number): Child {
         align: "center-right",
       },
     },
-    children: [kit.part("label", { name: `Name ${String(at)}`, text: item.name, size: "caption", align: "right" })],
+    children: [kit.part("label", { name: `Name: ${key}`, text: item.name, size: "caption", align: "right" })],
   }
 }
 
 function trackOf(
   kit: Kit,
   item: Listed,
+  key: string,
   at: number,
   ceiling: number,
   value: string,
@@ -98,13 +99,13 @@ function trackOf(
       : [
           kit.part(
             "bar",
-            { name: `Bar ${String(at)}`, emphasis: onBar, orientation: "horizontal" },
+            { name: `Bar: ${key}`, emphasis: onBar, orientation: "horizontal" },
             { plot: { x: [0, item.value], y: 0 } },
           ),
         ]
   return {
     type: "frame",
-    name: `Track ${String(at)}`,
+    name: `Track: ${key}`,
     props: {
       cell: { row: at - 1, col: 2 },
       sizing: { w: "fill", h: "fill" },
@@ -119,7 +120,7 @@ function trackOf(
       ...bar,
       kit.part(
         "value-label",
-        { name: `Value ${String(at)}`, text: value, emphasis: onValue, side: "right" },
+        { name: `Value: ${key}`, text: value, emphasis: onValue, side: "right" },
         { plot: { x: item.value ?? 0, y: 0 } },
       ),
     ],
@@ -188,6 +189,7 @@ export const rankedList = defineBlock({
       suffix,
       noValue,
     )
+    const keys = keysOf(shown.map(({ name }) => name))
     const { max } = valueScale(given)
     const ceiling = max / (1 - rules.valueRoom)
     return {
@@ -215,10 +217,11 @@ export const rankedList = defineBlock({
           },
           children: shown.flatMap((item, at): readonly Child[] => {
             const row: Row = [item.name, item.value]
+            const key = keys[at]!
             return [
-              ...marksOf(kit, item, at + 1, item.name === focus ? "emphasised" : "muted"),
-              nameOf(kit, item, at + 1),
-              trackOf(kit, item, at + 1, ceiling, values[at]!, light.mark(item.name), light.value(row)),
+              ...marksOf(kit, item, key, at + 1, item.name === focus ? "emphasised" : "muted"),
+              nameOf(kit, item, key, at + 1),
+              trackOf(kit, item, key, at + 1, ceiling, values[at]!, light.mark(item.name), light.value(row)),
             ]
           }),
         },

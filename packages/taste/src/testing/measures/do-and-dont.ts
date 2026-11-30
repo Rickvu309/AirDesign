@@ -1,4 +1,5 @@
 import type { Layer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
 const sides = ["Do", "Don’t"] as const
 const balance = (values: readonly number[]) =>
@@ -10,7 +11,7 @@ function headed(layers: readonly Layer[], name: string) {
 }
 
 function written(layers: readonly Layer[], name: string) {
-  const pairs = new Set(layers.filter((layer) => /^Pair [0-9]+$/.test(layer.name)).map(({ id }) => id))
+  const pairs = new Set(itemsOf(layers, "Pair").map(({ id }) => id))
   return layers.filter(
     (layer) => layer.name === name && layer.parent !== undefined && pairs.has(layer.parent) && layer.chars !== "",
   )

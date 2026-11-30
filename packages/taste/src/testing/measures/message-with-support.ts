@@ -1,7 +1,7 @@
 import { isText, type Layer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
-const supports = (layers: readonly Layer[]) =>
-  layers.filter(({ name }) => /^Support \d+$/.test(name)).toSorted((a, b) => a.box.x - b.box.x)
+const supports = (layers: readonly Layer[]) => itemsOf(layers, "Support").toSorted((a, b) => a.box.x - b.box.x)
 
 const sized = (layers: readonly Layer[], name: string) =>
   layers

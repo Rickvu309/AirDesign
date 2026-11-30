@@ -1,18 +1,17 @@
 import { isText, type Layer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
 const wordsIn = (chars: string) => chars.split(/\s+/).filter((word) => word !== "").length
 
 const pointsOf = (layers: readonly Layer[]) => {
   const texts = layers.filter(isText)
-  return layers
-    .filter(({ name }) => /^Takeaway [0-9]+$/.test(name))
-    .map(({ name }) => {
-      const point = name.replace("Takeaway", "Point")
-      return {
-        lead: texts.find((layer) => layer.name === `${point} lead`),
-        support: texts.find((layer) => layer.name === `${point} support`),
-      }
-    })
+  return itemsOf(layers, "Takeaway").map(({ name }) => {
+    const point = name.replace("Takeaway", "Point")
+    return {
+      lead: texts.find((layer) => layer.name === `${point} lead`),
+      support: texts.find((layer) => layer.name === `${point} support`),
+    }
+  })
 }
 
 export const takeaways = {

@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -81,16 +81,16 @@ function placesOf(form: Form, count: number): Places {
 }
 
 function titleOf(kit: Kit, n: string, label: string, icon: string): Child {
-  const named = kit.part("header", { name: `Label ${n}`, text: label, size: "smaller" })
+  const named = kit.part("header", { name: `Label: ${n}`, text: label, size: "smaller" })
   if (icon === "") return named
   return {
     type: "frame",
-    name: `Title ${n}`,
+    name: `Title: ${n}`,
     props: {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
     },
-    children: [kit.part("icon-badge", { name: `Icon ${n}`, icon, size: "small" }), named],
+    children: [kit.part("icon-badge", { name: `Icon: ${n}`, icon, size: "small" }), named],
   }
 }
 
@@ -122,32 +122,33 @@ export const howItWorks = defineBlock({
     const icons = form === "across" ? given : []
     const places = placesOf(form, steps.length)
     const told = steps.map(({ caption }) => caption.trim() !== "")
+    const keys = keysOf(steps.map(({ label }) => label))
     const laid = steps.flatMap(({ label, caption }, at) => {
-      const n = String(at + 1)
+      const n = keys[at]!
       const row = at + told.slice(0, at).filter(Boolean).length
       const step: Child = {
         type: "frame",
-        name: `Step ${n}`,
+        name: `Step: ${n}`,
         props: { sizing: { w: "fill", h: "hug" }, ...places.step(at, row) },
         children: [
-          kit.part("marker-number", { name: `Marker ${n}`, number: at + 1, size: "large" }),
+          kit.part("marker-number", { name: `Marker: ${n}`, number: at + 1, size: "large" }),
           titleOf(kit, n, label, icons[at] ?? ""),
         ],
       }
       if (!told[at]) return [step]
       const note: Child = {
         type: "frame",
-        name: `Note ${n}`,
+        name: `Note: ${n}`,
         props: { sizing: { w: "fill", h: "hug" }, ...places.note(at, row + 1) },
-        children: [kit.part("caption", { name: `Caption ${n}`, text: caption })],
+        children: [kit.part("caption", { name: `Caption: ${n}`, text: caption })],
       }
       return [step, note]
     })
-    const joins = steps.slice(1).map((_, at) =>
+    const joins = keys.slice(1).map((key, at) =>
       kit.part("branch", {
-        name: `Marker ${String(at + 1)} to Marker ${String(at + 2)}`,
-        from: `Marker ${String(at + 1)}`,
-        to: `Marker ${String(at + 2)}`,
+        name: `Join: ${keys[at]!} to ${key}`,
+        from: `Marker: ${keys[at]!}`,
+        to: `Marker: ${key}`,
         direction: places.direction,
       }),
     )

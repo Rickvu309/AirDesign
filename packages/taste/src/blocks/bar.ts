@@ -1,4 +1,4 @@
-import { blockRules, rows, text } from "../block-props.js"
+import { blockRules, rows, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
   focusMeaning,
@@ -40,6 +40,7 @@ export const bar = defineBlock({
     const emphasis = lit("bar", given, focus)
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
+    const keys = keysOf(given.map(([name]) => name))
     return chartFrame(
       "Bar chart",
       "{layout.region.bar.w}",
@@ -59,12 +60,12 @@ export const bar = defineBlock({
         children: [
           ...shown.flatMap((row, i) => {
             const [name, value] = row
-            const at = i + 1
+            const key = keys[given.indexOf(row)]!
             const left = value !== null && value < 0
             return [
               kit.part(
                 "label",
-                { name: `Name ${at}`, text: name, size: "caption", side: left ? "right" : "left" },
+                { name: `Name: ${key}`, text: name, size: "caption", side: left ? "right" : "left" },
                 { plot: { x: 0, y: i }, sizing: { w: "hug", h: "hug", maxW: "{layout.region.barNames.w}" } },
               ),
               ...(value === null || value === 0
@@ -72,13 +73,18 @@ export const bar = defineBlock({
                 : [
                     kit.part(
                       "bar",
-                      { name: `Bar ${at}`, emphasis: emphasis.mark(name), orientation: "horizontal" },
+                      { name: `Bar: ${key}`, emphasis: emphasis.mark(name), orientation: "horizontal" },
                       { plot: { x: [0, value], y: i } },
                     ),
                   ]),
               kit.part(
                 "value-label",
-                { name: `Value ${at}`, text: values[i], emphasis: emphasis.value(row), side: left ? "left" : "right" },
+                {
+                  name: `Value: ${key}`,
+                  text: values[i],
+                  emphasis: emphasis.value(row),
+                  side: left ? "left" : "right",
+                },
                 { plot: { x: value ?? 0, y: i } },
               ),
             ]

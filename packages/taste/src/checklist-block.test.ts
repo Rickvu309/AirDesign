@@ -21,7 +21,7 @@ function drawn(props: object, look = "consulting", format = formats[0]!, w?: num
   const nameOf = (node: doom.Resolved) => doom.propOf(stored(node), "name") ?? ""
   const textOf = (node: doom.Resolved) => doom.propOf(stored(node), "text")?.chars ?? ""
   const rows = root!.children.flatMap((group) =>
-    group.children.filter((child) => nameOf(child).startsWith("Check ")).map((child) => ({ child, group })),
+    group.children.filter((child) => nameOf(child).startsWith("Check: ")).map((child) => ({ child, group })),
   )
   const markLeft = ({ child, group }: { child: doom.Resolved; group: doom.Resolved }) => {
     const mark = child.children[0]!
@@ -88,9 +88,19 @@ describe("the checklist", () => {
   it("heads each group and gives every item a box of its own, all in one column", () => {
     const { groups, rows, marks, markLeft, nameOf, textOf } = drawn({})
     expect(new Set(marks.map((mark) => Math.round(markLeft(mark))))).toEqual(new Set([0]))
-    expect(groups.map(nameOf)).toEqual(["Group 1", "Group 2"])
+    expect(groups.map(nameOf)).toEqual(["Group: Before opening", "Group: During opening week"])
     expect(groups.map((group) => textOf(group.children[0]!))).toEqual(["Before opening", "During opening week"])
-    expect(rows.map(nameOf)).toEqual(Array.from({ length: 7 }, (_, at) => `Check ${String(at + 1)}`))
+    expect(rows.map(nameOf)).toEqual(
+      [
+        "Sign two staffing agencies",
+        "Agree the opening range",
+        "Train the store managers",
+        "Fit out the first ten stores",
+        "Staff every till at peak",
+        "Check stock every morning",
+        "Book the regional TV spots",
+      ].map((check) => `Check: ${check}`),
+    )
   })
 
   it("ticks what is done, leaves what is to do open, and answers Not applicable in words", () => {
@@ -121,8 +131,8 @@ describe("the checklist", () => {
 
   it("leaves out the heading for one ungrouped list", () => {
     const { groups, rows, nameOf } = drawn(two)
-    expect(groups.map(nameOf)).toEqual(["Group 1"])
-    expect(groups[0]!.children.map(nameOf)).toEqual(["Check 1", "Check 2"])
+    expect(groups.map(nameOf)).toEqual(["Group: 1"])
+    expect(groups[0]!.children.map(nameOf)).toEqual(two.items.map(({ check }) => `Check: ${check}`))
     expect(rows.length).toBe(2)
   })
 

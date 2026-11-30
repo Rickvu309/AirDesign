@@ -63,17 +63,17 @@ describe("the contact block", () => {
 
   it("gives every person the same parts in the same order: face, then name over role, then phone over email", () => {
     const { layers } = drawn({})
-    for (const person of ["Person 1", "Person 2", "Person 3"]) {
+    for (const person of ["Person: Maya Chen", "Person: Sam Okafor", "Person: Lena Berg"]) {
       expect(childNames(layers.get(person), layers)).toEqual([`${person} face`, `${person} words`])
       expect(childNames(layers.get(`${person} who`), layers)).toEqual([`${person} name`, `${person} role`])
       expect(childNames(layers.get(`${person} reach`), layers)).toEqual([`${person} line 1`, `${person} line 2`])
     }
     const text = (name: string) => doom.propOf(layers.get(name)!.stored, "text")!.chars
-    expect([text("Person 2 name"), text("Person 2 line 1"), text("Person 2 line 2")]).toEqual([
-      "Sam Okafor",
-      "+44 20 7946 0784",
-      "sam@fathom.example",
-    ])
+    expect([
+      text("Person: Sam Okafor name"),
+      text("Person: Sam Okafor line 1"),
+      text("Person: Sam Okafor line 2"),
+    ]).toEqual(["Sam Okafor", "+44 20 7946 0784", "sam@fathom.example"])
   })
 
   it("drops a missing phone or email for that person only, keeping the order of the rest", () => {
@@ -81,17 +81,19 @@ describe("the contact block", () => {
     const { email: _, ...unwritten } = third!
     const { layers } = drawn({ people: [first, { ...second, phone: "" }, unwritten] })
     const text = (name: string) => doom.propOf(layers.get(name)!.stored, "text")!.chars
-    expect(childNames(layers.get("Person 1 reach"), layers)).toHaveLength(2)
-    expect(childNames(layers.get("Person 2 reach"), layers)).toEqual(["Person 2 line 1"])
-    expect(text("Person 2 line 1")).toBe("sam@fathom.example")
-    expect(text("Person 3 line 1")).toBe("+44 20 7946 0562")
+    expect(childNames(layers.get("Person: Maya Chen reach"), layers)).toHaveLength(2)
+    expect(childNames(layers.get("Person: Sam Okafor reach"), layers)).toEqual(["Person: Sam Okafor line 1"])
+    expect(text("Person: Sam Okafor line 1")).toBe("sam@fathom.example")
+    expect(text("Person: Lena Berg line 1")).toBe("+44 20 7946 0562")
   })
 
   it("gives every person a face of one size: their photo when given, their initials in quiet ink otherwise", () => {
     const [first, ...rest] = team.slice(0, 3)
     const { layers, variables } = drawn({ people: [{ ...first, picture: photo }, ...rest] })
     const side = Number(variables["sizing.avatar.large"])
-    const faces = ["Person 1 face", "Person 2 face", "Person 3 face"].map((name) => layers.get(name)!)
+    const faces = ["Person: Maya Chen face", "Person: Sam Okafor face", "Person: Lena Berg face"].map((name) =>
+      layers.get(name)!,
+    )
     for (const face of faces) expect(face.box).toMatchObject({ w: side, h: side })
     expect(doom.propOf(faces[0]!.stored, "fills")?.[0]).toMatchObject({ kind: "image", asset: photo })
     expect(doom.propOf(faces[1]!.stored, "text")?.chars).toBe("SO")
@@ -104,36 +106,38 @@ describe("the contact block", () => {
     for (const { id } of styles)
       for (const people of [team.slice(0, 3), team, [...team, ...team.slice(0, 5)]]) {
         const { layers } = drawn({ people }, id)
-        const name = sizeOf(layers.get("Person 1 name"))
-        expect(sizeOf(layers.get("Person 1 face")), `${id} ${String(people.length)}`).toBeLessThan(name)
+        const name = sizeOf(layers.get("Person: Maya Chen name"))
+        expect(sizeOf(layers.get("Person: Maya Chen face")), `${id} ${String(people.length)}`).toBeLessThan(name)
         for (const other of ["role", "line 1", "line 2"])
-          expect(sizeOf(layers.get(`Person 1 ${other}`))).toBeLessThanOrEqual(name)
+          expect(sizeOf(layers.get(`Person: Maya Chen ${other}`))).toBeLessThanOrEqual(name)
       }
   })
 
   it("puts the face beside the words on a wide slide and above them in narrower columns", () => {
     const beside = drawn({}).layers
-    expect(beside.get("Person 1 words")!.box.x).toBeGreaterThan(beside.get("Person 1 face")!.box.x)
-    expect(beside.get("Person 1 words")!.box.y).toBe(beside.get("Person 1 face")!.box.y)
+    expect(beside.get("Person: Maya Chen words")!.box.x).toBeGreaterThan(beside.get("Person: Maya Chen face")!.box.x)
+    expect(beside.get("Person: Maya Chen words")!.box.y).toBe(beside.get("Person: Maya Chen face")!.box.y)
     const stacked = drawn({}, "neutral", standard).layers
-    expect(stacked.get("Person 1 words")!.box.y).toBeGreaterThan(stacked.get("Person 1 face")!.box.y)
-    expect(stacked.get("Person 1 words")!.box.x).toBe(stacked.get("Person 1 face")!.box.x)
+    expect(stacked.get("Person: Maya Chen words")!.box.y).toBeGreaterThan(stacked.get("Person: Maya Chen face")!.box.y)
+    expect(stacked.get("Person: Maya Chen words")!.box.x).toBe(stacked.get("Person: Maya Chen face")!.box.x)
   })
 
   it("puts one person in the first of three columns at the left, and seven to twelve in four columns with smaller faces for each added row", () => {
     const one = drawn({ people: team.slice(0, 1) })
     const body = Number(one.variables["layout.region.body.w"])
     const gap = Number(one.variables["gap.section"])
-    expect(one.layers.get("Person 1")!.box).toMatchObject({ x: 0, w: (body - 2 * gap) / 3 })
+    expect(one.layers.get("Person: Maya Chen")!.box).toMatchObject({ x: 0, w: (body - 2 * gap) / 3 })
     const seven = drawn({ people: team })
     expect(seven.problems).toEqual([])
-    expect(seven.layers.get("Person 4")!.box.w).toBeCloseTo((body - 3 * gap) / 4)
-    expect(seven.layers.get("Person 5")!.box.x).toBe(0)
-    expect(seven.layers.get("Person 1 face")!.box.h).toBe(Number(seven.variables["sizing.avatar.medium"]))
+    expect(seven.layers.get("Person: Ravi Shah")!.box.w).toBeCloseTo((body - 3 * gap) / 4)
+    expect(seven.layers.get("Person: Ana Silva")!.box.x).toBe(0)
+    expect(seven.layers.get("Person: Maya Chen face")!.box.h).toBe(Number(seven.variables["sizing.avatar.medium"]))
     const twelve = drawn({ people: [...team, ...team.slice(0, 5)] })
     expect(twelve.problems).toEqual([])
-    expect(twelve.layers.get("Person 12")!.box.y).toBeGreaterThan(twelve.layers.get("Person 8")!.box.y)
-    expect(twelve.layers.get("Person 1 face")!.box.h).toBe(Number(twelve.variables["sizing.avatar.small"]))
+    expect(twelve.layers.get("Person: Ana Silva 2")!.box.y).toBeGreaterThan(
+      twelve.layers.get("Person: Maya Chen 2")!.box.y,
+    )
+    expect(twelve.layers.get("Person: Maya Chen face")!.box.h).toBe(Number(twelve.variables["sizing.avatar.small"]))
   })
 
   it("refuses a person with no name or no way to reach them, more than twelve people, and people taller than the body", () => {

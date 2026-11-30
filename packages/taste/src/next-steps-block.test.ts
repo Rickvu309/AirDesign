@@ -65,7 +65,13 @@ describe("next steps", () => {
     expect(root.children.map(nameOf)).toEqual(["Heading", "Steps"])
     expect(wordsOf(named(root, "Heading")!)).toBe("Five steps set up the Benelux launch by\u00a0March")
     const list = named(root, "Steps")!
-    expect(list.children.map(nameOf)).toEqual(["Step 1", "Step 2", "Step 3", "Step 4", "Step 5"])
+    expect(list.children.map(nameOf)).toEqual([
+      "Step: Sign the two Benelux staffing agencies",
+      "Step: Size demand by city and income band",
+      "Step: Price the first ten store leases",
+      "Step: Bring the launch plan to the board",
+      "Step: Appoint the Benelux country manager",
+    ])
     const first = list.children[0]!
     expect(first.children.map(nameOf)).toEqual(["Marker", "Words", "Meta"])
     expect(wordsOf(named(first, "Marker")!)).toBe("1")
@@ -78,7 +84,7 @@ describe("next steps", () => {
 
   it("prints the owner and the date that are still to be agreed instead of leaving them blank", () => {
     const { root, named, wordsOf } = drawn({ steps: [step({ owner: "", date: "" })] })
-    const only = named(named(root, "Steps")!, "Step 1")!
+    const only = named(named(root, "Steps")!, "Step: Sign the agencies")!
     expect((named(only, "Meta")!.children ?? []).map(wordsOf)).toEqual(["Owner to be agreed", "Date to be agreed"])
   })
 
@@ -86,8 +92,12 @@ describe("next steps", () => {
     const { root, nameOf, wordsOf, named } = drawn({
       steps: [step({ step: "Size demand by city\nStart with the pilot's basket data\nShare the model with finance" })],
     })
-    const words = named(named(named(root, "Steps")!, "Step 1")!, "Words")!
-    expect(words.children.map(nameOf)).toEqual(["Action", "Point 1", "Point 2"])
+    const words = named(named(named(root, "Steps")!, "Step: Size demand by city")!, "Words")!
+    expect(words.children.map(nameOf)).toEqual([
+      "Action",
+      "Point: Start with the pilot's basket data",
+      "Point: Share the model with finance",
+    ])
     expect(words.children.map(wordsOf)).toEqual([
       "Size demand by city",
       "Start with the pilot's basket data",
@@ -104,11 +114,11 @@ describe("next steps", () => {
       ],
     })
     const parties = root.children.filter((child) => nameOf(child) !== "Heading")
-    expect(parties.map(nameOf)).toEqual(["Party 1", "Party 2"])
+    expect(parties.map(nameOf)).toEqual(["Party: Our team", "Party: The retailer"])
     expect(parties.map((party) => wordsOf(named(party, "Name")!))).toEqual(["Our team", "The retailer"])
     expect(parties.map((party) => party.children.map(nameOf))).toEqual([
-      ["Name", "Step 1", "Step 2"],
-      ["Name", "Step 3"],
+      ["Name", "Step: Sign the agencies", "Step: Price the leases"],
+      ["Name", "Step: Approve the budget"],
     ])
   })
 

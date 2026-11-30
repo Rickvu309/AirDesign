@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -71,7 +71,7 @@ export function stepsOf(keys: string): readonly (readonly string[])[] {
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
-function keysOf(keys: string, kit: Kit): LayoutFrame {
+function chordOf(keys: string, kit: Kit): LayoutFrame {
   const steps = stepsOf(keys)
   let count = 0
   const children = steps.flatMap((step, at) => [
@@ -118,12 +118,13 @@ function columnsOf<T extends { readonly shortcuts: readonly unknown[] }>(groups:
 
 function groupFrame(
   { name, shortcuts }: { readonly name: string; readonly shortcuts: readonly Shortcut[] },
-  at: number,
+  key: string,
+  actions: readonly string[],
   kit: Kit,
 ): LayoutFrame {
   return {
     type: "frame",
-    name: `Group ${String(at + 1)}`,
+    name: `Group: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
@@ -133,7 +134,7 @@ function groupFrame(
       ...shortcuts.map(({ action, keys }, row) =>
         kit.part(
           "row",
-          { name: `Shortcut ${String(row + 1)}` },
+          { name: `Shortcut: ${actions[row]!}` },
           {
             sizing: { w: "fill", h: "hug" },
             layout: {
@@ -142,7 +143,7 @@ function groupFrame(
               padding: { t: "{space.050}", r: 0, b: "{space.050}", l: 0 },
               align: "center-left",
             },
-            children: [kit.part("label", { name: "Action", text: action, size: "small" }), keysOf(keys, kit)],
+            children: [kit.part("label", { name: "Action", text: action, size: "small" }), chordOf(keys, kit)],
           },
         ),
       ),
@@ -181,7 +182,10 @@ export const keyboardShortcuts = defineBlock({
   variants: [],
   build: ({ shortcuts }, kit) => {
     const groups = groupsOf(shortcuts)
+    const groupKeys = keysOf(groups.map(({ name }) => name))
+    const actionKeys = keysOf(shortcuts.map(({ action }) => action))
     let at = 0
+    let done = 0
     const columns = columnsOf(groups).map((column, index): Child => ({
       type: "frame",
       name: `Column ${String(index + 1)}`,
@@ -189,7 +193,9 @@ export const keyboardShortcuts = defineBlock({
         sizing: { w: "fill", h: "hug" },
         layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
       },
-      children: column.map((group) => groupFrame(group, at++, kit)),
+      children: column.map((group) =>
+        groupFrame(group, groupKeys[at++]!, actionKeys.slice(done, (done += group.shortcuts.length)), kit),
+      ),
     }))
     return {
       type: "frame",

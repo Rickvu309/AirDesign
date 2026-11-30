@@ -1,6 +1,6 @@
 import { isText, type Layer } from "../layers.js"
 
-const steps = /^Step [0-9]+$/
+const steps = /^Step: /
 
 export const nextSteps = {
   "next-steps-count": (layers: readonly Layer[]) => [layers.filter(({ name }) => steps.test(name)).length],

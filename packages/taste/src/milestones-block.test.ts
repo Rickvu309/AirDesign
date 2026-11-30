@@ -66,11 +66,11 @@ describe("the milestones block", () => {
     const track = map.at("Track")
     const span = months.at(-1)!
     for (const [at, month] of months.entries()) {
-      const marker = map.at(`Marker ${String(at + 1)}`)
+      const marker = map.at(`Marker: ${dates[at]!.label}`)
       const along = track.x + (month / span) * track.w
       const place = at === 0 ? marker.x : at === months.length - 1 ? right(marker) : centre(marker)
-      expect(place, `Marker ${String(at + 1)}`).toBeCloseTo(along)
-      expect(marker.y + marker.h / 2, `Marker ${String(at + 1)}`).toBeCloseTo(track.y + track.h / 2)
+      expect(place, dates[at]!.label).toBeCloseTo(along)
+      expect(marker.y + marker.h / 2, dates[at]!.label).toBeCloseTo(track.y + track.h / 2)
     }
     expect(map.at("Track").w).toBeCloseTo(map.at("Milestones").w)
     expect(map.problems()).toEqual([])
@@ -78,26 +78,38 @@ describe("the milestones block", () => {
 
   it("prints each date with its year beside its name, the date nearest the track", () => {
     const map = drawn(plan)
-    expect([map.text("Date 1"), map.text("Date 3"), map.text("Date 6")]).toEqual(["Nov 2026", "Jun 2027", "Jun 2028"])
-    expect(map.text("Name 4")).toBe("40 stores open in Benelux")
-    expect(bottom(map.at("Date 1"))).toBeLessThanOrEqual(map.at("Track").y)
-    expect(map.at("Date 1").y).toBeGreaterThanOrEqual(bottom(map.at("Name 1")))
-    expect(map.at("Date 2").y).toBeGreaterThanOrEqual(bottom(map.at("Track")))
-    expect(bottom(map.at("Date 2"))).toBeLessThanOrEqual(map.at("Name 2").y)
-    expect(centre(map.at("Date 3"))).toBeCloseTo(centre(map.at("Marker 3")))
-    expect(map.at("Date 1").x).toBeCloseTo(map.at("Marker 1").x)
-    expect(right(map.at("Date 6"))).toBeCloseTo(right(map.at("Marker 6")))
-    expect([map.align("Date 1"), map.align("Name 3"), map.align("Name 6")]).toEqual([["left"], ["center"], ["right"]])
+    expect([
+      map.text("Date: Plan approved"),
+      map.text("Date: Pilot review"),
+      map.text("Date: First German store opens"),
+    ]).toEqual(["Nov 2026", "Jun 2027", "Jun 2028"])
+    expect(map.text("Name: 40 stores open in Benelux")).toBe("40 stores open in Benelux")
+    expect(bottom(map.at("Date: Plan approved"))).toBeLessThanOrEqual(map.at("Track").y)
+    expect(map.at("Date: Plan approved").y).toBeGreaterThanOrEqual(bottom(map.at("Name: Plan approved")))
+    expect(map.at("Date: First Nordic store opens").y).toBeGreaterThanOrEqual(bottom(map.at("Track")))
+    expect(bottom(map.at("Date: First Nordic store opens"))).toBeLessThanOrEqual(
+      map.at("Name: First Nordic store opens").y,
+    )
+    expect(centre(map.at("Date: Pilot review"))).toBeCloseTo(centre(map.at("Marker: Pilot review")))
+    expect(map.at("Date: Plan approved").x).toBeCloseTo(map.at("Marker: Plan approved").x)
+    expect(right(map.at("Date: First German store opens"))).toBeCloseTo(
+      right(map.at("Marker: First German store opens")),
+    )
+    expect([
+      map.align("Date: Plan approved"),
+      map.align("Name: Pilot review"),
+      map.align("Name: First German store opens"),
+    ]).toEqual([["left"], ["center"], ["right"]])
   })
 
   it("alternates the labels above and below the track once the dates crowd, and keeps two on one side", () => {
     const map = drawn(plan)
-    expect(bottom(map.at("Words 1"))).toBeLessThanOrEqual(map.at("Markers").y)
-    expect(map.at("Words 2").y).toBeGreaterThanOrEqual(bottom(map.at("Markers")))
-    expect(bottom(map.at("Words 3"))).toBeLessThanOrEqual(map.at("Markers").y)
+    expect(bottom(map.at("Words: Plan approved"))).toBeLessThanOrEqual(map.at("Markers").y)
+    expect(map.at("Words: First Nordic store opens").y).toBeGreaterThanOrEqual(bottom(map.at("Markers")))
+    expect(bottom(map.at("Words: Pilot review"))).toBeLessThanOrEqual(map.at("Markers").y)
     const pair = drawn({ milestones: [dates[0]!, dates[5]!] })
-    expect(bottom(pair.at("Words 1"))).toBeLessThanOrEqual(pair.at("Markers").y)
-    expect(bottom(pair.at("Words 2"))).toBeLessThanOrEqual(pair.at("Markers").y)
+    expect(bottom(pair.at("Words: Plan approved"))).toBeLessThanOrEqual(pair.at("Markers").y)
+    expect(bottom(pair.at("Words: First German store opens"))).toBeLessThanOrEqual(pair.at("Markers").y)
     expect(pair.has("Below")).toBe(false)
     expect(pair.problems()).toEqual([])
   })
@@ -116,21 +128,21 @@ describe("the milestones block", () => {
 
   it("sets a milestone that is done apart from the planned ones, and only when the plan mixes them", () => {
     const map = drawn(plan)
-    expect(map.fill("Marker 1")).toMatchObject({ color: { var: "text" } })
-    expect(map.outline("Marker 1")).toBeUndefined()
-    expect(map.outline("Marker 2")).toMatchObject({ color: { var: "text" } })
-    expect(map.fill("Marker 2")).toMatchObject({ color: { var: "background" } })
+    expect(map.fill("Marker: Plan approved")).toMatchObject({ color: { var: "text" } })
+    expect(map.outline("Marker: Plan approved")).toBeUndefined()
+    expect(map.outline("Marker: First Nordic store opens")).toMatchObject({ color: { var: "text" } })
+    expect(map.fill("Marker: First Nordic store opens")).toMatchObject({ color: { var: "background" } })
     const planned = drawn({ milestones: dates.map((each) => ({ ...each, state: "planned" })) })
-    expect(planned.fill("Marker 1")).toEqual(map.fill("Marker 1"))
-    expect(planned.outline("Marker 2")).toBeUndefined()
+    expect(planned.fill("Marker: Plan approved")).toEqual(map.fill("Marker: Plan approved"))
+    expect(planned.outline("Marker: First Nordic store opens")).toBeUndefined()
   })
 
   it("places a milestone with no date yet between its neighbours and says the date is to be confirmed", () => {
     const map = drawn({
       milestones: [dates[0]!, { date: "", label: "Supplier chosen", state: "planned" }, dates[5]!],
     })
-    expect(map.text("Date 2")).toBe("Date to be confirmed")
-    expect(centre(map.at("Marker 2"))).toBeCloseTo(centre(map.at("Track")))
+    expect(map.text("Date: Supplier chosen")).toBe("Date to be confirmed")
+    expect(centre(map.at("Marker: Supplier chosen"))).toBeCloseTo(centre(map.at("Track")))
     expect(map.problems()).toEqual([])
   })
 
@@ -138,18 +150,18 @@ describe("the milestones block", () => {
     const map = drawn({
       milestones: [dates[0]!, { date: "2027-Q3", label: "Benelux opens", state: "planned" }, dates[5]!],
     })
-    expect(map.text("Date 2")).toBe("Q3 2027")
+    expect(map.text("Date: Benelux opens")).toBe("Q3 2027")
     const track = map.at("Track")
-    expect(centre(map.at("Marker 2"))).toBeCloseTo(track.x + (9 / 19) * track.w)
+    expect(centre(map.at("Marker: Benelux opens"))).toBeCloseTo(track.x + (9 / 19) * track.w)
   })
 
   it("lights the milestone in focus and mutes the rest", () => {
     const map = drawn({ ...plan, focus: "Pilot review" })
-    expect(map.outline("Marker 3")).toMatchObject({ color: { var: "accent1" } })
-    expect(map.fill("Marker 1")).toMatchObject({ color: { var: "text2" } })
-    expect(drawn(plan).fill("Marker 1")).not.toEqual(map.fill("Marker 1"))
+    expect(map.outline("Marker: Pilot review")).toMatchObject({ color: { var: "accent1" } })
+    expect(map.fill("Marker: Plan approved")).toMatchObject({ color: { var: "text2" } })
+    expect(drawn(plan).fill("Marker: Plan approved")).not.toEqual(map.fill("Marker: Plan approved"))
     const met = drawn({ ...plan, focus: "Plan approved" })
-    expect(met.fill("Marker 1")).toMatchObject({ color: { var: "accent1" } })
+    expect(met.fill("Marker: Plan approved")).toMatchObject({ color: { var: "accent1" } })
   })
 
   it.each([

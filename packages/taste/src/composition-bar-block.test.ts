@@ -2,40 +2,45 @@ import { describe, expect, it } from "vitest"
 
 import { accent, centre, drawn, middle, right } from "./testing/drawn-chart.js"
 
+const tasks = ["Checkout", "Stocking shelves", "Helping customers", "Other"]
+
+const across = (chart: ReturnType<typeof drawn>, names: readonly string[]) =>
+  names.toSorted((a, b) => chart.at(`Segment: ${a}`).x - chart.at(`Segment: ${b}`).x)
+
 describe("the composition bar block", () => {
   it("splits one full-width bar into segments in proportion, the focus in the accent and a gap between neighbours", () => {
     const chart = drawn("composition-bar", {})
     const bar = chart.at("Bar")
     const shares = [34, 27, 21, 18]
     let start = 0
+    expect(across(chart, tasks)).toEqual(tasks)
     shares.forEach((share, k) => {
-      const segment = chart.at(`Segment ${String(k + 1)}`)
+      const segment = chart.at(`Segment: ${tasks[k]!}`)
       expect(segment.x).toBeCloseTo((bar.w * start) / 100)
       expect(segment.w).toBeCloseTo((bar.w * share) / 100)
       expect(segment.h).toBeCloseTo(bar.h)
       start += share
     })
-    expect(right(chart.at("Segment 4"))).toBeCloseTo(bar.w)
-    expect(chart.fill("Segment 1")).toEqual(accent)
-    expect([2, 3, 4].map((k) => chart.opacity(`Segment ${String(k)}`))).toEqual([0.4, 0.3, 0.2])
-    expect(chart.node("Segment 2")!.stroke).toMatchObject({ sides: { l: 2 } })
-    expect(chart.node("Segment 1")!.stroke).toBeUndefined()
+    expect(right(chart.at("Segment: Other"))).toBeCloseTo(bar.w)
+    expect(chart.fill("Segment: Checkout")).toEqual(accent)
+    expect(tasks.slice(1).map((name) => chart.opacity(`Segment: ${name}`))).toEqual([0.4, 0.3, 0.2])
+    expect(chart.node("Segment: Stocking shelves")!.stroke).toMatchObject({ sides: { l: 2 } })
+    expect(chart.node("Segment: Checkout")!.stroke).toBeUndefined()
     expect(chart.problems()).toEqual([])
   })
 
   it("prints each value inside its segment and names each segment under it", () => {
     const chart = drawn("composition-bar", {})
-    ;["Checkout", "Stocking shelves", "Helping customers", "Other"].forEach((name, k) => {
-      const at = String(k + 1)
-      const segment = chart.at(`Segment ${at}`)
-      expect(centre(chart.at(`Value ${at}`))).toBeCloseTo(centre(segment))
-      expect(middle(chart.at(`Value ${at}`))).toBeCloseTo(middle(segment))
-      expect(chart.at(`Name ${at}`).x).toBeCloseTo(segment.x)
-      expect(chart.at(`Name ${at}`).w).toBeCloseTo(segment.w)
-      expect(chart.text(`Name ${at}`).chars).toBe(name)
+    tasks.forEach((name) => {
+      const segment = chart.at(`Segment: ${name}`)
+      expect(centre(chart.at(`Value: ${name}`))).toBeCloseTo(centre(segment))
+      expect(middle(chart.at(`Value: ${name}`))).toBeCloseTo(middle(segment))
+      expect(chart.at(`Name: ${name}`).x).toBeCloseTo(segment.x)
+      expect(chart.at(`Name: ${name}`).w).toBeCloseTo(segment.w)
+      expect(chart.text(`Name: ${name}`).chars).toBe(name)
     })
-    expect(chart.text("Value 1").spans[0]).toMatchObject({ color: { var: "background" }, bold: true })
-    expect(chart.text("Name 1").spans).toEqual([{ end: 8, bold: true }])
+    expect(chart.text("Value: Checkout").spans[0]).toMatchObject({ color: { var: "background" }, bold: true })
+    expect(chart.text("Name: Checkout").spans).toEqual([{ end: 8, bold: true }])
   })
 
   it("moves a thin segment's value beside its name and keeps a natural order with five parts on an ordered scale", () => {
@@ -48,9 +53,10 @@ describe("the composition bar block", () => {
       focus: "Medium",
       order: "given",
     })
-    expect(chart.has("Value 1")).toBe(false)
-    expect(chart.text("Name 1").chars).toBe("2% Low")
-    expect(chart.text("Name 2").chars).toBe("Medium")
+    expect(across(chart, ["High", "Medium", "Low"])).toEqual(["Low", "Medium", "High"])
+    expect(chart.has("Value: Low")).toBe(false)
+    expect(chart.text("Name: Low").chars).toBe("2% Low")
+    expect(chart.text("Name: Medium").chars).toBe("Medium")
     const scale = ["Strongly disagree", "Disagree", "Neither", "Agree", "Strongly agree"]
     const five = drawn("composition-bar", {
       parts: scale.map((name, k) => [name, [10, 15, 20, 35, 20][k]]),
@@ -58,7 +64,8 @@ describe("the composition bar block", () => {
       order: "given",
       scale: "ordered",
     })
-    expect([1, 2, 3, 4, 5].map((k) => five.text(`Name ${String(k)}`).chars)).toEqual(scale)
+    expect(across(five, scale)).toEqual(scale)
+    expect(scale.map((name) => five.text(`Name: ${name}`).chars)).toEqual(scale)
   })
 
   it("names the parts in a key in segment order when a name cannot fit under its segment", () => {
@@ -70,12 +77,10 @@ describe("the composition bar block", () => {
       scale: "ordered",
     })
     expect(chart.has("Names")).toBe(false)
-    expect([1, 2, 3, 4, 5].map((k) => chart.text(`Name ${String(k)}`).chars)).toEqual([
-      "2% Strongly disagree",
-      ...scale.slice(1),
-    ])
-    expect(chart.at("Key 2").x).toBeGreaterThan(chart.at("Key 1").x)
-    expect(chart.opacity("Swatch 2")).toBe(chart.opacity("Segment 2"))
+    expect(across(chart, scale)).toEqual(scale)
+    expect(scale.map((name) => chart.text(`Name: ${name}`).chars)).toEqual(["2% Strongly disagree", ...scale.slice(1)])
+    expect(chart.at("Key: Disagree").x).toBeGreaterThan(chart.at("Key: Strongly disagree").x)
+    expect(chart.opacity("Swatch: Disagree")).toBe(chart.opacity("Segment: Disagree"))
     expect(chart.problems()).toEqual([])
     expect(drawn("composition-bar", {}).has("Key")).toBe(false)
   })

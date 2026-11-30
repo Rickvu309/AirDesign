@@ -1,6 +1,7 @@
 import { isText, type Layer } from "../layers.js"
+import { itemsOf } from "./marks.js"
 
-const figures = (layers: readonly Layer[]) => layers.filter(isText).filter(({ name }) => name.startsWith("Figure "))
+const figures = (layers: readonly Layer[]) => itemsOf(layers.filter(isText), "Figure")
 
 export const numberWithPicture = {
   "npic-figure-size": (layers: readonly Layer[]) => figures(layers).map(({ fontSize }) => fontSize),

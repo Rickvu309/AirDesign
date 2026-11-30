@@ -40,8 +40,8 @@ function drawn(props: object, { theme = consulting, size = wide!.size } = {}) {
   walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
   const named = (pattern: RegExp) => layers.filter(({ name }) => pattern.test(name))
   return {
-    pictures: () => named(/^Tile \d+ picture$/),
-    labels: () => named(/^Tile \d+ label$/),
+    pictures: () => named(/^Tile: .+ picture$/),
+    labels: () => named(/^Tile: .+ label$/),
     has: (name: string) => layers.some((layer) => layer.name === name),
     fills: (name: string) => doom.propOf(named(new RegExp(`^${name}$`))[0]!.node, "fills"),
     problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
@@ -127,8 +127,8 @@ describe("the picture grid block", () => {
     const asset = "a".repeat(64)
     const grid = drawn({ tiles: tiles(4).map((tile, at) => (at === 2 ? tile : { ...tile, picture: asset })) })
     expect(sizesOf(grid.pictures()).size).toBe(1)
-    expect(grid.fills("Tile 3 picture")).toEqual([{ kind: "solid", color: { var: "background2" } }])
-    expect(grid.fills("Tile 1 picture")).toMatchObject([{ kind: "image", asset }])
+    expect(grid.fills("Tile: Reach stacker picture")).toEqual([{ kind: "solid", color: { var: "background2" } }])
+    expect(grid.fills("Tile: Ship-to-shore crane picture")).toMatchObject([{ kind: "image", asset }])
     expect(grid.labels()).toHaveLength(4)
   })
 

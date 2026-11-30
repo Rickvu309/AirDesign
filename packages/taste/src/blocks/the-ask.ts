@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, items, text, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./definition.js"
 
@@ -47,6 +47,7 @@ export const theAsk = defineBlock({
     const priced = uses.filter(({ amount }) => amount.trim() !== "").length
     if (priced !== 0 && priced !== uses.length) refuse("uses", "give every use its amount, or none")
     const decision = figure.trim() === ""
+    const keys = keysOf(uses.map(({ use }) => use))
     const headline: Child[] = decision
       ? [kit.part("header", { name: "Ask", text: ask, size: "large" })]
       : [kit.part("big-number", { name: "Figure", text: figure }), kit.part("header", { name: "Ask", text: ask })]
@@ -69,7 +70,7 @@ export const theAsk = defineBlock({
               children: uses.map(({ amount, use }, at) =>
                 kit.part(
                   "rule",
-                  { name: `Use ${String(at + 1)}` },
+                  { name: `Use: ${keys[at]!}` },
                   {
                     sizing: { w: "fill", h: "hug" },
                     layout: {

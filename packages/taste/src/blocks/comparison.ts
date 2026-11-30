@@ -1,7 +1,5 @@
-import { blockRules, focusIn, items, text } from "../block-props.js"
+import { blockRules, focusIn, items, text, keysOf } from "../block-props.js"
 import { defineBlock } from "./definition.js"
-
-const letters = "ABC"
 
 export const comparison = defineBlock({
   name: "comparison",
@@ -34,6 +32,7 @@ export const comparison = defineBlock({
       focus,
       options.map(({ heading }) => heading),
     )
+    const keys = keysOf(options.map(({ heading }) => heading))
     return {
       type: "frame",
       name: "Comparison",
@@ -45,7 +44,7 @@ export const comparison = defineBlock({
       children: options.map(({ heading, points }, at) =>
         kit.part(
           "rule",
-          { name: `Option ${letters.charAt(at)}`, emphasis: heading === lit ? "emphasised" : "default" },
+          { name: `Option: ${keys[at]!}`, emphasis: heading === lit ? "emphasised" : "default" },
           {
             sizing: { w: "fill", h: "hug" },
             layout: {

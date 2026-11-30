@@ -1,5 +1,5 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, type Item, items, names } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf, names } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock, type Room } from "./definition.js"
@@ -13,10 +13,10 @@ const datePattern =
   /\b(19|20)\d{2}\b|\b[qh][1-4]\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\bweek\b|\bmonth\b/i
 const quoted = (said: string) => JSON.stringify(said)
 
-function itemFrame({ outcome, team, date }: Priority, number: number, kit: Kit): LayoutFrame {
+function itemFrame({ outcome, team, date }: Priority, key: string, number: number, kit: Kit): LayoutFrame {
   return {
     type: "frame",
-    name: `Item ${String(number)}`,
+    name: `Item: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
@@ -122,15 +122,18 @@ export const nowNextLater = defineBlock({
   },
   variants: [],
   build: ({ horizons, items: given }, kit) => {
+    const horizonKeys = keysOf(horizons)
+    const outcomeKeys = keysOf(given.map(({ outcome }) => outcome))
+    const keyOf = new Map(given.map((item, at) => [item, outcomeKeys[at]!]))
     let number = 0
     const columns = columnsOf(horizons, given).map(({ horizon, priorities }, at): Child => {
       const inside: readonly Child[] =
         priorities.length === 0
           ? [kit.part("note", { name: "Empty", text: "Nothing planned yet", emphasis: "muted" })]
-          : priorities.map((priority) => itemFrame(priority, (number += 1), kit))
+          : priorities.map((priority) => itemFrame(priority, keyOf.get(priority)!, (number += 1), kit))
       return kit.part(
         "titled-box",
-        { name: `Horizon ${String(at + 1)}`, title: horizon },
+        { name: `Horizon: ${horizonKeys[at]!}`, title: horizon },
         {
           sizing: { w: "fill", h: "fill" },
           children: [

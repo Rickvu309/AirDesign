@@ -9,6 +9,7 @@ import {
   type Series,
   series,
   text,
+  keysOf,
 } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
@@ -39,19 +40,18 @@ function runOf(known: readonly Known[], periods: readonly string[]): string {
   return `No significant change ${since(0)}`
 }
 
-function spanRow(at: number, periods: readonly string[], kit: Kit): LayoutFrame {
-  const number = String(at + 1)
+function spanRow(key: string, periods: readonly string[], kit: Kit): LayoutFrame {
   return {
     type: "frame",
-    name: `Span ${number}`,
+    name: `Span: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
     },
     children: [
-      kit.part("label", { name: `First ${number}`, text: periods[0]!, size: "caption", emphasis: "muted" }),
+      kit.part("label", { name: `First: ${key}`, text: periods[0]!, size: "caption", emphasis: "muted" }),
       kit.part("label", {
-        name: `Last ${number}`,
+        name: `Last: ${key}`,
         text: periods.at(-1)!,
         size: "caption",
         emphasis: "muted",
@@ -128,8 +128,9 @@ export const kpiWithTrend = defineBlock({
     const last = periods.length - 1
     const marked = target === null ? "" : `${shown(target, digitsOf([target]), suffix)} ${targetName}`
 
+    const keys = keysOf(given.map(([name]) => name))
     const figureOf = ([name, raw]: Series, order: number): Child => {
-      const number = String(order + 1)
+      const key = keys[order]!
       const known = knownIn(raw)
       const latest = known.at(-1)!
       const waiting = latest.at < last
@@ -141,27 +142,27 @@ export const kpiWithTrend = defineBlock({
       const run = runOf(known, periods)
       return kit.part(
         "rule",
-        { name: `Figure ${number}` },
+        { name: `Figure: ${key}` },
         {
           sizing: { w: "fill", h: "hug" },
           layout: { mode: "column", gap: "{space.100}", padding: { ...none, t: "{inset.card}" }, align: "top-left" },
           children: [
-            kit.part("label", { name: `Name ${number}`, text: name, size: "small" }),
+            kit.part("label", { name: `Name: ${key}`, text: name, size: "small" }),
             kit.part("big-number", {
-              name: `Number ${number}`,
+              name: `Number: ${key}`,
               text: shown(latest.value, digits, suffix),
               emphasis: lit,
             }),
             {
               type: "frame",
-              name: `Change ${number}`,
+              name: `Change: ${key}`,
               props: {
                 sizing: { w: "fill", h: "hug" },
                 layout: { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
               },
               children: [
                 kit.part("delta", {
-                  name: `Delta ${number}`,
+                  name: `Delta: ${key}`,
                   value: shown(Math.abs(gap), digits, changeSuffix),
                   direction: moved > 0 ? "up" : moved < 0 ? "down" : "flat",
                   better,
@@ -169,7 +170,7 @@ export const kpiWithTrend = defineBlock({
                   size: "small",
                 }),
                 kit.part("label", {
-                  name: `Against ${number}`,
+                  name: `Against: ${key}`,
                   text: against,
                   size: "small",
                   emphasis: "muted",
@@ -177,14 +178,14 @@ export const kpiWithTrend = defineBlock({
               ],
             },
             kit.part("sparkline", {
-              name: `Trend ${number}`,
+              name: `Trend: ${key}`,
               emphasis: lit,
               points: raw.map((value, at) => (value === null ? null : [at / last, down(value)])),
               reference: target === null ? null : down(target),
             }),
-            spanRow(order, periods, kit),
+            spanRow(key, periods, kit),
             kit.part("label", {
-              name: `Run ${number}`,
+              name: `Run: ${key}`,
               text: waiting ? `${run}; ${periods[last]!} not yet available, shown as at ${periods[latest.at]!}` : run,
               size: "caption",
             }),

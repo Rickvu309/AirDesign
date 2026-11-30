@@ -1,5 +1,15 @@
 import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, choice, type Emphasis, focusIn, items, names, text } from "../block-props.js"
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  type Emphasis,
+  focusIn,
+  items,
+  names,
+  text,
+  keysOf,
+} from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { laidOut } from "./laid-out.js"
@@ -123,10 +133,10 @@ function periodGrid(name: string, count: number, children: readonly Child[]): La
   }
 }
 
-function nameOf(kit: Kit, name: string, words: string, top: "{space.150}" | 0): LayoutFrame {
+function nameOf(kit: Kit, column: string, name: string, words: string, top: "{space.150}" | 0): LayoutFrame {
   return {
     type: "frame",
-    name: `${name} column`,
+    name: column,
     props: {
       box: nameColumn,
       sizing: { w: "fixed", h: "hug" },
@@ -216,16 +226,18 @@ export const roadmap = defineBlock({
         "workstreams",
         `roadmap: the workstream ${JSON.stringify(empty)} has no items; give it an item or leave it out`,
       )
+    const itemKeys = keysOf(given.map(({ label }) => label))
     const dated = given.map((item, at) => {
       const start = monthOf("items", item.start)
       const end = monthOf("items", item.end) + 1
       if (end <= start)
         throw new BlockPropertyError("items", `roadmap: ${JSON.stringify(item.label)} ends before it starts`)
-      return { ...item, at: at + 1, start, end, light: lightOf(focus, item.label) }
+      return { ...item, key: itemKeys[at]!, start, end, light: lightOf(focus, item.label) }
     })
+    const milestoneKeys = keysOf(milestones.map(({ label }) => label))
     const dates = milestones.map((milestone, at) => ({
       ...milestone,
-      at: at + 1,
+      key: milestoneKeys[at]!,
       month: monthOf("milestones", milestone.date),
       light: lightOf(focus, milestone.label),
     }))
@@ -283,12 +295,12 @@ export const roadmap = defineBlock({
               { cell: tick(edge) },
             ),
           ),
-          ...lane.map(({ at: n, span, light }) =>
-            kit.part("range-bar", { name: `Bar ${String(n)}`, emphasis: light }, { cell: cell(span) }),
+          ...lane.map(({ key, span, light }) =>
+            kit.part("range-bar", { name: `Bar: ${key}`, emphasis: light }, { cell: cell(span) }),
           ),
-          ...lane.map(({ at: n, place, label, align }): LayoutFrame => ({
+          ...lane.map(({ key, place, label, align }): LayoutFrame => ({
             type: "frame",
-            name: `Item ${String(n)}`,
+            name: `Item: ${key}`,
             props: {
               cell: cell(place),
               sizing: { w: "fill", h: "hug" },
@@ -299,7 +311,7 @@ export const roadmap = defineBlock({
                 align: "top-left",
               },
             },
-            children: [kit.part("label", { name: `Label ${String(n)}`, text: label, size: "caption", align })],
+            children: [kit.part("label", { name: `Label: ${key}`, text: label, size: "caption", align })],
           })),
         ],
         0,
@@ -307,10 +319,11 @@ export const roadmap = defineBlock({
       )
     }
 
+    const workstreamKeys = keysOf(workstreams)
     const bandOf = (workstream: string, at: number): Child =>
       kit.part(
         "card",
-        { name: `Band ${String(at + 1)}` },
+        { name: `Band: ${workstreamKeys[at]!}` },
         {
           sizing: { w: "fill", h: "hug" },
           layout: {
@@ -320,7 +333,13 @@ export const roadmap = defineBlock({
             align: "top-left",
           },
           children: [
-            nameOf(kit, `Name ${String(at + 1)}`, workstream, "{space.150}"),
+            nameOf(
+              kit,
+              `Name column: ${workstreamKeys[at]!}`,
+              `Name: ${workstreamKeys[at]!}`,
+              workstream,
+              "{space.150}",
+            ),
             {
               type: "frame",
               name: "Lanes",
@@ -347,7 +366,7 @@ export const roadmap = defineBlock({
         ? []
         : [
             row("Milestones", "{space.200}", 0, [
-              nameOf(kit, "Milestones name", milestonesName, 0),
+              nameOf(kit, "Milestones name column", "Milestones name", milestonesName, 0),
               {
                 type: "frame",
                 name: "Dates",
@@ -362,15 +381,15 @@ export const roadmap = defineBlock({
                     total,
                     ({ cell }) => [
                       kit.part("time-axis", { name: "Axis" }, { cell: cell({ from: 0, to: total }) }),
-                      ...notes.map(({ at, span, light }): LayoutFrame => ({
+                      ...notes.map(({ key, span, light }): LayoutFrame => ({
                         type: "frame",
-                        name: `Point ${String(at)}`,
+                        name: `Point: ${key}`,
                         props: {
                           cell: cell(span),
                           sizing: { w: "fill", h: "fill" },
                           layout: { mode: "row", gap: 0, padding: none, align: "center-center" },
                         },
-                        children: [kit.part("milestone", { name: `Marker ${String(at)}`, emphasis: light })],
+                        children: [kit.part("milestone", { name: `Marker: ${key}`, emphasis: light })],
                       })),
                     ],
                   ),
@@ -380,10 +399,10 @@ export const roadmap = defineBlock({
                       lane.map(({ shown }) => shown),
                       total,
                       ({ cell }) =>
-                        lane.map(({ at, shown, label, light, align }) =>
+                        lane.map(({ key, shown, label, light, align }) =>
                           kit.part(
                             "label",
-                            { name: `Note ${String(at)}`, text: label, size: "caption", emphasis: light, align },
+                            { name: `Note: ${key}`, text: label, size: "caption", emphasis: light, align },
                             { cell: cell(shown) },
                           ),
                         ),

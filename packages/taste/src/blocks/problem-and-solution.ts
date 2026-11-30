@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, filled, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -110,6 +110,7 @@ export const problemAndSolution = defineBlock({
   build: ({ problem, solution, pairs, connector }, kit) => {
     const rows = checkPairs(pairs)
     const gutter = gutters[connector]
+    const keys = keysOf(pairs.map(({ problem }) => problem))
     return {
       type: "frame",
       name: "Problem and solution",
@@ -124,13 +125,13 @@ export const problemAndSolution = defineBlock({
           kit.part("header", { name: "Solution heading", text: solution }),
         ]),
         ...rows.map((row, at) => {
-          const number = String(at + 1)
-          const from = `Problem ${number}`
-          const to = `Solution ${number}`
-          return rowFrame(`Pair ${number}`, gutter, [
+          const key = keys[at]!
+          const from = `Problem: ${key}`
+          const to = `Solution: ${key}`
+          return rowFrame(`Pair: ${key}`, gutter, [
             pointOf(kit, from, row.problem, "default"),
             pointOf(kit, to, row.solution, "emphasised"),
-            ...(connector === "arrow" ? [kit.part("arrow", { name: `${from} to ${to}`, from, to })] : []),
+            ...(connector === "arrow" ? [kit.part("arrow", { name: `Arrow: ${key}`, from, to })] : []),
           ])
         }),
       ],

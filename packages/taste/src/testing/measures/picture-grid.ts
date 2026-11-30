@@ -1,6 +1,6 @@
 import { isText, type Layer } from "../layers.js"
 
-const tiles = (layers: readonly Layer[]) => layers.filter(({ name }) => /^Tile \d+ picture$/.test(name))
+const tiles = (layers: readonly Layer[]) => layers.filter(({ name }) => /^Tile: .+ picture$/.test(name))
 const area = ({ box }: Layer) => box.w * box.h
 
 export const pictureGrid = {
@@ -17,5 +17,5 @@ export const pictureGrid = {
     return areas.length === 0 ? [] : [(Math.min(...areas) / Math.max(...areas)) * 100]
   },
   "picture-grid-caption-size": (layers: readonly Layer[]) =>
-    layers.filter((layer) => isText(layer) && /^Tile \d+ label$/.test(layer.name)).map(({ fontSize }) => fontSize!),
+    layers.filter((layer) => isText(layer) && /^Tile: .+ label$/.test(layer.name)).map(({ fontSize }) => fontSize!),
 }

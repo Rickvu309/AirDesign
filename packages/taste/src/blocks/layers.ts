@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
@@ -60,15 +60,15 @@ const middle = (name: string, child: Child, cell: { readonly row: number; readon
   children: [child],
 })
 
-function band(kit: Kit, { name, gives, ...rest }: Band, at: number): Child {
-  const number = String(at + 1)
+function band(kit: Kit, { name, gives, ...rest }: Band, key: string, at: number): Child {
   const parts = partsOf({ name, gives, ...rest })
+  const partKeys = keysOf(parts)
   const held: Child =
     parts.length === 0
-      ? kit.part("caption", { name: `Parts ${number}`, text: empty, emphasis: "muted" })
+      ? kit.part("caption", { name: `Parts: ${key}`, text: empty, emphasis: "muted" })
       : {
           type: "frame",
-          name: `Parts ${number}`,
+          name: `Parts: ${key}`,
           props: {
             sizing: { w: "fill", h: "hug" },
             layout: {
@@ -83,7 +83,7 @@ function band(kit: Kit, { name, gives, ...rest }: Band, at: number): Child {
             kit.part(
               "node",
               {
-                name: `Part ${number}.${String(each + 1)}`,
+                name: `Part: ${partKeys[each]!}`,
                 text: part,
                 tone: "plain",
                 size: "detail",
@@ -95,7 +95,7 @@ function band(kit: Kit, { name, gives, ...rest }: Band, at: number): Child {
         }
   return kit.part(
     "card",
-    { name: `Band ${number}` },
+    { name: `Band: ${key}` },
     {
       sizing: { w: "fill", h: "hug" },
       cell: { row: at, col: 0 },
@@ -109,19 +109,19 @@ function band(kit: Kit, { name, gives, ...rest }: Band, at: number): Child {
       children: [
         {
           type: "frame",
-          name: `Name ${number}`,
+          name: `Name: ${key}`,
           props: {
             sizing: { w: "fill", h: "fill" },
             cell: { row: 0, col: 0 },
             layout: { mode: "column", gap: 0, padding: { ...none, r: "{gap.group}" }, align: "center-left" },
           },
-          children: [kit.part("header", { name: `Band name ${number}`, text: name, size: "small" })],
+          children: [kit.part("header", { name: `Band name: ${key}`, text: name, size: "small" })],
         },
-        middle(`Held ${number}`, held, { row: 0, col: 1 }),
+        middle(`Held: ${key}`, held, { row: 0, col: 1 }),
         ...(gives.trim() === ""
           ? []
           : [
-              middle(`Serves ${number}`, kit.part("caption", { name: `Gives ${number}`, text: gives }), {
+              middle(`Serves: ${key}`, kit.part("caption", { name: `Gives: ${key}`, text: gives }), {
                 row: 1,
                 col: 1,
               }),
@@ -171,6 +171,8 @@ export const layers = defineBlock({
   variants: [],
   build: ({ bands, groups }, kit) => {
     const brackets = checked(bands, groups)
+    const keys = keysOf(bands.map(({ name }) => name))
+    const groupKeys = keysOf(brackets.map(({ name }) => name))
     return {
       type: "frame",
       name: "Layers",
@@ -186,18 +188,18 @@ export const layers = defineBlock({
         },
       },
       children: [
-        ...bands.map((each, at) => band(kit, each, at)),
+        ...bands.map((each, at) => band(kit, each, keys[at]!, at)),
         ...brackets.map(({ name, top, rows }, at): LayoutFrame => ({
           type: "frame",
-          name: `Group ${String(at + 1)}`,
+          name: `Group: ${groupKeys[at]!}`,
           props: {
             sizing: { w: "fill", h: "fill" },
             cell: { row: top, col: 1, rowSpan: rows },
             layout: { mode: "row", gap: "{gap.related}", padding: none, align: "center-left" },
           },
           children: [
-            kit.part("bracket", { name: `Bracket ${String(at + 1)}` }),
-            kit.part("caption", { name: `Group name ${String(at + 1)}`, text: name }),
+            kit.part("bracket", { name: `Bracket: ${groupKeys[at]!}` }),
+            kit.part("caption", { name: `Group name: ${groupKeys[at]!}`, text: name }),
           ],
         })),
       ],

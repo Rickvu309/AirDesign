@@ -46,21 +46,27 @@ const refusal = (props: object) => {
 const accented = (stored: doom.Node) =>
   JSON.stringify([doom.propOf(stored, "fills"), doom.propOf(stored, "strokes")]).includes('"accent1"')
 
+const defaults = [
+  "Callers wait 14 minutes at peak hours",
+  "31% of calls repeat a question on a bill",
+  "Agents re-key every case into three systems",
+] as const
+
 describe("problem and solution", () => {
   for (const { name: format, size } of formats)
     for (const { id, theme } of styles)
       it(`sets each problem level with its solution, left against right, in ${id} / ${format}`, () => {
         const drawing = drawn({}, theme, size)
-        for (const row of ["1", "2", "3"]) {
-          const problem = drawing.box(`Problem ${row}`)
-          const solution = drawing.box(`Solution ${row}`)
+        for (const row of defaults) {
+          const problem = drawing.box(`Problem: ${row}`)
+          const solution = drawing.box(`Solution: ${row}`)
           expect(solution.y).toBeCloseTo(problem.y)
           expect(solution.h).toBeCloseTo(problem.h)
           expect(solution.x).toBeGreaterThan(problem.x + problem.w)
           expect(solution.w).toBeCloseTo(problem.w)
         }
-        expect(drawing.box("Problem heading").x).toBeCloseTo(drawing.box("Problem 1").x)
-        expect(drawing.box("Solution heading").x).toBeCloseTo(drawing.box("Solution 1").x)
+        expect(drawing.box("Problem heading").x).toBeCloseTo(drawing.box(`Problem: ${defaults[0]}`).x)
+        expect(drawing.box("Solution heading").x).toBeCloseTo(drawing.box(`Solution: ${defaults[0]}`).x)
         expect(drawing.problems()).toEqual([])
       })
 
@@ -78,9 +84,10 @@ describe("problem and solution", () => {
     const arrows = drawn({}, theme, size)
     const plain = drawn({ connector: "none" }, theme, size)
     const gutter = (drawing: ReturnType<typeof drawn>) =>
-      drawing.box("Solution 1").x - (drawing.box("Problem 1").x + drawing.box("Problem 1").w)
-    expect(arrows.names.filter((name) => / to Solution \d$/.test(name))).toHaveLength(3)
-    expect(plain.names.filter((name) => / to Solution \d$/.test(name))).toEqual([])
+      drawing.box(`Solution: ${defaults[0]}`).x -
+      (drawing.box(`Problem: ${defaults[0]}`).x + drawing.box(`Problem: ${defaults[0]}`).w)
+    expect(arrows.names.filter((name) => name.startsWith("Arrow: "))).toHaveLength(3)
+    expect(plain.names.filter((name) => name.startsWith("Arrow: "))).toEqual([])
     expect(gutter(arrows)).toBeGreaterThan(gutter(plain))
     expect(plain.problems()).toEqual([])
   })
@@ -101,11 +108,12 @@ describe("problem and solution", () => {
       theme,
       formats[0]!.size,
     )
-    expect(drawing.point("Solution 1").paras.map(({ list }) => list)).toEqual(["bullet", "bullet"])
-    expect(drawing.point("Solution 2").paras.map(({ list }) => list)).toEqual([undefined])
-    expect(drawing.box("Solution 1").y).toBeCloseTo(drawing.box("Problem 1").y)
-    expect(drawing.box("Solution 1").h).toBeCloseTo(drawing.box("Problem 1").h)
-    expect(drawing.pointBox("Solution 1").y).toBeCloseTo(drawing.pointBox("Problem 1").y)
+    const [late, refunds] = ["Orders ship 3 days late in one in five weeks", "Returns take 21 days to refund"]
+    expect(drawing.point(`Solution: ${late}`).paras.map(({ list }) => list)).toEqual(["bullet", "bullet"])
+    expect(drawing.point(`Solution: ${refunds}`).paras.map(({ list }) => list)).toEqual([undefined])
+    expect(drawing.box(`Solution: ${late}`).y).toBeCloseTo(drawing.box(`Problem: ${late}`).y)
+    expect(drawing.box(`Solution: ${late}`).h).toBeCloseTo(drawing.box(`Problem: ${late}`).h)
+    expect(drawing.pointBox(`Solution: ${late}`).y).toBeCloseTo(drawing.pointBox(`Problem: ${late}`).y)
     expect(drawing.problems()).toEqual([])
   })
 

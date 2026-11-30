@@ -29,7 +29,7 @@ function drawn(props: object, look = "neutral") {
     has: (name: string) => boxes.has(name),
     box: (name: string) => boxes.get(name)!,
     size: (name: string) => sizes.get(name),
-    uses: [...boxes].filter(([name]) => /^The ask\/Uses\/Use \d$/.test(name)).map(([, box]) => box),
+    uses: [...boxes].filter(([name]) => /^The ask\/Uses\/Use: [^/]+$/.test(name)).map(([, box]) => box),
     tags: [...boxes.keys()].filter((name) => name.endsWith("/Amount")),
     problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
   }
@@ -48,7 +48,9 @@ describe("the ask", () => {
     for (const { id } of styles) {
       const drawing = drawn({}, id)
       expect(drawing.size(figure)!, id).toBeGreaterThan(drawing.size(ask)!)
-      expect(drawing.size(ask)!, id).toBeGreaterThan(drawing.size("The ask/Uses/Use 1/Pays for")!)
+      expect(drawing.size(ask)!, id).toBeGreaterThan(
+        drawing.size("The ask/Uses/Use: Fit-out of 40 stores at $210K each/Pays for")!,
+      )
       expect(drawing.box(ask).y, id).toBeGreaterThan(drawing.box(figure).y)
       expect(drawing.box("The ask/Uses").y, id).toBeGreaterThan(drawing.box(ask).y + drawing.box(ask).h)
       expect(drawing.problems(), id).toEqual([])

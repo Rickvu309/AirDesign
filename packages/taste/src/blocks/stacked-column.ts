@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, names, series, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, names, series, text, keysOf } from "../block-props.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./definition.js"
@@ -49,6 +49,9 @@ export const stackedColumn = defineBlock({
     const stack = given.toSorted(
       ([a], [b]) => Number(b === focus) - Number(a === focus) || Number(a === "Other") - Number(b === "Other"),
     )
+    const keyed = keysOf(given.map(([name]) => name))
+    const partKeys = stack.map((each) => keyed[given.indexOf(each)]!)
+    const periodKeys = keysOf(periods)
     const amounts = stack.map(([, values]) => values.map((value) => value!))
     const below = (k: number, i: number) => amounts.slice(0, k).reduce((sum, values) => sum + values[i]!, 0)
     const totals = periods.map((_, i) => below(stack.length, i))
@@ -73,19 +76,19 @@ export const stackedColumn = defineBlock({
         },
         children: [
           ...periods.flatMap((period, i) => {
-            const at = String(i + 1)
+            const key = periodKeys[i]!
             return [
               ...stack.flatMap(([name], k) => {
                 const value = amounts[k]![i]!
                 if (value === 0) return []
                 const from = below(k, i)
                 const lit = name === focus
-                const place = `${at}.${String(k + 1)}`
+                const place = `${partKeys[k]!} in ${key}`
                 return [
                   kit.part(
                     "segment",
                     {
-                      name: `Segment ${place}`,
+                      name: `Segment: ${place}`,
                       emphasis: lit ? "emphasised" : "default",
                       shade: shades[k - 1] ?? "darkest",
                       on: k === 0 ? "zero" : "segment",
@@ -98,7 +101,7 @@ export const stackedColumn = defineBlock({
                         kit.part(
                           "value-label",
                           {
-                            name: `Value ${place}`,
+                            name: `Value: ${place}`,
                             text: shown(value, digits, suffix),
                             side: "inside",
                             on: lit ? "accent" : "page",
@@ -110,12 +113,12 @@ export const stackedColumn = defineBlock({
               }),
               kit.part(
                 "value-label",
-                { name: `Total ${at}`, text: shown(totals[i]!, digits, suffix), side: "above" },
+                { name: `Total: ${key}`, text: shown(totals[i]!, digits, suffix), side: "above" },
                 { plot: { x: i, y: totals[i]! } },
               ),
               kit.part(
                 "label",
-                { name: `Name ${at}`, text: period, emphasis: "muted", size: "caption", side: "below" },
+                { name: `Name: ${key}`, text: period, emphasis: "muted", size: "caption", side: "below" },
                 { plot: { x: [i - half, i + half], y: 0 } },
               ),
             ]
@@ -124,7 +127,7 @@ export const stackedColumn = defineBlock({
             kit.part(
               "label",
               {
-                name: `Part ${String(k + 1)}`,
+                name: `Part: ${partKeys[k]!}`,
                 text: name === focus ? `**${name}**` : name,
                 size: "caption",
                 side: "right",
