@@ -1,0 +1,624 @@
+{
+  "block": "pros-and-cons",
+  "definition": "sha256:a07147a720a0c0076ba0bf26993459514687a8bbcbabcad2c798fc6b6c9fea16",
+  "checklist": "sha256:9e36f7f5c9fd9773729e45aab3d56c70bf9d8068643dbf0e352644c2a9696b4d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "pros-and-cons-one-subject": {
+        "answer": "yes",
+        "evidence": "The title names one move, to one cloud provider, and none of the seven bullets under the two boxes restates it."
+      },
+      "pros-and-cons-subjects-become-rows": {
+        "answer": "yes",
+        "evidence": "Only the single cloud move is weighed, so one pair of side-by-side boxes is enough and the rows condition does not arise."
+      },
+      "pros-and-cons-both-sides-present": {
+        "answer": "yes",
+        "evidence": "The left box holds four advantages and the right box three disadvantages; neither is blank."
+      },
+      "pros-and-cons-sides-named": {
+        "answer": "yes",
+        "evidence": "Bold headings 'Advantages' and 'Disadvantages' sit in the pale grey band atop each box."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "yes",
+        "evidence": "Sides are carried by headings, and both lists use the same plain dot, so no mark pair is needed."
+      },
+      "pros-and-cons-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The two boxes share identical colouring; the heading words alone tell for from against."
+      },
+      "pros-and-cons-parallel-headings": {
+        "answer": "yes",
+        "evidence": "'Advantages' and 'Disadvantages' are a direct opposite pair, each a single plural noun."
+      },
+      "pros-and-cons-for-first": {
+        "answer": "yes",
+        "evidence": "'Advantages' is the left box and 'Disadvantages' the right."
+      },
+      "pros-and-cons-items-carry-the-point": {
+        "answer": "yes",
+        "evidence": "Items such as 'A $1.4M cut in yearly hosting cost' and 'No rival bid to hold prices down' read as gain or drawback on their own."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart; the block still carries a bold title above the boxes."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart appears, only two text lists, so the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not a chart; the title 'Moving every service to one cloud provider' is seven words in any case."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the title nevertheless opens on 'Moving every service', the subject itself."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart and no subtitle under the title, so nothing to check."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is two bullet boxes, not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown; the one money figure sits inside a bullet."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black charcoal title on white and headings on very pale grey are strongly legible."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All seven bullets are noun phrases, led by a quantity or determiner ('A $1.4M cut', 'Fewer platform skills', 'Two legacy systems')."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The reasons show no sequence or ranking, so numbering is not required."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Both lists use small round bullets for unranked reasons."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits directly under its own heading, below the shared title."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short single-line phrase, the longest being the nine-months line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma, 'and' or 'or'; each stops on a plain word."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons are used; the identical dot repeats in both boxes."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Slate blue-grey bullet text on white is clearly darker than the 4.5:1 level requires by eye."
+      }
+    },
+    "consulting": {
+      "pros-and-cons-one-subject": {
+        "answer": "yes",
+        "evidence": "The navy title states the one-provider move once; both lists weigh it without naming it again."
+      },
+      "pros-and-cons-subjects-become-rows": {
+        "answer": "yes",
+        "evidence": "A single subject is on the slide, so no extra rows are called for."
+      },
+      "pros-and-cons-both-sides-present": {
+        "answer": "yes",
+        "evidence": "Four bullets fill the left panel and three the right panel."
+      },
+      "pros-and-cons-sides-named": {
+        "answer": "yes",
+        "evidence": "Large navy 'Advantages' and 'Disadvantages' headings label the grey header bands."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "yes",
+        "evidence": "Headings do the sorting; the navy dots are ordinary bullets, not side marks."
+      },
+      "pros-and-cons-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "No colour separates the panels, and the worded headings distinguish them."
+      },
+      "pros-and-cons-parallel-headings": {
+        "answer": "yes",
+        "evidence": "The headings are the matched opposites 'Advantages' and 'Disadvantages'."
+      },
+      "pros-and-cons-for-first": {
+        "answer": "yes",
+        "evidence": "The for side occupies the left half, read first."
+      },
+      "pros-and-cons-items-carry-the-point": {
+        "answer": "yes",
+        "evidence": "'An 18% volume discount from year two' and 'Nine months of migration and two release freezes' each make their own point."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart on the slide; a prominent navy title is present regardless."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit is a two-panel list with no charted finding to headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Chart rule is moot; the title line runs only seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Chart rule is moot; the title starts with the action being weighed."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle sits between the title and the grey header bands, and there is no statistical data graphic."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Nothing here is a C4 architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No financial exhibit with units or periods is drawn, just reasons for and against."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy title and headings on white and light grey contrast sharply."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet on both sides is a noun phrase, with no switch to full clauses or commands."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Neither panel's reasons are steps or a ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Unnumbered navy dots mark all seven entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The 'Advantages' and 'Disadvantages' bands introduce their lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "No entry contains a second sentence; each is one line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Line ends read 'cost', 'three', 'two', 'hire', 'freezes', 'down', 'first', with no trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The list is not icon-led and the bullet shape never changes."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-dark neutral grey text on white is lighter than the headings but still plainly passes AA by eye."
+      }
+    },
+    "editorial": {
+      "pros-and-cons-one-subject": {
+        "answer": "yes",
+        "evidence": "One subject, the single-cloud move, is titled above both cream panels and not repeated inside them."
+      },
+      "pros-and-cons-subjects-become-rows": {
+        "answer": "yes",
+        "evidence": "No second subject shares the two lists."
+      },
+      "pros-and-cons-both-sides-present": {
+        "answer": "yes",
+        "evidence": "Both panels are populated, four items on the left and three on the right."
+      },
+      "pros-and-cons-sides-named": {
+        "answer": "yes",
+        "evidence": "Beige header bands carry the words 'Advantages' and 'Disadvantages'."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "yes",
+        "evidence": "The black dots are shared bullets; side identity comes from headings."
+      },
+      "pros-and-cons-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Both panels are the same cream and beige, so the words are what separate them."
+      },
+      "pros-and-cons-parallel-headings": {
+        "answer": "yes",
+        "evidence": "A parallel antonym pair, 'Advantages' against 'Disadvantages', heads the panels."
+      },
+      "pros-and-cons-for-first": {
+        "answer": "yes",
+        "evidence": "Advantages is placed left of Disadvantages."
+      },
+      "pros-and-cons-items-carry-the-point": {
+        "answer": "yes",
+        "evidence": "'One security model to audit, not three' and 'Two legacy systems to rework first' carry their meaning without the heading's help."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; a bold title is visible above the panels anyway."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There are no plotted values for a headline to summarise."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No chart headline to limit; the title is a short seven-word line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart applies, and the title leads with 'Moving every service'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide has neither a subtitle nor statistical data in graphic form."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No boxes-and-arrows C4 view is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "It is not a financial reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and headings on cream and beige stand out strongly."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "'A $1.4M cut', 'An 18% volume discount', 'No rival bid' and the others all build as noun phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Order among these reasons does not matter visibly."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Solid round bullets precede every entry."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A headed band leads into each bulleted list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "All entries are brief fragments of a single line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "None of the seven lines trails off with punctuation or a conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Only one dot style is used and no icons appear."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Warm brown-grey bullet text on the cream ground remains clearly readable at AA level by eye."
+      }
+    },
+    "midnight": {
+      "pros-and-cons-one-subject": {
+        "answer": "yes",
+        "evidence": "The white title gives the one subject once, and the dark panels list only effects of it."
+      },
+      "pros-and-cons-subjects-become-rows": {
+        "answer": "yes",
+        "evidence": "Just one proposal is weighed, so a single pair of lists is correct."
+      },
+      "pros-and-cons-both-sides-present": {
+        "answer": "yes",
+        "evidence": "Both rounded panels contain bullets, four and three."
+      },
+      "pros-and-cons-sides-named": {
+        "answer": "yes",
+        "evidence": "White headings 'Advantages' and 'Disadvantages' sit in slate bands on the rounded panels."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "yes",
+        "evidence": "Identical white dots appear on both sides because headings, not marks, name the sides."
+      },
+      "pros-and-cons-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The panels use the same navy and slate; the heading text does the distinguishing."
+      },
+      "pros-and-cons-parallel-headings": {
+        "answer": "yes",
+        "evidence": "'Advantages' and 'Disadvantages' mirror each other in form and meaning."
+      },
+      "pros-and-cons-for-first": {
+        "answer": "yes",
+        "evidence": "The advantages panel is on the left."
+      },
+      "pros-and-cons-items-carry-the-point": {
+        "answer": "yes",
+        "evidence": "'Fewer platform skills to hire' is evidently a gain and 'No rival bid to hold prices down' evidently a loss."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart exists; the white title is nonetheless identifiable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Two dark text panels show no chart finding to state."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Rule is for charts; this title is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Rule is for charts; the title's first words are already its topic."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or measured series is on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The rounded boxes hold lists, not C4 system elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No unit, scenario or period exhibit is drawn."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and headings on deep navy and slate have very high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The left four and right three are consistently noun-led phrases, several closing with an infinitive."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "No chronology or priority is signalled among the bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White round bullets, no numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each panel's slate heading band introduces the entries beneath."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet occupies one line with no internal full stop between sentences; '$1.4M' is only a decimal."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end cleanly on their last word on both panels."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icon set is in use and the dots are uniform."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Muted blue-grey bullet text is dimmer than the headings but still light enough on near-black navy to read comfortably."
+      }
+    },
+    "neutral": {
+      "pros-and-cons-one-subject": {
+        "answer": "yes",
+        "evidence": "The black title above the two rounded cards names the cloud move once for both sides."
+      },
+      "pros-and-cons-subjects-become-rows": {
+        "answer": "yes",
+        "evidence": "There is one subject only, so separate rows are not needed."
+      },
+      "pros-and-cons-both-sides-present": {
+        "answer": "yes",
+        "evidence": "The two cards show four pluses and three minuses, no empty side."
+      },
+      "pros-and-cons-sides-named": {
+        "answer": "yes",
+        "evidence": "Each card has its own bold heading in a pale lavender-grey band."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "yes",
+        "evidence": "Marks do not encode sides here; the same black dot is used under both headings."
+      },
+      "pros-and-cons-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The slide is monochrome, and the words 'Advantages' and 'Disadvantages' separate the lists."
+      },
+      "pros-and-cons-parallel-headings": {
+        "answer": "yes",
+        "evidence": "The pair differs only by the prefix 'Dis', fully parallel."
+      },
+      "pros-and-cons-for-first": {
+        "answer": "yes",
+        "evidence": "Left card is Advantages, right card Disadvantages."
+      },
+      "pros-and-cons-items-carry-the-point": {
+        "answer": "yes",
+        "evidence": "Each line, for instance 'A $1.4M cut in yearly hosting cost' or 'Two legacy systems to rework first', states a benefit or burden itself."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Chart rule does not apply; a heavy black title is present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit, so no finding to headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart; the headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart; 'Moving every service' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle and no statistical graphic are visible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a software architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS table or chart."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and headings on white and pale lavender-grey are unmistakably high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Both cards list things gained or incurred as noun phrases in the same pattern."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The entries are not a process or a ranked order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Black round bullets mark each reason."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Card headings precede the bullets in both columns."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "No bullet runs past one short phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No closing commas, semicolons or joining words after any bullet."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Plain dots throughout, so no icon changes occur."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Medium grey body text on white is distinctly legible and sits above the AA level by eye."
+      }
+    },
+    "technical": {
+      "pros-and-cons-one-subject": {
+        "answer": "yes",
+        "evidence": "'Moving every service to one cloud provider' titles both lists, and no bullet repeats that subject."
+      },
+      "pros-and-cons-subjects-become-rows": {
+        "answer": "yes",
+        "evidence": "Only one decision is under review in the two outlined boxes."
+      },
+      "pros-and-cons-both-sides-present": {
+        "answer": "yes",
+        "evidence": "Left box lists four points and right box three."
+      },
+      "pros-and-cons-sides-named": {
+        "answer": "yes",
+        "evidence": "Dark navy headings 'Advantages' and 'Disadvantages' fill the pale blue-grey bands."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "yes",
+        "evidence": "The small dots are alike on both sides and the headings carry the distinction."
+      },
+      "pros-and-cons-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Boxes are tinted identically, so reading the heading word is what identifies the side."
+      },
+      "pros-and-cons-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Two plural nouns of opposite meaning head the columns."
+      },
+      "pros-and-cons-for-first": {
+        "answer": "yes",
+        "evidence": "Advantages comes first in left-to-right order."
+      },
+      "pros-and-cons-items-carry-the-point": {
+        "answer": "yes",
+        "evidence": "'One security model to audit, not three' and 'Nine months of migration and two release freezes' are self-explanatory points."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No data chart appears; the title is clear above the boxes."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Nothing is plotted, so a finding-led headline rule has no target."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not a chart, and the seven-word title is short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not a chart; the action under debate opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The title has no subtitle and there are no statistics charted."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Despite the technical style, this is a list layout and not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No financial measure exhibit is on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy title and headings on the near-white blue ground contrast strongly."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Noun phrases run through all seven lines, from 'A $1.4M cut' to 'Two legacy systems'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The reasons carry no order that numbers would need to show."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small dots, not numerals, mark the entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each box opens with a heading band over its bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is a lone fragment on one line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing mark or conjunction follows any of the entries."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same small dot repeats; there are no icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate bullet text on very pale blue is easily readable and passes AA by eye."
+      }
+    }
+  }
+}
