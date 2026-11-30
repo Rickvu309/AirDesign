@@ -1,0 +1,192 @@
+{
+  "block": "picture-with-caption",
+  "definition": "sha256:02f959ea1d0794d7050d89e7a4abd75219bc188f07a9da205b46f444e2d4af0c",
+  "checklist": "sha256:0540f8933a226e234ecc00165d926a20ef0d1c85def09d8d6519ae05f93c119d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "The photo shows a lit container ship under cranes at dusk across water, which is what the caption describes; there is no header."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "'A container ship loads under floodlit cranes at dusk in the Port of Rotterdam, seen from across the harbour.' has a subject, a verb and a full stop."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The blue-grey caption sits on the white slide below the photo's bottom edge, with a clear gap and no overlap."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Crane lattices, deck lights and water ripples are crisp, with no blur or blocky upscaling at the drawn size."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "No person can be made out in this harbour scene and nothing visible on the slide calls for a credit."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption wraps to two lines, breaking after 'Port of'."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The reader's text is the typeset caption; 'CMA CGM' is only lettering painted on the photographed hull."
+      }
+    },
+    "consulting": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "Ship, floodlit gantry cranes, sunset sky and harbour water match each thing the caption names; the slide has no header."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The grey caption is one full sentence saying a container ship loads under cranes in Rotterdam, ending in a period."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "Both caption lines start under the picture's lower edge on the white background and none of it covers the water."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "The hull lettering, container stacks and thin crane struts hold clean edges without pixelation."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The picture is of a ship and cranes with no identifiable person, and no visible sign that a credit is owed."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Two lines of grey text, the second beginning 'Rotterdam, seen from'."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The caption is rendered as slide type; the words inside the photo are incidental ship markings."
+      }
+    },
+    "editorial": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "The image is the dusk loading scene the caption talks about, with ship, lit cranes and the water it is viewed across; no header appears."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The warm-grey caption reads as a complete sentence about the ship loading at dusk and closes with a full stop."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The caption rests on the cream background beneath the photo, separated from it by a visible margin."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Fine crane girders, individual deck lamps and ripple texture are well defined at this size."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "No person is visible to name, and the slide gives no indication of a credit requirement."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption takes two lines, the first ending at 'in the Port'."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "All reading text is the set caption on cream; the hull's 'CMA CGM' is part of the scene, not a message to read."
+      }
+    },
+    "midnight": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "The bright photo shows the container ship, floodlights, cranes and harbour that the caption refers to; there is no header."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The light grey-blue caption is a whole sentence describing the loading scene and ends with a period."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The caption lies on the dark navy ground below the photo and does not touch the image."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Against the navy slide the photo's crane silhouettes and lights look clean, with no softening from enlargement."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "Only ship, cranes, sky and water are discernible, so there is no person to name and no visible credit need."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Two lines of caption, finishing with 'across the harbour.'"
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The caption is live-looking type on the navy background; the only lettering in the picture is the ship's own name and owner."
+      }
+    },
+    "neutral": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "A berthed container ship beneath lit cranes at sunset is exactly the subject of the caption; no header is drawn."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The caption states that a container ship loads under floodlit cranes, with place and viewpoint, as one punctuated sentence."
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The grey caption begins well under the photo's bottom edge on plain white."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Steelwork, containers and water detail are resolved sharply with no jagged or smeared areas."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The photo features no recognisable person and nothing on screen shows a credit is required."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption occupies two lines, split between 'Port' and 'of Rotterdam'."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "What must be read is the typeset caption; hull lettering is background detail of the photograph."
+      }
+    },
+    "technical": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "The slightly taller crop still shows the ship, cranes, floodlights, dusk sky and harbour water that the caption describes; no header."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The slate caption is a complete sentence from 'A container ship loads' to 'across the harbour.'"
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The caption sits on the pale blue-white background just below the photo, with space between them."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "Crane lattice, deck lights and ripples remain crisp in the drawn frame with no sign of upscaling."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "No person is distinguishable in the port view and no credit obligation is visible."
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "Two lines, the second starting 'Port of Rotterdam'."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The explanatory words are set as slide text; 'CMA CGM' on the hull is only part of the photo."
+      }
+    }
+  }
+}

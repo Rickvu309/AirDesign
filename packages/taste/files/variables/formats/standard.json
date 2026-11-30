@@ -19,6 +19,8 @@
   "layout.region.tracker.w": 480,
   "layout.region.scorecard.w": 1104,
   "layout.region.rating.w": 200,
+  "layout.region.picture.w": 828,
+  "layout.region.picture.h": 680,
   "layout.region.body.h": 680,
   "layout.region.source.y": 990,
   "layout.grid.columns": 8,

@@ -2,11 +2,14 @@ import { bytesOf, limits, type Props } from "@airdesign/doom"
 
 type Value = Props["origin"]["props"][string]
 
+export type Swap = (name: string, field: string) => unknown
+
 type Property<T extends Value> = {
   readonly type: string
   readonly default: T
   readonly accepts: (value: unknown) => value is T
   readonly options?: readonly T[]
+  readonly pictures?: (value: unknown, field: string, swap: Swap) => unknown
 }
 
 export type Schema = Readonly<Record<string, Property<Value>>>
@@ -60,9 +63,10 @@ export function icon(fallback: string): Property<string> {
 
 export function picture(): Property<string> {
   return {
-    type: "a picture's asset hash from this deck, or empty for none",
+    type: "an https address of a PNG, JPEG or GIF, or the asset hash of a picture in this deck, or empty for none",
     default: "",
     accepts: (value): value is string => typeof value === "string" && /^([0-9a-f]{64})?$/.test(value),
+    pictures: (value, field, swap) => (typeof value === "string" && value !== "" ? swap(value, field) : value),
   }
 }
 
@@ -272,6 +276,46 @@ export function items<const F extends string, const O extends string = never>(
     default: fallback,
     accepts: (value): value is readonly Item<F, O>[] =>
       Array.isArray(value) && value.length >= count.min && value.length <= count.max && value.every(isItem),
+  }
+}
+
+export type Entry = Readonly<Record<string, string>>
+
+export function records(
+  schema: Readonly<Record<string, Property<string>>>,
+  fallback: readonly Entry[],
+  count: Count,
+): Property<readonly Entry[]> {
+  const fields = Object.entries(schema)
+  const isRecord = (item: unknown): item is Entry =>
+    typeof item === "object" &&
+    item !== null &&
+    !Array.isArray(item) &&
+    Object.keys(item).every((key) => Object.hasOwn(schema, key)) &&
+    fields.every(
+      ([key, property]) => !Object.hasOwn(item, key) || property.accepts((item as Record<string, unknown>)[key]),
+    )
+  return {
+    type: `a list of ${counted(count)} items, each { ${fields.map(([key, { type }]) => `${key}?: ${type}`).join("; ")} }`,
+    default: fallback,
+    accepts: (value): value is readonly Entry[] =>
+      Array.isArray(value) &&
+      between(value, count) &&
+      value.every(isRecord) &&
+      bytesOf(JSON.stringify(value)) <= limits.valueBytes,
+    pictures: (value, field, swap) =>
+      Array.isArray(value)
+        ? value.map((item: unknown, at) =>
+            typeof item === "object" && item !== null && !Array.isArray(item)
+              ? Object.fromEntries(
+                  Object.entries(item).map(([key, each]) => [
+                    key,
+                    schema[key]?.pictures?.(each, `${field}.${String(at)}.${key}`, swap) ?? each,
+                  ]),
+                )
+              : item,
+          )
+        : value,
   }
 }
 

@@ -3,6 +3,8 @@ import { block, partsOf } from "../blocks/index.js"
 import { filesDir, fs, nodePath } from "../package-files.js"
 import { styles } from "../styles.js"
 import { formats } from "../variables.js"
+import { addressed } from "./sample-pictures.js"
+import { sampleOf } from "./samples.js"
 
 export const bases = ["standard", "references", "measured, no published source", "convention"] as const
 const readable = ["full", "summary"]
@@ -37,6 +39,7 @@ export type Sheet = {
   readonly definition: string
   readonly checklist: string
   readonly rules: readonly Check[]
+  readonly props: unknown
 }
 
 export class CardError extends Error {}
@@ -154,7 +157,7 @@ export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()):
   const rules = checklistOf(name, all)
   const drawings = styles.map(({ id, theme }) => [
     id,
-    drawn(atOwnBox(block(name, {}, { theme, size: judgedFormat.size }))),
+    drawn(atOwnBox(block(name, sampleOf(name), { theme, size: judgedFormat.size }))),
   ])
   return {
     block: name,
@@ -163,5 +166,6 @@ export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()):
     definition: digest(drawings),
     checklist: digest(rules),
     rules,
+    props: addressed(sampleOf(name)),
   }
 }

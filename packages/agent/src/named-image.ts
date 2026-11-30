@@ -67,10 +67,7 @@ export function withAsset(intent: doom.Intent, images: NamedImages): doom.Intent
   return found?.ok === true ? ({ ...intent, fill: { image: found.asset } } as doom.Intent) : intent
 }
 
-export function imageProblem(intent: doom.Intent, images: NamedImages | undefined): Answer | undefined {
-  const fill = "fill" in intent ? intent.fill : undefined
-  const address = typeof fill === "object" && "image" in fill ? fill.image : undefined
-  if (address === undefined) return undefined
+export function pictureProblem(address: string, field: string, images: NamedImages | undefined): Answer | undefined {
   const found = images?.get(address)
   const reason = !usable(address)
     ? imageReasons.unknown
@@ -83,7 +80,17 @@ export function imageProblem(intent: doom.Intent, images: NamedImages | undefine
   return told(false, {
     ok: false,
     refusal: "field",
-    field: "fill",
+    field,
     note: `${JSON.stringify(address)} was not used because ${reason}`,
   })
+}
+
+export function imageProblem(intent: doom.Intent, images: NamedImages | undefined): Answer | undefined {
+  const fill = "fill" in intent ? intent.fill : undefined
+  const address = typeof fill === "object" && "image" in fill ? fill.image : undefined
+  return address === undefined ? undefined : pictureProblem(address, "fill", images)
+}
+
+export function storedAssets(images: NamedImages): ReadonlyMap<string, string> {
+  return new Map([...images].flatMap(([name, image]) => (image.ok ? [[name, image.asset] as const] : [])))
 }

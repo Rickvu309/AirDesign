@@ -28,6 +28,7 @@ import { optionsTable } from "./options-table.js"
 import { orgChart } from "./org-chart.js"
 import { phases } from "./phases.js"
 import { pie } from "./pie.js"
+import { pictureWithCaption } from "./picture-with-caption.js"
 import { planTable } from "./plan-table.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
@@ -82,6 +83,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "org-chart": orgChart,
   phases,
   pie,
+  "picture-with-caption": pictureWithCaption,
   "plan-table": planTable,
   "problem-and-solution": problemAndSolution,
   "process-flow": processFlow,

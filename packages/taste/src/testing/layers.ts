@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 
 import { block } from "../blocks/index.js"
 import type { Format } from "../variables.js"
+import { sampleOf } from "./samples.js"
 
 export type Layer = {
   readonly id: string
@@ -25,7 +26,7 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
   const grown = doom.doomFromTree({
     theme,
     size: format.size,
-    slides: [{ children: [block(name, {}, { theme, size: format.size })] }],
+    slides: [{ children: [block(name, sampleOf(name), { theme, size: format.size })] }],
   })
   const flat = (nodes: readonly doom.Resolved[], at: { x: number; y: number }, parent?: string): Layer[] =>
     nodes.flatMap((node) => {

@@ -1,6 +1,14 @@
 import { readForAgent } from "./agent-read.js"
 import * as doom from "@airdesign/doom"
-import { block, BlockPropertyError, placementRules, rebuildOf, startRules, variablesOf } from "@airdesign/taste"
+import {
+  block,
+  BlockPropertyError,
+  picturesOf,
+  placementRules,
+  rebuildOf,
+  startRules,
+  variablesOf,
+} from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { blockFreeBox } from "./block-free-box.js"
@@ -14,7 +22,7 @@ import { leavingMeasure } from "./leaving-measure.js"
 import { listed } from "./problems-answer.js"
 import { pasteBox, readPaste } from "./kit-paste.js"
 import { laidOnce, readNodes } from "./read-nodes.js"
-import { imageName, imageProblem, pictureSizes, withAsset } from "./named-image.js"
+import { imageName, imageProblem, pictureProblem, pictureSizes, storedAssets, withAsset } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
 import { styleChoice } from "./style-choice.js"
 
@@ -217,6 +225,29 @@ async function withImages(plan: Plan, op: number, verb: Verb, intent: doom.Inten
   return withAsset(intent, found)
 }
 
+async function blockPictures(plan: Plan, op: number, verb: Verb, name: unknown, raw: unknown) {
+  const { images } = plan.host
+  const { named } = picturesOf(name, raw)
+  if (images === undefined || named.length === 0) return raw
+  plan.images += named.length
+  if (plan.images > imagesPerCall)
+    stop(
+      plan,
+      op,
+      verb,
+      refused("limit", {
+        field: named[0]!.field,
+        note: `One call fetches at most ${String(imagesPerCall)} images. Add the rest in another call.`,
+      }),
+    )
+  const found = await images(plan.opened.deck, [...new Set(named.map((each) => each.name))])
+  for (const { name: address, field } of named) {
+    const problem = pictureProblem(address, field, found)
+    if (problem !== undefined) stop(plan, op, verb, problem)
+  }
+  return picturesOf(name, raw, storedAssets(found)).props
+}
+
 async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, asked?: unknown) {
   if (plan.intents.length >= doom.limits.batch)
     stop(
@@ -290,7 +321,8 @@ function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Record<st
 
 async function insert(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
   if (fields.kind === "block") {
-    const { kind: _kind, block: name, parent, box: rawBox, ...props } = fields
+    const { kind: _kind, block: name, parent, box: rawBox, ...asked } = fields
+    const props = await blockPictures(plan, op, "insert", name, asked)
     const given = pasteBox(rawBox)
     if ("fields" in given) stop(plan, op, "insert", given)
     const drawn = (room?: Partial<doom.Props["box"]>) =>
@@ -340,8 +372,9 @@ async function update(plan: Plan, op: number, fields: Readonly<Record<string, un
   const origin = doom.propOf(node, "origin")
   if (origin === undefined)
     stop(plan, op, "update", refused("field", { field: "target", note: "Choose a linked block to update its props." }))
+  const given = await blockPictures(plan, op, "update", origin.block, props)
   const { base, next } = expanded(plan, op, "update", ({ theme, size }) =>
-    rebuildOf(origin, props, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
+    rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
   )
   await step(plan, op, "update", { op: "rebuild", target: node.id, base, next })
 }

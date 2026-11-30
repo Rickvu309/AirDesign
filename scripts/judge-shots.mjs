@@ -5,11 +5,11 @@ import { packageBuild } from "./package-build.mjs"
 
 const slideSize = { width: 1920, height: 1080 }
 
-const placing = (block) =>
+const placing = ({ block, props }) =>
   [
     `const S = insert({ kind: "slide" })`,
     `const v = variables({})`,
-    `insert({ kind: "block", block: ${JSON.stringify(block)}, parent: S, box: { x: v["layout.margin.side"], y: v["layout.region.body.y"] } })`,
+    `insert({ ...${JSON.stringify(props)}, kind: "block", block: ${JSON.stringify(block)}, parent: S, box: { x: v["layout.margin.side"], y: v["layout.region.body.y"] } })`,
     "S",
   ].join("\n")
 
@@ -27,10 +27,10 @@ export default async function drive(kit) {
       script: `createDeck({ name: "Judge ${style}", style: "${style}", format: "${format}" })`,
     })
     const slides = []
-    for (const block of blocks) {
-      const landed = await call("execute", { deck, script: placing(block) })
-      expect(landed.ok, `${block} in ${style}: ${JSON.stringify(landed).slice(0, 500)}`).toBe(true)
-      slides.push({ slide: landed.result, image: `${block}-${style}.png` })
+    for (const placed of blocks) {
+      const landed = await call("execute", { deck, script: placing(placed) })
+      expect(landed.ok, `${placed.block} in ${style}: ${JSON.stringify(landed).slice(0, 500)}`).toBe(true)
+      slides.push({ slide: landed.result, image: `${placed.block}-${style}.png` })
     }
     const opened = await post(doomRoutes.open, { deck }, cookie)
     const order = doom.slidesOf(doom.readFold(opened.json.fold)).map((slide) => slide.id)

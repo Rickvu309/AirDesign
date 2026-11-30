@@ -112,7 +112,12 @@ async function render(folder, names) {
       const { format, styles } = sheets[0]
       const env = {
         ...process.env,
-        JUDGE_SHOTS: JSON.stringify({ blocks: sheets.map(({ block }) => block), format, styles, out: images }),
+        JUDGE_SHOTS: JSON.stringify({
+          blocks: sheets.map(({ block, props }) => ({ block, props })),
+          format,
+          styles,
+          out: images,
+        }),
       }
       process.stdout.write(verifying(["journey", run, shots], env))
       const shown = Object.fromEntries(
