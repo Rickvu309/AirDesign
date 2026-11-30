@@ -1,0 +1,384 @@
+{
+  "block": "stat-strip",
+  "definition": "sha256:9e26b56e246ae57b864d210e6c75d7d345f5d5de0314f1f1757c077a451ca2ba",
+  "checklist": "sha256:9c2dc41b9c1c6c4d5ca42ee84c89f1941c73cd0c24775650d1db8683c996675a",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "strip-count": {
+        "answer": "yes",
+        "evidence": "The strip has three bold headline values, $96M at left, 1.9M in the middle and 4.6 at right."
+      },
+      "strip-equal": {
+        "answer": "yes",
+        "evidence": "The three figures use equally tall, heavy charcoal sans-serif numerals, with smaller regular labels on one baseline."
+      },
+      "strip-unit": {
+        "answer": "yes",
+        "evidence": "The dollar sign marks the sales currency, ‘Loyalty members in the Nordics’ names the counted unit, and ‘out of 5’ gives the rating scale."
+      },
+      "strip-pairing": {
+        "answer": "yes",
+        "evidence": "Each label begins flush with the left edge of its number, across a short vertical gap within its own column."
+      },
+      "strip-icons-one-set": {
+        "answer": "yes",
+        "evidence": "The space between each fine gray rule and the first line of text contains only white background."
+      },
+      "strip-icons-labelled": {
+        "answer": "yes",
+        "evidence": "The labels under the bold numbers are entirely text, with no pictograms beside them."
+      },
+      "strip-sources": {
+        "answer": "yes",
+        "evidence": "The sales column shows the finance close pack, the members column shows the CRM extract, and the rating column shows the customer survey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The labels identify online sales in FY26, loyalty members in the Nordics, and average delivery rating."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Online sales’ and the other metric names appear in the labels, and the smaller blue-gray lines are source citations with no competing metric wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The sales, membership and delivery labels all read left to right along a level line."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "‘Loyalty members in the Nordics’ and ‘Average delivery rating out of 5’ both fit on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The short gray rules sit above the value columns, and the labels sit below numbers with no horizontal bars beside them."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The retail metrics are set in sans-serif labels, with plain stroke endings visible in ‘Online sales in FY26’."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "This retail summary shows ‘FY26’ as a reporting period and ‘CRM’ on the source line, with no technical figure present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal figures and labels measure 14.42:1 on white, and the blue-gray source notes measure 6.37:1."
+      }
+    },
+    "consulting": {
+      "strip-count": {
+        "answer": "yes",
+        "evidence": "Three large serif figures anchor the columns for sales, members and rating."
+      },
+      "strip-equal": {
+        "answer": "yes",
+        "evidence": "The $96M, 1.9M and 4.6 all use the same dark navy serif treatment, and their sans-serif labels match in size and weight."
+      },
+      "strip-unit": {
+        "answer": "yes",
+        "evidence": "The first serif value has a dollar sign and M, the center value counts loyalty members in millions, and the right label specifies a five-point scale."
+      },
+      "strip-pairing": {
+        "answer": "yes",
+        "evidence": "The online sales label is tucked under $96M, the membership label under 1.9M and the rating label under 4.6, each inside its own column."
+      },
+      "strip-icons-one-set": {
+        "answer": "yes",
+        "evidence": "All three navy serif values sit alone beneath their pale dividers, without icons."
+      },
+      "strip-icons-labelled": {
+        "answer": "yes",
+        "evidence": "The label row uses words for sales, members and rating, with no icon embedded in any of the lines."
+      },
+      "strip-sources": {
+        "answer": "yes",
+        "evidence": "The bottom line in each column gives a separate credit, dated Q4 2026, December 2026 and November 2026 respectively."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "‘Online’ specifies the sales channel, ‘in the Nordics’ bounds the member count, and ‘delivery’ identifies the service being rated."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms like ‘Loyalty members’ carry the metric meaning, and the slide has only dated source lines as accompanying text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All three navy labels sit flat on the same baseline below the row of serif numbers."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full right-hand phrase ‘Average delivery rating out of 5’ fits below 4.6 with space to its right."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The dividers above the serif figures have matching lengths and serve as rules, with no data bars alongside labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slide shows retail figures, and the ‘Loyalty members in the Nordics’ label has sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The figures concern sales, membership and a customer rating, with ‘CRM’ used in the center source credit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy numbers and labels measure 17.37:1 against white, and even the lighter gray citations measure 5.83:1."
+      }
+    },
+    "editorial": {
+      "strip-count": {
+        "answer": "yes",
+        "evidence": "On the cream field, one large serif figure sits below each of three thin rules."
+      },
+      "strip-equal": {
+        "answer": "yes",
+        "evidence": "The black-brown serif figures share a size and weight across the strip, as do the three regular sans-serif labels."
+      },
+      "strip-unit": {
+        "answer": "yes",
+        "evidence": "‘$96M’ states dollars in millions, ‘1.9M’ is paired with the member count label, and the label under ‘4.6’ says ‘out of 5’."
+      },
+      "strip-pairing": {
+        "answer": "yes",
+        "evidence": "On the cream background each stack lines up the numeral and its label at the left, with clear white space between neighboring stacks."
+      },
+      "strip-icons-one-set": {
+        "answer": "yes",
+        "evidence": "The cream strip has only rules and text, with no icons beside the three serif values."
+      },
+      "strip-icons-labelled": {
+        "answer": "yes",
+        "evidence": "The dark wording below each serif figure supplies its meaning without any adjacent symbols acting as labels."
+      },
+      "strip-sources": {
+        "answer": "yes",
+        "evidence": "Three brown notes credit the finance close pack, the December CRM extract and the November survey with a sample size of 1,240."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Below the three serif values the wording spells out the sales period, the geography of the members and what the survey rating measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Average delivery rating out of 5’ is plain wording, and the accompanying ‘Customer survey’ line gives provenance without naming a competing measure."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The three metric names run level across the cream slide beneath their figures."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The center column spells out ‘Loyalty members in the Nordics’ without clipping or wrapping into the gap."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Each dark label is stacked below a number on the cream slide, with no plotted bars beside the text."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The description ‘Average delivery rating out of 5’ uses sans-serif type on this retail slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The serif figures summarize retail metrics, and the visible ‘M’ suffix indicates millions in the first two values."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The cream background gives the near-black figures and labels 15.44:1 contrast and the brown source notes 5.98:1."
+      }
+    },
+    "midnight": {
+      "strip-count": {
+        "answer": "yes",
+        "evidence": "The navy slide shows three oversized white numbers in one row, $96M, 1.9M and 4.6."
+      },
+      "strip-equal": {
+        "answer": "yes",
+        "evidence": "The white figures share a numeral height and weight, and all three white description lines are the same smaller size."
+      },
+      "strip-unit": {
+        "answer": "yes",
+        "evidence": "The white dollar sign identifies the sales currency, the middle caption specifies members, and the right caption gives the rating denominator."
+      },
+      "strip-pairing": {
+        "answer": "yes",
+        "evidence": "The three white labels sit immediately below their left-aligned values, separated from the neighboring groups by dark gaps."
+      },
+      "strip-icons-one-set": {
+        "answer": "yes",
+        "evidence": "Only the muted top rule and the text stack appear in each of the three navy columns."
+      },
+      "strip-icons-labelled": {
+        "answer": "yes",
+        "evidence": "The white phrase under 4.6 and the two labels to its left are all written out with no accompanying pictograms."
+      },
+      "strip-sources": {
+        "answer": "yes",
+        "evidence": "Under the white labels, separate blue-gray lines name the finance close pack, CRM extract and customer survey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The white labels tie the dollar total to FY26 online sales, the member total to the Nordics and the 4.6 average to delivery."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The middle metric reads ‘Loyalty members in the Nordics’, and the blue-gray text beneath it identifies the CRM source without renaming the metric."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Each white label extends straight to the right from its column’s left edge."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The membership and delivery labels fit whole on one white line per column, including ‘in the Nordics’ and ‘out of 5’."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only horizontal marks on the dark field are thin rules above the number row, with no bars next to the white labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The white labels underneath these retail figures use sans-serif type, clearly visible in ‘Loyalty members in the Nordics’."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The dark slide summarizes business measures and uses recognizable figure notation such as ‘4.6’ with ‘out of 5’ spelled out below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-white numbers and labels measure 16.71:1 on navy, and the blue-gray source text measures 7.35:1."
+      }
+    },
+    "neutral": {
+      "strip-count": {
+        "answer": "yes",
+        "evidence": "There are three black headline values across the white slide, each with its own gray top rule."
+      },
+      "strip-equal": {
+        "answer": "yes",
+        "evidence": "All three numerals have matching black sans-serif styling and aligned baselines, and all three metric labels use the same regular weight."
+      },
+      "strip-unit": {
+        "answer": "yes",
+        "evidence": "Sales carries ‘$’ and ‘M’, the second column names loyalty members as the unit, and the third labels 4.6 as a rating out of 5."
+      },
+      "strip-pairing": {
+        "answer": "yes",
+        "evidence": "The label starting ‘Average delivery’ begins directly below 4.6, and the sales and member columns follow the same vertical spacing."
+      },
+      "strip-icons-one-set": {
+        "answer": "yes",
+        "evidence": "No glyphs appear above or alongside the values apart from notation within the numbers themselves."
+      },
+      "strip-icons-labelled": {
+        "answer": "yes",
+        "evidence": "The region between the black figures and the gray notes contains three text labels without pictorial marks."
+      },
+      "strip-sources": {
+        "answer": "yes",
+        "evidence": "The gray third line of each stack assigns its own credit to sales, members and delivery, ending with the sample size in the survey citation."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left label gives the FY26 sales period, the center identifies Nordic loyalty members, and the right identifies the average rating as a delivery measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The metric labels use words such as ‘Online sales’ and ‘Average delivery rating’, with the lower gray text reserved for source details."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Each black description reads left to right without angle or rotation, just below the figures."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The label with ‘in the Nordics’ and the one ending ‘out of 5’ each retain their qualifiers and stay within their columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The black metric names belong to number stacks, and the thin gray lines above them are the only rules on the white canvas."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The black metric labels are sans serif, as seen in the clean letter endings in the sales line."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The three values describe retail performance, and the ‘n=1,240’ notation appears in the customer survey credit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numbers and labels measure 17.63:1 on white, with the slate-gray citations at 5.96:1."
+      }
+    },
+    "technical": {
+      "strip-count": {
+        "answer": "yes",
+        "evidence": "Three heavy navy numbers appear under separate rules on the pale blue-gray canvas."
+      },
+      "strip-equal": {
+        "answer": "yes",
+        "evidence": "The bold navy numbers use one size and the same squared decimal mark where present, while the captions match in weight and baseline."
+      },
+      "strip-unit": {
+        "answer": "yes",
+        "evidence": "The left value gives millions of dollars, the middle label gives loyalty members as the count, and the right label spells out the five-point rating scale."
+      },
+      "strip-pairing": {
+        "answer": "yes",
+        "evidence": "The sales, member and delivery labels each start at their own figure’s column edge with a narrow vertical gap and a wide gap to the adjacent column."
+      },
+      "strip-icons-one-set": {
+        "answer": "yes",
+        "evidence": "There are no illustrations or icon marks in the pale space around the navy numerals."
+      },
+      "strip-icons-labelled": {
+        "answer": "yes",
+        "evidence": "The sales, loyalty and delivery names each appear as their own text line below the numeral with no symbol serving as a label."
+      },
+      "strip-sources": {
+        "answer": "yes",
+        "evidence": "The slate lines immediately below the labels credit the finance close pack on the left, CRM extract in the center and customer survey on the right."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The dark description under 1.9M identifies Nordic loyalty members, and the outer descriptions identify FY26 online sales and average delivery rating."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels state familiar metric names, including ‘Online sales in FY26’, and the accompanying text lists only the three sources."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The navy descriptions run parallel to the three thin rules across the top of the strip."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Even with the wide lettering, the full right-hand rating label and its ‘out of 5’ qualifier fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The pale blue-gray slide shows numeric columns topped by equal-length fine dividers, with no horizontal bars beside categories."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The retail labels use sans-serif shapes, including the line under the large navy 4.6."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The pale slide summarizes sales, membership and customer ratings, with ‘FY26’ appearing as the sales period."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy figures and labels measure 15.91:1 on pale blue-gray, and the softer slate source text measures 7.22:1."
+      }
+    }
+  }
+}

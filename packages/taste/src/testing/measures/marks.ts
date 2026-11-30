@@ -1,6 +1,6 @@
 import type { Layer } from "../layers.js"
 
-export const numbered = (layers: readonly Layer[], prefix: string) =>
+export const numbered = <T extends Layer>(layers: readonly T[], prefix: string): readonly T[] =>
   layers.filter(({ name }) => new RegExp(`^${prefix} [0-9]+$`).test(name))
 
 export function median(values: readonly number[]): number {
