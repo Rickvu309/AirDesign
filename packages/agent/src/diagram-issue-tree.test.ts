@@ -27,11 +27,11 @@ function treeDrawn(drawing: Drawing, question: string, tree: readonly Branch[]) 
   const root: Branch = { text: question, children: tree }
   walk(root, 0, null)
   const isLeaf = (item: Branch) => item.children === undefined
-  const boxOf = (item: Branch) => drawing.named(item.text)
-  const endOf = (item: Branch): Layer =>
-    isLeaf(item)
-      ? { ...drawing.framed(`${item.text} row`), name: `${item.text} row`, fill: "", stroke: "", color: "", text: "" }
-      : boxOf(item)
+  const boxOf = (item: Branch) => drawing.layers.find((layer) => layer.text.replaceAll("\u00a0", " ") === item.text)!
+  const endOf = (item: Branch): Layer => {
+    const row = `${boxOf(item).name} row`
+    return isLeaf(item) ? { ...drawing.framed(row), name: row, fill: "", stroke: "", color: "", text: "" } : boxOf(item)
+  }
   wellJoined(
     all.map(({ item }) => endOf(item)),
     drawing.lines,
@@ -78,7 +78,7 @@ function treeDrawn(drawing: Drawing, question: string, tree: readonly Branch[]) 
   const tokens: Record<string, unknown> = { proven: { var: "accent1" }, disproven: { var: "text2" }, open: "" }
   const statusX = new Set<number>()
   for (const { item } of leaves) {
-    const status = drawing.named(`${item.text} status`)
+    const status = drawing.named(`${boxOf(item).name} status`)
     const leaf = boxOf(item).box
     expect(status.text, item.text).toBe(words[item.status!])
     expect(JSON.parse(status.color), item.text).toEqual(tokens[item.status!])

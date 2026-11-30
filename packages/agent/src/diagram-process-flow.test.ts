@@ -10,8 +10,8 @@ const sampleSteps = sampled.steps!.default as readonly Step[]
 const sampleFocus = sampled.focus!.default as string
 
 function flowDrawn(drawing: Drawing, steps: readonly Step[], focus: string) {
-  const boxes = steps.map((step) => drawing.named(step.name))
-  const hows = steps.map((step) => drawing.named(`${step.name} how`))
+  const boxes = steps.map((step) => drawing.layers.find((layer) => layer.text === step.name)!)
+  const hows = boxes.map((box) => drawing.named(`${box.name} how`))
   wellJoined(boxes, drawing.lines)
   expect(drawing.lines.map((line) => [line.from, line.to])).toEqual(
     boxes.slice(1).map((box, at) => [boxes[at]!.id, box.id]),
