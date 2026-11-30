@@ -68,6 +68,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "dot",
     "bubble.smallest",
     "bubble.largest",
+    "scale.w",
     "marker.small",
     "marker",
     "icon.small",
