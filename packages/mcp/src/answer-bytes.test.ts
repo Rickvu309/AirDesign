@@ -7,8 +7,15 @@ import { encode } from "./encode.js"
 
 const sizeOf = (answer: Answer) => Buffer.byteLength(JSON.stringify(encode(answer)))
 
-async function largestAnswers(): Promise<Readonly<Record<string, number>>> {
+type SkillDetail = { readonly name: string; readonly ok: boolean }
+
+async function largestAnswers(): Promise<{
+  readonly largest: Readonly<Record<string, number>>
+  readonly skillIndex: Answer
+  readonly skillDetails: readonly SkillDetail[]
+}> {
   const largest: Record<string, number> = {}
+  const skillDetails: SkillDetail[] = []
   let calls = 0
   const session: Session = { agent: "eval", mint: () => `call${String((calls += 1))}` }
   const call = async (decks: ReturnType<typeof memoryDecks>, name: string, raw: unknown) => {
@@ -33,15 +40,14 @@ async function largestAnswers(): Promise<Readonly<Record<string, number>>> {
   }
   const decks = memoryDecks(() => suite[0]!.task.deck())
   const skillIndex = await call(decks, "airdesign_read_skill", {})
-  expect(JSON.stringify(encode(skillIndex))).not.toContain("principles/")
   for (const { name } of guides()) await call(decks, "airdesign_read_skill", { name })
   for (const name of [...Object.keys(needs), ...blocks().map((each) => each.name)]) {
     const detail = await call(decks, "airdesign_read_skill", { name: `kit/${name}` })
-    expect(detail.ok, name).toBe(true)
+    skillDetails.push({ name, ok: detail.ok })
   }
   await call(decks, "airdesign_get_style", {})
   for (const { id: name } of styles) await call(decks, "airdesign_get_style", { name })
-  return largest
+  return { largest, skillIndex, skillDetails }
 }
 
 const statedBytes = {
@@ -53,46 +59,28 @@ const statedBytes = {
   airdesign_undo_run: 1_000,
 }
 
-it("keeps the largest answer of each tool on the eval decks under its stated size", async () => {
-  const largest = await largestAnswers()
-  expect(Object.keys(largest).sort()).toEqual(Object.keys(statedBytes))
-  for (const [tool, stated] of Object.entries(statedBytes)) expect(largest[tool], tool).toBeLessThanOrEqual(stated)
-})
-
 const plannedBlocks = { prove: 55, explain: 40, compare: 28, plan: 25, show: 28, state: 24 } satisfies Record<
   Need,
   number
 >
 const withExtras = (planned: number) => Math.ceil(planned * 1.2)
 const projectedShare = 0.7
+const isEntry = (line: string) => /^- `[^/`]+` \((plot|grid|graph|sequence)\)/.test(line)
 
-it("fits each need's planned blocks and a fifth more at the longest entry in 70% of a kit answer", async () => {
+type KitPage = { readonly answer: Answer; readonly lines: readonly string[] }
+
+async function kitPages(): Promise<{ readonly map: KitPage; readonly pages: readonly KitPage[] }> {
   const decks = memoryDecks(() => suite[0]!.task.deck())
   const session: Session = { agent: "eval", mint: () => "kit-index" }
-  const read = async (name: string) => {
+  const read = async (name: string): Promise<KitPage> => {
     const answer = await callTool("airdesign_read_skill", { name }, session, decks)
     if (typeof answer.fields.text !== "string") throw new Error(`${name} must answer with its guide.`)
     return { answer, lines: answer.fields.text.split("\n") }
   }
-  const isEntry = (line: string) => /^- `[^/`]+` \((plot|grid|graph|sequence)\)/.test(line)
   const map = await read("kit")
-  expect(map.lines.filter(isEntry)).toEqual([])
-  expect(sizeOf(map.answer)).toBeLessThanOrEqual(statedBytes.airdesign_read_skill * projectedShare)
   const pages = await Promise.all(Object.keys(plannedBlocks).map((need) => read(`kit/${need}`)))
-  const entries = pages.flatMap(({ lines }) => lines.filter(isEntry))
-  expect(entries).toHaveLength(blocks().length)
-  const longest = entries.reduce((most, line) => (Buffer.byteLength(line) > Buffer.byteLength(most) ? line : most))
-  const sizes = Object.entries(plannedBlocks).map(([need, planned], at) => {
-    const { answer, lines } = pages[at]!
-    const projected = [...lines.filter((line) => !isEntry(line)), ...Array<string>(withExtras(planned)).fill(longest)]
-    const size = sizeOf({ ...answer, fields: { ...answer.fields, text: projected.join("\n") } })
-    expect(size, need).toBeLessThanOrEqual(statedBytes.airdesign_read_skill * projectedShare)
-    return `${need} ${String(size)}`
-  })
-  console.log(
-    `kit map ${String(sizeOf(map.answer))} bytes; need pages with ${String(Buffer.byteLength(longest))}-byte entries: ${sizes.join(", ")}`,
-  )
-})
+  return { map, pages }
+}
 
 async function executeFieldBytes(): Promise<readonly number[]> {
   const sizes: number[] = []
@@ -109,8 +97,36 @@ async function executeFieldBytes(): Promise<readonly number[]> {
   return sizes
 }
 
-it("keeps the mean execute answer of the eval references 15% under its 340.82 bytes before answers were trimmed", async () => {
-  const sizes = await executeFieldBytes()
-  expect(sizes).toHaveLength(50)
-  expect(sizes.reduce((sum, size) => sum + size, 0) / sizes.length).toBeLessThanOrEqual(340.82 * 0.85)
+const [largest, kit, executeSizes] = await Promise.all([largestAnswers(), kitPages(), executeFieldBytes()])
+
+it("keeps the largest answer of each tool on the eval decks under its stated size", () => {
+  expect(JSON.stringify(encode(largest.skillIndex))).not.toContain("principles/")
+  for (const { name, ok } of largest.skillDetails) expect(ok, name).toBe(true)
+  expect(Object.keys(largest.largest).sort()).toEqual(Object.keys(statedBytes))
+  for (const [tool, stated] of Object.entries(statedBytes))
+    expect(largest.largest[tool], tool).toBeLessThanOrEqual(stated)
+})
+
+it("fits each need's planned blocks and a fifth more at the longest entry in 70% of a kit answer", () => {
+  const { map, pages } = kit
+  const entries = pages.flatMap(({ lines }) => lines.filter(isEntry))
+  expect(map.lines.filter(isEntry)).toEqual([])
+  expect(sizeOf(map.answer)).toBeLessThanOrEqual(statedBytes.airdesign_read_skill * projectedShare)
+  expect(entries).toHaveLength(blocks().length)
+  const longest = entries.reduce((most, line) => (Buffer.byteLength(line) > Buffer.byteLength(most) ? line : most))
+  const sizes = Object.entries(plannedBlocks).map(([need, planned], at) => {
+    const { answer, lines } = pages[at]!
+    const projected = [...lines.filter((line) => !isEntry(line)), ...Array<string>(withExtras(planned)).fill(longest)]
+    const size = sizeOf({ ...answer, fields: { ...answer.fields, text: projected.join("\n") } })
+    expect(size, need).toBeLessThanOrEqual(statedBytes.airdesign_read_skill * projectedShare)
+    return `${need} ${String(size)}`
+  })
+  console.log(
+    `kit map ${String(sizeOf(map.answer))} bytes; need pages with ${String(Buffer.byteLength(longest))}-byte entries: ${sizes.join(", ")}`,
+  )
+})
+
+it("keeps the mean execute answer of the eval references 15% under its 340.82 bytes before answers were trimmed", () => {
+  expect(executeSizes).toHaveLength(50)
+  expect(executeSizes.reduce((sum, size) => sum + size, 0) / executeSizes.length).toBeLessThanOrEqual(340.82 * 0.85)
 })
