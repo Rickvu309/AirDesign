@@ -262,3 +262,57 @@ describe("a block without a box", () => {
     })
   })
 })
+
+describe("two blocks without a box on one slide", () => {
+  const pairs = [
+    ["share-box", "issue-tree"],
+    ["contact", "picture-grid"],
+    ["driver-equation", "statement"],
+    ["how-it-works", "agenda"],
+    ["composition-bar", "list"],
+    ["process-flow", "recommendation"],
+    ["flowchart", "the-ask"],
+    ["stat-strip", "message-with-support"],
+    ["comparison", "timeline"],
+    ["milestones", "plan-table"],
+    ["customer-quote", "phases"],
+    ["two-by-two", "bar"],
+    ["cycle", "kpi"],
+  ] as const
+  const fits = { clear: true, problems: [] }
+  const tooTall = { refused: expect.stringMatching(/the free area holds \d+ px|this slide has \d+ by \d+ px/) }
+
+  for (const { name: format, size } of formats)
+    for (const { id: style } of styles)
+      it(`places the second below or beside the first as it is drawn, in ${style} / ${format}`, async () => {
+        const by = agent(size)
+        const created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)
+        expect(created.ok, JSON.stringify(created.fields)).toBe(true)
+        for (const [first, second] of pairs) {
+          const answer = await by.execute(
+            `
+            const slide = insert({ kind: "slide" })
+            const first = insert({ kind: "block", block: "${first}", parent: slide })
+            const second = insert({ kind: "block", block: "${second}", parent: slide })
+            const drawn = (target) => {
+              const { box, problems } = get({ target })
+              return { box, problems: problems ?? [] }
+            }
+            ;({ first: drawn(first), second: drawn(second), gap: variables({})["gap.group"] })
+          `,
+            created.fields.deck,
+          )
+          const placed = answer.ok
+            ? ((): object => {
+                const { first: one, second: two, gap } = answer.fields.result
+                const below = two.box.y >= one.box.y + one.box.h + gap
+                const beside = two.box.x >= one.box.x + one.box.w + gap
+                return { clear: below || beside, problems: ignoringEmptyPictures([...one.problems, ...two.problems]) }
+              })()
+            : { refused: answer.fields.note }
+          expect(placed, `${first} then ${second}`).toEqual(
+            "refused" in placed && format === "standard" ? tooTall : fits,
+          )
+        }
+      })
+})
