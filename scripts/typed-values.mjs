@@ -17,6 +17,7 @@ const guideFiles = (root) => [
 const hexColor = /^#[0-9a-f]{3,8}$/i
 const alias = /^\{([^{}]+)\}$/
 const arithmetic = new Set([0, 1, 2])
+const propertyModule = /\/(?:block-props|[\w-]+-property)\.js$/
 const digitCounts = new Set(["toFixed", "toPrecision"])
 const prosePixels = /(?<![\w.])(?:([xywh]):\s*(\d+)|(\d+) px|y (\d{3,4})|(\d+) apart|radius (\d+))\b/g
 
@@ -93,7 +94,7 @@ const nodesOf = (node, visit) => {
 function propertyArguments(program) {
   const constructors = new Set()
   nodesOf(program, (node) => {
-    if (node.type === "ImportDeclaration" && node.source.value.endsWith("/block-props.js"))
+    if (node.type === "ImportDeclaration" && propertyModule.test(node.source.value))
       for (const specifier of node.specifiers) constructors.add(specifier.local.name)
   })
   const spans = []

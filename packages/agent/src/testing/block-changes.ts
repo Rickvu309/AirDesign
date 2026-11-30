@@ -88,6 +88,18 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     order: "given",
     subtitle: "Operating cost against budget by line, FY26, $M",
   },
+  "target-against-actual": {
+    rows: [
+      ["Cardiology", 94, 92],
+      ["Orthopaedics", null, 92],
+      ["Dermatology", 97, 92],
+    ],
+    actual: "Q3 2026",
+    target: "Standard",
+    focus: "",
+    order: "given",
+    suffix: "%",
+  },
   statement: { kicker: "", statement: "Close the Leeds plant by June", support: "Saves $3.1M a year" },
   recommendation: {
     statement: "Close the Leeds plant by June 2027",

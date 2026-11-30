@@ -64,6 +64,7 @@ import { statStrip } from "./stat-strip.js"
 import { swot } from "./swot.js"
 import { table } from "./table.js"
 import { takeaways } from "./takeaways.js"
+import { targetAgainstActual } from "./target-against-actual.js"
 import { textColumns } from "./text-columns.js"
 import { theAsk } from "./the-ask.js"
 import { themes } from "./themes.js"
@@ -143,6 +144,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   swot,
   table,
   takeaways,
+  "target-against-actual": targetAgainstActual,
   "text-columns": textColumns,
   "the-ask": theAsk,
   themes,
