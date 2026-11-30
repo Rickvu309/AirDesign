@@ -1,0 +1,216 @@
+import { BlockPropertyError, blockRules, type Stage, stages } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import type { Kit } from "../parts/definition.js"
+import { defineBlock } from "./definition.js"
+
+const rules = blockRules({ fewest: 3, most: 6, neck: 0.4, names: 1, funnel: 2, notes: 1.5, words: 1 })
+
+const forms = ["beside", "compact"] as const
+type Form = (typeof forms)[number]
+const columns = { beside: { names: 0, lanes: 1, drops: 2 }, compact: { names: 1, lanes: 0, drops: 1 } } as const
+
+const none = { t: 0, r: 0, b: 0, l: 0 } as const
+const grouped = new Intl.NumberFormat("en-US")
+const notMeasured = "n/a"
+
+const refuse = (note: string): never => {
+  throw new BlockPropertyError("stages", `funnel: ${note}`)
+}
+
+function checked(given: readonly Stage[]): readonly Stage[] {
+  if (given.length < rules.fewest)
+    refuse(
+      `give at least ${String(rules.fewest)} stages; ${String(given.length)} is one comparison, so show the two values side by side or use a waterfall`,
+    )
+  if (given.length > rules.most)
+    refuse(
+      `keep ${String(rules.fewest)} to ${String(rules.most)} stages; group neighbouring stages under one name or move the rest to a table beside the funnel`,
+    )
+  const named = given.map(({ name }) => name)
+  const twice = named.find((name, at) => named.indexOf(name) !== at)
+  if (twice !== undefined) refuse(`two stages are named "${twice}"; give each stage its own name`)
+  given.forEach(({ name, count }, at) => {
+    const before = given[at - 1]?.count
+    if (typeof count === "number" && typeof before === "number" && count > before)
+      refuse(
+        `"${name}" holds more than the stage before it; a funnel only narrows, so show a rise with a column chart or a waterfall`,
+      )
+  })
+  return given
+}
+
+function lane(kit: Kit, at: number, count: number, words: string, form: Form): LayoutFrame {
+  const step = (1 - rules.neck) / (count - 1)
+  const top = 1 - at * step
+  const neck = at === count - 1
+  const bottom = neck ? top : top - step
+  const outside = (1 - top) / 2
+  const slant = (top - bottom) / 2
+  const tracks = [outside, slant, bottom, slant, outside]
+  const kept = tracks.flatMap((share, track) => (share > 0 ? [{ share, track }] : []))
+  const column = (track: number) => kept.findIndex((each) => each.track === track)
+  const first = kept.find(({ track }) => track > 0 && track < tracks.length - 1)!.track
+  const last = kept.findLast(({ track }) => track > 0 && track < tracks.length - 1)!.track
+  return {
+    type: "frame",
+    name: `Lane ${String(at + 1)}`,
+    props: {
+      sizing: { w: "fill", h: "fill" },
+      cell: { row: at, col: columns[form].lanes },
+      layout: {
+        mode: "grid",
+        columns: kept.map(({ share }) => ({ fr: share })),
+        rows: [{ fr: 1 }],
+        gap: 0,
+        padding: { t: 0, r: "{gap.group}", b: 0, l: "{gap.group}" },
+      },
+    },
+    children: [
+      kit.part(
+        "tier",
+        { name: `Tier ${String(at + 1)}`, taper: slant / top },
+        { cell: { row: 0, col: column(first), colSpan: column(last) - column(first) + 1 } },
+      ),
+      ...(words === ""
+        ? []
+        : [
+            {
+              type: "frame",
+              name: `Count ${String(at + 1)}`,
+              props: {
+                sizing: { w: "fill", h: "fill" },
+                cell: { row: 0, col: column(2) },
+                layout: { mode: "column", gap: 0, padding: none, align: "center-center" },
+              },
+              children: [
+                kit.part("value-label", {
+                  name: `Value ${String(at + 1)}`,
+                  text: words,
+                  on: "accent",
+                  size: "large",
+                  emphasis: "emphasised",
+                  side: "inside",
+                }),
+              ],
+            } satisfies LayoutFrame,
+          ]),
+    ],
+  }
+}
+
+function drop(kit: Kit, given: readonly Stage[], at: number, form: Form): readonly Child[] {
+  const { count, reason = "" } = given[at]!
+  const before = given[at - 1]?.count
+  const lost = typeof count === "number" && typeof before === "number" ? before - count : 0
+  const said = [
+    ...(lost > 0
+      ? [
+          kit.part("delta", {
+            name: `Lost ${String(at + 1)}`,
+            value: grouped.format(lost),
+            direction: "down",
+            better: "up",
+            mark: "sign",
+            emphasis: "muted",
+          }),
+        ]
+      : []),
+    ...(reason.trim() === "" ? [] : [kit.part("caption", { name: `Reason ${String(at + 1)}`, text: reason })]),
+  ]
+  if (said.length === 0) return []
+  return [
+    {
+      type: "frame",
+      name: `Drop ${String(at + 1)}`,
+      props: {
+        sizing: { w: "fill", h: form === "beside" ? "fill" : "hug" },
+        ...(form === "beside" ? { cell: { row: at, col: columns[form].drops } } : {}),
+        layout:
+          form === "beside"
+            ? { mode: "column", gap: "{space.050}", padding: none, align: "center-left" }
+            : { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
+      },
+      children: said,
+    },
+  ]
+}
+
+export const funnel = defineBlock({
+  name: "funnel",
+  need: "explain",
+  purpose: "Show drop-off through stages.",
+  guidance:
+    "Each stage holds what is left after the stage before it, widest first. Give every stage its count, or none of them for a screen by criteria, and say at each stage why it lost what it lost. The tiers narrow at a steady rate; the counts, not the widths, carry the size.",
+  layout: "sequence",
+  minimum: { beside: blockRules({ w: 960 }), compact: blockRules({ w: 624 }) },
+  props: {
+    stages: stages(
+      [
+        { name: "Leads", count: 12400, reason: "" },
+        { name: "Qualified", count: 3720, reason: "Outside the target segment" },
+        { name: "Proposal sent", count: 890, reason: "No budget this year" },
+        { name: "Won", count: 214, reason: "Lost on price or timing" },
+      ],
+      { min: rules.fewest, max: rules.most },
+    ),
+  },
+  variants: [],
+  forms,
+  build: ({ stages: raw }, kit, form) => {
+    const given = checked(raw)
+    const counted = given.some(({ count }) => typeof count === "number")
+    return {
+      type: "frame",
+      name: "Funnel",
+      props: {
+        box: {
+          x: 0,
+          y: 0,
+          w: "{layout.region.body.w}",
+          h: "{layout.region.body.h}",
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "fixed" },
+        layout: {
+          mode: "grid",
+          columns:
+            form === "beside"
+              ? [{ fr: rules.names }, { fr: rules.funnel }, { fr: rules.notes }]
+              : [{ fr: rules.words }, { fr: rules.words }],
+          rows: given.map(() => ({ fr: 1 })),
+          gap: "{space.100}",
+          padding: none,
+        },
+      },
+      children: given.flatMap(({ name, count }, at) => {
+        const dropped = drop(kit, given, at, form)
+        const stage: LayoutFrame = {
+          type: "frame",
+          name: `Stage ${String(at + 1)}`,
+          props: {
+            sizing: { w: "fill", h: "fill" },
+            cell: { row: at, col: columns[form].names },
+            layout: {
+              mode: "column",
+              gap: "{space.050}",
+              padding: none,
+              align: form === "beside" ? "center-right" : "center-left",
+            },
+          },
+          children: [
+            kit.part("label", {
+              name: `Name ${String(at + 1)}`,
+              text: name,
+              align: form === "beside" ? "right" : "left",
+            }),
+            ...(form === "compact" ? dropped : []),
+          ],
+        }
+        const words = !counted ? "" : typeof count === "number" ? grouped.format(count) : notMeasured
+        return [stage, lane(kit, at, given.length, words, form), ...(form === "beside" ? dropped : [])]
+      }),
+    }
+  },
+})

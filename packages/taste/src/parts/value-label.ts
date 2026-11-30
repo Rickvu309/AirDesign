@@ -7,13 +7,24 @@ export const valueLabel = definePart({
   name: "value-label",
   group: "text",
   tier: "simple",
-  props: { name: text("Value"), text: text(""), emphasis, side: side("right"), on: choice(["page", "accent"], "page") },
+  props: {
+    name: text("Value"),
+    text: text(""),
+    emphasis,
+    side: side("right"),
+    on: choice(["page", "accent"], "page"),
+    size: choice(["regular", "large"], "regular"),
+  },
   variants: emphases,
-  settings: { style: "caption", gap: "{part.value-label.gap}", onAccent: { var: "background" } },
-  build: ({ name, text, emphasis, side, on }, { style, gap, onAccent }) =>
+  settings: {
+    styles: { regular: "caption", large: "body" },
+    gap: "{part.value-label.gap}",
+    onAccent: { var: "background" },
+  },
+  build: ({ name, text, emphasis, side, on, size }, { styles, gap, onAccent }) =>
     textBeside(
       { name, text, emphasis: emphasis === "muted" ? "muted" : "default" },
-      { style, bold: emphasis === "emphasised", ...(on === "accent" ? { color: onAccent } : {}) },
+      { style: styles[size], bold: emphasis === "emphasised", ...(on === "accent" ? { color: onAccent } : {}) },
       { ...beside(side, gap), hug: true },
     ),
 })

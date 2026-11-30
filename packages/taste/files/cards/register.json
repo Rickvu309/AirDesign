@@ -2499,6 +2499,20 @@
     "read": "summary"
   },
   {
+    "id": "REF-MCK-LEBANON-2018",
+    "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
+    "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-ISM-SPOR-B-2024",
+    "title": "Boston Consulting Group for the Danish Ministry of the Interior and Health, Budgetanalyse af ISM: afrapportering om drift (Spor B), 2024",
+    "url": "https://ism.dk/Media/638694109870493245/ISM-Budgetanalyse-Spor-B-afrapportering.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
     "id": "BPMN-FULL",
     "title": "OMG BPMN 2.0.2 specification PDF (clauses read in full for the flowchart card)",
     "url": "https://www.omg.org/spec/BPMN/2.0.2/PDF",
