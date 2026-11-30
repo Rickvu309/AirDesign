@@ -26,6 +26,19 @@ function namedApart(doom: Doom, node: Node): boolean {
   return !names.has(undefined) && names.size === children.length && children.every((each) => namedApart(doom, each))
 }
 
+function namedOnce(doom: Doom, root: Node): ReadonlyMap<string, Node> {
+  const seen = new Map<string, Node | null>()
+  const walk = (node: Node): void => {
+    for (const child of childrenOf(doom, node.id)) {
+      const name = nameOf(child)
+      if (name !== undefined) seen.set(name, seen.has(name) ? null : child)
+      walk(child)
+    }
+  }
+  walk(root)
+  return new Map([...seen].flatMap(([name, node]) => (node === null ? [] : [[name, node] as const])))
+}
+
 function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
   const grown = grownPiece(draft, piece, field)
   const root = childrenOf(grown.doom, grown.slides[0]!)[0]!
@@ -73,22 +86,27 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   const next = treeOf(draft, intent.next, "next")
   if (propOf(next.root, "origin") === undefined) stop("shape", undefined, "next", "form", { code: "block-root" })
   const pairs: Pair[] = []
-  const dropped: Node[] = []
   const ids = new Map<NodeId, NodeId>()
+  const kept = new Set<NodeId>()
+  const onceNow = namedOnce(draft.doom, target)
+  const onceBase = namedOnce(base.doom, base.root)
+  const onceNext = namedOnce(next.doom, next.root)
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
     pairs.push({ current, base: was, next: wanted })
     ids.set(wanted.id, current?.id ?? draft.mint())
+    if (current !== undefined) kept.add(current.id)
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)
     const bases = was === undefined ? [] : childrenOf(base.doom, was.id)
-    const kept = new Set<NodeId>()
     for (const child of childrenOf(next.doom, wanted.id)) {
-      const now = nows.find((each) => nameOf(each) === nameOf(child) && each.type === child.type)
-      if (now !== undefined) kept.add(now.id)
-      pair(now, now === undefined ? undefined : bases.find((each) => nameOf(each) === nameOf(child)), child)
+      const name = nameOf(child)
+      const once = name !== undefined && onceNext.has(name) && onceNow.has(name) && onceBase.has(name)
+      const now = (once ? [onceNow.get(name)!] : nows).find((each) => nameOf(each) === name && each.type === child.type)
+      const before = once ? onceBase.get(name) : bases.find((each) => nameOf(each) === name)
+      pair(now, now === undefined ? undefined : before, child)
     }
-    dropped.push(...nows.filter((each) => !kept.has(each.id)))
   }
   pair(target, base.root, next.root)
+  const dropped = [...kept].flatMap((id) => childrenOf(draft.doom, id).filter((child) => !kept.has(child.id)))
   const writes = draft.writes
   const seen = draft.reading.read ?? draft.doom
   for (const each of pairs) {
