@@ -247,6 +247,7 @@ export function items<const F extends string, const O extends string = never>(
   fallback: readonly Item<F, O>[],
   count: Count,
   optional: readonly O[] = [],
+  advice = "",
 ): Property<readonly Item<F, O>[]> {
   const words = text("")
   const allowed: ReadonlySet<string> = new Set([...fields, ...optional])
@@ -259,7 +260,7 @@ export function items<const F extends string, const O extends string = never>(
     optional.every((key) => !Object.hasOwn(item, key) || words.accepts((item as Record<string, unknown>)[key]))
   const named = [...fields, ...optional.map((key) => `${key}?`)]
   return {
-    type: `a list of ${counted(count)} items, each { ${named.join(", ")} } in text`,
+    type: `a list of ${counted(count)} items, each { ${named.join(", ")} } in text${advice}`,
     default: fallback,
     accepts: (value): value is readonly Item<F, O>[] =>
       Array.isArray(value) && value.length >= count.min && value.length <= count.max && value.every(isItem),

@@ -112,6 +112,7 @@
   "chart.columnMax": 120,
   "chart.stackShare": 0.65,
   "chart.stackMax": 200,
+  "part.agenda-item.gap": "{gap.group}",
   "part.area.shade.darkest": "{opacity.400}",
   "part.area.shade.dark": "{opacity.300}",
   "part.area.shade.light": "{opacity.200}",

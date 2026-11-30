@@ -1,0 +1,158 @@
+{
+  "name": "agenda",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Say what a meeting or deck will cover, in order. Each item is a topic with its number, and for a meeting its time and who leads it. Repeated before each section, it shows where the audience is.",
+  "references": [
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: council deck, agenda",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 3,
+      "what was measured": "Fitted proportionally to 1920 × 1080. Council deck slide 1: four section names stacked at the left under the heading \"Agenda\". Source page [780.1, 540.0] pt at 2 px/pt. Item text 40.4 px; baselines y=423.2, 511.2, 599.3, 687.4 px, pitch 88.1 px. The current item is green and the other three grey; the same agenda returns on PDF p. 32 with \"Next steps\" marked. Measured item-count=4, item-size=40.4 px, item-pitch=2.18 em."
+    },
+    {
+      "title": "Bain, Syracuse University Diagnostic Report, agenda",
+      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "page": 2,
+      "what was measured": "Fitted proportionally to 1920 × 1080. Printed slide 2: four bulleted items under \"Agenda\", the current one boxed in red. Source page [720.0, 540.0] pt at 2 px/pt. Item text 48.0 px; baselines y=359.8, 531.5, 703.1, 874.7 px, pitch 171.6 px. Repeated on pp. 9, 17 and 36 with the box on the section that follows. Measured item-count=4, item-size=48.0 px, item-pitch=3.58 em."
+    },
+    {
+      "title": "Deloitte, Town of Tillsonburg IT Strategic Review: Council Update, table of contents",
+      "url": "https://www.tillsonburg.ca/media/v3gnjreo/h21cb3ub_deloitte-it-strategic-review-2014.pdf",
+      "page": 2,
+      "what was measured": "Fitted proportionally to 1920 × 1080. Printed slide 1: three bulleted section names under \"Table of contents\". Source page [792.0, 612.0] pt at 1.765 px/pt (fitted to height). Item text 31.6 px; baselines y=273.2, 322.7, 372.9 px, pitch 49.8 px. Measured item-count=3, item-size=31.6 px, item-pitch=1.57 em."
+    },
+    {
+      "title": "BCG for WMATA, Bus Transformation Project update to the Board, overview",
+      "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-bus-transformation-project-update.pdf",
+      "page": 12,
+      "what was measured": "Deck slide 1 (\"Page 43 of 120\"): five numbered sections under \"Overview\". The slide is placed rotated on a letter page, so only ratios were measured, not sizes. Item text 34.9 units, item pitch 83.9 units. Measured item-count=5, item-pitch=2.40 em."
+    },
+    {
+      "title": "McKinsey, COVID-19: Briefing materials (March 2020), contents",
+      "url": "https://confimprese.it/wp-content/uploads/2020/04/Mckinsey-Covid-19.pdf.pdf.pdf",
+      "page": 13,
+      "what was measured": "Fitted proportionally to 1920 × 1080. Section divider p. 13: the five-part contents set as five numbered columns (01 to 05), the current part (02) white on navy with a blue rule and the others grey. First shown on p. 4 and repeated on pp. 20, 24 and 47. Source page [960.0, 540.0] pt at 2 px/pt. Item text 46.1–48.0 px, numbers 108 px. Horizontal form, so no vertical pitch. Measured item-count=5, item-size=48.0 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "agenda-deck-order",
+      "rule": "Are the items in the order the meeting or the deck takes them, with each name matching the section or discussion it introduces?",
+      "source": {
+        "id": "REF-BCG-DALLAS",
+        "section": "Council deck slide 1 and its repeat on PDF p. 32: items follow the deck sections in order. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "agenda-item-count",
+      "rule": "Does the agenda hold 2 to 7 items, with any sub-topics left to the section that covers them?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: lists of two to seven items (list length per block, D11)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "agenda-topic-names",
+      "rule": "Is each item a short topic name on one or two lines, with no sentences and no sub-bullets?",
+      "source": {
+        "id": "REF-BAIN-SYRACUSE-UNIVERSITY-DIAGNOSTIC-REPORT",
+        "section": "Printed slide 2, four one-line topic names. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "agenda-current-marked",
+      "rule": "When the agenda is repeated before each section, is the current item marked and the others muted, with every item kept in place?",
+      "source": {
+        "id": "REF-MCK-COVID-BRIEFING-2020",
+        "section": "Pp. 13, 20, 24, 47: current part highlighted, the rest grey. Observed in the 3 references that repeat the agenda (BCG Dallas, Bain Syracuse, McKinsey)."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "agenda-meeting-fields",
+      "rule": "For a meeting agenda, does each item also carry its time and who leads it, and say what the item is for, such as a decision or information?",
+      "source": {
+        "id": "MITHR-AGENDA",
+        "section": "Parts of an Agenda: Item, Desired Outcome, Time, Who"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "agenda-not-a-summary",
+      "rule": "Does the block list topics only, leaving findings and messages to the slides that follow?",
+      "source": {
+        "id": "REF-DELOITTE-TILLSONBURG",
+        "section": "Printed slide 1, section names only. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 624 px, half the 4:3 body like the other list blocks; five items at the smallest measured size and pitch need about 250 px of height. Below the minimum, refuse and name it. For a strip across the top of a slide, use the section tracker part instead."
+    },
+    {
+      "case": "Two items",
+      "expected": "Keep the agenda, with the same type size and pitch. A deck of two sections may not need an agenda at all."
+    },
+    {
+      "case": "Eight or more items",
+      "expected": "Group the items into three to five sections and show the sub-topics on each section divider. Refuse more than seven items and say to group them."
+    },
+    {
+      "case": "A long topic name",
+      "expected": "Wrap to a second line inside the item and keep the pitch between items. Shorten to the section title the deck uses rather than shrinking the type."
+    },
+    {
+      "case": "A meeting agenda with a missing time or lead",
+      "expected": "Keep the slot and print \"To be confirmed\"; never leave it blank or drop the column for one item."
+    },
+    {
+      "case": "Repeated as a section divider",
+      "expected": "Draw the same items in the same places on every repeat and change only which item is marked."
+    }
+  ],
+  "measures": [
+    {
+      "id": "agenda-item-count",
+      "what": "Number of agenda items",
+      "how": "Count the agenda item parts in the block.",
+      "min": 3,
+      "max": 5,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed min–max in 5 references (4, 4, 3, 5, 5)."
+    },
+    {
+      "id": "agenda-item-size",
+      "what": "Type size of the item names",
+      "how": "Read the font size of the item name text, in px on a 1920 × 1080 slide.",
+      "min": 31.6,
+      "max": 48.0,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed in 4 references whose page scale is known (31.6, 40.4, 46.1–48.0, 48.0); the rotated WMATA page is left out."
+    },
+    {
+      "id": "agenda-item-pitch",
+      "what": "Distance between items in a vertical agenda, in units of the item type size",
+      "how": "Take the distance between the baselines of neighbouring item names. Divide by the item font size. Use the median across the block.",
+      "min": 1.57,
+      "max": 3.58,
+      "unit": "em",
+      "basis": "Measured, no published source. Observed in the 4 vertical references (1.57, 2.18, 2.40, 3.58); the horizontal McKinsey form has no vertical pitch."
+    },
+    {
+      "id": "agenda-detail-offset",
+      "what": "Distance from an item's topic name to its own time, lead and purpose line, in units of the item type size",
+      "how": "Take the distance from the top of each item name to the top of that item's detail line. Divide by the item font size.",
+      "min": 1.0,
+      "max": 1.5,
+      "unit": "em",
+      "basis": "Measured, no published source. None of the five references carries a time, lead or purpose beside the topic, so there is no observed distance to copy: all five print section names alone with the rest of the slide empty, and MITHR-AGENDA names the parts (Item, Desired Outcome, Time, Who) without geometry. The bound comes from this card's own agenda-item-pitch instead: the detail must sit nearer its own name than the next name does, so the maximum stays under the smallest pitch observed in the references, 1.57 em."
+    }
+  ]
+}
