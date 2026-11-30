@@ -1,0 +1,63 @@
+import { emphasis, emphases, filled, fraction, text } from "../block-props.js"
+import { definePart } from "./definition.js"
+
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const unit = { kind: "linear", min: 0, max: 1 } as const
+const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
+const middle = 1 / 2
+
+export const callout = definePart({
+  name: "callout",
+  group: "annotation",
+  tier: "compound",
+  props: { name: text("Callout"), text: filled("Paints at once"), x: fraction(middle), y: fraction(middle), emphasis },
+  variants: emphases,
+  settings: { reach: "{part.callout.reach}" },
+  build: ({ name, text: words, x, y, emphasis }, { reach }, kit) => {
+    const rightward = x <= middle
+    const up = 1 - y
+    const band = Math.min(y, up)
+    return {
+      type: "frame",
+      name,
+      props: { sizing: { w: "fill", h: "fill" }, layout: { mode: "plot", x: unit, y: unit, padding: flat } },
+      children: [
+        {
+          type: "frame",
+          name: `${name} spot`,
+          props: { box: point, sizing: { w: "fixed", h: "fixed" }, plot: { x, y: up } },
+          children: [],
+        },
+        {
+          type: "frame",
+          name: `${name} room`,
+          props: {
+            plot: { x: rightward ? [x, 1] : [0, x], y: [up - band, up + band] },
+            layout: {
+              mode: "row",
+              gap: 0,
+              padding: rightward ? { ...flat, l: reach } : { ...flat, r: reach },
+              align: rightward ? "center-left" : "center-right",
+            },
+          },
+          children: [
+            kit.part("tag", {
+              name: `${name} tag`,
+              text: words,
+              emphasis: emphasis === "muted" ? "default" : "emphasised",
+            }),
+          ],
+        },
+        kit.part("leader-line", {
+          name: `${name} leader`,
+          from: `${name} spot`,
+          to: `${name} tag`,
+          fromSite: "c",
+          toSite: rightward ? "l" : "r",
+          start: "dot",
+          emphasis: emphasis === "muted" ? "default" : "emphasised",
+        }),
+      ],
+    }
+  },
+})

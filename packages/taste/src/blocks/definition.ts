@@ -13,7 +13,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly purpose: string
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"
-  readonly minimum: Minimum | Readonly<Record<F, Minimum>>
+  readonly minimum: Minimum | Readonly<Record<F, Minimum>> | ((props: Values<S>) => Minimum)
   readonly props: S
   readonly variants: readonly string[]
   readonly forms?: readonly [F, ...F[]]
@@ -21,10 +21,13 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly fit?: (tree: TreeNode, theme: Theme, variables: Variables, room: Room) => void
 }) {
   const forms: readonly string[] = definition.forms ?? ["default"]
-  const minimumOf = (form: string): Minimum => {
+  const minimumFor = (form: string, props: Values<S>): Minimum => {
     const { minimum } = definition
+    if (typeof minimum === "function") return minimum(props)
     return "w" in minimum ? minimum : (minimum as Readonly<Record<string, Minimum>>)[form]!
   }
+  const defaults = readProps(definition.name, definition.props, {})
+  const minimumOf = (form: string): Minimum => minimumFor(form, defaults)
   return {
     ...definition,
     forms,
@@ -38,7 +41,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       const { props: placed = {} } = drawn
       const { sizing } = placed
       if (typeof sizing !== "object") throw new Error(`${definition.name}: a block's root sets its sizing`)
-      const { w, h } = minimumOf(form)
+      const { w, h } = minimumFor(form, props)
       const least = { minW: w, ...(h === undefined ? {} : { minH: h }) }
       const frame: TemplateNode = { ...drawn, props: { ...placed, sizing: { ...sizing, ...least } } }
       return { frame, props }

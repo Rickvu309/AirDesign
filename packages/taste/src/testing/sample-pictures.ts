@@ -8,6 +8,7 @@ export const samplePictures = {
   "straddle-carrier.jpg": "7da7d1396058eac27d7dcddb9b2bcd4a9226d954f929089c0f0f6db72af5a634",
   "reach-stacker.jpg": "7cd4bf196b207c00ab71d22f5861a658deba27c4466f6324f16480e101bcd93a",
   "yard-tractor.jpg": "c2f3695f7aa09d0cb7bbd1c91ef916857ac24008b9c6cd52fddd6c61b05911ba",
+  "airdesign-agent-at-work.png": "fbb3f7dac98046b63836894c90ff223ec2945616ce01823f56e203e7851586cc",
 } as const
 
 const files: ReadonlyMap<string, string> = new Map(Object.entries(samplePictures).map(([file, asset]) => [asset, file]))

@@ -3,6 +3,11 @@ import { samplePictures } from "./sample-pictures.js"
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   "number-with-picture": { picture: samplePictures["straddle-carrier.jpg"] },
   "picture-with-caption": { picture: samplePictures["rotterdam-ship-at-night.jpg"] },
+  screenshot: {
+    picture: samplePictures["airdesign-agent-at-work.png"],
+    callouts: [{ text: "Agent's slide named", x: 0.511, y: 0.065 }],
+    caption: "While you review slide 2, the editor shows that an agent is changing slide 3.",
+  },
 }
 
 export const sampleOf = (block: string): Readonly<Record<string, unknown>> => samples[block] ?? {}

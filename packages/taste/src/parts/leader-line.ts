@@ -8,21 +8,32 @@ export const leaderLine = definePart({
   name: "leader-line",
   group: "connector",
   tier: "simple",
-  props: { name: text("Leader"), from: text(""), to: text(""), fromSite: sites, toSite: sites, emphasis },
+  props: {
+    name: text("Leader"),
+    from: text(""),
+    to: text(""),
+    fromSite: sites,
+    toSite: sites,
+    start: choice(["none", "dot"], "none"),
+    emphasis,
+  },
   variants: emphases,
-  settings: { weight: "{part.leader-line.weight}", color: "text2" },
-  build: ({ name, from, to, fromSite, toSite }, { weight, color }) => ({
+  settings: {
+    weight: "{part.leader-line.weight}",
+    colors: { default: "text2", emphasised: "accent1", muted: "text2" },
+  },
+  build: ({ name, from, to, fromSite, toSite, start, emphasis }, { weight, colors }) => ({
     type: "shape",
     name,
     props: {
-      strokes: [{ kind: "solid", color: { var: color } }],
+      strokes: [{ kind: "solid", color: { var: colors[emphasis] } }],
       stroke: { weight, align: "center", dash: "solid" },
       geometry: {
         kind: "line",
         start: { node: layerNamed(from), site: fromSite },
         end: { node: layerNamed(to), site: toSite },
         route: "straight",
-        arrows: ["none", "none"],
+        arrows: [start === "dot" ? "circle" : "none", "none"],
       },
     },
   }),

@@ -39,6 +39,7 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["part.rating.ink", "color.surface.default", 3],
   ["part.rating.ink", "color.surface.raised", 3],
   ["part.titled-box.outline", "color.surface.default", 1.2],
+  ["part.device-frame.outline", "color.surface.default", 1.2],
   ["part.delta.good", "color.surface.default", 4.5],
   ["part.delta.good", "color.surface.raised", 4.5],
   ["part.delta.bad", "color.surface.default", 4.5],

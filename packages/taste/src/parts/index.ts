@@ -11,11 +11,13 @@ import { bracket } from "./bracket.js"
 import { branch } from "./branch.js"
 import { caption } from "./caption.js"
 import { card } from "./card.js"
+import { callout } from "./callout.js"
 import { cell } from "./cell.js"
 import { chevron } from "./chevron.js"
 import { cycleArc } from "./cycle-arc.js"
 import type { Group, Kit } from "./definition.js"
 import { delta } from "./delta.js"
+import { deviceFrame } from "./device-frame.js"
 import { gridline } from "./gridline.js"
 import { header } from "./header.js"
 import { headerRow } from "./header-row.js"
@@ -78,12 +80,14 @@ export const parts: readonly Part[] = [
   boundary,
   bracket,
   branch,
+  callout,
   caption,
   card,
   cell,
   chevron,
   cycleArc,
   delta,
+  deviceFrame,
   gridline,
   header,
   headerRow,

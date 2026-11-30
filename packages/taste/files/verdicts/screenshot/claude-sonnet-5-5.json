@@ -1,0 +1,192 @@
+{
+  "block": "screenshot",
+  "definition": "sha256:9d5e92a358631e59d92cb98c5f106340c4e8ddd7a7e176e95f683905de65a317",
+  "checklist": "sha256:85a7e8a2f2d0b162bb920303272823624a52a4df75f0e9dfc378b1195964320b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "Only the editor's status strip and the open slide are shown, with no browser chrome, toolbar or filmstrip."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "'2' and 'Planning agent is editing slide 3' are set large, about caption size, and read easily."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption below says the editor shows an agent changing slide 3 while you review slide 2."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "No person's name or data appears, only 'Planning agent' and sample-looking freight revenue by country."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The screen is a flat upright rectangle with a faint edge, with no tilt, 3D or device frame."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One callout, 'Agent's slide named', on a solid dark blue rectangle with a leader line to the status text."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, so there is no mix of devices, systems or scales."
+      }
+    },
+    "consulting": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The crop holds the status line and slide canvas only, not a whole editor window shrunk down."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The status line 'Planning agent is editing slide 3' and the slide number '2' are clearly readable at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "A caption under the screen explains that an agent is changing slide 3 during review of slide 2."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The screen shows an agent name and country revenue figures, with nothing tied to a real person."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "Edges are horizontal and vertical, with no perspective or device mockup."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "A single three-word callout sits on a solid bright blue rectangle."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "A single editor screen appears, so one look and one scale apply."
+      }
+    },
+    "editorial": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The view is limited to the top status strip and the slide being reviewed, without surrounding window panels."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The grey status text the caption relies on is large and legible on the off-white editor ground."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption beneath states what the editor is showing about slides 2 and 3."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "No faces, emails or personal names are visible; the editor actor is 'Planning agent'."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The screenshot is straight on in a thin rectangular border, with no tilt or device."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One callout, 'Agent's slide named', on a solid rust rectangle."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Just one screen is present."
+      }
+    },
+    "midnight": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The light panel shows just the status line and slide, cut from the editor instead of the full window."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "'Planning agent is editing slide 3' reads clearly in large grey type on the light panel."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The light grey caption on the navy ground describes the agent editing slide 3."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "Content is an agent label and a market revenue chart, with no real person's details."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "A flat rounded panel facing the viewer, with no 3D rendering or device outline."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One short callout on a solid light blue pill with dark text."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "There is only one screen on the slide."
+      }
+    },
+    "neutral": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The image is cut to the status strip and slide canvas, with no app chrome around them."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The slide number and agent status line are large enough to read at a glance."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption says the editor shows an agent changing slide 3 while slide 2 is under review."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "Nothing personal is shown, only a generic agent name and chart values."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The panel with soft rounded corners is flat and unrotated."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "A single 'Agent's slide named' label on a solid blue rounded shape."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "One screen only, so style and scale cannot differ."
+      }
+    },
+    "technical": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "Only the editor's status row and current slide are framed, not the whole window."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "'Planning agent is editing slide 3' and '2' are plainly readable at this enlarged size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The slate caption under the screen says what the editor is showing."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "No individual is identified; the screen has an agent label and country totals."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The screen is shown square to the viewer with no device or perspective effect."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One callout of three words on a solid navy-blue box with a leader line."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "A single screenshot is shown."
+      }
+    }
+  }
+}

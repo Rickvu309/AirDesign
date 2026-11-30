@@ -255,6 +255,23 @@ export function areaPoints(): Property<readonly (AreaPoint | null)[]> {
   }
 }
 
+export type Spot = { readonly text: string; readonly x: number; readonly y: number }
+
+export function spots(fallback: readonly Spot[], most: number, beyond: string): Property<readonly Spot[]> {
+  const words = filled("")
+  const share = fraction(0)
+  const isSpot = (value: unknown): value is Spot => {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return false
+    const { text: said, x, y, ...rest } = value as Record<string, unknown>
+    return Object.keys(rest).length === 0 && words.accepts(said) && share.accepts(x) && share.accepts(y)
+  }
+  return {
+    type: `a list of up to ${String(most)} { text, x, y }, text a few words on one line, x and y from 0 to 1 across and down to the spot it names; ${beyond}`,
+    default: fallback,
+    accepts: (value): value is readonly Spot[] => Array.isArray(value) && value.length <= most && value.every(isSpot),
+  }
+}
+
 export const emphases = ["default", "emphasised", "muted"] as const
 export type Emphasis = (typeof emphases)[number]
 export const emphasis = choice(emphases, "default")
