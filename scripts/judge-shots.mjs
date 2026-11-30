@@ -19,9 +19,7 @@ export default async function drive(kit) {
   const { connectOutsideAgent } = await import(`${repo}/.agents/skills/verify-airdesign/journeys/aira-panel.mjs`)
   const doom = await packageBuild(repo, "@airdesign/doom")
   mkdirSync(out, { recursive: true })
-  const fitter = await page.context().newPage()
-  await fitter.setViewportSize(slideSize)
-  await page.setViewportSize({ width: 2400, height: 1500 })
+  await page.setViewportSize({ width: 2600, height: 1500 })
   for (const style of styles) {
     const { cookie } = await signIn(`judge-${style}@example.com`)
     const call = await connectOutsideAgent(kit, cookie, "Claude Code")
@@ -38,18 +36,23 @@ export default async function drive(kit) {
     const order = doom.slidesOf(doom.readFold(opened.json.fold)).map((slide) => slide.id)
     await page.goto(`/s/${deck}`)
     await page.locator(`[data-editor-ready="${deck}"]`).waitFor({ timeout: 60_000 })
+    const canvas = page.locator("[data-canvas-stage]")
+    const paint = canvas.locator("[data-slide-box] [data-slide-paint]")
     const thumbs = page.locator("[data-slide-thumb]")
     await expect(thumbs).toHaveCount(order.length, { timeout: 60_000 })
     for (const { slide, image } of slides) {
       await thumbs.nth(order.indexOf(slide)).click()
+      await canvas.focus()
+      await page.keyboard.press("Shift+Digit0")
       await page.mouse.move(5, 5)
       await expect(page.locator("[data-fonts-pending], [data-font-pending]")).toHaveCount(0, { timeout: 30_000 })
-      const shot = await page.locator("[data-slide-box]").first().screenshot()
-      await fitter.setContent(
-        `<body style="margin:0;overflow:hidden"><img style="display:block;width:${slideSize.width}px;height:${slideSize.height}px" src="data:image/png;base64,${shot.toString("base64")}"></body>`,
-      )
-      await fitter.evaluate(() => document.images[0].decode())
-      writeFileSync(path.join(out, image), await fitter.screenshot({ scale: "css" }))
+      await expect(paint).toHaveCSS("width", `${slideSize.width}px`)
+      const box = await paint.boundingBox()
+      expect(
+        box && [box.x % 1, box.y % 1, box.width, box.height],
+        `${image}: slide paint must align to whole CSS pixels at its native size`,
+      ).toEqual([0, 0, slideSize.width, slideSize.height])
+      writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
     }
     note(`${style}: deck ${deck}, ${String(slides.length)} blocks`)
   }
