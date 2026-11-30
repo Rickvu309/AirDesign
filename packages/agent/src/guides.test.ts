@@ -11,7 +11,9 @@ it("reads the execute manual from beside the execute tool", () => {
   expect(tasteGuides().map((each) => each.name)).not.toContain("execute")
 })
 
-it("lists taste's guides and the execute manual in name order", () => {
-  expect(guides().map((each) => each.name)).toEqual([...tasteGuides().map((each) => each.name), "execute"].sort())
+it("lists taste's guides with the execute manual and its look fields in name order", () => {
+  expect(guides().map((each) => each.name)).toEqual(
+    [...tasteGuides().map((each) => each.name), "execute", "look"].sort(),
+  )
   for (const each of guides()) expect(guide(each.name)).toEqual(each)
 })

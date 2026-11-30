@@ -9,7 +9,7 @@ const { bindingProblem } = await import("../packages/taste/src/pieces.ts")
 const kitDir = "packages/taste/files/kit"
 const definitionDirs = ["packages/taste/src/parts", "packages/taste/src/blocks"]
 const guideFiles = (root) => [
-  "packages/agent/src/execute/SKILL.md",
+  ...markdownUnder(root, "packages/agent/src").filter((file) => file.endsWith("/SKILL.md")),
   ...markdownUnder(root, "packages/taste/files").filter(
     (file) => file.endsWith("/SKILL.md") || file.startsWith("packages/taste/files/styles/"),
   ),
