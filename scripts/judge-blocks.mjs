@@ -1,5 +1,7 @@
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -8,13 +10,21 @@ import { packageBuild } from "./package-build.mjs"
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const verify = path.join(repo, ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs")
 const shots = path.join(repo, "scripts/judge-shots.mjs")
+const verdictsDir = "packages/taste/files/verdicts"
 const usage = `usage:
   node scripts/judge-blocks.mjs render <folder> [block ...]
       draws each block in every style through the real editor and writes a judge folder:
       images/, images.json, judge.md (the rules) and manifest.json (what was judged)
   node scripts/judge-blocks.mjs record <folder> <answers.json> --vendor <vendor> --model <model>
       checks a judge's answers cover every rule in every image and writes
-      packages/taste/files/verdicts/<block>/<model>.json for each block in the folder`
+      packages/taste/files/verdicts/<block>/<model>.json for each block in the folder
+  node scripts/judge-blocks.mjs restamp [--judged-at <commit>]
+      for each verdict whose definition is not the block's drawing today, lays the block out with the code of
+      the commit that wrote its answers: the same drawing takes today's definition, a changed one is listed stale.
+      --judged-at names the code judged for verdicts written on commits not on origin/main, such as the
+      branch tip before a rebase
+  node scripts/judge-blocks.mjs drawings <checkout> [block ...]
+      prints each block's laid-out drawing in every style from the build in <checkout>, as restamp reads it`
 
 const stop = (message) => {
   process.stderr.write(`${message}\n`)
@@ -185,6 +195,159 @@ function record(folder, answersFile, { vendor, model }) {
   }
 }
 
+const run = (command, args, cwd) =>
+  execFileSync(command, args, { cwd, encoding: "utf8", maxBuffer: 2 ** 30, stdio: ["ignore", "pipe", "pipe"] })
+const git = (args, cwd = repo) => run("git", args, cwd)
+
+const fileAt = (commit, file, cwd) => {
+  try {
+    return JSON.parse(git(["show", `${commit}:${file}`], cwd))
+  } catch {
+    return undefined
+  }
+}
+
+export const judgingCommit = (file, cwd = repo) => {
+  const answersAt = (commit) => JSON.stringify(fileAt(commit, file, cwd)?.answers)
+  return git(["log", "--format=%H", "--", file], cwd)
+    .split("\n")
+    .find((commit) => commit !== "" && answersAt(commit) !== answersAt(`${commit}^`))
+}
+
+const shortly = (value) => {
+  const text = JSON.stringify(value) ?? "nothing"
+  return text.length > 80 ? `${text.slice(0, 77)}...` : text
+}
+
+export const firstDifference = (then, now, at = []) => {
+  if (JSON.stringify(then) === JSON.stringify(now)) return undefined
+  if (typeof then !== "object" || typeof now !== "object" || then === null || now === null)
+    return `${at.join(".")} was ${shortly(then)}, now ${shortly(now)}`
+  for (const key of new Set([...Object.keys(then), ...Object.keys(now)])) {
+    const found = firstDifference(then[key], now[key], [...at, key])
+    if (found !== undefined) return found
+  }
+  return undefined
+}
+
+export const restamped = ({ verdict, filed, then, now }) =>
+  then.own !== filed.definition
+    ? { stale: "its definition was not the block's own when its answers were written" }
+    : then.definition !== now.definition
+      ? { stale: firstDifference(then.drawings, now.drawings) ?? "its drawing changed" }
+      : { verdict: { ...verdict, definition: now.definition } }
+
+async function drawings(checkout, names) {
+  const { digest, drawingsOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
+  const { block, styles, formats } = await packageBuild(checkout, "@airdesign/taste")
+  const doom = await packageBuild(checkout, "@airdesign/doom")
+  const { sheetOf } = await packageBuild(checkout, "@airdesign/taste", "testing/index.js")
+  const { sampleOf } = await packageBuild(checkout, "@airdesign/taste", "testing/samples.js").catch(() => ({
+    sampleOf: () => ({}),
+  }))
+  const code = { block, sampleOf, styles, format: formats[0], doom }
+  const drawn = names.map((name) => {
+    const each = drawingsOf(name, code)
+    return [name, { own: sheetOf(name).definition, definition: digest(each), drawings: Object.fromEntries(each) }]
+  })
+  process.stdout.write(JSON.stringify(Object.fromEntries(drawn)))
+}
+
+const onMain = (commit) => {
+  try {
+    git(["merge-base", "--is-ancestor", commit, "origin/main"])
+    return true
+  } catch {
+    return false
+  }
+}
+
+async function restamp(judgedAt) {
+  run("pnpm", ["exec", "tsc", "-b", "packages/taste"], repo)
+  const { digest, drawingsOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
+  const today = new Map()
+  const todayOf = (block) => {
+    if (!today.has(block)) {
+      const drawn = drawingsOf(block)
+      today.set(block, { definition: digest(drawn), drawings: Object.fromEntries(drawn) })
+    }
+    return today.get(block)
+  }
+  const behind = readdirSync(path.join(repo, verdictsDir))
+    .flatMap((block) =>
+      readdirSync(path.join(repo, verdictsDir, block))
+        .filter((file) => file.endsWith(".json"))
+        .map((file) => `${verdictsDir}/${block}/${file}`),
+    )
+    .map((file) => ({ file, verdict: JSON.parse(readFileSync(path.join(repo, file), "utf8")) }))
+    .filter(({ verdict }) => verdict.definition !== todayOf(verdict.block).definition)
+  const unfiled = behind.filter(
+    ({ file, verdict }) => JSON.stringify(fileAt("HEAD", file)?.answers) !== JSON.stringify(verdict.answers),
+  )
+  if (unfiled.length > 0)
+    return stop(
+      `Commit these verdicts first, since restamp reads from git when their answers were written:\n${unfiled.map(({ file }) => file).join("\n")}`,
+    )
+  const byCode = new Map()
+  for (const each of behind) {
+    const judged = judgingCommit(each.file)
+    const code = judgedAt !== undefined && !onMain(judged) ? judgedAt : judged
+    byCode.set(code, [...(byCode.get(code) ?? []), { ...each, judged }])
+  }
+  const stale = []
+  const scratch = path.join(
+    os.tmpdir(),
+    `judge-restamp-${createHash("sha256").update(repo).digest("hex").slice(0, 12)}`,
+  )
+  rmSync(scratch, { recursive: true, force: true })
+  git(["worktree", "prune"])
+  let installed
+  try {
+    for (const [code, jobs] of byCode) {
+      if (!existsSync(scratch)) git(["worktree", "add", "--detach", scratch, code])
+      git(["checkout", "--detach", "--force", code], scratch)
+      const lockfile = git(["rev-parse", `${code}:pnpm-lock.yaml`]).trim()
+      if (lockfile !== installed) {
+        run("pnpm", ["install", "--frozen-lockfile", "--offline", "--ignore-scripts"], scratch)
+        installed = lockfile
+      }
+      const blocks = [...new Set(jobs.map(({ verdict }) => verdict.block))]
+      for (const built of ["doom", "taste"])
+        rmSync(path.join(scratch, "packages", built, "dist"), { recursive: true, force: true })
+      spawnSync("pnpm", ["exec", "tsc", "-b", "packages/taste"], { cwd: scratch, stdio: "ignore" })
+      let then
+      try {
+        then = JSON.parse(run(process.execPath, [fileURLToPath(import.meta.url), "drawings", scratch, ...blocks]))
+      } catch {
+        then = undefined
+      }
+      for (const { file, verdict, judged } of jobs) {
+        const result =
+          then === undefined
+            ? { stale: `the code at ${code.slice(0, 9)} cannot draw it` }
+            : restamped({
+                verdict,
+                filed: fileAt(judged, file),
+                then: then[verdict.block],
+                now: todayOf(verdict.block),
+              })
+        if (result.verdict !== undefined)
+          writeFileSync(path.join(repo, file), `${JSON.stringify(result.verdict, null, 2)}\n`)
+        else stale.push(`${file}, judged at ${judged.slice(0, 9)}: ${result.stale}`)
+        process.stdout.write(
+          `${file}: ${result.verdict === undefined ? "stale" : "restamped"} (code of ${code.slice(0, 9)})\n`,
+        )
+      }
+    }
+  } finally {
+    if (existsSync(scratch)) git(["worktree", "remove", "--force", scratch])
+  }
+  if (stale.length > 0) stop(`Judge these again:\n${stale.join("\n")}`)
+  process.stdout.write(
+    `${String(behind.length)} verdicts were behind; every one now holds its block's drawing today.\n`,
+  )
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [command, folder, ...rest] = process.argv.slice(2)
   const flag = (name) => {
@@ -195,6 +358,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (command === "render" && folder !== undefined) await render(path.resolve(folder), rest)
     else if (command === "record" && folder !== undefined && rest[0] !== undefined)
       record(path.resolve(folder), path.resolve(rest[0]), { vendor: flag("vendor"), model: flag("model") })
+    else if (command === "restamp") await restamp(folder === "--judged-at" ? rest[0] : undefined)
+    else if (command === "drawings" && folder !== undefined) await drawings(path.resolve(folder), rest)
     else stop(usage)
   } catch (error) {
     stop(error instanceof Error ? error.message : String(error))
