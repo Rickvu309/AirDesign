@@ -143,9 +143,9 @@ describe("how it works", () => {
   it("sets each marker's number on its label's baseline when the steps run top to bottom, in every style", () => {
     for (const look of styles) {
       const flow = drawn({}, { w: 624 }, look.theme)
-      for (const n of [1, 2, 3, 4]) {
-        const number = flow.firstLine(`Marker ${String(n)}`)
-        const label = flow.firstLine(`Label ${String(n)}`)
+      for (const said of card) {
+        const number = flow.firstLine(`Marker: ${said}`)
+        const label = flow.firstLine(`Label: ${said}`)
         expect({ size: number.size, font: number.font }, look.id).toEqual({ size: label.size, font: label.font })
         expect(number.middle, look.id).toBeCloseTo(label.middle, 1)
       }
