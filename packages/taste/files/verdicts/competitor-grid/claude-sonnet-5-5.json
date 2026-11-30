@@ -1,0 +1,552 @@
+{
+  "block": "competitor-grid",
+  "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+  "checklist": "sha256:05134d9f20c8a49d82b7e1d04e11493f39e5483060707875a74395b76d5c71b8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "Ours, Northwind, Contoso, Fabrikam and Tailspin each take one row, named in bold at the row start, with Customers, Pricing, Self-serve and Regions as columns."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "The Ours row fills all four attributes like the rivals and is the only row on a pale grey-blue band."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four attribute columns, within two to six."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "All 20 cells hold a value or mark; Tailspin's unknown customer count is a dash and the key defines the dash as Not known."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "After Ours, the rivals run 48,000, 31,000, 9,500 customers in falling order, with the unknown Tailspin last."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Self-serve uses a solid disc, half disc or ring, and the key pairs each with a word, so no colour reading is needed."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Every competitor carries four attributes, not a single figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Company names start each row and attribute names head each column, so every value maps to one company and one attribute."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain column names (Customers, Pricing, Self-serve, Regions) and the key words Yes, Partly, No, Not known."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All headings and row labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels; the widest value, 'EU, US, Asia', fits easily."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The grid has no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Names and headings are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'EU' and 'US' are standard region codes, not new coinages."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings (76,98,114) on white measured about 6.4:1; company names about 13:1 on the band."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Customer counts 12,000, 48,000, 31,000 and 9,500 share one right edge, and the dash ends at the same edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Pricing and Regions text, and company names, are left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The customer counts are all whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals below one appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are split by hairlines with no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Tailspin's missing customer count is marked with a dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text (33,43,50) on the band measured about 13:1; blue Self-serve marks on white about 6.4:1."
+      }
+    },
+    "consulting": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "Five rows, one per company, with the company name in bold at the left and four attribute columns to the right."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Ours has Customers, Pricing, Self-serve and Regions filled in like the rest, and only that row has the grey band."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four attributes."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "No blank cell: Tailspin's unknown customers is a dash defined in the key as Not known."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Rivals descend by customers (48,000, 31,000, 9,500) after Ours, with the unknown value last."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Solid, half and outline circles carry the Self-serve answer, each tied to a word in the key."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Each company shows four attributes, so it is a map and not a single-figure ranking."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names and column headings make each cell's subject plain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Simple headings and the key words Yes, Partly, No, Not known match the marks."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No vertical or angled labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Everything is in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'EU' and 'US' are established codes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings (101,101,101) on white measured about 5.8:1; names on the band about 15.2:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The four customer figures and the dash are right-aligned to one edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text columns Pricing and Regions begin at one left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All customer counts are whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "There are no decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Only hairline rules separate rows; no blank spacer row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "A dash fills Tailspin's missing customer count."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy text (5,28,44) on the grey band measured about 15:1 and blue marks (34,81,255) on white about 5.7:1."
+      }
+    },
+    "editorial": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "On cream, each company is a row named in bold at its start with four attribute columns."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Ours carries all four attributes like the others and alone sits on the beige band."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Customers, Pricing, Self-serve and Regions make four attributes."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "All cells are answered; the one unknown (Tailspin customers) is a dash that the key defines."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Northwind 48,000, Contoso 31,000, Fabrikam 9,500 follow Ours in descending size, unknown Tailspin last."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Rust disc, half disc and ring are distinct shapes and the key adds the words Yes, Partly, No."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Four attributes per company."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold company names open each row and column heads name each attribute."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words are used for headings and for the key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None of the labels is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars exist in this block."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'EU' and 'US' are standard region codes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey headings (107,93,82) on cream measured about 6.0:1; names on the beige band about 13.4:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Customer counts and the dash share a right edge under the right-aligned header."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Pricing and Regions entries are flush left."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole numbers only, e.g. 12,000 and 9,500."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals are shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines divide rows and there are no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The missing customer count is a dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige about 13.4:1; rust marks (167,77,38) on cream about 5.3:1."
+      }
+    },
+    "midnight": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "On navy, each of five companies is one row, named in bold white at the start, with four attribute columns."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Ours has all four attributes and is the only row on the rounded lighter navy band."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four attributes."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "No blank cell; Tailspin's unknown customers is a white dash, defined as Not known in the key."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "After Ours, customers fall 48,000, 31,000, 9,500, then the unknown."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Light-blue solid, half and ring marks differ in shape, with words in the key."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Each company has four attributes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Company names at row starts and attribute headings at column tops identify every cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headings and key words are plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'EU' and 'US' are common codes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings (154,166,186) on navy measured about 7.4:1; names on the band about 14.3:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The customer figures and the dash end on the same right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Pricing and Regions text is left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All counts are whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Only hairlines split rows; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The missing figure is shown with a dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white text on navy about 16.7:1; light-blue marks (107,155,255) on navy about 6.7:1."
+      }
+    },
+    "neutral": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "Each company is its own row, named in bold at the start, with attributes as columns."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Ours has the same four attributes and is the only row on a pale rounded band."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four attributes: Customers, Pricing, Self-serve, Regions."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "Every cell is filled; the single unknown is a dash that the key names Not known."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Descending customers (48,000, 31,000, 9,500) follow Ours, with the unknown last."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Disc, half disc and ring give distinct shapes and each has a word in the key."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "More than one attribute is shown for every company."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and headings make the subject of each cell clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording in headings and key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'EU' and 'US' are standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headings (95,100,107) on white measured about 6.0:1; names on the band about 16:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Customer counts line up on one right edge, the dash included."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text columns start at a shared left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All customer counts are integers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No blank spacer rows or columns, only hairlines."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "A dash marks the missing value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white about 17.6:1; blue marks (47,91,211) about 5.9:1."
+      }
+    },
+    "technical": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "One row per company, each named in bold at the left, with four attribute columns across."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Ours carries the same four attributes and is the only row with a tinted band."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four attributes."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "No blanks; Tailspin's unknown customer count is a dash explained by the key."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Rivals follow Ours in descending customers: 48,000, 31,000, 9,500, then unknown."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Solid, half and outline shapes are paired with Yes, Partly and No in the key."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Each company has four attributes, not one figure."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold company names and column headings identify each cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headings and key words are plain and match."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'EU' and 'US' are established."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headings (70,85,110) on near-white measured about 7.2:1; names on the band about 14.8:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The customer numbers and the dash share a right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Pricing and Regions entries are left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All counts are whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Only thin rules separate rows; no spacer row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The missing value is marked with a dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white about 15.9:1; blue marks (36,79,159) about 7.5:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "block": "competitor-grid",
+  "definition": "sha256:d696a35165fc17aacbbf53def4aa9ba22ab8d05db3155036205bef8d7353bd03",
+  "checklist": "sha256:05134d9f20c8a49d82b7e1d04e11493f39e5483060707875a74395b76d5c71b8",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "Northwind, Contoso, Fabrikam and Tailspin each start a separate row with the attributes to their right."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "The pale Ours row has entries under the same Customers, Pricing, Self-serve and Regions headings."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four attributes follow Company."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "Tailspin's Customers dash is keyed as “Not known,” and Contoso's empty ring is keyed as “No.”"
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "After Ours the known customer counts descend from 48,000 to 31,000 to 9,500, followed by the unknown count."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "A disk, half disk and ring distinguish the three self-serve statuses."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Each rival row includes pricing, self-serve and regions in addition to the customer field."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The status symbols sit directly beneath Self-serve, aligned with the company rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key uses “Yes,” “Partly,” “No” and “Not known” for the visible response states."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The column headers and key are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Even the longest rival name, Northwind, fits at the beginning of its row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Self-serve is encoded with circles, and there are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The heading and company name letterforms are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The Regions cells use the conventional EU and US initialisms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate header and legend text stands out on the white background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The customer counts share a right edge just before Pricing."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The Company, Pricing and Regions text cells share left edges within their columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The four known customer figures are all whole counts."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "There are no fractional decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The row dividers separate five populated rows and every column serves an attribute or name."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Tailspin's unknown customer count uses an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark body text retains strong contrast on white and on the light Ours band."
+      }
+    },
+    "consulting": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "Northwind through Tailspin appear as individual rows, each named at left with four attribute columns."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Only Ours receives the gray band and it has a value in each shared attribute column."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "The columns compare Customers, Pricing, Self-serve and Regions."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "The final row has a dash for unknown Customers, and the open ring elsewhere explicitly means No."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "The rows after Ours go from 48,000 to 31,000 to 9,500 customers, then the company with an unknown count."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Contoso's ring, Fabrikam's half circle and Northwind's disk differ by fill pattern."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Northwind alone illustrates the breadth with a count, per-seat pricing, self-serve status and regions."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Customers header ends over the count column, and the region lists begin under Regions."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Per seat” and “Per account” are direct answers to the Pricing heading."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The legend and all header text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Northwind and Fabrikam both fit in full on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "None of the labels sit beside a horizontal bar."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Company and attribute labels use sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The region shorthand consists of familiar EU and US forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark header and key text is clearly legible on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The last digits of 48,000, 31,000 and 9,500 share the same edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Per seat, Per account and Per usage begin at the same left edge in Pricing."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Every displayed customer count is a whole number with a thousands separator."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No cell contains a decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rules and cell padding separate the data without a blank row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The Tailspin count is shown as an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black values are clear against both the gray first row and the white rival rows."
+      }
+    },
+    "editorial": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "The four rivals are named at the start of separate rows under Company, with attributes running across."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Ours answers the same four questions as the rivals and is the sole row with a cream-tan band."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four headers after Company name the attributes."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "Tailspin's count is a keyed unknown dash, and every other attribute has a word, number or status symbol."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Known rival counts are sorted largest to smallest, with Tailspin's unknown at the bottom."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The terracotta marks use full, half and outline fills that stay distinct without hue."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Each rival has a pricing model, a self-serve answer and a regional footprint."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Self-serve is centered over its mark column, and Tailspin starts the bottom row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The grid uses “Not known” for the dash and simple pricing labels such as “Per usage.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The legend words, headers and competitor names all read across the page."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All four rival names fit in full at the left."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block contains discrete circle marks and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Company and attribute labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "EU and US are conventional shorthand in the geographic list."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark warm-gray labels stand out from the cream ground."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The customer numbers end on one vertical line before the Pricing column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Company names, the pricing descriptions and the region lists each align to their column's left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The known Customers values all use integer counts."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No values include a decimal point."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Each row is occupied, and thin rules create the separating rhythm."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The unknown Tailspin customer value has an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black cell text contrasts with both the cream and tan fields."
+      }
+    },
+    "midnight": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "Each rival name opens its own row and the attributes are in columns beside it."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "The lighter navy row behind Ours contains the same four attributes as every rival row."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Customers, Pricing, Self-serve and Regions make four attributes."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "The legend distinguishes the No ring from the unknown dash used for Tailspin's customer count, and no cell is blank."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Northwind, Contoso and Fabrikam descend by customers, and Tailspin is last with no known count."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The bright blue marks have filled, half-filled and hollow interiors."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Even Tailspin carries a pricing model, a self-serve answer and a region list."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Customers label aligns with its values, and the company names identify each horizontal line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend spells out the meanings in ordinary words above the table."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The column and company labels all run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Long entries such as Northwind and “EU, US, Asia” fit within their columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear in this grid."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels are set in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only geographic initialisms shown are the standard EU and US."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pale slate headings and legend text are clearly legible against navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The printed customer counts end on a shared right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The Pricing descriptions and region lists start at fixed left positions."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All printed customer counts use whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No fraction written as a decimal appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "There are fine gaps and dividers between populated rows, with no empty grid track."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "A light em dash fills Tailspin's missing count cell."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White body text stands out on both dark row backgrounds."
+      }
+    },
+    "neutral": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "Northwind, Contoso, Fabrikam and Tailspin each begin a row followed by the same attribute columns."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Only Ours is on the rounded pale band and it has all four comparison fields."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four attributes are named in the header after Company."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "The key decodes Tailspin's dash as unknown, and the other status cells are filled with marks or words."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Following Ours, the known size figures descend from 48,000 to 9,500, with unknown Tailspin last."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The ring for Contoso and half circle for Fabrikam differ from the fully shaded Yes mark."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "The comparison gives each company a count field, pricing, self-serve and regions."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Regions heading sits over the geography values and each rival name labels its own line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The self-serve legend describes its states with “Yes,” “Partly,” “No” and “Not known.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The bold company names, headings and key are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Company names are short enough to display in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Status symbols appear without any horizontal bar or adjacent bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The company names and headers have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "EU and US retain their usual geographic meanings."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray key and heading text is clear on the nearly white table."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The customer counts align on their final digit."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left edges are shared within Company, Pricing and Regions."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The visible customer counts all show whole customers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No entry is a decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The pale first row is itself populated, and rules separate the remaining occupied rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Tailspin has an em dash in Customers."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black values stand out on white and on the pale highlighted band."
+      }
+    },
+    "technical": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "The four rival rows open with the names Northwind, Contoso, Fabrikam and Tailspin, followed by the attributes."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "Ours is the single blue-gray row and has the same four fields as the rows beneath it."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "The grid has four attribute columns next to Company."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "Tailspin's dash is explicitly unknown in the key and Contoso's open circle is explicitly No."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Of the rivals, Northwind has 48,000 customers, Contoso 31,000 and Fabrikam 9,500, shown in that order before the unknown."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Solid, half-filled and outlined circles provide distinct readings at Self-serve."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Pricing, self-serve and regions accompany each company's customer field."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The dark blue circle column is directly under Self-serve and the names identify rows at left."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headings and direct entries use ordinary terms such as Customers and Per account."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The key and all row and column labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full name Northwind is visible on one line in the name column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are circles and text but no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category and company labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The region shorthand uses the conventional forms EU and US."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep slate headings and key text contrast visibly against the pale blue-gray field."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The count column is right-aligned across all known values."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Pricing terms and region names align to their respective left edges."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The known customer counts all use zero decimal places."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No fractional decimal is printed."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules separate adjacent data rows and none of the columns is empty."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The Tailspin customer count is represented by an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy body text and the missing-value dash remain clear on the pale table background."
+      }
+    }
+  }
+}

@@ -71,6 +71,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "scale.w",
     "marker.small",
     "marker",
+    "rank",
     "icon.small",
     "icon.medium",
     "icon.large",

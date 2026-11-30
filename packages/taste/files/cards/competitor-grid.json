@@ -1,0 +1,147 @@
+{
+  "name": "competitor-grid",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Map the field: one row per competitor, each named by its logo or name, compared on a few attributes that mix figures, yes-or-no marks and short words, with our company on the same terms. Use it to show where each player stands on what matters, not to rank players on one number.",
+  "references": [
+    {
+      "title": "Rocket Lab USA, Investor Presentation (March 2021)",
+      "url": "https://www.rocketlabusa.com/assets/Rocket-Lab-Investor-Presentation.pdf",
+      "page": 20,
+      "what was measured": "Printed slide 20, panel “Rocket Lab is the small launch leader”: five companies as rows, Rocket Lab first in a dark band with its figures in the accent red, then Virgin Orbit, Firefly, Relativity and Astra in order of launches; four attributes as columns (successful orbital launches, satellites delivered, capital raised, in-house satellite program), figures in three and ✓/× in the fourth; names as text, no logos. Page [960.1, 540] pt at 2.0 px/pt; edges read from the 2 px/pt render. Table x 122–834 px in five equal columns of about 142 px; header band y 516–600; rows 72 px apart; names and figures 18.0 px. Name share 20.0%, row pitch 4.0 em, 4 attributes."
+    },
+    {
+      "title": "Rocket Lab USA, Investor Presentation (March 2021)",
+      "url": "https://www.rocketlabusa.com/assets/Rocket-Lab-Investor-Presentation.pdf",
+      "page": 38,
+      "what was measured": "Printed slide 38, “Highly compelling opportunity”: the turned form for five players, each a column headed by its logo on one centre line (Relativity, Momentus, Astra, Rocket Lab, SpaceX; the logos differ in width and weight), Rocket Lab's bar the only one in the accent red, enterprise-value bars above, and three attributes as rows (payload revenue to date, successful launches, first commercial launch year); missing figures written “N/A” and “DATA NOT AVAILABLE”. Page [960.1, 540] pt at 2.0 px/pt; attribute labels 16.0 px from x 156.5, rows about 52 px apart. Used for logos, the own-company accent and missing values; left out of the measures because its rows are attributes, not competitors."
+    },
+    {
+      "title": "Rieter, Capital Market Day 2024: Thriving on Textile Megatrends",
+      "url": "https://www.rieter.com/fileadmin/user_upload/investor-relations/capital-market-day/rieter-capital-market-day-2024-10-28-en.pdf",
+      "page": 11,
+      "what was measured": "Page 11, “System Approach to Satisfy Every Customer Requirement”, subtitled “Rieter is the only player with a complete offering that can act as a system supplier”: Rieter's logo in a shaded first row, then 14 competitors named Competitor A (#2) to Competitor N (#15) in order of market rank; nine machine types as columns, grouped under three process stages (Fiber preparation, Spinning preparation, End spinning and winding); a dot where the player offers the machine, an empty cell otherwise. Page [960, 540] pt at 2.0 px/pt. Table x 53.6–1869.0 px; name column 53.6–312.4; own-row band y 367.8–418.8; competitor rows 36.1 px apart (rules at 456.4, 492.5, 528.6); names 24.0 px. Name share 14.3%, row pitch 1.50 em, 9 attributes in 3 groups."
+    },
+    {
+      "title": "NYC Department of Sanitation with McKinsey & Company, The Future of Trash: Waste Containerization Models and Viability in New York City (2023)",
+      "url": "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf",
+      "page": 34,
+      "what was measured": "Page 34, “Comparison of Global Models of Containerization”: 17 peer cities as rows in alphabetical order, six container models as columns with a green tick in a circle where the city uses the model, an empty cell otherwise and no key, and a seventh text column, “Notable aspects of containerization”. Page [960, 540] pt at 2.0 px/pt. Table x 87.4–1474.3 px; city column 87.4–277.9; rows 45.3 px apart (rules at 273.6, 319.0, 364.1, 409.4); city names 19.9 px. Name share 13.7%, row pitch 2.28 em, 6 marked attributes plus notes. Peers rather than rivals: the closest public client exhibit found that maps a field of players row by row."
+    }
+  ],
+  "rules": [
+    {
+      "id": "cg-competitor-rows",
+      "rule": "Is each competitor one row, named at the row's start by its logo or its name, with the attributes as columns?",
+      "source": {
+        "id": "SW-41",
+        "section": "Step 3. Competitor Deep-Dive (Benchmarking): “create a table where each row is a competitor and columns cover categories like Financial Performance, Product/Services”. Observed in 3 of 4 references; Rocket Lab's slide 38 turns the grid for five players."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "cg-own-company-same-terms",
+      "rule": "When our company is in the grid, does it carry the same attributes as the rivals and is it the only row set apart, by one band or accent colour?",
+      "source": {
+        "id": "SW-41",
+        "section": "Step 3: Identify and Prioritize Competitors / Prioritize competitors: “Ensure you also profile your own company for an apples-to-apples view.” Observed in the 3 references that include their own company (Rocket Lab slides 20 and 38, Rieter); the DSNY exhibit maps peers only."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "cg-few-attributes",
+      "rule": "Does the grid compare the field on two to six attributes, or group more than six under named headings?",
+      "source": {
+        "id": "REF-RIETER-CMD-2024",
+        "section": "Page 11, nine machine types under three named stages. The four references hold 4, 3, 9 (grouped) and 6 attributes."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "cg-every-answer-shown",
+      "rule": "Does every competitor show an answer for every attribute, with “no”, “not known” and “not applicable” told apart rather than left as a blank the reader must guess?",
+      "source": {
+        "id": "NNCT",
+        "section": "Best Practices for Comparison Tables / Be Consistent: “When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.” Rocket Lab slide 38 writes “N/A” and “DATA NOT AVAILABLE”."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cg-order",
+      "rule": "Are the competitors ordered by size, market rank or the attribute the title argues about, after our own row, rather than at random?",
+      "source": {
+        "id": "AF-T",
+        "section": "Layout / Ranking categories: “If appropriate, consider ordering your categories according to the statistics in one of the columns.” Observed in 3 of 4 references (Rieter by market rank, Rocket Lab by launches and by enterprise value); the DSNY cities run alphabetically."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cg-marks-not-colour-alone",
+      "rule": "Can every yes, no or partial mark be read without colour, by its shape or a word?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Success Criterion 1.4.1: “Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element.”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cg-maps-not-ranks",
+      "rule": "Does each competitor carry at least two attributes, so the grid maps the field rather than ranking players on one figure?",
+      "source": {
+        "id": "REF-ROCKETLAB-INVESTOR-2021",
+        "section": "Printed slide 20, four attributes per company. Observed in 4 of 4 references (3 to 9 attributes)."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 928 px. Sample: five companies (Ours, Northwind, Contoso, Fabrikam, Tailspin) and four attributes (Customers, Pricing, Self-serve, Regions) with values such as “12,000”, “Per seat”, a ✓ and “EU, US”. The name column needs “Northwind” at 28 px (137.5 px in Inter) plus 32 px padding: 169.5 px, which also holds a 120 × 40 px logo slot. An attribute column needs “Customers” at the 24 px label size (123.4 px, 128.3 px semibold) plus 32: 160.3 px. Four columns, four 16 px gaps and 48 px slack: 169.5 + 641.2 + 64 + 48 = 922.7, rounded up to 928 px. The name share is then 169.5 / 880 = 19.3%, inside the measured 13 to 20%; a wider name column would break it. Height: a two-line header at 24 px (89 px with padding) and five rows at 64 px is 409 px, inside the 680 px body. Below 928 px, refuse and name the minimum."
+    },
+    {
+      "case": "Two competitors",
+      "expected": "Two players are a head to head or a comparison: use the comparison block for two subjects with matching points."
+    },
+    {
+      "case": "Fifteen competitors",
+      "expected": "Rows at the low pitch of 1.5 × the name size fit twelve at 28 px (593 px with the header) and fifteen at 24 px (629 px), as Rieter's fifteen do. Past fifteen, keep the players the title is about in rows ordered by size and sum the rest in one last row, “Other players (n)”."
+    },
+    {
+      "case": "Long competitor names or a missing logo",
+      "expected": "Wrap a long name to two lines inside the name column and let the row grow. A competitor without a logo is named in text in the logo's place at the row's start; logos sit on one height so none looks larger than the rest."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Write “Not known” or an em dash keyed as not known where the figure is unknown, and “N/A” where the attribute does not apply, as Rocket Lab's slide 38 does. Never leave a blank that could read as “no”."
+    },
+    {
+      "case": "Five or fewer players and long attribute names",
+      "expected": "Turn the grid: players as columns headed by their logos, attributes as rows, our column the only one carrying the accent colour, as Rocket Lab's slide 38 colours only its own bar."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse when each player has one figure (use the ranking table, or the bar), when two numeric attributes place players on a plane (use the positioning map), when products are compared on many yes-or-no features (use the feature matrix), or when only the names matter (use the logo wall)."
+    }
+  ],
+  "measures": [
+    {
+      "id": "cg-name-share",
+      "what": "Width given to the competitor names or logos",
+      "how": "Take the distance from the table's left edge to the left edge of the first attribute column and divide it by the table's full width, notes columns included. Multiply by 100.",
+      "min": 13,
+      "max": 20,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed 13.7, 14.3 and 20.0 in the three references whose rows are competitors, min rounded down and max rounded up. Thin: three exhibits."
+    },
+    {
+      "id": "cg-row-pitch",
+      "what": "Height of a one-line competitor row against the name's type size",
+      "how": "Take the distance between the tops of neighbouring competitor rows (rules, bands or name boxes) and divide it by the competitor name's font size.",
+      "min": 1.5,
+      "max": 4.0,
+      "unit": "em",
+      "basis": "Measured, no published source. Observed 1.50 (Rieter, fifteen players), 2.28 (DSNY, seventeen cities) and 4.0 (Rocket Lab, five companies) in the three references whose rows are competitors. The pitch grows as the field shrinks."
+    }
+  ]
+}
