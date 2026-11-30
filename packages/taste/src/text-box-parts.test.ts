@@ -160,3 +160,37 @@ describe("the quote", () => {
     expect(refusal("quote", { person: "", role: " " })).toMatchObject({ field: "person" })
   })
 })
+
+describe("the caption", () => {
+  const long = "Sent to your bank account on the first working day of every month"
+  const lastLineWords = (width: number, look = looks[0]!) => {
+    const drawn = drawnPart(
+      (kit) => ({
+        type: "frame",
+        name: "Column",
+        props: {
+          box: { x: 0, y: 0, w: width, h: 0, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fixed", h: "hug" },
+          layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+        },
+        children: [kit.part("caption", { name: "Caption", text: long })],
+      }),
+      look,
+    )
+    const lines = drawn.layer("Caption").resolved.text!.lines
+    const last = lines
+      .at(-1)!
+      .runs.map(({ text }) => text)
+      .join("")
+    return { lines: lines.length, words: last.trim().split(" ").length, problems: drawn.problems }
+  }
+
+  it("never leaves one word alone on the last line of a caption that wraps in a column that holds two words, and breaks no word", () => {
+    for (const look of looks)
+      for (let width = 160; width <= 720; width += 8) {
+        const { lines, words, problems } = lastLineWords(width, look)
+        if (lines > 1 && width >= 240) expect(words, `${look.label} at ${String(width)} px`).toBeGreaterThan(1)
+        expect(problems, `${look.label} at ${String(width)} px`).toEqual([])
+      }
+  })
+})

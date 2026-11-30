@@ -37,6 +37,22 @@ describe("measureWith", () => {
     expect(result.w).toBe(80)
   })
 
+  it("moves a word down so a pretty paragraph's last line never holds one word alone", () => {
+    const lines = (wrap?: "pretty") =>
+      measure(words("aaaa bbbb cccc dd", wrap === undefined ? {} : { paras: [{ wrap }] }), plain, 160).lines.map(
+        ({ start, end }) => [start, end],
+      )
+    expect(lines()).toEqual([
+      [0, 15],
+      [15, 17],
+    ])
+    expect(lines("pretty")).toEqual([
+      [0, 10],
+      [10, 17],
+    ])
+    expect(measure(words("aaaa bbbbbbbbbbbbbb", { paras: [{ wrap: "pretty" }] }), plain, 160).lines).toHaveLength(2)
+  })
+
   it("keeps two words on a line that is wide enough, and hugs the widest line when no width is given", () => {
     expect(measure(words("aaaa bbbb cccc"), plain, 100).lines).toHaveLength(2)
     const hug = measure(words("aaaa bbbb\ncc"), plain, null)
