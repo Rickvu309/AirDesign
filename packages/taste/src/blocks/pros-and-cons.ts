@@ -46,7 +46,7 @@ export const prosAndCons = defineBlock({
     ),
     headings: names(["Advantages", "Disadvantages"], { min: 2, max: 2 }),
     pros: text(
-      "Hosting cost $1.4M a year lower\nOne security model to audit, not three\nAn 18% volume discount from year two\nFewer platform skills to hire",
+      "A $1.4M cut in yearly hosting cost\nOne security model to audit, not three\nAn 18% volume discount from year two\nFewer platform skills to hire",
       "the points for it, one per line",
     ),
     cons: text(
