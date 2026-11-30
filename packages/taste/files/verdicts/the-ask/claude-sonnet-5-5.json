@@ -1,0 +1,528 @@
+{
+  "block": "the-ask",
+  "definition": "sha256:ea73334ae102a19b2557de176d3a56a17e94b6d386120d50dbdb18c59924e2b6",
+  "checklist": "sha256:7c1bbc486eb5d9a8460b39683b364cb505afefcec05b2d29a4f4de6079e82ed4",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "$14M for 40 stores in three countries over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "No valuation or deal terms shown."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "A single ask, $14M, with one sentence of purpose."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "$14M is the biggest, boldest element; the splits sit smaller below."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three uses beneath the ask."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline chart; the line is short enough."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Amount leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle on a chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit; amount and period are stated anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on white passes AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Amount pills like $8.4M are about five characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each pill is one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Pills are amounts, not status tags, so not applicable."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Not a GOV.UK status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Pill meaning comes from the figure text, not colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Three pills share one baseline and left edge of their columns."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three pills have the same pale fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey pill is high contrast."
+      }
+    },
+    "consulting": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "$14M to open 40 stores in three countries over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "No valuation or terms."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "One figure and one sentence."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "Large serif $14M dominates; items below are smaller."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three uses only."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; line is short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Amount first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy on white and grey on white pass AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Pills hold a short amount."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single line each."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Amount pills, not status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Not a status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Figure text carries meaning."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills align across columns on one line."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Same grey fill for all pills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on light grey pill passes."
+      }
+    },
+    "editorial": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "$14M, 40 stores, three countries, 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "No valuation or deal terms."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "Single ask in one sentence."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "$14M is largest and darkest; supports smaller beneath."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three breakdown items."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Amount first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on cream and warm grey on cream pass."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Pills are short amounts."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line each."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Not status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Not a GOV.UK status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Text carries the amount."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills line up on the same row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All pills same beige fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige pill is strong."
+      }
+    },
+    "midnight": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "$14M for 40 stores across Benelux over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "No valuation or terms."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "One figure plus one sentence."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "Huge white $14M stands out on navy; items smaller."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three items."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Amount first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey-blue on dark navy pass AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Short amount pills."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Not status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Not a status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Amount text readable without fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills share a row and column edges."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Same dark pill fill each."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark pill is high contrast."
+      }
+    },
+    "neutral": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "$14M for 40 stores over 18 months in three countries."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "No deal terms."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "One ask."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "$14M is largest and darkest."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three uses."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Amount first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and grey text on white pass."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Short amount pills."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line each."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Not status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Not a status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Amounts read from text."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills aligned across columns."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All same pale fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on pale pill is strong."
+      }
+    },
+    "technical": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "$14M to open 40 stores in three countries over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "No valuation or terms."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "One ask figure and sentence."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "Big bold navy $14M leads; breakdown smaller below."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three items."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Amount first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and slate on near-white pass AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Short amount pills."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line each."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Not status tags."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Not a status tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Amounts readable from text."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills align on one row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Same light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on light pill is strong."
+      }
+    }
+  }
+}

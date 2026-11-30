@@ -11,14 +11,22 @@ export const label = definePart({
     name: text("Label"),
     text: text(""),
     emphasis,
-    size: choice(["regular", "small", "caption"], "regular"),
+    size: choice(["regular", "small", "caption", "minor"], "regular"),
     align: choice(aligns, "left"),
     side: choice(["none", ...sides], "none"),
   },
   variants: emphases,
-  settings: { styles: { regular: "body", small: "label", caption: "caption" }, gap: "{part.label.gap}" },
-  build: ({ size, side, ...words }, { styles, gap }) =>
+  settings: {
+    looks: {
+      regular: { style: "body" },
+      small: { style: "label" },
+      caption: { style: "caption" },
+      minor: { style: "body2", size: "{part.label.minor}" },
+    },
+    gap: "{part.label.gap}",
+  },
+  build: ({ size, side, ...words }, { looks, gap }) =>
     side === "none"
-      ? textLayer(words, { style: styles[size] })
-      : textBeside(words, { style: styles[size] }, { ...beside(side, gap), hug: false }),
+      ? textLayer(words, looks[size])
+      : textBeside(words, looks[size], { ...beside(side, gap), hug: false }),
 })

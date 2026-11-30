@@ -36,6 +36,7 @@ import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { line } from "./line.js"
 import { list } from "./list.js"
+import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
 import { type Need, needs } from "./needs.js"
 import { optionsTable } from "./options-table.js"
@@ -51,6 +52,7 @@ import { statement } from "./statement.js"
 import { swot } from "./swot.js"
 import { table } from "./table.js"
 import { takeaways } from "./takeaways.js"
+import { theAsk } from "./the-ask.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 import { waterfall } from "./waterfall.js"
@@ -76,6 +78,7 @@ const definitions = [
   kpi,
   line,
   list,
+  messageWithSupport,
   milestones,
   optionsTable,
   phases,
@@ -90,6 +93,7 @@ const definitions = [
   swot,
   table,
   takeaways,
+  theAsk,
   timeline,
   twoByTwo,
   waterfall,

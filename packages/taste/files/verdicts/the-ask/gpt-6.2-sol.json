@@ -1,0 +1,528 @@
+{
+  "block": "the-ask",
+  "definition": "sha256:ea73334ae102a19b2557de176d3a56a17e94b6d386120d50dbdb18c59924e2b6",
+  "checklist": "sha256:7c1bbc486eb5d9a8460b39683b364cb505afefcec05b2d29a4f4de6079e82ed4",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The block asks for $14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The three amounts below the headline are expenses for fit-out, stock and wages, and marketing."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "A single large $14M figure heads the block, with the three smaller figures showing how it would be spent."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The $14M figure dominates in size and the three uses sit beneath it in a smaller row below thin rules."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "There are three spending items under the main figure."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide has a funding headline and text allocations without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The large figure introduces a request for funding and there is no plotted finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The large $14M is the headline for a funding request and there is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The request leads with $14M, followed by the use and timeframe."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The line below $14M describes the rollout and its timeframe, with no statistical chart to contextualize."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The funding breakdown has text and divider lines with no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading shows requested dollars for a specific 18-month rollout and there is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dollar figure and rollout line are both dark slate against white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The three tags are the compact figures $8.4M, $3.6M and $2.0M."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each amount fits on one line in its gray box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The three shaded tags show allocation amounts and carry no workflow status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tags display currency figures and contain no GOV.UK status wording."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Dollar signs and digits communicate each amount in the same pale gray fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "All three tags sit on the same row and line up with the left edge of the description below."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The allocation tags have distinct amounts and the same pale gray fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The figures are dark navy on pale gray and are easy to read."
+      }
+    },
+    "consulting": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The serif headline gives $14M and the line below specifies opening 40 stores in three named countries in 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The text breaks down how the funding is spent and contains no valuation or investment conditions."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "The only headline request is for $14M and all three smaller dollar figures are linked to spending categories."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The big serif figure is isolated above the purpose line and a row of much smaller allocations."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "The supporting row lists exactly fit-out, stock and wages, and launch marketing."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The layout lists allocated amounts in text instead of using a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names a requested amount and accompanies no plotted data."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The serif $14M heads a funding slide with no ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The amount is the first line, with the rollout details below it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The line under the main figure specifies the project, locations and timeframe for the ask."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three ruled columns contain uses of funds and no system view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The figure and purpose line jointly show the amount and period of a proposed store rollout."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both serif lines are dark ink-blue on a white field."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each shaded label contains only a six-character currency figure."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "None of the three amounts wraps inside its small gray field."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The small badges show dollars allocated to the adjacent uses and express no status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The badges contain monetary values with an M suffix and no status phrase."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The values can be distinguished by their digits, even though the badges share a gray fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tags share a baseline and each starts at the left edge of its own description."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three allocations get the same light gray background."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark numerals and currency marks stand out on the light gray tags."
+      }
+    },
+    "editorial": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The large $14M and the line beneath it specify the rollout of 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The visible details cover fit-out, working stock and wages, and launch marketing, with no terms for an investor."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "The block centers on a single $14M request and the lesser figures are allocated uses."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The large serif amount sits alone at the top, with the itemized costs in smaller type below the dividers."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three columns give the only uses under the main request."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The beige rectangles carry text values and no statistical chart is present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The serif header is a funding request above a prose breakdown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The large amount forms a brief headline on a funding slide without an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first visible line states the requested funding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The accompanying line names the store count, three countries and 18-month window as part of the request."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three columns are a budget breakdown with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The funding headline and its purpose line give the dollars, rollout and requested time horizon."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black serif text has strong contrast on the warm off-white background."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each beige tag contains a single compact dollar value."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The digits, currency sign and suffix stay together on one line in each tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags label budgets and show no state such as pending or approved."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Each tag is a number in millions of dollars, with no status wording to capitalize."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "All three fills are beige, and the values remain distinct because the numbers are printed."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The beige tags share a top edge and sit flush left with their respective descriptions."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The three amount tags use an identical beige treatment."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The amount tags use almost black text on light beige."
+      }
+    },
+    "midnight": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The white $14M figure is immediately followed by the plan for 40 stores across Belgium, the Netherlands and Luxembourg over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The only figures beyond the ask and rollout are tied to operating and launch costs."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "The block gives one big $14M request and shows the components underneath."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The white funding figure is the largest element, and the smaller allocations are separated below by a band of space and thin dividers."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "The row contains three uses, one underneath each divider."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical graphic appears alongside the funding text."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The white headline states a budget request above a breakdown in words and figures."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is a single funding figure and the slide has no ONS plot."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The very first thing in the headline is the $14M amount."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The sentence fragment beneath the amount describes what the project will do, where and over what period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows spending categories and has no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading specifies a dollar amount for the 18-month store expansion."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bright white headline and purpose line contrast strongly with the deep navy field."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each pill carries a short dollar value, such as $3.6M."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each amount fits on a single line in its navy pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The pill contents label allocations and do not express status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The rounded pills show only currency values without any sentence-case status text."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The white currency values communicate each amount with a shared navy pill treatment."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The three pills sit on the same horizontal row and share each description's left edge."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The same navy fill is used behind all three allocation values."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The pills use nearly white type on dark blue, so the values remain prominent."
+      }
+    },
+    "neutral": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The block gives $14M for opening 40 stores in three named countries over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The smaller figures describe specific spending and there is no visible valuation, equity percentage or other deal term."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "One $14M figure serves as the request and the smaller figures are assigned to costs."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The request uses the largest type and the three uses sit below it in smaller type under gray rules."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "The three uses are fit-out, stock and wages, and launch marketing."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The only exhibit is a written budget breakdown with no plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The block presents a request and its cost allocations as text."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "A short dollar figure heads the funding block, which has no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts the $14M figure before the explanation of the rollout."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The supporting headline line gives the store count, places and timescale for the request."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no architecture drawing among the three budget columns."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The two headline lines show a total funding request for an 18-month store opening program."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline and purpose line use near-black lettering on white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The light gray tags each contain a compact amount in millions."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each of the three amounts appears on a single line inside its pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The pills show dollar allocations with no status to describe."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The pills contain currency figures and no status words."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The numerals carry the distinction between all three amounts, with the associated uses immediately below."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The three pills line up horizontally and align left with their own text blocks."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Each monetary tag uses the same very light gray pill fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Black dollar figures contrast clearly with the light gray pill backgrounds."
+      }
+    },
+    "technical": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "The $14M headline is paired with a line specifying 40 new stores in Belgium, the Netherlands and Luxembourg over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The block itemizes spending on store preparation, stock and wages, and launch marketing without naming any deal conditions."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "The bold total is the single amount requested, with three smaller allocations below."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "The heavy $14M at the top is larger than the purpose line and the allocation figures under the dividers."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "There is one spending item in each of three columns."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The numbers are displayed as text beside spending descriptions and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The header states the funding needed for the rollout and there is no plotted result."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The largest text is a four-character amount and no ONS chart is shown."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first line names the funding amount and the next line explains its purpose."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The smaller bold line specifies the location and duration of the store opening plan rather than describing a statistical graphic."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide contains a three-column allocation breakdown and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header identifies the funds requested in dollars for the named store rollout over 18 months."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The main amount and purpose line use dark navy on a very pale blue-gray background."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The small tags show brief dollar amounts like $8.4M."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each figure is printed on one line in its small rounded box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags quantify spending and contain no status designation."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag contents are monetary figures without a status label."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The dollar values are written out in the tags and the same blue-gray fill is used for all three."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "All three tags share the same top edge and align to the start of their use descriptions."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The three boxes have matching pale blue-gray fills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy numerals and currency marks are clearly visible on the lighter boxes."
+      }
+    }
+  }
+}

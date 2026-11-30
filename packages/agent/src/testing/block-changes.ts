@@ -172,6 +172,21 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     items: ["Procurement\nFewer suppliers", "IT", "Facilities"],
     marker: "number",
   },
+  "message-with-support": {
+    message: "The Leeds plant costs more than it earns",
+    supports: [
+      { heading: "Falling orders", body: "Orders fell 22% in two years", icon: "" },
+      { heading: "Rising costs", body: "Energy now takes 31% of its budget", icon: "" },
+    ],
+  },
+  "the-ask": {
+    figure: "",
+    ask: "Approve closing the Leeds plant by June",
+    uses: [
+      { amount: "", use: "Staff offered roles in Sheffield" },
+      { amount: "", use: "Orders moved within eight weeks" },
+    ],
+  },
   timeline: {
     steps: [
       { date: "May", label: "Sign the lease", note: "Two sites" },
