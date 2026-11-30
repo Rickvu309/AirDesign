@@ -275,7 +275,13 @@ const rows = [
   },
   { name: "commit-titles", kind: "rule", command: "node", args: ["scripts/commit-titles.mjs"], verdict: "warn" },
   { name: "broad-kill", kind: "rule", command: "node", args: ["scripts/broad-kill.mjs"] },
-  { name: "typed-values", kind: "rule", command: "node", args: ["scripts/typed-values.mjs"] },
+  {
+    name: "typed-values",
+    kind: "rule",
+    command: "node",
+    args: ["scripts/typed-values.mjs"],
+    gate: { order: 21 },
+  },
   { name: "conflict-markers", kind: "rule", command: "node", args: ["scripts/conflict-markers.mjs"], verdict: "warn" },
   {
     name: "migration-numbers",
