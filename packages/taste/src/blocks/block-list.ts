@@ -22,6 +22,7 @@ import { findingsAndImplications } from "./findings-and-implications.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
 import { gantt } from "./gantt.js"
+import { gauge } from "./gauge.js"
 import { goalTree } from "./goal-tree.js"
 import { heroPicture } from "./hero-picture.js"
 import { histogram } from "./histogram.js"
@@ -112,6 +113,7 @@ export const definitions = [
   flowchart,
   funnel,
   gantt,
+  gauge,
   goalTree,
   heroPicture,
   histogram,

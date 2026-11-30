@@ -1,0 +1,137 @@
+{
+  "name": "gauge",
+  "kind": "block",
+  "layout": "plot",
+  "job": "One value on an arc between a minimum and a maximum, with an optional target or bands. Use it to show one measure against fixed limits, such as a score out of 100 or a share of capacity. Several measures, or one measure over time, go to bars or columns.",
+  "references": [
+    {
+      "title": "EY, Work Reimagined 2022 survey findings",
+      "url": "https://assets.dm.ux.sap.com/au-hr-connect-2022/pdfs/partner_presentation_ey_work_reimagined_2022_survey_findings.pdf",
+      "page": 9,
+      "what was measured": "A near variant: a single-value ring, not a half or three-quarter dial. “82% of employees say more can be done”: a filled arc of 284° on a 360° hairline track. Outer radius 135.7 px, arc 21.2 px thick (15.6% of the radius); the value printed in the centre at 64.1 px (47.2% of the radius). No minimum, maximum, target or bands. Chart 270.4 px wide."
+    },
+    {
+      "title": "EY-Parthenon, Generative AI in wealth and asset management: survey highlights, 2024",
+      "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/industries/wealth-asset-management/documents/ey-gl-genai-wam-survey-highlights-03-2024.pdf",
+      "page": 7,
+      "what was measured": "A near variant: a donut of one share. 75% “yes” as a 270° arc with the remaining 25% in grey. Outer radius 88.3 px, ring 49.9% of the radius; values on the segments at 15.8 px (17.9% of the radius). No target or bands. Chart 249.9 px wide."
+    },
+    {
+      "title": "Accenture for nbn co, The nbn effect: how the nbn network adds value to our lives, 2021",
+      "url": "https://www.nbnco.com.au/content/dam/nbn/documents/media-centre/media-statements/2021/accenture-consumer-value-report-2021.pdf.coredownload.pdf",
+      "page": 20,
+      "what was measured": "Fitted at 2 px/pt (page [960, 540] pt). The weakest near variant: 169 hours split 90 and 79 as two pulled-apart arcs (197° and 179°). Outer radius about 230 px, ring about 40% of the radius (approximate); the total printed at 64.1 px (27.9% of the radius). Chart 496.1 px wide."
+    }
+  ],
+  "rules": [
+    {
+      "id": "gauge-one-measure",
+      "rule": "Does the gauge show a single measure against fixed limits? Several measures to compare go to a bar block, one measure over time to a column or line block.",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 2.2 Replace gauges, speedometers (bars for structures, columns for development over time)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gauge-value-printed",
+      "rule": "Is the value printed as a number with its unit, large, inside or under the arc?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #2 Supplying inadequate context for the data (a gauge whose value can only be estimated tells us nothing); observed in 3 of 3 references"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gauge-limits-labelled",
+      "rule": "Are the minimum and maximum of the arc labelled with numbers?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #2 (a quantitative scale helps only if it is labelled with numbers)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gauge-context",
+      "rule": "Does the gauge say whether the value is good: a target marked on the arc, named bands, or a comparison in the label (“vs 70% target”)?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #2 (one or more comparative measures, such as a target, and a quick means to judge the qualitative state)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gauge-bands",
+      "rule": "If bands mark poor, fair and good, are there two to five of them (ideally three), each told apart by more than hue (shades of one hue, or each band named)?",
+      "source": {
+        "id": "FEW-BULLET",
+        "section": "The Qualitative Ranges (at most five, ideally three; intensities of a single hue rather than distinct hues); WCAG-COLOR 1.4.1"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gauge-flat",
+      "rule": "Is the dial flat and plain, with no bevel, shadow, needle hub ornament or speedometer face?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #11 Cluttering the screen with useless decoration (displays made to look like control panels)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gauge-filled-arc",
+      "rule": "Is the value shown by a filled arc from the minimum, on a quieter track (thinner or lower in contrast than the fill) that shows the rest of the range?",
+      "source": {
+        "id": "REF-EY-WORK-REIMAGINED-2022",
+        "section": "PDF p. 9, filled arc on a hairline track. Observed in 3 of 3 references (all near variants); fewer than four, so held as convention"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 400 × 280 px: a half arc of 160 px outer radius (320 px wide), the value at about 60 px type inside it, and the minimum and maximum labels at our 20 px chart type beside the arc ends. Below it, refuse and name the minimum; a smaller box takes the KPI block."
+    },
+    {
+      "case": "Two or more measures",
+      "expected": "Refuse; IBCS EX 2.2 sends several measures to a bar block, or to the target against actual block when each has a target."
+    },
+    {
+      "case": "A value past the maximum",
+      "expected": "Fill the arc to the end, print the true value and mark it “above range”; never wrap the arc round."
+    },
+    {
+      "case": "A value below the minimum, or negative",
+      "expected": "Leave the arc empty, print the true value and mark it “below range”."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Draw the empty track and print “n/a”; never a zero fill."
+    },
+    {
+      "case": "No natural maximum (revenue, headcount)",
+      "expected": "Refuse; a gauge needs fixed limits. Use the KPI block with a delta or a target."
+    }
+  ],
+  "measures": [
+    {
+      "id": "gauge-arc-thickness",
+      "what": "Arc thickness as a share of the outer radius",
+      "how": "Subtract the inner radius of the filled arc from its outer radius. Divide by the outer radius. Multiply by 100.",
+      "min": 15.6,
+      "max": 49.9,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, all single-value rings rather than half dials; no true gauge was found in expert work. Thin evidence."
+    },
+    {
+      "id": "gauge-value-size",
+      "what": "Font size of the printed value as a share of the outer radius",
+      "how": "Divide the font size of the value text by the outer radius of the arc. Multiply by 100.",
+      "min": 17.9,
+      "max": 47.2,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits; near variants only. Thin evidence."
+    }
+  ]
+}

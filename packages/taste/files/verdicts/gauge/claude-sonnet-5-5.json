@@ -1,0 +1,576 @@
+{
+  "block": "gauge",
+  "definition": "sha256:49d9187dc71944da405fd137e40ca84dfb6263da3a88a3b3bf558abb471e4271",
+  "checklist": "sha256:308b9744fe3b5f565756f963a40abb3e79f79d658041cf258c069a9c0441c441",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "gauge-one-measure": {
+        "answer": "yes",
+        "evidence": "One half-circle dial showing only the recycling rate of 48% against a 0% to 100% range; no second measure or time series."
+      },
+      "gauge-value-printed": {
+        "answer": "yes",
+        "evidence": "A large bold dark '48%' sits inside the arc with its percent unit, far bigger than any other text on the dial."
+      },
+      "gauge-limits-labelled": {
+        "answer": "yes",
+        "evidence": "'0%' under the left foot and '100%' under the right foot of the arc, both small slate-grey numbers."
+      },
+      "gauge-context": {
+        "answer": "yes",
+        "evidence": "A short dark tick crosses the track just right of the fill end and 'Target 55%' is printed under the value."
+      },
+      "gauge-bands": {
+        "answer": "yes",
+        "evidence": "No poor/fair/good bands are drawn, only one blue fill and one grey track, so the band rule does not apply."
+      },
+      "gauge-flat": {
+        "answer": "yes",
+        "evidence": "Flat solid blue arc and flat grey track on white; no bevel, shadow, hub or speedometer face, only a thin target tick."
+      },
+      "gauge-filled-arc": {
+        "answer": "yes",
+        "evidence": "Saturated blue fill runs from the 0% end to just under 50%; the remainder is a pale grey track with far lower contrast than the fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Target 55%' names the target, matches the '55% target' in the headline and the single tick at the matching arc position; 0%/100% sit under the arc ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The dial label says 'Target 55%' and the headline says '55% target': the same plain word for the same thing."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text (0%, 100%, Target 55%, 48%, title, subtitle) runs horizontally; only the tick line is tilted and it is not text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names exist; labels are just '0%', '100%' and 'Target 55%', so nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or beside-bar labels in this gauge, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Every label, including 0%, 100% and Target 55%, is set in a clean sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard % sign is used; no invented abbreviation appears in any label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey '0%' and '100%' and near-black 'Target 55%' on pure white are clearly legible, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold two-line title at top left: 'Recycling reached 48%, seven points short of the 55% target'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the dial shows: 48% against a 55% target, seven points short (55 minus 48 is 7)."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline counts 10 words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the subject and value, 'Recycling reached 48%', before the gap to target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Household waste reused, recycled or composted in the county, 2025-26, %': measure, coverage (the county), period and unit all present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a statistical gauge, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the title still names the measure, unit (%) and period via the subtitle, so nothing is missing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate-grey subtitle on white are both easily readable, above 4.5:1."
+      }
+    },
+    "consulting": {
+      "gauge-one-measure": {
+        "answer": "yes",
+        "evidence": "A single half-circle dial with one value, 48%, on a 0% to 100% scale; nothing else is compared."
+      },
+      "gauge-value-printed": {
+        "answer": "yes",
+        "evidence": "A large dark serif '48%' with its percent sign is centred inside the arc, the biggest text on the dial."
+      },
+      "gauge-limits-labelled": {
+        "answer": "yes",
+        "evidence": "'0%' sits under the left end and '100%' under the right end of the arc in grey sans text."
+      },
+      "gauge-context": {
+        "answer": "yes",
+        "evidence": "A dark tick on the track just past the fill end marks the goal and 'Target 55%' is written beneath the value."
+      },
+      "gauge-bands": {
+        "answer": "yes",
+        "evidence": "No bands are drawn, just a bright blue fill and a grey track, so the band rule does not apply."
+      },
+      "gauge-flat": {
+        "answer": "yes",
+        "evidence": "Solid flat bright-blue arc over a flat light-grey track on white, with no gradient, shadow, hub or dial face."
+      },
+      "gauge-filled-arc": {
+        "answer": "yes",
+        "evidence": "Vivid blue fill starts at the 0% end and stops just before the top; the remaining range is a pale grey track much quieter than the fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Target 55%' clearly names the target, echoing the '55% target' in the headline, with one tick on the arc at that spot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The dial says 'Target 55%' and the headline says '55% target'; the same word is used throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "0%, 100%, Target 55% and the big 48% are all set horizontally; only the tick mark is slanted."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are only '0%', '100%' and 'Target 55%'; no long category name needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present, so there are no bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The small labels 0%, 100% and Target 55% are sans serif; only the big value is a serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the % sign appears; no abbreviation was made up to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey '0%' and '100%' and black 'Target 55%' on white read clearly and clear 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title above the dial: 'Recycling reached 48%, seven points short of the 55% target'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline gives the finding the exhibit shows: 48% reached against a 55% target, a seven-point gap."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 10 words, within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It starts with 'Recycling reached 48%', the key fact, then the shortfall."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'Household waste reused, recycled or composted in the county, 2025-26, %' gives measure, coverage, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is a statistical gauge rather than a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the measure, unit and period are in any case in the title and subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and medium-grey subtitle on white are crisp and clear 4.5:1."
+      }
+    },
+    "editorial": {
+      "gauge-one-measure": {
+        "answer": "yes",
+        "evidence": "One semicircular dial for one value, 48%, between 0% and 100%; no other measures or time points."
+      },
+      "gauge-value-printed": {
+        "answer": "yes",
+        "evidence": "A big near-black serif '48%' with its % unit fills the middle of the arc, clearly the focal number."
+      },
+      "gauge-limits-labelled": {
+        "answer": "yes",
+        "evidence": "'0%' under the left foot and '100%' under the right foot, in warm grey sans text."
+      },
+      "gauge-context": {
+        "answer": "yes",
+        "evidence": "A thin dark tick on the track just beyond the rust fill marks the goal, and 'Target 55%' is printed under the value."
+      },
+      "gauge-bands": {
+        "answer": "yes",
+        "evidence": "There are no bands, only a rust fill and a warm grey track, so the band rule does not apply."
+      },
+      "gauge-flat": {
+        "answer": "yes",
+        "evidence": "Flat rust-coloured arc and flat stone-grey track on a cream page; no bevel, shadow, hub or speedometer styling."
+      },
+      "gauge-filled-arc": {
+        "answer": "yes",
+        "evidence": "Rust fill starts at the 0% end and runs to about 48%; the rest is a pale warm-grey track with much lower contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Target 55%' names what the tick means and agrees with '55% target' in the headline."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Target 55%' on the dial matches the headline's '55% target'; the same plain term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All words and numbers are set horizontally; only the tick line leans slightly."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The labels are just '0%', '100%' and 'Target 55%', so none is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear on this slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels 0%, 100% and Target 55% are set in sans serif; only the hero value uses serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation beyond the % sign is used in any label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey '0%' and '100%' and near-black 'Target 55%' on cream stay legible, about 5:1 or better."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at the top left reads 'Recycling reached 48%, seven points short of the 55% target'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states exactly what the dial shows: 48% versus the 55% target, seven points short."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words in the headline, under the 15-word cap."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with 'Recycling reached 48%', the main result, before the comparison."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Household waste reused, recycled or composted in the county, 2025-26, %' names the measure, coverage, year and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here; this is a statistical gauge so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the measure with unit and period are still given in the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and warm grey subtitle on cream are both easy to read, above 4.5:1."
+      }
+    },
+    "midnight": {
+      "gauge-one-measure": {
+        "answer": "yes",
+        "evidence": "A single half-circle on a dark navy slide shows one value, 48%, over a 0% to 100% range."
+      },
+      "gauge-value-printed": {
+        "answer": "yes",
+        "evidence": "A large white sans '48%' with its % sign sits inside the arc, easily the largest text on the dial."
+      },
+      "gauge-limits-labelled": {
+        "answer": "yes",
+        "evidence": "'0%' and '100%' appear in light slate text beneath the two ends of the arc."
+      },
+      "gauge-context": {
+        "answer": "yes",
+        "evidence": "A white tick sits on the dark track just past the fill end and 'Target 55%' is printed under the value."
+      },
+      "gauge-bands": {
+        "answer": "yes",
+        "evidence": "No poor/fair/good bands are drawn, just a light-blue fill and a dark track, so the rule does not apply."
+      },
+      "gauge-flat": {
+        "answer": "yes",
+        "evidence": "Flat light-blue arc over a flat dark-slate track on navy; no glow, bevel, shadow, hub or dial face."
+      },
+      "gauge-filled-arc": {
+        "answer": "yes",
+        "evidence": "Bright light-blue fill runs from the 0% end to just under the top; the unfilled range is a dark slate track far dimmer than the fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Target 55%' says what the white tick is and matches '55% target' in the headline."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Dial label 'Target 55%' and headline '55% target' use the same word."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every piece of text is horizontal; only the tick mark is tilted."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Only short labels ('0%', '100%', 'Target 55%') are used, so no long names appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist in this gauge, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels, including the large value, are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing is abbreviated except the standard % sign."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate '0%' and '100%' and white 'Target 55%' on dark navy are high contrast, well over 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title at upper left: 'Recycling reached 48%, seven points short of the 55% target'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding visible on the dial: 48% reached, 55% target, seven points short."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 10 words, fewer than 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key result 'Recycling reached 48%' comes first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle 'Household waste reused, recycled or composted in the county, 2025-26, %' covers measure, coverage, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; this is a statistical gauge, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; measure, unit and period are still stated in the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light slate subtitle on dark navy are clearly legible, above 4.5:1."
+      }
+    },
+    "neutral": {
+      "gauge-one-measure": {
+        "answer": "yes",
+        "evidence": "One half-circle gauge shows a single value, 48%, against fixed 0% and 100% ends."
+      },
+      "gauge-value-printed": {
+        "answer": "yes",
+        "evidence": "'48%' in large bold black sans is printed inside the arc with its percent unit."
+      },
+      "gauge-limits-labelled": {
+        "answer": "yes",
+        "evidence": "'0%' sits under the left end and '100%' under the right end of the arc in grey text."
+      },
+      "gauge-context": {
+        "answer": "yes",
+        "evidence": "A black tick on the track just past the fill end marks the goal and 'Target 55%' is written under the value."
+      },
+      "gauge-bands": {
+        "answer": "yes",
+        "evidence": "No bands are drawn, only a medium-blue fill and a pale grey track, so the band rule does not apply."
+      },
+      "gauge-flat": {
+        "answer": "yes",
+        "evidence": "Flat solid blue arc and flat light-grey track on white; no bevel, shadow, hub or speedometer face."
+      },
+      "gauge-filled-arc": {
+        "answer": "yes",
+        "evidence": "The blue fill starts at the 0% end and ends at about 48%; the rest is a pale grey track with much weaker contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Target 55%' tells the reader what the tick is and repeats the headline's '55% target'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same word, target, is used on the dial ('Target 55%') and in the headline ('55% target')."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text lines are horizontal; only the tick line is slanted and it carries no text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Only '0%', '100%' and 'Target 55%' are used as labels; none is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars here, so no bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels, including the value, use a plain sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the % sign is used; no new abbreviation is introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey '0%' and '100%' and black 'Target 55%' on white are easily readable, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title at upper left: 'Recycling reached 48%, seven points short of the 55% target'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says what the dial shows: 48% against the 55% target, seven points short."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 10 words long, within 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Recycling reached 48%' leads the title, so the key information comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'Household waste reused, recycled or composted in the county, 2025-26, %' names measure, coverage, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; it is a statistical gauge so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the subtitle still gives measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and dark grey subtitle on white are crisp and well above 4.5:1."
+      }
+    },
+    "technical": {
+      "gauge-one-measure": {
+        "answer": "yes",
+        "evidence": "One semicircular dial shows one value, 48%, on a fixed 0% to 100% range; no other series."
+      },
+      "gauge-value-printed": {
+        "answer": "yes",
+        "evidence": "Large heavy navy '48%' with its % sign sits inside the arc, the dominant number on the dial."
+      },
+      "gauge-limits-labelled": {
+        "answer": "yes",
+        "evidence": "'0%' under the left end and '100%' under the right end of the arc, in slate-blue text."
+      },
+      "gauge-context": {
+        "answer": "yes",
+        "evidence": "A dark tick on the track just past the fill end marks the goal and 'Target 55%' appears under the value."
+      },
+      "gauge-bands": {
+        "answer": "yes",
+        "evidence": "No bands are drawn, just a deep-blue fill and a pale blue-grey track, so the band rule does not apply."
+      },
+      "gauge-flat": {
+        "answer": "yes",
+        "evidence": "Flat solid navy-blue arc on a flat pale track over an off-white page; no bevel, shadow, hub or dial face."
+      },
+      "gauge-filled-arc": {
+        "answer": "yes",
+        "evidence": "The deep blue fill starts at the 0% end and reaches about 48%; the remainder is a pale blue-grey track far lower in contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Target 55%' names the tick's meaning and agrees with the '55% target' in the title."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Target 55%' on the dial and '55% target' in the headline use the same plain word."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, title and subtitle run horizontally; only the tick line is tilted."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Only short labels ('0%', '100%', 'Target 55%') appear, so none needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are in this block, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels, including 0%, 100% and Target 55%, are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviation-like mark is the standard % sign; none is invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue '0%' and '100%' and dark navy 'Target 55%' on near-white are clear, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title at top left: 'Recycling reached 48%, seven points short of the 55% target'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the result the dial shows: 48% against a 55% target, seven points short."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 10 words, below the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with 'Recycling reached 48%', the key result, before the gap."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle 'Household waste reused, recycled or composted in the county, 2025-26, %' gives measure, coverage, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a statistical gauge, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the subtitle already states the measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy title and slate subtitle on the near-white page are easy to read, over 4.5:1."
+      }
+    }
+  }
+}
