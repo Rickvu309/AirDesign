@@ -1,5 +1,6 @@
-import { choice, type Emphasis, focusIn, type Row } from "../block-props.js"
+import { blockRules, choice, type Emphasis, focusIn, type Row } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
+import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/definition.js"
 
 export const order = (fallback: "ranked" | "given") => choice(["ranked", "given"], fallback)
@@ -7,6 +8,48 @@ export const titleMeaning = 'text in bold stating the finding, or "" if the slid
 export const subtitleMeaning = "text naming the measure, scope, period and unit"
 export const focusMeaning = 'text matching the row the title is about, or "" to paint every row in the accent'
 export const suffixMeaning = "text after every value, such as %"
+export const noteMeaning =
+  'text under the chart saying why a period has no value, such as "2020: no survey"; needed when a value is null'
+
+const rules = blockRules({ periodNames: 12 })
+
+export const lastOf = (values: readonly (number | null)[]) => values.findLastIndex((value) => value !== null)
+
+function namedPeriods(count: number): ReadonlySet<number> {
+  const every = Math.ceil(count / rules.periodNames)
+  const last = count - 1
+  const named = Array.from({ length: count }, (_, i) => i).filter(
+    (i) => i === last || (i % every === 0 && last - i >= every),
+  )
+  return new Set(named)
+}
+
+const hug = { w: "hug", h: "hug" } as const
+
+export const valueTicks = (ticks: Ticks, kit: Kit) =>
+  ticks.at.flatMap((tick, i) => [
+    ...(tick === 0 ? [] : [kit.part("gridline", { name: `Gridline ${String(i + 1)}` }, { plot: { y: tick } })]),
+    kit.part(
+      "label",
+      { name: `Tick ${String(i + 1)}`, text: ticks.printed[i], emphasis: "muted", size: "caption", side: "left" },
+      { plot: { x: "start", y: tick }, sizing: hug },
+    ),
+  ])
+
+export function periodLabels(periods: readonly string[], y: number, kit: Kit) {
+  const named = namedPeriods(periods.length)
+  return periods.flatMap((period, i) =>
+    named.has(i)
+      ? [
+          kit.part(
+            "label",
+            { name: `Period ${String(i + 1)}`, text: period, emphasis: "muted", size: "caption", side: "below" },
+            { plot: { x: i, y } },
+          ),
+        ]
+      : [],
+  )
+}
 
 const isOther = ([name]: Row) => Number(name === "Other")
 const isMissing = ([, value]: Row) => Number(value === null)
@@ -58,6 +101,7 @@ export function chartFrame(
   header: { readonly title: string; readonly subtitle: string },
   plot: LayoutFrame,
   kit: Kit,
+  note = "",
 ): LayoutFrame {
   return {
     type: "frame",
@@ -89,6 +133,7 @@ export function chartFrame(
         ],
       },
       plot,
+      ...(note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]),
     ],
   }
 }

@@ -1,20 +1,19 @@
 import { BlockPropertyError, blockRules, names, type Row, series, text } from "../block-props.js"
 import { niceTicks } from "../nice-ticks.js"
-import { chartFrame, digitsOf, lit, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
+import {
+  chartFrame,
+  digitsOf,
+  lastOf,
+  lit,
+  periodLabels,
+  shown,
+  signed,
+  subtitleMeaning,
+  suffixMeaning,
+  titleMeaning,
+  valueTicks,
+} from "./chart.js"
 import { defineBlock } from "./definition.js"
-
-const rules = blockRules({ periodNames: 12 })
-
-const lastOf = (values: readonly (number | null)[]) => values.findLastIndex((value) => value !== null)
-
-function namedPeriods(count: number): ReadonlySet<number> {
-  const every = Math.ceil(count / rules.periodNames)
-  const last = count - 1
-  const named = Array.from({ length: count }, (_, i) => i).filter(
-    (i) => i === last || (i % every === 0 && last - i >= every),
-  )
-  return new Set(named)
-}
 
 export const line = defineBlock({
   name: "line",
@@ -61,7 +60,6 @@ export const line = defineBlock({
     const digits = digitsOf(values)
     const ticks = niceTicks(values)
     const last = periods.length - 1
-    const shownPeriods = namedPeriods(periods.length)
     const across = (i: number) => i / last
     const down = (value: number) => (ticks.high - value) / (ticks.high - ticks.low)
     const paired = given.length === 2 && given.every(([, each]) => each[last] !== null)
@@ -84,38 +82,9 @@ export const line = defineBlock({
           },
         },
         children: [
-          ...ticks.at.flatMap((tick, i) => [
-            ...(tick === 0 ? [] : [kit.part("gridline", { name: `Gridline ${String(i + 1)}` }, { plot: { y: tick } })]),
-            kit.part(
-              "label",
-              {
-                name: `Tick ${String(i + 1)}`,
-                text: ticks.printed[i],
-                emphasis: "muted",
-                size: "caption",
-                side: "left",
-              },
-              { plot: { x: "start", y: tick }, sizing: { w: "hug", h: "hug" } },
-            ),
-          ]),
+          ...valueTicks(ticks, kit),
           kit.part("reference-line", { name: "Zero line", orientation: "horizontal" }, { plot: { y: 0 } }),
-          ...periods.flatMap((period, i) =>
-            shownPeriods.has(i)
-              ? [
-                  kit.part(
-                    "label",
-                    {
-                      name: `Period ${String(i + 1)}`,
-                      text: period,
-                      emphasis: "muted",
-                      size: "caption",
-                      side: "below",
-                    },
-                    { plot: { x: i, y: ticks.low } },
-                  ),
-                ]
-              : [],
-          ),
+          ...periodLabels(periods, ticks.low, kit),
           ...(marker === ""
             ? []
             : [

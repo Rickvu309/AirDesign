@@ -17,8 +17,10 @@ import { bindingProblem, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
 import { variablesOf } from "../variables.js"
 import { architecture } from "./architecture.js"
+import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { column } from "./column.js"
+import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
 import { issueTree } from "./issue-tree.js"
@@ -40,8 +42,10 @@ import { waterfall } from "./waterfall.js"
 
 const definitions = [
   architecture,
+  area,
   bar,
   column,
+  columnWithLine,
   comparison,
   driverEquation,
   issueTree,

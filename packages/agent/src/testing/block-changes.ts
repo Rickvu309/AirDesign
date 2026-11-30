@@ -30,6 +30,23 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     marker: "",
     suffix: "k",
   },
+  area: {
+    periods: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    series: [
+      ["Retail", [12, 14, null, 15, 18, 21]],
+      ["Wholesale", [30, 28, 27, 29, 31, 30]],
+    ],
+    focus: "Retail",
+    note: "Mar: till outage, no count",
+    title: "",
+  },
+  "column-with-line": {
+    periods: ["Q1", "Q2", "Q3", "Q4"],
+    columns: [["Net cash flow, $B", [12, -8, 20, 15]]],
+    line: [["Return on capital, %", [6.1, 4.2, null, 7.5]]],
+    note: "Q3: return not yet audited",
+    title: "",
+  },
   "stacked-column": {
     periods: ["2025", "2026"],
     parts: [

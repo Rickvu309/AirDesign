@@ -1,0 +1,147 @@
+{
+  "name": "area",
+  "kind": "block",
+  "layout": "plot",
+  "job": "A filled line, single or stacked. Use it to show volume over time.",
+  "references": [
+    {
+      "title": "Bain & Company, 2023 Global Private Equity Report, roadshow deck",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 8,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Two single-series areas side by side, “Average EBITDA purchase price multiple for leveraged buyout transactions”, US and Europe, 2000 to 2022, light grey fill from a zero baseline with the series drawn as a red line on top, latest value 11.9x and 10.7x printed at the right. US area [139.9, 401.0, 895.0, 921.4], 755.0 × 520.3 px, aspect 1.45; Europe 756.1 × 545.0 px, aspect 1.39. Width 39.3% of slide width each."
+    },
+    {
+      "title": "McKinsey, COVID-19 briefing note: global health and crisis response, March 2020",
+      "url": "https://confimprese.it/wp-content/uploads/2020/04/Mckinsey-Covid-19.pdf.pdf.pdf",
+      "page": 7,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Stacked area “Cumulative number of cases since March 1 – March 24, thousands”, 11 country series on 24 daily dates, zero baseline, key at the right in stack order. Union of area layers [148.6, 347.5, 1211.3, 845.5], 1062.7 × 498.0 px, aspect 2.13, width 55.3% of slide width. Eleven series, so this reference breaks the series limit below."
+    },
+    {
+      "title": "Strategy& (PwC), Electric vehicle sales review Q4 2022",
+      "url": "https://www.strategyand.pwc.com/tr/tr/pdf/electric-vehicle-sales-review-q4-2022.pdf",
+      "page": 17,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Stacked area “Global EV assembly by powertrain type, 2019 – 2028F”: BEV, PHEV, hybrid on a zero baseline, overlaid with three growth lines on a second axis, key below. Union of area layers [269.0, 446.2, 1553.8, 885.8], 1284.7 × 439.6 px, aspect 2.92, width 66.9% of slide width."
+    },
+    {
+      "title": "PwC for IAB, Podcast advertising revenue study, 2017",
+      "url": "https://www.iab.com/wp-content/uploads/2017/06/PwC_IAB-Podcast-Advertising-Study_FY2016_Final.pdf",
+      "page": 7,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Single-series area “Podcast advertising revenue, by quarter, 2015 – 2016 (in millions)”, eight quarters, values 24 px printed in the area, zero baseline, a trend line labelled “19% CQGR”. Area 1557.8 × 408.6 px, aspect 3.81, width 81.1% of slide width. Eight dates only."
+    }
+  ],
+  "rules": [
+    {
+      "id": "area-time",
+      "rule": "Is the horizontal axis continuous time with evenly scaled dates, not categories? Categories and a few irregular periods go to a column or stacked column block.",
+      "source": {
+        "id": "URB",
+        "section": "Area Charts / When to use an area chart"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "area-enough-points",
+      "rule": "Does each series have more than five dates? Five or fewer go to the column or stacked column block.",
+      "source": {
+        "id": "ONS-LINE",
+        "section": "When showing a small number of data points"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "area-zero",
+      "rule": "Does the value axis start at zero, with no break, so the filled height is the value?",
+      "source": {
+        "id": "URB",
+        "section": "Area Charts / Style tips (start the vertical axis at zero)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "area-parts-of-total",
+      "rule": "When areas are stacked, is each layer a part of the total shown by the top edge, never a rate or an overlapping value?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Data type (decision D13)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "area-series-count",
+      "rule": "Are there at most four stacked series (five only for an ordered scale), with small series combined into “Other”?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Limit to four categories within the stack (decision D12)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "area-baseline-series",
+      "rule": "Does the series that matters most, or the largest, sit directly on the baseline, with the layers in one stated order?",
+      "source": {
+        "id": "URB",
+        "section": "Area Charts / Style tips (order the segments in a logical fashion)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "area-direct-names",
+      "rule": "Is each series named in its area or at its right end, with a key above the plot only when names do not fit?",
+      "source": {
+        "id": "URB",
+        "section": "Area Charts / Style tips (directly label the series)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 760 × 440 px: the narrowest reference area spans 755 px (39.3% of slide width) at an aspect of at least 1.38, plus axis and series names. Below it, refuse and name the minimum; a narrow box takes a KPI with trend."
+    },
+    {
+      "case": "One series",
+      "expected": "Draw one area from zero and name the series in the header, with no key, as Bain and PwC do. If the level need not read as volume, the line block is simpler."
+    },
+    {
+      "case": "Five or more series",
+      "expected": "Combine the smallest into “Other” on top until four remain (five for an ordered scale), or split into small multiples on one scale. Eleven series, as in the McKinsey COVID chart, are refused."
+    },
+    {
+      "case": "Long series names",
+      "expected": "Place names at the right end of each layer, wrapped on word boundaries; when layers are too thin, move to a key above the plot in stack order."
+    },
+    {
+      "case": "A missing period",
+      "expected": "Break the area at the gap and say why in a note; never join across it."
+    },
+    {
+      "case": "Negative values or series that cross",
+      "expected": "Refuse the stacked area; negatives and crossings go to a line block or small multiples."
+    },
+    {
+      "case": "Five or fewer dates",
+      "expected": "Refuse the area and draw a column or stacked column block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "area-aspect",
+      "what": "Area width to height",
+      "how": "Take the union of the area layers. Divide its width by its height.",
+      "min": 1.38,
+      "max": 3.82,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five exhibits from four decks (Bain twice on one slide, McKinsey, Strategy&, PwC)."
+    },
+    {
+      "id": "area-width-share",
+      "what": "Area width as a share of slide width",
+      "how": "Divide the width of the union of area layers by 1920. Multiply by 100.",
+      "min": 39.3,
+      "max": 81.2,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Four slides; the Bain areas sit two to a slide."
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import type { Layer } from "../layers.js"
 import { architecture } from "./architecture.js"
+import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { column } from "./column.js"
+import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
 import { issueTree } from "./issue-tree.js"
@@ -27,8 +29,10 @@ export type MeasureOf = (
 
 export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf>>>> = {
   architecture,
+  area,
   bar,
   column,
+  "column-with-line": columnWithLine,
   comparison,
   "driver-equation": driverEquation,
   "issue-tree": issueTree,
