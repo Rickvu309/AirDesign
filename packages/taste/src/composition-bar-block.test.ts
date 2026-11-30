@@ -1,3 +1,4 @@
+import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { accent, centre, drawn, middle, right } from "./testing/drawn-chart.js"
@@ -83,6 +84,39 @@ describe("the composition bar block", () => {
     expect(chart.opacity("Swatch: Disagree")).toBe(chart.opacity("Segment: Disagree"))
     expect(chart.problems()).toEqual([])
     expect(drawn("composition-bar", {}).has("Key")).toBe(false)
+  })
+
+  it("fills an ordered scale from the sequential ramp, light to dark, so no two parts look alike", () => {
+    const scale = ["Strongly disagree", "Disagree", "Neither", "Agree", "Strongly agree"]
+    const answers = (count: number, style: string) =>
+      drawn(
+        "composition-bar",
+        {
+          parts: scale
+            .slice(0, count)
+            .map((name, k) => [
+              name,
+              [12, 18, 20, 30, 20][k]! +
+                (k === 0 ? 100 - [12, 18, 20, 30, 20].slice(0, count).reduce((a, b) => a + b, 0) : 0),
+            ]),
+          focus: "",
+          order: "given",
+          scale: "ordered",
+        },
+        style,
+      )
+    const steps = (chart: ReturnType<typeof drawn>, count: number) =>
+      scale.slice(0, count).map((name) => doom.propOf(chart.node(`Segment: ${name}`)!, "bound")?.["fills.0.color"])
+    for (const style of ["clinical", "consulting", "editorial", "midnight", "neutral", "technical"]) {
+      const five = answers(5, style)
+      expect(steps(five, 5), style).toEqual([1, 2, 3, 4, 5].map((n) => `part.segment.sequential.${String(n)}`))
+      expect(five.problems(), style).toEqual([])
+      expect(five.text("Value: Agree").spans[0], style).toMatchObject({ color: { var: "background" } })
+      expect(five.text("Value: Neither").spans[0]?.color, style).toBeUndefined()
+    }
+    expect(steps(answers(2, "consulting"), 2)).toEqual(["part.segment.sequential.2", "part.segment.sequential.5"])
+    expect(steps(answers(3, "consulting"), 3)).toEqual([2, 4, 5].map((n) => `part.segment.sequential.${String(n)}`))
+    expect(steps(answers(4, "consulting"), 4)).toEqual([2, 3, 4, 5].map((n) => `part.segment.sequential.${String(n)}`))
   })
 
   it("refuses five unordered parts, shares that are not one whole and a missing share", () => {

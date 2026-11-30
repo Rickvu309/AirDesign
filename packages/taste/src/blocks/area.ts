@@ -1,11 +1,12 @@
 import { BlockPropertyError, blockRules, choice, focusIn, names, series, text, keysOf } from "../block-props.js"
 import { niceTicks } from "../nice-ticks.js"
 import { shades } from "../parts/segment.js"
-import { chartFrame, noteMeaning, periodLabels, subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
+import { chartFrame, noteMeaning, periodLabels, subtitleMeaning, swatchKey, titleMeaning, valueTicks } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const half = 1 / 2
 const rules = blockRules({ stacked: 4 })
+const forms = ["direct", "key-1", "key-2", "key-3", "key-4"] as const
 
 export const area = defineBlock({
   name: "area",
@@ -39,7 +40,8 @@ export const area = defineBlock({
     note: text("", noteMeaning),
   },
   variants: [],
-  build: ({ title, subtitle, periods, series: given, focus, scale, note }, kit) => {
+  forms,
+  build: ({ title, subtitle, periods, series: given, focus, scale, note }, kit, form) => {
     if (given.some(([, values]) => values.length !== periods.length))
       throw new BlockPropertyError(
         "series",
@@ -79,6 +81,33 @@ export const area = defineBlock({
     const across = (i: number) => i / last
     const down = (value: number) => (ticks.high - value) / (ticks.high - ticks.low)
     const single = stack.length === 1
+    const shadeOf = (k: number) => (k > 0 ? (shades[k - 1] ?? "lightest") : single ? "light" : "solid")
+    const nameOf = (k: number) => (k === 0 && !single ? `**${stack[k]![0]}**` : stack[k]![0])
+    const thinnest = stack
+      .map((_, k) => k)
+      .toSorted((a, b) => amounts[a]![end]! - amounts[b]![end]! || b - a)
+      .slice(0, Math.min(forms.indexOf(form), stack.length - 1))
+    const inKey = (k: number) => thinnest.includes(k)
+    const key =
+      thinnest.length === 0
+        ? undefined
+        : swatchKey(
+            stack
+              .flatMap((_, k) =>
+                inKey(k)
+                  ? [
+                      {
+                        key: keys[k]!,
+                        words: nameOf(k),
+                        name: `Label: ${keys[k]!}`,
+                        swatch: { emphasis: k === 0 ? "emphasised" : "default", shade: k > 0 ? shadeOf(k) : "darkest" },
+                      },
+                    ]
+                  : [],
+              )
+              .toReversed(),
+            kit,
+          )
     return chartFrame(
       "Area chart",
       "{layout.region.stack.w}",
@@ -102,7 +131,7 @@ export const area = defineBlock({
             kit.part("area", {
               name: `Area: ${keys[k]!}`,
               emphasis: k === 0 ? "emphasised" : "default",
-              shade: k > 0 ? (shades[k - 1] ?? "lightest") : single ? "light" : "solid",
+              shade: shadeOf(k),
               on: k === 0 ? "zero" : "area",
               points: periods.map((_, i) =>
                 missing[i] ? null : [across(i), down(below(k + 1, i)), down(below(k, i))],
@@ -122,22 +151,22 @@ export const area = defineBlock({
             { name: "Zero line", orientation: "horizontal" },
             { plot: { y: 0, align: "top-center" } },
           ),
-          ...stack.map(([name], k) =>
-            kit.part(
-              "label",
-              {
-                name: `Label: ${keys[k]!}`,
-                text: k === 0 && !single ? `**${name}**` : name,
-                size: "caption",
-                side: "right",
-              },
-              { plot: { x: "end", y: below(k, end) + amounts[k]![end]! * half }, sizing: { w: "hug", h: "hug" } },
-            ),
+          ...stack.flatMap((_, k) =>
+            inKey(k)
+              ? []
+              : [
+                  kit.part(
+                    "label",
+                    { name: `Label: ${keys[k]!}`, text: nameOf(k), size: "caption", side: "right" },
+                    { plot: { x: "end", y: below(k, end) + amounts[k]![end]! * half }, sizing: { w: "hug", h: "hug" } },
+                  ),
+                ],
           ),
         ],
       },
       kit,
       note,
+      key,
     )
   },
 })

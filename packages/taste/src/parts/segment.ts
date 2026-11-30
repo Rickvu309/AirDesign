@@ -1,4 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
+import { fillSettings, rampFills } from "../ramps.js"
 import { definePart } from "./define-part.js"
 
 export const shades = ["darkest", "dark", "light", "lightest"] as const
@@ -11,6 +12,7 @@ export const segment = definePart({
     name: text("Segment"),
     emphasis,
     shade: choice(shades, "darkest"),
+    ramp: choice(["none", ...rampFills], "none"),
     on: choice(["zero", "segment"], "zero"),
     orientation: choice(["vertical", "horizontal"], "vertical"),
   },
@@ -25,16 +27,21 @@ export const segment = definePart({
       lightest: "{part.segment.shade.lightest}",
     },
     gap: { weight: "{part.segment.gap}", color: "background" },
+    ramps: fillSettings("segment"),
   },
-  build: ({ name, emphasis, shade, on, orientation }, { lit, rest, shades, gap }) => ({
+  build: ({ name, emphasis, shade, ramp, on, orientation }, { lit, rest, shades, gap, ramps }) => ({
     type: "shape",
     name,
     props: {
       geometry: { kind: "rect" },
       sizing: orientation === "vertical" ? { w: "fill", h: "fixed" } : { w: "fixed", h: "fill" },
       radius: 0,
-      fills: [{ kind: "solid", color: { var: emphasis === "emphasised" ? lit : rest } }],
-      ...(emphasis === "emphasised" ? {} : { opacity: shades[shade] }),
+      ...(ramp !== "none"
+        ? { fills: [{ kind: "solid", color: ramps[ramp] }] }
+        : {
+            fills: [{ kind: "solid", color: { var: emphasis === "emphasised" ? lit : rest } }],
+            ...(emphasis === "emphasised" ? {} : { opacity: shades[shade] }),
+          }),
       ...(on === "segment"
         ? {
             strokes: [{ kind: "solid", color: { var: gap.color } }],

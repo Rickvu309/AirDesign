@@ -96,6 +96,37 @@ describe("the area block", () => {
     expect(bold(chart.text("Label: Stores"))).toBe(false)
   })
 
+  it("names only the thin layers that would collide in a key above the plot, the rest at their right end", () => {
+    const thin = {
+      series: [
+        ["Online", online],
+        ["Stores", stores],
+        ["Phone", phone.map((value) => value / 4)],
+        ["Mail order", phone.map((value) => value / 5)],
+      ],
+    }
+    for (const style of ["clinical", "consulting", "editorial", "midnight", "neutral", "technical"]) {
+      const chart = drawn("area", thin, style)
+      expect(chart.problems(), style).toEqual([])
+      const area = chart.at("Area: Online")
+      for (const name of ["Online", "Stores"]) {
+        expect(chart.has(`Key: ${name}`), style).toBe(false)
+        expect(chart.at(`Label: ${name}`).x, style).toBeCloseTo(right(area))
+      }
+      const keyed = ["Phone", "Mail order"].filter((name) => chart.has(`Key: ${name}`))
+      expect(keyed.length, style).toBeGreaterThan(0)
+      expect(
+        keyed.toSorted((a, b) => chart.at(`Key: ${a}`).x - chart.at(`Key: ${b}`).x),
+        style,
+      ).toEqual(["Mail order", "Phone"].filter((name) => keyed.includes(name)))
+      expect(bottom(chart.at("Key")), style).toBeLessThan(chart.at("Plot").y)
+      expect(chart.text("Label: Mail order").chars, style).toBe("Mail order")
+      expect(chart.has("Key: Mail order"), style).toBe(true)
+      expect(chart.opacity("Swatch: Mail order"), style).toBe(chart.opacity("Area: Mail order"))
+    }
+    expect(drawn("area", {}).has("Key")).toBe(false)
+  })
+
   it("puts the focus on the baseline and Other on top whatever order the series come in", () => {
     const chart = drawn("area", {
       series: [
