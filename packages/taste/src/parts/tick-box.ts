@@ -5,7 +5,7 @@ import { definePart } from "./define-part.js"
 export const answers = ["to do", "done", "not applicable"] as const
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-const tick = "M0.06 0.5 L0.22 0.34 L0.4 0.52 L0.78 0.14 L0.94 0.3 L0.4 0.84 Z"
+export const tickPath = "M0.06 0.5 L0.22 0.34 L0.4 0.52 L0.78 0.14 L0.94 0.3 L0.4 0.84 Z"
 
 export const tickBox = definePart({
   name: "tick-box",
@@ -33,7 +33,7 @@ export const tickBox = definePart({
           type: "shape" as const,
           name: "Tick",
           props: {
-            geometry: { kind: "path" as const, d: tick },
+            geometry: { kind: "path" as const, d: tickPath },
             box: at(glyph, glyph),
             sizing: { w: "fixed", h: "fixed" } as const,
             fills: [{ kind: "solid" as const, color: ink }],
