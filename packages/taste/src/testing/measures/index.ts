@@ -7,6 +7,7 @@ import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
+import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
 import { flowchart } from "./flowchart.js"
 import { howItWorks } from "./how-it-works.js"
@@ -18,6 +19,7 @@ import { optionsTable } from "./options-table.js"
 import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
+import { prosAndCons } from "./pros-and-cons.js"
 import { roadmap } from "./roadmap.js"
 import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
@@ -41,6 +43,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "column-with-line": columnWithLine,
   comparison,
   "composition-bar": compositionBar,
+  "do-and-dont": doAndDont,
   "driver-equation": driverEquation,
   flowchart,
   "how-it-works": howItWorks,
@@ -52,6 +55,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   pie,
   "plan-table": planTable,
   "process-flow": processFlow,
+  "pros-and-cons": prosAndCons,
   roadmap,
   "share-box": shareBox,
   "stacked-column": stackedColumn,

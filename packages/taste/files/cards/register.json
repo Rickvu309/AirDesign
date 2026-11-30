@@ -1540,6 +1540,13 @@
     "read": "summary"
   },
   {
+    "id": "REF-CANADA-A11Y-LOWVISION",
+    "title": "Government of Canada, Designing for users with low vision (accessibility poster, 2023)",
+    "url": "https://a11y.canada.ca/docs/posters/LowVision-en_2023.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
     "id": "REF-DC-MASTER-PLAN",
     "title": "DC Department of General Services and Marshall Moya Design, Master Plan Cons & Pros",
     "url": "https://dgs.dc.gov/sites/default/files/dc/sites/dgs/page_content/attachments/Pros%20%26%20Cons%20Doc%20%201.%202.%20%26%203.pdf",
@@ -1589,6 +1596,13 @@
     "read": "summary"
   },
   {
+    "id": "REF-HO-A11Y-POSTERS",
+    "title": "UK Home Office Digital, Data and Technology, Accessibility dos and don'ts posters",
+    "url": "https://raw.githubusercontent.com/UKHomeOffice/posters/master/accessibility/dos-donts/posters_en-UK/accessibility-posters-set.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
     "id": "REF-JETBRAINS-IDEA",
     "title": "JetBrains, IntelliJ IDEA reference card, Windows and Linux keymap",
     "url": "https://resources.jetbrains.com/storage/products/intellij-idea/docs/IntelliJIDEA_ReferenceCard.pdf",
@@ -1617,6 +1631,13 @@
     "read": "summary"
   },
   {
+    "id": "REF-MCK-DK-SUPPLY",
+    "title": "McKinsey for the Danish Energy Agency, Forsyningssektorens effektiviseringspotentiale",
+    "url": "https://ens.dk/media/1853/download",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
     "id": "REF-MCK-IACPM-GENAI-2025",
     "title": "IACPM and McKinsey, Gen AI in Credit Portfolio Management webinar, 2025",
     "url": "https://iacpm.org/wp-content/uploads/2025/03/IACPM-McKinsey-Gen-AI-Webinar-2025.pdf",
@@ -1634,6 +1655,13 @@
     "id": "REF-MCK-SOVEREIGN-AI-2026",
     "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
     "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-UKELEC",
+    "title": "McKinsey for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK",
+    "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
     "tier": 2,
     "read": "summary"
   },
@@ -1664,6 +1692,20 @@
     "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_immediate_next_steps_example_328ab76064.png",
     "tier": 2,
     "read": "summary"
+  },
+  {
+    "id": "REF-MINNESOTA-BRAND",
+    "title": "State of Minnesota, Minnesota Brand Style Guide, 2025 Edition",
+    "url": "https://mn.gov/mmb-stat/branding/minnesota-state-brand-style-guide.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "SPECTRUM-USAGE",
+    "title": "Adobe Spectrum, Usage (do, don't and neutral guideline blocks)",
+    "url": "https://spectrum.adobe.com/docs/pattern-library/usage",
+    "tier": 1,
+    "read": "full"
   },
   {
     "id": "GOVTASK",

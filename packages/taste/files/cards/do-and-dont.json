@@ -1,0 +1,149 @@
+{
+  "name": "do and don't",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Give guidance by contrast: what to do on one side, what to avoid on the other, each don't facing the do about the same thing, so the reader sees the fault and its fix together.",
+  "references": [
+    {
+      "title": "UK Home Office Digital, Data and Technology, Accessibility dos and don'ts posters: Designing for users of screen readers",
+      "url": "https://raw.githubusercontent.com/UKHomeOffice/posters/master/accessibility/dos-donts/posters_en-UK/accessibility-posters-set.pdf",
+      "page": 3,
+      "what was measured": "Poster 2 of the set. Source page [1590.0, 2328.0] pt, fitted at 0.464 px/pt. Content panel [19.9, 22.7, 717.7, 1019.2]; one vertical divider at x=367.0 running y 258.2 to 967.3, so the Do side is 347.1 wide and the Don't side 350.7. Headings \"Do...\" and \"Don't...\" at 46.4 px, five paired rows, each row the same subject stated positively on the left and negatively on the right. No tick or cross: the two words carry the sides. Measured side-balance=99.0, side-item-balance=100.0."
+    },
+    {
+      "title": "Government of Canada, Designing for users with low vision (accessibility poster, 2023)",
+      "url": "https://a11y.canada.ca/docs/posters/LowVision-en_2023.pdf",
+      "page": 1,
+      "what was measured": "Source page [612.0, 792.0] pt, fitted at 1.364 px/pt. Dark header band [0.0, 164.4, 834.5, 219.5] carrying DO at x=47.7 and DON'T at x=444.5, both 27.3 px. Row rules run 40.5 to 793.8; one vertical divider at x=416.6, so the Do side is 376.1 wide and the Don't side 377.2. Five paired rows, do side drawn green and don't side magenta, with the words still naming each side. Measured side-balance=99.7, side-item-balance=100.0."
+    },
+    {
+      "title": "Victorian Government, Brand Victoria Guidelines: Intersection device usage do's and don'ts",
+      "url": "https://www.vic.gov.au/sites/default/files/2018-11/brand-victoria-guidelines.pdf",
+      "page": 35,
+      "what was measured": "Printed page 35. Source page [841.9, 595.3] pt, fitted at 1.814 px/pt. Two stacked rows of five picture panels: do row placements span x 537.8 to 1450.3 (912.5 wide) at y 255.1 to 472.1, don't row x 542.7 to 1451.0 (908.3 wide) at y 603.4 to 816.7. Every do panel carries a green tick at its lower left, every don't panel a red cross in the same corner. Each caption opens with a bold Do or Don't and a verb. Both rows show the same subject, the brand's intersection device. Measured side-balance=99.5, side-item-balance=100.0."
+    },
+    {
+      "title": "State of Minnesota, Minnesota Brand Style Guide, 2025 Edition: Social media icon examples",
+      "url": "https://mn.gov/mmb-stat/branding/minnesota-state-brand-style-guide.pdf",
+      "page": 39,
+      "what was measured": "Printed folio 37. Source page [612.0, 792.0] pt, fitted at 1.364 px/pt. Two stacked rows of square panels, all drawn 82.3 to 83.5 wide: the correct row holds two at x 443.8 and 560.9 (y 573.6), the incorrect row four at x 326.6, 443.6, 561.0 and 678.5 (y 749.1). Circled marks 23.9 px, green tick above and red cross below. Captions read OK on the correct row and name the fault on the incorrect row. Both rows show the same subject, the agency logo as an avatar. Measured side-balance not taken, the two rows hold different counts; side-item-balance=50.0."
+    },
+    {
+      "title": "US Centers for Disease Control and Prevention, Infographics Standards Guide: Comparison of Approaches",
+      "url": "https://stacks.cdc.gov/view/cdc/147113/cdc_147113_DS1.pdf",
+      "page": 6,
+      "what was measured": "Printed page 6. Source page [654.0, 834.0] pt, fitted at 1.295 px/pt. Two pairs on the page, Cropping and Scaling, each with the wrong graphic left and the right graphic right, both charting the same data. Only the wrong graphic is marked, with a red circle-slash laid over it; the right graphic carries no mark, and the prose above names the fault. Panels are overlaid rather than boxed, so side-balance was not taken. Measured side-item-balance=100.0."
+    }
+  ],
+  "rules": [
+    {
+      "id": "do-and-dont-paired-subject",
+      "rule": "Does each don't face a do about the same subject, so the reader sees one thing done right and done wrong rather than two unrelated points?",
+      "source": {
+        "id": "REF-HO-A11Y-POSTERS",
+        "section": "Poster 2. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "do-and-dont-sides-named",
+      "rule": "Is each side named by its own heading, or marked by one mark used for every item on that side?",
+      "source": {
+        "id": "USIL",
+        "section": "When to use the icon list component / Do-and-don't pairs"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "do-and-dont-mark-pair",
+      "rule": "Where marks rather than headings carry the sides, are the two marks a pair with clear and opposite meaning, one marking approved use and the other unapproved?",
+      "source": {
+        "id": "SPECTRUM-USAGE",
+        "section": "Single, \"do\" and Single, \"don't\": the check icon signifies an approved usage pattern, the cross icon an unapproved one."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "do-and-dont-not-colour-alone",
+      "rule": "Can a reader tell the do side from the don't side without colour, from a heading, a mark's shape or a word?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Success Criterion 1.4.1 Use of Color"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "do-and-dont-names-the-fault",
+      "rule": "Does each don't say in words what is wrong with it, rather than only showing the wrong version?",
+      "source": {
+        "id": "REF-MINNESOTA-BRAND",
+        "section": "Printed folio 37, every incorrect panel captioned with its fault. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "do-and-dont-do-first",
+      "rule": "Does the do side come first, left of or above the don't side?",
+      "source": {
+        "id": "REF-CANADA-A11Y-LOWVISION",
+        "section": "Do left, Don't right. Observed in 4 of 5 references; the CDC guide puts the wrong graphic first in each pair."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "do-and-dont-text-stands-alone",
+      "rule": "Does each item's own words carry the guidance, so the picture and the mark only reinforce what the text already says?",
+      "source": {
+        "id": "USIL",
+        "section": "Accessibility guidance / Don't rely on icons alone"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 624 x 400 px",
+      "expected": "Keep the two sides side by side at about 300 px each with one divider between them. Drop the pictures and keep the paired words before letting a picture shrink below its own legibility."
+    },
+    {
+      "case": "Two items, one do and one don't",
+      "expected": "Draw both headings and the divider. One pair is still two sides, never one list."
+    },
+    {
+      "case": "Ten pairs",
+      "expected": "Keep the five that matter; the references hold two to five on a side. Above five pairs, split across slides by theme rather than shrinking the rows."
+    },
+    {
+      "case": "One long item or one long heading",
+      "expected": "Wrap inside its own side. Give the paired do and don't one row height, so the next pair starts level on both sides."
+    },
+    {
+      "case": "A do with no matching don't, or a don't with no matching do",
+      "expected": "Write the missing half: a don't the reader cannot replace with a do is not guidance. If no do can be written, the point belongs in a warning, not in this block."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Points about what is true rather than what to do go to pros and cons. Two subjects set against each other go to comparison. A page of faults with no fix, such as a logo misuse grid, is a labelled picture grid, not this block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "do-and-dont-side-balance",
+      "what": "Narrower side's width relative to the wider side's",
+      "how": "Take each side's column box, split by the divider in the two-column form and bounded by the union of its item boxes in the stacked form. Divide the narrower width by the wider. Multiply by 100.",
+      "min": 99.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min-max from 3 measured PDF pages in 3 published documents. Each reference gives the page and sampled geometry. The two references whose sides hold different numbers of panels, or whose panels are overlaid rather than boxed, are left out."
+    },
+    {
+      "id": "do-and-dont-side-item-balance",
+      "what": "Item count on the shorter side relative to the longer side",
+      "how": "Count the items on each side. Divide the smaller count by the larger. Multiply by 100.",
+      "min": 50.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min-max from 5 measured PDF pages in 5 published documents. Each reference gives the page and sampled counts. Four references pair every item one to one; the 50.0 low end is two correct panels against four faults of the same subject."
+    }
+  ]
+}
