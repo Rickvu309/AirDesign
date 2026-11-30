@@ -27,6 +27,7 @@ import { kpi } from "./kpi.js"
 import { line } from "./line.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
+import { roadmap } from "./roadmap.js"
 import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
@@ -47,6 +48,7 @@ const definitions = [
   line,
   planTable,
   processFlow,
+  roadmap,
   shareBox,
   stackedColumn,
   statement,

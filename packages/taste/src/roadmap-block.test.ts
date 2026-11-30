@@ -1,0 +1,176 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { block, formats, problemRules, styles } from "./index.js"
+
+const estimate = doom.measureWith({})
+const { theme } = styles.find(({ id }) => id === "consulting")!
+const { size } = formats[0]!
+
+type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+type Drawn = { readonly name: string; readonly box: Box; readonly node: doom.Node }
+
+function drawn(props: object) {
+  const grown = doom.doomFromTree({ theme, size, slides: [{ children: [block("roadmap", props, { theme, size })] }] })
+  const layers: Drawn[] = []
+  const walk = (nodes: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
+    for (const node of nodes) {
+      const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      const stored = grown.doom.nodes.get(node.id as doom.NodeId)!
+      layers.push({ name: doom.propOf(stored, "name") ?? "", box, node: stored })
+      walk(node.children, box)
+    }
+  }
+  walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
+  const one = (name: string) => {
+    const found = layers.filter((layer) => layer.name === name)
+    expect(
+      found.map(({ name: each }) => each),
+      name,
+    ).toEqual([name])
+    return found[0]!
+  }
+  return {
+    at: (name: string) => one(name).box,
+    has: (name: string) => layers.some((layer) => layer.name === name),
+    text: (name: string) => doom.propOf(one(name).node, "text")!.chars,
+    align: (name: string) => doom.propOf(one(name).node, "text")!.paras.map((para) => para.align ?? "left"),
+    fill: (name: string) => doom.propOf(doom.childrenOf(grown.doom, one(name).node.id)[0]!, "fills")?.[0],
+    inside: (outer: string, inner: string) => {
+      const [a, b] = [one(outer).box, one(inner).box]
+      return b.x >= a.x - 0.01 && b.y >= a.y - 0.01 && b.x + b.w <= a.x + a.w + 0.01 && b.y + b.h <= a.y + a.h + 0.01
+    },
+    problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
+  }
+}
+
+const plan = {
+  workstreams: ["Open stores", "Grow online"],
+  items: [
+    { workstream: "Open stores", label: "Pilot", start: "2027-01", end: "2027-06" },
+    { workstream: "Open stores", label: "Roll out", start: "2027-07", end: "2027-12" },
+    { workstream: "Grow online", label: "New app", start: "2027-04", end: "2027-09" },
+    { workstream: "Grow online", label: "Click and collect", start: "2027-07", end: "2027-12" },
+  ],
+  milestones: [{ label: "Pilot review", date: "2027-06" }],
+  period: "quarter",
+  focus: "",
+}
+
+const streams = ["Stores", "Online", "Delivery", "Costs", "People", "Data", "Brand", "Finance"]
+const crowded = {
+  workstreams: streams,
+  items: streams.flatMap((workstream) =>
+    ["Plan", "Build", "Run"].map((step) => ({
+      workstream,
+      label: `${step} ${workstream}`,
+      start: "2027-01",
+      end: "2027-12",
+    })),
+  ),
+  milestones: [],
+}
+
+const right = (box: Box) => box.x + box.w
+const centre = (box: Box) => box.x + box.w / 2
+
+describe("the roadmap block", () => {
+  it("puts each item on its months, so a bar's ends follow elapsed time from the first period", () => {
+    const map = drawn(plan)
+    const time = map.at("Periods")
+    const month = time.w / 12
+    expect(map.at("Bar 1").x).toBeCloseTo(time.x)
+    expect(map.at("Bar 2").x).toBeCloseTo(time.x + 6 * month)
+    expect(map.at("Bar 3").x).toBeCloseTo(time.x + 3 * month)
+    expect(right(map.at("Bar 2"))).toBeCloseTo(right(time))
+    expect(right(map.at("Bar 3"))).toBeCloseTo(time.x + 9 * month)
+    expect(map.problems()).toEqual([])
+  })
+
+  it("names each quarter once, with its year at the first period and each new year", () => {
+    const map = drawn({
+      ...plan,
+      items: [{ workstream: "Open stores", label: "Pilot", start: "2027-07", end: "2028-03" }],
+      workstreams: ["Open stores"],
+      milestones: [],
+    })
+    expect([1, 2, 3].map((at) => map.text(`Period ${String(at)}`))).toEqual(["Q3 2027", "Q4", "Q1 2028"])
+    expect(map.has("Period 4")).toBe(false)
+    const time = map.at("Periods")
+    expect(centre(map.at("Period 2"))).toBeCloseTo(time.x + time.w / 2)
+  })
+
+  it("keeps a sequence on one row and gives overlapping work its own row inside its workstream", () => {
+    const map = drawn(plan)
+    expect(map.at("Bar 2").y).toBeCloseTo(map.at("Bar 1").y)
+    expect(map.at("Bar 4").y).toBeGreaterThanOrEqual(map.at("Bar 3").y + map.at("Bar 3").h)
+    expect(map.inside("Band 1", "Bar 2")).toBe(true)
+    expect(map.inside("Band 2", "Bar 4")).toBe(true)
+    expect(map.inside("Band 1", "Name 1")).toBe(true)
+    expect(map.text("Name 2")).toBe("Grow online")
+    expect(map.text("Label 4")).toBe("Click and collect")
+    expect(map.inside("Band 2", "Label 4")).toBe(true)
+  })
+
+  it("sets each workstream's name against the timeline, so the names share a right edge", () => {
+    const map = drawn(plan)
+    expect([map.align("Name 1"), map.align("Name 2"), map.align("Milestones name")]).toEqual([
+      ["right"],
+      ["right"],
+      ["right"],
+    ])
+    expect(right(map.at("Name 1"))).toBeCloseTo(right(map.at("Name 2")))
+    expect(right(map.at("Name 1"))).toBeLessThan(map.at("Periods").x)
+  })
+
+  it("puts a short item's name beside its bar in a period of room, and keeps the next item clear of it", () => {
+    const map = drawn({
+      ...plan,
+      items: [
+        { workstream: "Open stores", label: "Kick-off with every region", start: "2027-01", end: "2027-01" },
+        { workstream: "Open stores", label: "Pilot", start: "2027-02", end: "2027-06" },
+        { workstream: "Grow online", label: "New app", start: "2027-04", end: "2027-12" },
+      ],
+    })
+    const month = map.at("Periods").w / 12
+    expect(map.at("Item 1").x).toBeCloseTo(right(map.at("Bar 1")))
+    expect(map.at("Item 1").w).toBeCloseTo(3 * month)
+    expect(map.at("Item 3").x).toBeCloseTo(map.at("Bar 3").x)
+    expect(map.at("Bar 2").y).toBeGreaterThanOrEqual(map.at("Bar 1").y + map.at("Bar 1").h)
+    expect(map.problems()).toEqual([])
+  })
+
+  it("marks each milestone at the middle of its month on a track below the workstreams, its name under it", () => {
+    const map = drawn(plan)
+    const time = map.at("Periods")
+    const marker = map.at("Marker 1")
+    expect(centre(marker)).toBeCloseTo(time.x + 5.5 * (time.w / 12))
+    expect(marker.y).toBeGreaterThan(map.at("Band 2").y + map.at("Band 2").h)
+    expect(centre(map.at("Note 1"))).toBeCloseTo(centre(marker))
+    expect(map.at("Note 1").y).toBeGreaterThanOrEqual(marker.y + marker.h)
+    expect(map.text("Note 1")).toBe("Pilot review")
+    expect(drawn({ ...plan, milestones: [] }).has("Milestones")).toBe(false)
+  })
+
+  it("lights the item in focus and mutes the rest", () => {
+    const map = drawn({ ...plan, focus: "New app" })
+    expect(map.fill("Bar 3")).toMatchObject({ color: { var: "accent1" } })
+    expect(map.fill("Bar 1")).toMatchObject({ color: { var: "text" } })
+    expect(map.fill("Bar 1")).not.toEqual(map.fill("Bar 3"))
+    expect(drawn(plan).fill("Bar 1")).toEqual(drawn(plan).fill("Bar 3"))
+  })
+
+  it.each([
+    [{ items: [{ workstream: "Stores", label: "Pilot", start: "2027-01", end: "2027-03" }] }, "items", "Stores"],
+    [{ items: [{ ...plan.items[0]!, start: "Q1 2027" }, plan.items[2]!] }, "items", "2027-03"],
+    [{ items: [{ ...plan.items[0]!, start: "2027-08" }, plan.items[2]!] }, "items", "before"],
+    [{ workstreams: ["Open stores", "Grow online", "People"] }, "workstreams", "People"],
+    [{ period: "month", items: [{ ...plan.items[0]!, end: "2028-06" }, plan.items[2]!] }, "period", "quarter"],
+    [{ focus: "Launch" }, "focus", "Pilot"],
+    [crowded, "items", "delivery themes"],
+  ])("refuses %j, naming %s", (change, field, said) => {
+    expect(() => block("roadmap", { ...plan, ...change }, { theme, size })).toThrow(
+      expect.objectContaining({ field, message: expect.stringContaining(said) }),
+    )
+  })
+})

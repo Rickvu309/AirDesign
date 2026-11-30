@@ -23,6 +23,7 @@ import { node } from "./node.js"
 import { note } from "./note.js"
 import { operator } from "./operator.js"
 import { progressBar } from "./progress-bar.js"
+import { rangeBar } from "./range-bar.js"
 import { referenceLine } from "./reference-line.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
@@ -64,6 +65,7 @@ export const parts: readonly Part[] = [
   note,
   operator,
   progressBar,
+  rangeBar,
   referenceLine,
   row,
   rule,
