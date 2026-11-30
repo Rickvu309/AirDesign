@@ -333,4 +333,21 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     ],
     focus: "Open",
   },
+  pyramid: {
+    tiers: [
+      { name: "Elimination", caption: "Remove the hazard from the site" },
+      { name: "Engineering controls", caption: "" },
+      { name: "Protective equipment", caption: "Masks, gloves and harnesses" },
+    ],
+    order: "Effectiveness rises to the top",
+  },
+  "maturity-ladder": {
+    levels: [
+      { name: "Initial", description: "Work depends on a few people", next: "write each process down" },
+      { name: "Managed", description: "Teams follow written processes", next: "measure every process monthly" },
+      { name: "Measured", description: "", next: "" },
+    ],
+    current: "Managed",
+    target: "",
+  },
 }

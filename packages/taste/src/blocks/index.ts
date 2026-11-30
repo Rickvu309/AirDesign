@@ -53,6 +53,7 @@ import { kpiWithTrend } from "./kpi-with-trend.js"
 import { layers } from "./layers.js"
 import { line } from "./line.js"
 import { list } from "./list.js"
+import { maturityLadder } from "./maturity-ladder.js"
 import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
 import { nextSteps } from "./next-steps.js"
@@ -72,6 +73,7 @@ import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
 import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
+import { pyramid } from "./pyramid.js"
 import { rankedList } from "./ranked-list.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
@@ -126,6 +128,7 @@ const definitions = [
   layers,
   line,
   list,
+  maturityLadder,
   messageWithSupport,
   milestones,
   nextSteps,
@@ -144,6 +147,7 @@ const definitions = [
   processFlow,
   progressBars,
   prosAndCons,
+  pyramid,
   rankedList,
   recommendation,
   roadmap,
