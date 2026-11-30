@@ -1,4 +1,4 @@
-import { emphasis, emphases, filled, text } from "../block-props.js"
+import { choice, emphasis, emphases, filled, text } from "../block-props.js"
 import { definePart } from "./definition.js"
 import { textLayer } from "./text-layer.js"
 
@@ -8,9 +8,15 @@ export const titledBox = definePart({
   name: "titled-box",
   group: "container",
   tier: "simple",
-  props: { name: text("Box"), title: filled("Financial impact"), emphasis },
+  props: {
+    name: text("Box"),
+    title: filled("Financial impact"),
+    emphasis,
+    size: choice(["regular", "small"], "regular"),
+  },
   variants: emphases,
   settings: {
+    styles: { regular: "body", small: "body2" },
     radius: "{part.titled-box.radius}",
     weight: "{part.titled-box.weight}",
     inset: "{part.titled-box.inset}",
@@ -24,10 +30,14 @@ export const titledBox = definePart({
     strips: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
   },
-  build: ({ name, title, emphasis }, { radius, weight, inset, strip, gap, outlines, strips, inks }, content) => {
+  build: (
+    { name, title, emphasis, size },
+    { styles, radius, weight, inset, strip, gap, outlines, strips, inks },
+    content,
+  ) => {
     const heading = textLayer(
       { name: `${name} title`, text: title, emphasis: "default" },
-      { style: "body", bold: true, color: { var: inks[emphasis] }, alignV: "center" },
+      { style: styles[size], bold: true, color: { var: inks[emphasis] }, alignV: "center" },
     )
     const written = heading.props?.text
     if (typeof written !== "object") throw new Error("titled-box: its title draws as text")
