@@ -1,9 +1,10 @@
 import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
-import { commitFolder, judgeText } from "./judge-blocks.mjs"
+import { commitFolder, judgeText, judgingCommit, restamped } from "./judge-blocks.mjs"
 
 const roots = []
 process.on("exit", () => {
@@ -110,6 +111,68 @@ const firstLine = "If any file named below is missing, stop and report it; do no
 assert.equal(
   judgeText([{ block: "kpi", styles: ["standard"], rules: [{ id: "kpi.rule", rule: "Is it clear?" }] }]).split("\n")[0],
   firstLine,
+)
+
+const history = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-history-"))
+roots.push(history)
+const inHistory = (...args) => execFileSync("git", args, { cwd: history, encoding: "utf8" }).trim()
+inHistory("init", "-q")
+const verdictFile = "verdicts/kpi/judge.json"
+const commitVerdict = (verdict, message) => {
+  mkdirSync(path.join(history, "verdicts/kpi"), { recursive: true })
+  writeFileSync(path.join(history, verdictFile), JSON.stringify(verdict))
+  inHistory("add", ".")
+  inHistory("-c", "user.name=judge", "-c", "user.email=judge@example.com", "commit", "-q", "-m", message)
+  return inHistory("rev-parse", "HEAD")
+}
+const answers = { standard: { "kpi.rule": { answer: "yes", evidence: "one number, large" } } }
+const judged = commitVerdict({ block: "kpi", definition: "sha256:tree", answers }, "Judge the KPI")
+commitVerdict({ block: "kpi", definition: "sha256:tree-again", answers }, "Stamp the KPI again")
+assert.equal(judgingCommit(verdictFile, history), judged, "a stamp that keeps the answers hides when they were written")
+const judgedAgain = commitVerdict(
+  {
+    block: "kpi",
+    definition: "sha256:tree-again",
+    answers: { standard: { "kpi.rule": { answer: "no", evidence: "two" } } },
+  },
+  "Judge the KPI again",
+)
+assert.equal(judgingCommit(verdictFile, history), judgedAgain, "new answers are not taken as written then")
+
+const verdict = { block: "kpi", definition: "sha256:tree", checklist: "sha256:rules", answers }
+const drawing = { standard: { background: [], layers: [{ box: { x: 0, y: 0, w: 480, h: 120 }, children: [] }] } }
+const taller = { standard: { background: [], layers: [{ box: { x: 0, y: 0, w: 480, h: 132 }, children: [] }] } }
+const now = { definition: "sha256:drawing", drawings: drawing }
+assert.deepEqual(
+  restamped({
+    verdict,
+    filed: verdict,
+    then: { own: "sha256:tree", definition: "sha256:drawing", drawings: drawing },
+    now,
+  }),
+  { verdict: { ...verdict, definition: "sha256:drawing" } },
+  "a verdict whose judged drawing is today's does not take today's definition",
+)
+assert.deepEqual(
+  restamped({
+    verdict,
+    filed: verdict,
+    then: { own: "sha256:tree", definition: "sha256:taller", drawings: taller },
+    now,
+  }),
+  { stale: "standard.layers.0.box.h was 132, now 120" },
+  "a verdict whose drawing moved since it was judged is not called stale with what moved",
+)
+assert.equal(
+  "stale" in
+    restamped({
+      verdict,
+      filed: { ...verdict, definition: "sha256:another-tree" },
+      then: { own: "sha256:tree", definition: "sha256:drawing", drawings: drawing },
+      now,
+    }),
+  true,
+  "a verdict that did not hold its block's own definition when judged takes today's definition",
 )
 
 console.log("judge-blocks tests passed")
