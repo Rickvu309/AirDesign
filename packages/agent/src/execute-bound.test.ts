@@ -51,3 +51,34 @@ it("refuses a name whose group may not set the field, and says which groups may"
   expect(String(misnamed.fields.note)).toContain("{radius.*}")
   expect((await by.execute("get()", deck)).fields).toMatchObject({ rev })
 })
+
+it("gaps a line at the layers it joins, binds the gap by name, and drops the binding for a plain write", async () => {
+  const by = agent()
+  const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+  const made = await by.execute(
+    `const s = get().slides[0]
+    const a = insert({ parent: s, kind: "shape", box: { x: 200, y: 400, w: 300, h: 200 } })
+    const b = insert({ parent: s, kind: "shape", box: { x: 900, y: 400, w: 300, h: 200 } })
+    const id = insert({ parent: s, kind: "line", from: { layer: a, side: "right" }, to: { layer: b, side: "left" }, arrow: true, gap: "{part.arrow.gap}" })
+    get({ target: id }).nodes[0]`,
+    deck,
+  )
+  expect(made.fields.result).toMatchObject({ bound: { "geometry.gap": "part.arrow.gap" } })
+  const id = (made.fields.result as { id: doom.NodeId }).id
+  const gapOf = () => {
+    const [saved] = [...by.decks.values()]
+    const geometry = doom.propOf(saved!.nodes.get(id), "geometry")
+    return {
+      gap: geometry?.kind === "line" ? geometry.gap : undefined,
+      bound: doom.propOf(saved!.nodes.get(id), "bound"),
+    }
+  }
+  const consulting = variablesOf(style("consulting")!.theme, wide)["part.arrow.gap"]
+  expect(gapOf()).toEqual({ gap: consulting, bound: { "geometry.gap": "part.arrow.gap" } })
+  expect((await by.execute(`update({ target: "${id}", gap: 5 })`, deck)).fields).toMatchObject({ ok: true })
+  expect(gapOf()).toEqual({ gap: 5, bound: undefined })
+  const refused = await by.execute(`update({ target: "${id}", gap: -4 })`, deck)
+  expect(refused.fields).toMatchObject({ ok: false, field: "gap" })
+  const misnamed = await by.execute(`update({ target: "${id}", gap: "{radius.card}" })`, deck)
+  expect(misnamed.fields).toMatchObject({ ok: false, field: "gap" })
+})

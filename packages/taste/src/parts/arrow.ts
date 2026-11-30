@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./definition.js"
-import { directions, lineLayer } from "./line-layer.js"
+import { directions, lineEnds, lineLayer } from "./line-layer.js"
 
 export const arrow = definePart({
   name: "arrow",
@@ -13,6 +13,7 @@ export const arrow = definePart({
     direction: choice(directions, "right"),
     emphasis,
     label: text(""),
+    ends: choice(lineEnds, "touch"),
   },
   variants: emphases,
   settings: {
@@ -23,6 +24,7 @@ export const arrow = definePart({
       muted: "{part.arrow.weight.muted}",
     },
     head: "triangle",
+    gap: "{part.arrow.gap}",
   },
   build: lineLayer,
 })

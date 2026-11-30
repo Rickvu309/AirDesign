@@ -197,6 +197,14 @@ describe("readForAgent of a line", () => {
     expect(line).toContain('text="Sends orders"')
   })
 
+  it("reads a line's gap back as the field that set it, and shows none on a line that never asked", () => {
+    const before = lines(readForAgent(richDeck(), "all")).find((each) => each.includes(more.line))
+    expect(before).not.toContain("gap=")
+    const doom = build(richDeck(), change({ op: "update", target: more.line, gap: 12 }))
+    const line = lines(readForAgent(doom, "all")).find((each) => each.includes(more.line))
+    expect(line).toContain("gap=12")
+  })
+
   it("rounds fractional attachments and omits a centered attachment", () => {
     const doom = apply(richDeck(), [
       {

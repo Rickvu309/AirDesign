@@ -171,6 +171,7 @@ function lineGeometry(draft: Draft, parent: Node, box: Box, intent: Add): Extrac
     arrows: [intent.startArrow ?? "none", askedArrow(intent.arrow, "none")],
     ...(intent.lane === undefined ? {} : { channels: laneOf(ends.start, ends.end, intent.lane) }),
     ...(intent.labelAt === undefined ? {} : { labelAt: intent.labelAt }),
+    ...(intent.gap === undefined ? {} : { gap: intent.gap }),
   }
 }
 

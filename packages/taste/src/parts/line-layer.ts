@@ -33,6 +33,8 @@ const sites = {
   "down-right": ["b", "l"],
 } as const
 
+export const lineEnds = ["touch", "clear"] as const
+
 type Joins = {
   readonly name: string
   readonly from: string
@@ -40,6 +42,7 @@ type Joins = {
   readonly direction: (typeof directions)[number]
   readonly emphasis: Emphasis
   readonly label?: string
+  readonly ends?: (typeof lineEnds)[number]
 }
 
 export type LineLook = {
@@ -47,14 +50,15 @@ export type LineLook = {
   readonly weights: Readonly<Record<Emphasis, `{${string}}`>>
   readonly head: "none" | "triangle"
   readonly route?: "elbow" | "curve"
+  readonly gap?: `{${string}}`
 }
 
 const layerNamed = (name: string) => name as NodeId
 const centred = { align: "center" } as const
 
 export function lineLayer(
-  { name, from, to, direction, emphasis, label = "" }: Joins,
-  { colors, weights, head, route = "elbow" }: LineLook,
+  { name, from, to, direction, emphasis, label = "", ends = "touch" }: Joins,
+  { colors, weights, head, route = "elbow", gap }: LineLook,
 ): TemplateNode {
   const [out, into] = sites[direction]
   const words = textFromMarkdown(label, "caption")
@@ -71,6 +75,7 @@ export function lineLayer(
         end: { node: layerNamed(to), site: into },
         route,
         arrows: ["none", head],
+        ...(ends === "clear" && gap !== undefined ? { gap } : {}),
       },
     },
   }

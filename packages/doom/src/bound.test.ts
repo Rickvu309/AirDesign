@@ -356,6 +356,28 @@ describe("an agent binds a look field by giving it a variable name", () => {
     })
   })
 
+  it("binds a line's gap at the layers it joins, which then follows a switch", () => {
+    const { after, added } = run(agentDeck(), [
+      {
+        op: "insert",
+        kind: "line",
+        parent: ids.slide,
+        from: { layer: ids.card },
+        to: { layer: ids.side },
+        gap: "{part.arrow.gap}",
+      },
+    ])
+    const line = added[0]!.id
+    const gapOf = (doom: Doom) => {
+      const geometry = propOf(doom.nodes.get(line), "geometry")
+      return geometry?.kind === "line" ? geometry.gap : undefined
+    }
+    expect([gapOf(after), boundOf(after, line)]).toEqual([8, { "geometry.gap": "part.arrow.gap" }])
+    const switched = landed(after, [{ node: ids.deck, prop: "theme", value: restyled }]).after
+    expect([gapOf(switched), boundOf(switched, line)]).toEqual([12, { "geometry.gap": "part.arrow.gap" }])
+    expect(stale(switched)).toEqual([])
+  })
+
   it("refuses a name whose category may not set the field, naming the groups that may", () => {
     expect(readIntent({ op: "update", target: ids.card, radius: "{gap.group}" }, names)).toMatchObject({
       refused: "shape",

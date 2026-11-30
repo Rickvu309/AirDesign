@@ -196,6 +196,7 @@ function lineWords(line: Line): readonly string[] {
     ...(line.route === "straight" ? [] : [`route=${line.route}`]),
     ...(line.route === "elbow" && line.channels?.length === 1 ? [`lane=${String(line.channels[0]!.at)}`] : []),
     ...(line.labelAt === undefined ? [] : [`labelAt=${num(line.labelAt)}`]),
+    ...(line.gap === undefined ? [] : [`gap=${num(line.gap)}`]),
     ...shownArrow("startArrow", line.arrows[0]),
     ...shownArrow("arrow", line.arrows[1]),
   ]

@@ -99,7 +99,7 @@ function rowOf(kit: Kit, { name, before, after, change }: Item<"name" | "before"
       panelOf(kit, aspect, "before", [kit.part("cell", { name: "Words", text: said(before) })]),
       panelOf(kit, aspect, "after", [kit.part("cell", { name: "Words", text: said(after) })]),
       changeOf(kit, aspect, change),
-      kit.part("arrow", { name: `${aspect} arrow`, from: `${aspect} before`, to: `${aspect} after` }),
+      kit.part("arrow", { name: `${aspect} arrow`, from: `${aspect} before`, to: `${aspect} after`, ends: "clear" }),
     ],
   }
 }
