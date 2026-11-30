@@ -21,6 +21,7 @@ import { cycle } from "./cycle.js"
 import { decisionTree } from "./decision-tree.js"
 import { decisionsNeeded } from "./decisions-needed.js"
 import { definition } from "./definition.js"
+import { divergingBar } from "./diverging-bar.js"
 import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
@@ -133,6 +134,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "decision-tree": decisionTree,
   "decisions-needed": decisionsNeeded,
   definition,
+  "diverging-bar": divergingBar,
   "do-and-dont": doAndDont,
   "dot-plot": dotPlot,
   "driver-equation": driverEquation,

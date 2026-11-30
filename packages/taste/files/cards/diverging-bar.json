@@ -1,0 +1,145 @@
+{
+  "name": "diverging bar",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Stacked bars centred on a middle line, negative answers to the left and positive to the right. Use it for survey answers on one ordered scale, from disagree to agree.",
+  "references": [
+    {
+      "title": "L.E.K. Consulting, 2018 Manufacturing Priorities Survey",
+      "url": "https://www.lek.com/sites/default/files/insights/pdf-attachments/Manufacturing-2018-Survey.pdf",
+      "page": 11,
+      "what was measured": "Fitted to height at 1.76 px/pt (page [792, 612] pt). “Manufacturers’ preferred strategy for the IoT market”, percentage of respondents, eight rows (Overall first, set apart by a dashed rule). Four answers, three “follow” segments left of a middle line at x 1124.7 px and one “lead” segment right of it, named “Follow | Lead” in arrows above. Bars 37.7 px on a 56.6 px pitch (66.6%); 30 of 30 segments carry a value (15.9 px), the two thinnest outside the bar; key in scale order below. Chart 846 px wide."
+    },
+    {
+      "title": "Pew Research Center, Americans remain critical of China, 2024",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/04/pg_2024.05.01_us-views-china_report.pdf",
+      "page": 7,
+      "what was measured": "Fitted to height at 1.36 px/pt (page [612, 792] pt). 13 demographic groups, very and somewhat unfavourable left of a 1.0 px middle line, favourable right. Bars 22.6 px on a 31.6 px pitch (71.5%); 39 of 39 segments carry a value (12.3 px); dark to light blue toward the line on the negative side; rows in demographic order; key in scale order. Chart 304.3 px wide (a report page)."
+    },
+    {
+      "title": "Pew Research Center, Beyond red vs. blue: the political typology, 2021",
+      "url": "https://www.brookings.edu/wp-content/uploads/2023/05/PP_2021.11.09_political-typology_REPORT.pdf",
+      "page": 120,
+      "what was measured": "Fitted to height at 1.36 px/pt (page [612, 792] pt). A near variant on a six-step party-lean scale. Bars 20.5 px on a 23.6 px pitch (86.9%), a total row set apart above; middle line 0.5 px; “No lean” set apart in grey at the right end; lighter tints next to the line on both sides; net totals at both bar ends; rows sorted by net lean. 40 of 59 non-zero segments carry a value (67.8%). Chart 641.5 px wide."
+    }
+  ],
+  "rules": [
+    {
+      "id": "diverging-one-ordered-scale",
+      "rule": "Are the segments the answers to one ordered scale (disagree to agree, unfavourable to favourable), with the negative answers left of the middle line and the positive ones right of it?",
+      "source": {
+        "id": "FT-VV-EN",
+        "section": "Deviation / Diverging stacked bar: “perfect for presenting survey results which involve sentiment (eg disagree/neutral/agree)”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "diverging-colour-ramp",
+      "rule": "Do the colours form one ramp on each side, strongest at the two extremes and lightest next to the middle line, with a different hue for each side?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Colour (segments with a natural order take a colour scale palette); URB Using Color, diverging palettes (a sequential palette in either direction from a neutral centre)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "diverging-neutral-shown",
+      "rule": "If the scale has a neutral or “don't know” answer, is it shown in grey (set apart at one end, or centred on the middle line), never dropped?",
+      "source": {
+        "id": "URB",
+        "section": "Using Color in Urban Graphs and Charts (diverging palettes use a neutral colour such as white or grey for the central value)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "diverging-middle-named",
+      "rule": "Is the middle line drawn, and is it clear from a label, the key or the axis what sits on each side of it?",
+      "source": {
+        "id": "URB",
+        "section": "Using Color in Urban Graphs and Charts (“the center of the diverging palette should always be labeled”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "diverging-answer-limit",
+      "rule": "Are there at most five answer groups (for example four answers and a neutral), with a longer scale combined into fewer groups?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Likert scale stacked bars (aggregate the responses); decision D12 allows five only for an ordered scale"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "diverging-row-order",
+      "rule": "Are rows sorted by the share on the side the message is about, unless they have a fixed order (demographic groups, a question list), with any total row set apart at the top?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Ordering (rank the bars by the most important category, except when the bars have a fixed order)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "diverging-key-order",
+      "rule": "Does the key list the answers in scale order, the same order they run left to right in the bars?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Limit to four categories within the stack (“the legend is presented in the same order as the categories within each bar”)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 720 × 420 px: a name column of about 220 px at our 20 px chart labels and a bar span of about 440 px, so a 10% segment is 44 px and can hold its “10%” label; below that, labels move outside. Below the minimum, refuse and name it."
+    },
+    {
+      "case": "Two rows",
+      "expected": "Draw them; if both rows belong to one question, suggest the composition bar or a KPI pair."
+    },
+    {
+      "case": "Fifteen rows",
+      "expected": "Keep every row and its labels; set a total row apart at the top. Past 20 rows, refuse and suggest splitting by topic."
+    },
+    {
+      "case": "Long names",
+      "expected": "Right-align names in their column and wrap onto two lines; the row grows."
+    },
+    {
+      "case": "A segment too thin for its label",
+      "expected": "Put the value outside the bar end or leave it off below 3%, as L.E.K. does; never overlap the next segment."
+    },
+    {
+      "case": "A row with nothing on one side",
+      "expected": "Draw the row ending at the middle line and print 0% on the empty side if the message needs it (L.E.K.'s automotive row)."
+    },
+    {
+      "case": "A seven-point scale",
+      "expected": "Refuse with advice to combine the answers into at most five groups."
+    },
+    {
+      "case": "Answers that do not sum to 100%",
+      "expected": "Draw the values as given and add the note “Figures may not sum to 100% due to rounding” or name the missing share."
+    }
+  ],
+  "measures": [
+    {
+      "id": "diverging-bar-fill",
+      "what": "Bar thickness as a share of the row pitch",
+      "how": "Divide the height of a row's bar by the median distance between neighbouring row centres, leaving out the gap around a total row. Multiply by 100.",
+      "min": 66.6,
+      "max": 86.9,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three exhibits from two organisations; thin evidence."
+    },
+    {
+      "id": "diverging-labelled-share",
+      "what": "Share of non-zero segments that carry a value label",
+      "how": "Count the segments with a value label inside or beside them. Divide by the number of non-zero segments. Multiply by 100.",
+      "min": 67.8,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Thin evidence."
+    }
+  ]
+}
