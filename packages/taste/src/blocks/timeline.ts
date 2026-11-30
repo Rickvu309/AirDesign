@@ -1,5 +1,5 @@
 import { blockRules, focusIn, items, text, keysOf } from "../block-props.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 export const timeline = defineBlock({
   name: "timeline",

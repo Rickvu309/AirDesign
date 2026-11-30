@@ -1,5 +1,5 @@
 import { BlockPropertyError, blockRules, choice, list as listOf, text } from "../block-props.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const counts = blockRules({ fewest: 2, most: 7 })
 

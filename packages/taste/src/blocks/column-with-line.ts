@@ -9,7 +9,7 @@ import {
   suffixMeaning,
   titleMeaning,
 } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const half = 1 / 2
 const rules = blockRules({ columnShare: 0.55, lineShare: 0.25 })

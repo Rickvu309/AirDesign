@@ -1,5 +1,5 @@
 import { blockRules, choice, emphasis, emphases, fraction, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { shades } from "./segment.js"
 
 const rules = blockRules({ precision: 10_000 })

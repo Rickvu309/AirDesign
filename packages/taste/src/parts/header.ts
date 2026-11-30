@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, level, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
 export const header = definePart({

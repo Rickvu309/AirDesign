@@ -1,6 +1,6 @@
 import { emphasis, emphases, text } from "../block-props.js"
 import { orientation } from "./bar.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 export const referenceLine = definePart({
   name: "reference-line",

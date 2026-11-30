@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, level, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 const quarters = [
   { name: "First quarter", row: 0, col: 1, flipH: true, flipV: false },

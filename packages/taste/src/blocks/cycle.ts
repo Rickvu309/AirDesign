@@ -1,5 +1,5 @@
 import { BlockPropertyError, blockRules, keysOf, names, text } from "../block-props.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
 

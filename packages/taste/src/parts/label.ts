@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { beside, sides } from "./beside.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { aligns, textBeside, textLayer } from "./text-layer.js"
 
 export const label = definePart({

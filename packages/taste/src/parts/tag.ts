@@ -1,7 +1,7 @@
 import { textFromMarkdown } from "@airdesign/doom"
 
 import { emphasis, emphases, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 export const tag = definePart({
   name: "tag",

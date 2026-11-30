@@ -1,7 +1,7 @@
 import { blockRules, choice, focusIn, items, text, keysOf } from "../block-props.js"
 import type { Child, LayoutProps } from "../block-tree.js"
 import { signs } from "../parts/operator.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const joins = { "×": "Times", "+": "Plus", "−": "Minus", "÷": "Over" } as const
 const hug = { w: "hug", h: "hug" } as const

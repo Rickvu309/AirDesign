@@ -10,8 +10,8 @@ import {
   keysOf,
 } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({ month: 1, quarter: 3, half: 6, year: 12, mostPeriods: 12 })
 const periods = ["month", "quarter", "half", "year"] as const

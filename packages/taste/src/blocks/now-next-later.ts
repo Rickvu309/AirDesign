@@ -1,7 +1,7 @@
 import { BlockPropertyError, blockRules, type Item, items, names, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock } from "./define-block.js"
 
 type Priority = Item<"horizon" | "outcome" | "team" | "date">
 

@@ -1,5 +1,5 @@
 import { type AreaPoint, areaPoints, choice, emphasis, emphases, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { shades } from "./segment.js"
 
 function runsOf(track: readonly (AreaPoint | null)[]): readonly (readonly AreaPoint[])[] {

@@ -1,6 +1,6 @@
 import { BlockPropertyError, blockRules, row, rows, text, keysOf } from "../block-props.js"
 import { chartFrame, digitsOf, shown, signed, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const half = 1 / 2
 const rules = blockRules({ roomBelowZero: 0.1 })

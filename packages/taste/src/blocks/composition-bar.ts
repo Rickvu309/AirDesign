@@ -1,9 +1,9 @@
 import { blockRules, choice, focusIn, rows, text, keysOf } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
+import type { Kit } from "../parts/define-part.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
 const rules = blockRules({ parts: 4, ordered: 5, percent: 100, inside: 0.08 })

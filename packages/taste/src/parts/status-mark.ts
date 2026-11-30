@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 export const states = ["positive", "caution", "negative", "neutral"] as const
 export const markSizes = ["regular", "large"] as const

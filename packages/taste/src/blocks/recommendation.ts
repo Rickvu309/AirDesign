@@ -1,6 +1,6 @@
 import { BlockPropertyError, blockRules, filled, list, text, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({ reasons: 5, words: 20 })
 

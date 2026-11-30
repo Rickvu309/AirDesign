@@ -1,7 +1,7 @@
 import { BlockPropertyError, type Post, blockRules, filled, keysOf, posts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({ posts: 30, ranks: 5 })
 

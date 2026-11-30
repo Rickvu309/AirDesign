@@ -10,9 +10,9 @@ import {
   text,
 } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
+import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const tileRules = blockRules({ fewest: 2, most: 6, oneRow: 4, columnsInTwoRows: 3, listed: 12 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

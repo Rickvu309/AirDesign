@@ -1,7 +1,7 @@
 import type { Doom, Props, Resolved, Variables } from "@airdesign/doom"
 import { type Schema, type Values, readProps } from "../block-props.js"
 import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
+import type { Kit } from "../parts/define-part.js"
 import type { Need } from "./needs.js"
 
 export type Minimum = { readonly w: number; readonly h?: number }

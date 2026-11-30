@@ -1,6 +1,6 @@
 import { BlockPropertyError, emphasis, emphases, items, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
 export const legendMarks = ["part", "line", "path", "group"] as const

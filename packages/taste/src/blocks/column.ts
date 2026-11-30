@@ -11,7 +11,7 @@ import {
   titleMeaning,
   valueScale,
 } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const half = 1 / 2
 

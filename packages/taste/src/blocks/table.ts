@@ -1,8 +1,8 @@
 import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
+import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
-import { defineBlock, type Minimum } from "./definition.js"
+import { defineBlock, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 

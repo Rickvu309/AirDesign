@@ -1,5 +1,5 @@
 import { blockRules, choice, filled, picture } from "../block-props.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 export const pictureWithCaption = defineBlock({
   name: "picture-with-caption",

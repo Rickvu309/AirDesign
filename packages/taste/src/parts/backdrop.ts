@@ -1,5 +1,5 @@
 import { emphasis, emphases, picture, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 export const backdrop = definePart({
   name: "backdrop",

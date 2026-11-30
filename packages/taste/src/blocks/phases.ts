@@ -1,8 +1,8 @@
 import type { Resolved } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, choice, focusIn, items, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock, type Laid } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock, type Laid } from "./define-block.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const band = { mode: "row", gap: "{gap.related}", padding: flat, align: "top-left" } as const

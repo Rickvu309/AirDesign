@@ -1,5 +1,5 @@
 import { blockRules, focusIn, type Item, items, text, keysOf } from "../block-props.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const slots = ["time", "lead", "purpose"] as const
 type Topic = Item<"topic", (typeof slots)[number]>

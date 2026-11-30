@@ -1,5 +1,5 @@
 import { blockRules, focusIn, items, text } from "../block-props.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const quadrants = ["Top left", "Top right", "Bottom left", "Bottom right"]
 const looks = {

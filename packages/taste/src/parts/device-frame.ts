@@ -2,7 +2,7 @@ import type { ColorVar } from "@airdesign/doom"
 
 import { choice, emphasis, text } from "../block-props.js"
 import type { Child, TemplateNode } from "../block-tree.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 export const devices = ["browser", "laptop", "phone", "none"] as const
 

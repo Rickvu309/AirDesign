@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { directions, lineLayer } from "./line-layer.js"
 
 export const cycleArc = definePart({

@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 import type { LayoutFrame } from "./block-tree.js"
-import { definePart, type Kit } from "./parts/definition.js"
+import { definePart, type Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
 import { emphasis, text } from "./block-props.js"
 
