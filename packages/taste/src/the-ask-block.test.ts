@@ -96,17 +96,15 @@ describe("the ask", () => {
     expect(drawing.problems()).toEqual([])
   })
 
-  it("never leaves the ask's last word alone on its line, however its words fall, in every style and format", () => {
+  it("never leaves the ask's last word alone or breaks a word, however its words fall, in every style and format", () => {
     const words = "to open 40 stores in Belgium, the Netherlands and Luxembourg over the next 18 months".split(" ")
     const asks = words.slice(3).map((_, at) => words.slice(0, at + 4).join(" "))
     for (const { id } of styles)
       for (const format of formats)
         for (const decision of [false, true])
           for (const each of asks) {
-            const lone = drawn({ ask: each, ...(decision ? { figure: "" } : {}) }, id, format)
-              .problems()
-              .filter(({ code }) => code === "lone-word")
-            expect(lone, `${id} ${format.name} ${decision ? "decision" : "funding"}: ${each}`).toEqual([])
+            const { problems } = drawn({ ask: each, ...(decision ? { figure: "" } : {}) }, id, format)
+            expect(problems(), `${id} ${format.name} ${decision ? "decision" : "funding"}: ${each}`).toEqual([])
           }
   })
 
