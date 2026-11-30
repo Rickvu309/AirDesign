@@ -293,7 +293,7 @@ function checkJoins(frame: TemplateNode): void {
         )
 }
 
-type Deck = { readonly theme: Theme; readonly size: Props["size"] }
+type Deck = { readonly theme: Theme; readonly size: Props["size"]; readonly free?: number }
 type Definition = (typeof definitions)[number]
 
 const estimate = measureWith({})
@@ -405,20 +405,26 @@ function limitOf(fills: Definition["fills"], variables: Variables) {
   return { w: Number(variables[w]), h: Number(variables[h]), name }
 }
 
-function faultIn({ doom: fold, drawn, variables }: Laid, slides: readonly NodeId[], fills: Definition["fills"]) {
-  const limit = limitOf(fills, variables)
+function faultIn(
+  { doom: fold, drawn, variables }: Laid,
+  slides: readonly NodeId[],
+  fills: Definition["fills"],
+  free = Infinity,
+) {
+  const whole = limitOf(fills, variables)
+  const limit = free < whole.h ? { h: free, name: "the free area" } : whole
   if (drawn.box.h > limit.h) return `this needs ${px(drawn.box.h)} of height and ${limit.name} holds ${px(limit.h)}`
   const first = layoutProblems(fold, slides, estimate, problemRules).find(causedByContent)
   return first === undefined ? undefined : problemWords(fold, first)
 }
 
-function measured(tree: TreeNode, room: Room, { theme, size }: Deck, fills: Definition["fills"]): Measured {
+function measured(tree: TreeNode, room: Room, { theme, size, free }: Deck, fills: Definition["fills"]): Measured {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom: fold, slides } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size) }
-  return { ...laid, fault: faultIn(laid, slides, fills) }
+  return { ...laid, fault: faultIn(laid, slides, fills, free) }
 }
 
 function chooser({ forms, fills }: Definition, draw: (form: string) => TreeNode, deck: Deck) {

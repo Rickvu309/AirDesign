@@ -209,6 +209,31 @@ describe("a block without a box", () => {
     },
   )
 
+  it("keeps a block that grows with its words inside a short free area, or refuses it with the height it needs", async () => {
+    const under = async (block: string, h: number) => {
+      const { deck, slides } = await by.made()
+      return by.execute(
+        `
+        ${titled(slides[0]!)}
+        const floor = v["layout.region.body.y"] + ${String(h)}
+        insert({ kind: "shape", parent: "${slides[0]}", box: { x: body.x, y: floor, w: body.w, h: body.bottom - floor } })
+        const placed = insert({ kind: "block", block: "${block}", parent: "${slides[0]}" })
+        ;({ floor, box: get({ target: placed }).box })
+      `,
+        deck,
+      )
+    }
+    const short = await under("kpi", 480)
+    expect(short.ok, JSON.stringify(short.fields)).toBe(true)
+    expect(short.fields.result.box.y + short.fields.result.box.h).toBeLessThanOrEqual(short.fields.result.floor)
+    const tall = await under("next-steps", 240)
+    expect(tall.ok, JSON.stringify(tall.fields)).toBe(false)
+    expect(tall.fields).toMatchObject({
+      field: "box",
+      note: expect.stringMatching(/needs \d+ px of height and the free area holds \d+ px/),
+    })
+  })
+
   it("shrinks toward its minimum when the free area is smaller, and refuses with the room it needs when even that does not fit", async () => {
     const { minimum } = blocks().find(({ name }) => name === "timeline")!
     const fill = async (w: number) => {
