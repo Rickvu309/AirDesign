@@ -9,6 +9,8 @@
   "color.status.positive": "positive",
   "color.status.negative": "negative",
   "color.status.total": "total",
+  "color.status.caution": "{color.palette.caution}",
+  "color.status.neutral": "text2",
   "color.series.1": "accent1",
   "color.series.2": "accent2",
   "color.series.3": "accent3",

@@ -122,6 +122,7 @@
   },
   "variables": {
     "color.palette.followedLink": "#061f79",
+    "color.palette.caution": "#a85c00",
     "radius.card": "{radius.small}",
     "font.mono": "Source Code Pro"
   },
