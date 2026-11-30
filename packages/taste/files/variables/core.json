@@ -245,6 +245,8 @@
   "part.rating.weight": "{stroke.thin}",
   "part.rating.ink": "{color.emphasis}",
   "part.rating.faded": "{opacity.300}",
+  "part.target-mark.halo": "{stroke.thin}",
+  "part.target-mark.weight": "{stroke.heavy}",
   "part.tag.inset.x": "{space.150}",
   "part.tag.inset.y": "{space.050}",
   "part.tag.radius": "{radius.card}",

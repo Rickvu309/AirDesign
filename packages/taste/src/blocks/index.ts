@@ -88,6 +88,7 @@ import { statStrip } from "./stat-strip.js"
 import { swot } from "./swot.js"
 import { table } from "./table.js"
 import { takeaways } from "./takeaways.js"
+import { targetAgainstActual } from "./target-against-actual.js"
 import { textColumns } from "./text-columns.js"
 import { themes } from "./themes.js"
 import { theAsk } from "./the-ask.js"
@@ -163,6 +164,7 @@ const definitions = [
   swot,
   table,
   takeaways,
+  targetAgainstActual,
   textColumns,
   theAsk,
   themes,

@@ -115,6 +115,10 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
     "packages/taste/src/blocks/sampled.ts",
     'import { fraction, items } from "../block-props.js"\nconst props = { share: fraction(0.25), steps: items([], [], { min: 2, max: 8 }) }\nconst gap = 12',
   )
+  write(
+    "packages/taste/src/blocks/rowed.ts",
+    'import { targetRows } from "../target-rows-property.js"\nconst rows = targetRows([["North", 48, 45]])\nconst room = 16',
+  )
   write("packages/doom/src/painted-face.ts", "const boldWeight = 700\n")
   same(
     what,
@@ -124,6 +128,7 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
       ["kit", "parameters.stepWidth belongs to no category"],
       ["guide", 120],
       ["definition", 3],
+      ["definition", 16],
       ["definition", 44],
       ["definition", 12],
       ["doom", "const boldWeight = 700"],

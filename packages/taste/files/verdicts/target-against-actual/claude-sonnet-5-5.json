@@ -1,0 +1,744 @@
+{
+  "block": "target-against-actual",
+  "definition": "sha256:6094acf29bb64417ba88230b29e7d2a6e84241e3e202171c1a73803e4717958c",
+  "checklist": "sha256:13caa2691d33dad57546dc57328a2110309360dd3d3ecbdedb30906e2df10bc2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "target-marker-form": {
+        "answer": "yes",
+        "evidence": "Each region has a thin dark vertical tick (about 3px) crossing its own row, much lighter than the 52px grey actual bar."
+      },
+      "target-same-position": {
+        "answer": "yes",
+        "evidence": "Every tick sits at the vertical centre of its own region's bar row, so North to South each read as one actual-versus-target pair."
+      },
+      "target-named": {
+        "answer": "yes",
+        "evidence": "Key shows a tick labelled Target beside the grey Actual swatch, and the title and subtitle both say target."
+      },
+      "target-zero": {
+        "answer": "yes",
+        "evidence": "All grey and blue bars start at the vertical axis at x=212 and lengths are proportional (48 is about 1555px, 31 about 1004px)."
+      },
+      "target-miss-readable": {
+        "answer": "yes",
+        "evidence": "South is blue, but its bar visibly stops far short of its tick, and the title adds the $9M short in words; Central and Coast also stop short in grey."
+      },
+      "target-bands": {
+        "answer": "yes",
+        "evidence": "No shaded poor/satisfactory/good bands are drawn behind the bars, so the rule does not apply."
+      },
+      "target-order": {
+        "answer": "yes",
+        "evidence": "Rows run North, West, East, Central, Coast, South, which is descending by gap to target (+3, +2, +1, -1, -4, -9 by tick distance)."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names sit left of each bar, the key names Actual and Target, and each value sits on its own row, so it is clear what each label refers to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key word Target matches target in the title and subtitle, and Actual and the region names are plain words used the same way throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Region labels, value labels and key text are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are single short words (North, West, East, Central, Coast, South); none needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The six region labels share a right edge at about x=192, just left of the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the category labels are in a clean sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the conventional FY26 and $M appear in the subtitle; no new abbreviation was invented to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region labels, key text and values are near-black on white, and the blue-grey subtitle is large text well above 3:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values (48 to 31) are positive and sit to the right of every bar end, in a column at x about 1775."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart has horizontal bars only, no columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are drawn; the target ticks carry no value labels, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart in this image, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are labelled; every label is a positive two-digit number."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are plain two-digit whole numbers (48, 44, 39, 35, 28, 31) with the $M unit in the subtitle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark grey on white, and the South 31 is bold black, comfortably above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline and a lighter subtitle sit above the key and chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says three of six regions missed target and South fell $9M short; Central, Coast and South stop short of their ticks and South is 9 short."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 13 words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the key fact: three of six regions missed their sales target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle reads Sales against target by region, FY26, $M, giving the measure, breakdown, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a bar chart, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle give the measure (sales, $M), the scenario (against target), the period (FY26) and the regional breakdown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline on white, and the blue-grey subtitle is large text clearly above 3:1."
+      }
+    },
+    "consulting": {
+      "target-marker-form": {
+        "answer": "yes",
+        "evidence": "Thin dark navy ticks about 3px wide cross each row, far lighter in weight than the pale grey 50px actual bars."
+      },
+      "target-same-position": {
+        "answer": "yes",
+        "evidence": "Each navy tick is centred on its own region's row, level with that region's bar."
+      },
+      "target-named": {
+        "answer": "yes",
+        "evidence": "The key shows a tick labelled Target next to the Actual swatch, and the title says sales target."
+      },
+      "target-zero": {
+        "answer": "yes",
+        "evidence": "Bars all begin at the axis line at x=212 and scale linearly (North 48 is about 1555px, South 31 about 1004px)."
+      },
+      "target-miss-readable": {
+        "answer": "yes",
+        "evidence": "South is bright blue but also stops well short of its tick, and the title states it fell $9M short; the other misses stop short in grey."
+      },
+      "target-bands": {
+        "answer": "yes",
+        "evidence": "There are no shaded bands behind the bars, so the rule does not apply."
+      },
+      "target-order": {
+        "answer": "yes",
+        "evidence": "Rows descend by distance from tick to bar end: North ahead, West ahead, East ahead, Central -1, Coast -4, South -9."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names label each bar, the key names Actual and Target, and each value is on its bar's row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Target in the key matches target in the title and subtitle; no jargon or variant term is used."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including region and value labels, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest category is Central; all names are short single words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The region labels are right-aligned at x about 192 against the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and all labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only conventional FY26 and $M appear; nothing was abbreviated to make a label fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and black label text on white is far above 4.5:1; the mid-grey subtitle is large text above 3:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and printed right of every bar end in a right-hand column near x=1775."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Only horizontal bars are shown, so there are no columns to judge."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark or labelled variance appears, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative numbers are labelled."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are short two-digit integers in $M, with no long numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark text on white and the bold 31 is near-black, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline with a grey subtitle sits at the top of the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states three of six regions missed target and South fell $9M short, which the ticks and the South bar show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the main finding, three of six regions missed their sales target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle Sales against target by region, FY26, $M names the measure, breakdown, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is a bar chart rather than a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Headline and subtitle identify sales in $M by region for FY26 against target."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on white is high contrast; the grey subtitle is large text and clears 3:1."
+      }
+    },
+    "editorial": {
+      "target-marker-form": {
+        "answer": "yes",
+        "evidence": "Each region has a thin near-black tick across its row, much finer than the warm-grey 52px actual bar."
+      },
+      "target-same-position": {
+        "answer": "yes",
+        "evidence": "Each tick sits at the same vertical position as its own region's bar, North through South."
+      },
+      "target-named": {
+        "answer": "yes",
+        "evidence": "The key on the cream background shows a tick labelled Target beside Actual, and the headline says sales target."
+      },
+      "target-zero": {
+        "answer": "yes",
+        "evidence": "All bars including the rust South bar begin at the axis at x=215, and lengths scale proportionally to the values."
+      },
+      "target-miss-readable": {
+        "answer": "yes",
+        "evidence": "South is rust-coloured, but the bar also ends well before its tick and the headline says it fell $9M short."
+      },
+      "target-bands": {
+        "answer": "yes",
+        "evidence": "No shaded performance bands appear behind the bars, so the rule does not apply."
+      },
+      "target-order": {
+        "answer": "yes",
+        "evidence": "Rows are ordered by gap to target, from North above target down to South 9 below."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names sit at each bar, the key explains Actual and Target, and values align on the row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key word Target is the same word used in the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and text are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short single words and none is truncated or too long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Region labels share a right edge at x about 195, flush against the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the conventional FY26 and $M are used; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on the cream background are very high contrast; the warm grey subtitle is large text above 3:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values 48 to 31 are printed to the right of all bar ends, in a column near x=1770."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns are drawn."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark with a label appears."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart here."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All labelled values are positive; no negatives appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two-digit whole numbers scaled to $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark charcoal on cream and the bold 31 is near-black, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline and warm-grey subtitle sit above the legend."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says three of six regions missed target and South fell $9M short, matching the three short bars and the South gap."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the finding that three of six regions missed target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle states sales against target by region, FY26, $M: measure, breakdown, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle together give sales in $M, the FY26 period and the target scenario by region."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on cream is high contrast, and the warm grey subtitle is large text above 3:1."
+      }
+    },
+    "midnight": {
+      "target-marker-form": {
+        "answer": "yes",
+        "evidence": "Each row has a thin white tick about 3px wide across it, much lighter than the 52px dark slate actual bar."
+      },
+      "target-same-position": {
+        "answer": "yes",
+        "evidence": "White ticks are centred on their own region's row, level with each region's bar."
+      },
+      "target-named": {
+        "answer": "yes",
+        "evidence": "The key shows a white tick labelled Target next to the Actual swatch, and the headline says sales target."
+      },
+      "target-zero": {
+        "answer": "yes",
+        "evidence": "All bars including the light blue South bar start at the axis at x=217 and lengths scale proportionally."
+      },
+      "target-miss-readable": {
+        "answer": "yes",
+        "evidence": "South is light blue but also stops far short of its white tick, and the headline says it fell $9M short."
+      },
+      "target-bands": {
+        "answer": "yes",
+        "evidence": "No performance bands are drawn behind the bars, so the rule does not apply."
+      },
+      "target-order": {
+        "answer": "yes",
+        "evidence": "Rows go from North, which beats its tick, down to South, which is 9 short, so they are sorted by gap to target."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region labels name each bar, the key names Actual and Target, and each value is on its row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Target in the key is the same word used in the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All chart and axis label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All category names are short single words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Region labels end at a common right edge at x about 196 beside the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the conventional FY26 and $M abbreviations are used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White region and key labels on dark navy are very high contrast, and the grey-blue subtitle is large and well above 3:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values 48 to 31 are printed to the right of every bar end in a column at x about 1770."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns are drawn, only horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark appears."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart in this image."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are labelled."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are two-digit whole numbers with the $M unit given in the subtitle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White values on dark navy are well above 4.5:1, with the South 31 in bold white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline and grey-blue subtitle sit at the top on the dark background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states three of six missed target and South fell $9M short, which the three short bars and the South gap show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with the key finding about three of six regions missing target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives sales against target by region, FY26, $M: measure, breakdown, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Headline and subtitle identify sales in $M, FY26 and the target scenario by region."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline on dark navy is high contrast, and the grey-blue subtitle is large text above 3:1."
+      }
+    },
+    "neutral": {
+      "target-marker-form": {
+        "answer": "yes",
+        "evidence": "Thin black ticks about 3px wide cross each row, much lighter than the light grey 52px actual bars."
+      },
+      "target-same-position": {
+        "answer": "yes",
+        "evidence": "Each black tick is centred on its own region's bar row."
+      },
+      "target-named": {
+        "answer": "yes",
+        "evidence": "The key has a tick labelled Target beside the grey Actual swatch, and the headline mentions the sales target."
+      },
+      "target-zero": {
+        "answer": "yes",
+        "evidence": "Bars start at the axis at x=215 and are proportional (48 is about 1547px, 31 about 1000px)."
+      },
+      "target-miss-readable": {
+        "answer": "yes",
+        "evidence": "The blue South bar stops well short of its black tick, and the headline says it fell $9M short, so the miss reads without colour."
+      },
+      "target-bands": {
+        "answer": "yes",
+        "evidence": "No shaded bands are present, so the rule does not apply."
+      },
+      "target-order": {
+        "answer": "yes",
+        "evidence": "Rows are ordered from largest beat (North) to largest miss (South) by gap to target."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names label the bars, the key names Actual and Target, and each number sits on its own row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The word Target in the key matches target in the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short single words; none is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The six region labels share a right edge at x about 195."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and labels use a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only conventional FY26 and $M are used, nothing newly invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white are high contrast, and the mid-grey subtitle is large text above 3:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and sit to the right of every bar end in a column near x=1770."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns are shown."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark appears."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart here."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All labelled values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are short two-digit integers (48, 44, 39, 35, 28, 31)."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark values on white, with a bold near-black 31, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline and grey subtitle appear above the key."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says three of six regions missed target and South fell $9M short, matching what the ticks and bars show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with the key result, three of six regions missed their sales target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (sales), breakdown (by region), period (FY26) and unit ($M)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Headline and subtitle together give sales in $M for FY26 against target by region."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline on white is high contrast and the grey subtitle is large text above 3:1."
+      }
+    },
+    "technical": {
+      "target-marker-form": {
+        "answer": "yes",
+        "evidence": "Thin navy ticks about 3px wide cross each row, much lighter than the blue-grey 52px actual bars."
+      },
+      "target-same-position": {
+        "answer": "yes",
+        "evidence": "Each navy tick is at the vertical centre of its own region's bar row."
+      },
+      "target-named": {
+        "answer": "yes",
+        "evidence": "The key shows a navy tick labelled Target beside Actual, and the headline names the sales target."
+      },
+      "target-zero": {
+        "answer": "yes",
+        "evidence": "All bars including the dark blue South bar start at the axis at x=219 and scale proportionally to the values."
+      },
+      "target-miss-readable": {
+        "answer": "yes",
+        "evidence": "The dark blue South bar stops far short of its navy tick, and the headline gives the $9M shortfall in words."
+      },
+      "target-bands": {
+        "answer": "yes",
+        "evidence": "No shaded bands appear behind the bars, so the rule does not apply."
+      },
+      "target-order": {
+        "answer": "yes",
+        "evidence": "Rows run from North, ahead of target, to South, 9 behind, so they are sorted by gap to target."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region labels name each bar, the key names Actual and Target, and values sit on their rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Target in the key is the same plain word as target in the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short single words, with no truncation needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Region labels share a right edge at x about 199 against the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only conventional FY26 and $M are used; no abbreviation was invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on the very pale blue-white background are high contrast, and the blue-grey subtitle is large text above 3:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values are printed right of all bar ends in a column near x=1770."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns exist in this chart."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark with a label is drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are labelled."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are plain two-digit integers in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy values on a near-white background, with a bold 31, are well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline and a lighter blue-grey subtitle head the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says three of six regions missed target and South fell $9M short, which the chart shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the key finding that three of six regions missed target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure (sales against target), breakdown (by region), period (FY26) and unit ($M)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Headline and subtitle give sales in $M for FY26 against target by region."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on near-white is high contrast, and the blue-grey subtitle is large text above 3:1."
+      }
+    }
+  }
+}

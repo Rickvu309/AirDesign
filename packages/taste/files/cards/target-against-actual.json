@@ -1,0 +1,142 @@
+{
+  "name": "target against actual",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Bars for the actual value with a marker at each item's target. Use it to show performance against plan, budget or a benchmark, item by item.",
+  "references": [
+    {
+      "title": "Central West Catchment Management Authority, 2010–11 Annual Report, Part 2",
+      "url": "https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact/2010-11%20Central%20West%20CMA%20AR%20Part%202.pdf?serverRelativeUrl=%2Ftp%2Ffiles%2F3497%2F2010-11+Central+West+CMA+AR+Part+2.pdf",
+      "page": 15,
+      "what was measured": "“Financial dashboard,” printed p. 35. Fitted to 1920 × 1080 px at 1.2828 px/pt (595.28 × 841.89 pt PDF page). Three horizontal green actual bars start at zero. Individual black benchmark ticks mark the target for each bar over grey bands. The key names both marks, and the table below gives both values. Median actual bar thickness 10.48 px on a 20.97 px median category pitch (50.0%), measured from the PDF vector boxes. Each benchmark tick is 20.97 px long with a 1.50 px stroke."
+    },
+    {
+      "title": "McKinsey Global Institute, A blueprint for addressing the global affordable housing challenge, 2015",
+      "url": "https://www.fiic.la/Documentos/Congreso%20CAMACOL%202015/MGI%20AH%20Camacol_Jan%20Mischke.pdf",
+      "page": 40,
+      "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt). Construction cost against target cost, two building types in five cities: a white current bar above a grey target bar for each, both labelled with values, an arrow showing the cut and the gap to target in an orange disc (−29 to −53%), named in a key. A near variant: paired bars instead of a marker. Used for the rules only."
+    },
+    {
+      "title": "Ashford and St Peter's Hospitals NHS Foundation Trust, Integrated Performance Report, September 2026",
+      "url": "https://www.ashfordstpeters.info/images/members-meetings/2026-09-08/Paper6-2-Integrated-Performance-Report-Sep-2026.pdf",
+      "page": 37,
+      "what was measured": "Fitted at 2 px/pt (page [780, 540] pt). “% of patients waiting 52+ weeks vs plan”: 14 monthly actual columns against a dashed red line linking monthly plan values. Columns have a median width of 16.92 px on a 54.0 px median pitch (31.33%); 10 of 14 actuals labelled; plan named in the key and the title; from zero. Chart 1377.6 px wide."
+    },
+    {
+      "title": "Sheffield Teaching Hospitals NHS Foundation Trust, Integrated Performance Report, February 2018",
+      "url": "https://www.sth.nhs.uk/clientfiles/File/Enclosure%20B2%20-%20IPR%20for%20Feb%20Board%20-%20Dec%2017%20data%20draft%20120218.pdf",
+      "page": 13,
+      "what was measured": "Fitted to height at 1.81 px/pt (page [842, 595] pt). “Cancelled outpatient appointments”: 13 monthly columns against one red target line across the chart, named with its value in the key (“Target (6.64%)”). A near variant: one target for every column. Measured from the coloured bar spans in the embedded raster, including the bevel and excluding the grey shadow: median width 32.0 px on a 48.0 px median pitch (49 ÷ 73.5 native pixels, 66.67%). Chart 694.7 px wide."
+    }
+  ],
+  "rules": [
+    {
+      "id": "target-marker-form",
+      "rule": "Is each target drawn as a short line across its own bar (or as an outlined plan bar behind the solid actual bar), lighter in weight than the actual bar?",
+      "source": {
+        "id": "FEW-BULLET",
+        "section": "The Comparative Measure(s) (a short line perpendicular to the graph, less dominant than the featured measure); IBCS UN 3.2 planned scenarios are outlined"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "target-same-position",
+      "rule": "Do each item's actual and target sit on the same bar position, so they read as one comparison?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #7 Using poorly designed display media (actual and budgeted bars for each region placed next to one another)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "target-named",
+      "rule": "Is the target named for what it is (target, plan, budget, benchmark) in the key, the title or a label?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 4.1 Add scenarios and UN 3.2 Unify scenarios (plan and budget are named and notated apart from actuals)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "target-zero",
+      "rule": "Do the actual bars start at zero? If the scale must start higher, are the actuals drawn as dots rather than bars?",
+      "source": {
+        "id": "FEW-BULLET",
+        "section": "The Featured Measure (encoded as a bar; when the scale begins above zero, as a symbol such as a dot or X)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "target-miss-readable",
+      "rule": "If a miss is coloured, can it also be read without colour (the bar stops short of the marker, a sign, or a word such as “below plan”)?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Success Criterion 1.4.1 Use of Color"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "target-bands",
+      "rule": "If shaded bands behind the bars show poor, satisfactory and good, are there two to five of them (ideally three), in shades of one hue?",
+      "source": {
+        "id": "FEW-BULLET",
+        "section": "The Qualitative Ranges (at most five, ideally three; intensities of a single hue)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "target-order",
+      "rule": "Are items sorted by the actual, by the gap to target, or kept in their natural order (months, a fixed list)?",
+      "source": {
+        "id": "ONS-BAR",
+        "section": "Category order (“a logical order, typically from largest value to smallest”)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 640 × 400 px: a name column of about 200 px at our 20 px chart labels, a bar span of 360 px so a 5% gap to target stays 18 px wide, value labels beside the bars, a key naming actual and target, and four rows. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "One item",
+      "expected": "Refuse; one value against one target is the KPI block with a delta, or a progress bar."
+    },
+    {
+      "case": "Twenty items",
+      "expected": "Keep every item with its own marker; sort by the gap to target so the misses gather at one end. Past 25, refuse and suggest splitting into groups."
+    },
+    {
+      "case": "Long names",
+      "expected": "Use horizontal bars with names right-aligned and wrapped onto two lines."
+    },
+    {
+      "case": "A missing target",
+      "expected": "Draw the actual bar with no marker and write “no target” beside it; never draw a marker at zero."
+    },
+    {
+      "case": "A missing actual",
+      "expected": "Keep the row, draw the marker only and write “n/a” where the bar would end."
+    },
+    {
+      "case": "One target shared by every item",
+      "expected": "Draw one named reference line across the plot instead of repeated markers, as the Sheffield board report does."
+    },
+    {
+      "case": "A target where lower is better (costs, waiting times)",
+      "expected": "Keep the bars growing from zero and say “lower is better” in the subtitle or key; a miss is an actual past the marker."
+    }
+  ],
+  "measures": [
+    {
+      "id": "target-bar-fill",
+      "what": "Actual bar thickness as a share of the category pitch",
+      "how": "Divide the median thickness of the actual bars by the median distance between neighbouring category centres. Multiply by 100.",
+      "min": 31.3,
+      "max": 66.7,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed fill runs from 31.33% (Ashford) through 50.0% (Central West CMA) to 66.67% (Sheffield). The range uses three measured exhibits, one with individual benchmark ticks. Few's bullet graph sets the actual bar at about one third of its band."
+    }
+  ]
+}

@@ -64,6 +64,7 @@ import { stepLine } from "./step-line.js"
 import { swimlane } from "./swimlane.js"
 import { tag } from "./tag.js"
 import { takeaway } from "./takeaway.js"
+import { targetMark } from "./target-mark.js"
 import { thresholdLabel } from "./threshold-label.js"
 import { tickBox } from "./tick-box.js"
 import { tier } from "./tier.js"
@@ -146,6 +147,7 @@ export const parts: readonly Part[] = [
   swimlane,
   tag,
   takeaway,
+  targetMark,
   thresholdLabel,
   tickBox,
   tier,
