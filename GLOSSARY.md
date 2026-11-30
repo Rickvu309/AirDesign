@@ -172,6 +172,10 @@ _Avoid_: link, edge, arrow (an arrow is a line's end)
 The words a connector carries on its route, which the line stops under. Doom keeps them as the line's `text`, and where along the route as `labelAt`, from 0 at its start to 1 at its end.
 _Avoid_: caption, edge label
 
+**line gap**:
+The space a connector keeps between each end and the layer that end joins, so an arrow stops short of a box. Doom keeps it as the line's `gap`, 0 when left out; an end at a point keeps none.
+_Avoid_: inset, offset, padding
+
 **site**:
 The side or centre of a layer where a connector's end attaches. Doom stores it as the end's `site`, one of `t`, `r`, `b`, `l` or `c`; an agent sends `side`.
 _Avoid_: anchor, port, handle, connection point
