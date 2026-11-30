@@ -29,6 +29,8 @@ import { checklist } from "./checklist.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
+import { contact } from "./contact.js"
+import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
@@ -87,6 +89,8 @@ const definitions = [
   columnWithLine,
   comparison,
   compositionBar,
+  contact,
+  customerQuote,
   cycle,
   doAndDont,
   driverEquation,

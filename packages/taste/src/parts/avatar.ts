@@ -29,12 +29,12 @@ export const avatar = definePart({
       medium: "{part.avatar.size.medium}",
       large: "{part.avatar.size.large}",
     },
-    styles: { small: "label", medium: "heading", large: "title" },
+    initials: "label",
     ring: "{part.avatar.ring}",
     fills: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
   },
-  build: ({ name, person, picture, size, emphasis }, { sizes, styles, ring, fills, inks }) => {
+  build: ({ name, person, picture, size, emphasis }, { sizes, initials, ring, fills, inks }) => {
     const side = sizes[size]
     const circle = {
       geometry: { kind: "ellipse" },
@@ -61,7 +61,7 @@ export const avatar = definePart({
       }
     const layer = textLayer(
       { name, text: initialsOf(person), emphasis: "default", align: "center" },
-      { style: styles[size], color: { var: inks[emphasis] }, alignV: "center" },
+      { style: initials, color: { var: inks[emphasis] }, alignV: "center" },
     )
     const { props } = layer
     const written = props?.text

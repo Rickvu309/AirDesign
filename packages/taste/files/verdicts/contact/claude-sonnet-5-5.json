@@ -1,0 +1,552 @@
+{
+  "block": "contact",
+  "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+  "checklist": "sha256:dfadc309f2380309356243fc08e31b4ae81ed4c5e37af09503ff9f3bc22201e2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Maya, Sam and Lena each have a +44 number and a fathom.example email set as text."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "All three columns run name, role, phone, email."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "0321, 0784 and 0562 all follow '+44 20 7946 xxxx'; no address is given."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "No photos are shown; all three use matching initials circles MC, SO, LB."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "Bold names top each text stack and are largest, over grey role then phone and email."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three evenly spaced columns, each with an equal circle and four text lines."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not applicable: this is three people's contacts, with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not applicable: no finding-led chart or exhibit appears."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not applicable: there is no ONS-style chart or headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable: no chart title exists to order."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Not applicable: no statistical chart or subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not applicable: nothing on the slide is a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not applicable: no IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate names and blue-grey roles read clearly on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each initials circle sits beside its own name, so MC, SO and LB are unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit terms to conflict; roles such as 'Operations lead' are plain words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels, and all text on the slide is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Not applicable: there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Not applicable: no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a government chart; the text is sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only name initials in avatars; no invented technical abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate initials on pale circles and dark contact lines on white are legible."
+      }
+    },
+    "consulting": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Every column lists a phone number and an email address as text."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Order is name, role, phone, email for Maya, Sam and Lena alike."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Three numbers share the +44 20 7946 grouping; no address appears."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "No portraits are used, only grey initials circles for all three."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "Navy bold name is top and biggest; grey role, then number and email below."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Identical circle sizes, column pitch and parts across the row."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Cannot apply: the slide holds contact entries, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cannot apply: no chart whose finding a headline would state."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Cannot apply: no chart headline to count."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cannot apply: the slide has no chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Cannot apply: no subtitle and no statistics."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Cannot apply: no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Cannot apply: no financial exhibit or measures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy and mid-grey text on white are clearly readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Initials match the adjacent name in each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Role labels are everyday words and there is no exhibit text to differ from."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All names, roles and contact lines run horizontally; no chart."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Cannot apply: no category axis."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Cannot apply: no bar chart."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Cannot apply to a government chart; type shown is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MC, SO, LB are plain initials of the named people."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey initials on light grey circles remain distinct."
+      }
+    },
+    "editorial": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Phone and email text appear under all three names on the cream ground."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Phone comes before email in every column, after name and role."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "All numbers are spaced as +44 20 7946 plus four digits; no address."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "Beige initials circles replace photos for everyone, so no photos are shown."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "Large bold near-black names lead, followed by brown-grey role, phone, email."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "The three entries are the same size with circle, name, role, phone and email."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart here, so a chart title is not called for."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No exhibit with a visible finding on this contact slide."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline is present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title on a chart to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram to scope."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No reporting exhibit; only people and contacts."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black names and brown-grey roles stand out well on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each circle's initials agree with the name to its right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Engagement partner' and the lead roles are plain; nothing else names them differently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart, and every line of text is level."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names exist."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars with side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the lettering is sans."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing is abbreviated beyond avatar initials."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey initials on beige discs are readable, as are the dark contact lines."
+      }
+    },
+    "midnight": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "White phone and email text is given for each of the three people."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Every stack reads name, role, number, email."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Numbers 0321, 0784, 0562 are written identically; no address."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "Dark initials discs are used throughout; there are no photos."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "Bold white name is first and largest over muted role and white contact lines."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three equal columns with same disc diameter and same four lines."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not relevant: the navy slide contains no statistical graphic."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not relevant: no chart finding to headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not relevant: no headline on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not relevant: there is no title text."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Not relevant: no data, measure or period shown."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not relevant: no system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not relevant: no financial chart."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White names and light blue-grey roles are clear on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Initials sit next to the person they abbreviate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Roles are plain English with no exhibit wording to mismatch."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is all horizontal and there are no chart labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No categories to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bar exhibit on the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "No government chart; the face is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical abbreviations, only MC, SO and LB initials."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-grey initials show clearly on the slightly lighter navy discs."
+      }
+    },
+    "neutral": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Each person shows both a telephone number and an email in text."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "Name, role, phone, email repeats unchanged across the three."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Consistent international +44 spacing on all three numbers; no address shown."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "No photographs; three matching lavender-grey initials circles."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "Bold black name heads each column at the largest size, role and contacts beneath."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Columns match in width, avatar size and content."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Inapplicable: only contact details, no data chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Inapplicable: no finding-led exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Inapplicable: no chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Inapplicable: no title to assess."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Inapplicable: no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Inapplicable: no C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Inapplicable: no financial figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black and medium-grey text on pure white is easy to read."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "MC, SO and LB each pair with the adjacent full name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Job titles are plain and not duplicated in other terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Nothing is rotated; there is no chart."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category labels, as there is no chart."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout and not a government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only personal initials; no new technical short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey initials on very pale discs are readable."
+      }
+    },
+    "technical": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Maya, Sam and Lena each have a typed phone number and email."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "The number precedes the email in all three, after name and role."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "Uniform '+44 20 7946' blocks on every line; no address."
+      },
+      "contact-real-portrait": {
+        "answer": "yes",
+        "evidence": "No photos at all; each person has a pale initials disc."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "Bold navy name tops the stack and outsizes the slate role and contact lines."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three same-sized entries evenly placed with identical parts."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No chart on this slide for a title to identify."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart, so no finding for a headline to report."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No statistical headline whose words could be counted."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No heading is shown, and none belongs to a chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No measure or coverage to subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 boxes or relationships drawn."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No unit, measure or scenario exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy names and slate roles are distinct on the blue-white ground."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Disc initials correspond to the name immediately right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Roles use plain words; no exhibit to contradict."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All lettering is horizontal and none is a chart label."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category names present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars or category column."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Grotesk sans type; no government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation beyond the three sets of initials."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate initials on pale grey-blue discs and navy contact text read clearly."
+      }
+    }
+  }
+}

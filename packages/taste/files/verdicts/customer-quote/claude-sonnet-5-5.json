@@ -1,0 +1,168 @@
+{
+  "block": "customer-quote",
+  "definition": "sha256:d7edbe72c3afaeb8fce335323829c8beeefb1ddf42696f5f9cb61dd601f412b1",
+  "checklist": "sha256:6143469845420d34dbaa1766804b1eccd7a45828dfd58cab99ccaf729db0cb03",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "'Maya Chen', 'Finance Director' under the quote and 'Northwind' as the organisation above it."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "A single sentence over two lines in large semibold sans: nine days to four, no weekend work."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "It is a named customer's first-person result in quote marks; no separate header is on the slide to conflict with it."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "No photo anywhere on the white slide, so the rule cannot be broken."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "No avatar or initials; 'Northwind' is plain bold wordmark text, not forced into a circle."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "Name and role sit right under the quote inside the same slate rule, smaller; bold dark name against regular blue-grey role."
+      }
+    },
+    "consulting": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "Maya Chen is named with the role Finance Director, and Northwind heads the block."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "The serif quote is one sentence in two lines and reads at a glance."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "The serif passage is a finance director's own account ('We cut...'), an outside voice rather than a styled slogan; no header is shown."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The slide is text and a grey vertical rule only; no photo."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "No person image or initials; the company appears as bare navy text."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "Below the serif quote, a smaller bold navy sans 'Maya Chen' and lighter grey 'Finance Director'."
+      }
+    },
+    "editorial": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "Attribution reads Maya Chen, Finance Director, with Northwind tracked in bold above."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "Two lines of serif on the cream ground carry one result and nothing else."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "Quote marks, a first-person claim and a named finance director make it testimony; the slide has no header."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "No portrait or other picture on the cream slide."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "Neither avatar nor initials appear; 'Northwind' is unframed text."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "Attribution follows immediately beside the brown rule, smaller than the quote; bold near-black name, regular brown-grey role."
+      }
+    },
+    "midnight": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "White 'Maya Chen' with muted 'Finance Director' below, and 'Northwind' above the quote."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "One short white sentence on two lines against the dark navy ground."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "The text is a customer's reported outcome with a named speaker; there is no header it merely decorates."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "The dark slide shows no photograph."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "No avatar or logo mark is drawn; the company is white text."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "Name and role directly follow the quote at smaller size; bold white versus regular blue-grey separates them."
+      }
+    },
+    "neutral": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "Speaker Maya Chen, Finance Director, and the organisation Northwind are all on the slide."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "A two-line semibold sentence states the close-time gain without padding."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "An attributed first-person statement from a finance director, set as testimony; no header is present."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "No photo appears on the white slide."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "No initials or image; 'Northwind' stands as plain black text."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "Under the quote, bold black name then grey regular role, both smaller and aligned to the quote's left edge."
+      }
+    },
+    "technical": {
+      "customer-quote-attributed": {
+        "answer": "yes",
+        "evidence": "'Maya Chen' and 'Finance Director' are given, with 'Northwind' above in bold."
+      },
+      "customer-quote-brief": {
+        "answer": "yes",
+        "evidence": "The grotesk quote is compact, two lines, one measurable claim."
+      },
+      "customer-quote-evidence": {
+        "answer": "yes",
+        "evidence": "A customer's own words about their month-end close with a named source; the slide carries no header."
+      },
+      "customer-quote-real-portrait": {
+        "answer": "yes",
+        "evidence": "Only text and a slate rule on the pale blue-white ground; no photo."
+      },
+      "customer-quote-avatar-shape": {
+        "answer": "yes",
+        "evidence": "No avatar circle or logo box; the company name is bare text."
+      },
+      "customer-quote-attribution-below": {
+        "answer": "yes",
+        "evidence": "Attribution sits just under the quote and is visibly smaller; bold navy name, lighter slate role."
+      }
+    }
+  }
+}
