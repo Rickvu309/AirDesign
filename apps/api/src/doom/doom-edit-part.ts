@@ -45,6 +45,10 @@ chain(id, type, parent) as (
 wanted as (
   select id from chain
   union
+  select id from gone
+  union
+  select id from back
+  union
   select n.id from deck.doom_node n join chain on n.parent = chain.id
   where n.deck = $1 and chain.id = any($4::text[]) and chain.type = 'slideRow' and n.type = 'slide'
 )
