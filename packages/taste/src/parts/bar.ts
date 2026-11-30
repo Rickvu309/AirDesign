@@ -11,11 +11,11 @@ export const bar = definePart({
     name: text("Bar"),
     emphasis,
     orientation,
-    tone: choice(["accent", "positive", "negative", "total"], "accent"),
+    tone: choice(["accent", "pair", "positive", "negative", "total"], "accent"),
   },
   variants: emphases,
   settings: {
-    tones: { accent: "accent1", positive: "positive", negative: "negative", total: "total" },
+    tones: { accent: "accent1", pair: "accent2", positive: "positive", negative: "negative", total: "total" },
     muted: { color: "text", opacity: "{part.bar.faded}" },
   },
   build: ({ name, emphasis, orientation, tone }, { tones, muted }) => ({

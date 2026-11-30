@@ -277,6 +277,15 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
       { name: "Parcels lost", group: "Loss", values: [41, 37, null, 30] },
     ],
   },
+  butterfly: {
+    groups: ["Online", "In store"],
+    rows: [
+      ["Under 30", [41, 18]],
+      ["30–49", [44, 47]],
+      ["50 and over", [15, null]],
+    ],
+    subtitle: "Customers by age band, % of each channel, FY26",
+  },
   "ranked-list": {
     rows: [
       ["Dublin", 31],

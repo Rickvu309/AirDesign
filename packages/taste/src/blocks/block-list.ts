@@ -2,6 +2,7 @@ import { agenda } from "./agenda.js"
 import { architecture } from "./architecture.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
+import { butterfly } from "./butterfly.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { bubble } from "./bubble.js"
 import { causeAndEffect } from "./cause-and-effect.js"
@@ -97,6 +98,7 @@ export const definitions = [
   architecture,
   area,
   bar,
+  butterfly,
   beforeAndAfter,
   bubble,
   causeAndEffect,

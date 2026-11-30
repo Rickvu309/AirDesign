@@ -3,6 +3,7 @@ import { agenda } from "./agenda.js"
 import { architecture } from "./architecture.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
+import { butterfly } from "./butterfly.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { bubble } from "./bubble.js"
 import { causeAndEffect } from "./cause-and-effect.js"
@@ -103,6 +104,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   architecture,
   area,
   bar,
+  butterfly,
   "before-and-after": beforeAndAfter,
   bubble,
   "cause-and-effect": causeAndEffect,
