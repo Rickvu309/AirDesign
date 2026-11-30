@@ -1,0 +1,182 @@
+{
+  "name": "layers",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Named bands stacked on top of each other, each resting on the one below. Use it to show what sits on what; use architecture when the point is which part calls which, and a process flow when the bands are steps in time.",
+  "references": [
+    {
+      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "page": 118,
+      "what was measured": "Printed slide 117, three named bands (Military systems layer, Application layer, Infrastructure layer) holding the named systems that sit in each, under a row of six enabler columns; the band names sit at the left, outside the bands. Source page [780.0, 540.0] pt, fitted at 2 px/pt and letterboxed to 1560 x 1080 px. Bands x=456.5-1488.2 (1031.7 px wide); band extents y=445.7-627.8 (182.1 px), 637.9-794.8 (156.9 px) and 804.9-972.5 (167.6 px); gaps 10.1 px; band names 28.1 px, items inside 24.0 px; block union starts at the names, x=193.5. Measured band-span 79.7%, band-height ratio 0.862 and band-name-size 28.1 px."
+    },
+    {
+      "title": "McKinsey, Sovereign AI (Cambridge Judge Business School talk, 2026)",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "page": 12,
+      "what was measured": "Printed slide 12, three named bands (Applications & Use Cases, Models Data & Tooling, Infrastructure & Compute) crossed by four themed columns, so each cell says what that theme means at that layer. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Bands 1745.3 x 160.2 px at y=432.2, 611.6 and 791.0; gaps 19.2 px; band names 31.9 px set inside the band at its left, cell text 28.1 px. Measured band-span 100%, band-height ratio 1.000 and band-name-size 31.9 px."
+    },
+    {
+      "title": "McKinsey, AI for Luxury Real Estate (Luxury Market Summit 2026)",
+      "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+      "page": 9,
+      "what was measured": "Printed slide 9, four named bands (Client engagement, Field execution, Commercial engine, Enterprise services) each built from two rows of domain tiles in one colour, with an upward arrow at the far left showing the stack. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Tiles x=460.0-1832.6 (1372.6 px); band extents y=234.6-413.5 (178.9 px), 427.1-606.7 (179.6 px), 620.4-799.2 (178.8 px) and 812.9-977.0 (164.1 px); gaps 13.6 to 13.7 px; band names 28.1 px at the left, tile text 24.0 px; block union starts at the arrow, x=87.4. Measured band-span 78.6%, band-height ratio 0.914 and band-name-size 28.1 px."
+    },
+    {
+      "title": "Shu, Qian et al., Burstable Cloud Block Storage with Data Processing Units (OSDI '24 talk slides)",
+      "url": "https://www.usenix.org/system/files/osdi24_slides-shu.pdf",
+      "page": 3,
+      "what was measured": "Printed slide 2, three named cluster bands (Compute, Partitioning, Persistence) stacked top to bottom, with dashed links between neighbouring bands labelled \"Proprietary Protocol\". Source page [960.0, 540.0] pt, fitted at 2 px/pt. Bands 901.2 px wide at x=960.0-1861.2; band extents y=339.8-465.8 (126.0 px), 551.9-677.0 (125.1 px) and 763.2-987.8 (224.6 px, two rows of disks); gaps 86.1 and 86.2 px, which hold the link labels; band names 36.0 px inside each band at its right. Measured band-span 100%, band-height ratio 0.557 and band-name-size 36.0 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "layers-adjacent-only",
+      "rule": "Does each band touch only the band directly above and below it, with no link or element reaching past a band?",
+      "source": {
+        "id": "X200",
+        "section": "6.2.1 k) \"create for each layer, boundaries with its upper and lower layer only\"; 5.2.1.1 defines a subsystem as one that \"interacts directly only with elements in the next higher division or the next lower division\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "layers-one-band-per-level",
+      "rule": "Is there exactly one band per level, with no level drawn twice?",
+      "source": {
+        "id": "X200",
+        "section": "5.2.2.1 \"There is one and only one (N)-subsystem in an open system for layer N\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "layers-ordered-stack",
+      "rule": "Are the bands one vertical stack in rank order, each carrying its own name?",
+      "source": {
+        "id": "X200",
+        "section": "5.2.2.1 \"an ordered set of (N)-subsystems, represented for convenience in the vertical sequence\"; FIELD-azure-well-architected-architecture-design-diagrams, Diagramming practices / Label everything clearly"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "layers-one-kind-per-band",
+      "rule": "Does each band hold things of one kind, with things that differ in what they do placed in different bands?",
+      "source": {
+        "id": "X200",
+        "section": "6.2.1 c) \"Create separate layers to handle functions that are manifestly different in the process performed or the technology involved\" and d) \"Collect similar functions into the same layer\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "layers-one-abstraction",
+      "rule": "Is each band one level of abstraction, with finer detail moved to a separate picture rather than drawn inside the stack?",
+      "source": {
+        "id": "X200",
+        "section": "6.2.1 h) \"Create a layer where there is a need for a different level of abstraction in the handling of data\"; FIELD-azure-well-architected-architecture-design-diagrams, Diagramming practices / Layer, don't overload"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "layers-serves-above",
+      "rule": "Does each band below the top say what it gives to the band above it, in its name or its caption?",
+      "source": {
+        "id": "X200",
+        "section": "6.3.1 b) each layer description gives \"a description of the services offered by the layer to the layer above\"; 5.2.2.3 \"Except for the highest layer, each (N)-layer provides (N+1)-entities in the (N+1)-layer with an (N)-service\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "layers-sublayer-inside",
+      "rule": "Is a subdivision of one level drawn inside that level's band, not as a band of its own?",
+      "source": {
+        "id": "X200",
+        "section": "5.2.1.4 \"sublayer: A subdivision of a layer\"; 6.2.1 m) sublayers are formed \"within a layer\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "layers-foundation-at-the-bottom",
+      "rule": "Is the band that everything else rests on drawn at the bottom?",
+      "source": {
+        "id": "REF-MCK-SOVEREIGN-AI-2026",
+        "section": "Printed slide 12, Infrastructure & Compute at the bottom and Applications at the top; the defence deck, the luxury deck and the OSDI deck do the same. Observed in 4 of 4 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "layers-names-in-one-place",
+      "rule": "Do all band names sit on the same side of the stack, at one type size, larger than the text inside the bands?",
+      "source": {
+        "id": "REF-BCG-DEFENCE-2017-PART2",
+        "section": "Printed slide 117, three names at the left at 28.1 px over items at 24.0 px. Observed in 4 of 4 references; each deck picks one side and keeps it."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 624 x 400 px",
+      "expected": "Fit three bands in 624 x 400 px and refuse a smaller box, naming the minimum. At 624 px the name column takes the measured 21% (133 px) and the bands keep 491 px; three bands of about 120 px with the measured gaps fill 390 px."
+    },
+    {
+      "case": "Two bands",
+      "expected": "Draw both at the same width with their names on the same side. Do not add a filler band to make the stack look fuller."
+    },
+    {
+      "case": "Seven bands",
+      "expected": "Group them into three to five named levels and draw the finer ones as sublayers inside their band. Keep one band per level; splitting a level across two bands breaks the stack."
+    },
+    {
+      "case": "Long band names",
+      "expected": "Wrap the name to two lines and widen the name column rather than shrink the type, keeping the band span inside 78.6% to 100% of the block."
+    },
+    {
+      "case": "A band with nothing to show",
+      "expected": "Keep the band drawn and named, and say it is empty. Dropping it would remove a level the reader needs to count the stack."
+    },
+    {
+      "case": "Bands of very different content weight",
+      "expected": "Let the heavier band grow, but keep the shortest band at least 0.55 of the tallest, as the widest measured spread. Below that the stack reads as one big box with strips."
+    },
+    {
+      "case": "A part that calls another across two levels",
+      "expected": "This block has no links. Use architecture, which labels every line and can show a call that skips a level."
+    },
+    {
+      "case": "Things that contain one another",
+      "expected": "Use concentric circles or nested boxes. A stack says what rests on what, not what is inside what."
+    },
+    {
+      "case": "Bands that are stages in time",
+      "expected": "Use a process flow or a timeline. Stacking a sequence makes the reader read dependence where there is only order."
+    }
+  ],
+  "measures": [
+    {
+      "id": "layers-band-span",
+      "what": "Width of the bands relative to the whole block",
+      "how": "Take the union width of the bands. Divide it by the union width of the block, including the band names and any arrow or bracket beside the stack, then multiply by 100.",
+      "min": 78.6,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references: the two that keep the names outside the bands give 78.6% and 79.7%, the two that set the names inside give 100%."
+    },
+    {
+      "id": "layers-band-height-ratio",
+      "what": "Shortest band over tallest band",
+      "how": "Measure each band from the top of its first row to the bottom of its last. Divide the smallest height by the largest.",
+      "min": 0.55,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references; the low end is a band holding two rows of disks beside two single-row bands, and one deck keeps all bands exactly equal."
+    },
+    {
+      "id": "layers-band-name-size",
+      "what": "Type size of the band names",
+      "how": "Read the font size of the band name text after fitting the slide proportionally to 1920 x 1080.",
+      "min": 28.1,
+      "max": 36.0,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references; in all of them the band name is larger than the text inside the band, by 4 to 6 px in the three read decks."
+    }
+  ]
+}

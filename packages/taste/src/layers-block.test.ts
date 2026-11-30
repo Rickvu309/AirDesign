@@ -1,0 +1,129 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { block, blocks, formats, problemRules, style, styles, variablesOf } from "./index.js"
+
+const estimate = doom.measureWith({})
+const { minimum } = blocks().find(({ name }) => name === "layers")!
+
+type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+function drawn(props: object, look = "consulting", format = formats[0]!, w?: number) {
+  const { theme } = style(look)!
+  const variables = variablesOf(theme, format.size)
+  const tree = block("layers", props, { theme, size: format.size, room: w === undefined ? {} : { w } })
+  const box = (tree.props as { box: doom.Box }).box
+  const at = { x: Number(variables["layout.margin.side"]), y: Number(variables["layout.region.body.y"]) }
+  const placed = { ...tree, props: { ...(tree.props as object), box: { ...box, ...at, w: w ?? box.w } } }
+  const grown = doom.doomFromTree({ theme, size: format.size, slides: [{ children: [placed] }] })
+  const boxes = new Map<string, Box>()
+  const texts = new Map<string, { readonly chars: string; readonly size: number }>()
+  const walk = (resolved: readonly doom.Resolved[], from: { readonly x: number; readonly y: number }) => {
+    for (const node of resolved) {
+      const own = { x: from.x + node.box.x, y: from.y + node.box.y, w: node.box.w, h: node.box.h }
+      const name = doom.propOf(grown.doom.nodes.get(node.id as doom.NodeId)!, "name") ?? ""
+      boxes.set(name, own)
+      const size = node.text?.lines[0]?.runs[0]?.size
+      const chars = doom.propOf(grown.doom.nodes.get(node.id as doom.NodeId)!, "text")?.chars
+      if (size !== undefined && chars !== undefined) texts.set(name, { chars, size })
+      walk(node.children, own)
+    }
+  }
+  walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
+  return {
+    box: (name: string) => boxes.get(name),
+    text: (name: string) => texts.get(name),
+    problems: doom.layoutProblems(grown.doom, grown.slides, estimate, problemRules),
+  }
+}
+
+const refusal = (props: object) => {
+  try {
+    drawn(props)
+  } catch (error) {
+    return error as Error & { field?: string }
+  }
+  throw new Error(`layers drew ${JSON.stringify(props)}`)
+}
+
+const stack = [
+  { name: "Apps", parts: "Web\nMobile", gives: "" },
+  { name: "Services", parts: "Orders\nBilling", gives: "One API for every app" },
+  { name: "Platform", parts: "Cloud\nIdentity", gives: "Runs the services" },
+]
+
+describe("the layers block", () => {
+  for (const format of formats)
+    for (const { id } of styles)
+      it(`draws in ${id} / ${format.name} with no problems at its own width and at its minimum`, () => {
+        expect(drawn({}, id, format).problems).toEqual([])
+        expect(drawn({}, id, format, minimum.w).problems).toEqual([])
+      })
+
+  it("stacks one full-width band per level in the order given, the last at the bottom, each name level with its parts and larger than the words inside", () => {
+    const layers = drawn({})
+    const bands = [1, 2, 3, 4].map((at) => layers.box(`Band ${String(at)}`)!)
+    for (const [at, band] of bands.entries()) {
+      expect(band.x).toBe(bands[0]!.x)
+      expect(band.w).toBe(bands[0]!.w)
+      if (at > 0) expect(band.y).toBeGreaterThan(bands[at - 1]!.y + bands[at - 1]!.h)
+    }
+    expect(layers.text("Band name 4")!.chars).toBe("Infrastructure")
+    for (const at of [1, 2, 3, 4]) {
+      const name = layers.box(`Band name ${String(at)}`)!
+      const part = layers.box(`Part ${String(at)}.1`)!
+      expect(name.x + name.w).toBeLessThan(part.x)
+      expect(layers.text(`Band name ${String(at)}`)!.size).toBeGreaterThan(layers.text(`Part ${String(at)}.1`)!.size)
+    }
+    const middle = ({ y, h }: Box) => y + h / 2
+    for (const at of [1, 2, 3, 4]) {
+      const name = layers.box(`Band name ${String(at)}`)!
+      const part = layers.box(`Part ${String(at)}.1`)!
+      expect(middle(name)).toBeCloseTo(middle(part), 0)
+      const gives = layers.box(`Gives ${String(at)}`)!
+      expect(layers.text(`Gives ${String(at)}`)!.size).toBeLessThan(layers.text(`Band name ${String(at)}`)!.size)
+      expect(gives.x).toBe(part.x)
+      expect(gives.y).toBeGreaterThan(part.y + part.h)
+    }
+  })
+
+  it("keeps a band with no parts and says it is empty", () => {
+    const layers = drawn({ bands: stack.map((band, at) => (at === 1 ? { ...band, parts: "" } : band)) })
+    expect(layers.problems).toEqual([])
+    expect(layers.text("Parts 2")!.chars).toBe("Nothing at this level yet")
+  })
+
+  it("brackets neighbouring bands beside the stack and names the group", () => {
+    const layers = drawn({
+      bands: stack,
+      groups: [{ name: "Run by the platform team", from: "Services", to: "Platform" }],
+    })
+    expect(layers.problems).toEqual([])
+    const bracket = layers.box("Bracket 1")!
+    const upper = layers.box("Band 2")!
+    const lower = layers.box("Band 3")!
+    expect(bracket.x).toBeGreaterThan(upper.x + upper.w)
+    expect(bracket.y).toBeCloseTo(upper.y, 0)
+    expect(bracket.y + bracket.h).toBeCloseTo(lower.y + lower.h, 0)
+    expect(layers.box("Group name 1")!.x).toBeGreaterThan(bracket.x + bracket.w)
+  })
+
+  it("refuses a band named twice, too many parts in a band, and groups that miss, reverse or share bands", () => {
+    expect(refusal({ bands: stack.map((band) => ({ ...band, name: "Apps" })) })).toMatchObject({
+      field: "bands",
+      message: expect.stringContaining("one band per level"),
+    })
+    const crowded = stack.map((band, at) => (at === 0 ? { ...band, parts: "A\nB\nC\nD\nE\nF" } : band))
+    expect(refusal({ bands: crowded })).toMatchObject({ field: "bands", message: expect.stringContaining("slide") })
+    const group = (from: string, to: string) => ({ name: "Group", from, to })
+    expect(refusal({ bands: stack, groups: [group("Apps", "Data")] })).toMatchObject({ field: "groups" })
+    expect(refusal({ bands: stack, groups: [group("Platform", "Apps")] })).toMatchObject({
+      field: "groups",
+      message: expect.stringContaining("upper band first"),
+    })
+    expect(
+      refusal({ bands: stack, groups: [group("Apps", "Services"), { ...group("Services", "Platform"), name: "Two" }] }),
+    ).toMatchObject({ field: "groups", message: expect.stringContaining("two groups") })
+    expect(refusal({ bands: stack.slice(0, 1) })).toMatchObject({ field: "bands" })
+  })
+})
