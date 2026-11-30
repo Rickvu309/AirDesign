@@ -1,6 +1,6 @@
 {
   "block": "agenda",
-  "definition": "sha256:f8ddeb1e2e5a2538e92cfce009e6ac6837578fa9088c1f918b96a067282d119e",
+  "definition": "sha256:3608dbcf5e87225121ac8bae6abd1a7c73f58b9621ac397a0250eaca3b45384a",
   "checklist": "sha256:2b109577c402671d515b728ee93e611653ed9877e1b08460be59f2889e0ee6f1",
   "judge": {
     "vendor": "anthropic",
@@ -11,349 +11,349 @@
     "clinical": {
       "agenda-deck-order": {
         "answer": "yes",
-        "evidence": "Numbered 1-4 top to bottom: pilot results, Benelux plan, Germany decision, then Germany hiring, a coherent sequence with no visible mismatch."
+        "evidence": "Numbered 1 to 4 in a logical meeting flow (Nordic pilot results, Benelux launch and store plan, Germany entry decision, Germany hiring plan), and each name reads as a section topic."
       },
       "agenda-item-count": {
         "answer": "yes",
-        "evidence": "Four numbered items and no sub-topics listed under them."
+        "evidence": "Exactly four items are listed, no sub-topics nested under any of them."
       },
       "agenda-topic-names": {
         "answer": "yes",
-        "evidence": "Each name is a short one-line topic such as 'Benelux launch and store plan', with no sentences or bullets."
+        "evidence": "Each title is a short noun phrase on one line (longest is 'Benelux launch and store plan'); no sentences and no bullets under them."
       },
       "agenda-current-marked": {
         "answer": "yes",
-        "evidence": "Item 3 has a filled blue circle and blue name while items 1, 2 and 4 are slate grey, all four still in place."
+        "evidence": "Item 3 'Germany entry decision' has a filled blue number badge and blue title, while items 1, 2 and 4 are grey on pale grey badges; all four stay in their rows."
       },
       "agenda-meeting-fields": {
         "answer": "yes",
-        "evidence": "Every item has a second line with minutes, person and purpose, e.g. '30 min · Lea · Decision'."
+        "evidence": "Every item has a second line with time, leader and purpose, e.g. '30 min · Lea · Decision', '20 min · Ana · Information', '15 min · Jonas · Discussion'."
       },
       "agenda-not-a-summary": {
         "answer": "yes",
-        "evidence": "Names such as 'Nordic pilot results' state the topic only, with no finding or conclusion."
+        "evidence": "Only topic names and meeting fields appear; no findings, numbers or takeaway statements."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each meta line sits directly under its own item name, indented alike, with wider space before the next number."
+        "evidence": "There is no chart, but each agenda label plainly names its topic and sits beside its own number badge."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain words are used consistently: the 'Germany decision' item is tagged 'Decision' and hiring is also called 'Germany'."
+        "evidence": "Plain words like 'results', 'plan', 'decision' and 'Information'; no jargon and no accompanying exhibit text to disagree with."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All names, numbers and meta lines are set horizontally."
+        "evidence": "All text runs horizontally left to right; nothing rotated."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No chart categories appear, and the longest item name is shown in full on one line."
+        "evidence": "No long category names; the longest title 'Benelux launch and store plan' fits fully on one line, untruncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no horizontal bars, so the rule does not apply."
+        "evidence": "No bars on this slide, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart, and the text shown is a sans serif anyway."
+        "evidence": "Not a chart, but all text is set in a humanist sans serif in any case."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only the common unit 'min' is abbreviated; no invented short forms appear."
+        "evidence": "The only abbreviation is 'min' for minutes, which is standard; no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate grey and strong blue text on white read clearly, including the small meta lines, and the white 3 on blue is distinct."
+        "evidence": "Muted dark slate-grey titles and meta lines on white look around 7:1; the blue active title (about 6:1) and the white '3' on the blue badge are also well above 4.5:1."
       }
     },
     "consulting": {
       "agenda-deck-order": {
         "answer": "yes",
-        "evidence": "The list runs 1 Nordic, 2 Benelux, 3 Germany decision, 4 Germany hiring, with the follow-on hiring talk after the decision."
+        "evidence": "Four numbered items run Nordic pilot results, Benelux launch and store plan, Germany entry decision, Germany hiring plan, a sensible order with names that read as section topics."
       },
       "agenda-item-count": {
         "answer": "yes",
-        "evidence": "The slide holds four items, none with nested points."
+        "evidence": "Four items in total, none carrying sub-topics."
       },
       "agenda-topic-names": {
         "answer": "yes",
-        "evidence": "All four headings are brief single-line noun phrases such as 'Germany hiring in 2028'."
+        "evidence": "Titles are short topic names, each on a single line, with no sentences and no bullet lists."
       },
       "agenda-current-marked": {
         "answer": "yes",
-        "evidence": "Only the third item is bright blue with a solid circle; the other three are grey with pale circles and keep their positions."
+        "evidence": "Item 3 is marked with a bright blue badge and blue title; items 1, 2 and 4 are grey with grey badges, and all four remain in place."
       },
       "agenda-meeting-fields": {
         "answer": "yes",
-        "evidence": "Duration, lead and purpose follow each name, e.g. '25 min · Jonas · Information'."
+        "evidence": "Each item has a line below the title such as '25 min · Jonas · Information' giving time, leader and purpose."
       },
       "agenda-not-a-summary": {
         "answer": "yes",
-        "evidence": "No item reports a result or recommendation; 'The Germany decision' names the discussion without its outcome."
+        "evidence": "Only topics and logistics are listed, with no findings or conclusions."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The numbered circle, name and grey detail line form one clear group for each of the four items."
+        "evidence": "No chart present; each label clearly names the agenda topic it sits next to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording is everyday language (results, launch, decision, hiring) with no competing terms for one thing."
+        "evidence": "Wording is plain ('pilot results', 'hiring plan', 'Decision'); there is no separate exhibit text to conflict."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No rotated or vertical text anywhere on the slide."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No chart is present and no name is long enough to be cut or shortened."
+        "evidence": "No chart categories; the longest title 'Benelux launch and store plan' is shown in full on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bars are drawn, so there are no bar labels to align."
+        "evidence": "There are no bars, so this does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "No UK government chart here; the type is sans serif regardless."
+        "evidence": "Not a UK government chart; the text is sans serif regardless."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The words are written out apart from the standard 'min'."
+        "evidence": "Only 'min' appears as an abbreviation, a standard unit; nothing invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Medium-dark grey and vivid blue on white stay legible at both text sizes."
+        "evidence": "Mid-grey titles and meta text on white look about 6:1 or better, bright blue active title about 6:1, and white '3' on the saturated blue badge is high contrast."
       }
     },
     "editorial": {
       "agenda-deck-order": {
         "answer": "yes",
-        "evidence": "Numbers 1 to 4 descend in sequence from pilot results through Benelux to the Germany decision and then hiring."
+        "evidence": "Items 1 to 4 follow a coherent flow from Nordic pilot results through Benelux and Germany entry to the Germany hiring plan, each name reading as a section."
       },
       "agenda-item-count": {
         "answer": "yes",
-        "evidence": "Four agenda rows appear, within the 2 to 7 range, without sub-topics."
+        "evidence": "Four items on the slide, no nested sub-topics."
       },
       "agenda-topic-names": {
         "answer": "yes",
-        "evidence": "Each row's title is a short phrase on a single line, with no full stop or sub-bullets."
+        "evidence": "Each title is a short topic name on one line, with no sentences or sub-bullets beneath."
       },
       "agenda-current-marked": {
         "answer": "yes",
-        "evidence": "Row 3 is rust-coloured with a filled circle against muted brown-grey rows 1, 2 and 4 on the cream page."
+        "evidence": "Item 3 'Germany entry decision' is in rust orange with a filled rust badge; the other three are muted warm grey on beige badges, and every item stays in its place."
       },
       "agenda-meeting-fields": {
         "answer": "yes",
-        "evidence": "All rows carry minutes, a name and Information, Decision or Discussion, e.g. '15 min · Jonas · Discussion'."
+        "evidence": "Every item carries time, leader and purpose on its second line, such as '20 min · Ana · Information' and '30 min · Lea · Decision'."
       },
       "agenda-not-a-summary": {
         "answer": "yes",
-        "evidence": "Only subjects and logistics are listed; no findings or messages are stated."
+        "evidence": "Lists topics and meeting details only; no findings or messages stated."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Detail lines hug their titles and the gap between rows is clearly larger, so ownership is unambiguous."
+        "evidence": "There is no chart; each agenda label names its topic unambiguously next to its numbered badge."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Titles and tags use ordinary terms that agree, such as 'decision' in the title and 'Decision' beneath it."
+        "evidence": "Plain language throughout, with no jargon and no separate exhibit wording to mismatch."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every line of text reads horizontally."
+        "evidence": "All text is set horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "There are no chart category names; titles appear complete and untruncated."
+        "evidence": "No long category names; 'Benelux launch and store plan' fits in full on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide has no bar chart, so this cannot be broken."
+        "evidence": "No bars appear, so the rule is not applicable."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "It is not a UK government chart, and the face is sans serif."
+        "evidence": "Not a UK government chart, and the text is a clean sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Nothing is abbreviated besides the familiar 'min'."
+        "evidence": "Only the standard 'min' is abbreviated; no new abbreviations introduced."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Brown-grey and rust text are clearly darker than the cream background and read easily."
+        "evidence": "Warm grey-brown text on cream looks roughly 5 to 6:1, rust active title about 5:1, and the white '3' on the rust badge also clears 4.5:1; nothing looks washed out."
       }
     },
     "midnight": {
       "agenda-deck-order": {
         "answer": "yes",
-        "evidence": "On the dark slide the items count 1-4 in a logical run ending with the Germany decision followed by Germany hiring."
+        "evidence": "Numbered 1 to 4 in a natural meeting order (Nordic pilot results, Benelux launch and store plan, Germany entry decision, Germany hiring plan) with names that read as sections."
       },
       "agenda-item-count": {
         "answer": "yes",
-        "evidence": "Four items are shown and none is broken into sub-items."
+        "evidence": "Four items, no sub-topics listed."
       },
       "agenda-topic-names": {
         "answer": "yes",
-        "evidence": "Titles like 'Nordic pilot results' are short, one line each, and not sentences."
+        "evidence": "Titles are short topic names each on one line; no sentences, no bullets."
       },
       "agenda-current-marked": {
         "answer": "yes",
-        "evidence": "Item 3 stands out in light blue with a filled circle while the rest are dim grey on navy, with none removed."
+        "evidence": "Item 3 is highlighted with a bright periwinkle blue title and filled blue badge; items 1, 2 and 4 are dimmer grey-blue on dark badges, with all four items kept in place."
       },
       "agenda-meeting-fields": {
         "answer": "yes",
-        "evidence": "Under each title are the length, lead and purpose, e.g. '20 min · Ana · Information'."
+        "evidence": "Each item has a meta line with time, leader and purpose, for example '25 min · Jonas · Information' and '15 min · Jonas · Discussion'."
       },
       "agenda-not-a-summary": {
         "answer": "yes",
-        "evidence": "The list names topics and gives no results, figures of performance or conclusions."
+        "evidence": "Only topics and meeting logistics; no findings or conclusions."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each grey detail line is left-aligned directly below one title next to its number circle."
+        "evidence": "No chart; each agenda label identifies its topic clearly beside its numbered badge."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Simple terms are used and 'Germany' and 'decision' are worded the same wherever they recur."
+        "evidence": "Plain wording ('results', 'plan', 'Decision'); there is no exhibit text to disagree with."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text on the dark slide is horizontal."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No chart categories exist and even the longest title fits unshortened."
+        "evidence": "No long chart categories; the longest title is shown whole on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars are on the slide."
+        "evidence": "There are no bars, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; lettering is sans serif."
+        "evidence": "Not a UK government chart; text is sans serif regardless."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only 'min' is shortened, a standard unit."
+        "evidence": "Only 'min' is abbreviated, a standard unit; no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light grey-blue and bright blue text on very dark navy remain clearly readable, as does the dark 3 on the blue circle."
+        "evidence": "Light grey-blue text on very dark navy looks about 8:1, periwinkle active title about 6:1, and the dark '3' on the light blue badge is also strong; even the badge numerals 1, 2 and 4 read clearly."
       }
     },
     "neutral": {
       "agenda-deck-order": {
         "answer": "yes",
-        "evidence": "The four numbered topics progress from earlier-market updates to the Germany decision and its hiring follow-up, with no visible disorder."
+        "evidence": "Four items in a sensible sequence: Nordic pilot results, Benelux launch and store plan, Germany entry decision, Germany hiring plan, each name matching a section."
       },
       "agenda-item-count": {
         "answer": "yes",
-        "evidence": "Exactly four top-level items and no second level."
+        "evidence": "Four items, inside the 2 to 7 range, none with sub-topics."
       },
       "agenda-topic-names": {
         "answer": "yes",
-        "evidence": "'The Germany decision' and the other titles are compact one-line topic names without bullets."
+        "evidence": "Each title is a short topic on a single line; no sentences or bullets under the names."
       },
       "agenda-current-marked": {
         "answer": "yes",
-        "evidence": "Third item has blue text and a solid blue disc; the other three are grey with faint discs and all remain listed."
+        "evidence": "Item 3 is shown in blue with a filled blue badge; items 1, 2 and 4 stay in grey with pale badges, and all four are kept in place."
       },
       "agenda-meeting-fields": {
         "answer": "yes",
-        "evidence": "Each item shows minutes, person and type, for instance '25 min · Jonas · Information'."
+        "evidence": "Each item shows time, leader and purpose on a second line, e.g. '30 min · Lea · Decision' and '20 min · Ana · Information'."
       },
       "agenda-not-a-summary": {
         "answer": "yes",
-        "evidence": "No takeaway or finding is written beside any title."
+        "evidence": "Only topic names and meeting fields, no findings or messages."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Spacing ties each small line to the title above it and separates it from the next row."
+        "evidence": "No chart here; each label plainly names the topic it introduces."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The labels are plain English and consistent, with no jargon or synonym swaps visible."
+        "evidence": "Plain language only; no separate exhibit text to conflict with."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Text is horizontal throughout."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "There is no chart and nothing is truncated."
+        "evidence": "No long categories; 'Benelux launch and store plan' fits fully on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bar labels exist on this agenda."
+        "evidence": "No bars on the slide, so this does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart, and a sans serif is used."
+        "evidence": "Not a UK government chart; the type is sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No new abbreviations; 'min' is the conventional unit."
+        "evidence": "'min' is the only abbreviation and is standard; none invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Mid-dark grey and royal blue on white are comfortably legible, including the smaller lines."
+        "evidence": "Mid-grey text on white looks about 6:1, the blue active title about 6:1, and the white '3' on the blue badge is clearly legible."
       }
     },
     "technical": {
       "agenda-deck-order": {
         "answer": "yes",
-        "evidence": "Rows are numbered in order, with 'Germany hiring in 2028' placed after 'The Germany decision' it depends on."
+        "evidence": "Items 1 to 4 run Nordic pilot results, Benelux launch and store plan, Germany entry decision, Germany hiring plan, a coherent order with names that read as section topics."
       },
       "agenda-item-count": {
         "answer": "yes",
-        "evidence": "Four rows, inside the allowed range, with no nested topics."
+        "evidence": "Four items listed, no sub-topics."
       },
       "agenda-topic-names": {
         "answer": "yes",
-        "evidence": "Every title is one short line naming a subject, not a sentence."
+        "evidence": "Each title is a brief topic name on one line with no sentences and no bullets below."
       },
       "agenda-current-marked": {
         "answer": "yes",
-        "evidence": "The third row is deep blue with a filled circle, others slate with pale circles, and the full list is intact."
+        "evidence": "Item 3 is marked by a deep blue badge and blue title; the other three are slate grey on pale badges, and every item stays in place."
       },
       "agenda-meeting-fields": {
         "answer": "yes",
-        "evidence": "Time, lead and purpose appear on all four rows, e.g. '15 min · Jonas · Discussion'."
+        "evidence": "Each item has a second line with time, leader and purpose, such as '25 min · Jonas · Information' and '30 min · Lea · Decision'."
       },
       "agenda-not-a-summary": {
         "answer": "yes",
-        "evidence": "The rows list what will be covered and report no results."
+        "evidence": "Only topics and logistics appear; no findings or conclusions."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each number and detail line clearly belongs to the adjacent title through alignment and proximity."
+        "evidence": "No chart; each label clearly names the agenda topic next to its number."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms are plain and the decision item uses the same word in its title and tag."
+        "evidence": "Wording is plain throughout, and there is no exhibit text to mismatch."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No angled text; all lines are level."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No chart category names, and all titles are written in full."
+        "evidence": "No long categories; the longest title is displayed in full on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide contains no horizontal bars."
+        "evidence": "There are no bars, so the rule cannot apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the typeface is sans serif."
+        "evidence": "Not a UK government chart, and all text is sans serif in any case."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The sole short form is 'min', which is established usage."
+        "evidence": "Only the standard 'min' is abbreviated; nothing new invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate and navy-blue text on the near-white blue background show strong contrast."
+        "evidence": "Dark slate text on near-white looks about 7:1, the deep blue active title about 8:1, and the white '3' on the navy-blue badge is clearly legible."
       }
     }
   }
