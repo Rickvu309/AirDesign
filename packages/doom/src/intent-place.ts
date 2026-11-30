@@ -2,12 +2,17 @@ import { largestFreeBox } from "./box-placement.js"
 import { type Draft, type Natural, Stop, draftOf, stop } from "./intent-draft.js"
 import type { NodeId } from "./ids.js"
 import type { Px } from "./paint.js"
+import type { LayoutBox } from "./resolved.js"
 import type { Doom, Node } from "./doom.js"
 import { boxOf, childrenOf, deckOf, descendantsOf, isLaidOut, propOf } from "./doom-walk.js"
+import { measureWith } from "./measure.js"
 import type { Defaults, PlacementRules } from "./placement-rules.js"
+import { solveLayout } from "./solve-layout.js"
 import type { Theme } from "./theme.js"
 
 export type Area = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }
+
+const estimate = measureWith({})
 
 export function themeOf(draft: Draft): Theme {
   const deck = deckOf(draft.doom)
@@ -30,6 +35,14 @@ export function sizeOf(draft: Draft, parent: Node): { readonly w: Px; readonly h
 export const fitScale = (natural: Natural, room: Pick<Area, "w" | "h">): number =>
   Math.min(room.w / natural.width, room.h / natural.height)
 
+function heldBy(child: Node, laid: ReadonlyMap<NodeId, LayoutBox>): LayoutBox {
+  const drawn = boxOf(child, laid)
+  if (propOf(child, "role") !== "title") return drawn
+  const room = boxOf(child)
+  const top = Math.min(drawn.y, room.y)
+  return { ...room, y: top, h: Math.max(drawn.y + drawn.h, room.y + room.h) - top }
+}
+
 export function freeArea(draft: Draft, parent: Node, natural?: Natural): Area | undefined {
   const { w, h } = sizeOf(draft, parent)
   if (w <= 0 || h <= 0) return undefined
@@ -37,13 +50,18 @@ export function freeArea(draft: Draft, parent: Node, natural?: Natural): Area | 
   const rules = draft.placement
   const clear = defaultsOf(draft).gap
   const children = childrenOf(draft.doom, parent.id).filter((child) => propOf(child, "hidden") !== true)
+  const laid = draft.reading.boxes ?? solveLayout(draft.doom, parent.id, draft.reading.measure ?? estimate)
   const free = (underTitles: boolean): Area | undefined => {
     const taken = children
       .map((child) => {
-        const box = boxOf(child, draft.reading.boxes)
+        const box = heldBy(child, laid)
         return underTitles && propOf(child, "role") === "title" ? { ...box, y: 0, h: box.y + box.h } : box
       })
-      .map((box) => ({ x: box.x - clear, y: box.y - clear, cx: box.w + 2 * clear, cy: box.h + 2 * clear }))
+      .map((box) => {
+        const x = Math.floor(box.x - clear)
+        const y = Math.floor(box.y - clear)
+        return { x, y, cx: Math.ceil(box.x + box.w + clear) - x, cy: Math.ceil(box.y + box.h + clear) - y }
+      })
     const best = largestFreeBox(
       { width: w, height: h },
       taken,
