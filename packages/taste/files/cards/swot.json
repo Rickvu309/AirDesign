@@ -50,7 +50,7 @@
       "rule": "Do strengths and weaknesses hold only what the subject controls, and opportunities and threats only forces outside it?",
       "source": {
         "id": "CTB-SWOT",
-        "section": "Listing External Factors: Opportunities and Threats (O, T): \"Forces and facts that your group does not control include:\""
+        "section": "Listing Your Internal Factors: Strengths and Weaknesses (S, W): \"Although the strengths and weaknesses of your organization are internal qualities\"; Listing External Factors: Opportunities and Threats (O, T): \"Forces and facts that your group does not control include:\""
       },
       "basis": "standard"
     },
@@ -59,7 +59,7 @@
       "rule": "Are the four groups laid out in S-W-O-T reading order, so strengths read first and threats last?",
       "source": {
         "id": "CTB-SWOT",
-        "section": "How do you develop a SWOT analysis?: \"Proceed in S-W-O-T order, recording strengths first, weaknesses second, etc.\""
+        "section": "What are the elements of a SWOT analysis?: the first sample layout heads its columns Strengths, Weaknesses, Opportunities, Threats in that order; How do you develop a SWOT analysis?: \"Proceed in S-W-O-T order, recording strengths first, weaknesses second, etc.\""
       },
       "basis": "standard"
     },
@@ -76,10 +76,10 @@
       "id": "swot-helpful-and-harmful-sides",
       "rule": "Where a mark or an axis separates helpful from harmful, do strengths and opportunities take one side and weaknesses and threats the other?",
       "source": {
-        "id": "REF-UNIDO-SFVC",
-        "section": "Figure 13, HELPFUL down the strengths and opportunities column and HARMFUL down the weaknesses and threats column. Observed in 2 of 5 references; the UConn slide marks the same split with a plus and a minus per item."
+        "id": "CTB-SWOT",
+        "section": "What are the elements of a SWOT analysis?: \"you can group positives and negatives\", the second sample layout putting Strengths and Opportunities under Positives and Weaknesses and Threats under Negatives"
       },
-      "basis": "measured, no published source"
+      "basis": "standard"
     },
     {
       "id": "swot-refined-not-raw",
@@ -94,25 +94,25 @@
       "id": "swot-position-not-plan",
       "rule": "Does the block state the position only, leaving what to do about it to another block?",
       "source": {
-        "id": "CTB-SWOT",
-        "section": "How do you use your SWOT analysis?: \"SWOT usually reflects your current position or situation.\""
+        "id": "REF-INTERREG-MED-DIAGNOSIS",
+        "section": "Printed page 28, Table 1 lists findings in the four groups and no actions. Observed in 4 of 5 references; the UNIDO figure carries no items. The Community Tool Box offers a TOWS matrix with strategies inside the grid, so it is not the source; that form goes to its own block."
       },
-      "basis": "standard"
+      "basis": "references"
     },
     {
       "id": "swot-subject-named",
       "rule": "Is the subject named once, in the title or in a row label, so the reader knows whose strengths these are?",
       "source": {
         "id": "REF-INTERREG-MED-DIAGNOSIS",
-        "section": "Printed page 28, the row label names the theme the four groups are about. Observed in 4 of 5 references; the UConn slide leaves the subject to the deck."
+        "section": "Printed page 28, the row label names the theme the four groups are about. Observed in 2 of 5 references, the other being the ClimateXChange page titled Onshore Wind; the UConn and TPB slides leave the subject to the deck and its logo, and the UNIDO figure is a template with no subject."
       },
       "basis": "measured, no published source"
     }
   ],
   "range": [
     {
-      "case": "Smallest box, 624 x 400 px",
-      "expected": "Keep the two-by-two at about 305 x 190 px per cell. Never fall back to one column: that loses the internal row against the external row, which is what the four cells are for."
+      "case": "Smallest box, 960 px wide",
+      "expected": "Keep the two-by-two in smaller words down to 960 px, the narrowest box where the four cells stay inside the slide's body; at 624 px the default sample wraps in every cell and the block stands 836 to 904 px tall against a 680 px body (measured in all six styles). Never fall back to one column: that loses the internal row against the external row, which is what the four cells are for. Below 960 px, refuse and name the minimum."
     },
     {
       "case": "Two items in all",
@@ -120,7 +120,7 @@
     },
     {
       "case": "Thirteen items in one group",
-      "expected": "Cut to the points that decide the position; the references run two to thirteen a group, and above six a cell stops fitting at the declared minimum. If every point must stay, give that group its own slide and keep the four-cell block as the summary."
+      "expected": "Cut to the points that decide the position; the references run two to thirteen a group. Refuse more than six in a group, and refuse points that run past the slide's body even in the smaller words. If every point must stay, give that group its own slide and keep the four-cell block as the summary."
     },
     {
       "case": "One long item or one long heading",
@@ -152,7 +152,7 @@
       "min": 33.0,
       "max": 100.0,
       "unit": "%",
-      "basis": "Observed min-max from 4 measured PDF pages in 4 published documents. Each reference gives the page and sampled counts. The 33.3 low end is two threats against six opportunities. A group with nothing in it scores 0 and fails, which is what this measure is for; it does not police an honest imbalance. The UNIDO figure carries no items and is left out."
+      "basis": "Observed min-max from 4 measured PDF pages in 4 published documents. Each reference gives the page and sampled counts. The 33.3 low end is two threats against six opportunities. The measure checks the default sample, which fills every group; a group a person leaves empty draws None identified (see range) and is not held to it. The UNIDO figure carries no items and is left out."
     }
   ]
 }

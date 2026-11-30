@@ -8,6 +8,7 @@ import {
   doomFromTree,
   layoutProblems,
   measureWith,
+  resolveSlide,
   slidesOf,
 } from "@airdesign/doom"
 import { BlockPropertyError } from "../block-props.js"
@@ -22,6 +23,7 @@ import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { causeAndEffect } from "./cause-and-effect.js"
+import type { Room } from "./definition.js"
 import { column } from "./column.js"
 import { checklist } from "./checklist.js"
 import { columnWithLine } from "./column-with-line.js"
@@ -260,7 +262,6 @@ function checkJoins(frame: TemplateNode): void {
 }
 
 type Deck = { readonly theme: Theme; readonly size: Props["size"] }
-type Room = Partial<Pick<Props["box"], "w" | "h">>
 type Definition = (typeof definitions)[number]
 
 const estimate = measureWith({})
@@ -330,12 +331,10 @@ function problemsIn(tree: TreeNode, room: Room, { theme, size }: Deck): number {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
-  return layoutProblems(
-    doom,
-    slidesOf(doom).map((slide) => slide.id),
-    estimate,
-    problemRules,
-  ).length
+  const slides = slidesOf(doom).map((slide) => slide.id)
+  const [drawn] = resolveSlide(doom, slides[0]!, estimate)
+  const pastTheBody = (drawn?.box.h ?? 0) > Number(variablesOf(theme, size)["layout.region.body.h"]) ? 1 : 0
+  return layoutProblems(doom, slides, estimate, problemRules).length + pastTheBody
 }
 
 function fitted({ forms, minimumOf }: Definition, draw: (form: string) => TreeNode, room: Room, deck: Deck): TreeNode {
@@ -356,14 +355,14 @@ function fitted({ forms, minimumOf }: Definition, draw: (form: string) => TreeNo
   return best!.tree
 }
 
-function checked(definition: Definition, tree: TreeNode, { theme, size }: Deck): TreeNode {
-  definition.fit?.(tree, theme, variablesOf(theme, size))
+function checked(definition: Definition, tree: TreeNode, room: Room, { theme, size }: Deck): TreeNode {
+  definition.fit?.(tree, theme, variablesOf(theme, size), room)
   return tree
 }
 
 export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck & { readonly room?: Room }): TreeNode {
   const definition = definitionOf(name)
-  return checked(definition, fitted(definition, drawing(definition, raw, deck), room, deck), deck)
+  return checked(definition, fitted(definition, drawing(definition, raw, deck), room, deck), room, deck)
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
@@ -372,6 +371,6 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const was = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   return {
     base: drawing(definition, origin.props, deck)(was),
-    next: checked(definition, fitted(definition, drawing(definition, given, deck), room, deck), deck),
+    next: checked(definition, fitted(definition, drawing(definition, given, deck), room, deck), room, deck),
   }
 }
