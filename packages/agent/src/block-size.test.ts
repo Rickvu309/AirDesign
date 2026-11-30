@@ -41,16 +41,11 @@ describe("a block's size", () => {
     for (const { id: style } of styles)
       describe(`${style} / ${format}`, () => {
         const by = agent(size)
-        let created: Awaited<ReturnType<typeof by.execute>>
-        beforeAll(async () => {
-          created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)
-        })
-        it("creates a deck for the block fixtures", () => {
-          expect(created.ok, JSON.stringify(created.fields)).toBe(true)
-        })
         it.each([...blocks()])(
           "draws $name without problems at its minimum, default and one-and-a-half size",
           async ({ name: block, minimum }) => {
+            const created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)
+            expect(created.ok, JSON.stringify(created.fields)).toBe(true)
             const { deck, slides } = created.fields as { deck: string; slides: string[] }
             const answer = await by.execute(
               `
