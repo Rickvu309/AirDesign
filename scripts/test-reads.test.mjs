@@ -186,6 +186,16 @@ same(
 )
 same("no test reads a path nobody wrote", readersOf(real, "no/such/file.txt"), [])
 same(
+  "the quality cards test judges every taste source and file, whose stale verdicts PR 2030 took to main past the recheck",
+  [
+    "packages/taste/src/blocks/principles.ts",
+    "packages/taste/src/parts/quote.ts",
+    "packages/taste/files/verdicts/principles/claude-sonnet-5-5.json",
+    "packages/taste/files/cards/principles.json",
+  ].map((file) => readersOf(real, file).includes("packages/taste/src/quality-cards.test.ts")),
+  [true, true, true, true],
+)
+same(
   "the feature map test reads the journeys suite, whose names PR 1666 broke",
   readersOf(real, "tests/journeys/journeys.spec.ts").includes(
     ".agents/skills/verify-airdesign/features/features.test.mjs",
