@@ -159,6 +159,19 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     period: "quarter",
     focus: "New app",
   },
+  takeaways: {
+    points: [
+      { lead: "Margins held at 41% in every region", support: "Two points above the plan" },
+      { lead: "Churn fell to 3% after the new onboarding", support: "" },
+      { lead: "Freight costs rose 6% and need a new contract", support: "Renewal is due in March" },
+    ],
+    marker: "number",
+  },
+  list: {
+    heading: "Where the savings come from",
+    items: ["Procurement\nFewer suppliers", "IT", "Facilities"],
+    marker: "number",
+  },
   timeline: {
     steps: [
       { date: "May", label: "Sign the lease", note: "Two sites" },

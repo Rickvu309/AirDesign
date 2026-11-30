@@ -1,0 +1,154 @@
+{
+  "name": "takeaways",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Sum up a section in three to five points, each a conclusion, optionally with a supporting line under its lead.",
+  "references": [
+    {
+      "title": "Intuit, Investor Day 2023 presentation",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 68,
+      "what was measured": "Title \"Key takeaways\" with a one-line subtitle. Three full-width boxed rows (196 px blue check tile + 1729 px pale box, 176 px tall each, 0 px apart), each a blue lead line over a grey support line. 960x540 pt, k=2.0. Lead 32 px, support 24 px. Lead words 12, 8, 14. Measured takeaways-count=3, takeaways-words=8..14, takeaways-lead-ratio=1.33."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023 presentation",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 107,
+      "what was measured": "Title \"Key takeaways\" in the left third; four rounded grey boxes stacked in the right half, each with a red numbered circle and one statement in 36 px regular. No lead/support split, so the whole point counts. Words 8, 17, 12, 8. 1920x1080 pt, k=1.0. Measured takeaways-count=4, takeaways-words=8..17, takeaways-lead-ratio=null (no supporting text)."
+    },
+    {
+      "title": "SSAB, Capital Markets Day 2025 presentations",
+      "url": "https://mb.cision.com/Public/980/4261157/965abf8f2340da67.pdf",
+      "page": 31,
+      "what was measured": "Title \"Summary\" over four dash-bulleted bold leads, each with one regular sub-point indented 46 px. 960x540 pt, k=2.0. Lead 40.1 px bold, support 36.0 px regular. Lead words 7, 6, 9, 3. Measured takeaways-count=4, takeaways-words=3..9, takeaways-lead-ratio=1.11."
+    },
+    {
+      "title": "BCG for NYCHA, Reshaping NYCHA support functions: key findings and recommendations (2012)",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 51,
+      "what was measured": "Title \"Executive summary - Implementation and path forward\". Five bold lead paragraphs (one or two lines each) at the left margin, two with two regular bullets under them. 756x540 pt, k=2.0. Lead and support both 28.1 px: the lead differs by weight only. Lead words 26, 20, 21, 13, 24. Measured takeaways-count=5, takeaways-words=13..26, takeaways-lead-ratio=1.0."
+    },
+    {
+      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 14,
+      "what was measured": "Title \"Summary of OE Steering Committee findings\". Three top-level bullets, each a sentence whose opening clause is bold, then two or three smaller dash sub-points. 792x612 pt, k=1.765. Top level 28.4 px, sub-points 24.6 px. Bold lead clause words 8, 7, 7 (the whole top-level sentence is 22, 28, 13). Measured takeaways-count=3, takeaways-words=7..8, takeaways-lead-ratio=1.15."
+    }
+  ],
+  "rules": [
+    {
+      "id": "takeaways-conclusions",
+      "rule": "Does each point state a conclusion the reader should keep, not a topic?",
+      "source": {
+        "id": "FIELD-how-to-design-a-better-pitch-deck",
+        "section": "Write the takeaway on the slide as a caption that states the conclusion"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "takeaways-count",
+      "rule": "Are there three to nine points, three to five by default?",
+      "source": {
+        "id": "SW-13",
+        "section": "Key takeaways: between three and nine overall bullet points"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "takeaways-short",
+      "rule": "Is each point's lead twenty words or fewer?",
+      "source": {
+        "id": "USSB",
+        "section": "Summary box: each item 20 words or fewer"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "takeaways-ordered",
+      "rule": "Are the points ordered by importance or by the order of the sections they sum up?",
+      "source": {
+        "id": "USSB",
+        "section": "Select, split into logical parts, then order"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "takeaways-lead-then-support",
+      "rule": "Where a point has support, is its lead in bold or larger, with the supporting facts beneath in regular weight?",
+      "source": {
+        "id": "SW-5",
+        "section": "Write the most important takeaway as bolded text, then supporting facts as bullets"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "takeaways-one-column",
+      "rule": "Are the points stacked in one column, one point per row, rather than in a grid?",
+      "source": {
+        "id": "REF-INTUIT-INVESTOR-DAY-2023",
+        "section": "PDF p. 68, three full-width rows. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "takeaways-no-so-what",
+      "rule": "Is the block free of a 'So what' label and of a dark takeaway box added under the points?",
+      "source": {
+        "id": "SW-20",
+        "section": "'So what' labels never appear in real deliverables; dark takeaway boxes look dated"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 960 × 540 px: three rows of a lead and a support line at the part's type size (Intuit Investor Day 2023 p. 68, rows 176 px tall). A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Three points and nine points",
+      "expected": "Three to five points stack in one column. Six to nine are allowed and keep one column with leads only; past nine the block is refused: split across two slides as the references do (BCG NYCHA pp. 23-26)."
+    },
+    {
+      "case": "A long lead",
+      "expected": "Wrap the lead to two lines; past twenty words, cut it to the conclusion and move the rest to the support line."
+    },
+    {
+      "case": "A point with no support line",
+      "expected": "Drop the support line and its space for that point only; the leads stay level with each other."
+    },
+    {
+      "case": "Markers",
+      "expected": "Use numbers or ticks only if the deck numbers its sections the same way; otherwise a plain marker."
+    }
+  ],
+  "measures": [
+    {
+      "id": "takeaways-points",
+      "what": "Points in the block",
+      "how": "Count the top-level point layers.",
+      "min": 3,
+      "max": 5,
+      "unit": "points",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "takeaways-lead-words",
+      "what": "Words in each point's lead",
+      "how": "Count the words in each lead text layer (the whole point when it has no support line).",
+      "min": 3,
+      "max": 26,
+      "unit": "words",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. Investor and capital markets decks keep leads to 3-17 words; consulting summaries reach 26. The block's rule caps leads at twenty."
+    },
+    {
+      "id": "takeaways-lead-ratio",
+      "what": "Lead size relative to its support line",
+      "how": "Divide the lead text size by the support text size.",
+      "min": 1.0,
+      "max": 1.33,
+      "unit": "ratio",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Measured on the 4 references with support lines; at 1.0 the lead is set apart by bold alone."
+    }
+  ]
+}

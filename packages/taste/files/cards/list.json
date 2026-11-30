@@ -1,0 +1,118 @@
+{
+  "name": "list",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "List several points of equal weight, as bullets or, in the numbered variant, as numbers when order or count matters.",
+  "references": [
+    {
+      "title": "BCG for the UK Growth Gateway, Fundraising in Africa masterclass (2025)",
+      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "page": 34,
+      "what was measured": "Numbered. Section label left (\"Data room best practices\"); nine items in the right column, each a 48 px navy circle with a number and 31.9 px regular text, one or two lines. 960x540 pt, k=2.0. Column from marker left 705 to longest line 1753 px. Words 17, 5, 7, 9, 6, 7, 16, 4, 13. Measured list-count=9, list-words=4..17, list-width-share=54.6."
+    },
+    {
+      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 15,
+      "what was measured": "Numbered. Under an intro bullet, five items \"1. Procurement\" to \"5. Student services\" in 28.4 px bold, then a lettered pair A/B. 792x612 pt, k=1.765. The text frame runs 78 to 1323 px; the numbered items themselves end at 973 px (44.1%). Words 1, 5, 1, 2, 2. Measured list-count=5, list-words=1..5, list-width-share=64.9 (frame)."
+    },
+    {
+      "title": "Deloitte for the Town of Tillsonburg, IT Strategic Review council update (2014)",
+      "url": "https://www.tillsonburg.ca/media/v3gnjreo/h21cb3ub_deloitte-it-strategic-review-2014.pdf",
+      "page": 7,
+      "what was measured": "Bulleted. Intro paragraph, then four bullets, each a bold lead (\"Security and network vulnerability\") followed by a dash and one to three explanatory sentences, all 23.8 px. 792x612 pt, k=1.765. Column 113 to 1279 px. Whole-item words 20, 53, 52, 56 (bold leads 4, 4, 8, 2). Measured list-count=4, list-words=20..56, list-width-share=60.7."
+    },
+    {
+      "title": "KPMG, 2023 Financial Services Tax Conference: Increased scrutiny of taxpayers' worldwide taxation",
+      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2023/FSTC-international-tax-7.12.23.pdf",
+      "page": 32,
+      "what was measured": "Bulleted. Title (88 px bold condensed) over nine one-line bullets at 36 px, three of them bold for emphasis. 960x540 pt, k=2.0. Column from bullet 171 to longest line 1560 px. Words 8, 8, 7, 12, 6, 12, 8, 6, 6. Measured list-count=9, list-words=6..12, list-width-share=72.3."
+    },
+    {
+      "title": "BCG Henderson Institute at the EPCA Annual Meeting, Ecosystems in chemicals (2023)",
+      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "page": 16,
+      "what was measured": "Bulleted with icons. Title \"Summary: New rules of strategy in an ecosystem world\"; six one-line items at 48 px, each with a small vector icon as marker and key phrases in green. 960x540 pt, k=2.0. Column from icon 121 to longest line 1813 px. Words 7, 10, 10, 9, 8, 8. Measured list-count=6, list-words=7..10, list-width-share=88.1."
+    }
+  ],
+  "rules": [
+    {
+      "id": "list-length",
+      "rule": "Are there two to seven items?",
+      "source": {
+        "id": "MSL",
+        "section": "Lists: at least two items but, if possible, no more than seven"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-flat",
+      "rule": "Is the list one level deep, or at most two levels with each level marked differently?",
+      "source": {
+        "id": "NNBL",
+        "section": "Avoid nesting; style each level differently if unavoidable"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-similar-lengths",
+      "rule": "Are the items of similar length, with no item more than twice as long as the shortest?",
+      "source": {
+        "id": "NNBL",
+        "section": "Keep items similar in length"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-varied-starts",
+      "rule": "Do the items start with different words, with leading articles dropped?",
+      "source": {
+        "id": "NNBL",
+        "section": "Do not start every item with the same word; drop articles"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "list-no-argument",
+      "rule": "Is the list free of cause-and-effect reasoning that needs full sentences or a diagram?",
+      "source": {
+        "id": "TUF",
+        "section": "Bullet outlines show effects without causes and actions without actors"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 640 × 400 px: two items of two lines at the part's type size. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Two items and seven items",
+      "expected": "Two items sit at the top of the box, never spread to fill it. Up to seven keep one column. Eight or nine short one-line items appear in expert slides, but the block refuses past seven: group them under headings or split the slide."
+    },
+    {
+      "case": "Long items",
+      "expected": "Give each long item a bold lead so it still scans; past two lines an item is cut or split."
+    },
+    {
+      "case": "Nested items",
+      "expected": "Allow one sub-level with a different marker; a third level is refused."
+    },
+    {
+      "case": "Numbered variant",
+      "expected": "Numbers when the order or a stated count is part of the claim; numbering restarts at 1 in each list."
+    }
+  ],
+  "measures": [
+    {
+      "id": "list-width-share",
+      "what": "Text column width relative to the slide",
+      "how": "Divide the list's text frame width (marker to the right edge of the frame) by the slide width. Multiply by 100.",
+      "min": 54.6,
+      "max": 88.1,
+      "unit": "%",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. The 88.1% high end is six short items at 48 px."
+    }
+  ]
+}
