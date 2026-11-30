@@ -6,4 +6,5 @@ export const problemRules: ProblemRules = {
   readable: 24,
   contrast: { min: 4.5, large: { size: 40, min: 3 } },
   thinRule: 4,
+  imageScale: 1.25,
 }

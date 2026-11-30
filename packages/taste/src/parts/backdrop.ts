@@ -12,6 +12,7 @@ export const backdrop = definePart({
     type: "frame",
     name,
     props: {
+      role: "picture",
       fills: [
         picture === ""
           ? { kind: "solid", color: { var: empty } }

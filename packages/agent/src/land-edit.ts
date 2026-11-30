@@ -34,7 +34,7 @@ export async function landedBefore(opened: Opened, once: string, host: DeckHost)
       opened.fold,
       roots.map((node) => ({ node, prop: "type" as const })),
     )
-  return { rev, problems: await layoutOf(host, opened.fold, touched) }
+  return { rev, problems: await layoutOf(host, opened.deck, opened.fold, touched) }
 }
 
 export type Agent = { readonly id: string; readonly name?: string | undefined }
@@ -276,7 +276,7 @@ export async function landEdit(
   }
   const landed = await host.edit(opened.deck, compiled.edit)
   if (!landed.ok) return hostRefused(landed)
-  const laid = await layoutOf(host, compiled.after, () =>
+  const laid = await layoutOf(host, opened.deck, compiled.after, () =>
     doom.touchedSlides(opened.fold, compiled.after, compiled.edit.writes),
   )
   return {

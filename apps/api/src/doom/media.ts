@@ -1,7 +1,7 @@
 import type { DeckAnswers } from "../platform/deck-answer.js"
 import { createHash } from "node:crypto"
 import type { DeckId, WireRefusal } from "@airdesign/catalog"
-import { limits } from "@airdesign/doom"
+import { type PixelSize, limits, mediaSize } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -94,6 +94,27 @@ export async function storedMedia(
 ): Promise<Uint8Array | undefined> {
   const row = await held(db, deck, sha256)
   return row === undefined || store === undefined ? undefined : store.read(row.key)
+}
+
+const pixelSizes = new Map<string, PixelSize | null>()
+const pixelSizesKept = 10_000
+
+export async function storedPixelSize(
+  db: Sql,
+  deck: DeckId,
+  sha256: string,
+  store: OriginalStore | undefined,
+): Promise<PixelSize | null | undefined> {
+  const row = await held(db, deck, sha256)
+  if (row === undefined || store === undefined) return undefined
+  const known = pixelSizes.get(sha256)
+  if (known !== undefined) return known
+  const bytes = await store.read(row.key)
+  if (bytes === undefined) return undefined
+  const size = mediaSize(bytes)
+  pixelSizes.set(sha256, size)
+  if (pixelSizes.size > pixelSizesKept) pixelSizes.delete(pixelSizes.keys().next().value!)
+  return size
 }
 
 export async function downloadMedia(

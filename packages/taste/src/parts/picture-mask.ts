@@ -14,6 +14,7 @@ export const pictureMask = definePart({
     type: "shape",
     name,
     props: {
+      role: "picture",
       geometry: shape === "circle" ? { kind: "ellipse" } : { kind: "rect" },
       sizing: { w: "fill", h: "fill" },
       radius: shape === "rounded" ? radius : 0,

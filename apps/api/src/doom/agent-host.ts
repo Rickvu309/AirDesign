@@ -23,7 +23,7 @@ import {
   runPositions,
 } from "./doom-deck.js"
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
-import { keepMedia, storedMedia } from "./media.js"
+import { keepMedia, storedPixelSize } from "./media.js"
 
 const measureBudget = 2_500
 
@@ -56,8 +56,8 @@ const sizeOf = (bytes: Uint8Array) => {
 
 async function namedImage(db: Sql, deck: DeckId, email: string, name: string, images: ImageStore): Promise<NamedImage> {
   if (/^[0-9a-f]{64}$/.test(name)) {
-    const bytes = await storedMedia(db, deck, name, images.originals)
-    return bytes === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: name, ...sizeOf(bytes) }
+    const size = await storedPixelSize(db, deck, name, images.originals)
+    return size === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: name, ...size }
   }
   const fetched = await fetchImage(name, images.net)
   if (!fetched.ok) return { ok: false, refusal: fetched.refusal }
