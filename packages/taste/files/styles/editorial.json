@@ -124,10 +124,18 @@
   "variables": {
     "color.palette.followedLink": "#7b4b6e",
     "color.palette.caution": "#9a6400",
+    "color.series.7": "#4a5f8c",
+    "color.series.8": "#b4506a",
+    "color.series.9": "#3f7f6a",
+    "color.series.10": "#76702a",
     "radius.card": "{radius.none}",
     "font.mono": "JetBrains Mono",
     "color.rule": "text+80",
-    "color.series.muted": "text+70"
+    "color.series.muted": "text+70",
+    "color.ramp.diverging.1": "accent1-25",
+    "color.ramp.diverging.2": "accent1+55",
+    "color.ramp.diverging.4": "accent5+55",
+    "color.ramp.diverging.5": "accent5-25"
   },
   "variants": {
     "research": {
@@ -135,6 +143,12 @@
         "accent1": "#2f6f8f",
         "accent5": "#a74d26",
         "link": "#2f6f8f"
+      },
+      "variables": {
+        "color.ramp.diverging.1": "accent5-25",
+        "color.ramp.diverging.2": "accent5+55",
+        "color.ramp.diverging.4": "accent1+55",
+        "color.ramp.diverging.5": "accent1-25"
       }
     }
   },

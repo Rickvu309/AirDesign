@@ -124,10 +124,24 @@
   "variables": {
     "color.palette.followedLink": "#c3a9ff",
     "color.palette.caution": "#f5b54a",
+    "color.series.7": "#4fc3f7",
+    "color.series.8": "#f48fb1",
+    "color.series.9": "#d4c35a",
+    "color.series.10": "#e08a4f",
     "radius.card": "{radius.xlarge}",
     "font.mono": "JetBrains Mono",
     "color.rule": "background2+12",
-    "color.series.muted": "text2-45"
+    "color.series.muted": "text2-45",
+    "color.ramp.sequential.1": "accent1-74",
+    "color.ramp.sequential.2": "accent1-52",
+    "color.ramp.sequential.3": "accent1-34",
+    "color.ramp.sequential.4": "accent1",
+    "color.ramp.sequential.5": "accent1+45",
+    "color.ramp.diverging.1": "negative",
+    "color.ramp.diverging.2": "negative-55",
+    "color.ramp.diverging.3": "background2",
+    "color.ramp.diverging.4": "accent1-55",
+    "color.ramp.diverging.5": "accent1"
   },
   "variants": {
     "briefing": {
@@ -147,6 +161,11 @@
       "colors": {
         "accent1": "#34c3a6",
         "accent2": "#6b9bff"
+      },
+      "variables": {
+        "color.ramp.sequential.3": "accent1-40",
+        "color.ramp.diverging.4": "accent2-55",
+        "color.ramp.diverging.5": "accent2"
       }
     }
   },

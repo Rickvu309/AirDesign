@@ -2,6 +2,28 @@ import { type Hex, resolveColor, type Theme } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { formats, styles, variablesOf } from "./index.js"
+import { ramps, rampSteps, strongSteps } from "./ramps.js"
+
+const outward = {
+  sequential: [[1, 2, 3, 4, 5]],
+  diverging: [
+    [3, 2, 1],
+    [3, 4, 5],
+  ],
+} as const
+
+const rampPairs = (prefix: string) =>
+  ramps.flatMap((ramp) => {
+    const step = (n: number) => `${prefix}.${ramp}.${String(n)}`
+    const sides: readonly (readonly number[])[] = outward[ramp]
+    return [
+      [step(sides[0]![0]!), "color.surface.default", 1.15] as const,
+      ...sides.flatMap((side) => side.slice(1).map((n, k) => [step(n), step(side[k]!), 1.3] as const)),
+      ...rampSteps.map(
+        (n) => [strongSteps[ramp].includes(n) ? "color.text.onEmphasis" : "color.text.default", step(n), 4.5] as const,
+      ),
+    ]
+  })
 
 const pairs: readonly (readonly [string, string, number])[] = [
   ["color.text.default", "color.surface.default", 4.5],
@@ -17,8 +39,9 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["color.text.onEmphasis", "color.status.caution", 3],
   ["color.status.neutral", "color.surface.default", 3],
   ["color.status.neutral", "color.surface.raised", 3],
-  ...[1, 2, 3, 4, 5, 6].map((n) => [`color.series.${String(n)}`, "color.surface.default", 3] as const),
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => [`color.series.${String(n)}`, "color.surface.default", 3] as const),
   ["color.series.muted", "color.surface.default", 1.5],
+  ...rampPairs("color.ramp"),
   ["color.rule", "color.surface.default", 1.2],
   ["part.row.color", "color.surface.default", 1.2],
   ["part.status-mark.positive", "color.surface.default", 3],
@@ -95,5 +118,79 @@ describe("role colours", () => {
       return ratio >= least ? [] : [`${ink} on ${ground}: ${ratio.toFixed(2)} under ${String(least)}`]
     })
     expect(short).toEqual([])
+  })
+})
+
+const visions = {
+  typical: [
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1],
+  ],
+  deuteranopia: [
+    [0.367322, 0.860646, -0.227968],
+    [0.280085, 0.672501, 0.047413],
+    [-0.01182, 0.04294, 0.968881],
+  ],
+  protanopia: [
+    [0.152286, 1.052583, -0.204868],
+    [0.114503, 0.786281, 0.099216],
+    [-0.003882, -0.048116, 1.051998],
+  ],
+} as const
+
+function lab(hex: Hex, seen: readonly (readonly number[])[]): readonly [number, number, number] {
+  const linear = [1, 3, 5].map((at) => channel(hex, at))
+  const [r, g, b] = seen.map((row) =>
+    Math.min(1, Math.max(0, row[0]! * linear[0]! + row[1]! * linear[1]! + row[2]! * linear[2]!)),
+  )
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116)
+  const x = f((0.4124 * r! + 0.3576 * g! + 0.1805 * b!) / 0.95047)
+  const y = f(0.2126 * r! + 0.7152 * g! + 0.0722 * b!)
+  const z = f((0.0193 * r! + 0.1192 * g! + 0.9505 * b!) / 1.08883)
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)]
+}
+
+const apart = (one: Hex, two: Hex, seen: readonly (readonly number[])[] = visions.typical) =>
+  Math.hypot(...lab(one, seen).map((value, k) => value - lab(two, seen)[k]!))
+
+describe("ramps and series colours", () => {
+  it.each(looks)("set each ramp step further from the surface than the one before it in $label", ({ theme, size }) => {
+    const variables = variablesOf(theme, size)
+    const surface = painted(variables["color.surface.default"], theme)
+    const away = (ramp: string, n: number) =>
+      contrast(painted(variables[`color.ramp.${ramp}.${String(n)}`], theme), surface)
+    const backwards = ramps.flatMap((ramp) =>
+      outward[ramp].flatMap((side) =>
+        side.slice(1).flatMap((n, k) => (away(ramp, n) > away(ramp, side[k]!) ? [] : [`${ramp} ${String(n)}`])),
+      ),
+    )
+    expect(backwards).toEqual([])
+  })
+
+  it.each(looks)(
+    "keep the diverging ramp's two sides apart in every common colour vision in $label",
+    ({ theme, size }) => {
+      const variables = variablesOf(theme, size)
+      const step = (n: number) => painted(variables[`color.ramp.diverging.${String(n)}`], theme)
+      const close = Object.entries(visions).flatMap(([vision, seen]) => [
+        ...(apart(step(1), step(5), seen) >= 40 ? [] : [`ends in ${vision}`]),
+        ...(apart(step(2), step(4), seen) >= 20 ? [] : [`inner steps in ${vision}`]),
+      ])
+      expect(close).toEqual([])
+    },
+  )
+
+  it.each(looks)("give series 7 to 10 a colour of their own in $label", ({ theme, size }) => {
+    const variables = variablesOf(theme, size)
+    const series = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => painted(variables[`color.series.${String(n)}`], theme))
+    const close = series
+      .slice(6)
+      .flatMap((one, k) =>
+        series.flatMap((two, j) =>
+          j === k + 6 || apart(one, two) >= 15 ? [] : [`${String(k + 7)} near ${String(j + 1)}`],
+        ),
+      )
+    expect(close).toEqual([])
   })
 })
