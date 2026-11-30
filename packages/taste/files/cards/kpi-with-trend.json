@@ -1,0 +1,141 @@
+{
+  "name": "KPI with trend",
+  "kind": "block",
+  "layout": "plot",
+  "job": "A big number with a small line of its history. Use it when the level and the direction both matter.",
+  "references": [
+    {
+      "title": "Bain & Company, 2023 Global Private Equity Report, roadshow deck",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 8,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). US panel: the latest “Average EBITDA purchase price multiple” printed as “11.9x” at 64.1 px in the lower right of its own history, an area and line from 2000 to 2022 on a zero-based axis. Number text box [696.4, 795.9, 852.9, 867.4]; history 755.0 × 520.3 px. The number is the history’s last value."
+    },
+    {
+      "title": "Bain & Company, 2023 Global Private Equity Report, roadshow deck (Europe panel)",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 8,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Europe panel of the same slide: “10.7x” at 64.1 px over its own 2000 to 2022 history, same scale and layout as the US panel. Number text box [1647.7, 795.9, 1807.7, 867.4]; history 756.1 × 545.0 px. Both panels share one value axis range (0 to 12.5x)."
+    },
+    {
+      "title": "McKinsey, Brazil Digital Report (webinar)",
+      "url": "https://assets.ctfassets.net/ws3ue388i71x/rgMP6ZtBa56TKYnrL7VLJ/c5438055755c274fdb565d0ee30d51f7/Brazil_Digital_Report_-_Webinar_V8__3_.pdf",
+      "page": 19,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Average yearly VC investment, USD B”: the history as four figures along a time track instead of a line, 0.06, 0.6, 1.5, 2.4 at 100.1 px, each with its share of GDP (28.1 px) and period label (31.9 px). The latest figure is the last on the track. Supports the rules on a latest value with its history; it draws no line."
+    }
+  ],
+  "rules": [
+    {
+      "id": "kpit-history",
+      "rule": "Does the trend show the run of the series (many periods), not a comparison of two points?",
+      "source": {
+        "id": "NHS-MDC",
+        "section": "Introduction and Tip 3 (two-point comparisons and RAG reports hide variation)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kpit-latest",
+      "rule": "Is the big number the trend’s latest value, with that last point marked on the trend?",
+      "source": {
+        "id": "URB",
+        "section": "Sparklines / Style tips (mark the first, last, highest or lowest points)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kpit-scale",
+      "rule": "When several trends sit side by side for one measure, do they share one scale or show indexed values, never each scaled on its own?",
+      "source": {
+        "id": "IBCS",
+        "section": "CO 4.4 Embed chart elements in tables / Sparklines"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kpit-comparison",
+      "rule": "Does the figure carry its comparison (prior period, target or benchmark) with the sign and direction stated in text?",
+      "source": {
+        "id": "IBM-BA",
+        "section": "Design guidelines checklist / Information design"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kpit-target",
+      "rule": "If the figure has a target, is the target drawn on the trend as a line, so the reader sees whether the series reliably meets it?",
+      "source": {
+        "id": "NHS-MDC",
+        "section": "Making information digestible / the position of a target line in relation to the process limits"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kpit-narrative",
+      "rule": "Does the label describe the run of the series (a sustained rise, no significant change) rather than the change from the last point alone?",
+      "source": {
+        "id": "NHS-MDC",
+        "section": "Getting the most from SPC / Tip 3 Add a supporting comment"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "kpit-span",
+      "rule": "Can the reader tell the trend’s first and last periods from labels on or under it?",
+      "source": {
+        "id": "REF-BAIN-PE-ROADSHOW-2023",
+        "section": "PDF p. 8, year ticks 2000 to 2022. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "kpit-no-gauge",
+      "rule": "Is the level shown as a number with its trend, not as a gauge, dial or traffic light?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 2.2 Replace gauges, speedometers and EX 2.5 Replace traffic lights"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 320 × 240 px: a 64 px number (the smallest reference figure), its label, and a trend at least four number sizes wide. Below it, refuse and name the minimum; a smaller box takes the KPI block without the trend."
+    },
+    {
+      "case": "Two data points",
+      "expected": "Refuse the trend; two points are a two-point comparison. Use the KPI block with the change stated."
+    },
+    {
+      "case": "Several figures",
+      "expected": "Lay out up to four tiles with one scale per measure; more go to a table with sparklines or a KPI dashboard."
+    },
+    {
+      "case": "A long label",
+      "expected": "Wrap the label under the number on word boundaries without changing the number size; keep the trend aligned to the number."
+    },
+    {
+      "case": "A missing period",
+      "expected": "Break the trend at the gap; if the latest period is missing, say “not yet available” and show the last known value with its date."
+    },
+    {
+      "case": "A volatile series with no clear direction",
+      "expected": "Keep the trend and say “no significant change” in the label rather than naming a rise or fall."
+    },
+    {
+      "case": "A share of a whole with no history",
+      "expected": "Refuse the trend; use the share box or KPI block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "kpit-number-size",
+      "what": "Big number font size",
+      "how": "Read the number text layer’s font size at 1920 × 1080.",
+      "min": 64.1,
+      "max": 100.1,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits from two decks (Bain twice, McKinsey). Thin: no reference draws a word-sized sparkline, so the trend’s proportions have no measured range yet."
+    }
+  ]
+}

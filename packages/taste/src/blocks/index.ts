@@ -36,6 +36,7 @@ import { howItWorks } from "./how-it-works.js"
 import { issueTree } from "./issue-tree.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
+import { kpiWithTrend } from "./kpi-with-trend.js"
 import { layers } from "./layers.js"
 import { line } from "./line.js"
 import { list } from "./list.js"
@@ -86,6 +87,7 @@ const definitions = [
   issueTree,
   keyboardShortcuts,
   kpi,
+  kpiWithTrend,
   layers,
   line,
   list,

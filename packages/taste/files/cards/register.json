@@ -1239,6 +1239,13 @@
     "read": "full"
   },
   {
+    "id": "NHS-MDC",
+    "title": "NHS England and NHS Improvement, Making data count: strengthening your decisions (2019)",
+    "url": "https://www.england.nhs.uk/wp-content/uploads/2019/12/making-data-count-strengthening-your-decisions.pdf",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
     "id": "NNBL",
     "title": "NN/g \"7 Tips for Presenting Bulleted Lists\"",
     "url": "https://nngroup.com/articles/presenting-bulleted-lists/",

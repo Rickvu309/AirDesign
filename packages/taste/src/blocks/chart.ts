@@ -95,6 +95,21 @@ export function lit(block: string, rows: readonly Row[], focus: string) {
   }
 }
 
+export function chartHeader(header: { readonly title: string; readonly subtitle: string }, kit: Kit): LayoutFrame {
+  return {
+    type: "frame",
+    name: "Header",
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+    },
+    children: [
+      ...(header.title === "" ? [] : [kit.part("header", { name: "Title", text: header.title, size: "small" })]),
+      ...(header.subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: header.subtitle })]),
+    ],
+  }
+}
+
 export function chartFrame(
   name: string,
   width: `{${string}}`,
@@ -120,18 +135,7 @@ export function chartFrame(
       layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
     },
     children: [
-      {
-        type: "frame",
-        name: "Header",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-        },
-        children: [
-          ...(header.title === "" ? [] : [kit.part("header", { name: "Title", text: header.title, size: "small" })]),
-          ...(header.subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: header.subtitle })]),
-        ],
-      },
+      chartHeader(header, kit),
       plot,
       ...(note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]),
     ],

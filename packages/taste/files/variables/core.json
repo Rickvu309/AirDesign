@@ -244,6 +244,7 @@
   "part.slice.shade.lightest": "{opacity.100}",
   "part.slice.gap": "{stroke.thin}",
   "part.leader-line.weight": "{stroke.thin}",
+  "part.sparkline.height": "{space.1200}",
   "part.icon-badge.size.small": "{sizing.icon.small}",
   "part.icon-badge.size.medium": "{sizing.icon.medium}",
   "part.icon-badge.size.large": "{sizing.icon.large}",
