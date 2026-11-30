@@ -161,6 +161,16 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
       },
     ],
   },
+  "progress-bars": {
+    goals: [
+      { goal: "Stores on the new layout", period: "by 2027", value: 18, target: 45 },
+      { goal: "Orders delivered next day", period: "by 2026", value: 94, target: 90 },
+      { goal: "Suppliers on the new contract", period: "by 2028", value: null, target: 80 },
+    ],
+    focus: "Orders delivered next day",
+    title: "",
+    suffix: "%",
+  },
   roadmap: {
     workstreams: ["Open stores", "Grow online"],
     items: [

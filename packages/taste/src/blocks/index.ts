@@ -49,6 +49,7 @@ import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
+import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
@@ -98,6 +99,7 @@ const definitions = [
   planTable,
   problemAndSolution,
   processFlow,
+  progressBars,
   prosAndCons,
   recommendation,
   roadmap,

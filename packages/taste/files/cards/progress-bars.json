@@ -1,0 +1,141 @@
+{
+  "name": "progress bars",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Several tracks filled toward a target. Use it to show how far along several goals are.",
+  "references": [
+    {
+      "title": "Global Fashion Group, Capital Markets Day 2023",
+      "url": "https://irpages2.eqs.com/download/companies/globalfashion/Presentations/GFG_2023CMD_presentation.pdf",
+      "page": 25,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Advancing climate action”: three 2030 targets as rows, each a target headline (60% of all NMV) with its description at the left and a pill track to the right, filled to the 2022 achievement (14%, 21%, 3%) with the achievement inside the fill and the target at the track end. Track x 676–1149, y 347–432 by pixels: 473 × 85 px, values 30.2 px. Thickness 2.81 value sizes, length 24.6% of slide width. Tracks are pictures, measured from pixels."
+    },
+    {
+      "title": "Global Fashion Group, Capital Markets Day 2023 (circularity targets)",
+      "url": "https://irpages2.eqs.com/download/companies/globalfashion/Presentations/GFG_2023CMD_presentation.pdf",
+      "page": 26,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Enabling circularity & conscious consumption”: three targets in the same layout as p. 25 (91% against 90% with “Target exceeded and to be revised”, 95% against 100%, 3% against 40%). Same track size and value size as p. 25. Shows the exceeded-target case."
+    },
+    {
+      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "page": 17,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Current maturity” of seven layers of the AI stack: one short track per row, fill length and colour by maturity (lagging, maturing, mature, key at top right), row names 24 px at the left, no values. Tracks [416.6, y, 542.3, y+21.2], 125.7 × 21.2 px, all one length. Thickness 0.88 name sizes, length 6.5% of slide width."
+    }
+  ],
+  "rules": [
+    {
+      "id": "prog-track-whole",
+      "rule": "Does each track stand for the whole (the target or 100%), with the fill starting at the left and its length proportional to progress?",
+      "source": {
+        "id": "CARBON-PROGRESS",
+        "section": "Formatting / Anatomy (track and bar indicator) and Variants / Determinate progress bar (fills from 0 to 100%)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "prog-label-near",
+      "rule": "Is each bar’s name directly at its left or above it, nearer to it than to any other bar?",
+      "source": {
+        "id": "CARBON-PROGRESS",
+        "section": "Formatting / Text placement (label above, helper text below or beside; never far from the bar)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "prog-value",
+      "rule": "Does each bar state its current value and its target as text, not by length alone?",
+      "source": {
+        "id": "CARBON-PROGRESS",
+        "section": "Content / Helper text (a percentage, fraction, ratio or value showing progression)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "prog-one-scale",
+      "rule": "Are all tracks the same length on one scale when they measure the same kind of goal?",
+      "source": {
+        "id": "REF-GFG-CMD",
+        "section": "PDF pp. 25 and 26, equal tracks. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "prog-straight",
+      "rule": "Is progress drawn as a straight bar, not a gauge, dial or ring?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 2.2 Replace gauges, speedometers"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "prog-status-text",
+      "rule": "If colour shows status (on track, at risk), is the status also stated in text or a key, not by colour alone?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Understanding SC 1.4.1 Use of Color"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "prog-goal-named",
+      "rule": "Does each row name the goal and its deadline or period, so the target is clear without the header?",
+      "source": {
+        "id": "REF-GFG-CMD",
+        "section": "PDF p. 25, “60% of all NMV made from sustainable materials” under “2030 targets”. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 480 × 200 px: names in a left column, tracks at least 126 px long (the shortest reference) and rows at least 0.88 name sizes thick. Below it, refuse and name the minimum; a narrow box takes a table with a status column."
+    },
+    {
+      "case": "Two goals",
+      "expected": "Draw both rows at the normal row height; do not stretch tracks or rows to fill the box."
+    },
+    {
+      "case": "More than about seven goals",
+      "expected": "Group goals under named headings, or move them to a goals-and-measures table; seven rows is the most in the references."
+    },
+    {
+      "case": "Long goal names",
+      "expected": "Wrap names on word boundaries in the left column; keep every track the same length and aligned."
+    },
+    {
+      "case": "A goal with no current value",
+      "expected": "Keep the empty track and print “No data yet” where the value would be; never draw an empty track as zero progress without saying so."
+    },
+    {
+      "case": "Progress past the target",
+      "expected": "Fill the whole track and state the actual value and that the target is exceeded, as GFG does (“Target exceeded and to be revised”)."
+    },
+    {
+      "case": "Goals with no shared scale or no numeric target",
+      "expected": "Refuse progress bars; qualitative status goes to a table with a status column, single goals to the KPI block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "prog-thickness",
+      "what": "Track thickness relative to the row text",
+      "how": "Divide the track height by the font size of the value text, or of the row name when no value is printed.",
+      "min": 0.88,
+      "max": 2.82,
+      "unit": "text sizes",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits from two decks (GFG twice, McKinsey). Thin evidence; the GFG tracks are pictures measured from pixels."
+    },
+    {
+      "id": "prog-length",
+      "what": "Track length as a share of slide width",
+      "how": "Divide the track width by 1920. Multiply by 100.",
+      "min": 6.5,
+      "max": 24.7,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits from two decks. Thin evidence."
+    }
+  ]
+}

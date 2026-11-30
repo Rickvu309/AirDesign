@@ -31,6 +31,7 @@ import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
+import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
@@ -85,6 +86,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "plan-table": planTable,
   "problem-and-solution": problemAndSolution,
   "process-flow": processFlow,
+  "progress-bars": progressBars,
   "pros-and-cons": prosAndCons,
   recommendation,
   roadmap,
