@@ -21,6 +21,7 @@ import { cycle } from "./cycle.js"
 import { decisionTree } from "./decision-tree.js"
 import { decisionsNeeded } from "./decisions-needed.js"
 import { definition } from "./definition.js"
+import { divergingBar } from "./diverging-bar.js"
 import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
@@ -131,6 +132,7 @@ export const definitions = [
   decisionsNeeded,
   decisionTree,
   definition,
+  divergingBar,
   doAndDont,
   dotPlot,
   driverEquation,

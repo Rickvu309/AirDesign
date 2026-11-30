@@ -101,6 +101,16 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     subtitle: "Operating cost against budget by line, FY26, $M",
   },
   gauge: { value: 7.4, minimum: 0, maximum: 10, target: 8, targetName: "Standard", suffix: "", title: "" },
+  "diverging-bar": {
+    rows: [
+      ["Leeds", [5, 10, 20, 45, 20]],
+      ["York", [8, 12, 25, 40, 15]],
+      ["Hull", [11, 18, 22, 37, 12]],
+    ],
+    total: "",
+    order: "given",
+    title: "",
+  },
   "target-against-actual": {
     rows: [
       ["Cardiology", 94, 92],
