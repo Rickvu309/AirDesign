@@ -1,6 +1,6 @@
 {
   "block": "next-steps",
-  "definition": "sha256:9a0dc75df5a76389f0fb70fc85603892ec1a521a8bdd1300bcc778f76fe41a53",
+  "definition": "sha256:b012f611d57a040877dee9ee6b4238c2957205bf959219cefc26cd91947efbb5",
   "checklist": "sha256:960b770149e9523dfd05eb4234ef85087f3d32664afccefb6d4590d8143da266",
   "judge": {
     "vendor": "anthropic",
@@ -11,733 +11,733 @@
     "clinical": {
       "next-steps-verb-first": {
         "answer": "yes",
-        "evidence": "All five steps open with an imperative verb in the same form: Sign, Size, Price, Bring, Appoint."
+        "evidence": "Steps open with Sign, Size, Price, Bring, Appoint, all imperative verbs in the same form."
       },
       "next-steps-count": {
         "answer": "yes",
-        "evidence": "Five numbered steps are shown, inside the 3 to 7 range."
+        "evidence": "Five numbered steps are shown, within 3 to 7."
       },
       "next-steps-who-when": {
         "answer": "yes",
-        "evidence": "Each step has a name and a date on the right (Jonas 15 Jan 2027, Ana 29 Jan 2027, Lea 12 Feb 2027, Ana 26 Feb 2027) and step 5 says 'Owner to be agreed' with 12 Mar 2027."
+        "evidence": "Each row ends with a name (Jonas, Ana, Lea) and a date; step 5 says 'Owner to be agreed' with 12 Mar 2027."
       },
       "next-steps-immediate": {
         "answer": "yes",
-        "evidence": "Steps such as signing staffing agencies, sizing demand and pricing leases are concrete start-up actions dated Jan to Mar, not restated recommendations."
+        "evidence": "Steps are start-up actions such as signing agencies, sizing demand and pricing leases, not restated recommendations."
       },
       "next-steps-one-level": {
         "answer": "yes",
-        "evidence": "Only step 2 has a sub-point ('Use the Nordic pilot's basket data'), one bullet level deep."
+        "evidence": "Only step 2 has a sub-point, 'Use the Nordic pilot's basket data', one level deep."
       },
       "next-steps-groups": {
         "answer": "yes",
-        "evidence": "All steps belong to one team with individual owners; no client versus project-team split exists, so no party group labels are needed."
+        "evidence": "All steps belong to one team with named individual owners; no separate parties, so no group labels are needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The right-hand name and date sit beside each step, so a reader can tell the name is the owner and the date the deadline; the step 5 owner is stated in words."
+        "evidence": "Each name and date sits on the same row as its step, so the reader can tell which step it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Owner and date text uses plain terms such as 'Owner to be agreed' and ordinary day-month-year dates, with no jargon."
+        "evidence": "Owner and date words are plain and match the step text; no jargon or mismatched terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every piece of text, including the owner and date column, runs horizontally."
+        "evidence": "All text, including owner and date labels, is set horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No chart or long category names appear; the short owner names and dates are not truncated."
+        "evidence": "No long category names; the longest label 'Owner to be agreed' fits on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars are present, so the rule does not apply; the owner and date labels are right-aligned at a shared edge anyway."
+        "evidence": "No horizontal bars in the slide; the owner column is right-aligned at the same edge anyway."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "This is not a UK government chart, and the labels and title are set in a sans serif face anyway."
+        "evidence": "Not a UK government chart; all text including title is in a sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The only abbreviations are the standard month names Jan, Feb and Mar; no new abbreviation is invented."
+        "evidence": "No abbreviations appear; only 'Jan', 'Feb' and 'Mar' as standard month names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate owner names and mid-grey dates on white are clearly legible and well above 4.5:1."
+        "evidence": "Dark slate text and mid slate-blue dates on white are clearly above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Steps 1 to 5 and the sub-point are all verb-led imperative phrases of similar shape."
+        "evidence": "All five steps and the sub-point are imperative verb phrases."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The steps are sequential and dated in order, and numbered circles 1 to 5 show the order."
+        "evidence": "Steps are sequential and carry numbered dark circles 1 to 5."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The main items are ordered and numbered, so the unordered rule does not apply; the single sub-point correctly uses a bullet."
+        "evidence": "The list is sequential so numbering is right; the one unordered sub-point uses a bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The headline 'Five steps set up the Benelux launch by March' introduces the list."
+        "evidence": "The heading 'Five steps set up the Benelux launch by March' introduces the list."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every item is a single short phrase, with the sub-point also one line."
+        "evidence": "Every item and the sub-point is a short single clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No item ends in a semicolon, comma or conjunction; none carry trailing punctuation."
+        "evidence": "No item ends in a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "All five markers are the same dark numbered circles and only the numeral changes; the sub-point uses a plain bullet."
+        "evidence": "Every step uses the same dark numbered circle; only the number changes, which carries order."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate step text and the muted blue-grey sub-point on white both read clearly at well above 4.5:1."
+        "evidence": "Dark text on white and the lighter slate sub-point text both read clearly, above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A clear bold headline sits above the list: 'Five steps set up the Benelux launch by March'."
+        "evidence": "A bold title 'Five steps set up the Benelux launch by March' sits above the list."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the takeaway that five steps set up the launch by March, which matches the five dated steps below."
+        "evidence": "The headline states the finding: five steps set up the launch by March, matching the dates shown."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline has nine words, under the 15 word limit."
+        "evidence": "The headline has 9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The key information 'Five steps' and what they do comes first in the title, with the deadline at the end."
+        "evidence": "The title opens with 'Five steps' and the Benelux launch, the key information."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle is used under the headline, so there is nothing missing its measure, geography or period."
+        "evidence": "No subtitle is used, so nothing is missing."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "This is a step list, not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Not an IBCS financial exhibit; the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark slate headline on a white background has very high contrast."
+        "evidence": "Near-black bold title on white is far above 4.5:1."
       }
     },
     "consulting": {
       "next-steps-verb-first": {
         "answer": "yes",
-        "evidence": "Each of the five steps starts with an imperative verb: Sign, Size, Price, Bring, Appoint."
+        "evidence": "Rows begin Sign, Size, Price, Bring, Appoint, all imperative verbs."
       },
       "next-steps-count": {
         "answer": "yes",
-        "evidence": "Five numbered steps appear, within 3 to 7."
+        "evidence": "Five numbered steps are shown."
       },
       "next-steps-who-when": {
         "answer": "yes",
-        "evidence": "Every step carries a named owner and a date on the right, and step 5 reads 'Owner to be agreed' with 12 Mar 2027."
+        "evidence": "Every row has an owner name and a date; step 5 reads 'Owner to be agreed' with 12 Mar 2027."
       },
       "next-steps-immediate": {
         "answer": "yes",
-        "evidence": "The steps (sign agencies, size demand, price leases, bring plan to board, appoint manager) are start-up actions with Jan to Mar dates, not recommendations repeated."
+        "evidence": "Steps are start-up actions like signing agencies and pricing leases, not the deck's recommendations."
       },
       "next-steps-one-level": {
         "answer": "yes",
-        "evidence": "Only step 2 has a single bullet sub-point, 'Use the Nordic pilot's basket data'; nothing nests deeper."
+        "evidence": "Step 2 has one bullet sub-point and nothing deeper."
       },
       "next-steps-groups": {
         "answer": "yes",
-        "evidence": "Steps are owned by individuals in one team, not by different organisations, so no party labels are required."
+        "evidence": "One team with individual owners; no different organisations, so no group labels are needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The name and date beside each step read clearly as owner and due date, and step 5 says 'Owner to be agreed'."
+        "evidence": "Owner and date sit on the same row as the step they belong to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The owner and date text uses plain wording like 'Owner to be agreed' and standard dates."
+        "evidence": "Plain words such as 'Owner to be agreed' and ordinary dates; no mismatched terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including the right-hand owner and date labels, is horizontal."
+        "evidence": "All labels are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "There are no long category names; the owner names and dates are short and complete."
+        "evidence": "No long category names exist; every label fits on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bars exist in this block, so the rule does not apply; the right-hand labels share a right edge regardless."
+        "evidence": "No bars; the owner labels are right-aligned to a common edge anyway."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the step text and owner or date labels are sans serif (only the headline is serif)."
+        "evidence": "Not a UK government chart; the owner, date and step labels are sans serif (only the title is serif)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only the ordinary month abbreviations Jan, Feb, Mar appear; no invented abbreviations."
+        "evidence": "No invented abbreviations; only standard month names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black owner names and mid-grey dates on white are comfortably above 4.5:1."
+        "evidence": "Near-black names and medium grey dates on white remain above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All steps and the sub-point are imperative verb phrases with the same structure."
+        "evidence": "All items are imperative verb phrases."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The steps are in date order and navy numbered circles 1 to 5 show that sequence."
+        "evidence": "Sequential steps carry numbered navy circles 1 to 5."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The main list is sequential and numbered, so this rule does not apply; the one sub-point is a bullet."
+        "evidence": "The main list is ordered with numbers; the single sub-point is a bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The serif headline 'Five steps set up the Benelux launch by March' leads into the list."
+        "evidence": "The serif heading 'Five steps set up the Benelux launch by March' leads in."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each item is one short phrase on a single line."
+        "evidence": "Each item is one short clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or conjunction."
+        "evidence": "No trailing semicolons, commas or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "All markers are identical navy numbered circles; only the numeral changes to show order."
+        "evidence": "The same navy numbered circle is used on every step, only the digit changes."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy step text on white and the grey sub-point (about #666) on white are both clearly above 4.5:1."
+        "evidence": "Dark text and the grey sub-point text on white are both above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A serif headline 'Five steps set up the Benelux launch by March' sits at the top of the block."
+        "evidence": "A serif title sits at the top of the content."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the conclusion, five steps to get the launch set up by March, which the list below supports."
+        "evidence": "The headline states that five steps set up the launch by March, which the list shows."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is nine words long, under 15."
+        "evidence": "The headline is 9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline leads with 'Five steps set up the Benelux launch', with the timing last."
+        "evidence": "It starts with 'Five steps' and the Benelux launch."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no subtitle, so no statistical context is missing."
+        "evidence": "No subtitle appears."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "This is a step list rather than a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Not an IBCS exhibit; not applicable."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy serif headline on white is high contrast."
+        "evidence": "Dark navy serif title on white is high contrast."
       }
     },
     "editorial": {
       "next-steps-verb-first": {
         "answer": "yes",
-        "evidence": "Steps read Sign, Size, Price, Bring, Appoint, each an imperative verb first."
+        "evidence": "Steps start with Sign, Size, Price, Bring, Appoint, the same imperative form."
       },
       "next-steps-count": {
         "answer": "yes",
-        "evidence": "Five numbered steps are shown, inside the 3 to 7 range."
+        "evidence": "Five steps numbered 1 to 5."
       },
       "next-steps-who-when": {
         "answer": "yes",
-        "evidence": "Every step has an owner and date at right (Jonas, Ana, Lea, Ana, then 'Owner to be agreed' for step 5, with dates 15 Jan to 12 Mar 2027)."
+        "evidence": "Each step has an owner and a date, with 'Owner to be agreed' on step 5."
       },
       "next-steps-immediate": {
         "answer": "yes",
-        "evidence": "The steps are practical start-up tasks such as signing agencies and pricing leases, not the deck's recommendations restated."
+        "evidence": "The steps are launch set-up tasks such as signing agencies and appointing a manager, not restated recommendations."
       },
       "next-steps-one-level": {
         "answer": "yes",
-        "evidence": "Step 2 has one bullet sub-point and no step nests further."
+        "evidence": "Only one bullet sub-point under step 2."
       },
       "next-steps-groups": {
         "answer": "yes",
-        "evidence": "All steps belong to a single team with individual owners, not to separate organisations, so no party labels are needed."
+        "evidence": "All steps belong to one team; no organisation groups to label."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The name and date aligned right of each step clearly give owner and due date, with 'Owner to be agreed' stated for step 5."
+        "evidence": "Names and dates share a row with their step."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Owner and date labels use plain words and ordinary dates."
+        "evidence": "Plain owner and date wording, consistent with the step text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text on the slide is horizontal."
+        "evidence": "All text runs horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No long category names exist; the short labels are shown in full."
+        "evidence": "No long category names; labels are short."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bars appear, so the rule does not apply; the owner and date labels end on one right edge anyway."
+        "evidence": "No bars; owner labels end at a shared right edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans serif (only the headline is serif)."
+        "evidence": "Not a UK government chart; row labels are sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard month abbreviations (Jan, Feb, Mar) appear."
+        "evidence": "No new abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black owner names and warm grey dates on the cream background are well above 4.5:1."
+        "evidence": "Near-black names and warm grey dates on cream stay above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every item, including the sub-point, is a verb-led imperative phrase."
+        "evidence": "All items are imperative verb phrases."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Dated sequential steps are numbered 1 to 5 in dark circles."
+        "evidence": "Numbered dark circles 1 to 5 show the order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The main items are ordered so this does not apply; the one sub-point uses a bullet."
+        "evidence": "Ordered list is numbered; the sub-point alone is a bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The serif headline 'Five steps set up the Benelux launch by March' introduces the list."
+        "evidence": "The serif title introduces the five steps."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each item is a single short line."
+        "evidence": "Each item is a short single clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or conjunction."
+        "evidence": "No trailing punctuation or conjunctions on items."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "All five markers are the same near-black numbered circles; only the number differs."
+        "evidence": "Identical dark numbered circles on every row."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black step text and the warm brown-grey sub-point on cream both clear 4.5:1."
+        "evidence": "Dark text on cream, and the browner sub-point text, are above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A serif headline 'Five steps set up the Benelux launch by March' is at the top."
+        "evidence": "A serif title heads the slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the main message, five steps set up the launch by March, matching the list."
+        "evidence": "The headline says five steps set up the launch by March, matching the content."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Nine words, under the 15 word limit."
+        "evidence": "The headline is 9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The key idea 'Five steps set up the Benelux launch' comes first and the deadline last."
+        "evidence": "The title opens with 'Five steps' and the Benelux launch."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle is used, so none is missing context."
+        "evidence": "No subtitle is used."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Not an IBCS exhibit; not applicable."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline on the cream background has strong contrast."
+        "evidence": "Dark serif title on cream is high contrast."
       }
     },
     "midnight": {
       "next-steps-verb-first": {
         "answer": "yes",
-        "evidence": "The five steps start with Sign, Size, Price, Bring and Appoint, all imperative verbs."
+        "evidence": "Steps begin Sign, Size, Price, Bring, Appoint, all imperative verbs."
       },
       "next-steps-count": {
         "answer": "yes",
-        "evidence": "Five numbered steps are visible, within 3 to 7."
+        "evidence": "Five numbered steps."
       },
       "next-steps-who-when": {
         "answer": "yes",
-        "evidence": "Each step has an owner and date on the right, and step 5 states 'Owner to be agreed' with 12 Mar 2027."
+        "evidence": "Each row has an owner and a date; step 5 plainly says 'Owner to be agreed'."
       },
       "next-steps-immediate": {
         "answer": "yes",
-        "evidence": "The steps are immediate set-up actions dated 15 Jan to 12 Mar 2027, not restated recommendations."
+        "evidence": "The tasks are the first actions to start the launch, not the deck's recommendations."
       },
       "next-steps-one-level": {
         "answer": "yes",
-        "evidence": "Only step 2 has a sub-point (Nordic pilot's basket data), one level."
+        "evidence": "One bullet sub-point under step 2 only."
       },
       "next-steps-groups": {
         "answer": "yes",
-        "evidence": "Steps are owned by individuals in one team rather than different organisations, so no party group labels are needed."
+        "evidence": "A single team owns all steps; no party groups needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The white name and blue-grey date next to each step read as owner and due date, with 'Owner to be agreed' where unnamed."
+        "evidence": "Owner and date sit on the same line as their step."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Owner and date text is plain wording and ordinary dates."
+        "evidence": "Plain wording that matches the step text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including the right-hand labels, is horizontal."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No long category names appear; the short labels are not clipped."
+        "evidence": "No long category names; nothing truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bars are in this block, so the rule does not apply; the labels share a right edge anyway."
+        "evidence": "No bars; owner labels share a right edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart, and all text is in a sans serif face."
+        "evidence": "Not a UK government chart; all text is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard month abbreviations (Jan, Feb, Mar) appear."
+        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White owner names and light blue-grey dates on the dark navy background are well above 4.5:1."
+        "evidence": "White names and light blue-grey dates on dark navy are well above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All items and the sub-point are imperative verb phrases."
+        "evidence": "All items are imperative verb phrases."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Sequential steps carry white numbered circles 1 to 5."
+        "evidence": "White numbered circles 1 to 5 show the order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The main items are ordered, so the unordered rule does not apply; the sub-point uses a bullet."
+        "evidence": "The ordered list is numbered; the sub-point alone uses a bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The white headline 'Five steps set up the Benelux launch by March' leads into the list."
+        "evidence": "The white title above the list introduces it."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every item is one short phrase on one line."
+        "evidence": "Each item is a short single clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions on any item."
+        "evidence": "No semicolons, commas or conjunctions at item ends."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "All markers are identical white circles with dark numerals; only the numbers change."
+        "evidence": "Every step uses the same white numbered circle."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "White step text and the lighter blue-grey sub-point on dark navy are clearly above 4.5:1."
+        "evidence": "White text and the muted blue-grey sub-point on dark navy are above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white headline 'Five steps set up the Benelux launch by March' sits at the top."
+        "evidence": "A white bold title is at the top."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline gives the takeaway, five steps to set up the launch by March, which the list supports."
+        "evidence": "The headline states the finding of five steps by March."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is nine words, within 15."
+        "evidence": "The headline is 9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "'Five steps set up the Benelux launch' leads the title, the deadline follows."
+        "evidence": "The title leads with 'Five steps' and the launch."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle is present, so no context is missing."
+        "evidence": "No subtitle appears."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Not an IBCS exhibit; not applicable."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline on dark navy has very high contrast."
+        "evidence": "White title on dark navy is very high contrast."
       }
     },
     "neutral": {
       "next-steps-verb-first": {
         "answer": "yes",
-        "evidence": "Every step opens with an imperative verb in the same form: Sign, Size, Price, Bring, Appoint."
+        "evidence": "Steps start Sign, Size, Price, Bring, Appoint, all imperative verbs."
       },
       "next-steps-count": {
         "answer": "yes",
-        "evidence": "Five numbered steps are shown, inside the 3 to 7 range."
+        "evidence": "Five steps are shown."
       },
       "next-steps-who-when": {
         "answer": "yes",
-        "evidence": "Each step shows an owner and date at right (Jonas 15 Jan, Ana 29 Jan, Lea 12 Feb, Ana 26 Feb) and step 5 says 'Owner to be agreed' with 12 Mar 2027."
+        "evidence": "Every step has a name and a date; step 5 says 'Owner to be agreed'."
       },
       "next-steps-immediate": {
         "answer": "yes",
-        "evidence": "The steps are near-term start-up actions with dates from 15 Jan to 12 Mar 2027, not recommendations restated."
+        "evidence": "Tasks are immediate start-up actions, not restated recommendations."
       },
       "next-steps-one-level": {
         "answer": "yes",
-        "evidence": "Only step 2 has a single bullet sub-point; there is no deeper nesting."
+        "evidence": "Only one sub-point, under step 2."
       },
       "next-steps-groups": {
         "answer": "yes",
-        "evidence": "All steps are owned by people in one team, not by different organisations, so no party labels are needed."
+        "evidence": "One team with individual owners; no parties to label."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold name over the grey date beside each step reads as owner and deadline; step 5 states 'Owner to be agreed'."
+        "evidence": "Owner and date are on the same row as the step."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Owner and date labels use plain wording and ordinary dates."
+        "evidence": "Plain wording consistent with the step text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is set horizontally."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No long category names exist; the labels are short and complete."
+        "evidence": "No long category names to shorten."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no bars, so the rule does not apply; the right-hand labels share a right edge anyway."
+        "evidence": "No bars; owner labels share a right edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart, and the title and labels are sans serif."
+        "evidence": "Not a UK government chart; all text is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard month abbreviations Jan, Feb, Mar appear."
+        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black owner names and mid-grey dates on white are comfortably above 4.5:1."
+        "evidence": "Near-black names and mid grey dates on white clear 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Items and the sub-point are all verb-led imperative phrases."
+        "evidence": "All items are imperative verb phrases."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The sequential steps are numbered 1 to 5 in black circles."
+        "evidence": "Black numbered circles 1 to 5 show order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The main list is ordered, so the unordered rule does not apply; the sub-point is a bullet."
+        "evidence": "Ordered main list is numbered; only the sub-point is a bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The headline 'Five steps set up the Benelux launch by March' introduces the items."
+        "evidence": "The title above introduces the steps."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each item is a single short line."
+        "evidence": "Each item is a short single clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or conjunction."
+        "evidence": "No trailing semicolons, commas or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "All markers are the same black numbered circles; only the numerals differ."
+        "evidence": "The same black numbered circle on every step."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black step text and the mid-grey sub-point on white are above 4.5:1."
+        "evidence": "Dark text and grey sub-point on white are above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline 'Five steps set up the Benelux launch by March' is at the top."
+        "evidence": "A bold sans title heads the slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the main point, five steps to set up the launch by March, matching the list."
+        "evidence": "The headline says five steps set up the launch by March, as shown."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Nine words, under 15."
+        "evidence": "The headline is 9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The key information 'Five steps set up the Benelux launch' is first, with the date last."
+        "evidence": "It starts with 'Five steps' and the Benelux launch."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No subtitle appears, so no statistical context is missing."
+        "evidence": "No subtitle appears."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Not an IBCS exhibit; not applicable."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline on white has very high contrast."
+        "evidence": "Near-black title on white is high contrast."
       }
     },
     "technical": {
       "next-steps-verb-first": {
         "answer": "yes",
-        "evidence": "The five steps begin Sign, Size, Price, Bring, Appoint, all imperative verbs."
+        "evidence": "Rows begin Sign, Size, Price, Bring, Appoint, all imperative verbs."
       },
       "next-steps-count": {
         "answer": "yes",
-        "evidence": "Five numbered steps appear, inside the 3 to 7 range."
+        "evidence": "Five numbered steps."
       },
       "next-steps-who-when": {
         "answer": "yes",
-        "evidence": "Every step has a name and date on the right, and step 5 reads 'Owner to be agreed' with 12 Mar 2027."
+        "evidence": "Each row has an owner and a date; step 5 says 'Owner to be agreed'."
       },
       "next-steps-immediate": {
         "answer": "yes",
-        "evidence": "The steps are concrete start-up actions (sign agencies, size demand, price leases) dated Jan to Mar, not restated recommendations."
+        "evidence": "The steps are start-up tasks like signing agencies and sizing demand, not the deck's recommendations."
       },
       "next-steps-one-level": {
         "answer": "yes",
-        "evidence": "Only step 2 has one bullet sub-point, 'Use the Nordic pilot's basket data'."
+        "evidence": "Single bullet sub-point under step 2, nothing deeper."
       },
       "next-steps-groups": {
         "answer": "yes",
-        "evidence": "The steps belong to one team with individual owners, not to different organisations, so no party labels are needed."
+        "evidence": "One team with named owners; no separate organisations to label."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold name above the slate date beside each step reads as owner and due date; step 5 says 'Owner to be agreed'."
+        "evidence": "Owner and date align on the same row as the step they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Owner and date labels use plain words and standard dates."
+        "evidence": "Plain language that matches the step text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including the right-hand labels, is horizontal."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No long category names appear; the short labels show in full."
+        "evidence": "No long category names; all labels fit on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bars are present, so the rule does not apply; the labels share a right edge anyway."
+        "evidence": "No bars; owner labels share a right edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart, and the title and labels are sans serif."
+        "evidence": "Not a UK government chart; all text is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard month abbreviations (Jan, Feb, Mar) are used."
+        "evidence": "No invented abbreviations; only standard month names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy owner names and slate-grey dates on the near-white background clear 4.5:1."
+        "evidence": "Dark navy names and slate dates on near-white are above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All items and the sub-point are verb-first imperative phrases."
+        "evidence": "All items are imperative verb phrases."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The sequential steps are numbered 1 to 5 in navy circles."
+        "evidence": "Navy numbered circles 1 to 5 show order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The main items are ordered so the rule does not apply; the sub-point is a bullet."
+        "evidence": "Ordered list is numbered; only the sub-point uses a bullet."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The headline 'Five steps set up the Benelux launch by March' introduces the list."
+        "evidence": "The title introduces the list."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each item is one short line."
+        "evidence": "Each item is a short single clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No item ends with a semicolon, comma or conjunction."
+        "evidence": "No trailing semicolons, commas or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "All markers are identical navy numbered circles; only the numeral changes."
+        "evidence": "The same navy numbered circle on every row."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy step text and the slate-blue sub-point on the pale background are well above 4.5:1."
+        "evidence": "Dark text and slate sub-point on near-white are above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold navy headline 'Five steps set up the Benelux launch by March' sits at the top."
+        "evidence": "A bold title at the top reads 'Five steps set up the Benelux launch by March'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the main point, five steps set up the launch by March, which the list backs up."
+        "evidence": "The headline states five steps set up the launch by March, matching the list."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline is nine words, under 15."
+        "evidence": "The headline is 9 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "'Five steps set up the Benelux launch' leads the headline and the deadline follows."
+        "evidence": "The title opens with 'Five steps' and the Benelux launch."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no subtitle, so no context is missing."
+        "evidence": "No subtitle appears."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
+        "evidence": "Not a C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+        "evidence": "Not an IBCS exhibit; not applicable."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy headline on the near-white background has very high contrast."
+        "evidence": "Dark navy title on near-white is high contrast."
       }
     }
   }
