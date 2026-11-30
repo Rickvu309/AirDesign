@@ -1,15 +1,15 @@
 import { BlockPropertyError, blockRules, choice, filled, names, text, keysOf } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { niceTicks } from "../nice-ticks.js"
-import { acrossLabels, chartHeader, subtitleMeaning, titleMeaning, valueLabels } from "./chart.js"
+import { subtitleMeaning, titleMeaning } from "./chart.js"
 import { plotted, type Plotted } from "../plotted-property.js"
 import { defineBlock } from "./define-block.js"
+import { measuresChart, measuresPlot, type Placed, quieterSide } from "./two-measures.js"
 
-const rules = blockRules({ least: 8, most: 500, named: 12, half: 0.5, near: 0.2 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
+const rules = blockRules({ least: 8, most: 500, named: 12 })
 
-type Known = { readonly name: string; readonly x: number; readonly y: number; readonly key: string }
+type Known = Placed
 
 const mean = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length
 
@@ -30,22 +30,6 @@ function averageLines(known: readonly Known[], kit: Kit): readonly Child[] {
       { plot: { x: "end", y } },
     ),
   ]
-}
-
-function sideFor(
-  item: Known,
-  known: readonly Known[],
-  span: { readonly x: number; readonly y: number },
-  middle: number,
-) {
-  const around = known
-    .filter((other) => other !== item)
-    .map((other) => ({ dx: (other.x - item.x) / span.x, dy: (other.y - item.y) / span.y }))
-    .filter(({ dx, dy }) => Math.hypot(dx, dy) < rules.near)
-  const crowd = { right: around.filter(({ dx }) => dx >= 0).length, left: around.filter(({ dx }) => dx < 0).length }
-  const preferred = item.x <= middle ? "right" : "left"
-  const other = preferred === "right" ? "left" : "right"
-  return crowd[preferred] > crowd[other] ? other : preferred
 }
 
 export const scatter = defineBlock({
@@ -113,34 +97,19 @@ export const scatter = defineBlock({
       )
     const xs = niceTicks(known.map(({ x }) => x))
     const ys = niceTicks(known.map(({ y }) => y))
-    const middle = xs.low + (xs.high - xs.low) * rules.half
-    const span = { x: xs.high - xs.low, y: ys.high - ys.low }
     const lit = new Set(named)
     const drawn = known.toSorted((a, b) => Number(lit.has(a.name)) - Number(lit.has(b.name)))
-    const plot: LayoutFrame = {
-      type: "frame",
-      name: "Plot",
-      props: {
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "plot",
-          x: { kind: "linear", min: xs.low, max: xs.high },
-          y: { kind: "linear", min: ys.low, max: ys.high },
-          padding: none,
-        },
-      },
-      children: [
-        ...valueLabels(ys, kit),
-        ...acrossLabels(xs, ys.low, kit),
-        kit.part("reference-line", { name: "Zero across", orientation: "horizontal" }, { plot: { y: ys.low } }),
-        kit.part("reference-line", { name: "Zero up", orientation: "vertical" }, { plot: { x: xs.low } }),
+    const plot = measuresPlot(
+      xs,
+      ys,
+      () => [
         ...(averages === "both" ? averageLines(known, kit) : []),
         ...known
           .filter(({ name }) => lit.has(name))
           .map((item) =>
             kit.part(
               "value-label",
-              { name: `Name: ${item.key}`, text: item.name, side: sideFor(item, known, span, middle), from: "centre" },
+              { name: `Name: ${item.key}`, text: item.name, side: quieterSide(item, known, xs, ys), from: "centre" },
               { plot: { x: item.x, y: item.y } },
             ),
           ),
@@ -152,57 +121,11 @@ export const scatter = defineBlock({
           ),
         ),
       ],
-    }
-    return {
-      type: "frame",
-      name: "Scatter chart",
-      props: {
-        box: {
-          x: "{layout.margin.side}",
-          y: "{layout.region.body.y}",
-          w: "{layout.region.plot.w}",
-          h: "{layout.region.body.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
-        sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
-      },
-      children: [
-        chartHeader({ title, subtitle }, kit),
-        {
-          type: "frame",
-          name: "Chart",
-          props: {
-            sizing: { w: "fill", h: "fill" },
-            layout: { mode: "column", gap: "{gap.related}", padding: none, align: "top-left" },
-          },
-          children: [
-            kit.part("label", { name: "Up title", text: up, emphasis: "muted", size: "caption" }),
-            plot,
-            {
-              type: "frame",
-              name: "Across title row",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "row", gap: 0, padding: none, align: "top-right" },
-              },
-              children: [
-                kit.part("label", {
-                  name: "Across title",
-                  text: across,
-                  emphasis: "muted",
-                  size: "caption",
-                  align: "right",
-                }),
-              ],
-            },
-          ],
-        },
-        ...(note === "" ? [] : [kit.part("note", { name: "Note", text: note, emphasis: "muted", size: "small" })]),
-      ],
-    } satisfies LayoutFrame
+      kit,
+    )
+    return measuresChart("Scatter chart", "{layout.region.plot.w}", { title, subtitle }, { across, up }, plot, kit, {
+      note,
+    })
   },
   advice: "Name fewer items, or show a third measure with the bubble block.",
 })

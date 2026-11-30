@@ -14,12 +14,16 @@ export const valueLabel = definePart({
     side: choice(["none", ...sides], "right"),
     on: choice(["page", "accent"], "page"),
     size: choice(["regular", "large"], "regular"),
-    from: choice(["edge", "centre"], "edge"),
+    from: choice(["edge", "centre", "bubble"], "edge"),
   },
   variants: emphases,
   settings: {
     styles: { regular: "caption", large: "body" },
-    gaps: { edge: "{part.value-label.gap}", centre: "{part.value-label.gap.centre}" },
+    gaps: {
+      edge: "{part.value-label.gap}",
+      centre: "{part.value-label.gap.centre}",
+      bubble: "{part.value-label.gap.bubble}",
+    },
     onAccent: { var: "background" },
   },
   build: ({ name, text, emphasis, side, on, size, from }, { styles, gaps, onAccent }) => {

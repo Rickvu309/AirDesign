@@ -24,3 +24,21 @@ export function plotted(fallback: readonly Plotted[], { min, max }: Count): Prop
       bytesOf(JSON.stringify(given)) <= limits.valueBytes,
   }
 }
+
+export type Sized = readonly [name: string, x: number | null, y: number | null, size: number | null]
+
+export function sized(fallback: readonly Sized[], { min, max }: Count): Property<readonly Sized[]> {
+  const isItem = (each: unknown): each is Sized =>
+    Array.isArray(each) && each.length === 4 && named.accepts(each[0]) && each.slice(1).every(measured)
+  return {
+    type: `a list of ${String(min)} to ${String(max)} [name, x, y, size] items with different names, numbers or null when unknown`,
+    default: fallback,
+    accepts: (given): given is readonly Sized[] =>
+      Array.isArray(given) &&
+      given.length >= min &&
+      given.length <= max &&
+      given.every(isItem) &&
+      new Set(given.map(([name]: Sized) => name)).size === given.length &&
+      bytesOf(JSON.stringify(given)) <= limits.valueBytes,
+  }
+}

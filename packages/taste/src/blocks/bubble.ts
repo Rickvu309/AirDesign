@@ -1,0 +1,144 @@
+import { BlockPropertyError, blockRules, filled, names, text, keysOf } from "../block-props.js"
+import { sized, type Sized } from "../plotted-property.js"
+import type { Child } from "../block-tree.js"
+import { niceTicks } from "../nice-ticks.js"
+import { digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+import { measuresChart, measuresPlot, type Placed } from "./two-measures.js"
+
+const rules = blockRules({ least: 3, most: 500, named: 12, largestShare: 0.36, leadBelow: 0.25, leastShare: 0.0001 })
+
+type Bubble = Placed & { readonly size: number | null }
+
+export const bubble = defineBlock({
+  name: "bubble",
+  need: "prove",
+  purpose: "Show three measures per item: two by position and the one that matters by bubble area.",
+  guidance:
+    "Give three items or more, each with two measures by position and a third, zero or more, by area. Say in the title what the size shows. Name in named only the items the message is about. A signed third measure goes on an axis; without a third measure use the scatter block.",
+  layout: "plot",
+  minimum: blockRules({ w: 1000, h: 560 }),
+  props: {
+    title: text("Cloud grows fast; the next-largest line barely grows", titleMeaning),
+    subtitle: text("Product lines by revenue growth, margin and revenue, FY25", subtitleMeaning),
+    across: filled("Revenue growth, % a year", "the measure across, with its unit"),
+    up: filled("Operating margin, %", "the measure up, with its unit"),
+    size: filled("revenue, $M", "the measure shown by bubble area, with its unit"),
+    items: sized(
+      [
+        ["Cloud", 14, 22, 420],
+        ["Devices", 2, 9, 380],
+        ["Licences", 3.5, 34, 300],
+        ["Analytics", 9, 18, 260],
+        ["Consulting", 5, 12, 210],
+        ["Security", 11, 31, 180],
+        ["Payments", 6, 27, 140],
+        ["Support", 7, 15, 120],
+        ["Marketplace", 12, 5, 60],
+        ["Training", 4, 8, 40],
+      ],
+      { min: rules.least, max: rules.most },
+    ),
+    named: names(
+      ["Cloud", "Devices"],
+      { min: 0, max: rules.named },
+      "names of the items the message is about, drawn in colour and named beside their bubbles",
+    ),
+    note: text(
+      "",
+      'text under the chart naming items left off or drawn hollow for a missing measure, such as "Training: revenue not yet reported"; needed when a value is null',
+    ),
+  },
+  variants: [],
+  build: ({ title, subtitle, across, up, size, items, named, note }, kit) => {
+    const unknown = named.find((name) => !items.some(([each]) => each === name))
+    if (unknown !== undefined)
+      throw new BlockPropertyError("named", `bubble: named lists ${JSON.stringify(unknown)}, which is not an item`)
+    const [signed, , , below] = items.find(([, , , value]) => value !== null && value < 0) ?? []
+    if (signed !== undefined)
+      throw new BlockPropertyError(
+        "items",
+        `bubble: ${JSON.stringify(signed)} has a size of ${String(below)}, and area cannot show a signed measure. Put the signed measure on an axis, or use colour.`,
+      )
+    if (note === "" && items.some((item) => item.slice(1).includes(null)))
+      throw new BlockPropertyError(
+        "note",
+        "bubble: say in note which items are left off or drawn hollow for a missing measure",
+      )
+    const keys = keysOf(items.map(([name]) => name))
+    const known: readonly Bubble[] = items.flatMap(([name, x, y, value]: Sized, at) =>
+      x === null || y === null ? [] : [{ name, x, y, size: value, key: keys[at]! }],
+    )
+    if (known.length < rules.least)
+      throw new BlockPropertyError(
+        "items",
+        `bubble: ${String(known.length)} items have both positions and a pattern needs ${String(rules.least)}; compare them in the comparison block with the three measures as rows`,
+      )
+    const sizes = known.flatMap(({ size: value }) => (value === null ? [] : [value]))
+    const largest = Math.max(0, ...sizes)
+    if (largest === 0)
+      throw new BlockPropertyError(
+        "items",
+        "bubble: give at least one item a size above zero, or use the scatter block",
+      )
+    const ceiling = largest / rules.largestShare
+    const shareOf = (value: number) => Math.max(value, 0) / ceiling
+    const xs = niceTicks(known.map(({ x }) => x))
+    const ys = niceTicks(known.map(({ y }) => y))
+    const lit = new Set(named)
+    const light = (name: string) => (named.length === 0 || lit.has(name) ? "default" : "muted")
+    const drawn = known.toSorted((a, b) => (b.size ?? 0) - (a.size ?? 0))
+    const digits = digitsOf(sizes)
+    const labelled = known.filter(({ name }) => lit.has(name))
+    const labels = labelled.map((item) =>
+      kit.part(
+        "value-label",
+        {
+          name: `Name: ${item.key}`,
+          text: item.size === null ? item.name : `${item.name} ${shown(item.size, digits, "")}`,
+          side: "above",
+          from: "bubble",
+        },
+        { plot: { x: item.x, y: item.y } },
+      ),
+    )
+    const bubbles = drawn.map(({ name, x, y, size: value, key }) =>
+      kit.part(
+        "bubble",
+        {
+          name: `Bubble: ${key}`,
+          share: value === null ? 1 : Math.max(shareOf(value), rules.leastShare),
+          size: value === null ? "unknown" : "known",
+          emphasis: light(name),
+        },
+        { plot: { x, y } },
+      ),
+    )
+    const leaders: readonly Child[] = labelled
+      .filter(({ size: value }) => value === null || shareOf(value) < rules.leadBelow)
+      .map((item) =>
+        kit.part("leader-line", {
+          name: `Leader: ${item.key}`,
+          from: `Bubble: ${item.key} circle`,
+          to: `Name: ${item.key}`,
+          fromSite: "t",
+          toSite: "b",
+        }),
+      )
+    const marks = [...labels, ...bubbles, ...leaders]
+    const plot = measuresPlot(xs, ys, () => marks, kit)
+    const biggest = known.find(({ size: value }) => value === largest)!
+    const key = kit.part("label", {
+      name: "Key",
+      text: `Bubble area shows ${size}; the largest, ${biggest.name}, is ${shown(largest, digits, "")}`,
+      emphasis: "muted",
+      size: "caption",
+      align: "right",
+    })
+    return measuresChart("Bubble chart", "{layout.region.bubble.w}", { title, subtitle }, { across, up }, plot, kit, {
+      key,
+      note,
+    })
+  },
+  advice: "Name fewer items, or move the third measure into the labels with the scatter block.",
+})

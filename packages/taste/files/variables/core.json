@@ -274,6 +274,7 @@
   "part.reference-line.faded.muted": "{opacity.200}",
   "part.value-label.gap": "{space.100}",
   "part.value-label.gap.centre": "{space.200}",
+  "part.value-label.gap.bubble": "{space.700}",
   "part.line.weight.default": "{stroke.heavy}",
   "part.line.weight.emphasised": "{stroke.heavy}",
   "part.line.weight.muted": "{stroke.regular}",
