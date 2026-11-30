@@ -15,6 +15,7 @@ import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
 import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
+import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
 import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
@@ -52,6 +53,7 @@ import { roadmap } from "./roadmap.js"
 import { scorecard } from "./scorecard.js"
 import { screenshot } from "./screenshot.js"
 import { shareBox } from "./share-box.js"
+import { slope } from "./slope.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
 import { statStrip } from "./stat-strip.js"
@@ -88,6 +90,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   cycle,
   "decisions-needed": decisionsNeeded,
   "do-and-dont": doAndDont,
+  "dot-plot": dotPlot,
   "driver-equation": driverEquation,
   "hero-picture": heroPicture,
   flowchart,
@@ -125,6 +128,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   scorecard,
   screenshot,
   "share-box": shareBox,
+  slope,
   "stacked-column": stackedColumn,
   statement,
   "stat-strip": statStrip,

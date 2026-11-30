@@ -234,7 +234,11 @@ export function goals(fallback: readonly Goal[], count: Count): Property<readonl
 
 export type Series = readonly [name: string, values: readonly (number | null)[]]
 
-export function series(fallback: readonly Series[], count: Count): Property<readonly Series[]> {
+export function series(
+  fallback: readonly Series[],
+  count: Count,
+  meaning = `a list of ${counted(count)} [name, values] series with different names, one value per period, null when there is no data`,
+): Property<readonly Series[]> {
   const isSeries = (value: unknown): value is Series =>
     Array.isArray(value) &&
     value.length === 2 &&
@@ -242,7 +246,7 @@ export function series(fallback: readonly Series[], count: Count): Property<read
     Array.isArray(value[1]) &&
     value[1].every((each) => each === null || finite(each))
   return {
-    type: `a list of ${counted(count)} [name, values] series with different names, one value per period, null when there is no data`,
+    type: meaning,
     default: fallback,
     accepts: (value): value is readonly Series[] =>
       Array.isArray(value) && between(value, count) && value.every(isSeries) && distinct(value.map(([name]) => name)),

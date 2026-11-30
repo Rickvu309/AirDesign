@@ -192,6 +192,20 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     title: "",
     suffix: "%",
   },
+  "dot-plot": {
+    dots: ["Women", "Men"],
+    rows: [
+      ["Under $50k", [8, 12]],
+      ["$50k to $250k", [61, 74]],
+      ["$250k to $1M", [212, null]],
+    ],
+    join: "gap",
+    order: "given",
+    focus: "",
+    suffix: "",
+    note: "$250k to $1M: too few men in the sample",
+    title: "",
+  },
   "ranked-list": {
     rows: [
       ["Dublin", 31],
@@ -215,6 +229,16 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     milestones: [{ label: "Go-live", date: "2027-12" }],
     period: "quarter",
     focus: "New app",
+  },
+  slope: {
+    rows: [
+      ["North", [40, 60]],
+      ["South", [55, null]],
+    ],
+    focus: [],
+    suffix: "",
+    note: "South: 2025 survey not yet run",
+    title: "",
   },
   takeaways: {
     points: [

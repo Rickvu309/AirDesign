@@ -14,20 +14,23 @@ export const valueLabel = definePart({
     side: choice(["none", ...sides], "right"),
     on: choice(["page", "accent"], "page"),
     size: choice(["regular", "large"], "regular"),
+    from: choice(["edge", "centre"], "edge"),
   },
   variants: emphases,
   settings: {
     styles: { regular: "caption", large: "body" },
-    gap: "{part.value-label.gap}",
+    gaps: { edge: "{part.value-label.gap}", centre: "{part.value-label.gap.centre}" },
     onAccent: { var: "background" },
   },
-  build: ({ name, text, emphasis, side, on, size }, { styles, gap, onAccent }) => {
+  build: ({ name, text, emphasis, side, on, size, from }, { styles, gaps, onAccent }) => {
     const words = { name, text, emphasis: emphasis === "muted" ? "muted" : "default" } as const
     const look = {
       style: styles[size],
       bold: emphasis === "emphasised",
       ...(on === "accent" ? { color: onAccent } : {}),
     }
-    return side === "none" ? textLayer(words, look) : textBeside(words, look, { ...beside(side, gap), hug: true })
+    return side === "none"
+      ? textLayer(words, look)
+      : textBeside(words, look, { ...beside(side, gaps[from]), hug: true })
   },
 })

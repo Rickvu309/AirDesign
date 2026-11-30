@@ -46,6 +46,7 @@ import { note } from "./note.js"
 import { operator } from "./operator.js"
 import { pictureMask } from "./picture-mask.js"
 import { pictureWithCaption } from "./picture-with-caption.js"
+import { point } from "./point.js"
 import { progressBar } from "./progress-bar.js"
 import { quote } from "./quote.js"
 import { rangeBar } from "./range-bar.js"
@@ -127,6 +128,7 @@ export const parts: readonly Part[] = [
   operator,
   pictureMask,
   pictureWithCaption,
+  point,
   progressBar,
   quote,
   rangeBar,
