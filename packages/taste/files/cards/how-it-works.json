@@ -1,0 +1,175 @@
+{
+  "name": "how-it-works",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Explain something simply to an audience meeting it for the first time: three to five numbered steps in a row, each with a short label and a line or two saying what happens, and an icon where one helps. Use it to make a thing understandable, not to specify a procedure.",
+  "references": [
+    {
+      "title": "UK Growth Gateway, Masterclass: Fundraising in Africa",
+      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "page": 39,
+      "what was measured": "Printed slide 38, how to work an investor event in three numbered steps: Before the event, During the event, After the event, each with three captioned cards beneath it and one calendar icon leading the row. Source page [960.0, 540.0] pt fitted at 2.000 px/pt to 1920 x 1080 px, no letterbox. Step columns [189.5, 371.4, 670.9, 979.5], [719.4, ...], [1249.3, 371.4, 1730.7, 979.5], each 481.4 px wide; marker badges 53.7 px at centres 430.2, 960.1, 1490.1; step label type 31.9 px. Measured marker-size 1.683 em, marker-pitch 9.87 and step-span 80.2."
+    },
+    {
+      "title": "UK Growth Gateway, Masterclass: Fundraising in Africa",
+      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "page": 42,
+      "what was measured": "Printed slide 41, cold outreach in four numbered steps: Find the right investors, Draft a cold email, Follow up (don't spam), Track & optimise, each with three captioned cards beneath it and one envelope icon leading the row. Same page geometry as printed slide 38. Step columns [189.5, 371.4, 564.3, 979.5] and three more, each 374.8 px wide; marker badges 53.7 px at centres 376.9, 795.8, 1214.7, 1633.6; step label type 31.9 px. Measured marker-size 1.683 em, marker-pitch 7.80 and step-span 85.0."
+    },
+    {
+      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
+      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "page": 44,
+      "what was measured": "Printed slide 43, four numbered GenAI opportunities, each a marker badge with a line-art icon beside it, a two-line capitalised label, an example-use-case line and an impact line, split by vertical rules. Numbered items rather than a time sequence. Source page [960.0, 540.0] pt fitted at 2.000 px/pt to 1920 x 1080 px. Marker badges 56 px at centres 215, 618, 1048, 1455; step label type 36.0 px. Measured marker-size 1.556 em and marker-pitch 7.20 (the tightest of the three pitches). Step span not measured: the columns are set by rules and text, with no drawn column box."
+    },
+    {
+      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "page": 57,
+      "what was measured": "Printed slide 56, the three roles of the EPMO as numbered columns, each a marker badge, a two-line heading band, a bullet column and an arrow down to the outcome it drives. Source page [756.1, 540.0] pt fitted at 2.000 px/pt to 1512.2 x 1080 px. Heading bands [69.8, 264.0, 511.8, 360.0], [535.1, ...], [1000.4, 264.0, 1442.5, 360.0], each 442.0 px wide; first marker badge [46.5, 240.2, 91.6, 286.7], 45.1 px; step label type 31.9 px. Measured marker-size 1.414 em and step-span 90.8. Marker pitch taken from the heading-band pitch of 465.3 px, which the badges sit on, not from the second and third badge boxes."
+    },
+    {
+      "title": "Bain for UC Berkeley, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 59,
+      "what was measured": "Printed slide 59, three numbered roles (Senior supervisor, Junior supervisor, Individual contributor) as marker badges on label bands, each over a column of quotes, with the same three numbers marking the matching levels of the org chart above. Numbered items keyed to a picture rather than a time sequence. Source page [792.0, 612.0] pt fitted at 1.7647 px/pt to 1397.6 x 1080 px. Label bands [54.2, 566.7, 443.4, 663.7], [487.9, ...], [921.6, 573.5, 1310.8, 670.4], each 389.2 px wide; marker badges 48 px at centres 69, 497, 932; step label type 31.8 px. Measured marker-size 1.509 em, marker-pitch 8.92 and step-span 89.9."
+    }
+  ],
+  "rules": [
+    {
+      "id": "how-it-works-three-steps-minimum",
+      "rule": "Does the block show at least three steps?",
+      "source": {
+        "id": "CPI",
+        "section": "Overview / When not to use: \"When a process or form has fewer than three steps.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "how-it-works-step-ceiling",
+      "rule": "Does it show at most five steps, with a longer sequence sent to the process flow?",
+      "source": {
+        "id": "REF-GROWTH-GATEWAY-FUNDRAISING-AFRICA",
+        "section": "Printed slides 38 and 41 carry three and four. Observed 3 or 4 steps in 5 of 5 references. USWDS allows up to ten for a process list, which is the process flow block here, not this one."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "how-it-works-numbers-mean-order",
+      "rule": "Do the numbers mark a real order the reader should follow, running left to right with no gap? If the items are not sequential, are the numbers dropped?",
+      "source": {
+        "id": "USPL",
+        "section": "Guidance / When to use the process list component: \"Displaying high-level sequential steps.\" and When to consider something else: \"The steps are non-sequential.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "how-it-works-parallel-labels",
+      "rule": "Is every step label written in the same grammatical form, and short enough to sit on one line at the step's width?",
+      "source": {
+        "id": "USPL",
+        "section": "Usability guidance / Use consistent headings: \"Headings should be written with a parallel structure\" and \"should be short enough to fit on one line, if possible.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "how-it-works-equal-steps",
+      "rule": "Do the steps get columns of the same width, with their labels on one shared top edge?",
+      "source": {
+        "id": "REF-GROWTH-GATEWAY-FUNDRAISING-AFRICA",
+        "section": "Printed slide 38, three columns of 481.4 px on one top edge. Observed in 5 of 5 references; every reference that draws its columns draws them equal."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "how-it-works-one-move-per-step",
+      "rule": "Does each step hold one move, so the explanation is split evenly rather than carried by one step with the rest as labels?",
+      "source": {
+        "id": "FIELD-research-based-principles-for-designing-multimedia-instruction-mayer-2023",
+        "section": "The Segmenting Principle: \"People learn more deeply when a multimedia message is presented in learner-paced segments rather than as a continuous unit.\""
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "how-it-works-icon-inside-its-step",
+      "rule": "Where the steps carry icons, does each icon sit inside its own step beside that step's label, from one icon family, rather than in a shared strip away from the words it belongs to?",
+      "source": {
+        "id": "FIELD-research-based-principles-for-designing-multimedia-instruction-mayer-2023",
+        "section": "The Spatial Contiguity Principle: \"People learn more deeply from a multimedia message when corresponding printed words and graphics are presented near rather than far from each other on the page or screen.\""
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "how-it-works-nothing-extra",
+      "rule": "Does every mark in the block explain a step, with no decorative picture, background or shape that carries no meaning?",
+      "source": {
+        "id": "FIELD-research-based-principles-for-designing-multimedia-instruction-mayer-2023",
+        "section": "The Coherence Principle: \"People learn more deeply from a multimedia message when extraneous material is excluded rather than included.\""
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 624 x 400 px",
+      "expected": "Three steps across, one short caption line each, icons dropped before the captions are. Below three steps' worth of width, run the steps top to bottom instead of refusing the box."
+    },
+    {
+      "case": "Two steps",
+      "expected": "Do not draw this block below three steps. Show the two states as a before and after, or write one sentence with an arrow between two labels."
+    },
+    {
+      "case": "Five steps",
+      "expected": "Five equal columns on one top edge, labels on one line, one caption line each. Six or more is a process flow, or a two-tier flow grouped into three to five phases."
+    },
+    {
+      "case": "A long step label",
+      "expected": "Wrap it to two lines and give every step label the band height of the tallest, so the captions start level. Keep all step widths equal; never widen one step to hold its label."
+    },
+    {
+      "case": "One step with much more to say",
+      "expected": "Cut it to the same length as the others and move the detail to a following slide. A step that outweighs its neighbours stops the row reading as one explanation."
+    },
+    {
+      "case": "A missing caption on one step",
+      "expected": "Keep the step, its number and its label, and leave the caption out rather than padding it. Do not close the gap by giving that step a shorter column."
+    },
+    {
+      "case": "The steps branch, loop, or change by condition",
+      "expected": "This block is linear and explanatory. Use the flowchart for a branch, the cycle for a loop, and the process flow when the exact order has to be followed."
+    },
+    {
+      "case": "The reader must do the steps, with owners and dates",
+      "expected": "Use next steps or the process flow. How it works teaches what happens; it does not assign work."
+    }
+  ],
+  "measures": [
+    {
+      "id": "how-it-works-marker-size",
+      "what": "Marker number badge against the step label's type size",
+      "how": "Take the outer box width of a step's marker number badge. Divide it by the font size of that step's label.",
+      "min": 1.4,
+      "max": 1.7,
+      "unit": "em",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Five references across four published decks: 1.683, 1.683, 1.556, 1.509 and 1.414. A badge below this range reads as a footnote mark; above it, the number competes with the label."
+    },
+    {
+      "id": "how-it-works-marker-pitch",
+      "what": "Distance between adjacent marker badges, in badge widths",
+      "how": "Take the centre-to-centre distance between two adjacent marker badges and divide it by a badge's width. Where the pitches differ, take the smallest.",
+      "min": 7.1,
+      "max": 10.4,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Five references: 7.20, 7.80, 8.92, 9.87 and 10.32. The low end is a four-step row, the high end a three-step row, so a step's column is roughly seven to ten times its marker across."
+    },
+    {
+      "id": "how-it-works-step-span",
+      "what": "Width of the step row relative to the fitted slide width",
+      "how": "Union the step columns' outer boxes, from the left edge of the first to the right edge of the last. Divide by the fitted slide width, excluding any letterbox, and multiply by 100.",
+      "min": 80.2,
+      "max": 90.8,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min-max in 4 of the 5 cited exhibits, which draw their step columns: 80.27, 84.97, 89.91 and 90.78. The BCG and Altagamma slide sets its columns with rules and text and has no drawn column box, so it is not in range."
+    }
+  ]
+}

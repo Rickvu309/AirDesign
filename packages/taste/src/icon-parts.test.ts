@@ -72,14 +72,26 @@ describe("the marker number", () => {
         }
     })
 
-  it("sizes the marker 1.4 to 1.7 times a label or body2 step label, as how-it-works steps measure", () => {
+  it("sizes the marker 1.4 to 1.7 times a label or body2 step label, and the large one 1.4 to 1.7 times body2, as how-it-works steps measure", () => {
     for (const { theme } of styles) {
-      const size = Number(variablesOf(theme, { w: 1920, h: 1080 })["part.marker-number.size"])
-      for (const label of [theme.textStyles.label.size, theme.textStyles.body2.size]) {
-        expect(size / label).toBeGreaterThanOrEqual(1.4)
-        expect(size / label).toBeLessThanOrEqual(1.7)
+      const variables = variablesOf(theme, { w: 1920, h: 1080 })
+      const size = Number(variables["part.marker-number.size"])
+      const large = Number(variables["part.marker-number.size.large"])
+      for (const [marker, label] of [
+        [size, theme.textStyles.label.size],
+        [size, theme.textStyles.body2.size],
+        [large, theme.textStyles.body2.size],
+      ] as const) {
+        expect(marker / label).toBeGreaterThanOrEqual(1.4)
+        expect(marker / label).toBeLessThanOrEqual(1.7)
       }
     }
+  })
+
+  it("draws the large marker at the marker sizing, 44 px", () => {
+    const drawn = drawnPart((kit) => kit.part("marker-number", { name: "Step", number: 4, size: "large" }), looks[0]!)
+    expect(drawn.problems).toEqual([])
+    expect(drawn.layer("Step").box).toMatchObject({ w: 44, h: 44 })
   })
 
   it("refuses a number that is not a whole number from 1 to 99", () => {
