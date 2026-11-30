@@ -276,6 +276,23 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     period: "quarter",
     focus: "New app",
   },
+  scatter: {
+    items: [
+      ["Oslo", 2.1, 14.2],
+      ["Bergen", 1.5, 11.8],
+      ["Trondheim", 3.4, 9.6],
+      ["Stavanger", 2.8, 12.4],
+      ["Tromsø", 4.2, 7.9],
+      ["Drammen", 3.9, 8.8],
+      ["Fredrikstad", 4.8, 7.1],
+      ["Kristiansand", 5.3, 6.4],
+      ["Bodø", null, 6.0],
+    ],
+    named: ["Oslo"],
+    averages: "none",
+    note: "Bodø: size not yet measured",
+    title: "",
+  },
   slope: {
     rows: [
       ["North", [40, 60]],

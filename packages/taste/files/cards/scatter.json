@@ -1,0 +1,153 @@
+{
+  "name": "scatter",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Points placed on two measures, one point per item. Use it to show whether two things move together, and which items sit apart.",
+  "references": [
+    {
+      "title": "McKinsey Global Institute, A blueprint for addressing the global affordable housing challenge, 2015",
+      "url": "https://www.fiic.la/Documentos/Congreso%20CAMACOL%202015/MGI%20AH%20Camacol_Jan%20Mischke.pdf",
+      "page": 39,
+      "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt, a 1440 px wide canvas). “Market size to 2025”: new units against replacement of sub-standard units, both in USD bn. Plot frame 1229 × 384 px (aspect 3.20). 29 points of 15.9 px; 15 named at 32.6 px, the dense cluster near zero left unnamed; both axes broken to fit the European Union and China."
+    },
+    {
+      "title": "McKinsey & Company, Reversing the curse: attracting responsible mining investment in fragile and conflict-affected settings, 2014",
+      "url": "https://www.worldbank.org/content/dam/Worldbank/document/Extractives/Mining%20Indaba%202014/Reversing%20the%20Curse%20McKinsey%20presentation%20(Conflict%20and%20fragile%20states).pdf",
+      "page": 5,
+      "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt). Per capita GDP against its growth rate for resource-driven countries. Plot frame 1070 × 459 px (aspect 2.33). 58 points of 13.8 px, none named; two dashed average lines, each named with its value, split the plot into four named quadrants, each with its share of countries in a 78 px circle."
+    },
+    {
+      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack, 2015",
+      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "page": 32,
+      "what was measured": "Fitted at 2 px/pt (page [780, 540] pt). “Global City Brand Barometer”: asset strength against buzz, 0 to 10 on both axes. Axes 1062 × 411 px (aspect 2.58). 54 points of 10.5 px, every one named at 16 px; Melbourne alone in the accent colour (13.5 px); three named groups drawn as tinted ellipses."
+    },
+    {
+      "title": "Accenture, 2023 Post & Parcel industry trends",
+      "url": "https://www.accenture.com/content/dam/accenture/final/accenture-com/document/Accenture-PostalResearch-2023-for-com.pdf",
+      "page": 14,
+      "what was measured": "Fitted at 2 px/pt (page [960, 540] pt). EV/EBIT multiple against analyst consensus rating. Plot 1044 × 508 px (aspect 2.06). 16 points of 15.4 px, every one named at 22.1 px; two groups (posts in grey, integrators in purple) in a key; dashed median lines named in the key; the value axis broken for Amazon, the one outlier, in orange."
+    },
+    {
+      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2018",
+      "url": "https://www.rolandberger.com/publications/publication_pdf/roland_berger_global_automotive_supplier_study_2018.pdf",
+      "page": 8,
+      "what was measured": "Fitted at 2 px/pt (page [780, 540] pt). Production change 2017 against total production, two panels (20 countries, 20 OEM groups) side by side. Each plot 555 × 476 px (aspect 1.17). 40 points of 10.5 px, every one named at 18 px; a dashed line named “Avg. 2.0%” and a tinted band above it named “Winners”, the area below named “Losers”."
+    }
+  ],
+  "rules": [
+    {
+      "id": "scatter-relation",
+      "rule": "Is the message about how two measures relate (a pattern, a cluster or an item that sits apart), with each measure on its own axis, rather than a ranking or a change over time?",
+      "source": {
+        "id": "FT-VV-EN",
+        "section": "Correlation / Scatterplot: “the standard way to show the relationship between two continuous variables, each of which has its own axis”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scatter-no-causal-claim",
+      "rule": "Does the title claim only what a scatter shows (that the measures move together, or that items differ), not that one causes the other, unless the slide shows the cause?",
+      "source": {
+        "id": "FT-VV-EN",
+        "section": "Correlation: “unless you tell them otherwise, many readers will assume the relationships you show them to be causal”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scatter-named-points",
+      "rule": "Are the points the message is about named next to them (the subject, the outliers, a cluster), without a name on every point of a crowded plot?",
+      "source": {
+        "id": "URB",
+        "section": "Scatterplots / Style tips (labelling the points readers will want to identify, outliers and clusters)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scatter-groups",
+      "rule": "If colour or shape marks groups of points, are there at most four groups, each named in a key or on the plot?",
+      "source": {
+        "id": "NHSBSA-CHART-TYPES",
+        "section": "Distribution visualisations / Scatter charts (“use 4 or fewer categories”, make the encoding clear, a legend available)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scatter-reference-lines",
+      "rule": "Is every reference line (an average, a median, a fitted trend) named, and drawn lighter or thinner than the points unless the line is the message?",
+      "source": {
+        "id": "URB",
+        "section": "Scatterplots / Style tips (best fit lines used sparingly, only slightly darker than the gridlines)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scatter-enough-points",
+      "rule": "Does the plot hold enough items to show a pattern (eight or more)? Fewer items go to a bar, dot plot or comparison block.",
+      "source": {
+        "id": "REF-ROLANDBERGER-LAZARD-SUPPLIER-STUDY-2018",
+        "section": "PDF p. 8, 20 points per panel. Observed in 5 of 5 references (16 to 58 points); the eight-item floor is ours"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "scatter-no-clipped-outlier",
+      "rule": "Is every item drawn, with an item far outside the others kept on a marked axis break or named at the edge, never cut off?",
+      "source": {
+        "id": "IBCS",
+        "section": "CH 2.1 Avoid clipped visualization elements; CH 4.4 Use outlier indicators if necessary"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 640 × 520 px. The narrowest reference plot is 555 × 476 px (Roland Berger, two panels on one slide); at our 20 px chart labels its tick column takes about 60 px and a point name under an edge point about 25 px more. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Refuse; two points show no pattern. Use the comparison block, or a dot plot with both measures."
+    },
+    {
+      "case": "Two hundred items",
+      "expected": "Keep every point at the smallest measured size (10.5 px) with a white outline or a lighter fill so overlaps stay visible; name only the points the message is about. Past 500 items, refuse and suggest a heat map or binned summary."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap a name onto two lines beside its point; where names crowd, move them out with a short leader line and keep each name nearer its own point than any other."
+    },
+    {
+      "case": "A missing value",
+      "expected": "An item missing either measure is left off the plot and counted in a note (“3 countries without data”); never drawn at zero."
+    },
+    {
+      "case": "One item far outside the rest",
+      "expected": "Keep it: break the axis with a marked break, as McKinsey and Accenture do, or name it at the plot edge with its value."
+    },
+    {
+      "case": "A third measure, or time",
+      "expected": "A third measure goes to the bubble block; one item over time goes to the line block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "scatter-point-size",
+      "what": "Diameter of an ordinary point (not the one in focus)",
+      "how": "Read the median width of the point layers at 1920 × 1080.",
+      "min": 10.5,
+      "max": 16.0,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five exhibits from four firms."
+    },
+    {
+      "id": "scatter-plot-aspect",
+      "what": "Width of the plot area relative to its height",
+      "how": "Divide the width of the plot frame (the box between the axes) by its height.",
+      "min": 1.1,
+      "max": 3.2,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Two panels side by side sit near 1.2; a full-width plot under a takeaway sits near 3.2."
+    }
+  ]
+}

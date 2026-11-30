@@ -55,6 +55,7 @@ import { pyramid } from "./pyramid.js"
 import { rankedList } from "./ranked-list.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
+import { scatter } from "./scatter.js"
 import { scenarioComparison } from "./scenario-comparison.js"
 import { scorecard } from "./scorecard.js"
 import { screenshot } from "./screenshot.js"
@@ -135,6 +136,7 @@ export const definitions = [
   rankedList,
   recommendation,
   roadmap,
+  scatter,
   scenarioComparison,
   scorecard,
   screenshot,

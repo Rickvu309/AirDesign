@@ -107,6 +107,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "body.h",
       "bar.w",
       "slope.w",
+      "plot.w",
       "barNames.w",
       "roadmapNames.w",
       "stack.w",
