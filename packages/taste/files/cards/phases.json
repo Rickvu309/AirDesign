@@ -1,0 +1,143 @@
+{
+  "name": "phases",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Show a programme in stages: a row of chevrons in time order, each with its activities below, and where the work stands now.",
+  "references": [
+    {
+      "title": "Bain, Syracuse University Diagnostic Report, \"The University may consider designing and implementing change\"",
+      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "page": 37,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt. Printed slide 37: three chevrons (Diagnostic grey as done; Detailed Solution Design and Implementation red), one duration (\"4 months\") over the first, activities as bullets under each. Chevrons x=47.0–484.2, 449.6–953.0, 918.2–1421.7 px, all 140.6 px high, overlapping by 34.8 px. Phase names 43.9–44.0 px, activities 36.0 px. Measured phase-count=3, chevron-aspect=3.58 (widest), width-ratio=0.868, activity-to-label=0.82."
+    },
+    {
+      "title": "BCG for the City of Dallas, \"Suggested next steps: Critical to divide and conquer, monitor progress, and refine\"",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 34,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt. Council deck slide 32: three green chevrons (Assign ownership, Start small, Track Progress) in one band, a column of activities under each. Chevrons x=72.0–567.3, 543.8–1038.8, 1015.3–1510.5 px, 84.0 px high. Phase names 31.7 px, activities 28.1 px. Measured phase-count=3, chevron-aspect=5.90, width-ratio=0.999, activity-to-label=0.89."
+    },
+    {
+      "title": "McKinsey, project outlook: \"the next ~10 weeks will focus on implementing the solutions developed\" (published in Slideworks' next steps examples)",
+      "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_next_phase_example_da13389948.png",
+      "page": "Slide 53, published as an image in Slideworks' next steps article",
+      "what was measured": "Raster 2544 × 2032 (4:3 slide), read from a 640 px-wide copy and rounded. Three chevrons (Diagnose August–September, Design September–October, Deliver November–December), a \"Today\" marker over the third, which is filled dark; activities in a box below. Each chevron about 165 × 45 units. Measured phase-count=3, chevron-aspect about 3.7, width-ratio about 1.0."
+    },
+    {
+      "title": "BCG, Proposal for Spend Analysis and Procurement Consulting Services, Commonwealth of Virginia, Figure 3",
+      "url": "https://bloximages.newyork1.vip.townnews.com/richmond.com/content/tncms/assets/v3/editorial/0/07/007c62da-5bcc-517c-88b6-438aff9f5bbf/638a6fc44b48c.pdf.pdf",
+      "page": 18,
+      "what was measured": "Printed page 5, Figure 3 \"BCG Procurement Transformations – 2 Phases with Specific Activities and Deliverables\", an embedded raster read from a 640 px-tall render and rounded. Two chevrons (Phase 1 (90 Days) \"Identify the Opportunity\", Phase 2 (120 Days) \"Plan Implementation & Capture Quick Wins\") and a grey \"Next Steps\" column, with rows of activities and deliverables under each. Each chevron about 135 × 30 units. Measured phase-count=3 (two phases and a next column), chevron-aspect about 4.5, width-ratio about 1.0."
+    }
+  ],
+  "rules": [
+    {
+      "id": "phases-one-direction",
+      "rule": "Do the phases run in one direction, left to right in time order, with no loop back?",
+      "source": {
+        "id": "BPMN",
+        "section": "Clause 7.6: one direction of flow per diagram"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "phases-count",
+      "rule": "Does the block show at least 3 and at most 10 phases?",
+      "source": {
+        "id": "USPL",
+        "section": "Process list: 3 to 10 steps for a high-level process (CPI and USSI: fewer than three needs no stepper)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "phases-short-names",
+      "rule": "Is each phase named in a few words, a noun or a verb and noun, such as \"Diagnose\" or \"Plan implementation\"?",
+      "source": {
+        "id": "CPI",
+        "section": "Progress indicator usage: step labels one or two words, verb plus noun"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "phases-activities-under",
+      "rule": "Is each phase's list of activities directly under its own chevron and no wider than it, so every activity belongs to exactly one phase?",
+      "source": {
+        "id": "REF-BCG-DALLAS",
+        "section": "Council deck slide 32 (PDF p. 34), one activity column per chevron. Observed in 4 of 4 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "phases-current-marked",
+      "rule": "When the block reports where a programme stands, is the current phase the most prominent, finished phases marked as done and later phases plainer but not greyed out as disabled?",
+      "source": {
+        "id": "USSI",
+        "section": "Step indicator: current, complete and pending states"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "phases-durations",
+      "rule": "If phases have durations or dates, is each printed with its phase name?",
+      "source": {
+        "id": "REF-MCK-SW15-NEXT-PHASE",
+        "section": "Slide 53, a date range in every chevron. Observed in 3 of 4 references (Bain, McKinsey, BCG Virginia)."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1024 px, the same as the process flow, whose steps also sit in one row; confirm with Doom's estimate when built. Below it, refuse and name the minimum; a narrow box takes a vertical process list instead."
+    },
+    {
+      "case": "Two phases",
+      "expected": "Do not draw a two-chevron row. Add the following step as a third, as BCG Virginia does with \"Next Steps\", or use a comparison block."
+    },
+    {
+      "case": "Eight phases",
+      "expected": "Group them into three to five stages with the detail as activities, or use a timeline or roadmap. Refuse more than ten."
+    },
+    {
+      "case": "A long phase name",
+      "expected": "Wrap to two lines inside the chevron and give every chevron the height of the tallest. Never shrink one name's type."
+    },
+    {
+      "case": "A phase with no activities yet",
+      "expected": "Keep its column and print \"To be defined\" under it."
+    },
+    {
+      "case": "Phases of very different lengths",
+      "expected": "Keep equal chevrons and print each duration. If the lengths themselves are the point, use a roadmap drawn to time."
+    }
+  ],
+  "measures": [
+    {
+      "id": "phases-chevron-aspect",
+      "what": "Chevron width over its height",
+      "how": "Read the outer box of the widest chevron. Divide its width by its height.",
+      "min": 3.58,
+      "max": 5.9,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Two vector references (3.58, 5.90) and two raster estimates inside that span (about 3.7 and 4.5)."
+    },
+    {
+      "id": "phases-width-ratio",
+      "what": "Narrowest chevron width over widest chevron width",
+      "how": "Read the outer box width of every chevron in the row. Divide the smallest by the largest.",
+      "min": 0.868,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Two vector references (0.868 with a shorter first pentagon, 0.999) and two raster references with equal chevrons."
+    },
+    {
+      "id": "phases-activity-to-label",
+      "what": "Activity text size over phase name size",
+      "how": "Divide the font size of the activity text by the font size of the phase names.",
+      "min": 0.82,
+      "max": 0.89,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Two vector references only (0.82, 0.89); the raster sizes were not read. Thin."
+    }
+  ]
+}

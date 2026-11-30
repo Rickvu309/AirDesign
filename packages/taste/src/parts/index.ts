@@ -11,6 +11,7 @@ import { branch } from "./branch.js"
 import { caption } from "./caption.js"
 import { card } from "./card.js"
 import { cell } from "./cell.js"
+import { chevron } from "./chevron.js"
 import { cycleArc } from "./cycle-arc.js"
 import type { Group, Kit } from "./definition.js"
 import { delta } from "./delta.js"
@@ -73,6 +74,7 @@ export const parts: readonly Part[] = [
   caption,
   card,
   cell,
+  chevron,
   cycleArc,
   delta,
   gridline,

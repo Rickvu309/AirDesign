@@ -19,6 +19,7 @@ import { kpi } from "./kpi.js"
 import { line } from "./line.js"
 import { list } from "./list.js"
 import { optionsTable } from "./options-table.js"
+import { phases } from "./phases.js"
 import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
@@ -59,6 +60,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   line,
   list,
   "options-table": optionsTable,
+  phases,
   pie,
   "plan-table": planTable,
   "process-flow": processFlow,
