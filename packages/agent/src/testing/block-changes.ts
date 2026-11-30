@@ -67,6 +67,27 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     end: "FY26",
     suffix: "%",
   },
+  histogram: {
+    from: 20,
+    width: 10,
+    counts: [6, 14, 22, 19, 12, 7],
+    open: "first",
+    focus: [null, 30],
+    measure: "Age at first job, years",
+    subtitle: "Graduates in the 2026 survey, number of people",
+    suffix: "",
+  },
+  "variance-chart": {
+    rows: [
+      ["Energy", 3.4],
+      ["Staff", -1.2],
+      ["Rent", 0],
+      ["Travel", null],
+    ],
+    better: "lower",
+    order: "given",
+    subtitle: "Operating cost against budget by line, FY26, $M",
+  },
   statement: { kicker: "", statement: "Close the Leeds plant by June", support: "Saves $3.1M a year" },
   recommendation: {
     statement: "Close the Leeds plant by June 2027",

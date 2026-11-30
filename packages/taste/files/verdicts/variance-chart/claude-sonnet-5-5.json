@@ -1,0 +1,744 @@
+{
+  "block": "variance-chart",
+  "definition": "sha256:a0ee2c6752be33de046c71e1555396a35b25d0fb47003b3eccf73adee172cc68",
+  "checklist": "sha256:57aa182705c999d013411a410210b7106ad740d87668826823b9847b9b0b8513",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Headline says beat their revenue plan and the subtitle reads Revenue against plan by market, so the reference is plan."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "All seven bars start from one vertical zero line at x about 1158; the four gains go right and three shortfalls go left on the same scale."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "+8.2, +5.1, +2.6, +0.9 sit right of their bar ends and −1.8, −4.3, −9.6 sit left of theirs."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "Gains carry a + sign and shortfalls a true − sign on every label."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Revenue above plan is dark green and below plan is red, matching good and bad."
+      },
+      "variance-percent-pins": {
+        "answer": "yes",
+        "evidence": "Values are dollar millions, not percentages of the reference, so pins are not needed."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Rows run from largest gain (Germany +8.2) down to largest shortfall (United Kingdom −9.6), sorted by gap."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bar is named at the left: Germany, Nordics, France, Benelux, Spain, Italy, United Kingdom."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Market names in the labels match the headline and subtitle wording (markets, United Kingdom)."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest, United Kingdom, fits in one line without shortening and is clear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category names share one right edge at about x 393 beside the bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations beyond the conventional $M and FY26."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black category names on white, high contrast."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive labels are to the right of bar ends and negative labels to the left."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Bars are horizontal, so the column rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Every value label is outside its bar, past the end in the direction of change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is shown."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All three negatives use the same leading minus sign (−1.8, −4.3, −9.6)."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One decimal place at most two digits before the point, scaled in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white next to the bars, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline sits at the top of the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Four green bars (Germany, Nordics, France, Benelux) beat plan and the longest red bar is the United Kingdom at −9.6, as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It begins Four markets beat their revenue plan, the key result."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle: Revenue against plan by market, Europe, FY26, $M gives measure, coverage and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reader can see the unit (market, Europe), measure with unit (revenue, $M), period (FY26) and scenario (plan)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate headline and slate-blue subtitle on white pass AA."
+      }
+    },
+    "consulting": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Both headline (their revenue plan) and subtitle (Revenue against plan by market) name plan as the reference."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "A single grey zero line at x about 1158; green bars extend right and red bars left from it, same scale."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "Positive values are just beyond the right ends of the green bars, negatives just beyond the left ends of the crimson bars."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "+8.2, +5.1, +2.6, +0.9 carry plus signs and −1.8, −4.3, −9.6 carry minus signs."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Above-plan revenue is deep green and below-plan revenue is crimson red."
+      },
+      "variance-percent-pins": {
+        "answer": "yes",
+        "evidence": "Values are $M differences, not percentages, so the pin rule does not apply."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Sorted by size of gap from Germany +8.2 down to United Kingdom −9.6."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every bar has a market name at its row, Germany through United Kingdom."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names match the exhibit text, which speaks of markets and the United Kingdom."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is the longest label and still sits on one line, fully readable."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All market names are right-aligned to the same edge near x 393."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No coined abbreviations; $M and FY26 are standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy category text on a white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Gains to the right of bar ends, shortfalls to the left."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns here, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Each variance label lies outside its bar in the direction of change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negatives share the same leading minus format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are rounded to one decimal in millions, two digits at most before the point."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white beside the bars, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy headline above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Four green bars against plan and the long crimson UK bar at −9.6 confirm the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline has 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Four markets beat their revenue plan."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure (revenue against plan), coverage (Europe), period (FY26) and unit ($M)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle give reporting scope (market, Europe), measure with unit (revenue, $M), period (FY26) and scenario (plan)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy headline and grey subtitle on white both pass AA."
+      }
+    },
+    "editorial": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Headline and subtitle both say plan, so the reference the gaps are measured against is named."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "One thin zero line at x about 1158; dark olive-green bars go right, crimson bars go left."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "Each label sits past its bar end: plus values right of green bars, minus values left of red bars."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "All four gains show +, all three shortfalls show a true minus."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Gains in dark green, shortfalls in crimson, which fits revenue where above plan is good."
+      },
+      "variance-percent-pins": {
+        "answer": "yes",
+        "evidence": "Values are in $M, not percentages, so pins do not apply."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Ordered by gap size from +8.2 for Germany to −9.6 for the United Kingdom."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Market names label each row: Germany, Nordics, France, Benelux, Spain, Italy, United Kingdom."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names agree with the headline and subtitle which talk about markets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom stays on one line in full and is clear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Market labels end on a shared right edge at roughly x 393."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard $M and FY26 appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black category text on the cream slide."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positives right of bar ends, negatives left."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Horizontal bars only, so the column rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Value labels are placed outside the marks in the direction of change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is shown."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Negative labels all use the same leading minus."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Rounded to one decimal in $M, at most two digits before the point."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on cream, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline stands at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Chart shows four gains and the UK bar at −9.6, supporting the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It leads with Four markets beat their revenue plan."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measure (revenue against plan by market), Europe, FY26 and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting scope (markets, Europe), measure with unit (revenue, $M), period FY26 and scenario plan are all stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline and warm grey subtitle on cream both pass AA."
+      }
+    },
+    "midnight": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "White headline mentions their revenue plan and subtitle says Revenue against plan by market."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "One pale zero line at x about 1158 with mint bars growing right and coral bars growing left on one scale."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "White value labels sit just beyond bar ends: right of mint bars, left of coral bars."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "Gains are written +8.2, +5.1, +2.6, +0.9 and shortfalls −1.8, −4.3, −9.6."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Above-plan revenue is mint green and below-plan revenue is coral red."
+      },
+      "variance-percent-pins": {
+        "answer": "yes",
+        "evidence": "Values are $M, not percentages, so the pin rule does not apply."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Rows descend by gap size from Germany to United Kingdom."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bar carries its market name at the left in white."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Market names fit the headline and subtitle wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is the longest and still sits fully on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Names share a right edge at about x 393."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only $M and FY26 appear; no coined abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white category names on a near-black navy background, very high contrast."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values are right of bar ends and negatives left."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Horizontal bars only, so the column rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Every label is outside its mark in the direction of change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is shown."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negatives use the same leading minus."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One decimal, scaled to $M, two digits at most."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on the dark navy slide, far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Four mint bars beat plan and the longest coral bar is the United Kingdom at −9.6, as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Thirteen words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It starts with the key result, Four markets beat their revenue plan."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle lists the measure, Europe, FY26 and the $M unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Scope (market, Europe), measure with unit (revenue, $M), period (FY26) and scenario (plan) can all be read."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and soft grey-blue subtitle on near-black clear AA."
+      }
+    },
+    "neutral": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Plan is named in both the headline and the subtitle Revenue against plan by market."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "All bars grow from one grey vertical zero line; dark teal-green bars rightward, red bars leftward."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "+8.2 to +0.9 sit right of the green bar ends and −1.8 to −9.6 sit left of the red bar ends."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "Every gain has a + and every shortfall a − sign."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Gains are dark green, shortfalls red, which matches revenue effect."
+      },
+      "variance-percent-pins": {
+        "answer": "yes",
+        "evidence": "Values are in $M, not percentages of the reference, so no pins are needed."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Sorted by gap size from +8.2 at the top to −9.6 at the bottom."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Market names at the left of each bar make the target clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names agree with the plain wording of the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is complete on one line and easy to read."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Right edges of the names line up near x 393."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the conventional $M and FY26."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black category labels on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive labels right of bar ends, negative left."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns, so the column rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Value labels sit outside their bars in the direction of change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Negatives consistently use a leading minus."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One decimal in $M, at most two digits before the point."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black headline across the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Four green bars beat plan and the UK red bar is the longest at −9.6, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Thirteen words in the headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Four markets beat their revenue plan."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle covers measure, Europe, FY26 and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Market scope, revenue in $M, FY26 and plan scenario are all stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline and grey subtitle on white pass AA."
+      }
+    },
+    "technical": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Headline says their revenue plan and the subtitle says Revenue against plan by market."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "A thin zero line at about x 1157; deep teal bars go right, red bars go left on the same scale."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "Each label is beyond its bar end, positives on the right and negatives on the left."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "Gains show + and shortfalls show − on every label."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Positive revenue variance is dark teal-green and negative is red."
+      },
+      "variance-percent-pins": {
+        "answer": "yes",
+        "evidence": "Values are $M, not percentages, so pins do not apply."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Rows are ordered by gap, largest gain first and largest shortfall last."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bar has its market named at left, from Germany to United Kingdom."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Market names fit the headline and subtitle wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "United Kingdom is shown in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All market names end on a shared right edge near x 393."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations; $M and FY26 are standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black category names on the pale blue-white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive labels right of the bar end, negatives left."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Horizontal bars only, so the column rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Labels sit outside the marks, past each end in the direction of change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All three negatives use a leading minus."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "One decimal in $M, two digits at most."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on a pale background, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Four teal bars beat plan and the UK bar is the largest red one at −9.6, as the headline claims."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 13 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with the main result, Four markets beat their revenue plan."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, Europe, FY26 and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram on this slide, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Market scope, revenue with $M unit, FY26 period and plan scenario are all readable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and slate-blue subtitle on near-white clear AA."
+      }
+    }
+  }
+}

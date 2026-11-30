@@ -19,6 +19,7 @@ import { driverEquation } from "./driver-equation.js"
 import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
+import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
 import { issueTree } from "./issue-tree.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
@@ -59,6 +60,7 @@ import { takeaways } from "./takeaways.js"
 import { theAsk } from "./the-ask.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
+import { varianceChart } from "./variance-chart.js"
 import { waterfall } from "./waterfall.js"
 
 export type MeasureOf = (
@@ -87,6 +89,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "hero-picture": heroPicture,
   flowchart,
   funnel,
+  histogram,
   "how-it-works": howItWorks,
   "issue-tree": issueTree,
   "keyboard-shortcuts": keyboardShortcuts,
@@ -127,5 +130,6 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "the-ask": theAsk,
   timeline,
   "two-by-two": twoByTwo,
+  "variance-chart": varianceChart,
   waterfall,
 }

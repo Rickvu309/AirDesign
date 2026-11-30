@@ -1,0 +1,153 @@
+{
+  "name": "histogram",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Columns that count how many items fall in each equal range of one measure. Use it to show how values are distributed: their spread, their skew, a tail.",
+  "references": [
+    {
+      "title": "Federal Reserve, FOMC Summary of Economic Projections, September 2024",
+      "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20240918.pdf",
+      "page": 5,
+      "what was measured": "Fitted to height at 1.36 px/pt (portrait page). Figure 3.A, 2024 panel: number of participants by projected growth range, 9 equal bins. Columns 40.3 px on a 53.7 px pitch, gap 33.3% of the column width; bin ranges under the column centres; count axis; from zero; the previous round as a dashed step outline. Chart 554.1 px wide."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations, 2016",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 328,
+      "what was measured": "Fitted at 2 px/pt (page [780, 540] pt). Distribution of dogs by length of stay, 19 bins, the last ones wider or open. Columns 34.5 px on a 55.4 px pitch, gap 60.6%; values on the columns (19.9 px); the tail over 15 days highlighted in brown; the average marked by an arrow and a grey bin. Chart 1098.3 px wide."
+    },
+    {
+      "title": "Bain & Company, Syracuse University Diagnostic Report, 2014",
+      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "page": 28,
+      "what was measured": "Fitted at 2 px/pt. Managers by span of control, 16 bins with an open last bin. Columns 23.7 px on a 35.5 px pitch, gap 49.8%; values on the columns (about 20 px, outlined glyphs); the first three bins (narrow spans) highlighted in red. Chart 621.1 px wide."
+    },
+    {
+      "title": "McKinsey & Company for the Danish Energy Agency, Forsyningssektorens effektiviseringspotentiale, 2016",
+      "url": "https://ens.dk/media/1853/download",
+      "page": 213,
+      "what was measured": "Fitted to height at 2.04 px/pt. Frequency of utilities by efficiency score, 2012 panel, 6 bins. Columns 46.5 px on a 64.9 px pitch, gap 39.6%; bin ranges under the columns and values on them (14.2 px); from zero. Chart 448.1 px wide."
+    },
+    {
+      "title": "IHME, Findings from the Global Burden of Disease Study 2017",
+      "url": "https://www.healthdata.org/sites/default/files/files/policy_report/2019/GBD_2017_Booklet.pdf",
+      "page": 20,
+      "what was measured": "Fitted to height at 1.36 px/pt (portrait page). Countries by fertility rate under 25, 9 bins of equal width with an open “2+” bin. Columns 29.3 px on a 32.6 px pitch, gap 11.2%; values on the columns (12.1 px); from zero. Chart 332.8 px wide."
+    }
+  ],
+  "rules": [
+    {
+      "id": "histogram-equal-bins",
+      "rule": "Are all bins the same width, with at most an open first or last bin named as such (“under 5”, “2+”)?",
+      "source": {
+        "id": "IBCS",
+        "section": "CH 1.3 Avoid different class sizes (classes of identical width, e.g. ten years)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "histogram-small-gaps",
+      "rule": "Are the gaps between columns clearly narrower than the columns, so the shape of the distribution reads as one outline?",
+      "source": {
+        "id": "FT-VV-EN",
+        "section": "Distribution / Histogram: “keep the gaps between columns small to highlight the ‘shape’ of the data”"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "histogram-bin-labels",
+      "rule": "Is each bin's range (or the edges between bins) labelled on the axis, with the measure and its unit named once?",
+      "source": {
+        "id": "REF-IHME-GBD-2017",
+        "section": "PDF p. 20, bin ranges under every column. Observed in 5 of 5 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "histogram-zero",
+      "rule": "Do the columns start at zero, with the count or share on the value axis or printed on the columns?",
+      "source": {
+        "id": "ONS-BAR",
+        "section": "Bar charts page (“the axis on a bar chart should always start from zero”); observed in 5 of 5 references"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "histogram-one-distribution",
+      "rule": "Does the chart show one distribution, with a second group drawn as a separate panel or a see-through outline, never stacked on the first?",
+      "source": {
+        "id": "WILKE-FDV-DISTRIBUTIONS",
+        "section": "Multiple distributions (stacked histograms should be avoided; overlapping bars read as a third colour); URB Histograms allows a transparent overlay"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "histogram-focus",
+      "rule": "If one bin or tail is the point, is it the only part in the accent colour, with the rest in one neutral colour?",
+      "source": {
+        "id": "AF-K",
+        "section": "Simple bar charts and Focus charts colour palette"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "histogram-distribution-message",
+      "rule": "Is the message about the shape of the values (where most fall, how wide, a skew or tail), not a ranking of named items? Named items go to the bar or ranked list block.",
+      "source": {
+        "id": "FT-VV-EN",
+        "section": "Distribution (“show values in a dataset and how often they occur”)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 600 × 400 px: the narrowest reference slide chart is 448.1 px for 6 bins (McKinsey); at our 20 px chart labels a range label such as “40–50” needs about 60 px, so 8 bins take about 480 px plus a value axis column of 60 px. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Three bins",
+      "expected": "Refuse; three counts are a bar or composition. Suggest narrower bins, or the bar block."
+    },
+    {
+      "case": "Twenty bins",
+      "expected": "Draw them, labelling every second or fifth edge so labels do not crowd; past 30 bins, refuse and suggest wider bins."
+    },
+    {
+      "case": "Long range labels",
+      "expected": "Label bin edges instead of ranges, or put the unit once in the axis title and keep only numbers under the columns."
+    },
+    {
+      "case": "An empty bin",
+      "expected": "Keep its slot with no column and a “0” if values are printed; never close the gap."
+    },
+    {
+      "case": "A long thin tail",
+      "expected": "Close the tail into one open bin named as such (“60+”), as the IHME booklet does with “2+”."
+    },
+    {
+      "case": "Unequal bins in the data",
+      "expected": "Refuse unless the bins are re-cut to equal width, or turn the counts into a bar block of named classes."
+    }
+  ],
+  "measures": [
+    {
+      "id": "histogram-gap",
+      "what": "Gap between neighbouring columns as a share of the column width",
+      "how": "Take the median distance between the right edge of one column and the left edge of the next. Divide by the median column width. Multiply by 100.",
+      "min": 11.2,
+      "max": 60.6,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits; median 39.6%. Every reference leaves a gap narrower than its columns."
+    },
+    {
+      "id": "histogram-bins",
+      "what": "Number of bins",
+      "how": "Count the column slots, empty ones included.",
+      "min": 6,
+      "max": 19,
+      "unit": "bins",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Wilke advises trying several bin widths; no source gives a number."
+    }
+  ]
+}

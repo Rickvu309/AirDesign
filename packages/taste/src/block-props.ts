@@ -4,7 +4,7 @@ type Value = Props["origin"]["props"][string]
 
 export type Swap = (name: string, field: string) => unknown
 
-type Property<T extends Value> = {
+export type Property<T extends Value> = {
   readonly type: string
   readonly default: T
   readonly accepts: (value: unknown) => value is T
