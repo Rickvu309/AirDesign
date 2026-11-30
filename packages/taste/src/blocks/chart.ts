@@ -26,15 +26,35 @@ function namedPeriods(count: number): ReadonlySet<number> {
 
 const hug = { w: "hug", h: "hug" } as const
 
+const tickLabel = (ticks: Ticks, tick: number, i: number, kit: Kit) =>
+  kit.part(
+    "label",
+    { name: `Tick ${String(i + 1)}`, text: ticks.printed[i], emphasis: "muted", size: "caption", side: "left" },
+    { plot: { x: "start", y: tick }, sizing: hug },
+  )
+
 export const valueTicks = (ticks: Ticks, kit: Kit) =>
   ticks.at.flatMap((tick, i) => [
     ...(tick === 0 ? [] : [kit.part("gridline", { name: `Gridline ${String(i + 1)}` }, { plot: { y: tick } })]),
+    tickLabel(ticks, tick, i, kit),
+  ])
+
+export const valueLabels = (ticks: Ticks, kit: Kit) => ticks.at.map((tick, i) => tickLabel(ticks, tick, i, kit))
+
+export const acrossLabels = (ticks: Ticks, y: number, kit: Kit) =>
+  ticks.at.map((tick, i) =>
     kit.part(
       "label",
-      { name: `Tick ${String(i + 1)}`, text: ticks.printed[i], emphasis: "muted", size: "caption", side: "left" },
-      { plot: { x: "start", y: tick }, sizing: hug },
+      {
+        name: `Across tick ${String(i + 1)}`,
+        text: ticks.printed[i],
+        emphasis: "muted",
+        size: "caption",
+        side: "below",
+      },
+      { plot: { x: tick, y }, sizing: hug },
     ),
-  ])
+  )
 
 export function periodLabels(periods: readonly string[], y: number, kit: Kit) {
   const named = namedPeriods(periods.length)

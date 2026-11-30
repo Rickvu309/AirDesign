@@ -1,0 +1,26 @@
+import { bytesOf, limits } from "@airdesign/doom"
+
+import { filled, type Property } from "./block-props.js"
+
+type Count = { readonly min: number; readonly max: number }
+
+export type Plotted = readonly [name: string, x: number | null, y: number | null]
+
+const named = filled("")
+const measured = (value: unknown) => value === null || (typeof value === "number" && Number.isFinite(value))
+
+export function plotted(fallback: readonly Plotted[], { min, max }: Count): Property<readonly Plotted[]> {
+  const isItem = (each: unknown): each is Plotted =>
+    Array.isArray(each) && each.length === 3 && named.accepts(each[0]) && measured(each[1]) && measured(each[2])
+  return {
+    type: `a list of ${String(min)} to ${String(max)} [name, x, y] items with different names, x and y numbers or null when unknown`,
+    default: fallback,
+    accepts: (given): given is readonly Plotted[] =>
+      Array.isArray(given) &&
+      given.length >= min &&
+      given.length <= max &&
+      given.every(isItem) &&
+      new Set(given.map(([name]: Plotted) => name)).size === given.length &&
+      bytesOf(JSON.stringify(given)) <= limits.valueBytes,
+  }
+}
