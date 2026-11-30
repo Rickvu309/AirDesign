@@ -46,7 +46,7 @@ function drawn(props: object) {
 }
 
 const dates = [
-  { date: "2026-11", label: "Board approves the plan", state: "done" },
+  { date: "2026-11", label: "Plan approved", state: "done" },
   { date: "2027-03", label: "First Nordic store opens", state: "planned" },
   { date: "2027-06", label: "Pilot review", state: "planned" },
   { date: "2027-09", label: "40 stores open in Benelux", state: "planned" },
@@ -148,7 +148,7 @@ describe("the milestones block", () => {
     expect(map.outline("Marker 3")).toMatchObject({ color: { var: "accent1" } })
     expect(map.fill("Marker 1")).toMatchObject({ color: { var: "text2" } })
     expect(drawn(plan).fill("Marker 1")).not.toEqual(map.fill("Marker 1"))
-    const met = drawn({ ...plan, focus: "Board approves the plan" })
+    const met = drawn({ ...plan, focus: "Plan approved" })
     expect(met.fill("Marker 1")).toMatchObject({ color: { var: "accent1" } })
   })
 

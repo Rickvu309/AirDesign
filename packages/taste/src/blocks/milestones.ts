@@ -165,7 +165,7 @@ export const milestones = defineBlock({
     milestones: items(
       ["date", "label", "state"],
       [
-        { date: "2026-11", label: "Board approves the plan", state: "done" },
+        { date: "2026-11", label: "Plan approved", state: "done" },
         { date: "2027-03", label: "First Nordic store opens", state: "planned" },
         { date: "2027-06", label: "Pilot review", state: "planned" },
         { date: "2027-09", label: "40 stores open in Benelux", state: "planned" },
