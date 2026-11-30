@@ -1,0 +1,360 @@
+{
+  "block": "milestones",
+  "definition": "sha256:e9ab5bead88c683b78329b66be05ed07e293ba561fd8485d267fbf18ecb18f2e",
+  "checklist": "sha256:0a15814c142e59fcd808f61ee688b9168ae635ff78835c14b8701af3630846d3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "Six markers sit on a single grey line from Nov 2026 at the left to Jun 2028 at the right, with no second row."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Only six dated events (Plan approved through First German store opens), no tasks or duration bars."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Every milestone is a small circle, one filled dark and five hollow with a dark ring; no bars appear."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Each date (Nov 2026, Mar 2027, Jun 2027...) is centred right above or right below its own circle."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Gaps match the calendar: 4 months is about 344px and each 3-month gap about 265px, while the 6-month gap to Jun 2028 is about 521px."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The Nov 2026 Plan approved marker is solid-filled while all later planned markers are hollow, so done is set apart from planned."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label such as 'Pilot review' or 'First Nordic store opens' sits on the same vertical axis as its marker, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No other exhibit text appears, and the labels use everyday words like 'store opens' and 'Board decides'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and dates run horizontally; none are rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label, 'Board decides on Germany', is short and full; nothing is truncated or cut."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars with side labels in this block, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a clean humanist sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the usual three-letter month abbreviations appear; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate labels and mid-slate dates on pure white look well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "One thin grey axis carries all six circles in order from Nov 2026 on the left to Jun 2028 on the right."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Six key events only; no tasks, phases or durations shown."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Markers are small circles, the first filled navy and the rest ringed and hollow; nothing is a bar."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "The grey date text sits directly above or below each circle, for example Dec 2027 over its marker and Sep 2027 under its marker."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Marker spacing tracks time: about 88px per month from Mar to Dec 2027 and a double-length gap for the 6 months to Jun 2028."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "Only the Nov 2026 marker is filled solid, marking the done start point against the hollow planned markers."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each navy label is centred on its marker's column, so it clearly names that milestone."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No separate exhibit text exists to conflict, and the labels are plain phrases like '40 stores open in Benelux'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label and date is set level, with no rotated text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long enough to need cutting; 'First German store opens' shows in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block has no horizontal bars, so right-edge alignment of bar labels is not in question."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is a sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviations are standard month names (Nov, Mar, Jun, Sep, Dec); none invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy labels and mid-grey dates on white give strong contrast, comfortably over 4.5:1."
+      }
+    },
+    "editorial": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "All six circles sit on one horizontal line on a cream background, earliest Nov 2026 at the far left and Jun 2028 at the right."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Just six headline events; no task rows or duration spans."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Each milestone is a circle (one solid black, five hollow rings); there are no bars."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "The warm grey dates sit right at each marker, above it for Nov 2026, Jun 2027 and Dec 2027 and below it for Mar 2027, Sep 2027 and Jun 2028."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Positions are proportional: roughly equal spacing for the 3-month steps and about twice that for the 6-month last gap."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The Nov 2026 circle is filled black while the future ones are open rings, separating done from planned."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits on its marker's own axis, so a reader links 'Pilot review' to the Jun 2027 circle without doubt."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No other exhibit text is on the slide; the labels use ordinary wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text lines are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short phrases shown whole; none is clipped."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are drawn, so there are no bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is a plain sans serif, not a serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard month abbreviations are used; nothing made up to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels and brownish-grey dates on off-white cream read clearly, about 5:1 or better."
+      }
+    },
+    "midnight": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide all six circles share one thin grey-blue line in date order from Nov 2026 (left) to Jun 2028 (right)."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Only six dated milestones; no tasks or durations are drawn."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Markers are circles, one solid white and five white rings; there are no bars."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Each pale-blue date is centred above or below its own circle, such as Mar 2027 beneath the second marker."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Spacing follows time, with equal gaps for each 3-month step and a double-width gap to Jun 2028."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The first marker (Nov 2026) is filled solid white while the later ones are hollow, so the done start is set apart."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White labels stand on the same vertical axis as their circles, so each names its milestone clearly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No competing exhibit text; labels use plain phrases such as 'Board decides on Germany'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category name; every label appears in full without cutting."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars in this block, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is a clean sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations appear; no invented ones."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and light blue-grey dates on very dark navy give high contrast, well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "A single light-grey line holds all six markers, ordered Nov 2026 through Jun 2028 from left to right."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Six events, no sub-tasks or duration bars."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "All markers are circles (the first filled black, others hollow rings); no bar shapes."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Grey dates sit directly above or below their circles, e.g. Jun 2027 above the third marker and Sep 2027 below the fourth."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Marker gaps are in proportion to months: 4 months is about 344px, 3 months about 265px and 6 months about 521px."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The Nov 2026 marker is solid black and the remaining five are open circles, distinguishing done from planned."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each black label is aligned with its marker, so the named milestone is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No separate exhibit text conflicts; labels use simple wording like 'First Nordic store opens'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label and date is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are brief and fully shown; no truncation is needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so there is nothing to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is a neutral sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the usual month abbreviations are present; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels and medium-grey dates on white are clearly legible, above 4.5:1."
+      }
+    },
+    "technical": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "All six circles sit on one slate-grey line on a faint blue-white background, earliest Nov 2026 at the left."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Only six key dates are shown; no tasks, bars or durations."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Each milestone is a circle marker (one filled navy, five hollow); no bars."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Slate-blue dates are right beside each circle, above for Nov 2026, Jun 2027 and Dec 2027 and below for the other three."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "The 3-month gaps are equal at about 265px, the 4-month first gap is longer and the 6-month last gap is about double."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The first marker is solid navy while later markers are hollow rings, so the done milestone is set apart from planned ones."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every navy label is centred on the same column as its circle, so which milestone it names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No other exhibit text is present, and labels are plain-language phrases."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text sits horizontally with no rotation."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long enough to need shortening; 'Board decides on Germany' is whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist in this block, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is a geometric sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard month abbreviations (Nov, Mar, Jun, Sep, Dec); no new ones invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels and slate dates on near-white are strongly legible, above 4.5:1."
+      }
+    }
+  }
+}
