@@ -52,6 +52,7 @@ import { segment } from "./segment.js"
 import { slice } from "./slice.js"
 import { sparkline } from "./sparkline.js"
 import { statusMark } from "./status-mark.js"
+import { stepIndicator } from "./step-indicator.js"
 import { stepLine } from "./step-line.js"
 import { tag } from "./tag.js"
 import { takeaway } from "./takeaway.js"
@@ -124,6 +125,7 @@ export const parts: readonly Part[] = [
   slice,
   sparkline,
   statusMark,
+  stepIndicator,
   stepLine,
   tag,
   takeaway,
