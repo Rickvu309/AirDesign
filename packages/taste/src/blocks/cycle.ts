@@ -1,9 +1,11 @@
 import { BlockPropertyError, blockRules, names, text } from "../block-props.js"
 import { defineBlock } from "./definition.js"
 
-const rules = blockRules({ fewest: 3, most: 10, listed: 12 })
+const rules = blockRules({ fewest: 3, most: 10, listed: 12, smallRing: 8, columns: 3, wideColumns: 4 })
 
 type Slot = readonly [row: number, col: number]
+
+const turn = 2 * Math.PI
 
 const around = (columns: number): readonly Slot[] => [
   ...Array.from({ length: columns }, (_, col): Slot => [0, col]),
@@ -12,15 +14,22 @@ const around = (columns: number): readonly Slot[] => [
   [1, 0],
 ]
 
-const ring: Readonly<Record<number, { readonly columns: number; readonly taken: readonly number[] }>> = {
-  3: { columns: 3, taken: [1, 4, 6] },
-  4: { columns: 3, taken: [1, 3, 5, 7] },
-  5: { columns: 3, taken: [1, 3, 4, 6, 7] },
-  6: { columns: 3, taken: [0, 2, 3, 4, 6, 7] },
-  7: { columns: 3, taken: [0, 1, 2, 3, 4, 6, 7] },
-  8: { columns: 3, taken: [0, 1, 2, 3, 4, 5, 6, 7] },
-  9: { columns: 4, taken: [0, 1, 2, 3, 4, 5, 6, 8, 9] },
-  10: { columns: 4, taken: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+const angleOf = ([row, col]: Slot, columns: number) => (Math.atan2(col - (columns - 1) / 2, 1 - row) + turn) % turn
+
+const apart = (one: number, two: number) => Math.min(Math.abs(one - two), turn - Math.abs(one - two))
+
+function ringOf(count: number): { readonly columns: number; readonly slots: readonly Slot[] } {
+  const columns = count <= rules.smallRing ? rules.columns : rules.wideColumns
+  const free = [...around(columns)]
+  const taken = Array.from({ length: count }, (_, at) => {
+    const aim = (turn * at) / count
+    const nearest = free.reduce((best, slot) =>
+      apart(angleOf(slot, columns), aim) < apart(angleOf(best, columns), aim) ? slot : best,
+    )
+    free.splice(free.indexOf(nearest), 1)
+    return nearest
+  })
+  return { columns, slots: taken.toSorted((one, two) => angleOf(one, columns) - angleOf(two, columns)) }
 }
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -62,8 +71,7 @@ export const cycle = defineBlock({
       refuse(`keep ${String(rules.most)} steps at most: group them into three to five named phases`)
     const named = steps.map((step) => step.trim())
     if (named.includes(hub.trim())) refuse("the hub names the loop, so it cannot repeat a step")
-    const { columns, taken } = ring[named.length]!
-    const slots = taken.map((at) => around(columns)[at]!)
+    const { columns, slots } = ringOf(named.length)
     const sized = { w: "fill", h: "fill", minH: "{sizing.step}" } as const
     return {
       type: "frame",
