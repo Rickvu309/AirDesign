@@ -1,6 +1,6 @@
 {
   "block": "checklist",
-  "definition": "sha256:65763000c7bfc6589df7b9f4917b24c95877932dada1701b813312807b330e19",
+  "definition": "sha256:fd2b6c2abed5ab8b127594d9a0cadc9cb3226a7d3b7f34048add1b6de23ac6b3",
   "checklist": "sha256:82b395984718eaebb28cedc75071b3bb3d7ecbf1a59adbca0f64728fb32d26ca",
   "judge": {
     "vendor": "anthropic",
@@ -11,565 +11,565 @@
     "clinical": {
       "checklist-mark-each": {
         "answer": "yes",
-        "evidence": "All seven items start with a small square mark (two ticked, four empty, one dashed) stacked in one column at the left edge."
+        "evidence": "All 7 lines start with a small square at x about 130 (two ticked, four empty, one with a dash), stacked in a single column across both groups."
       },
       "checklist-groups": {
         "answer": "yes",
-        "evidence": "The seven items sit under two bold headings, 'Before opening' and 'Opening week', which name the stages."
+        "evidence": "Bold headings 'Before opening' and 'During opening week' split the 7 items into two stage-named groups."
       },
       "checklist-group-size": {
         "answer": "yes",
-        "evidence": "'Before opening' holds four items and 'Opening week' holds three."
+        "evidence": "First group has 4 items, second group has 3 items, both under seven."
       },
       "checklist-item-wording": {
         "answer": "yes",
-        "evidence": "Every line opens with an imperative verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
+        "evidence": "Every item opens with a verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
       },
       "checklist-few-states": {
         "answer": "yes",
-        "evidence": "Done shows a tick, to do an empty box, and the one other state a dash plus the words 'Not applicable', so shape carries it without colour."
+        "evidence": "Only three marks appear: tick for done, empty box for to do, dash box labelled 'Not applicable'; each differs by shape and text, not colour alone."
       },
       "checklist-remaining-stand-out": {
         "answer": "yes",
-        "evidence": "The four open items from 'Train the store managers' to 'Check stock cover' are near-black while the two ticked ones are lighter slate blue."
+        "evidence": "The two ticked items are set in lighter slate-blue while the four open items are near-black, so what remains is the strongest text."
       },
       "checklist-not-applicable": {
         "answer": "yes",
-        "evidence": "'Book the regional TV spots' has its own dashed box and a 'Not applicable' caption instead of an empty box."
+        "evidence": "'Book the regional TV spots' has a dash box and the words 'Not applicable' beneath it, a separate answer rather than a blank box."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Not applicable' sits indented directly under the TV spots line, and each heading sits directly above its own group."
+        "evidence": "'Not applicable' sits directly under 'Book the regional TV spots', indented to its text, so it clearly names that item; headings sit above their own items."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Before opening' and 'Opening week' use the same plain opening wording as the item 'Agree the opening range'; no term is swapped for another."
+        "evidence": "No exhibit text competes with the labels; headings and the status word use plain everyday words like 'Before opening' and 'Not applicable'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Headings, items and the 'Not applicable' caption all read flat and level."
+        "evidence": "All headings, items and the 'Not applicable' label run horizontally; nothing is rotated."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "There is no chart category; the longest line, 'Check stock cover each morning', is shown in full."
+        "evidence": "No chart categories here; the longest heading, 'During opening week', is three short words and nothing is cut off."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide has only a list with check boxes and no horizontal bars, so the rule cannot apply."
+        "evidence": "There are no horizontal bars on this slide, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart, and the headings and items are in a sans serif face anyway."
+        "evidence": "Not a UK government chart, and all text is in a humanist sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The only abbreviation visible is the everyday 'TV'; no word is cut short to fit."
+        "evidence": "Not a technical figure; the only abbreviation is 'TV', which is everyday and was not invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The slate-blue done items and the small bold 'Not applicable' read clearly on white, comfortably above 4.5:1 by eye."
+        "evidence": "Dimmed slate-blue text on white looks about 6:1 and the near-black items and 'Not applicable' label are higher, so all clear 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "This is a checklist on white with two group headings, not a statistical chart, so the title rule does not apply."
+        "evidence": "No statistical chart is shown, so the rule does not apply; the slide shows only two bold group headings and no separate title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No data finding or chart is shown, only opening tasks, so a finding headline is not called for."
+        "evidence": "This is a checklist, not a finding-led chart; the group headings are plain stage names, so the rule does not apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "No ONS-style headline exists; the headings shown are only two words each."
+        "evidence": "Headings are two and three words ('Before opening', 'During opening week'), well under 15."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "No ONS-style title applies; 'Before opening' and 'Opening week' lead with the stage."
+        "evidence": "Each heading opens with its key idea: 'Before opening' and 'During opening week' lead with the stage."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No statistical chart or subtitle appears on the slide, only task lines."
+        "evidence": "No subtitle and no statistical chart appears, so the rule does not apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The slide is a task list with no C4 diagram boxes or connectors."
+        "evidence": "Not a C4 diagram; no boxes-and-arrows architecture appears, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No IBCS exhibit: there are no figures, units or periods, only store-opening tasks."
+        "evidence": "Not an IBCS financial exhibit; no reporting unit or measure is expected, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark navy-grey headings 'Before opening' and 'Opening week' stand out strongly on white."
+        "evidence": "Bold dark charcoal headings on white are far above 4.5:1."
       }
     },
     "consulting": {
       "checklist-mark-each": {
         "answer": "yes",
-        "evidence": "Each of the seven lines begins with a rounded square at the same left x, showing tick, blank or dash, with item text indented evenly after it."
+        "evidence": "Each of the 7 lines begins with a square at x about 132, all in one vertical column through both groups (ticked, empty, and one dash box)."
       },
       "checklist-groups": {
         "answer": "yes",
-        "evidence": "Heavy navy headings 'Before opening' and 'Opening week' split the list by stage, with a wide gap between the two blocks."
+        "evidence": "Navy bold headings 'Before opening' and 'During opening week' group the items by stage."
       },
       "checklist-group-size": {
         "answer": "yes",
-        "evidence": "I count four rows in the first block and three in the second, both under seven."
+        "evidence": "Groups hold 4 and 3 items."
       },
       "checklist-item-wording": {
         "answer": "yes",
-        "evidence": "Sign, Agree, Train, Fit out, Staff, Check and Book each start a short command in the same form."
+        "evidence": "All seven items start with a verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
       },
       "checklist-few-states": {
         "answer": "yes",
-        "evidence": "Only ticked, blank and a labelled 'Not applicable' dash appear, each told apart by the shape inside the box."
+        "evidence": "Tick, empty box and dash box are the only states, and the dash state is also spelled out as 'Not applicable', so no colour-only coding."
       },
       "checklist-remaining-stand-out": {
         "answer": "yes",
-        "evidence": "Open tasks are set in dark navy and pop against the mid-grey of 'Sign the two staffing agencies' and 'Agree the opening range'."
+        "evidence": "The two done items are mid-grey, while the four open items are dark navy-black and heavier in look, so open work stands out."
       },
       "checklist-not-applicable": {
         "answer": "yes",
-        "evidence": "The TV spots row is answered with a minus-in-box mark and the words 'Not applicable' beneath it."
+        "evidence": "'Book the regional TV spots' carries a dash mark and a bold 'Not applicable' line beneath it."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The grey 'Not applicable' tag hangs under 'Book the regional TV spots' at the same indent, with no other item below to confuse it."
+        "evidence": "'Not applicable' is placed right below and aligned with the text of 'Book the regional TV spots'; the group headings clearly sit over their items."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording such as 'store managers', 'first ten stores' and 'Opening week' is plain and consistent across the list."
+        "evidence": "There is no separate exhibit; the labels use plain words and match the item wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No text on this white slide is rotated or slanted."
+        "evidence": "Every piece of text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No chart categories exist, and 'Sign the two staffing agencies' fits on one unbroken line."
+        "evidence": "No chart categories; headings are short and nothing is truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bar marks appear anywhere on the slide, so there are no bar labels to right-align."
+        "evidence": "No bars appear on the slide, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The slide is not a UK government chart; its lettering is sans serif regardless."
+        "evidence": "Not a UK government chart; text is set in a sans serif regardless."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "All words are spelled out apart from the common 'TV' in the last item."
+        "evidence": "Not a technical figure; 'TV' is the only abbreviation and is commonplace."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The mid-grey done and not-applicable text, including the small 'Not applicable', is still clearly legible on pure white at roughly 5:1 or better."
+        "evidence": "Mid-grey finished items and the grey 'Not applicable' label on white look around 5:1 or better; the dark items are far higher."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical chart is on this slide, just a grouped task list, so no chart title is required."
+        "evidence": "No statistical chart is on this slide, so the rule does not apply; only the two group headings are shown."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The slide shows tasks rather than results, so there is no finding for a headline to state."
+        "evidence": "A checklist rather than a finding-led chart, so the rule does not apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not ONS style; the longest heading is 'Before opening', two words."
+        "evidence": "Headings are 2 and 3 words long."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "No ONS chart title is present; each navy heading starts directly with its timing."
+        "evidence": "'Before opening' and 'During opening week' put the stage word first."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no subtitle and no measured data anywhere in the list."
+        "evidence": "No subtitle and no statistical chart, so the rule does not apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Nothing here is a C4 diagram; it holds only two stacked blocks of check boxes and text."
+        "evidence": "No C4 diagram on the slide, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No financial exhibit or currency figure appears, so the IBCS title rule does not apply."
+        "evidence": "No IBCS exhibit on the slide, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Both headings are bold very dark navy on white, about as strong as contrast gets here."
+        "evidence": "Deep navy bold headings on white give very high contrast."
       }
     },
     "editorial": {
       "checklist-mark-each": {
         "answer": "yes",
-        "evidence": "On the cream slide a small box leads every item, from the first ticked one to the dashed last one, all in a straight vertical line."
+        "evidence": "Seven small boxes at x about 130 start every line, one per item, forming a clean column on the cream background."
       },
       "checklist-groups": {
         "answer": "yes",
-        "evidence": "Two bold charcoal subheads, 'Before opening' above and 'Opening week' below, group the tasks by phase."
+        "evidence": "'Before opening' and 'During opening week' are bold headings over their items."
       },
       "checklist-group-size": {
         "answer": "yes",
-        "evidence": "The upper group runs four tasks and the lower group three."
+        "evidence": "Four items under the first heading, three under the second."
       },
       "checklist-item-wording": {
         "answer": "yes",
-        "evidence": "The list reads as parallel actions (Sign, Agree, Train, Fit out, Staff, Check, Book) with no questions or noun phrases mixed in."
+        "evidence": "Each line starts with a verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
       },
       "checklist-few-states": {
         "answer": "yes",
-        "evidence": "Tick for done and empty box for pending, plus one dash state spelled out as 'Not applicable'; no further statuses."
+        "evidence": "Just ticked, empty and dash-marked boxes, with the dash item also named in words as 'Not applicable'; shapes differ, not only colour."
       },
       "checklist-remaining-stand-out": {
         "answer": "yes",
-        "evidence": "Pending lines like 'Train the store managers' are near-black, while finished lines fade to a warm taupe."
+        "evidence": "Finished items are in softer brown-grey, open items in near-black, so unfinished work is visually stronger."
       },
       "checklist-not-applicable": {
         "answer": "yes",
-        "evidence": "A spaced-out 'Not applicable' caption and minus box mark the TV booking as a separate answer."
+        "evidence": "'Book the regional TV spots' has a dash box with 'Not applicable' written below it."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The taupe caption is tucked tight under 'Book the regional TV spots', so it plainly belongs to that item."
+        "evidence": "The 'Not applicable' note sits immediately under 'Book the regional TV spots' and lines up with its text."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings and tasks use everyday retail words ('opening', 'stores', 'tills', 'stock') with no competing synonyms for one thing."
+        "evidence": "No accompanying exhibit text differs from the labels; all wording is plain."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every line, caption included, is set level on the cream background."
+        "evidence": "All text on the slide is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No chart category names are present; all tasks are complete and untruncated."
+        "evidence": "No chart categories; headings are short and not truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "This editorial slide has no bar chart, only a left-aligned checklist."
+        "evidence": "No horizontal bars are present, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "No UK government chart here, and the type shown is a clean sans serif."
+        "evidence": "Not a UK government chart, and the type here is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'TV' is the sole short form and is standard; nothing looks invented to save room."
+        "evidence": "Not a technical figure; 'TV' is a standard abbreviation, none invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Taupe text on cream, including the small bold 'Not applicable', remains readily readable and looks above 4.5:1."
+        "evidence": "Brown-grey dimmed text on cream looks about 5.5:1 and 'Not applicable' is similar or darker; the dark items are much higher."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The exhibit is a checklist rather than a statistical chart, so the chart-title test does not bite."
+        "evidence": "No statistical chart appears, so the rule does not apply; only the two group headings are on the slide."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart is shown; the cream slide carries only to-do items."
+        "evidence": "This is a checklist, not a finding-led chart, so the rule does not apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "No ONS headline is present, and neither charcoal subhead exceeds two words."
+        "evidence": "The longest heading is 3 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Not an ONS chart; the subheads are too short to bury anything."
+        "evidence": "Headings lead with the stage: 'Before opening', 'During opening week'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No statistical subtitle appears between the headings and the tasks."
+        "evidence": "No subtitle or statistical chart, so the rule does not apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "There is no architecture diagram on the slide, so no C4 type or scope is needed."
+        "evidence": "No C4 diagram on the slide, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The slide reports no measure or reporting unit; it is a list of opening tasks."
+        "evidence": "No IBCS exhibit on the slide, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The charcoal bold headings contrast sharply with the off-white cream ground."
+        "evidence": "Near-black bold headings on cream are far above 4.5:1."
       }
     },
     "midnight": {
       "checklist-mark-each": {
         "answer": "yes",
-        "evidence": "Outlined boxes on the dark navy slide head all seven items in one column, with ticks on two and a dash on the last."
+        "evidence": "Every item line starts with its own small box at x about 130, all in one column down both groups on the navy slide."
       },
       "checklist-groups": {
         "answer": "yes",
-        "evidence": "White bold 'Before opening' and 'Opening week' headings divide the tasks into two named stages."
+        "evidence": "White bold headings 'Before opening' and 'During opening week' name the two stages."
       },
       "checklist-group-size": {
         "answer": "yes",
-        "evidence": "Four items follow the first white heading and three follow the second."
+        "evidence": "Groups contain 4 and 3 items."
       },
       "checklist-item-wording": {
         "answer": "yes",
-        "evidence": "All tasks are verb-led instructions, for example 'Staff every till at peak hours' and 'Book the regional TV spots'."
+        "evidence": "All items begin with a verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
       },
       "checklist-few-states": {
         "answer": "yes",
-        "evidence": "The tick, blank outline and worded dash state are distinguishable by form even without the grey versus white difference."
+        "evidence": "Three states only: tick, empty box, dash box with the words 'Not applicable'; shape and words carry meaning, not colour alone."
       },
       "checklist-remaining-stand-out": {
         "answer": "yes",
-        "evidence": "The four unfinished tasks glow white on navy, while the two ticked tasks recede into grey-blue."
+        "evidence": "Done items are dim blue-grey while open items are bright white on the dark background, so remaining work pops."
       },
       "checklist-not-applicable": {
         "answer": "yes",
-        "evidence": "The last item shows a dashed box and the written answer 'Not applicable' under it."
+        "evidence": "'Book the regional TV spots' shows a dash box and a bold 'Not applicable' line under it."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Not applicable' lines up under the grey TV spots text and is clearly its status."
+        "evidence": "'Not applicable' sits right beneath 'Book the regional TV spots' at the same indent, so its target is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The list sticks to plain words, and 'opening' in the headings matches 'opening range' in the second item."
+        "evidence": "No separate exhibit text; the labels use plain words that match the items."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All white and grey-blue text runs horizontally."
+        "evidence": "All text on the slide is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "There are no category names to shorten; the widest task still ends well before mid-slide, in full."
+        "evidence": "No chart categories; headings are short and fully visible."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars are drawn on the navy slide, so bar label alignment is moot."
+        "evidence": "No horizontal bars on the slide, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a government chart; the dark slide's text is sans serif in any case."
+        "evidence": "Not a UK government chart; the text is sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No new abbreviation appears; 'TV' is universally understood."
+        "evidence": "Not a technical figure; 'TV' is the only abbreviation and is everyday usage."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The muted grey-blue done items and the small 'Not applicable' are light enough on deep navy to read easily, well past 4.5:1 by eye."
+        "evidence": "Dim blue-grey text on very dark navy looks about 6:1 and the white items and headings are far higher; 'Not applicable' is the same dim tone."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "No statistical graphic appears on the dark slide, only grouped tasks, so the title rule is not triggered."
+        "evidence": "No statistical chart is shown, so the rule does not apply; only two group headings are present."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "There is no data to summarise in a headline, just check boxes and actions."
+        "evidence": "It is a checklist rather than a finding-led chart, so the rule does not apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "No ONS-style headline; the two white headings are very short."
+        "evidence": "Headings are 2 and 3 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "No ONS title to order; each white heading names its phase at once."
+        "evidence": "Both headings start with the stage word: 'Before', 'During'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No chart subtitle or time series is shown, so measure and coverage cannot be required."
+        "evidence": "No subtitle or statistical chart, so the rule does not apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The navy slide contains no C4 diagram, only text rows."
+        "evidence": "No C4 diagram appears, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No financial table or chart is visible for an IBCS title to describe."
+        "evidence": "No IBCS exhibit appears, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bright white bold headings on near-black navy are extremely legible."
+        "evidence": "Bold white headings on near-black navy give very high contrast."
       }
     },
     "neutral": {
       "checklist-mark-each": {
         "answer": "yes",
-        "evidence": "A column of seven small boxes runs down the left, one per item: ticks on the first two, a minus on the TV line, blanks elsewhere."
+        "evidence": "Seven checkbox glyphs at x about 130, one at the start of each item, vertically aligned across both groups."
       },
       "checklist-groups": {
         "answer": "yes",
-        "evidence": "The black headings 'Before opening' and 'Opening week' cluster the items by when they happen."
+        "evidence": "Black bold headings 'Before opening' and 'During opening week' group the items."
       },
       "checklist-group-size": {
         "answer": "yes",
-        "evidence": "Neither group is large: four items, then three."
+        "evidence": "4 items in the first group, 3 in the second."
       },
       "checklist-item-wording": {
         "answer": "yes",
-        "evidence": "Each item is a short action beginning with a verb, from 'Sign' through 'Check' to 'Book'."
+        "evidence": "Sign, Agree, Train, Fit out, Staff, Check, Book: every item starts with a verb."
       },
       "checklist-few-states": {
         "answer": "yes",
-        "evidence": "Done and not done are shown by tick versus blank, with only the extra 'Not applicable' state, written in words."
+        "evidence": "Ticked box, empty box and dash box with the label 'Not applicable'; states differ by symbol and words, not by colour only."
       },
       "checklist-remaining-stand-out": {
         "answer": "yes",
-        "evidence": "Black text on the open tasks draws the eye ahead of the grey text on the completed first two."
+        "evidence": "The ticked items are grey and the unticked ones are near-black, so the remaining items read stronger."
       },
       "checklist-not-applicable": {
         "answer": "yes",
-        "evidence": "'Not applicable' is printed in bold grey under the TV spots task beside its minus mark."
+        "evidence": "'Book the regional TV spots' has a dash box plus 'Not applicable' text beneath, not just a blank box."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold grey caption is attached just below the TV line, at the end of the list, so its target is unambiguous."
+        "evidence": "'Not applicable' is directly below 'Book the regional TV spots', aligned with that item's text."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Simple terms like 'staffing agencies' and 'stock cover' are used once each with no conflicting names."
+        "evidence": "No separate exhibit text; label wording is plain and consistent with the items."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text is all upright, left-aligned horizontal lines."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No long chart category occurs; every task wraps nowhere and is cut nowhere."
+        "evidence": "No chart categories; headings are short and complete."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide shows no bars, only check marks and text, so this cannot apply."
+        "evidence": "No horizontal bars on this slide, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "It is not a UK government chart, and its grotesque-style type has no serifs."
+        "evidence": "Not a UK government chart; the type is a clean grotesque sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Nothing has been abbreviated for space; only the familiar 'TV' appears."
+        "evidence": "Not a technical figure; 'TV' is a common abbreviation and nothing is invented."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The medium grey on white used for done items and 'Not applicable' is dark enough to read cleanly, about 5:1 or more by eye."
+        "evidence": "Mid-grey finished text and the grey 'Not applicable' label on white look about 5:1 or better; dark items are higher."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The white slide has a task list and no statistical chart needing a title."
+        "evidence": "No statistical chart appears, so the rule does not apply; only two group headings are shown."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No chart result is displayed, so no finding-led headline applies."
+        "evidence": "A checklist, not a finding-led chart, so the rule does not apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS chart; 'Opening week' and 'Before opening' are tiny headings."
+        "evidence": "Headings are only 2 or 3 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "No ONS-style title appears, and the black headings start with their key timing words."
+        "evidence": "'Before opening' and 'During opening week' lead with the stage."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "There is no data subtitle on this slide to carry measure, place or period."
+        "evidence": "No subtitle or statistical chart, so the rule does not apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "No C4 elements are present, just two stacked lists."
+        "evidence": "No C4 diagram present, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Nothing financial is charted, so unit, measure and scenario do not apply."
+        "evidence": "No IBCS exhibit present, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black bold headings on plain white are fully legible."
+        "evidence": "Black bold headings on white give maximum contrast."
       }
     },
     "technical": {
       "checklist-mark-each": {
         "answer": "yes",
-        "evidence": "Every item on the pale blue-white slide has a leading box at the same x position, with item text starting on a common indent."
+        "evidence": "All 7 items start with a square box at x about 130, one per line, forming a single column across the two groups on the pale blue-white slide."
       },
       "checklist-groups": {
         "answer": "yes",
-        "evidence": "Dark navy subheads 'Before opening' and 'Opening week' sort the seven tasks into two phases."
+        "evidence": "Bold headings 'Before opening' and 'During opening week' name the stage for each set."
       },
       "checklist-group-size": {
         "answer": "yes",
-        "evidence": "The first phase lists four tasks, the second three, within the limit of seven."
+        "evidence": "Four items then three items, none over seven."
       },
       "checklist-item-wording": {
         "answer": "yes",
-        "evidence": "'Train', 'Fit out', 'Staff' and the other openers are all imperatives, phrased alike."
+        "evidence": "Each item is a verb-led action: Sign, Agree, Train, Fit out, Staff, Check, Book."
       },
       "checklist-few-states": {
         "answer": "yes",
-        "evidence": "Three box shapes only (tick, empty, minus), the minus one also captioned 'Not applicable', so colour is not the sole cue."
+        "evidence": "Only tick, empty and dash boxes are used, and the dash is also written out as 'Not applicable'; not colour-only."
       },
       "checklist-remaining-stand-out": {
         "answer": "yes",
-        "evidence": "Remaining tasks are dark navy and heavier to the eye than the slate-coloured ticked tasks above them."
+        "evidence": "Done items are in muted slate; open items are near-black, so to-do items are the most prominent."
       },
       "checklist-not-applicable": {
         "answer": "yes",
-        "evidence": "The TV spots task is explicitly answered 'Not applicable' with a minus box, not left as an empty box."
+        "evidence": "'Book the regional TV spots' shows a dash box and a bold 'Not applicable' line below it."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The slate caption under 'Book the regional TV spots' shares its indent and obviously labels that row."
+        "evidence": "'Not applicable' is placed immediately beneath 'Book the regional TV spots' at the same indent, so the target is obvious."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "No jargon or term switching: headings and tasks speak plainly of opening, stores and stock."
+        "evidence": "No exhibit text conflicts; words used are plain and consistent."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Nothing is tilted; headings, tasks and caption are all horizontal."
+        "evidence": "Every heading, item and label is set horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No chart axis categories exist, and the longest task is written out whole on one line."
+        "evidence": "No chart categories; headings are short and not clipped."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no bars beside any label on this slide."
+        "evidence": "There are no horizontal bars here, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart; the technical-looking face used is sans serif."
+        "evidence": "Not a UK government chart; text is in a sans serif face anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only 'TV' is shortened, an established term, so no abbreviation was coined."
+        "evidence": "No invented abbreviations; 'TV' is the only one and is everyday."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate text on the near-white blue ground, including the small 'Not applicable', is clearly above the 4.5:1 level by eye."
+        "evidence": "Slate text for done items and the 'Not applicable' label on near-white looks about 7:1; the near-black items are higher."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "This is a phased task checklist, not a statistical chart, so a chart title is not demanded."
+        "evidence": "No statistical chart on the slide, so the rule does not apply; only the two group headings are visible."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No exhibit finding exists on the slide; it only tracks tasks."
+        "evidence": "Checklist, not a finding-led chart, so the rule does not apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "No ONS headline is shown, only two two-word navy subheads."
+        "evidence": "Headings are 2 and 3 words long."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "No ONS-style title here, so front-loading cannot be breached."
+        "evidence": "Headings open with the stage: 'Before opening', 'During opening week'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The slide has no statistics or subtitle describing them."
+        "evidence": "No subtitle and no statistical chart, so the rule does not apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Despite the technical style, no C4 diagram is drawn, only checklist rows."
+        "evidence": "No C4 diagram on the slide, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "No monetary values or reporting periods are shown, so the IBCS title rule is inapplicable."
+        "evidence": "No IBCS exhibit on the slide, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The deep navy bold headings read strongly against the very pale blue background."
+        "evidence": "Dark navy-black bold headings on near-white give very high contrast."
       }
     }
   }
