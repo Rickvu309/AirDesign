@@ -14,7 +14,9 @@ function found(children: readonly TreeNode[]) {
 
 describe("layout problems: what a slide paints wrong, measured with the deck's fonts", () => {
   it("names a fixed box too short for its words, with the height the words need", () => {
-    const { ids, problems } = found([label("title", "aaaa bbbb cccc dddd", { box: spot(100, 100, 200, 30) }, fixed)])
+    const { ids, problems } = found([
+      label("title", "aaaa bbbb cccc dddd eeee", { box: spot(100, 100, 200, 30) }, fixed),
+    ])
     expect(problems).toEqual([
       {
         code: "overflow",
@@ -27,7 +29,7 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
 
   it.each([
     ["wide", "WWWWWWWWWWWWWWWWWWWW", 200, 60, { wrap: "none" }, "w"],
-    ["tall", "aaaa bbbb cccc dddd", 200, 30, {}, "h"],
+    ["tall", "aaaa bbbb cccc dddd eeee", 200, 30, {}, "h"],
   ] as const)("names the side a %s shortened label was cut on", (_, chars, w, h, text, side) => {
     const { problems } = found([
       label("title", chars, { box: spot(100, 100, w, h) }, { ...fixed, ...text, overflow: "ellipsis" }),
@@ -46,7 +48,7 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
             type: "frame",
             name: "figures",
             props: { box: spot(0, 0, 200, 30), sizing: { w: "fill", h: "fill" }, layout: column() },
-            children: [label("figure", "aaaa bbbb cccc dddd", { sizing: { w: "fill", h: "hug" } })],
+            children: [label("figure", "aaaa bbbb cccc dddd eeee", { sizing: { w: "fill", h: "hug" } })],
           },
           label("credit", "eeee ffff", { sizing: { w: "fill", h: "hug" } }),
         ],
@@ -61,7 +63,7 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
         type: "frame",
         name: "card",
         props: { box: spot(100, 100, 200, 80), layout: column({}, 0, { t: 16, r: 0, b: 16, l: 0 }) },
-        children: [label("words", "aaaa bbbb cccc dddd", { sizing: { w: "fill", h: "hug" } })],
+        children: [label("words", "aaaa bbbb cccc dddd eeee", { sizing: { w: "fill", h: "hug" } })],
       },
     ])
     expect(problems).toEqual([{ code: "overflow", node: ids.card, need: 92, room: 80 }])
@@ -82,12 +84,12 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
   })
 
   it("finds no overflow in a box that grows with its words", () => {
-    expect(found([label("title", "aaaa bbbb cccc dddd", { box: spot(100, 100, 200, 30) })]).problems).toEqual([])
+    expect(found([label("title", "aaaa bbbb cccc dddd eeee", { box: spot(100, 100, 200, 30) })]).problems).toEqual([])
   })
 
   it("names words drawn in full past their paragraph's most lines, by the height of the lines it may take", () => {
     const { ids, problems } = found([
-      label("title", "aaaa bbbb cccc dddd", { box: spot(100, 100, 200, 30) }, { paras: [{ maxLines: 1 }] }),
+      label("title", "aaaa bbbb cccc dddd eeee", { box: spot(100, 100, 200, 30) }, { paras: [{ maxLines: 1 }] }),
       label("note", "aaaa", { box: spot(100, 300, 200, 30) }, { paras: [{ minLines: 2, maxLines: 2 }] }),
     ])
     expect(problems).toEqual([{ code: "overflow", node: ids.title, need: 60, room: 30, lines: 1 }])
@@ -95,7 +97,7 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
 
   it("names words that run into a layer painted over them, where they meet", () => {
     const { ids, problems } = found([
-      label("title", "aaaa bbbb cccc dddd", { box: spot(100, 100, 200, 60) }),
+      label("title", "aaaa bbbb cccc dddd eeee", { box: spot(100, 100, 200, 60) }),
       block("chart", 300, 200, { box: spot(100, 140, 300, 200), ...filled }),
     ])
     expect(problems).toEqual([
@@ -103,7 +105,7 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
         code: "overlap",
         node: ids.title,
         with: ids.chart,
-        area: { x: 100, y: 140, w: 44, h: 15 },
+        area: { x: 100, y: 140, w: 99, h: 15 },
       },
     ])
   })
@@ -111,7 +113,7 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
   it("names words laid over part of a layer below them, but not words that sit inside a card", () => {
     const over = found([
       block("chart", 300, 200, { box: spot(100, 140, 300, 200), ...filled }),
-      label("title", "aaaa bbbb cccc dddd", { box: spot(100, 100, 200, 60) }),
+      label("title", "aaaa bbbb cccc dddd eeee", { box: spot(100, 100, 200, 60) }),
     ])
     expect(over.problems).toMatchObject([{ code: "overlap", node: over.ids.title, with: over.ids.chart }])
     const inside = found([
@@ -526,7 +528,7 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
             label("emoji", "aaaa bbbb cccc dddd 🚀", { box: spot(100, 100, 200, 30) }, { resize: "fixed" }),
             block("chart", 300, 200, { box: spot(100, 110, 300, 200), ...filled }),
             label("edge", "x 🚀", { box: spot(1850, 900, 200, 30) }, { spans: [{ end: 4, size: 14 }] }),
-            label("plain", "aaaa bbbb cccc dddd", { box: spot(600, 100, 200, 30) }, { resize: "fixed" }),
+            label("plain", "aaaa bbbb cccc dddd eeee", { box: spot(600, 100, 200, 30) }, { resize: "fixed" }),
           ],
         },
       ],

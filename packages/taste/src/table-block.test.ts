@@ -58,7 +58,7 @@ describe("the table blocks", () => {
     ])
     expect(header!.map((cell) => text(cell).style)).toEqual(["label", "label", "label", "label"])
     expect(text(header![0]!)).toMatchObject({ alignV: "bottom", spans: [{ color: { var: "text2" } }] })
-    expect(text(header![1]!).paras).toEqual([{ align: "right" }])
+    expect(text(header![1]!).paras).toEqual([{ align: "right", wrap: "pretty" }])
     expect(text(body[0]![0]!)).toMatchObject({ style: "body2", spans: [{ bold: true }], paras: [{}] })
     expect(text(body[0]![1]!)).toMatchObject({ spans: [{ figures: "tabular" }], paras: [{ align: "right" }] })
     expect(text(body.at(-1)![2]!).spans).toMatchObject([{ bold: true, figures: "tabular" }])

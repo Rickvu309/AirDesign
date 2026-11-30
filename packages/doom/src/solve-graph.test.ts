@@ -38,7 +38,12 @@ const frame = (layout: Graph, children: readonly TreeNode[], box = spot(0, 0, 16
   children,
 })
 const words = (name: string, chars: string, props: object = {}) =>
-  label(name, chars, { sizing: { w: "fill", h: "fixed" }, ...props }, { padding: padding(16) })
+  label(
+    name,
+    chars,
+    { sizing: { w: "fill", h: "fixed" }, ...props },
+    { padding: padding(16), paras: [{ wrap: "pretty" }] },
+  )
 const edge = (
   from: string,
   to: string,

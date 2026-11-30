@@ -3,7 +3,7 @@ import { label, measure, plainTheme, spot, words } from "./testing/doom-fixtures
 import { doomFromTree, type TreeNode } from "./doom-tree.js"
 import { layoutProblems, type ProblemRules } from "./layout-problems.js"
 
-const rules: ProblemRules = { onHeight: 1080, loneWord: [], readable: 1 }
+const rules: ProblemRules = { onHeight: 1080, readable: 1 }
 
 function found(text: TreeNode) {
   const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [text] }] })
