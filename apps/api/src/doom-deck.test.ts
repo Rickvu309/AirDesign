@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto"
 import { doomRoutes } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { foldToJson } from "@airdesign/doom/testing"
+import { elementsOnDeck, foldToJson } from "@airdesign/doom/testing"
 import { Client } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -87,6 +87,8 @@ async function foldOf(deck: string): Promise<doom.Doom> {
   if (!folded.ok) throw new Error(JSON.stringify(folded))
   return folded.fold
 }
+
+const recounted = (fold: doom.Doom) => ({ elements: elementsOnDeck(fold), slides: doom.countsOf(fold).slides })
 
 let counter = 0
 const edit = (writes: readonly unknown[], once = `o-${randomBytes(4).toString("hex")}-${(counter += 1)}`) => ({
@@ -313,7 +315,7 @@ describe("an edit", () => {
         elements: number
         slides: number
       }
-    const recount = async () => doom.countsOf(await foldOf(deck))
+    const recount = async () => recounted(await foldOf(deck))
     const lands = async (writes: readonly unknown[]) => expect((await send(deck, writes)).json.ok).toBe(true)
     await lands([
       { node: row, prop: "type", value: "slideRow" },
@@ -338,7 +340,7 @@ describe("an edit", () => {
     expect(await stored()).toEqual(await recount())
     await lands([{ node: row, prop: "parent", value: null }])
     expect(await stored()).toEqual(await recount())
-    expect(await stored()).toEqual({ elements: 7, slides: 2 })
+    expect(await stored()).toEqual({ elements: 5, slides: 2 })
   })
 
   it("refuses a write the reader cannot read with shape, a node it does not know with missing", async () => {

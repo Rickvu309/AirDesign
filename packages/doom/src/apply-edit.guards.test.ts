@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { limits } from "./limits.js"
 import { orderKeyBetween } from "./order-key.js"
-import { applyEdit, emptyDoom, isRefusal, nodeId, rev, type Doom, type Write } from "./index.js"
+import { applyEdit, countsOf, emptyDoom, isRefusal, nodeId, rev, type Doom, type Write } from "./index.js"
+import { elementsOnDeck } from "./testing/elements-on-deck.js"
 import {
   agent,
   create,
@@ -257,6 +258,22 @@ describe("deck limits", () => {
       limits.elements - [...doom.nodes.values()].filter((node) => (node as { parent?: unknown }).parent != null).length
     expect(isRefusal(tryLand(doom, shapes(room)))).toBe(false)
     refusedWith(tryLand(doom, shapes(room + 1)), "limit")
+  })
+
+  it("gives back the room of every layer in a removed frame, so a large frame inserted and removed again and again always lands", () => {
+    const frame = (round: number): Write[] => {
+      const holder = nodeId(`f${round}:0`)
+      const layers = Array.from({ length: 300 }, (_, at) => create(nodeId(`f${round}:${at + 1}`), "shape", holder))
+      return [...create(holder, "frame", ids.slide), ...layers.flat()]
+    }
+    let doom = sampleDeck()
+    for (let round = 0; round < 20; round += 1) {
+      doom = land(doom, frame(round))
+      doom = land(doom, [{ node: nodeId(`f${round}:0`), prop: "parent", value: null }])
+    }
+    expect(countsOf(doom).elements).toBe(elementsOnDeck(doom))
+    expect(countsOf(doom)).toEqual(countsOf(sampleDeck()))
+    expect(isRefusal(tryLand(doom, frame(20)))).toBe(false)
   })
 
   it("refuses one slide more than the limit and lands an edit at the limit", () => {
