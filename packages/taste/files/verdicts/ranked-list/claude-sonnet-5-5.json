@@ -1,6 +1,6 @@
 {
   "block": "ranked-list",
-  "definition": "sha256:5fc57884daa80097540b954e221b5e8ef692cbf59fa68210995e12c199ef3d73",
+  "definition": "sha256:9cad47e87b6c79028d6663d014d3fcc8b86ca39cf25568234a079e94987f2930",
   "checklist": "sha256:51ff8bb3250d0be8d512474a41f610aa6bff1f76b9c7943c7c36c4725157f5fa",
   "judge": {
     "vendor": "anthropic",

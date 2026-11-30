@@ -1,6 +1,6 @@
 {
   "block": "funnel",
-  "definition": "sha256:30a0f1fc69ff3dd9eb75c66da237b7794a47227c077b61f727da09547df0e329",
+  "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
   "checklist": "sha256:e8c1522a28e9f7adf4dc513b340c3968e40c558237866288aeeeff50b9dfbd09",
   "judge": {
     "vendor": "openai",

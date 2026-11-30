@@ -1,6 +1,6 @@
 {
   "block": "do-and-dont",
-  "definition": "sha256:bd75c90e534a183ef01b15b5657f14b041751aded8ce42e3490fc568e962fbf7",
+  "definition": "sha256:1ac7b098b29d5fa6593368f792adf300228b10708bc724b10a78e7f72ca9730e",
   "checklist": "sha256:634b098c90e250c64158e4e5919e589c7b36748a38787f971fc2d8313b6abac9",
   "judge": {
     "vendor": "openai",

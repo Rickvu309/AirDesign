@@ -1,6 +1,6 @@
 {
   "block": "how-it-works",
-  "definition": "sha256:fcd3c74d54fed235e7c3b3a165058d39a227ee8647ce14bb5ae0d8d23b8ff5c7",
+  "definition": "sha256:50d586fe1f7c5aef49ec22d3c8473d8f185a91f16a83b9042fca02a2cd01c0e9",
   "checklist": "sha256:bead2aac5057a8636c7de9a282492e66bea51a411e6ccd9a69bf82e997261e2d",
   "judge": {
     "vendor": "anthropic",

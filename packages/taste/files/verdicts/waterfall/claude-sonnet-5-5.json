@@ -1,6 +1,6 @@
 {
   "block": "waterfall",
-  "definition": "sha256:fe6062379d9ac905c0320f7f0a0f0e345611aa6abe7ef1f06077370ae38f604e",
+  "definition": "sha256:334f9e5fb418a0725401b092a0172dac5b0de406bc37c2a8dc05e3bca481c728",
   "checklist": "sha256:4fe7665a711c80f70c60854a74e98b5c6ce29120f37d803a4e1f0209518f5a06",
   "judge": {
     "vendor": "anthropic",

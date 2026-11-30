@@ -1,6 +1,6 @@
 {
   "block": "message-with-support",
-  "definition": "sha256:7b06c66efc436dfb263d81c5e62ee3b4d738fb166faddf28e1decfaab48ef3c3",
+  "definition": "sha256:1ecaba1c91c2621b4a3c81b6446faf9aed79cdd4c2e335b7fa66322997fa63f5",
   "checklist": "sha256:af7262c6c5c0071b833b0b03f587eb9a728201e385d77e5a861405d7889bb35a",
   "judge": {
     "vendor": "anthropic",

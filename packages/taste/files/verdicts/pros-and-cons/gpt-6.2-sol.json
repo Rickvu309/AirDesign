@@ -1,6 +1,6 @@
 {
   "block": "pros-and-cons",
-  "definition": "sha256:a07147a720a0c0076ba0bf26993459514687a8bbcbabcad2c798fc6b6c9fea16",
+  "definition": "sha256:8f8999ddabb7a50a0811f1bbd3071b8e62d91131ac365ba35fe033a6a997a7b3",
   "checklist": "sha256:9e36f7f5c9fd9773729e45aab3d56c70bf9d8068643dbf0e352644c2a9696b4d",
   "judge": {
     "vendor": "openai",

@@ -1,6 +1,6 @@
 {
   "block": "stacked-column",
-  "definition": "sha256:7da983eebf6a9116ad59a582bde6c848f76592d57deb99372541a1a3ed867f93",
+  "definition": "sha256:3947ca8c51f60353ddf6cf8150bf17fad5a49dbb5b8959f74a18891ffda8cc7b",
   "checklist": "sha256:dedc1c93f6bc068e0aac8a881988497f5f29b418840686366658f2129e91d109",
   "judge": {
     "vendor": "anthropic",

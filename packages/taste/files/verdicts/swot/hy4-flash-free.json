@@ -1,6 +1,6 @@
 {
   "block": "swot",
-  "definition": "sha256:32cc667dc5127343de618402059f43ca47b257f779bc2a066156b4109af549ac",
+  "definition": "sha256:ab65718bab379b2b2299d1c976a297e8dc833778b87e711275f95dcf1eb06a02",
   "checklist": "sha256:3d58a5d3bb0c6ec2cf656338c70343c4b3aef87d407797de249cce179f0a3e19",
   "judge": {
     "vendor": "tencent",

@@ -1,6 +1,6 @@
 {
   "block": "checklist",
-  "definition": "sha256:fd2b6c2abed5ab8b127594d9a0cadc9cb3226a7d3b7f34048add1b6de23ac6b3",
+  "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
   "checklist": "sha256:82b395984718eaebb28cedc75071b3bb3d7ecbf1a59adbca0f64728fb32d26ca",
   "judge": {
     "vendor": "anthropic",

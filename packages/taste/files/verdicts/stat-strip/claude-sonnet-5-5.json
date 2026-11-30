@@ -1,6 +1,6 @@
 {
   "block": "stat-strip",
-  "definition": "sha256:9e26b56e246ae57b864d210e6c75d7d345f5d5de0314f1f1757c077a451ca2ba",
+  "definition": "sha256:8b67bd41000e11843418d116060fa4a73750caa69fed0231d9b43fb8634b698c",
   "checklist": "sha256:9c2dc41b9c1c6c4d5ca42ee84c89f1941c73cd0c24775650d1db8683c996675a",
   "judge": {
     "vendor": "anthropic",

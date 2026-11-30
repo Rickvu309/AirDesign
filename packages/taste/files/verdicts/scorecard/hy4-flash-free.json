@@ -1,6 +1,6 @@
 {
   "block": "scorecard",
-  "definition": "sha256:75c8adbe739f4bf94c723ecaa910e1dddeae7c7cc977d438a5fb9b833df294e0",
+  "definition": "sha256:0759cb2a6a00801ac02dac65fd3e80a549626e8d299a0572c968ee05bc54ecc9",
   "checklist": "sha256:e3cf789a909b7e690fca785dd0323b049e550b1a84aa4d3fc480595b6eedc7e3",
   "judge": {
     "vendor": "tencent",

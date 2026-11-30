@@ -1,6 +1,6 @@
 {
   "block": "progress-bars",
-  "definition": "sha256:618d8d14ef2d987a05cb1a16afa6196fbf41cf56c4931ffc6dce45e2d29c04ce",
+  "definition": "sha256:c4d5fa36a20fd8d44556963c8a8635f83d779c834bee0ada2f72770b9093299f",
   "checklist": "sha256:2efb179d5438e02a09d0b0c1dc48fe88560a1d92fbf18c443e868339e98dd652",
   "judge": {
     "vendor": "anthropic",

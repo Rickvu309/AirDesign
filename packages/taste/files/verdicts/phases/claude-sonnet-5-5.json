@@ -1,6 +1,6 @@
 {
   "block": "phases",
-  "definition": "sha256:cb9aabd608e2b855cba03f58a753378d362d1a5af5105534e827ed1c41b65185",
+  "definition": "sha256:736f141107c6879ecc9375e1dd27192cc53865c5ad61bc227a60755bcb4be65e",
   "checklist": "sha256:17195bc5e4af3a36042446c8a22d16e5f18712d6b0b3a92e6f3f064f137a1e6e",
   "judge": {
     "vendor": "anthropic",

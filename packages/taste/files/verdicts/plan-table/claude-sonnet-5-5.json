@@ -1,6 +1,6 @@
 {
   "block": "plan-table",
-  "definition": "sha256:e4be0e567531eb77d7260ddfe2799a80b0161b4bfeb5ac19dd55bb65d9f16c13",
+  "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
   "checklist": "sha256:0657e327a00e1891d20287108bf85664a8e6b392928b6b554efdfeb9e56860f7",
   "judge": {
     "vendor": "anthropic",

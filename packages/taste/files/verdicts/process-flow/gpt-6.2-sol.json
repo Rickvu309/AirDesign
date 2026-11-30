@@ -1,6 +1,6 @@
 {
   "block": "process-flow",
-  "definition": "sha256:503dbe86829cb98f417873eabdb9f1fe29fae4d639553fd92b6a51449cf6fc8f",
+  "definition": "sha256:4170575f90a6970db55f39d4678c2ff7cc6cfeb75a02711cfd757a07135ba837",
   "checklist": "sha256:1de30f62b356fa52bc1c4510ea7b0fc7ea01447aaf9a19a610c8c3810fd941a0",
   "judge": {
     "vendor": "openai",
