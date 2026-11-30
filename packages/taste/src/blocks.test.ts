@@ -1,7 +1,7 @@
 import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { checkLayout, type TemplateNode } from "./block-tree.js"
+import { checkLayout, isPart, type TemplateNode } from "./block-tree.js"
 import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
 import { kitFor, parts } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
@@ -200,7 +200,7 @@ describe("part settings", () => {
   }
   const namedBy = (node: TemplateNode): readonly string[] => [
     ...namedIn(node.props ?? {}, ""),
-    ...(node.children ?? []).flatMap(namedBy),
+    ...(node.children ?? []).filter((child) => !isPart(child)).flatMap(namedBy),
   ]
   const kit = kitFor({ name: "sample" })
   const choices = (props: (typeof parts)[number]["props"]) =>

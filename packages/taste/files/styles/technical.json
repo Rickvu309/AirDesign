@@ -1,6 +1,7 @@
 {
   "id": "technical",
   "name": "Technical",
+  "icons": "functional",
   "colors": {
     "text": "#151e32",
     "background": "#f8faff",
@@ -126,7 +127,8 @@
     "radius.card": "{radius.medium}",
     "font.mono": "Geist Mono",
     "color.rule": "text+80",
-    "color.series.muted": "text+70"
+    "color.series.muted": "text+70",
+    "stroke.icon": "{stroke.thin}"
   },
   "variants": {
     "dense": {

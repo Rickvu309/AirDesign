@@ -1,6 +1,7 @@
 {
   "id": "midnight",
   "name": "Midnight",
+  "icons": "functional",
   "colors": {
     "text": "#f4f6fa",
     "background": "#0e1626",

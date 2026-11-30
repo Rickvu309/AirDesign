@@ -40,8 +40,10 @@ export function markPart(node: TemplateNode): PartNode {
   return { ...node, [partNode]: true }
 }
 
+export const isPart = (node: TemplateNode): node is PartNode => partNode in node
+
 export function checkLayout(node: LayoutFrame | PartNode): void {
-  if (partNode in node) return
+  if (isPart(node)) return
   const type: string = node.type
   const drawn = type === "frame" ? Object.keys(node.props ?? {}).find((key) => !placing.has(key)) : type
   if (drawn !== undefined) throw new Error(`${node.name}: draw ${drawn} with a part`)

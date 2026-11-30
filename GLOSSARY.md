@@ -219,6 +219,10 @@ _Avoid_: skill, except in the MCP Skills extension and the `airdesign_read_skill
 A named design for a whole deck: a theme, and text that tells an agent how to design in it.
 _Avoid_: theme preset, preset
 
+**icon policy**:
+What a style lets icons do, the `icons` field of its file: `none` draws no icons, `functional` lets an icon name what a thing is beside its label, and `free` also allows decoration.
+_Avoid_: icon rule, icon mode
+
 **kit**:
 The set of pieces.
 
@@ -280,6 +284,10 @@ _Avoid_: tiny type, fine print
 **low contrast**:
 Text too close in color to what lies behind it, code `low-contrast`.
 _Avoid_: poor contrast, illegible
+
+**icon off style**:
+An icon in a style whose icon policy is `none`, code `icon-off-style`.
+_Avoid_: banned icon
 
 **rule through text**:
 A thin painted rectangle, such as a table's row rule, that runs through a line of words, code `rule-crosses-text`.

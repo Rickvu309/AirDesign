@@ -32,6 +32,56 @@ export function text(fallback: string, meaning = "text"): Property<string> {
   }
 }
 
+export function filled(fallback: string, meaning = "one line of text that is not empty"): Property<string> {
+  const words = text(fallback)
+  return {
+    type: meaning,
+    default: fallback,
+    accepts: (value): value is string => words.accepts(value) && value.trim() !== "" && !value.includes("\n"),
+  }
+}
+
+export function magnitude(fallback: string): Property<string> {
+  const line = filled(fallback)
+  return {
+    type: "the size of a change on one line with no sign or arrow, such as 12% or 3 pts",
+    default: fallback,
+    accepts: (value): value is string => line.accepts(value) && !/^[\s+\-\u2212\u00b1\u25b2\u25bc\u25b6]/u.test(value),
+  }
+}
+
+export function icon(fallback: string): Property<string> {
+  return {
+    type: "a Lucide icon name, such as users or trending-up",
+    default: fallback,
+    accepts: (value): value is string => typeof value === "string" && /^([a-z0-9-]+\/)?[a-z0-9-]{1,60}$/.test(value),
+  }
+}
+
+export function picture(): Property<string> {
+  return {
+    type: "a picture's asset hash from this deck, or empty for none",
+    default: "",
+    accepts: (value): value is string => typeof value === "string" && /^([0-9a-f]{64})?$/.test(value),
+  }
+}
+
+export function aspect(fallback: number): Property<number> {
+  return {
+    type: "a picture's width over its height, from 0.1 to 20",
+    default: fallback,
+    accepts: (value): value is number => typeof value === "number" && value >= 0.1 && value <= 20,
+  }
+}
+
+export function whole(fallback: number, most: number): Property<number> {
+  return {
+    type: `a whole number from 1 to ${String(most)}`,
+    default: fallback,
+    accepts: (value): value is number => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= most,
+  }
+}
+
 export const share: Property<number> = {
   type: "a number from 0.01 to 1000",
   default: 1,
@@ -89,7 +139,7 @@ export function rows(fallback: readonly Row[]): Property<readonly Row[]> {
   }
 }
 
-const filled = (value: unknown): value is string => text("").accepts(value) && value.trim() !== ""
+const isFilled = (value: unknown): value is string => text("").accepts(value) && value.trim() !== ""
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value)
 const between = (list: readonly unknown[], { min, max }: Count) => list.length >= min && list.length <= max
 const distinct = (list: readonly string[]) => new Set(list).size === list.length
@@ -102,7 +152,7 @@ export function row(fallback: readonly [name: string, value: number]): Property<
     type: "a [name, value] pair, value a number",
     default: fallback,
     accepts: (value): value is readonly [string, number] =>
-      Array.isArray(value) && value.length === 2 && filled(value[0]) && finite(value[1]),
+      Array.isArray(value) && value.length === 2 && isFilled(value[0]) && finite(value[1]),
   }
 }
 
@@ -111,7 +161,7 @@ export function names(fallback: readonly string[], count: Count): Property<reado
     type: `a list of ${counted(count)} different names`,
     default: fallback,
     accepts: (value): value is readonly string[] =>
-      Array.isArray(value) && between(value, count) && value.every(filled) && distinct(value),
+      Array.isArray(value) && between(value, count) && value.every(isFilled) && distinct(value),
   }
 }
 
@@ -121,7 +171,7 @@ export function series(fallback: readonly Series[], count: Count): Property<read
   const isSeries = (value: unknown): value is Series =>
     Array.isArray(value) &&
     value.length === 2 &&
-    filled(value[0]) &&
+    isFilled(value[0]) &&
     Array.isArray(value[1]) &&
     value[1].every((each) => each === null || finite(each))
   return {

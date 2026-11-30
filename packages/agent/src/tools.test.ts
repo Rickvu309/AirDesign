@@ -213,6 +213,23 @@ describe("changes in execute", () => {
     expect(plain.fields.problems).toEqual([])
   })
 
+  it("names an icon placed in a style that uses none, and finds nothing in a style that allows icons", async () => {
+    const by = agent()
+    const iconIn = async (style: string) => {
+      const made = await by.call("execute", { script: `createDeck({ style: ${JSON.stringify(style)} })` })
+      const { deck, slides } = made.fields as { deck: string; slides: string[] }
+      const landed = await by.call(
+        "execute",
+        edit(deck, [{ op: "insert", kind: "icon", parent: slides[0], icon: "star" }]),
+      )
+      return landed.fields as { problems: { code: string; note: string }[] }
+    }
+    const consulting = await iconIn("consulting")
+    expect(consulting.problems).toMatchObject([{ code: "icon-off-style", style: "Consulting" }])
+    expect(consulting.problems[0]!.note).toContain("the Consulting style uses no icons; remove this icon")
+    expect((await iconIn("technical")).problems).toEqual([])
+  })
+
   it("answers only the root of what a block insert created", async () => {
     const by = agent()
     const { deck, slides } = await created(by)

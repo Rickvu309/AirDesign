@@ -1,5 +1,6 @@
 import { type Child, checkLayout, markPart, type TemplateNode } from "../block-tree.js"
 import { arrow } from "./arrow.js"
+import { avatar } from "./avatar.js"
 import { axis } from "./axis.js"
 import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
@@ -9,21 +10,29 @@ import { caption } from "./caption.js"
 import { card } from "./card.js"
 import { cell } from "./cell.js"
 import type { Group, Kit } from "./definition.js"
+import { delta } from "./delta.js"
 import { gridline } from "./gridline.js"
 import { header } from "./header.js"
 import { headerRow } from "./header-row.js"
 import { highlight } from "./highlight.js"
+import { iconBadge } from "./icon-badge.js"
 import { keycap } from "./keycap.js"
+import { keyValue } from "./key-value.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
 import { legend } from "./legend.js"
 import { line } from "./line.js"
 import { listItem } from "./list-item.js"
+import { logo } from "./logo.js"
+import { markerNumber } from "./marker-number.js"
 import { milestone } from "./milestone.js"
 import { node } from "./node.js"
 import { note } from "./note.js"
 import { operator } from "./operator.js"
+import { pictureMask } from "./picture-mask.js"
+import { pictureWithCaption } from "./picture-with-caption.js"
 import { progressBar } from "./progress-bar.js"
+import { quote } from "./quote.js"
 import { rangeBar } from "./range-bar.js"
 import { referenceLine } from "./reference-line.js"
 import { row } from "./row.js"
@@ -34,6 +43,7 @@ import { stepLine } from "./step-line.js"
 import { tag } from "./tag.js"
 import { thresholdLabel } from "./threshold-label.js"
 import { timeAxis } from "./time-axis.js"
+import { titledBox } from "./titled-box.js"
 import { valueLabel } from "./value-label.js"
 
 type Part = {
@@ -46,6 +56,7 @@ type Part = {
 
 export const parts: readonly Part[] = [
   arrow,
+  avatar,
   axis,
   bar,
   bigNumber,
@@ -54,21 +65,29 @@ export const parts: readonly Part[] = [
   caption,
   card,
   cell,
+  delta,
   gridline,
   header,
   headerRow,
   highlight,
+  iconBadge,
   keycap,
+  keyValue,
   kicker,
   label,
   legend,
   line,
   listItem,
+  logo,
+  markerNumber,
   milestone,
   node,
   note,
   operator,
+  pictureMask,
+  pictureWithCaption,
   progressBar,
+  quote,
   rangeBar,
   referenceLine,
   row,
@@ -79,6 +98,7 @@ export const parts: readonly Part[] = [
   tag,
   thresholdLabel,
   timeAxis,
+  titledBox,
   valueLabel,
 ]
 

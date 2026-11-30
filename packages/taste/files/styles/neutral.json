@@ -1,6 +1,7 @@
 {
   "id": "neutral",
   "name": "Neutral",
+  "icons": "functional",
   "colors": {
     "text": "#16191d",
     "background": "#ffffff",

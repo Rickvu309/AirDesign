@@ -1,0 +1,56 @@
+import { choice, emphasis, emphases, magnitude, text } from "../block-props.js"
+import { definePart } from "./definition.js"
+
+export const directions = ["up", "down", "flat"] as const
+
+const marks = {
+  arrow: { up: "▲ ", down: "▼ ", flat: "▶ " },
+  sign: { up: "+", down: "−", flat: "±" },
+} as const
+
+export const delta = definePart({
+  name: "delta",
+  group: "text",
+  tier: "simple",
+  props: {
+    name: text("Delta"),
+    value: magnitude("12%"),
+    direction: choice(directions, "up"),
+    better: choice(["up", "down"], "up"),
+    mark: choice(["arrow", "sign"], "arrow"),
+    size: choice(["regular", "small"], "regular"),
+    emphasis,
+  },
+  variants: emphases,
+  settings: {
+    styles: { regular: "body", small: "label" },
+    inks: { good: "{part.delta.good}", bad: "{part.delta.bad}", neutral: "{part.delta.neutral}" },
+  },
+  build: ({ name, value, direction, better, mark, size, emphasis }, { styles, inks }) => {
+    const chars = `${marks[mark][direction]}${value}`
+    const meaning = direction === "flat" || emphasis === "muted" ? "neutral" : direction === better ? "good" : "bad"
+    return {
+      type: "shape",
+      name,
+      props: {
+        geometry: { kind: "rect" },
+        sizing: { w: "hug", h: "hug" },
+        text: {
+          chars,
+          spans: [
+            {
+              end: chars.length,
+              color: inks[meaning],
+              figures: "tabular",
+              ...(emphasis === "emphasised" ? { bold: true } : {}),
+            },
+          ],
+          paras: [{}],
+          style: styles[size],
+          resize: "widthAndHeight",
+          alignV: "top",
+        },
+      },
+    }
+  },
+})

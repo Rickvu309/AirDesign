@@ -249,20 +249,24 @@ function definitionOf(name: unknown): Definition {
   )
 }
 
-function drawing(definition: Definition, raw: unknown, { theme, size }: Deck) {
-  const kit = kitFor(definition)
+export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }: Deck): TreeNode {
   const variables = variablesOf(theme, size)
+  checkJoins(frame)
+  return resolved(frame, (key, field) => {
+    if (field.join(".") === "text.chars") return `{${key}}`
+    const problem = bindingProblem(key, field)
+    if (problem !== undefined) throw new Error(`${owner} ${field.join(".")}: ${problem}`)
+    const value = boundValue(variables, key, field.join("."))
+    if (value === undefined) throw new Error(`${owner} names ${key}, which is not defined`)
+    return value
+  })
+}
+
+function drawing(definition: Definition, raw: unknown, deck: Deck) {
+  const kit = kitFor(definition)
   return (form: string): TreeNode => {
     const { frame, props } = definition.build(raw, kit, form)
-    checkJoins(frame)
-    const tree = resolved(frame, (key, field) => {
-      if (field.join(".") === "text.chars") return `{${key}}`
-      const problem = bindingProblem(key, field)
-      if (problem !== undefined) throw new Error(`${definition.name} ${field.join(".")}: ${problem}`)
-      const value = boundValue(variables, key, field.join("."))
-      if (value === undefined) throw new Error(`${definition.name} names ${key}, which is not defined`)
-      return value
-    })
+    const tree = resolvedTree(definition.name, frame, deck)
     const origin = { block: definition.name, props, ...(form === definition.forms[0] ? {} : { form }) }
     return { ...tree, props: { ...(tree.props as Settable), origin } }
   }

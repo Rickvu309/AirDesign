@@ -1,6 +1,7 @@
 {
   "id": "consulting",
   "name": "Consulting",
+  "icons": "none",
   "colors": {
     "text": "#051c2c",
     "background": "#ffffff",
