@@ -154,4 +154,11 @@ describe("the funnel", () => {
     const twice = pipeline.map((stage, at) => (at === 3 ? { ...stage, name: "Leads" } : stage))
     expect(refusal({ stages: twice })).toMatchObject({ field: "stages", message: expect.stringContaining("Leads") })
   })
+
+  it("refuses a reason on the first stage, which loses nothing, and says what to do instead", () => {
+    expect(refusal({ stages: pipeline.slice(1) })).toMatchObject({
+      field: "stages",
+      message: expect.stringContaining("add the stage it narrows from"),
+    })
+  })
 })
