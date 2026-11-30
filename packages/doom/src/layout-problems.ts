@@ -6,6 +6,7 @@ import { descendantsOf, propOf, slideOf, slidesOf } from "./doom-walk.js"
 import { readNodeId, type NodeId } from "./ids.js"
 import { type Backing, type Contrast, lowContrast, slideBase } from "./layout-contrast.js"
 import { routeCrosses, strokeCrosses, strokeRoute, type StrokeRoute } from "./layout-line-crossing.js"
+import { mapRect, type Spin, turn } from "./layout-spins.js"
 import { routeSpots } from "./line-ends.js"
 import type { Measure } from "./measure.js"
 import { boxAroundWords, textArea } from "./preset-geometry.js"
@@ -72,6 +73,7 @@ type Slide = {
     readonly code: "line-crosses-text" | "rule-crosses-text"
     readonly route: StrokeRoute
     readonly attached: ReadonlySet<NodeId>
+    readonly under: number
   }[]
 }
 
@@ -87,45 +89,19 @@ function union(rects: readonly Rect[]): Rect | null {
   return { x, y, w: Math.max(...rects.map(right)) - x, h: Math.max(...rects.map(bottom)) - y }
 }
 
-function meet(a: Rect, b: Rect): Rect | null {
+function clipped(a: Rect, b: Rect): Rect {
   const x = Math.max(a.x, b.x)
   const y = Math.max(a.y, b.y)
-  const w = Math.min(right(a), right(b)) - x
-  const h = Math.min(bottom(a), bottom(b)) - y
-  return w >= crossing && h >= crossing ? { x, y, w, h } : null
+  return { x, y, w: Math.min(right(a), right(b)) - x, h: Math.min(bottom(a), bottom(b)) - y }
+}
+
+function meet(a: Rect, b: Rect): Rect | null {
+  const shared = clipped(a, b)
+  return shared.w >= crossing && shared.h >= crossing ? shared : null
 }
 
 const contains = (outer: Rect, inner: Rect) =>
   outer.x <= inner.x && outer.y <= inner.y && right(outer) >= right(inner) && bottom(outer) >= bottom(inner)
-
-type Spin = { readonly rotation: number; readonly cx: number; readonly cy: number }
-
-function turn(x: number, y: number, spin: Spin): { readonly x: number; readonly y: number } {
-  if (spin.rotation % 360 === 0) return { x, y }
-  const angle = (spin.rotation * Math.PI) / 180
-  const cos = Math.cos(angle)
-  const sin = Math.sin(angle)
-  const dx = x - spin.cx
-  const dy = y - spin.cy
-  return { x: spin.cx + dx * cos - dy * sin, y: spin.cy + dx * sin + dy * cos }
-}
-
-function mapRect(spins: readonly Spin[], rect: Rect): Rect {
-  if (spins.every((spin) => spin.rotation % 360 === 0)) return rect
-  let left = Infinity
-  let top = Infinity
-  let maxX = -Infinity
-  let maxY = -Infinity
-  for (const px of [rect.x, right(rect)])
-    for (const py of [rect.y, bottom(rect)]) {
-      const point = spins.reduceRight((at, spin) => turn(at.x, at.y, spin), { x: px, y: py })
-      left = Math.min(left, point.x)
-      top = Math.min(top, point.y)
-      maxX = Math.max(maxX, point.x)
-      maxY = Math.max(maxY, point.y)
-    }
-  return { x: left, y: top, w: maxX - left, h: maxY - top }
-}
 
 const written = (line: ResolvedLine) => line.runs.some((run) => run.text.trim() !== "")
 
@@ -235,7 +211,7 @@ function placeStroke(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain:
         for (const layer of descendantsOf(slide.doom, end.node)) attached.add(layer.id)
       }
   const route = strokeRoute(points, stroke.weight / 2, strokeDash(stroke))
-  slide.strokes.push({ id, code: "line-crosses-text", route, attached })
+  slide.strokes.push({ id, code: "line-crosses-text", route, attached, under: slide.backings.length })
 }
 
 function placeRule(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain: readonly Spin[]): void {
@@ -255,14 +231,21 @@ function placeRule(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain: r
         { x: box.x + weight / 2, y: bottom(box) },
       ]
   const points = ends.map((end) => chain.reduceRight((at, spin) => turn(at.x, at.y, spin), end))
-  slide.strokes.push({ id, code: "rule-crosses-text", route: strokeRoute(points, weight / 2, []), attached: new Set() })
+  const route = strokeRoute(points, weight / 2, [])
+  slide.strokes.push({ id, code: "rule-crosses-text", route, attached: new Set(), under: slide.backings.length })
 }
 
+const opaque = (backing: Backing) =>
+  backing.exact && backing.alpha >= 1 && backing.paints.some((paint) => paint.kind === "solid" && paint.opacity >= 1)
+
 function judgeStrokes(slide: Slide): void {
-  for (const { id: line, code, route, attached } of slide.strokes) {
+  for (const { id: line, code, route, attached, under } of slide.strokes) {
     const crosses = code === "rule-crosses-text" ? routeCrosses : strokeCrosses
+    const over = slide.backings.slice(under).filter(opaque)
+    const seen = (ink: Rect) => !over.some((cover) => contains(cover.area, clipped(ink, route.box)))
     for (const { id: text, inks } of slide.letters) {
-      if (line === text || attached.has(text) || !inks.some((ink) => crosses(route, ink, crossing))) continue
+      if (line === text || attached.has(text) || !inks.some((ink) => crosses(route, ink, crossing) && seen(ink)))
+        continue
       slide.found.push({ code, node: text, with: line })
     }
   }
