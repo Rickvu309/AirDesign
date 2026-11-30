@@ -1,0 +1,158 @@
+{
+  "name": "SWOT",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Sum up a position in four named groups: strengths and weaknesses inside the subject, opportunities and threats outside it, so the reader sees where it stands before anyone proposes what to do.",
+  "references": [
+    {
+      "title": "University of Connecticut Board of Trustees retreat, Strategic Planning Leadership Presentation, 16 July 2025",
+      "url": "https://boardoftrustees.media.uconn.edu/wp-content/uploads/sites/3803/2025/07/Strategic-Planning-Leadership-Presentation-07-16-25-BOT.pdf",
+      "page": 4,
+      "what was measured": "Printed slide 4, SWOT Analysis. Source page [960.0, 540.0] pt, fitted at 2.000 px/pt. Four heading bands, each 72.0 high: Strengths [25.1, 133.6, 956.8, 205.6] and Opportunities [25.1, 488.8, 956.8, 560.8] at 931.7 wide, Weaknesses [1002.7, 133.6, 1920.0, 205.6] and Threats [1002.7, 488.8, 1920.0, 560.8] at 917.3 wide. Strengths and weaknesses on the upper row, opportunities and threats below. Every item on the helpful side is led by a plus and every item on the harmful side by a minus: 6, 7, 13 and 9 items. Measured cell-balance=98.5, group-item-balance=46.2."
+    },
+    {
+      "title": "Tourism Promotions Board Philippines, TPB Strategic Planning for CY 2024 and CY 2025: Environmental Scanning",
+      "url": "https://tpb.gov.ph/wp-content/uploads/2025/03/TPB-SWOT-2024.pdf",
+      "page": 3,
+      "what was measured": "Printed slide 3. Source page [720.0, 405.0] pt, fitted at 2.667 px/pt. Four heading cells in one row, each 467.9 x 92.8, at x 24.2, 492.1, 960.0 and 1427.9, tinted a different hue per group, in S-W-O-T order left to right. Three items per group, each coded S1 to S3, W1 to W3, O1 to O3 and T1 to T3. Measured cell-balance=100.0, group-item-balance=100.0."
+    },
+    {
+      "title": "ClimateXChange and Ramboll for the Scottish Government, Economic opportunities in Scotland's net zero and climate adaptation economy (March 2024)",
+      "url": "https://strathprints.strath.ac.uk/89881/1/O-Gorman-etal-CXC-2024-Economic-Opportunities-in-Scotlands-Net-Zero-and-Climate-Adaption-Economy.pdf",
+      "page": 13,
+      "what was measured": "Printed page 13, the onshore wind sector page. Source page [1190.6, 841.9] pt, fitted at 1.283 px/pt. SWOT panel inner box [719.5, 174.2, 1418.2, 970.9]; one vertical divider at x=1068.8 and one horizontal rule at y=567.1, so the left cells are 349.3 wide and the right cells 349.4. Strengths and weaknesses above, opportunities and threats below. Items led by a coloured dot keyed to the page's theme, not to the group: 5, 4, 6 and 5 items. Measured cell-balance=100.0, group-item-balance=66.7."
+    },
+    {
+      "title": "Interreg MED programme 2021-2027, Territorial diagnosis and SWOT analysis, Final Report",
+      "url": "https://interreg-euro-med.eu/wp-content/uploads/documents/published/en/programme-documents/programme-documents/reports/Diagnosis_report.pdf",
+      "page": 30,
+      "what was measured": "Printed page 28, Table 1: SWOT analysis for a smarter Mediterranean area. Source page [842.0, 595.1] pt, fitted at 1.815 px/pt. Heading cells all 44.0 high: a row-label column 155.3 to 318.7 (163.4 wide), then Strengths 319.5 to 587.2 (267.7), Weaknesses 588.1 to 856.0 (267.9), Opportunities 856.9 to 1124.8 (267.9), Threats 1125.6 to 1393.6 (267.9). The row label names the theme the four groups are about. Items: 4, 5, 6 and 2. Measured cell-balance=99.9 with the row-label column excluded, group-item-balance=33.3."
+    },
+    {
+      "title": "UNIDO, Developing sustainable food value chains: practical guidance for systems-based analysis and design (SFVC Methodological Brief), Figure 13 SWOT analysis",
+      "url": "https://www.unido.org/sites/default/files/unido-publications/2024-02/SFVC%20Methodological%20Brief%20-%20Developing%20sustainable%20food%20value%20chains.pdf",
+      "page": 26,
+      "what was measured": "Printed page 18, Figure 13. Source page [595.3, 841.9] pt, fitted at 1.283 px/pt. Four group labels, all 41.9 high: Strengths [147.2, 402.3, 250.4, 444.2], Weaknesses [531.9, 402.3, 646.5, 444.2], Opportunities [141.4, 617.7, 256.2, 659.7], Threats [537.6, 617.7, 640.8, 659.7]. Axis labels sit between them: INTERNAL [347.4, 409.8, 439.3, 436.8] across the upper row, EXTERNAL [347.4, 625.2, 439.3, 652.2] across the lower, HELPFUL [163.6, 516.8, 234.0, 543.8] down the left column and HARMFUL [548.2, 516.8, 630.2, 543.8] down the right. The labels are sized to their text and the figure carries no items, so neither measure was taken from it."
+    }
+  ],
+  "rules": [
+    {
+      "id": "swot-four-groups",
+      "rule": "Does the block show all four groups, strengths, weaknesses, opportunities and threats, with none dropped?",
+      "source": {
+        "id": "CTB-SWOT",
+        "section": "What are the elements of a SWOT analysis?"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swot-internal-external",
+      "rule": "Do strengths and weaknesses hold only what the subject controls, and opportunities and threats only forces outside it?",
+      "source": {
+        "id": "CTB-SWOT",
+        "section": "Listing External Factors: Opportunities and Threats (O, T): \"Forces and facts that your group does not control include:\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swot-order",
+      "rule": "Are the four groups laid out in S-W-O-T reading order, so strengths read first and threats last?",
+      "source": {
+        "id": "CTB-SWOT",
+        "section": "How do you develop a SWOT analysis?: \"Proceed in S-W-O-T order, recording strengths first, weaknesses second, etc.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swot-pairs-stay-together",
+      "rule": "Does the layout keep the internal pair next to each other and the external pair next to each other, as two rows of a grid or as adjacent cells in S-W-O-T order?",
+      "source": {
+        "id": "REF-UCONN-BOT-2025",
+        "section": "Printed slide 4. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "swot-helpful-and-harmful-sides",
+      "rule": "Where a mark or an axis separates helpful from harmful, do strengths and opportunities take one side and weaknesses and threats the other?",
+      "source": {
+        "id": "REF-UNIDO-SFVC",
+        "section": "Figure 13, HELPFUL down the strengths and opportunities column and HARMFUL down the weaknesses and threats column. Observed in 2 of 5 references; the UConn slide marks the same split with a plus and a minus per item."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "swot-refined-not-raw",
+      "rule": "Has each group been cut to the points that decide the position, rather than carrying the whole brainstorm?",
+      "source": {
+        "id": "CTB-SWOT",
+        "section": "How do you develop a SWOT analysis?: \"Once a list has been generated, it helps to refine it to the most important points so that the analysis remains focused\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swot-position-not-plan",
+      "rule": "Does the block state the position only, leaving what to do about it to another block?",
+      "source": {
+        "id": "CTB-SWOT",
+        "section": "How do you use your SWOT analysis?: \"SWOT usually reflects your current position or situation.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swot-subject-named",
+      "rule": "Is the subject named once, in the title or in a row label, so the reader knows whose strengths these are?",
+      "source": {
+        "id": "REF-INTERREG-MED-DIAGNOSIS",
+        "section": "Printed page 28, the row label names the theme the four groups are about. Observed in 4 of 5 references; the UConn slide leaves the subject to the deck."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 624 x 400 px",
+      "expected": "Keep the two-by-two at about 305 x 190 px per cell. Never fall back to one column: that loses the internal row against the external row, which is what the four cells are for."
+    },
+    {
+      "case": "Two items in all",
+      "expected": "Draw all four cells with their headings. A SWOT with two points is still four groups; the empty two say so."
+    },
+    {
+      "case": "Thirteen items in one group",
+      "expected": "Cut to the points that decide the position; the references run two to thirteen a group, and above six a cell stops fitting at the declared minimum. If every point must stay, give that group its own slide and keep the four-cell block as the summary."
+    },
+    {
+      "case": "One long item or one long heading",
+      "expected": "Wrap inside its own cell. Give the four headings one band height, so all four cells start level."
+    },
+    {
+      "case": "A group with nothing in it",
+      "expected": "Keep the cell and its heading and write an explicit none. An empty cell reads as unfinished work, and dropping it breaks the internal and external pairing."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Two groups, for and against, are pros and cons. Four groups that are not the SWOT four are a titled-box grid. Paired strategies, strengths against opportunities and so on, are a two-by-two of their own. A chosen course goes to recommendation."
+    }
+  ],
+  "measures": [
+    {
+      "id": "swot-cell-balance",
+      "what": "Narrowest group cell's width relative to the widest",
+      "how": "Take each group's cell box, by its heading band or its column rule, excluding a row-label column. Divide the narrowest width by the widest. Multiply by 100.",
+      "min": 98.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min-max from 4 measured PDF pages in 4 published documents. Each reference gives the page and sampled geometry. The 98.5 low end is a slide whose left column runs to a margin and whose right column runs to the slide edge. The UNIDO figure sizes its labels to their text and carries no cells, so it is left out."
+    },
+    {
+      "id": "swot-group-item-balance",
+      "what": "Item count in the shortest group relative to the longest",
+      "how": "Count the items in each group. Divide the smallest count by the largest. Multiply by 100.",
+      "min": 33.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min-max from 4 measured PDF pages in 4 published documents. Each reference gives the page and sampled counts. The 33.3 low end is two threats against six opportunities. A group with nothing in it scores 0 and fails, which is what this measure is for; it does not police an honest imbalance. The UNIDO figure carries no items and is left out."
+    }
+  ]
+}

@@ -25,6 +25,7 @@ import { roadmap } from "./roadmap.js"
 import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
+import { swot } from "./swot.js"
 import { table } from "./table.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
@@ -62,6 +63,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "share-box": shareBox,
   "stacked-column": stackedColumn,
   statement,
+  swot,
   table,
   timeline,
   "two-by-two": twoByTwo,

@@ -2567,5 +2567,33 @@
     "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
     "tier": 2,
     "read": "summary"
+  },
+  {
+    "id": "CTB-SWOT",
+    "title": "University of Kansas Community Tool Box, Chapter 3 Section 14: SWOT Analysis: Strengths, Weaknesses, Opportunities, and Threats",
+    "url": "https://ctb.ku.edu/en/table-of-contents/assessment/assessing-community-needs-and-resources/swot-analysis/main",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "REF-UCONN-BOT-2025",
+    "title": "University of Connecticut Board of Trustees retreat, Strategic Planning Leadership Presentation, 16 July 2025",
+    "url": "https://boardoftrustees.media.uconn.edu/wp-content/uploads/sites/3803/2025/07/Strategic-Planning-Leadership-Presentation-07-16-25-BOT.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-INTERREG-MED-DIAGNOSIS",
+    "title": "Interreg MED programme 2021-2027, Territorial diagnosis and SWOT analysis, Final Report",
+    "url": "https://interreg-euro-med.eu/wp-content/uploads/documents/published/en/programme-documents/programme-documents/reports/Diagnosis_report.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-UNIDO-SFVC",
+    "title": "UNIDO, Developing sustainable food value chains: practical guidance for systems-based analysis and design (SFVC Methodological Brief)",
+    "url": "https://www.unido.org/sites/default/files/unido-publications/2024-02/SFVC%20Methodological%20Brief%20-%20Developing%20sustainable%20food%20value%20chains.pdf",
+    "tier": 2,
+    "read": "summary"
   }
 ]
