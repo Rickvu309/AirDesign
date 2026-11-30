@@ -1,6 +1,6 @@
 {
   "block": "the-ask",
-  "definition": "sha256:60a88866e520e416681bd4f07872267f25847471915c7d086467f29c7154d457",
+  "definition": "sha256:f672cceceb2dda4d9ae538e6593afc00ee0340faee03025b67a7efb89e10386e",
   "checklist": "sha256:7c1bbc486eb5d9a8460b39683b364cb505afefcec05b2d29a4f4de6079e82ed4",
   "judge": {
     "vendor": "anthropic",
@@ -11,517 +11,517 @@
     "clinical": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "States $14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+        "evidence": "Large $14M with 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' states amount, use and a period."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation, equity or deal terms appear anywhere."
+        "evidence": "No valuation, equity, or deal terms appear anywhere; only amounts and uses."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask, the $14M figure with one plain sentence under it."
+        "evidence": "A single $14M figure with one plain sentence beneath it is the only ask."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "$14M is far the largest, boldest text; the three uses beneath are small."
+        "evidence": "$14M is the biggest, darkest text at top left; the headline line is next, and the three small $ chips and grey captions sit below."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses under the ask: $8.4M, $3.6M, $2.0M."
+        "evidence": "Exactly three uses below the ask: $8.4M fit-out, $3.6M stock and wages, $2.0M launch marketing."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The big '$14M to open 40 stores...' headline identifies the block; it is not a statistical chart."
+        "evidence": "No statistical chart on this slide, so the rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; the headline states the ask itself."
+        "evidence": "No finding-led chart is present; not applicable."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not ONS-style; rule cannot apply."
+        "evidence": "No ONS-style chart headline exists; not applicable."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with the key figure $14M."
+        "evidence": "No ONS-style chart title exists; not applicable."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; the subline gives scope (three countries) and period (18 months)."
+        "evidence": "No chart subtitle exists; not applicable."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not a C4 diagram; rule cannot apply."
+        "evidence": "No C4 diagram on this slide; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the headline gives amount, use and 18-month period."
+        "evidence": "No IBCS exhibit title; the slide is a text ask and units ($, M, 18 months) are shown anyway."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate headline and grey-slate text on white clear 4.5:1."
+        "evidence": "Dark slate text on white for the ask and headline, mid slate-grey captions on white; all clearly above 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Tags read $8.4M, $3.6M, $2.0M, each only a few characters."
+        "evidence": "The chips read '$8.4M', '$3.6M', '$2.0M', each well under 20 characters."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag is a single line."
+        "evidence": "Every chip renders on a single line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "The tags are amounts, not status tags; rule does not apply."
+        "evidence": "The chips are amount labels, not status tags; the rule does not apply."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Not a GOV.UK status tag; the tags are figures."
+        "evidence": "No GOV.UK-style status tag; chips are numerals."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Each tag states its amount in text, so meaning does not rest on fill colour."
+        "evidence": "Chip meaning is carried by the text amount and the caption beneath, not by fill colour (all chips share one pale grey)."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Not Carbon-style; the three tags sit on one baseline at y=509 anyway."
+        "evidence": "The three chips sit on the same baseline row, aligned to the left edge of each column's caption."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "All three tags share the same pale grey fill."
+        "evidence": "All three chips use the same pale grey fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold text on pale grey tags is well above 4.5:1."
+        "evidence": "Near-black bold text on a very light grey chip is far above 4.5:1."
       }
     },
     "consulting": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "'$14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months'."
+        "evidence": "Serif $14M plus 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' gives amount, use and period."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation or deal terms shown."
+        "evidence": "No valuation or terms such as equity or discount appear."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "A single ask: $14M with one sentence of purpose."
+        "evidence": "One figure and one sentence form the single ask."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "$14M in large serif dominates; supporting items are much smaller below a rule."
+        "evidence": "$14M in large navy serif dominates; headline sentence is smaller, and the three chips and grey captions are smallest beneath."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three items beneath: $8.4M, $3.6M, $2.0M."
+        "evidence": "Three breakdown columns only: $8.4M, $3.6M, $2.0M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The $14M headline serves as the identifiable title; it is not a statistical chart."
+        "evidence": "No statistical chart here; not applicable."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "No finding-led chart; not applicable."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not an ONS-style chart; rule cannot apply."
+        "evidence": "No ONS-style chart; not applicable."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Key figure $14M comes first."
+        "evidence": "No ONS-style chart title; not applicable."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; subline names the countries and 18 months."
+        "evidence": "No chart subtitle; not applicable."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
+        "evidence": "No C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not IBCS; headline gives amount, purpose and period anyway."
+        "evidence": "No IBCS exhibit title; the ask itself names currency, amount and 18 months."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy serif and grey sans on white exceed 4.5:1."
+        "evidence": "Deep navy on white for the main text, mid grey captions on white; all above 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Tags are brief figures like $8.4M."
+        "evidence": "Chips are '$8.4M', '$3.6M', '$2.0M', a few characters each."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag renders on one line."
+        "evidence": "Each chip is on one line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Amount tags, not status tags; rule does not apply."
+        "evidence": "Chips are amounts, not status tags; not applicable."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Not a GOV.UK status tag; rule cannot apply."
+        "evidence": "No GOV.UK-style status tag present."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The amounts are readable as text regardless of the light grey fill."
+        "evidence": "Meaning is in the printed amount and the caption below; all chips are the same light grey."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "Tags align on one baseline across the three columns (y=514)."
+        "evidence": "The three chips line up horizontally and share the left edge with their captions."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "All three tags use the same light grey fill."
+        "evidence": "All three chips have the identical light grey fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on light grey tags exceeds 4.5:1."
+        "evidence": "Dark bold text on light grey chip is well above 4.5:1."
       }
     },
     "editorial": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "Shows $14M for 40 stores in three named countries over 18 months."
+        "evidence": "$14M followed by 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' states amount, use and period."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation or terms appear."
+        "evidence": "No valuation or deal terms on the cream slide; only amounts and uses."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One headline ask in one sentence."
+        "evidence": "A single $14M figure and one sentence carry the ask."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "Large serif $14M outsizes the small supporting lines below."
+        "evidence": "$14M in large dark serif is the largest element; the sentence is smaller, and the chips and warm-grey captions are smaller still beneath."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses: $8.4M, $3.6M, $2.0M."
+        "evidence": "Three items under the ask: fit-out, stock and wages, launch marketing."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The $14M headline identifies the block; it is not a statistical chart."
+        "evidence": "No statistical chart; not applicable."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "No finding-led chart; not applicable."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not ONS-style; rule cannot apply."
+        "evidence": "No ONS-style chart; not applicable."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with $14M, the key information."
+        "evidence": "No ONS-style chart title; not applicable."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; the subline still names scope and 18 months."
+        "evidence": "No chart subtitle; not applicable."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
+        "evidence": "No C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not IBCS; amount, use and period are present anyway."
+        "evidence": "No IBCS exhibit title; currency, amount and period are shown in the ask anyway."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black type and grey-brown text on cream exceed 4.5:1."
+        "evidence": "Near-black on cream for main text; warm grey captions on cream remain well above 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Short amount tags only."
+        "evidence": "Chips read '$8.4M', '$3.6M', '$2.0M', very short."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag is a single line."
+        "evidence": "Each chip renders on one line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Amount tags rather than status tags; rule does not apply."
+        "evidence": "Chips are amount labels, not status tags; not applicable."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Not a GOV.UK status tag; rule cannot apply."
+        "evidence": "No GOV.UK-style status tag."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The amount is readable in text without relying on the beige fill."
+        "evidence": "Chip meaning comes from the amount text and caption, not the beige fill."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "The tags sit on one baseline at y=517."
+        "evidence": "The three chips sit on one row, left-aligned with their captions."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "All three tags use the same beige fill."
+        "evidence": "All chips share the same beige fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on beige tags is well above 4.5:1."
+        "evidence": "Near-black bold text on pale beige chip is far above 4.5:1."
       }
     },
     "midnight": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "White headline '$14M to open 40 stores ... over 18 months'."
+        "evidence": "White $14M plus 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' gives amount, use and period."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation or terms shown."
+        "evidence": "No valuation or terms appear on the dark slide."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask stated as one figure plus one sentence."
+        "evidence": "One figure with one plain sentence is the only ask."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "Giant white $14M is the highest-contrast element; supporting items are small and grey."
+        "evidence": "$14M is the largest, brightest white element; the sentence is smaller and the chips and blue-grey captions are dimmer and smaller below."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses beneath the ask."
+        "evidence": "Three columns: $8.4M, $3.6M, $2.0M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The $14M headline identifies the block; not a statistical chart."
+        "evidence": "No statistical chart; not applicable."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "No finding-led chart; not applicable."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not ONS-style; rule cannot apply."
+        "evidence": "No ONS-style chart; not applicable."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Key figure $14M leads."
+        "evidence": "No ONS-style chart title; not applicable."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; countries and 18 months are stated anyway."
+        "evidence": "No chart subtitle; not applicable."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
+        "evidence": "No C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not IBCS; amount, use and period appear anyway."
+        "evidence": "No IBCS exhibit title; the ask names currency, amount and period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline and light blue-grey text on dark navy are far above 4.5:1."
+        "evidence": "White text on dark navy is very high contrast; light blue-grey captions on navy are still comfortably above 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Pill tags hold only short figures."
+        "evidence": "Pill chips read '$8.4M', '$3.6M', '$2.0M'."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each pill is one line."
+        "evidence": "Each pill is a single line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Amount tags, not status tags; rule does not apply."
+        "evidence": "Pills are amounts, not status tags; not applicable."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Not a GOV.UK status tag; rule cannot apply."
+        "evidence": "No GOV.UK-style status tag."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Amounts are readable as white text, independent of the faint pill fill."
+        "evidence": "Meaning is read from the amount text and caption; the pills are all one subtle navy fill."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "The three pills align on one baseline at y=525."
+        "evidence": "The three pills share one row and left edges with their captions."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "All three pills use the same dark navy fill."
+        "evidence": "All three pills have the same dark navy fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "White bold text on dark navy pills far exceeds 4.5:1."
+        "evidence": "White bold text on a dark navy pill is well above 4.5:1."
       }
     },
     "neutral": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "Headline gives $14M, the 40 stores in three countries and 18 months."
+        "evidence": "$14M with 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' states amount, use and period."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation or deal terms present."
+        "evidence": "No valuation or deal terms appear."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask in a single figure and sentence."
+        "evidence": "A single $14M figure and one sentence make up the ask."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "Near-black $14M is the largest element; the supports are smaller beneath."
+        "evidence": "$14M in large bold black is the biggest element; the sentence is smaller, and chips and grey captions are smaller below."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three items: $8.4M, $3.6M, $2.0M."
+        "evidence": "Three items under the ask: $8.4M, $3.6M, $2.0M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The $14M headline acts as the title; not a statistical chart."
+        "evidence": "No statistical chart; not applicable."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "No finding-led chart; not applicable."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not ONS-style; rule cannot apply."
+        "evidence": "No ONS-style chart; not applicable."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "$14M leads the headline."
+        "evidence": "No ONS-style chart title; not applicable."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; scope and period are in the subline anyway."
+        "evidence": "No chart subtitle; not applicable."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
+        "evidence": "No C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not IBCS; amount, purpose and period shown anyway."
+        "evidence": "No IBCS exhibit title; currency, amount and period appear in the ask."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and grey text on white exceed 4.5:1."
+        "evidence": "Near-black on white for main text; medium grey captions on white about 5:1 or better."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Short rounded-pill figures."
+        "evidence": "Pill chips are '$8.4M', '$3.6M', '$2.0M'."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag is a single line."
+        "evidence": "Each pill renders on one line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Amount tags, not status tags; rule does not apply."
+        "evidence": "Pills are amount labels, not status tags; not applicable."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Not a GOV.UK status tag; rule cannot apply."
+        "evidence": "No GOV.UK-style status tag."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The amount reads in text without depending on the pale grey fill."
+        "evidence": "Meaning is carried by the amount and caption, not fill; all pills are the same pale grey."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "The three tags align on a shared baseline at y=509."
+        "evidence": "The pills sit on a shared row and left-align with their captions."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "All tags use the same pale grey fill."
+        "evidence": "All three pills use the same pale grey fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Black bold text on pale grey pills exceeds 4.5:1."
+        "evidence": "Near-black bold text on a very pale grey pill is far above 4.5:1."
       }
     },
     "technical": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "'$14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months'."
+        "evidence": "$14M with 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' states amount, use and period."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "Nothing about valuation or deal terms."
+        "evidence": "No valuation or deal terms appear on the slide."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask: the $14M figure and its sentence."
+        "evidence": "One figure and one plain sentence form a single ask."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "$14M in heavy navy is largest; the three supporting lines are smaller below."
+        "evidence": "$14M in heavy navy type is clearly largest; the sentence is smaller and the three chips and slate captions sit smaller beneath."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses under the ask."
+        "evidence": "Three columns only: $8.4M, $3.6M, $2.0M."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The $14M headline identifies the block; not a statistical chart."
+        "evidence": "No statistical chart; not applicable."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Not a finding-led chart; rule cannot apply."
+        "evidence": "No finding-led chart; not applicable."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Not ONS-style; rule cannot apply."
+        "evidence": "No ONS-style chart; not applicable."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The key figure $14M comes first."
+        "evidence": "No ONS-style chart title; not applicable."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Not a statistical chart; scope and 18 months are stated anyway."
+        "evidence": "No chart subtitle; not applicable."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Not C4; rule cannot apply."
+        "evidence": "No C4 diagram; not applicable."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not IBCS; amount, use and period stated anyway."
+        "evidence": "No IBCS exhibit title; the ask names currency, amount and period."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline and slate text on near-white exceed 4.5:1."
+        "evidence": "Dark navy on near-white for main text; slate captions on near-white comfortably above 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Tags are short figures."
+        "evidence": "Chips read '$8.4M', '$3.6M', '$2.0M'."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Each tag on one line."
+        "evidence": "Each chip renders on one line."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "Amount tags, not status tags; rule does not apply."
+        "evidence": "Chips are amount labels, not status tags; not applicable."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Not a GOV.UK status tag; rule cannot apply."
+        "evidence": "No GOV.UK-style status tag."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Amounts are legible text independent of the pale fill."
+        "evidence": "Meaning is readable from the amount text and caption; every chip is the same light grey-blue."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "The tags share one baseline at y=501."
+        "evidence": "The chips share one row and left-align with their captions."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "All three tags use the same pale grey-blue fill."
+        "evidence": "All three chips share the same pale fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on pale tags exceeds 4.5:1."
+        "evidence": "Dark navy bold text on a pale chip is far above 4.5:1."
       }
     }
   }
