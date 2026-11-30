@@ -1,0 +1,936 @@
+{
+  "block": "then-and-now",
+  "definition": "sha256:26a3e47e46f0968c2812bf4cd4d19c7989fd695cdb4604fbecdd81cb69c36d49",
+  "checklist": "sha256:e6af429a2c300eb2d10733da5bbbe8659bcbb1c7e61e0b4c7b02dc52e3d992d6",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "All three columns are generations of the same product, Sensor 1, Sensor 2 and Sensor 3."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "The columns read Launched 2015, 2019 and 2024 from left to right, earliest first."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last column is Sensor 3, launched 2024 and tagged Current; no forecast column follows it."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each column carries a name (Sensor 1, Sensor 2, Sensor 3) and a date (Launched 2015, 2019, 2024)."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All three give launch date, days of wear, calibration, reader or app, and warm-up in that same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Columns two and three have a 'What changed' heading with a bold change statement, and arrows join the columns."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Exactly three generations are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; the column headings name the products directly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads Current, seven characters, well under 20."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Current fits on one line in its blue tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag reads Current with only its first letter capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Current states the status; fill colour is not needed to read it."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one status tag appears, so there is no second colour to compare."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Current text on the blue tag clears WCAG AA."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "This block is not a UK government demonstration table with numeric columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS table with text columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No table of comparable numbers is present."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No table cell holds a decimal smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "There is no table and no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      }
+    },
+    "consulting": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "All three columns are generations of the same product, Sensor 1, Sensor 2 and Sensor 3."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "The columns read Launched 2015, 2019 and 2024 from left to right, earliest first."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last column is Sensor 3, launched 2024 and tagged Current; no forecast column follows it."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each column carries a name (Sensor 1, Sensor 2, Sensor 3) and a date (Launched 2015, 2019, 2024)."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All three give launch date, days of wear, calibration, reader or app, and warm-up in that same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Columns two and three have a 'What changed' heading with a bold change statement, and arrows join the columns."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Exactly three generations are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the light gray cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; the column headings name the products directly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the light gray cards clears WCAG AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads Current, seven characters, well under 20."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Current fits on one line in its blue tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag reads Current with only its first letter capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Current states the status; fill colour is not needed to read it."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one status tag appears, so there is no second colour to compare."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Current text on the blue tag clears WCAG AA."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "This block is not a UK government demonstration table with numeric columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS table with text columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No table of comparable numbers is present."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No table cell holds a decimal smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "There is no table and no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the light gray cards clears WCAG AA."
+      }
+    },
+    "editorial": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "All three columns are generations of the same product, Sensor 1, Sensor 2 and Sensor 3."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "The columns read Launched 2015, 2019 and 2024 from left to right, earliest first."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last column is Sensor 3, launched 2024 and tagged Current; no forecast column follows it."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each column carries a name (Sensor 1, Sensor 2, Sensor 3) and a date (Launched 2015, 2019, 2024)."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All three give launch date, days of wear, calibration, reader or app, and warm-up in that same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Columns two and three have a 'What changed' heading with a bold change statement, and arrows join the columns."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Exactly three generations are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the cream cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; the column headings name the products directly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the cream cards clears WCAG AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads Current, seven characters, well under 20."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Current fits on one line in its rust tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag reads Current with only its first letter capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Current states the status; fill colour is not needed to read it."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one status tag appears, so there is no second colour to compare."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Current text on the rust tag clears WCAG AA."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "This block is not a UK government demonstration table with numeric columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS table with text columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No table of comparable numbers is present."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No table cell holds a decimal smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "There is no table and no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the cream cards clears WCAG AA."
+      }
+    },
+    "midnight": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "All three columns are generations of the same product, Sensor 1, Sensor 2 and Sensor 3."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "The columns read Launched 2015, 2019 and 2024 from left to right, earliest first."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last column is Sensor 3, launched 2024 and tagged Current; no forecast column follows it."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each column carries a name (Sensor 1, Sensor 2, Sensor 3) and a date (Launched 2015, 2019, 2024)."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All three give launch date, days of wear, calibration, reader or app, and warm-up in that same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Columns two and three have a 'What changed' heading with a bold change statement, and arrows join the columns."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Exactly three generations are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; the column headings name the products directly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark cards clears WCAG AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads Current, seven characters, well under 20."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Current fits on one line in its light-blue tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag reads Current with only its first letter capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Current states the status; fill colour is not needed to read it."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one status tag appears, so there is no second colour to compare."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark Current text on the light-blue tag clears WCAG AA."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "This block is not a UK government demonstration table with numeric columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS table with text columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No table of comparable numbers is present."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No table cell holds a decimal smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "There is no table and no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark cards clears WCAG AA."
+      }
+    },
+    "neutral": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "All three columns are generations of the same product, Sensor 1, Sensor 2 and Sensor 3."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "The columns read Launched 2015, 2019 and 2024 from left to right, earliest first."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last column is Sensor 3, launched 2024 and tagged Current; no forecast column follows it."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each column carries a name (Sensor 1, Sensor 2, Sensor 3) and a date (Launched 2015, 2019, 2024)."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All three give launch date, days of wear, calibration, reader or app, and warm-up in that same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Columns two and three have a 'What changed' heading with a bold change statement, and arrows join the columns."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Exactly three generations are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; the column headings name the products directly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads Current, seven characters, well under 20."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Current fits on one line in its blue tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag reads Current with only its first letter capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Current states the status; fill colour is not needed to read it."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one status tag appears, so there is no second colour to compare."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Current text on the blue tag clears WCAG AA."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "This block is not a UK government demonstration table with numeric columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS table with text columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No table of comparable numbers is present."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No table cell holds a decimal smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "There is no table and no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale cards clears WCAG AA."
+      }
+    },
+    "technical": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "All three columns are generations of the same product, Sensor 1, Sensor 2 and Sensor 3."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "The columns read Launched 2015, 2019 and 2024 from left to right, earliest first."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last column is Sensor 3, launched 2024 and tagged Current; no forecast column follows it."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each column carries a name (Sensor 1, Sensor 2, Sensor 3) and a date (Launched 2015, 2019, 2024)."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All three give launch date, days of wear, calibration, reader or app, and warm-up in that same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Columns two and three have a 'What changed' heading with a bold change statement, and arrows join the columns."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Exactly three generations are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a generation comparison, not a statistical chart, so no chart title is required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led statistical chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so no headline-length rule applies."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart and there is no headline to front-load."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle needs measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the very pale cards clears WCAG AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "There are no chart labels; the column headings name the products directly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no chart label term to compare with exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text is present or rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with a long category name is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart with category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "This is not a technical figure and no abbreviation is invented for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the very pale cards clears WCAG AA."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads Current, seven characters, well under 20."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Current fits on one line in its blue tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Current is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The tag reads Current with only its first letter capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Current states the status; fill colour is not needed to read it."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "There is a single tag placed on the same line as the Sensor 3 heading, so no peer group needs alignment."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one status tag appears, so there is no second colour to compare."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Current text on the blue tag clears WCAG AA."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "This block is not a UK government demonstration table with numeric columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS table with text columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No table of comparable numbers is present."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No table cell holds a decimal smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "There is no table and no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "This is not an Urban Institute-style exhibit with a missing table value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the very pale cards clears WCAG AA."
+      }
+    }
+  }
+}

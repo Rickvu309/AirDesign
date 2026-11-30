@@ -1,0 +1,936 @@
+{
+  "block": "then-and-now",
+  "definition": "sha256:26a3e47e46f0968c2812bf4cd4d19c7989fd695cdb4604fbecdd81cb69c36d49",
+  "checklist": "sha256:e6af429a2c300eb2d10733da5bbbe8659bcbb1c7e61e0b4c7b02dc52e3d992d6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "Sensor 1, Sensor 2 and Sensor 3 are three generations of one wearable sensor line, not different products side by side."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "Launched 2015, 2019, 2024 run left to right, earliest on the left."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last card, Sensor 3, carries the blue 'Current' tag; no forecast or planned column."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each card has a name (Sensor 1/2/3) and a 'Launched <year>' line under it."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All three cards list days of wear, calibration, reader or app, and warm-up in that same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Arrows join the cards and Sensors 2 and 3 carry a 'What changed' line (Finger pricks ended; Days of wear rose by half)."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Three generations are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No title is drawn because the block is shown without a slide headline by design, and it is not a statistical chart; nothing breaks."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline in the block; the rule has nothing to test here."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is drawn, so no over-long title."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title present; the card names themselves lead with the key word, Sensor."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used, so nothing is missing from one."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The card titles are near-black on pale grey, far above 4.5:1; no headline text is low contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sensor 1/2/3, 'Launched 2015' and 'What changed' each plainly name what they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Days of wear' and 'Finger pricks' reuse the card wording ('7 days of wear', 'Finger-prick calibration')."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; the longest label, 'Finger-prick calibration', fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Every label is set in a humanist sans."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; words are written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate 'Launched' and 'What changed' labels on the pale card measure about 5.75:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag text 'Current' is one word, seven characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' sits on a single line inside the blue tag."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a descriptive status adjective."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "'Current' is written with a capital first letter only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Current' carries the meaning without the blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag is vertically centred on the 'Sensor 3' heading text next to it."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one tag appears, so there is no colour mismatch."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on the clinical blue tag measures about 6.4:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No table in this block, so the rule does not apply."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "No table; the card lines are all left-aligned anyway."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No table of decimal figures."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No table and no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No table and no missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Card text is dark slate or near-black on pale grey, all above 5.7:1."
+      }
+    },
+    "consulting": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "The three grey cards are Sensor 1, 2 and 3: successive generations of one product."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "2015, 2019, 2024 read left to right, earliest first."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "Sensor 3 has the bright blue 'Current' tag; nothing planned follows it."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Every card shows its name and a 'Launched' year."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "Wear days, calibration, reader or app, and warm-up appear in the same order on each card."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Grey arrows link the cards and 'What changed' lines on Sensors 2 and 3 say what moved."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Exactly three generations."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline is drawn because the block is shown alone by design; it is a comparison of cards, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline to judge; the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline in the block, so none exceeds 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title is drawn; card titles lead with the key noun, Sensor."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not a financial exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black card titles on light grey are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sensor names, 'Launched' years and 'What changed' each plainly name their subject."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Days of wear' in the change line matches '15 days of wear' in the card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names; each label fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a sans serif (Source Sans style)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey 'Launched' and 'What changed' on the light grey card measure about 5.1:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' is one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The tag text stays on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Current' reads without relying on the blue colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag is centred on the 'Sensor 3' title line beside it."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "A single tag, so no inconsistent fills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on the bright blue tag is about 5.7:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No table in this block; not applicable."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "No table; card lines are left aligned regardless."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No decimal columns."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No table and no spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No table with missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black and 5.1:1 grey text on light grey cards all pass."
+      }
+    },
+    "editorial": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "The three beige cards are generations of one sensor (Sensor 1, 2, 3)."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "Launched 2015, 2019, 2024 run left to right."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last card carries the rust 'Current' tag and no forecast column follows."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each card has a name and a 'Launched' year in a brown-grey line."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "Wear, calibration, reader/app and warm-up are listed in the same order on all three."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Arrows between cards plus 'What changed' lines on Sensors 2 and 3."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Three generations are shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline is drawn because the block is judged alone by design; it is not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline in this block; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is present, so none runs long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title to test; card titles begin with 'Sensor'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black card titles on beige are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sensor names, launch years and 'What changed' lines name their subject clearly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Finger pricks' and 'Days of wear' echo the card lines 'Finger-prick calibration' and '15 days of wear'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category; every label fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars in the block."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in an Inter-like sans; no serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey 'Launched' and 'What changed' on beige measure about 5.2:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' is a single short word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The tag text is on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is descriptive status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Capital first letter only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The meaning is in the word, not the rust fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag sits centred on the 'Sensor 3' heading baseline band."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one tag, in one rust fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Cream text on the rust tag measures about 5.3:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No table; not applicable."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "No table; lines are left aligned anyway."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No decimal columns."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No table, no spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No table with missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black and 5.2:1 brown-grey text on beige pass."
+      }
+    },
+    "midnight": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "Three dark navy cards: Sensor 1, 2, 3, one product through time."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "Launched 2015, 2019, 2024 from left to right."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "Sensor 3 carries the light blue 'Current' pill; no planned column after it."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each card has a white name and a grey 'Launched <year>' line."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "All cards list wear days, calibration, reader/app and warm-up in the same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Arrows join the cards and 'What changed' lines on Sensors 2 and 3 state the change."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Three generations."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline drawn since the block is shown without a slide title by design; not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline to evaluate; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; card titles start with 'Sensor'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White card titles on dark navy are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names, launch years and change lines each clearly name their subject."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Days of wear' and 'Finger pricks' match the card wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing long; each label stays on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels in a geometric sans."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue 'Launched' and 'What changed' on navy card measure about 6.3:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' is one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line inside the pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a status adjective."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is capital."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word itself conveys the state, not the blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The pill is centred on the 'Sensor 3' heading line."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Single tag, single fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the light blue pill measures about 6.7:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No table in the block."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "No table; lines are left aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No decimal columns."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No table or spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values to mark."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white and 6.3:1 grey text on navy cards pass."
+      }
+    },
+    "neutral": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "Sensor 1, 2 and 3 are successive generations of one sensor."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "2015, 2019, 2024 left to right."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The third card has the blue 'Current' pill; nothing forecast follows."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Every card has a name and 'Launched' year."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "Wear days, calibration, reader/app and warm-up repeat in the same order on each card."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Arrows plus 'What changed' lines on Sensors 2 and 3."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Three generations."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline is drawn; the block is shown alone by design and is not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline in the block; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is present, so none is too long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title to test; card titles open with 'Sensor'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black card titles on pale grey are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names, years and 'What changed' lines name their subject plainly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Days of wear' and 'Finger pricks' follow the card wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Neutral grotesque sans throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey 'Launched' and 'What changed' on the light card measure about 5.4:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' is one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Tag text on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a status adjective."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is capital."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Readable from the word alone."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The blue pill is vertically centred on the 'Sensor 3' heading."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "One tag only."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on the mid-blue pill measures about 5.9:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No table; not applicable."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "No table; lines left aligned anyway."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No decimal columns."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No table or spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and 5.4:1 grey text on pale cards pass."
+      }
+    },
+    "technical": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "Sensor 1, 2, 3 are the same sensor line across generations."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "Launched 2015, 2019, 2024 left to right."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "Sensor 3 has the deep blue 'Current' tag; no forecast state."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each card shows a name and its launch year."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "The four spec lines run in the same order on all three cards."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Arrows join the cards and 'What changed' lines on Sensors 2 and 3 say what changed."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Three generations."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline is drawn; the block is shown alone by design and is not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline to test; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; card titles begin with 'Sensor'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy card titles on pale blue-grey are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names, years and change lines each name their subject."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Days of wear' in the change line mirrors '15 days of wear' in the card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Technical sans (Inter-style) throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate 'Launched' and 'What changed' on the pale card measure about 6.7:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "'Current' is one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is a status adjective."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word carries the status without the fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag is centred on the 'Sensor 3' heading line."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "A single tag."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on the deep blue tag measures about 7.5:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No table; not applicable."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "No table; lines are left aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No decimal columns."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No table or spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and 6.7:1 slate text on pale cards pass."
+      }
+    }
+  }
+}

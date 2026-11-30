@@ -1,0 +1,576 @@
+{
+  "block": "priority-buckets",
+  "definition": "sha256:59838400b9fd65fe321cc094c58bf7adf11b687971b572a568f7eb095eb0866a",
+  "checklist": "sha256:1ecf10b4fc6d536ff8303b3a0fa6a4dbeb43274e8148dea2d0d4db2c4f645d42",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "priority-buckets-named-for-the-promise": {
+        "answer": "yes",
+        "evidence": "The four headings read Must have, Should have, Could have and Won't have; no High, Medium, Low or bare numbers."
+      },
+      "priority-buckets-wont-shown": {
+        "answer": "yes",
+        "evidence": "The Won't have box lists 'Mobile app' and 'Pricing in euros'."
+      },
+      "priority-buckets-timeframe": {
+        "answer": "yes",
+        "evidence": "The line above the boxes reads 'Priorities for the first release of online booking'."
+      },
+      "priority-buckets-not-all-must": {
+        "answer": "yes",
+        "evidence": "Should have holds two items and Could have holds two, besides three in Must have."
+      },
+      "priority-buckets-one-bucket-each": {
+        "answer": "yes",
+        "evidence": "All ten items are different names; none appears in a second box."
+      },
+      "priority-buckets-order": {
+        "answer": "yes",
+        "evidence": "Left to right: Must, Should, Could, Won't, with the out-of-scope box last."
+      },
+      "priority-buckets-priority-not-time": {
+        "answer": "yes",
+        "evidence": "Buckets are by promise of priority within one release, not Now/Next/Later or work states."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading sits on top of the box whose items it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "MoSCoW words are written in plain English, and the caption says 'Priorities'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All headings and items are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category name; each heading is two words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headings and items are in a sans serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; every label is written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Must have' on blue (0,94,184) measured about 6.4:1; dark headings on pale grey about 13:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items are noun phrases: 'Online booking', 'Card payments', 'Text reminders', 'Pricing in euros'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items inside a bucket are not ranked, and no numbers are used."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each bucket uses round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold bucket heading and the caption above introduce the lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is two to three words."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma or and."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All items share one dot bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Item text (33,43,50) on white measured about 14.4:1; caption (76,98,114) on white about 6.4:1."
+      }
+    },
+    "consulting": {
+      "priority-buckets-named-for-the-promise": {
+        "answer": "yes",
+        "evidence": "Boxes are titled Must have, Should have, Could have and Won't have."
+      },
+      "priority-buckets-wont-shown": {
+        "answer": "yes",
+        "evidence": "'Mobile app' and 'Pricing in euros' are written inside the Won't have box."
+      },
+      "priority-buckets-timeframe": {
+        "answer": "yes",
+        "evidence": "A grey caption above the row says 'Priorities for the first release of online booking'."
+      },
+      "priority-buckets-not-all-must": {
+        "answer": "yes",
+        "evidence": "Both Should have and Could have list two items."
+      },
+      "priority-buckets-one-bucket-each": {
+        "answer": "yes",
+        "evidence": "Every item name occurs once across the four boxes."
+      },
+      "priority-buckets-order": {
+        "answer": "yes",
+        "evidence": "Must, Should, Could, Won't run left to right, Won't last."
+      },
+      "priority-buckets-priority-not-time": {
+        "answer": "yes",
+        "evidence": "The split is by priority within one release; there are no time horizons or scores."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading band is directly above its own bullet list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms such as 'Must have' and 'Priorities' are used; no jargon variants."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation appears; 'Staff calendar sync' is the shortest form used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on bright blue (34,81,255) measured about 5.7:1; grey caption on white about 5.8:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets are two- to three-word noun phrases, like 'Gift vouchers' and 'Loyalty points'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Order within a bucket does not matter, and no numbers are shown."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Plain bullets throughout."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading band over each list serves as the lead-in."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Items are a few words each."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions on any item."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "One dot bullet is used on every line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy item text (5,28,44) on white measured about 17:1."
+      }
+    },
+    "editorial": {
+      "priority-buckets-named-for-the-promise": {
+        "answer": "yes",
+        "evidence": "On the cream slide the headings are Must have, Should have, Could have, Won't have."
+      },
+      "priority-buckets-wont-shown": {
+        "answer": "yes",
+        "evidence": "The last box lists 'Mobile app' and 'Pricing in euros' as out of scope."
+      },
+      "priority-buckets-timeframe": {
+        "answer": "yes",
+        "evidence": "The caption above the buckets names 'the first release of online booking'."
+      },
+      "priority-buckets-not-all-must": {
+        "answer": "yes",
+        "evidence": "Should have and Could have each hold two items."
+      },
+      "priority-buckets-one-bucket-each": {
+        "answer": "yes",
+        "evidence": "No item is repeated in another box."
+      },
+      "priority-buckets-order": {
+        "answer": "yes",
+        "evidence": "The row runs Must, Should, Could, Won't from left to right."
+      },
+      "priority-buckets-priority-not-time": {
+        "answer": "yes",
+        "evidence": "Buckets sort by priority within one release, not by Now, Next, Later or work state."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading sits on top of the box whose items it covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headings use plain English MoSCoW terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text sits horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names appear; headings are two words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headings and items are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white on rust (167,77,38) 'Must have' measured about 5.3:1; caption (107,93,82) on cream about 6.0:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All entries are short noun phrases such as 'Email receipts' and 'Staff calendar sync'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are unranked, and none is numbered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets mark all entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold headings, plus the caption, lead into each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is a short fragment."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Every item has the same dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black item text on cream measured about 15.4:1."
+      }
+    },
+    "midnight": {
+      "priority-buckets-named-for-the-promise": {
+        "answer": "yes",
+        "evidence": "The four rounded boxes carry the headings Must have, Should have, Could have, Won't have."
+      },
+      "priority-buckets-wont-shown": {
+        "answer": "yes",
+        "evidence": "Won't have is drawn in full with 'Mobile app' and 'Pricing in euros'."
+      },
+      "priority-buckets-timeframe": {
+        "answer": "yes",
+        "evidence": "A muted line above them reads 'Priorities for the first release of online booking'."
+      },
+      "priority-buckets-not-all-must": {
+        "answer": "yes",
+        "evidence": "Should have has two items and Could have has two."
+      },
+      "priority-buckets-one-bucket-each": {
+        "answer": "yes",
+        "evidence": "All ten item names are distinct across boxes."
+      },
+      "priority-buckets-order": {
+        "answer": "yes",
+        "evidence": "Must to Won't run left to right with Won't last."
+      },
+      "priority-buckets-priority-not-time": {
+        "answer": "yes",
+        "evidence": "The grouping is by priority within one release, with no time or state labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading strip belongs plainly to the list under it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is plain and consistent with the caption's 'Priorities'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "None of the headings is long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels use a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on light blue (107,155,255) 'Must have' measured about 6.7:1; caption (154,166,186) on navy about 7.4:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Entries are parallel noun phrases like 'Card payments' and 'Loyalty points'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Order inside a box is immaterial, and there are no numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White bullets are used for all entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Box headings and the caption introduce the lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each entry is a two- or three-word phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same dot bullet on every line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white item text on the navy background measured about 16.7:1."
+      }
+    },
+    "neutral": {
+      "priority-buckets-named-for-the-promise": {
+        "answer": "yes",
+        "evidence": "Headings are Must have, Should have, Could have and Won't have in order."
+      },
+      "priority-buckets-wont-shown": {
+        "answer": "yes",
+        "evidence": "Won't have is shown with two items, 'Mobile app' and 'Pricing in euros'."
+      },
+      "priority-buckets-timeframe": {
+        "answer": "yes",
+        "evidence": "The line over the row says 'Priorities for the first release of online booking'."
+      },
+      "priority-buckets-not-all-must": {
+        "answer": "yes",
+        "evidence": "Both Should have and Could have are populated."
+      },
+      "priority-buckets-one-bucket-each": {
+        "answer": "yes",
+        "evidence": "No item name is repeated between boxes."
+      },
+      "priority-buckets-order": {
+        "answer": "yes",
+        "evidence": "Left to right Must, Should, Could, Won't; the out-of-scope box is last."
+      },
+      "priority-buckets-priority-not-time": {
+        "answer": "yes",
+        "evidence": "Buckets express priority inside one release, not time horizons or progress states."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading is attached to the box of items below it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words are used; the same 'Priorities' vocabulary appears in the caption."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations at all."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue (47,91,211) 'Must have' measured about 5.9:1; caption (95,100,107) on white about 6.0:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every entry is a noun phrase, e.g. 'Online booking' and 'Pricing in euros'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items in a bucket are unranked and not numbered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets precede every entry."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading band and caption lead into the items."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Items are short fragments."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No semicolons, commas or conjunctions after entries."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All entries share the same dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black item text on white measured about 17.6:1."
+      }
+    },
+    "technical": {
+      "priority-buckets-named-for-the-promise": {
+        "answer": "yes",
+        "evidence": "Boxes carry the headings Must have, Should have, Could have and Won't have."
+      },
+      "priority-buckets-wont-shown": {
+        "answer": "yes",
+        "evidence": "The Won't have box is drawn and lists 'Mobile app' and 'Pricing in euros'."
+      },
+      "priority-buckets-timeframe": {
+        "answer": "yes",
+        "evidence": "A slate caption above the boxes names 'the first release of online booking'."
+      },
+      "priority-buckets-not-all-must": {
+        "answer": "yes",
+        "evidence": "Should have lists two items and Could have lists two."
+      },
+      "priority-buckets-one-bucket-each": {
+        "answer": "yes",
+        "evidence": "All ten entries are unique to their own box."
+      },
+      "priority-buckets-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right gives Must, Should, Could, Won't, the last being out of scope."
+      },
+      "priority-buckets-priority-not-time": {
+        "answer": "yes",
+        "evidence": "Priorities inside one release; no Now/Next/Later or To do/Done."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading sits directly above the bullets it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent wording between caption and headings."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated or vertical text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All headings are two words, no shortening needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pale text on dark blue (36,79,159) 'Must have' measured about 7.5:1; caption (70,85,110) on pale about 7.2:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Entries all read as short noun phrases, e.g. 'Gift vouchers', 'Staff calendar sync'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Unranked entries with no numbering."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small round bullets on each line."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading band over each list and the caption act as lead-ins."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a short phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Nothing trails the items."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "One bullet type is used on all items."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy item text on near-white measured about 15.9:1."
+      }
+    }
+  }
+}

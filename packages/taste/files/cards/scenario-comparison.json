@@ -1,0 +1,156 @@
+{
+  "name": "scenario-comparison",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Set two to four cases of one plan or forecast side by side as cards, each named and carrying its headline figure and the assumptions that produce it, so the reader sees how the outcome moves with the assumptions. Use it for upside, base and downside cases, not for options to choose between.",
+  "references": [
+    {
+      "title": "Bank of England, Results of the 2021 Climate Biennial Exploratory Scenario (CBES), May 2022",
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/stress-testing/2022/results-of-the-2021-climate-biennial-exploratory-scenario.pdf",
+      "page": 25,
+      "what was measured": "Figure 2.2, Summary of impacts in the CBES scenarios: three scenarios, Early Action, Late Action and No Additional Action, as columns under dark heading cells, the same nine rows for every case: three rated groups (transition risks, physical risks, impact on output) each with a worded rating and a coloured dot, and six measures (transition begins in, nature of transition, peak carbon price, warming, sea level rise, output growth), no scenario emphasised. Raster figure on a 595.0 x 841.9 pt page fitted at 1.2828 px/pt to 763.3 x 1080 px; case columns measured from the heading fills along y 130 pt: [233.7, 384.6], [390.6, 541.1] and [547.1, 697.8] px, 150.9, 150.5 and 150.7 px wide with 6.0 px gaps; row-label column [65.4, 231.9] px. Measured case-balance 99.7, gutter-share 1.30."
+    },
+    {
+      "title": "Iceland Ministry of Health, The future development of Landspítali's services, December 2021",
+      "url": "https://www.stjornarradid.is/library/04-Raduneytin/Heilbrigdisraduneytid/ymsar-skrar/EN%20-%20211214%20Future%20development%20of%20Landspitali%20-%20Final%20Report.pdf",
+      "page": 55,
+      "what was measured": "Exhibit 31, Workforce needs, FTEs: two panels side by side, Base forecast and Scenario forecast, each stacking the same seven staff groups in the same order with the 2019 starting point beside the 2040 figure, totals 6,543 and 6,402, and a percentage badge per group. Source page 595.3 x 841.9 pt fitted at 1.2828 px/pt; panels from heading to badge column [320.6, 325.7, 482.6, 456.4] and [506.3, 325.7, 668.5, 456.4] px, 162.0 and 162.2 px wide with a 23.7 px gap; panel headings 10.9 px, figures 9.0 px. Measured case-balance 99.9, gutter-share 6.82."
+    },
+    {
+      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
+      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "page": 7,
+      "what was measured": "Personal luxury market 2023 expected scenarios: two cases stacked, 'Optimistic Scenario: High expected global growth' and 'Base Scenario: Slow-down of Western Consumers not compensated by Asian acceleration', each a 32 px bold name with a 28 px definition (one line and two lines), a 152.3 px circle badge holding the figure (+11-13% and +7-9% vs 2022 at 36 px) and a grey box of two 28 px assumption bullets. Page 960 x 540 pt at 2.0 px/pt; case extents from name to box bottom [1255.8, 250.9, 1890.0, 591.8] and [1255.8, 633.4, 1890.0, 1009.6] px, 340.9 and 376.2 px tall, 41.6 px apart. Measured case-balance 90.6 (along the stacking direction), gutter-share 5.48."
+    },
+    {
+      "title": "Office for Budget Responsibility, Fiscal sustainability report July 2020, presentation slides",
+      "url": "https://obr.uk/docs/dlm_uploads/FSR2020_Presentation_slides.pdf",
+      "page": 4,
+      "what was measured": "The three scenarios: Upside, Central and Downside in that order, each one line defined by the same three measures (GDP fall this year 10.6%, 12.4%, 14.3%; quarter the pre-virus peak returns 21Q1, 22Q4, 24Q3; GDP loss at the horizon none, 3%, 6%), above the drivers the cases share and the closing line 'These are only three illustrative possibilities of many'. Page 960 x 540 pt at 2.0 px/pt; case lines [297.8, 759.7, 1670.1, 803.0], [297.8, 806.4, 1734.5, 849.8] and [297.8, 853.3, 1774.6, 896.6] px at 36 px. A text list with no case boxes, so it informs the rules and is left out of the measures."
+    }
+  ],
+  "rules": [
+    {
+      "id": "scenario-one-plan",
+      "rule": "Are the cases outcomes of one plan or forecast under different assumptions, rather than different options to choose between?",
+      "source": {
+        "id": "HMT-GREENBOOK-2026",
+        "section": "Chapter 6, Advanced methods for analysing risk and uncertainty, 6.73: \"Scenario analysis is a method of analysing uncertainty. Practitioners examine a range of plausible future outcomes, and then consider the value for money of the proposal under those different outcomes.\" Options go to the options table or comparison block."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scenario-case-count",
+      "rule": "Does the block show between two and four cases?",
+      "source": {
+        "id": "REF-BOE-CBES-2022",
+        "section": "Measured: the references carry two cases (Altagamma, Landspítali) or three (CBES, OBR). The Uncertainty Toolkit asks for an even number to avoid a middle case read as the most likely; three with a named base is the finance and appraisal practice (see disagreement)."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "scenario-named-cases",
+      "rule": "Does each case carry a name that says which case it is, such as Upside, Base or Downside, or the assumption that defines it?",
+      "source": {
+        "id": "REF-OBR-FSR-2020-SLIDES",
+        "section": "Observed in 4 of 4 references: Upside / Central / Downside (OBR), Early Action / Late Action / No Additional Action (CBES), Optimistic Scenario / Base Scenario (Altagamma), Base forecast / Scenario forecast (Landspítali)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "scenario-assumptions-stated",
+      "rule": "Does each case state, under its name, the assumptions that produce its figures?",
+      "source": {
+        "id": "HMT-GREENBOOK-2026",
+        "section": "Chapter 6, Expressing uncertainty in quantitative terms, 6.67: \"The simplest way to do this is with a central estimate and a range around that estimate. Practitioners should explain the assumptions that underpin the central estimate and range.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scenario-same-measures",
+      "rule": "Does every case report the same measures in the same order and unit, so each figure in one case has its counterpart in the others?",
+      "source": {
+        "id": "REF-BOE-CBES-2022",
+        "section": "Observed in 4 of 4 references: nine shared rows (CBES), the same seven staff groups (Landspítali), growth vs 2022 for both cases (Altagamma), GDP this year, return to peak and loss at horizon for all three (OBR)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "scenario-equal-prominence",
+      "rule": "Are all cases drawn at the same size and weight, with no case enlarged or highlighted as the likely one?",
+      "source": {
+        "id": "UTK-ANALYSTS",
+        "section": "Chapter 6, Multiple line charts: \"Generally, with scenario analysis each scenario should be presented with equal prominence, to avoid suggesting that one is more likely than another (unless analysis has been carried out to quantify the likelihoods of each).\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scenario-likelihood-complete",
+      "rule": "If any case carries a probability or likelihood tag, does every case carry one, in the same format?",
+      "source": {
+        "id": "UTK-ANALYSTS",
+        "section": "Chapter 6, Multiple line charts, equal prominence \"unless analysis has been carried out to quantify the likelihoods of each\"; Communication basics: \"you should stick to the same format (i.e. do not mix probabilities, fractions, ratios in the same report).\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "scenario-case-order",
+      "rule": "Are the cases set out along one direction of the assumption that separates them, for example upside, base, downside, so a middle case sits between the other two?",
+      "source": {
+        "id": "REF-OBR-FSR-2020-SLIDES",
+        "section": "Measured in the 2 references with three cases: Upside, Central, Downside (OBR) and Early, Late, No Additional Action (CBES). IBCS UN 4.1 adds that whatever sequence is chosen for scenarios of one period \"should be kept the same in all charts and tables\"."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 960 px. Sample: Downside, Base case and Upside, each with a probability tag (25%, 50%, 25%), an 80 px big number ($31m, $48m, $62m) captioned 'Operating profit, 2028' and three assumptions such as 'Volume grows 2% a year'. Longest unbreakable item in Inter: the $48m big number, 231.6 px bold; column 231.6 + 2 x 28 card inset = 287.6; three columns + two 24 px gaps + 48 px slack = 958.8, so 960 px. Height at 960 px: the tallest card is 608 px, inside the 680 px body. Refuse a narrower box and name 960 px."
+    },
+    {
+      "case": "Two cases",
+      "expected": "Draw two equal cards at the normal card width. Two cases are common in the references (Altagamma, Landspítali) and avoid a middle case read as the most likely."
+    },
+    {
+      "case": "Five or more cases",
+      "expected": "Refuse above four cases. Many scenarios over time go to a line chart with one line per scenario, a projection with an uncertainty band to the fan chart, and a grid of scenario figures to a table."
+    },
+    {
+      "case": "Long case names or long assumptions",
+      "expected": "Keep the case name to one line and its figure unbroken; wrap assumptions inside the card and let every card grow to the tallest, keeping the figures on one row. Keep three or four assumptions per case and move the rest to a note."
+    },
+    {
+      "case": "A missing figure",
+      "expected": "Write 'Not modelled' in that case's figure slot and keep the slot; never leave it blank or show it as zero."
+    },
+    {
+      "case": "Probabilities known for some cases only",
+      "expected": "Drop the probability tags, or estimate one for every case and show all in the same format; never tag only the base case."
+    },
+    {
+      "case": "Choices rather than cases",
+      "expected": "Use the options table for a shortlist weighed on criteria with a pick, or the comparison block for two or three alternatives; scenario comparison is one plan under different assumptions."
+    }
+  ],
+  "measures": [
+    {
+      "id": "scenario-case-balance",
+      "what": "Smallest case card relative to the largest",
+      "how": "Take each case's card box from its name to its last line. Divide the smallest extent along the direction the cases are laid out (width side by side, height stacked) by the largest. Multiply by 100.",
+      "min": 90.6,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed 99.7 (CBES), 99.9 (Landspítali) and 90.6 (Altagamma, whose base case carries a two-line definition) in 3 references. OBR draws no case boxes and is left out."
+    },
+    {
+      "id": "scenario-gutter-share",
+      "what": "Gap between adjacent case cards relative to their union",
+      "how": "Subtract the facing edges of adjacent case cards along the direction they are laid out. Divide by the union extent of all case cards in that direction. Multiply by 100.",
+      "min": 1.2,
+      "max": 6.9,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed 1.30 (CBES, columns of one table), 5.48 (Altagamma) and 6.82 (Landspítali) in 3 references, min rounded down and max rounded up."
+    }
+  ]
+}

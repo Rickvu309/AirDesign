@@ -6,8 +6,15 @@ export const bigNumber = definePart({
   name: "big-number",
   group: "text",
   tier: "simple",
-  props: { name: text("Number"), text: text(""), emphasis, size: choice(["regular", "small"], "regular") },
+  props: { name: text("Number"), text: text(""), emphasis, size: choice(["regular", "medium", "small"], "regular") },
   variants: emphases,
-  settings: { styles: { regular: "bigNumber", small: "heading" }, figures: "tabular" },
-  build: ({ size, ...words }, { styles, figures }) => textLayer(words, { style: styles[size], figures }),
+  settings: {
+    looks: {
+      regular: { style: "bigNumber" },
+      medium: { style: "bigNumber", size: "{part.big-number.medium}" },
+      small: { style: "heading" },
+    },
+    figures: "tabular",
+  },
+  build: ({ size, ...words }, { looks, figures }) => textLayer(words, { ...looks[size], figures }),
 })

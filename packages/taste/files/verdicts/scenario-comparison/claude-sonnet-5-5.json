@@ -1,0 +1,792 @@
+{
+  "block": "scenario-comparison",
+  "definition": "sha256:bfc85370b38868fb575e2e261cad250942e7901467289936000301d26ff33887",
+  "checklist": "sha256:9d179ff40509aa2999a339a5a2f12110aa888620c5392f72ecd240a3fe769e28",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "Downside, Base case and Upside each give 2028 operating profit for one plan under different assumptions, not alternative options to pick from."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three cards."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "The cards are titled Downside, Base case and Upside."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card has an 'Assumes' list under its figure (volume, prices, steel costs)."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Every card shows likelihood, a $m operating profit for 2028, then volume, prices and steel costs in the same order."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The three grey cards are identical in size, fill and type weight; the 50% Base case is not enlarged or highlighted."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "All three cards carry '<n>% likely' (25%, 50%, 25%) in the same format."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside, Base case, Upside run left to right, with the middle case between the other two."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No title is drawn because the block is shown without a slide headline by design; it is a card comparison, not a chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline in the block; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is present, so none runs long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title to test; each card title leads with its case name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used; the measure and year are on each figure ('Operating profit, 2028')."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Each figure is '$31m' with 'Operating profit, 2028', so measure, unit and period are readable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black case names on pale grey are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Operating profit, 2028' names what each large figure is, and '25% likely' sits under its case name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same words (volume, prices, steel costs) are reused across the three Assumes lists."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels; the longest line fits its card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars in this block."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a humanist sans; the clinical style has no serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'm' for million in $31m; no new abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate '25% likely', 'Operating profit, 2028' and 'Assumes' on the pale card measure about 5.75:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items run subject plus verb plus change (Volume falls 3% a year, Prices stay flat, Steel costs rise 5% a year)."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Assumptions are neither sequential nor ranked, so bullets are right."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets are used in all three cards."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The 'Assumes' heading introduces each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a short clause, one sentence at most."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons; same round bullet on each item."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bullet text on pale grey cards is far above 4.5:1."
+      }
+    },
+    "consulting": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "The three cards are one 2028 operating-profit forecast under different assumptions, not options to choose between."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three cases."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Titled Downside, Base case, Upside."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Every card has an 'Assumes' list giving volume, price and steel-cost movements."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Each card runs likelihood, serif $m figure, 'Operating profit, 2028', then volume, prices, steel costs in order."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "The grey cards share one size, fill and type scale; Base case is not emphasised despite 50%."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "All three show '<n>% likely' in the same grey small type."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside, Base case, Upside left to right; the base case is in the middle."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No title is drawn because the block is shown alone by design; it is a card comparison, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is drawn."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title to test; each card leads with its case name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; the measure and year sit directly under each figure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "'$31m' with 'Operating profit, 2028' gives measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black case names on light grey are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Operating profit, 2028' tells the reader what each serif figure is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Volume, prices and steel costs are named identically in every Assumes list."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Case names and labels are in sans; only the big $m figures use a serif and they are not category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'm' after the dollar figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey '25% likely', 'Operating profit, 2028', 'Assumes' on the light grey card measure about 5.1:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets share the same subject-verb-change pattern in every card."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Not sequential or ranked; bullets fit."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets on all lists."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Assumes' introduces each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a short clause."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No semicolons, commas or conjunctions at line ends."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons; uniform bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bullet text on light grey is far above 4.5:1."
+      }
+    },
+    "editorial": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "Three beige cards show 2028 operating profit for one plan under three sets of assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three cases."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Downside, Base case and Upside are named at the top of each card."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card lists its assumptions under 'Assumes'."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Likelihood, serif $m figure, 'Operating profit, 2028' and the three assumptions appear in the same order in every card."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "All cards are the same size, fill and weight; the 50% case is not highlighted."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "25%, 50% and 25% likely appear on every card in one format."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside, Base case, Upside run in one direction with the base in the middle."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline is drawn; the block is shown alone by design and is a card comparison, not a chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline to judge."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; card titles lead with the case name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; measure and year sit under each figure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "'$48m' plus 'Operating profit, 2028' states measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black case names on beige are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Operating profit, 2028' identifies the big figure and 'likely' sits under each case name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Volume, prices and steel costs use the same words in every card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels and case names are sans; only the $m figures are serif, and they are values rather than category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'm' for million."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey '25% likely', 'Operating profit, 2028' and 'Assumes' on beige measure about 5.2:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet follows subject, verb, size of change."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Not sequential or ranked, so unnumbered."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Assumes' leads each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Bullets are short clauses."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bullet text on beige, far above 4.5:1."
+      }
+    },
+    "midnight": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "Three navy cards give one 2028 operating-profit outlook under different assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three cases."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "White titles read Downside, Base case, Upside."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card states volume, price and steel-cost assumptions under 'Assumes'."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Likelihood, figure, 'Operating profit, 2028' and three assumptions match line for line across the cards."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "Same card size, fill and white figure weight on all three; none is lit or enlarged."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "25%, 50%, 25% likely appear in the same grey-blue format."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside to Upside left to right with the base case in the middle."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline drawn; block shown alone by design and not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is drawn."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title to test; card titles lead with the case name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; the measure and year are under each figure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "'$62m' with 'Operating profit, 2028' gives measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White case names on dark navy are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Operating profit, 2028' names each large figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Volume, prices, steel costs are worded the same in every list."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing long to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text in a geometric sans."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'm' after the dollar figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue '25% likely', 'Operating profit, 2028', 'Assumes' on navy measure about 6.3:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets share one subject-verb-change shape."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Not ranked or sequential, so bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets throughout."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Assumes' leads each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is one short clause."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white bullet text on navy is far above 4.5:1."
+      }
+    },
+    "neutral": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "The cards are one 2028 profit forecast under different assumptions, not options to select."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three cases."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Downside, Base case, Upside titles."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "Each card lists volume, price and steel-cost assumptions under 'Assumes'."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Same lines in the same order on every card, from likelihood to the steel-cost bullet."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "Identical pale cards and type weights; no case is boosted."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "All three carry a '<n>% likely' line in one format."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside, Base case, Upside run in order left to right."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline is drawn because the block is shown alone by design; it is a card comparison, not a chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline in the block."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; each card title leads with the case name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; measure and year sit under each figure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "'$31m' and 'Operating profit, 2028' state the measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black case names on pale grey are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Operating profit, 2028' identifies each figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same plain words are used in all three Assumes lists."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text in a neutral grotesque sans."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'm' for million."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey '25% likely', 'Operating profit, 2028', 'Assumes' on the pale card measure about 5.4:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets use subject, verb and a size of change."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets are used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Assumes' introduces each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a short clause."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bullet text on pale grey is far above 4.5:1."
+      }
+    },
+    "technical": {
+      "scenario-one-plan": {
+        "answer": "yes",
+        "evidence": "Downside, Base case and Upside are three outcomes of one 2028 profit plan under different assumptions."
+      },
+      "scenario-case-count": {
+        "answer": "yes",
+        "evidence": "Three cards."
+      },
+      "scenario-named-cases": {
+        "answer": "yes",
+        "evidence": "Each card is titled with its case name."
+      },
+      "scenario-assumptions-stated": {
+        "answer": "yes",
+        "evidence": "'Assumes' lists volume, price and steel-cost movements in every card."
+      },
+      "scenario-same-measures": {
+        "answer": "yes",
+        "evidence": "Every card repeats likelihood, bold $m figure, 'Operating profit, 2028' and the same three assumptions in order."
+      },
+      "scenario-equal-prominence": {
+        "answer": "yes",
+        "evidence": "All three cards are the same size, fill and weight; none is highlighted."
+      },
+      "scenario-likelihood-complete": {
+        "answer": "yes",
+        "evidence": "Each card has '<n>% likely' in the same format."
+      },
+      "scenario-case-order": {
+        "answer": "yes",
+        "evidence": "Downside, Base case, Upside left to right with base in the middle."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No headline is drawn because the block is shown alone by design; it is a card comparison, not a chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline to evaluate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No title; card titles lead with the case name."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; measure and year sit under each figure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "'$62m' with 'Operating profit, 2028' gives measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy case names on pale blue-grey are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Operating profit, 2028' names each large figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain terms in all three Assumes lists."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text set in a technical sans."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard 'm' for million."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate '25% likely', 'Operating profit, 2028', 'Assumes' on pale card measure about 6.7:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets share one subject-verb-change shape."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Not sequential or ranked."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Assumes' introduces every list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a short clause."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy bullet text on pale card, far above 4.5:1."
+      }
+    }
+  }
+}
