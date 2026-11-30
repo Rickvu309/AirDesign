@@ -1,0 +1,576 @@
+{
+  "block": "now-next-later",
+  "definition": "sha256:f13e99527273ce14179e4fb01e810f25041f4ea0e7a29f4dba84bc1aeb21ba13",
+  "checklist": "sha256:cbb24dfc983f46912857e50ebdf526a70d9fbb773cff0f661ad64bb1b2a485ba",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "Now, Next and Later label the columns in that order from the left."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "The items describe achieved states, including stores opened, margin held and online orders doubled."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Each numbered line has a team tag underneath it, from Stores under item 1 to Stores under item 6."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "The entries use counts, markets and targets, with no dates printed."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Three near-term specifics, including 40 stores, narrow to two Next items and one broad Germany goal in Later."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Visible priority numbers run 1–3 in Now, 4–5 in Next and 6 by itself in Later."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "All cards have the same width and matching pale gray heading bands."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each line uses a subject and past result, such as stores opened, margin held or staff covered."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Each item carries one of the visible numerals 1 through 6."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The roadmap items are explicitly ranked by their numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A bold horizon heading introduces the numbered items in every card."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each numbered item states one short outcome."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every item ends at its final word with no trailing delimiter or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The list markers are numerals rendered in the same style and there are no pictograms."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate outcome text on white measures 14.42:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Stores, Commercial, People and Digital are single-word tags."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every team label fits in one line inside its chip."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The chips show owner names such as Stores and Commercial."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The owner labels use an initial capital and lowercase letters thereafter."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Each chip spells out its team name and all share the same color."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tags align with the item numbers below each entry, and first-entry tags share a row across the cards."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Stores chips and both Commercial chips use the same pale gray fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate letters on the pale gray tag fill measure 13.02:1."
+      }
+    },
+    "consulting": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "The gray bands read Now, Next and Later from left to right."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "The entries describe end states such as Nordic margin held at plan and online orders doubled in Benelux."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "A team chip follows each of the six outcomes, including People beneath peak shift coverage and Digital beneath online orders."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "The horizon headings and their six entries contain no calendar dates."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Now specifies a store count, margin and shift coverage, while Later leaves one broad country-level outcome after the two Next entries."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Each multi-item card puts its smallest priority number first, with 1 over 2 and 3 and 4 over 5."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "The three card edges enclose equal widths, and matching gray bands sit at the same height."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every numbered line names a subject and describes its result in the past tense."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The roadmap uses consecutive numbers 1 through 6 across the horizons."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Numbers make the roadmap's intended order explicit."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Now, Next and Later appear in bold above their entries."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each number introduces just one outcome statement."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The six statements have clean endings such as plan, shift and margins."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The only list markers are consistently styled numbers."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy outcome text on white measures 17.37:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The longest owner tag, Commercial, is ten letters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All owner tags, including both Commercial tags, occupy a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The badges name responsible teams, including Stores and People."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Each one-word team label has ordinary initial capitalization."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The label text distinguishes Commercial, Stores, People and Digital within identical fills."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The stacked chips start at their card's item-number edge, with peer tags at matching heights in the first row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The repeated Stores and Commercial tags use matching light gray fills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Navy type on the gray chips measures 15.24:1."
+      }
+    },
+    "editorial": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "The beige headers put Now first, Next second and Later third."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Statements such as staff covered every peak shift and Germany opened at Nordic margins describe results."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Each outcome has a square tag naming Stores, Commercial, People or Digital."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "None of the six outcomes contains a day, month, quarter or year."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "The Now column gives three concrete results, Next gives two, and Later gives one broad market result."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Items read in ascending priority number down both the Now and Next columns."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "The cream cards are equally wide and have matching tan header strips."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All six entries use the subject-plus-result form, including online sales started and online orders doubled."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Each of the six entries has a number, continuing across the three columns."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The six roadmap outcomes are visibly ranked."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The horizon labels directly introduce the lists in their respective cards."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item consists of one brief outcome clause."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every item finishes with its last word and no trailing mark or connector."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Consistent numerals mark the outcomes and no illustrative icons are used."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black outcome text on the warm cream background measures 15.44:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each of the six tags contains a single team name."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The tan chips are wide enough for their labels to fit on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The visible terms Stores, Commercial, People and Digital identify teams."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The four names use an initial capital and lowercase for the rest of the word."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The team names themselves convey ownership on uniformly tan tags."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each square tag begins beneath its item's numeral and the top tags align across the cards."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both instances of Stores and both instances of Commercial have the same tan fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark tag letters against tan measure 13.44:1."
+      }
+    },
+    "midnight": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "The navy cards are titled Now, Next and Later from left to right."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "The results describe what would be true, including held margins and doubled Benelux online orders."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Every numbered item has a pill with its owning team directly below."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "No entry contains a date and the time information is in the horizon headings."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Three detailed Now goals lead to two in Next and a single broad German opening goal in Later."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "Numbers 1, 2 and 3 read top to bottom in Now and 4 and 5 do the same in Next."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "Three equally wide dark cards share the same top band height and color."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item names an outcome with a subject and past verb, such as staff covered or sales started."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Pale numerals run from 1 through 6 across all three cards."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The visible sequence is numbered and priority is signaled."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A dark header band with a bright horizon name introduces each numbered list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every entry makes exactly one short outcome statement."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The last words of the outcomes have no trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The dark cards use numeral markers throughout, with no icons varying by item."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Pale outcome text against the navy card bodies measures 16.71:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "All four distinct owner tags are one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each dark pill displays its team name on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The pills identify teams, such as Digital underneath online orders."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "All owner names use one capital letter followed by lowercase."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The pale text names each team directly on matching dark fills."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Chips share the item-number edge in their cards, and the first chip in each card sits along the same row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Repeated Stores and Commercial tags keep the same dark slate fills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Pale text on the dark slate pill fill measures 14.34:1."
+      }
+    },
+    "neutral": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "Now, Next and Later progress from the nearest horizon at left to the farthest at right."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "The entries describe business results such as opening stores, holding margin and doubling online orders."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "Each item has an owner chip, including Commercial under margin and Stores under the Later market outcome."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "Counts and markets appear in the bullets, but no items carry a calendar date."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "Three specifics in Now give way to two results in Next and one market-wide goal in Later."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "The numbers rise top to bottom within each column, visibly placing higher priority first."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "The rounded cards have equal widths and matching light gray header bands."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each entry is a brief subject-plus-past-result clause, including stores opened and staff covered."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "All six visible entries are numbered in sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The numbered roadmap is visibly ordered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each numbered group sits beneath a bold horizon name."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item gives one sentence-length outcome."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Item text ends after its last word without trailing punctuation or a conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Numbers in the same type style mark all six items."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black outcome copy against white measures 17.63:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The chip labels are Stores, Commercial, People and Digital, each under 20 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "None of the six rounded chips wraps its label."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The chips label teams, including Stores beneath the first and last entries."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "The one-word labels are all capitalized in the same ordinary way."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The team names are spelled out within the corresponding gray chips."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each chip begins on its column's number alignment, with first-entry chips at the same height."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Stores and Commercial each repeat with identical pale gray fills."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black tag text on pale gray measures 16.00:1."
+      }
+    },
+    "technical": {
+      "nnl-horizons": {
+        "answer": "yes",
+        "evidence": "The three blue-gray title bands read Now, Next and Later in left-to-right order."
+      },
+      "nnl-outcomes": {
+        "answer": "yes",
+        "evidence": "Each item names a result, from 40 Benelux stores opened to Germany opened at Nordic margins."
+      },
+      "nnl-owner": {
+        "answer": "yes",
+        "evidence": "The six entries each carry a team below them, including Stores below the two-line Germany outcome."
+      },
+      "nnl-no-dates": {
+        "answer": "yes",
+        "evidence": "The left-to-right horizons carry the time information and the item text includes no dates."
+      },
+      "nnl-detail-falls": {
+        "answer": "yes",
+        "evidence": "The counts fall from three results to two to one, and the last goal applies to the whole German market."
+      },
+      "nnl-priority-order": {
+        "answer": "yes",
+        "evidence": "The roadmap starts its Now list at 1 and its Next list at 4, with lower priorities underneath."
+      },
+      "nnl-equal-columns": {
+        "answer": "yes",
+        "evidence": "The three equal-width cards use identical pale blue-gray heading bands."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The lines consistently state results using a subject and past verb, including margin held and orders doubled."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The ordered statements are numbered 1 to 6, with the wrapped final statement retaining one number."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The item numbers visibly identify the intended order throughout the roadmap."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list starts beneath its Now, Next or Later heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Germany opened at Nordic margins wraps visually but remains one short statement, as do the other entries."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All item endings are free of trailing punctuation and conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The consistent numbered markers carry the order and no icons appear in the lists."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy list text on pale blue-white measures 15.91:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Commercial is the longest tag at ten letters and the other owners use shorter single words."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The Later outcome wraps, while its Stores chip and all other owner labels remain single-line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags contain team names such as Commercial and Digital."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Every owner name begins with an uppercase letter and continues in lowercase."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The four team names make the labels clear using text on the shared fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each chip sits below its associated text with the same left inset as its item number, including after the wrapped Later item."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The repeated Stores and Commercial labels both retain their pale blue-gray background."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy tag lettering against the blue-gray chip measures 14.79:1."
+      }
+    }
+  }
+}

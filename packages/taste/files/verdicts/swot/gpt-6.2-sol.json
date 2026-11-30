@@ -1,0 +1,408 @@
+{
+  "block": "swot",
+  "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+  "checklist": "sha256:3d58a5d3bb0c6ec2cf656338c70343c4b3aef87d407797de249cce179f0a3e19",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "The four pale bands are labeled Strengths, Weaknesses, Opportunities and Threats."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Fleet, costs, tracking and turnover sit in the internal groups, while port growth, grants, rival activity and diesel belong to the external groups."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Strengths and Weaknesses read across the top, then Opportunities and Threats across the bottom."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "The two internal cards share the top row and the two external cards share the lower row."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "Strengths and Opportunities occupy the left column and Weaknesses and Threats the right."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Each box contains three short, concrete points, including fleet size and client concentration."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Entries describe current conditions such as missing tracking and diesel prices, with no action plan."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "Westport Haulage, FY26 appears once above the grid."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The entries are concise noun-led descriptions of conditions, such as Lowest cost per mile and No tracking after pickup."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The grid lists concurrent business factors with no steps or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A dot precedes each of the twelve unranked factors."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A bold label in each card introduces the points in its category."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single short phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The comma in One client, 34% of sales is internal and the item endings are clean."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Each item uses the same simple dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate list text on white measures 14.42:1, and the blue subject line on white measures 6.38:1."
+      }
+    },
+    "consulting": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "All four SWOT categories are named on their own cards."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "The upper row describes Westport's operations and exposure, while port volumes, grants, rivals and fuel costs are in the lower row."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Reading across each row yields Strengths, Weaknesses, Opportunities and Threats."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "The internal cards touch the same top row and the market-facing cards are adjacent below."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The helpful cards are stacked on the left and the harmful cards on the right."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Each group stops at three focused facts, such as 28% driver turnover and diesel up 18%."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The points describe assets, operating gaps and market conditions without assigning next actions."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "The blue heading identifies Westport Haulage and FY26 above the four cards."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The lists use short descriptive fragments such as Own fleet of 240 trucks and On-time delivery at 92%."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are independent factors within their categories without a displayed rank or timeline."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every independent factor has a round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold name in each gray card band introduces the list below."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "No bullet contains more than one sentence, and each is a compact fragment."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every item ends after its last word or number without a trailing separator."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same filled dot marks every item in all four groups."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy body type on white measures 17.37:1 and the blue subject heading measures 5.69:1."
+      }
+    },
+    "editorial": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "The tan card bands name all four groups explicitly."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Operating costs, fleet, customer mix and tracking are internal, while grants, industry supply and rival activity are in the external row."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "The top row reads Strengths then Weaknesses and the bottom row reads Opportunities then Threats."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "Strengths and Weaknesses sit alongside each other above the adjacent Opportunities and Threats cards."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The column at left contains the helpful categories and the column at right contains the harmful categories."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Three short factors per group distill the position into concrete details such as the 240-truck fleet and the 7,000-driver shortage."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Rivals up for sale and grants for new trucks are stated as circumstances, with no acquisition or investment instructions."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "The rust-colored line above the grid reads Westport Haulage, FY26."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The cards use brief descriptive fragments, including Two rivals up for sale and Grants for new trucks."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The factors coexist within an FY26 snapshot and no list shows a sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unordered facts are all introduced by dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each cluster has a bold category name in its own tan strip."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is one short phrase or description."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The bullet lines stop at the final words or figures without trailing delimiters."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The same round black dot precedes each line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark body copy on cream measures 15.44:1 and the rust subject line on cream measures 5.31:1."
+      }
+    },
+    "midnight": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "Four dark cards carry all four named SWOT groups."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Fleet size and driver turnover appear above, and forces such as port growth and diesel prices appear below."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Strengths is upper left, Weaknesses upper right, Opportunities lower left and Threats lower right."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "The rounded cards keep the two internal groups in one row and both external groups in the next."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "Strengths and Opportunities form the left column across from Weaknesses and Threats."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Each card gives three concise, distinct factors such as cost per mile, the absent tracking and the local rival."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The bullets report conditions such as client share and driver supply without prescribing responses."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "Westport Haulage, FY26 appears once in blue above the grid."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each group uses short descriptions centered on a condition or metric."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The SWOT facts have no visible chronology or priority order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each unordered business factor has a light dot bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold pale headings in the dark card bands introduce all four lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every bullet is a single abbreviated description."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The items end cleanly after their final number or word."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All bullets use identical filled pale circles."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Pale text against the navy card body measures 16.71:1 and the blue subject line measures 6.68:1."
+      }
+    },
+    "neutral": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "Four rounded cards are explicitly headed Strengths, Weaknesses, Opportunities and Threats."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Each operating capability or gap is in the upper row and each market factor, such as grants or industry driver supply, is in the lower row."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Row-wise reading starts at Strengths and ends at Threats, in S-W-O-T order."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "Internal categories sit side by side in the upper row, as do external categories in the lower row."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The left cards contain Strengths and Opportunities and the right cards contain Weaknesses and Threats."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "There are just three focused observations in each card, including specific figures for costs, service and risks where shown."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The four groups describe existing performance, gaps and external circumstances without listing tasks."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "The single blue subject line names Westport Haulage, FY26."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The bullets use concise condition labels such as A national rival nearby and A 7,000-driver shortage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The entries describe independent factors without a visible rank or sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dots mark all entries across the four unranked lists."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each gray band gives the category name immediately above its bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item stops after one short fragment."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "None of the bullet lines ends with a comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The four lists use one consistent black dot marker."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black body copy on white measures 17.63:1 and the blue subject line measures 5.90:1."
+      }
+    },
+    "technical": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "The 2-by-2 grid names Strengths, Weaknesses, Opportunities and Threats."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Company assets and operating gaps are in the upper row, and market demand, financing opportunities and external risks are in the lower row."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "The left-to-right order is Strengths and Weaknesses above Opportunities and Threats."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "The internal pair shares the upper row, and the external pair shares the lower row."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "yes",
+        "evidence": "The column split places Strengths and Opportunities at left, Weaknesses and Threats at right."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "The twelve bullets are restricted to three decision-relevant operating or market facts per card."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Figures like 92% on-time delivery and 18% diesel growth describe the situation without next steps."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "The heading Westport Haulage, FY26 appears once, above the first row."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The items read as short descriptive fragments, such as No tracking after pickup and Driver turnover at 28%."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The groups show snapshots of conditions with no visible ordering dependency."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every independent condition begins with a dark dot."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each blue-gray header band uses a bold title to introduce the three bullets within its box."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "One compact phrase is shown per bullet."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "None of the twelve items ends in a delimiter or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All markers are identical small circles."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy body type on pale blue-white measures 15.91:1 and the blue subject line measures 7.46:1."
+      }
+    }
+  }
+}

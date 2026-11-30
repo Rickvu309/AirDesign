@@ -18,14 +18,12 @@ export const listItem = definePart({
   variants: emphases,
   settings: {
     styles: { regular: "body", small: "body2", caption: "caption" },
-    color: { var: "text2" },
     spaceAfter: "{part.list-item.spaceAfter}",
   },
-  build: ({ size, marker, startAt, lastWords, ...words }, { styles, color, spaceAfter }) => {
+  build: ({ size, marker, startAt, lastWords, ...words }, { styles, spaceAfter }) => {
     const counted = marker === "number" && startAt > 1 ? { startAt } : {}
     return textLayer(words, {
       style: styles[size],
-      color,
       para: { list: marker, ...counted, spaceAfter },
       lastWordsTogether: lastWords === "together",
     })

@@ -64,7 +64,7 @@ function stepFrame(step: Step, key: string, at: number, kit: Kit): LayoutFrame {
         children: [
           kit.part("label", { name: "Action", text: action }),
           ...keysOf(points).map((point, index) =>
-            kit.part("list-item", { name: `Point: ${point}`, text: points[index]! }),
+            kit.part("list-item", { name: `Point: ${point}`, text: points[index]!, emphasis: "muted" }),
           ),
         ],
       },

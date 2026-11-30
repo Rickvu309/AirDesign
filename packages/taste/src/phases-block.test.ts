@@ -40,6 +40,7 @@ function drawn(props: object, theme = styles.find(({ id }) => id === "consulting
     size: (name: string) => doom.propOf(one(name).node, "text")!.style,
     shape: (name: string) => doom.propOf(one(name).node, "geometry"),
     fill: (name: string) => doom.propOf(one(name).node, "fills")?.[0],
+    lists: (name: string) => doom.propOf(one(name).node, "text")!.paras.map(({ list }) => list),
     problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
   }
 }
@@ -68,6 +69,12 @@ const named = (count: number, name: (at: number) => string) =>
   Array.from({ length: count }, (_, at) => ({ name: name(at), dates: "", activities: "Do the work" }))
 
 describe("the phases block", () => {
+  it("numbers each phase's activities as steps in order, and bullets them when their order does not matter", () => {
+    expect(drawn({}).lists("Activities: Enter Germany")).toEqual(["number", "number", "number"])
+    expect(drawn(programme).lists(`Activities: ${nameAt(1)}`)).toEqual(["number", "number"])
+    expect(drawn({ ...programme, marker: "bullet" }).lists(`Activities: ${nameAt(1)}`)).toEqual(["bullet", "bullet"])
+  })
+
   it("runs the phases left to right, each with its own activities under its own chevron", () => {
     const map = drawn(programme)
     expect([1, 2, 3].map((at) => map.text(`Phase: ${nameAt(at)}`))).toEqual([

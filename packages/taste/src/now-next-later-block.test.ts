@@ -63,8 +63,8 @@ describe("the now next later block", () => {
       [
         "40 Benelux stores opened",
         "Nordic margin held at plan",
-        "Every till staffed at peak",
-        "German shoppers reached online",
+        "Staff covered every peak shift",
+        "German online sales started",
         "Online orders doubled in Benelux",
         "Germany opened at Nordic margins",
       ].map((outcome) => `Item: ${outcome}`),

@@ -1,6 +1,6 @@
 {
   "block": "phases",
-  "definition": "sha256:736f141107c6879ecc9375e1dd27192cc53865c5ad61bc227a60755bcb4be65e",
+  "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
   "checklist": "sha256:17195bc5e4af3a36042446c8a22d16e5f18712d6b0b3a92e6f3f064f137a1e6e",
   "judge": {
     "vendor": "anthropic",
@@ -11,541 +11,541 @@
     "clinical": {
       "phases-one-direction": {
         "answer": "yes",
-        "evidence": "Three chevrons all point right, dated Q1–Q2 2027, Q3 2027, then Q4 2027–Q2 2028, with no return arrow."
+        "evidence": "Three chevrons point right in a single row, Pilot in the Nordics then Open in Benelux then Enter Germany, with no arrow or shape looping back."
       },
       "phases-count": {
         "answer": "yes",
-        "evidence": "I count three chevrons: Nordics, Benelux and Germany."
+        "evidence": "Exactly three phase chevrons are shown, within the 3 to 10 range."
       },
       "phases-short-names": {
         "answer": "yes",
-        "evidence": "'Pilot in the Nordics', 'Open in Benelux' and 'Enter Germany' are two to four words, each led by a verb or action word."
+        "evidence": "Names are 'Pilot in the Nordics', 'Open in Benelux' and 'Enter Germany', each three words or fewer of verb and place."
       },
       "phases-activities-under": {
         "answer": "yes",
-        "evidence": "Lists start at the left edge of their chevrons (x≈120, 684, 1248) and the longest lines end near 546, 1009 and 1673, inside each chevron."
+        "evidence": "Each numbered list starts at its chevron's left edge and its longest line ends well inside that chevron's width (for example the third list stops near x=1673 against a chevron ending at 1800)."
       },
       "phases-current-marked": {
         "answer": "yes",
-        "evidence": "Benelux is solid deep blue with white text and 'Now', Nordics is light blue marked 'Done', and Germany is pale grey with still-dark text."
+        "evidence": "'Open in Benelux' is the saturated dark blue with white text, the Nordics chevron is a lighter tint captioned 'Done', and the Germany chevron is pale but keeps full-strength dark bold text so it does not read as disabled."
       },
       "phases-durations": {
         "answer": "yes",
-        "evidence": "A quarter range sits directly under each named chevron, for example 'Q3 2027' below 'Open in Benelux'."
+        "evidence": "Each phase's dates sit directly under its own chevron in the same column: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name is centred inside its own chevron and each status line is flush beneath that chevron."
+        "evidence": "Each name sits inside its own chevron and each Done/Now/Later date line sits directly beneath that chevron, so it is clear which phase each label names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The 'Enter Germany' chevron and its 'Germany decision' bullet use the same word, and Benelux's 'Open' matches 'Open 40 stores'."
+        "evidence": "Labels use plain words (Done, Now, Later and place names) and the activity lists refer to the same stores, hubs and Germany without different terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Chevron names, status lines and bullets all run level across the white slide."
+        "evidence": "All chevron names and date lines are set horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest name, 'Pilot in the Nordics', fits in full on one line, so nothing needed shortening."
+        "evidence": "No category name is long; the longest label, 'Pilot in the Nordics', fits on one line inside its chevron."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide has chevrons and bullet columns but no horizontal bars with side labels, so the rule cannot apply."
+        "evidence": "The block has no horizontal bars with side labels, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Nothing marks this as a UK government chart, and the chevron names are in a sans serif anyway."
+        "evidence": "All labels are in a clean sans serif typeface."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only the ordinary forms Q1–Q4 and $14M appear; no phase name is abbreviated."
+        "evidence": "Only standard shorthand appears (Q1–Q2, $14M); nothing looks invented to make a label fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on deep blue, near-black on light blue and pale grey, and slate status lines on white all read clearly above 4.5:1."
+        "evidence": "White on the strong blue, dark on the light blue and pale grey chevrons, and slate-grey date lines on white all look well above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All nine bullets open with an imperative verb: Open, Read, Write, Sign, Price, Open, Take, Hire, Open."
+        "evidence": "Every item in each list starts with an imperative verb plus object: 'Open 40 stores…', 'Read margin…', 'Write the playbook…'; 'Sign…', 'Price…', 'Open…'; 'Take…', 'Hire…', 'Open…'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The bullets are work grouped within a dated phase with no stated order or rank; phase order comes from the chevrons and quarters."
+        "evidence": "The activities read as ordered steps and are numbered 1., 2., 3. under each phase."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Every activity under the three chevrons carries a small round bullet rather than a number."
+        "evidence": "The steps are ordered rather than interchangeable, so numbers rather than bullets are right and the rule is not broken."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "A named chevron plus a bold 'Done', 'Now' or 'Later' date line heads each group of three."
+        "evidence": "Each list is introduced by the chevron name above it and a 'Done/Now/Later · dates' line."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each bullet is a single short clause on one line, the longest being the board-decision item."
+        "evidence": "Every item is a single short clause of at most eight words."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma, 'and' or 'or'; lines stop at 'regions', 'monthly', '$14M' and the like."
+        "evidence": "No item ends in a semicolon, comma or 'and'; none has end punctuation at all."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "One identical round dot marks all nine items, so no icon change needs a meaning."
+        "evidence": "The lists use plain numerals with no icons, so there are no icon changes to explain."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The blue-grey bullet text on white is plainly legible, around 6:1."
+        "evidence": "Near-black list text on a white background is far above 4.5:1."
       }
     },
     "consulting": {
       "phases-one-direction": {
         "answer": "yes",
-        "evidence": "The row reads left to right from a Done pilot to Now to Later, and every point faces right."
+        "evidence": "Three right-pointing chevrons run left to right in time order with no return arrow."
       },
       "phases-count": {
         "answer": "yes",
-        "evidence": "Exactly three phases are drawn in one row, meeting the minimum."
+        "evidence": "Three phases are shown, inside the 3 to 10 range."
       },
       "phases-short-names": {
         "answer": "yes",
-        "evidence": "Names such as 'Enter Germany' and 'Open in Benelux' are brief action phrases."
+        "evidence": "'Pilot in the Nordics', 'Open in Benelux' and 'Enter Germany' are short verb-and-place names."
       },
       "phases-activities-under": {
         "answer": "yes",
-        "evidence": "Three separate columns hang below the three chevrons, with clear white gaps and no bullet spilling past its chevron's right end."
+        "evidence": "Each list begins at its chevron's left edge and its widest line stays inside the chevron's span (third list ends near x=1673 under a chevron to 1800)."
       },
       "phases-current-marked": {
         "answer": "yes",
-        "evidence": "The saturated bright blue Benelux chevron dominates; 'Done' tags the lilac pilot and 'Later' sits on a light grey chevron whose title stays dark and bold."
+        "evidence": "'Open in Benelux' is the vivid royal blue with white text and clearly dominates, the Nordics chevron is a paler periwinkle captioned 'Done', and the Germany chevron is light grey but its bold dark text is still fully legible."
       },
       "phases-durations": {
         "answer": "yes",
-        "evidence": "'Q4 2027–Q2 2028' is printed right below 'Enter Germany', and the other two names have their quarters likewise."
+        "evidence": "Dates are printed in the caption directly under each chevron: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Containment inside the chevron and shared left edges leave no doubt which phase each label and date describes."
+        "evidence": "Each label is inside or immediately beneath its own chevron, so what it names is unambiguous."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Germany' and 'Open' recur unchanged between chevron titles and bullet text; no synonym competes with a phase name."
+        "evidence": "Plain words (Done, Now, Later and place names) are used, matching the stores and hubs terms in the lists."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No text on the slide is rotated or stacked vertically."
+        "evidence": "All label text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "All three titles are short and shown whole with generous room in the chevrons."
+        "evidence": "No long category name appears; every phase name fits on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bar chart is present, only a chevron sequence, so there are no bar label edges to align."
+        "evidence": "There are no horizontal bars with labels beside them, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "This is a store-expansion plan, not a government chart, and its titles are sans serif regardless."
+        "evidence": "All text is set in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Quarter codes and the money suffix M are standard; no invented short form shows up."
+        "evidence": "Only conventional Q1/Q2 and $14M appear; no made-up abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy titles on lilac and light grey, white on vivid blue, and mid-grey date lines on white are all readable, the grey at about 5.5:1."
+        "evidence": "White on the vivid blue (about 5.7:1), near-black on periwinkle and light grey, and mid-grey date lines on white all read as passing AA."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each column's items are verb-first commands like 'Sign…' and 'Price…', matching across columns."
+        "evidence": "All nine items open with an imperative verb followed by an object, for example 'Hire 120 roles in two hubs' and 'Price the first ten leases'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "No bullet is presented as a numbered step or a priority; the only declared sequence is across phases, shown by arrows and dates."
+        "evidence": "The steps are numbered 1., 2., 3. in each column, showing their order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Black dot bullets lead every entry in all three columns."
+        "evidence": "The items read as ordered steps, so numerals are appropriate and no unordered list is mis-styled."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "For instance 'Now · Q3 2027' under the Benelux title introduces its three actions."
+        "evidence": "Each list sits under a chevron title and a status-and-dates line that introduce it."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "None of the nine entries contains a second sentence or a mid-line full stop."
+        "evidence": "Each item is one short clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Line endings such as 'store teams', 'ten leases' and '30 stores' carry no punctuation or conjunction."
+        "evidence": "No item ends with a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The bullet glyph never changes from column to column."
+        "evidence": "No icons are used, only numerals, so there is no icon variation."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Medium grey body text on pure white looks about 5.7:1, above the 4.5:1 floor."
+        "evidence": "Near-black list text on white is far above 4.5:1."
       }
     },
     "editorial": {
       "phases-one-direction": {
         "answer": "yes",
-        "evidence": "Tan, rust and cream arrows progress rightward in date order with no loop."
+        "evidence": "Three chevrons point right in one row from Nordics to Benelux to Germany with nothing looping back."
       },
       "phases-count": {
         "answer": "yes",
-        "evidence": "The cream slide shows three phase arrows."
+        "evidence": "Three phases are displayed, within 3 to 10."
       },
       "phases-short-names": {
         "answer": "yes",
-        "evidence": "Titles are at most four words, e.g. 'Pilot in the Nordics'."
+        "evidence": "Names are short verb-and-place phrases: 'Pilot in the Nordics', 'Open in Benelux', 'Enter Germany'."
       },
       "phases-activities-under": {
         "answer": "yes",
-        "evidence": "Bullet columns end around x=562, 1027 and 1691, each well within the chevron above it."
+        "evidence": "Each numbered list is left-aligned to its own chevron and its longest line (third list, near x=1691) ends before the chevron's right edge at 1800."
       },
       "phases-current-marked": {
         "answer": "yes",
-        "evidence": "The dark rust Benelux arrow with 'Now' stands out; the pilot is tan and labelled 'Done', and the cream Germany arrow is quiet but has black title text."
+        "evidence": "'Open in Benelux' is the deep rust chevron with white text, the Nordics chevron is a softer dusty rose captioned 'Done', and the Germany chevron is pale beige with dark bold text that is not dimmed."
       },
       "phases-durations": {
         "answer": "yes",
-        "evidence": "Every status line under a title gives its span, such as 'Done · Q1–Q2 2027' for the pilot."
+        "evidence": "Each phase's dates appear directly beneath its chevron in 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Titles sit in the middle of their arrows and the date lines share each arrow's left edge."
+        "evidence": "Names sit inside their chevrons and the status and date line sits right under the same chevron, so each label clearly names its phase."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The Germany bullet repeats 'Germany' exactly as the arrow titles it, and 'stores' is used consistently in all columns."
+        "evidence": "Plain terms (Done, Now, Later, store, hubs) are used consistently between labels and lists."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are set flat, including the long Later date line."
+        "evidence": "All label text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No title is long enough to be cut or abbreviated; each appears complete."
+        "evidence": "No long category names; each phase name is a short single line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no bars on this phase diagram, so right-edge alignment is not in play."
+        "evidence": "No horizontal bars appear, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "No UK government context is visible; the type is a grotesque sans in any case."
+        "evidence": "All labels are in a sans serif typeface."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "'Q3' and '$14M' are the only shortened forms and both are familiar."
+        "evidence": "Only standard Q1–Q2 and $14M shorthand appears; none invented for fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black on tan and cream, off-white on rust, and brown date lines on the cream ground are all comfortably legible."
+        "evidence": "White on rust (about 5.7:1), near-black on rose and beige, and warm dark-grey date lines on cream all look above AA thresholds."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Open/Read/Write, Sign/Price/Open and Take/Hire/Open keep one imperative pattern."
+        "evidence": "All items are imperative verb plus object, such as 'Sign the two staffing agencies' and 'Open the first 30 stores'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Items within a column are shown as a set of the period's work, with no ranking or step order claimed that numbers would need to carry."
+        "evidence": "Steps are numbered 1., 2., 3. under each phase, showing their order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round dark bullets, not digits, introduce each action."
+        "evidence": "The items are sequential steps, so numbering is right and no unordered list is wrongly numbered."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold brown status line directly above each trio acts as its heading, under the phase title."
+        "evidence": "Every list follows a chevron title and a 'Done/Now/Later · dates' line."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Each entry is one brief instruction that fits on a single line."
+        "evidence": "Each item is a single short clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "I see no trailing comma or semicolon on any of the nine brown lines."
+        "evidence": "No item ends in a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "All markers are the same filled near-black circle."
+        "evidence": "The lists use numerals only, with no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Warm brown-grey list text against off-white cream is roughly 6:1."
+        "evidence": "Near-black list text on the cream background is well above 4.5:1."
       }
     },
     "midnight": {
       "phases-one-direction": {
         "answer": "yes",
-        "evidence": "On the navy slide the three arrows advance rightward from 2027 into 2028 without doubling back."
+        "evidence": "Three chevrons point right in one row, ordered Nordics, Benelux, Germany, with no loop back."
       },
       "phases-count": {
         "answer": "yes",
-        "evidence": "Three chevrons span the slide width."
+        "evidence": "Three phases appear, inside the 3 to 10 range."
       },
       "phases-short-names": {
         "answer": "yes",
-        "evidence": "'Open in Benelux' and its neighbours are compact action names."
+        "evidence": "'Pilot in the Nordics', 'Open in Benelux' and 'Enter Germany' are short verb-and-place names."
       },
       "phases-activities-under": {
         "answer": "yes",
-        "evidence": "Each pale-grey list sits below one chevron, the widest (Germany, ending near 1699) stopping before its tip."
+        "evidence": "Each list starts at its chevron's left edge and stays within its width (first list's longest line ends near x=570, inside a chevron reaching 672)."
       },
       "phases-current-marked": {
         "answer": "yes",
-        "evidence": "Bright periwinkle Benelux pops against the navy; the muted blue pilot says 'Done', and the faint Germany arrow keeps a bright white title so it does not look disabled."
+        "evidence": "'Open in Benelux' is the bright light-blue chevron that stands out on the navy slide, the Nordics chevron is a mid navy captioned 'Done', and the Germany chevron is a darker navy but keeps bright white bold text so it is plainer rather than disabled."
       },
       "phases-durations": {
         "answer": "yes",
-        "evidence": "Dates accompany all three names on the line just below, e.g. 'Q3 2027' with Benelux."
+        "evidence": "Dates sit directly under each phase's chevron: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Even the dim Germany arrow clearly frames its title, with its date and list aligned beneath."
+        "evidence": "Each label is inside or immediately below its own chevron, so the thing named is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Chevron wording and bullet wording agree on 'Germany' and 'Open'; no phase is renamed below."
+        "evidence": "Labels use plain words (Done, Now, Later and place names) consistent with the list text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "White titles and grey dates are all level."
+        "evidence": "All label text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The three titles show in full without ellipsis or wrapping."
+        "evidence": "No label is long; each phase name fits on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The graphic is a chevron process, not horizontal bars, so this cannot fail."
+        "evidence": "There are no horizontal bars, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not identifiable as a UK government chart, and the face has no serifs."
+        "evidence": "All labels are in a sans serif typeface."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Nothing is condensed beyond Q-numbers and $14M."
+        "evidence": "Only conventional Q1–Q2 and $14M appear; no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on periwinkle, white on both navy-blue chevrons and grey-blue date lines on the near-black ground all exceed 4.5:1 by eye."
+        "evidence": "White on mid and deep navy, dark navy on bright blue, and light blue-grey date lines on the dark background all read well above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every line is a command beginning with its verb, from 'Open 40 stores' to 'Hire 120 roles'."
+        "evidence": "All items are imperative verb plus object, like 'Read margin and visits monthly' and 'Hire 120 roles in two hubs'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The columns do not present their actions as ordered steps or ranks, and the time order between phases is carried by the dates."
+        "evidence": "Steps are numbered 1., 2., 3. in each column."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Light dot bullets precede all entries."
+        "evidence": "The items are ordered steps, so numerals fit and the rule is not broken."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "'Later · Q4 2027–Q2 2028' and its two siblings lead into the lists below."
+        "evidence": "Each list is led by the chevron title and a status-and-dates line."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "No item runs past one clause or wraps to a second line."
+        "evidence": "Each item is one short clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullets end on bare words or figures with nothing trailing."
+        "evidence": "No item ends with a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "A single pale dot style is used in every column."
+        "evidence": "Only numerals are used, no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The muted grey-blue list text on deep navy stays clearly readable, about 7:1."
+        "evidence": "Near-white list text on the dark navy background is far above 4.5:1."
       }
     },
     "neutral": {
       "phases-one-direction": {
         "answer": "yes",
-        "evidence": "Pilot, Benelux and Germany run in a straight rightward line matching Done, Now, Later."
+        "evidence": "Three chevrons point right left to right in time order with nothing returning."
       },
       "phases-count": {
         "answer": "yes",
-        "evidence": "There are three phase shapes, no fewer."
+        "evidence": "Three phases are shown, within 3 to 10."
       },
       "phases-short-names": {
         "answer": "yes",
-        "evidence": "The two-word 'Enter Germany' and the slightly longer others are all quick action names."
+        "evidence": "Names are 'Pilot in the Nordics', 'Open in Benelux', 'Enter Germany', short verb-and-place phrases."
       },
       "phases-activities-under": {
         "answer": "yes",
-        "evidence": "The three columns share their chevrons' left edges and leave open space before the next column starts."
+        "evidence": "Each numbered list is left-aligned with its chevron and its longest line (third list near x=1691) ends inside the chevron's right edge at 1800."
       },
       "phases-current-marked": {
         "answer": "yes",
-        "evidence": "Strong royal blue singles out Benelux as 'Now'; light blue plus 'Done' marks the pilot, and Germany's very light fill has a fully dark title."
+        "evidence": "'Open in Benelux' is the saturated royal blue with white text, the Nordics chevron is a lighter periwinkle captioned 'Done', and the Germany chevron is a pale lavender-grey with full-strength dark text, plain but not disabled."
       },
       "phases-durations": {
         "answer": "yes",
-        "evidence": "Under 'Pilot in the Nordics' reads 'Q1–Q2 2027', and the other phases show their quarters in the same spot."
+        "evidence": "Each phase's dates sit under its own chevron: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "No leader lines are needed since each title is inside the shape it names."
+        "evidence": "Every label is inside or directly under its own chevron, so what it refers to is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The board item calls the market 'Germany', identical to the third arrow's title."
+        "evidence": "Plain terms (Done, Now, Later, stores, hubs) are used the same way in labels and lists."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every string reads normally left to right with no tilt."
+        "evidence": "All label text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Titles are brief and intact; the widest occupies under half of its chevron."
+        "evidence": "No label is long; each phase name is a short single line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No side-labelled bars exist on this slide, making the check inapplicable."
+        "evidence": "No horizontal bars appear, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "No sign of a government publication; the labels are plainly sans serif."
+        "evidence": "All labels are set in a sans serif typeface."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The text spells names out, abbreviating only quarters and millions."
+        "evidence": "Only standard Q1–Q2 and $14M appear; no abbreviation invented for fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on royal blue and black on the two light fills are strong, and the grey date lines on white are about 6:1."
+        "evidence": "White on royal blue (about 6:1), dark on periwinkle and pale grey, and grey date lines on white all look above AA."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The same verb-then-object form repeats, e.g. 'Write the playbook' and 'Price the first ten leases'."
+        "evidence": "All nine items are imperative verb plus object, for example 'Write the playbook with the store teams' and 'Take the Germany decision to the board'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Activities are listed per period without any stated ordering or ranking, so dots rather than numbers fit."
+        "evidence": "Steps are numbered 1., 2., 3. under each phase."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Nine black bullet dots mark nine unnumbered actions."
+        "evidence": "The items are sequential steps, so numerals are appropriate and nothing unordered is mis-numbered."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each trio follows a bold grey status heading tied to the arrow above."
+        "evidence": "Each list is introduced by its chevron title and a 'Done/Now/Later · dates' line."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "All entries are lone short phrases."
+        "evidence": "Every item is one short clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No end punctuation of any sort follows the last word of an item."
+        "evidence": "No item ends in a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "Bullets are uniform in shape, size and colour."
+        "evidence": "The lists use numerals only, no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Grey list text on white remains crisp, near 6:1."
+        "evidence": "Near-black list text on white is well above 4.5:1."
       }
     },
     "technical": {
       "phases-one-direction": {
         "answer": "yes",
-        "evidence": "Chevrons nest into each other from left to right and the dates only move forward."
+        "evidence": "Three chevrons point right in a single row in time order, with no loop back."
       },
       "phases-count": {
         "answer": "yes",
-        "evidence": "A three-stage chevron row is shown."
+        "evidence": "Three phases appear, within the 3 to 10 range."
       },
       "phases-short-names": {
         "answer": "yes",
-        "evidence": "None of the bold titles exceeds four words."
+        "evidence": "'Pilot in the Nordics', 'Open in Benelux' and 'Enter Germany' are short verb-and-place names."
       },
       "phases-activities-under": {
         "answer": "yes",
-        "evidence": "Right ends of the longest bullets (about 588, 1045, 1711) fall short of their chevrons' tips, so columns never overlap."
+        "evidence": "Each list starts at its chevron's left edge and its widest line (third list near x=1711) ends before the chevron's right edge at 1800."
       },
       "phases-current-marked": {
         "answer": "yes",
-        "evidence": "The dark blue 'Now' chevron is by far the heaviest; 'Done' names the dusty-blue first one and the near-white third keeps black text."
+        "evidence": "'Open in Benelux' is the deep blue chevron with white text, the Nordics chevron is a lighter grey-blue captioned 'Done', and the Germany chevron is a pale grey-blue with dark bold text that stays fully readable."
       },
       "phases-durations": {
         "answer": "yes",
-        "evidence": "Each time window is joined to its status word immediately beneath the phase title."
+        "evidence": "Dates are printed directly under each phase: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "A reader can pair each title, date and list by the single column they occupy."
+        "evidence": "Each label sits in or immediately below its own chevron, so the phase it names is clear."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording for the German market and for opening stores is the same in titles and bullets."
+        "evidence": "Labels use plain words (Done, Now, Later and place names) that match the list wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Chevron text and list text sit on level baselines."
+        "evidence": "All label text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No name is truncated; 'Pilot in the Nordics' appears whole."
+        "evidence": "No long names; every phase name fits on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "This block contains no horizontal bars to put labels beside."
+        "evidence": "The block has no horizontal bars with side labels, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "It is not shown as a UK government chart, and its lettering is sans serif."
+        "evidence": "All labels are in a sans serif typeface."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No coined acronym appears in titles or dates, only Q-codes and $14M."
+        "evidence": "Only standard Q1–Q2 and $14M appear; none looks invented to fit a label."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on dark blue, near-black on dusty blue and off-white fills, and slate headings on the pale ground are all well above threshold."
+        "evidence": "White on deep blue, dark on the grey-blue and pale chevrons, and slate date lines on near-white all look well above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All entries are imperatives with an object, so the grammar matches within and between columns."
+        "evidence": "All items start with an imperative verb plus object, such as 'Price the first ten leases' and 'Open the first 30 stores'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Nothing on the slide declares the actions inside a phase to be sequential or ranked; sequence is expressed at chevron level."
+        "evidence": "Steps are numbered 1., 2., 3. in every column."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Small dots precede each action and no numerals are used as markers."
+        "evidence": "The items are ordered steps, so numbering fits and the rule is not broken."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Bold slate lines beginning 'Done', 'Now' and 'Later' introduce the respective lists."
+        "evidence": "Each list is introduced by a chevron title and a status-and-dates line above it."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "Every bullet is a single statement occupying one row."
+        "evidence": "Each item is a single short clause."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Rows close without commas, semicolons or joining words."
+        "evidence": "No item ends in a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The same tiny dot is repeated for all items, with no variant icons."
+        "evidence": "Only numerals are used, no icons."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Slate-blue list text on the very pale blue background is around 7:1."
+        "evidence": "Near-black list text on the near-white background is far above 4.5:1."
       }
     }
   }
