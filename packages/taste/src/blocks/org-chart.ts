@@ -1,10 +1,7 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-
 import { BlockPropertyError, type Post, blockRules, filled, posts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
-import { laidOut } from "./laid-out.js"
 
 const rules = blockRules({ posts: 30, ranks: 5 })
 
@@ -109,21 +106,6 @@ function slot(kit: Kit, { post, rank }: Placed): Child {
   }
 }
 
-function fitChart(tree: TreeNode, theme: Theme, variables: Variables): void {
-  const room = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, room)
-  const chart = drawn?.children[1]
-  if (drawn === undefined || chart === undefined) return
-  if (chart.box.w > drawn.box.w)
-    refuse(
-      `the chart needs ${String(Math.ceil(chart.box.w))} px across and the body holds ${String(Math.floor(drawn.box.w))} px: collapse repeated peers into one post that states the count, such as "+4 regional managers", and expand a branch on its own slide`,
-    )
-  if (drawn.box.h > room)
-    refuse(
-      `the chart needs ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(room))} px: shorten the role names, or show the top ranks here and expand a branch on its own slide`,
-    )
-}
-
 export const orgChart = defineBlock({
   name: "org-chart",
   need: "explain",
@@ -167,7 +149,8 @@ export const orgChart = defineBlock({
     ]),
   },
   variants: [],
-  fit: fitChart,
+  advice:
+    'Collapse repeated peers into one post that states the count, such as "+4 regional managers", or show the top ranks here and expand a branch on its own slide.',
   build: ({ organisation, date, source, posts: heads }, kit) => {
     if (heads.length > 1)
       refuse(

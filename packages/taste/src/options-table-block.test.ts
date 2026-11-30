@@ -167,7 +167,7 @@ describe("the options table", () => {
     expect(refusal({ focus: "Cost over five years" })).toMatchObject({ field: "focus" })
     const criteria = Array.from({ length: 20 }, (_, at) => [`Criterion ${String(at + 1)}`, "+ Yes", "- No"])
     const tall = refusal({ rows: [["Criterion", "Build", "Buy"], ...criteria], focus: "" })
-    expect(tall).toMatchObject({ field: "rows" })
+    expect(tall).toMatchObject({ field: "box" })
     expect(tall.message).toMatch(/Keep the criteria that decide on this slide/)
   })
 })

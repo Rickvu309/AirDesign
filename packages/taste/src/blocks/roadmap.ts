@@ -1,4 +1,3 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import {
   BlockPropertyError,
   blockRules,
@@ -12,7 +11,6 @@ import {
 } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
-import { laidOut } from "./laid-out.js"
 import { defineBlock } from "./definition.js"
 
 const rules = blockRules({ month: 1, quarter: 3, half: 6, year: 12, mostPeriods: 12 })
@@ -156,16 +154,6 @@ function row(name: string, top: "{space.200}" | 0, bottom: "{space.100}" | 0, ch
     },
     children,
   }
-}
-
-function fitRoadmap(tree: TreeNode, theme: Theme, variables: Variables) {
-  const h = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, h)
-  if (drawn !== undefined && drawn.box.h > h)
-    throw new BlockPropertyError(
-      "items",
-      `roadmap: the workstreams need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Group the activities into a few delivery themes, or split the workstreams across slides with the same period.`,
-    )
 }
 
 export const roadmap = defineBlock({
@@ -425,5 +413,6 @@ export const roadmap = defineBlock({
       children: [header, ...workstreams.map(bandOf), ...track],
     }
   },
-  fit: fitRoadmap,
+  advice:
+    "Group the activities into a few delivery themes, or split the workstreams across slides with the same period.",
 })

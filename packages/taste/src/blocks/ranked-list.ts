@@ -1,10 +1,8 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, choice, type Emphasis, type Row, rows, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { chartHeader, focusMeaning, lit, printed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./definition.js"
-import { laidOut } from "./laid-out.js"
 
 const rules = blockRules({ most: 11, valueRoom: 0.12 })
 const orders = ["most first", "least first"] as const
@@ -127,17 +125,6 @@ function trackOf(
   }
 }
 
-function fitRows(tree: TreeNode, theme: Theme, variables: Variables) {
-  const h = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, h)
-  if (drawn === undefined || drawn.box.h <= h) return
-  const count = (tree.children?.[1]?.children?.length ?? 0) / 2
-  throw new BlockPropertyError(
-    "rows",
-    `ranked list: the header and ${String(count)} rows need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Keep the rows the title is about and sum the rest in one row named Rest, or give the items shorter names.`,
-  )
-}
-
 export const rankedList = defineBlock({
   name: "ranked-list",
   need: "prove",
@@ -228,5 +215,5 @@ export const rankedList = defineBlock({
       ],
     } satisfies LayoutFrame
   },
-  fit: fitRows,
+  advice: "Keep the rows the title is about and sum the rest in one row named Rest.",
 })

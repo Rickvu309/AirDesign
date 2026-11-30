@@ -1,4 +1,4 @@
-import type { Props, Theme, TreeNode, Variables } from "@airdesign/doom"
+import type { Doom, Props, Resolved, Variables } from "@airdesign/doom"
 import { type Schema, type Values, readProps } from "../block-props.js"
 import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
@@ -6,6 +6,7 @@ import type { Need } from "./needs.js"
 
 export type Minimum = { readonly w: number; readonly h?: number }
 export type Room = Partial<Pick<Props["box"], "w" | "h">>
+export type Laid = { readonly doom: Doom; readonly drawn: Resolved; readonly variables: Variables }
 
 export function defineBlock<const S extends Schema, const F extends string = "default">(definition: {
   readonly name: string
@@ -19,7 +20,8 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly variants: readonly string[]
   readonly forms?: readonly [F, ...F[]]
   readonly build: (props: Values<S>, kit: Kit, form: F) => LayoutFrame | PartNode
-  readonly fit?: (tree: TreeNode, theme: Theme, variables: Variables, room: Room) => void
+  readonly advice?: string
+  readonly fit?: (laid: Laid) => void
 }) {
   const forms: readonly string[] = definition.forms ?? ["default"]
   const minimumFor = (form: string, props: Values<S>): Minimum => {

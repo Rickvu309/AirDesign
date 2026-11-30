@@ -1,9 +1,8 @@
-import type { Resolved, Theme, TreeNode, Variables } from "@airdesign/doom"
+import type { Resolved } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, focusIn, items, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
-import { laidOut } from "./laid-out.js"
+import { defineBlock, type Laid } from "./definition.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const band = { mode: "row", gap: "{gap.related}", padding: flat, align: "top-left" } as const
@@ -19,9 +18,8 @@ const grouping =
 const wordsIn = (node: Resolved): string =>
   (node.text?.lines ?? []).map((line) => line.runs.map((run) => run.text).join("")).join(" ")
 
-function fitPhases(tree: TreeNode, theme: Theme, variables: Variables) {
-  const drawn = laidOut(tree, theme, Number(variables["layout.region.body.h"]))
-  const chevrons = drawn?.children[0]?.children ?? []
+function fitPhases({ drawn }: Laid) {
+  const chevrons = drawn.children[0]?.children ?? []
   const first = chevrons[0]
   if (first !== undefined && first.box.w < first.box.h * rules.widthOverHeight)
     throw new BlockPropertyError(

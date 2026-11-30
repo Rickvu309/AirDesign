@@ -1,10 +1,8 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, focusIn, type Goal, goals, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
-import { defineBlock, type Room } from "./definition.js"
-import { laidOut } from "./laid-out.js"
+import { defineBlock } from "./definition.js"
 
 const rules = blockRules({ most: 7, nameShare: 46, trackShare: 20, wordsShare: 18 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -51,16 +49,6 @@ function headerOf(title: string, subtitle: string, kit: Kit): readonly Child[] {
       ],
     },
   ]
-}
-
-function fitProgressBars(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
-  const h = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, h, room)
-  if (drawn !== undefined && drawn.box.h > h)
-    throw new BlockPropertyError(
-      "goals",
-      `progress-bars: the goals need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Show the goals that carry the message here, or move them all to a table with a status column.`,
-    )
 }
 
 export const progressBars = defineBlock({
@@ -175,5 +163,5 @@ export const progressBars = defineBlock({
       children: [...headerOf(title, subtitle, kit), ...given.map(rowOf)],
     }
   },
-  fit: fitProgressBars,
+  advice: "Show the goals that carry the message here, or move them all to a table with a status column.",
 })

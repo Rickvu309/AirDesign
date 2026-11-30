@@ -206,7 +206,7 @@ describe("the before and after block", () => {
         after: "One national team keeps one record, counted on arrival and reconciled the same week every month",
       })),
     })
-    expect(tall).toMatchObject({ field: "aspects" })
-    expect(tall.message).toMatch(/a slide's body holds/)
+    expect(tall).toMatchObject({ field: "box" })
+    expect(tall.message).toMatch(/a slide's body holds 680 px\. .*split them across slides/)
   })
 })

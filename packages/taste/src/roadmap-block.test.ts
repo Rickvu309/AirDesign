@@ -171,7 +171,7 @@ describe("the roadmap block", () => {
     [{ workstreams: ["Open stores", "Grow online", "People"] }, "workstreams", "People"],
     [{ period: "month", items: [{ ...plan.items[0]!, end: "2028-06" }, plan.items[2]!] }, "period", "quarter"],
     [{ focus: "Launch" }, "focus", "Pilot"],
-    [crowded, "items", "delivery themes"],
+    [crowded, "box", "delivery themes"],
   ])("refuses %j, naming %s", (change, field, said) => {
     expect(() => block("roadmap", { ...plan, ...change }, { theme, size })).toThrow(
       expect.objectContaining({ field, message: expect.stringContaining(said) }),

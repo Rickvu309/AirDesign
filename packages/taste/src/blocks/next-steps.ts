@@ -1,10 +1,9 @@
-import type { Resolved, Theme, TreeNode, Variables } from "@airdesign/doom"
+import type { Resolved } from "@airdesign/doom"
 
 import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
-import { defineBlock, type Room } from "./definition.js"
-import { laidOut } from "./laid-out.js"
+import { defineBlock, type Laid } from "./definition.js"
 
 type Step = Item<"step" | "owner" | "date" | "party">
 
@@ -101,20 +100,12 @@ const wrappedLines = (node: Resolved): readonly number[] => [
   ...node.children.flatMap(wrappedLines),
 ]
 
-function fitSteps(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
-  const h = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, h, room)
-  if (drawn === undefined) return
+function fitSteps({ drawn }: Laid) {
   const longest = Math.max(0, ...wrappedLines(drawn))
   if (longest > stepRules.lines)
     throw new BlockPropertyError(
       "steps",
       `next-steps: a step wraps to ${String(longest)} lines at ${String(Math.floor(drawn.box.w))} px and a step reads in at most ${String(stepRules.lines)}. Shorten it, or split it into two steps.`,
-    )
-  if (drawn.box.h > h)
-    throw new BlockPropertyError(
-      "steps",
-      `next-steps: the steps need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Keep the steps that start the work and give the rest a plan table with owners and dates.`,
     )
 }
 
@@ -193,5 +184,6 @@ export const nextSteps = defineBlock({
       ],
     }
   },
+  advice: "Keep the steps that start the work and give the rest a plan table with owners and dates.",
   fit: fitSteps,
 })

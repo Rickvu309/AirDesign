@@ -1,8 +1,6 @@
-import type { Props, Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import { defineBlock, type Room } from "./definition.js"
-import { laidOut } from "./laid-out.js"
+import { defineBlock } from "./definition.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const counts = blockRules({ points: 6 })
@@ -28,22 +26,6 @@ const pointsIn = (property: string, written: string): readonly string[] => {
       `swot: ${property} has ${String(lines.length)} points and a group holds at most ${String(counts.points)}. Cut to the points that decide the position, or give ${property} its own slide and keep the four groups as the summary.`,
     )
   return lines
-}
-
-function fitBody(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
-  const h = Number(variables["layout.region.body.h"])
-  const props = tree.props as Props
-  const drawn = laidOut(tree, theme, h, room)
-  if (drawn === undefined || drawn.box.h <= h) return
-  const origin = props.origin as { props: Readonly<Record<string, string>> }
-  const pointsOf = (property: string) => pointsIn(property, origin.props[property]!).length
-  const longest = groups
-    .map(({ property }) => property)
-    .reduce((most, each) => (pointsOf(each) > pointsOf(most) ? each : most))
-  throw new BlockPropertyError(
-    longest,
-    `swot: these points need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px, even in smaller words. Cut each group to the points that decide the position, or give ${longest} its own slide and keep the four groups as the summary.`,
-  )
 }
 
 const groupProperty = (title: string, sample: string) =>
@@ -117,5 +99,6 @@ export const swot = defineBlock({
       ],
     }
   },
-  fit: fitBody,
+  advice:
+    "Cut each group to the points that decide the position, or give the fullest group its own slide and keep the four groups as the summary.",
 })

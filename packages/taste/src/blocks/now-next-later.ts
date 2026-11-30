@@ -1,9 +1,7 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, type Item, items, keysOf, names } from "../block-props.js"
+import { BlockPropertyError, blockRules, type Item, items, names, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
-import { defineBlock, type Room } from "./definition.js"
-import { laidOut } from "./laid-out.js"
+import { defineBlock } from "./definition.js"
 
 type Priority = Item<"horizon" | "outcome" | "team" | "date">
 
@@ -87,16 +85,6 @@ function columnsOf(horizons: readonly string[], given: readonly Priority[]) {
   return columns
 }
 
-function fitHorizons(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
-  const h = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, h, room)
-  if (drawn === undefined || drawn.box.h <= h) return
-  throw new BlockPropertyError(
-    "items",
-    `now-next-later: these items need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Group the fullest horizon's items into fewer outcomes, or place the block wider.`,
-  )
-}
-
 export const nowNextLater = defineBlock({
   name: "now-next-later",
   need: "plan",
@@ -161,5 +149,5 @@ export const nowNextLater = defineBlock({
       children: columns,
     }
   },
-  fit: fitHorizons,
+  advice: "Group the fullest horizon's items into fewer outcomes.",
 })

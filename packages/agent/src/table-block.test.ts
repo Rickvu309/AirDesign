@@ -138,8 +138,10 @@ describe("an agent places a table block", () => {
     const rows = [["Region", "Sales"], ...Array.from({ length: 20 }, (_, at) => [`Region ${String(at + 1)}`, "4.2"])]
     const answer = await by.call("execute", { deck, script: place(slides[0]!, { rows }) })
     expect(answer.ok).toBe(false)
-    expect(answer.fields).toMatchObject({ verb: "insert", field: "rows" })
-    expect(answer.fields.note).toMatch(/the header and 20 rows need \d+ px and a slide's body holds 680 px/)
+    expect(answer.fields).toMatchObject({ verb: "insert", field: "box" })
+    expect(answer.fields.note).toMatch(
+      /table: at \d+ px wide this needs \d+ px of height and a slide's body holds 680 px/,
+    )
   })
 
   it("draws a plan table, and lists both tables in the kit with their properties on demand", async () => {

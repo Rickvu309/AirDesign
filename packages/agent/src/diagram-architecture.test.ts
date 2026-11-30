@@ -208,6 +208,6 @@ describe("the architecture block", () => {
       ],
       path: [],
     }
-    expect(await said(crowded)).toMatch(/collide|needs \d+ px/)
+    expect(await said(crowded)).toMatch(/overlaps|needs \d+ px/)
   })
 })

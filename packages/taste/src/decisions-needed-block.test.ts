@@ -154,8 +154,8 @@ describe("decisions needed", () => {
 
   it("refuses more decisions than a slide's body holds, with the room they need", () => {
     const tall = refusal({ decisions: many(7).map((each) => decision({ ...each, options: "+ a\nb\nc\nd" })) })
-    expect(tall.field).toBe("decisions")
-    expect(tall.message).toMatch(/need [0-9]+ px and a slide's body holds 680 px/)
+    expect(tall.field).toBe("box")
+    expect(tall.message).toMatch(/needs [0-9]+ px of height and a slide's body holds 680 px/)
     expect(tall.message).toContain("backup slide")
   })
 

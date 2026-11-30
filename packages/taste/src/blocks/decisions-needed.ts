@@ -1,10 +1,7 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
-
 import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
-import { defineBlock, type Room } from "./definition.js"
-import { laidOut } from "./laid-out.js"
+import { defineBlock } from "./definition.js"
 import { gridOf, ruledRows, shared, stacked, underRule } from "./table.js"
 
 type Decision = Item<"decision" | "options" | "decides" | "date">
@@ -157,16 +154,6 @@ function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
   }
 }
 
-function fitDecisions(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
-  const h = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, h, room)
-  if (drawn === undefined || drawn.box.h <= h) return
-  throw new BlockPropertyError(
-    "decisions",
-    `decisions-needed: the decisions need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. ${advice}`,
-  )
-}
-
 export const decisionsNeeded = defineBlock({
   name: "decisions-needed",
   need: "plan",
@@ -210,5 +197,5 @@ export const decisionsNeeded = defineBlock({
       )
     return decisionsTable(decisions, kit)
   },
-  fit: fitDecisions,
+  advice,
 })

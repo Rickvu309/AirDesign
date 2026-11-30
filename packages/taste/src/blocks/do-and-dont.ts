@@ -1,6 +1,6 @@
 import { BlockPropertyError, blockRules, items, names } from "../block-props.js"
 import { defineBlock } from "./definition.js"
-import { fitTable, pairedFrame } from "./table.js"
+import { pairedFrame } from "./table.js"
 
 export const doAndDont = defineBlock({
   name: "do-and-dont",
@@ -51,13 +51,5 @@ export const doAndDont = defineBlock({
       pairs: pairs.map(({ do: right, dont: wrong }) => [right.trim(), wrong.trim()] as const),
     })
   },
-  fit: (tree, theme, variables, room) =>
-    fitTable(
-      "do-and-dont",
-      "Keep the pairs that matter on this slide and move the rest to a second do and don't.",
-      tree,
-      theme,
-      variables,
-      room,
-    ),
+  advice: "Keep the pairs that matter on this slide and move the rest to a second do and don't.",
 })

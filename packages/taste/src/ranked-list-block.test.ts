@@ -220,7 +220,7 @@ describe("the ranked list block", () => {
         ]),
         focus: "",
       },
-      "rows",
+      "box",
       "body",
     ],
   ])("refuses %j, naming %s", (change, field, said) => {
