@@ -99,7 +99,7 @@
     },
     {
       "case": "Twenty-five items",
-      "expected": "Group them under headings of at most seven items, in columns as WHO does by pause point; past about twenty items, split by stage across slides. Refuse a group of more than seven."
+      "expected": "Group them under headings of at most seven items and refuse a larger group. One column of one-line checks fills a slide's body at about ten items, and WHO's columns by pause point belong to a printed page, not to slide type sizes: past what the body holds at the width the block is placed in, refuse with the pixels needed and split by stage, a stage to a slide."
     },
     {
       "case": "A long item",

@@ -40,9 +40,9 @@ function drawn(props: object, look = "consulting", format = formats[0]!, w?: num
   }
 }
 
-const refusal = (props: object) => {
+const refusal = (props: object, w?: number) => {
   try {
-    drawn(props)
+    drawn(props, "consulting", formats[0], w)
   } catch (error) {
     return error as Error & { field?: string }
   }
@@ -64,11 +64,32 @@ describe("the checklist", () => {
         expect(drawn({}, id, format, least).problems).toEqual([])
       })
 
+  it("stays inside the slide's body at its own width and at its minimum in every style and format", () => {
+    for (const format of formats)
+      for (const { id, theme } of styles) {
+        const body = Number(variablesOf(theme, format.size)["layout.region.body.h"])
+        for (const w of [undefined, least])
+          expect(drawn({}, id, format, w).root.box.h, `${id} ${format.name} ${String(w)}`).toBeLessThanOrEqual(body)
+      }
+  })
+
+  it("refuses items that fit its own width but run past the body in the narrower box it is placed in", () => {
+    const items = Array.from({ length: 7 }, (_, at) => ({
+      group: at < 4 ? "Before opening" : "During opening week",
+      check: `Confirm item ${String(at + 1)} with the regional store teams`,
+      state: "to do",
+    }))
+    expect(drawn({ items }).problems).toEqual([])
+    const narrow = refusal({ items }, least)
+    expect(narrow).toMatchObject({ field: "items" })
+    expect(narrow.message).toMatch(/a stage to a slide/)
+  })
+
   it("heads each group and gives every item a box of its own, all in one column", () => {
     const { groups, rows, marks, markLeft, nameOf, textOf } = drawn({})
     expect(new Set(marks.map((mark) => Math.round(markLeft(mark))))).toEqual(new Set([0]))
     expect(groups.map(nameOf)).toEqual(["Group 1", "Group 2"])
-    expect(groups.map((group) => textOf(group.children[0]!))).toEqual(["Before opening", "Opening week"])
+    expect(groups.map((group) => textOf(group.children[0]!))).toEqual(["Before opening", "During opening week"])
     expect(rows.map(nameOf)).toEqual(Array.from({ length: 7 }, (_, at) => `Check ${String(at + 1)}`))
   })
 

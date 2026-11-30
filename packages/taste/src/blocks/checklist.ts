@@ -1,9 +1,9 @@
-import type { Theme, TreeNode, Variables } from "@airdesign/doom"
+import type { Props, Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { answers } from "../parts/tick-box.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock, type Room } from "./definition.js"
 import { laidOut } from "./laid-out.js"
 
 type Check = Item<"group" | "check" | "state">
@@ -90,13 +90,13 @@ export const checklist = defineBlock({
     items: items(
       ["group", "check", "state"],
       [
-        { group: "Before opening", check: "Sign the two staffing agencies", state: "done" },
+        { group: "Before opening", check: "Sign two staffing agencies", state: "done" },
         { group: "Before opening", check: "Agree the opening range", state: "done" },
         { group: "Before opening", check: "Train the store managers", state: "to do" },
         { group: "Before opening", check: "Fit out the first ten stores", state: "to do" },
-        { group: "Opening week", check: "Staff every till at peak hours", state: "to do" },
-        { group: "Opening week", check: "Check stock cover each morning", state: "to do" },
-        { group: "Opening week", check: "Book the regional TV spots", state: "not applicable" },
+        { group: "During opening week", check: "Staff every till at peak", state: "to do" },
+        { group: "During opening week", check: "Check stock every morning", state: "to do" },
+        { group: "During opening week", check: "Book the regional TV spots", state: "not applicable" },
       ],
       { min: 1, max: 20 },
     ),
@@ -128,9 +128,10 @@ export const checklist = defineBlock({
       children: groups,
     }
   },
-  fit: (tree: TreeNode, theme: Theme, variables: Variables) => {
+  fit: (tree: TreeNode, theme: Theme, variables: Variables, room: Room) => {
     const h = Number(variables["layout.region.body.h"])
-    const drawn = laidOut(tree, theme, h)
+    const props = tree.props as Props
+    const drawn = laidOut({ ...tree, props: { ...props, box: { ...props.box, w: room.w ?? props.box.w } } }, theme, h)
     if (drawn !== undefined && drawn.box.h > h)
       throw new BlockPropertyError(
         "items",
