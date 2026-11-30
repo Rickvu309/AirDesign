@@ -1,0 +1,432 @@
+{
+  "block": "cause-and-effect",
+  "definition": "sha256:a1913d0bc465567974ab266b81b9148e5514e84990c6aa71da1be8b5ec1e2301",
+  "checklist": "sha256:eb748ba26fd6bc156373faf67976147019a820a62695b6fab6cdfb6c64ca1136",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "cause-one-effect": {
+        "answer": "yes",
+        "evidence": "The sole arrowhead enters the box reporting that late deliveries rose in Q3 2026."
+      },
+      "cause-effect-marked": {
+        "answer": "yes",
+        "evidence": "The effect has a blue fill and blue border beside five pale, borderless cause cards."
+      },
+      "cause-effect-stated-with-data": {
+        "answer": "yes",
+        "evidence": "The effect gives the increase from 4% to 11% and dates it to Q3 2026."
+      },
+      "cause-arrows-one-way": {
+        "answer": "yes",
+        "evidence": "The left-hand branches join a central horizontal line with a single right-pointing arrowhead."
+      },
+      "cause-secondary-less-bold": {
+        "answer": "yes",
+        "evidence": "Driver turnover above the main line and road closures below it use thinner branches and muted blue-gray text."
+      },
+      "cause-evidence": {
+        "answer": "yes",
+        "evidence": "The five cards cite HR records, the contract register, order logs, scanner logs and the highways agency."
+      },
+      "cause-presumed-marked": {
+        "answer": "yes",
+        "evidence": "Each card pairs its claim with a named source and a specific figure or date."
+      },
+      "cause-grouped-above-five": {
+        "answer": "yes",
+        "evidence": "The left column contains exactly five cause cards."
+      },
+      "cause-not-a-missing-thing": {
+        "answer": "yes",
+        "evidence": "The cards describe turnover, carrier exits, excess orders, scanner failures and road closures, ending in a rise in late deliveries."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The boxes describe delivery causes and an outcome, so the architecture rule does not apply."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes are causal claims and an outcome, with no C4 node types in use."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The cards explain operational events, so C4 responsibilities do not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The scanner card reports failures and downtime and does not represent a C4 container or component."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The outlined rectangle marks the delivery outcome in a cause-and-effect diagram, so a C4 key does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The connector merges causes into an outcome and contains no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue highlights the effect, with no C4 colour coding in use."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Even the muted blue-gray evidence text is clearly dark against the pale cause cards, and the effect uses dark text on light blue."
+      }
+    },
+    "consulting": {
+      "cause-one-effect": {
+        "answer": "yes",
+        "evidence": "The only arrowhead terminates at the right-hand statement about rising late deliveries in Q3 2026."
+      },
+      "cause-effect-marked": {
+        "answer": "yes",
+        "evidence": "The outcome sits in a periwinkle rectangle with a vivid blue outline, alongside unoutlined gray cause boxes."
+      },
+      "cause-effect-stated-with-data": {
+        "answer": "yes",
+        "evidence": "The outcome names a 4% to 11% increase in late deliveries in Q3 2026."
+      },
+      "cause-arrows-one-way": {
+        "answer": "yes",
+        "evidence": "A single arrow points right from the shared connector into the delivery outcome."
+      },
+      "cause-secondary-less-bold": {
+        "answer": "yes",
+        "evidence": "The top turnover and bottom storms cards use softer gray text and thinner connectors than the central route."
+      },
+      "cause-evidence": {
+        "answer": "yes",
+        "evidence": "HR records supply turnover rates, the contract register gives the end date, order and scanner logs quantify demand and downtime, and the highways agency supplies closure days."
+      },
+      "cause-presumed-marked": {
+        "answer": "yes",
+        "evidence": "Every cause has a supporting evidence line, from HR records at the top to the highways agency at the bottom."
+      },
+      "cause-grouped-above-five": {
+        "answer": "yes",
+        "evidence": "Five cause rows feed the outcome."
+      },
+      "cause-not-a-missing-thing": {
+        "answer": "yes",
+        "evidence": "Every left card describes a contributing event or condition, and the right card reports the measured increase in late deliveries."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The left boxes name delivery problems and the right box gives their effect, so the architecture rule does not apply."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The gray and periwinkle boxes are cause and effect, with no C4 nodes to type."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The slide describes causes of late deliveries and contains no C4 nodes with responsibilities."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The depots and scanners appear in cause statements, with no C4 containers or components shown."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The border draws attention to the late-delivery result, and no C4 shapes are used."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The junction funnels five causes into one arrow and has no BPMN decision gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Periwinkle distinguishes the outcome and gray identifies causes in a diagram without C4 colour coding."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The medium-gray supporting text is distinct on light gray, and the large effect uses nearly black lettering on periwinkle."
+      }
+    },
+    "editorial": {
+      "cause-one-effect": {
+        "answer": "yes",
+        "evidence": "All branches converge on the arrow entering the sole outcome, the rise in late deliveries in Q3 2026."
+      },
+      "cause-effect-marked": {
+        "answer": "yes",
+        "evidence": "The outcome has a warm terracotta border and peach fill, while the cause cards have plain beige fills."
+      },
+      "cause-effect-stated-with-data": {
+        "answer": "yes",
+        "evidence": "The peach box specifies late deliveries rising from 4% to 11% in Q3 2026."
+      },
+      "cause-arrows-one-way": {
+        "answer": "yes",
+        "evidence": "The beige cards feed a central line that ends with a right-pointing arrowhead at the effect."
+      },
+      "cause-secondary-less-bold": {
+        "answer": "yes",
+        "evidence": "The turnover and storms cards frame the central line above and below with muted brown text and finer connector strokes."
+      },
+      "cause-evidence": {
+        "answer": "yes",
+        "evidence": "The cards show turnover rates from HR, a contract end date, order volume against capacity, scanner downtime and highway closure days."
+      },
+      "cause-presumed-marked": {
+        "answer": "yes",
+        "evidence": "Each beige card names a record, log, register or agency to support its claim."
+      },
+      "cause-grouped-above-five": {
+        "answer": "yes",
+        "evidence": "There are five beige cause cards, from driver turnover through storm closures."
+      },
+      "cause-not-a-missing-thing": {
+        "answer": "yes",
+        "evidence": "The left cards describe events or conditions that contributed to the actual increase reported in the peach box."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The rectangles label operational events and their effect, so the architecture naming rule does not apply."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The beige and peach rectangles express cause and effect without C4 node types."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The cards state what happened to drivers, carriers, depots, scanners and roads, with no C4 responsibilities in use."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The only scanner box describes an incident, and no C4 containers or components appear."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The peach rectangle's outline marks the effect and does not encode any C4 shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The lines join before the delivery effect and show no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Beige and peach distinguish causal roles, with no C4 node colours in use."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The supporting brown text reads clearly on pale beige, and the outcome has large near-black lettering on light peach."
+      }
+    },
+    "midnight": {
+      "cause-one-effect": {
+        "answer": "yes",
+        "evidence": "The arrow enters just one box, which says late deliveries rose in Q3 2026."
+      },
+      "cause-effect-marked": {
+        "answer": "yes",
+        "evidence": "A bright blue outline and lighter blue fill distinguish the effect from the dark navy cause cards."
+      },
+      "cause-effect-stated-with-data": {
+        "answer": "yes",
+        "evidence": "The effect quantifies late deliveries at 4% and then 11%, with Q3 2026 stated."
+      },
+      "cause-arrows-one-way": {
+        "answer": "yes",
+        "evidence": "The gray branches join the middle connector, whose only arrowhead faces right into the effect."
+      },
+      "cause-secondary-less-bold": {
+        "answer": "yes",
+        "evidence": "Turnover and storms sit above and below the middle route with thinner branches and dimmer lettering than the bright central cards."
+      },
+      "cause-evidence": {
+        "answer": "yes",
+        "evidence": "The evidence lines name HR records, the contract register, order logs, scanner logs and the highways agency beside their findings."
+      },
+      "cause-presumed-marked": {
+        "answer": "yes",
+        "evidence": "All five navy cards give sourced details, including 31% turnover and 12 days of road closures on the outer branches."
+      },
+      "cause-grouped-above-five": {
+        "answer": "yes",
+        "evidence": "The diagram contains five navy cause cards feeding the blue outcome."
+      },
+      "cause-not-a-missing-thing": {
+        "answer": "yes",
+        "evidence": "The inputs are five observed circumstances, including scanner downtime and road closures, and the outcome is a rise in measured late deliveries."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The dark boxes label events and the blue box labels an effect, so architecture naming does not apply."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The slide shows late-delivery causes and an outcome without any C4 nodes."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The cards report events with evidence, with no C4 responsibilities to identify."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The scanner logs describe an operational problem and no C4 components or containers are drawn."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The brighter outline denotes the effect in this causal graphic, with no C4 shapes used."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The branches converge at a connector junction and no BPMN gateways are shown."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Dark navy marks the causes and brighter blue marks their outcome, with no C4 colour meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Even the dimmer blue-gray evidence text is visibly light on navy, and the outcome uses bright white on deep blue."
+      }
+    },
+    "neutral": {
+      "cause-one-effect": {
+        "answer": "yes",
+        "evidence": "The solitary arrowhead enters the box stating the Q3 2026 increase in late deliveries."
+      },
+      "cause-effect-marked": {
+        "answer": "yes",
+        "evidence": "A blue outline and lavender-blue fill make the effect box distinct from the pale gray cause boxes."
+      },
+      "cause-effect-stated-with-data": {
+        "answer": "yes",
+        "evidence": "The right box gives the 4% and 11% rates and names Q3 2026."
+      },
+      "cause-arrows-one-way": {
+        "answer": "yes",
+        "evidence": "All connections feed a shared line ending in a single rightward arrowhead at the effect."
+      },
+      "cause-secondary-less-bold": {
+        "answer": "yes",
+        "evidence": "The outer turnover and storm branches are above and below the midline and use thinner connectors and softer text."
+      },
+      "cause-evidence": {
+        "answer": "yes",
+        "evidence": "The source lines name HR records for turnover, the contract register for exits, order logs for capacity, scanner logs for downtime and the highways agency for closures."
+      },
+      "cause-presumed-marked": {
+        "answer": "yes",
+        "evidence": "Every cause card includes a named source and an observed measurement or date."
+      },
+      "cause-grouped-above-five": {
+        "answer": "yes",
+        "evidence": "The causes occupy five rows to the left of the effect."
+      },
+      "cause-not-a-missing-thing": {
+        "answer": "yes",
+        "evidence": "The left nodes describe things that happened or conditions that existed, and the effect is a measured increase in late deliveries."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The labels identify operational causes and an effect, so the architecture naming rule does not apply."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The gray cards are claims about delivery causes, and there are no C4 nodes to type."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The boxes describe incidents and their result without C4 elements that would carry responsibilities."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Scanners and depots are mentioned in reported causes, with no C4 component or container representation."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The bordered box shows the effect, and the diagram uses no C4 shape encoding."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The common connector joins causal branches and shows no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The fill distinguishes the outcome from the causes, without C4 colour coding."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Slate evidence lines remain clearly darker than the light gray cards, and the main outcome is nearly black against pale blue."
+      }
+    },
+    "technical": {
+      "cause-one-effect": {
+        "answer": "yes",
+        "evidence": "The only arrowhead meets the right-side box stating that late deliveries rose in Q3 2026."
+      },
+      "cause-effect-marked": {
+        "answer": "yes",
+        "evidence": "The effect is framed in a dark blue stroke with a deeper blue-gray fill than the five unframed pale cards."
+      },
+      "cause-effect-stated-with-data": {
+        "answer": "yes",
+        "evidence": "The result states a rise from 4% to 11% and places it in Q3 2026."
+      },
+      "cause-arrows-one-way": {
+        "answer": "yes",
+        "evidence": "The connections from the left converge into the horizontal arrow pointing right into the effect."
+      },
+      "cause-secondary-less-bold": {
+        "answer": "yes",
+        "evidence": "Turnover at the top and storm closures at the bottom use muted slate text and visibly finer branches than the central route."
+      },
+      "cause-evidence": {
+        "answer": "yes",
+        "evidence": "The five source lines cite HR records, a contract register, order logs, scanner logs and a highways agency for their respective claims."
+      },
+      "cause-presumed-marked": {
+        "answer": "yes",
+        "evidence": "All five cause statements carry named evidence, including the central comparison of 14,200 daily orders against 11,000 capacity."
+      },
+      "cause-grouped-above-five": {
+        "answer": "yes",
+        "evidence": "There are exactly five left-hand cause boxes."
+      },
+      "cause-not-a-missing-thing": {
+        "answer": "yes",
+        "evidence": "The cards describe turnover, carrier exits, excess demand, scanner failures and road closures, leading to an actual increase in late deliveries."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The boxes represent delivery causes and their effect, so no architecture naming rule applies."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The five cause statements and one outcome do not form a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each label conveys a cause or its result without any C4 nodes that would need responsibility text."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 component or container is shown, and the scanner mention belongs to a downtime report."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The right-hand border identifies the late-delivery effect, with no C4 shapes to explain in a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The shared connector gathers five causes and includes no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The blue-gray fill highlights the cause-and-effect outcome and does not encode a C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Slate and near-black text stand out against the pale blue-gray cards, and the effect uses large dark navy text on medium-light blue."
+      }
+    }
+  }
+}
