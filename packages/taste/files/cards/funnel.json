@@ -2,7 +2,7 @@
   "name": "funnel",
   "kind": "block",
   "layout": "sequence",
-  "job": "Stages that narrow, each holding what is left after the stage before it. Use it to show drop-off through stages the same set passes through; use a process flow when nothing is lost between steps, and a pyramid when the tiers are levels rather than survivors.",
+  "job": "Stages that narrow, each holding what is left after the stage before it. Use it to show drop-off through stages the same set passes through; use a process flow when nothing is lost between steps, and a pyramid when the tiers are levels rather than survivors. A selection funnel that counts what it screens, as in a medical or science deck, gives the count at every stage and the count dropped at every step; a qualitative screen names each stage's criterion and why items fell out, and may leave the counts out.",
   "references": [
     {
       "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic Final Report",
@@ -44,7 +44,7 @@
     },
     {
       "id": "funnel-loss-stated",
-      "rule": "Where a stage drops items, does the block say how many were dropped and why, beside the step where it happened?",
+      "rule": "Where a stage drops items, does the block say why beside the step where it happened, and, if the block shows drop-off in numbers, how many were dropped there?",
       "source": {
         "id": "FIELD-prisma-2020-statement",
         "section": "Fig 1 flow diagram: \"Records excluded (n= )\" beside \"Records screened\" and \"Reports excluded: Reason 1 (n= ) Reason 2 (n= ) Reason 3 (n= ) etc\" beside \"Reports assessed for eligibility\"; item 16b asks to explain why studies were excluded. The three references name a reason or criterion beside each stage but give no count"
