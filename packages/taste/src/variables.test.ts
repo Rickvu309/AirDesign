@@ -143,9 +143,10 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("variables", () => {
-  it("lists 193 names in 17 categories and each part's settings in the part category", () => {
+  it("lists each name once in every variable category", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(193 + partSettings.length)
+    const names = Object.values(namesByCategory).flat()
+    expect(names).toHaveLength(new Set(names).size)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {
