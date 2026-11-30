@@ -29,6 +29,11 @@ function checked(given: readonly Stage[]): readonly Stage[] {
   const named = given.map(({ name }) => name)
   const twice = named.find((name, at) => named.indexOf(name) !== at)
   if (twice !== undefined) refuse(`two stages are named "${twice}"; give each stage its own name`)
+  const [first] = given
+  if (first?.reason?.trim())
+    refuse(
+      `"${first.name}" is the first stage and loses nothing, so it takes no reason; add the stage it narrows from, or leave its reason empty`,
+    )
   given.forEach(({ name, count }, at) => {
     const before = given[at - 1]?.count
     if (typeof count === "number" && typeof before === "number" && count > before)
