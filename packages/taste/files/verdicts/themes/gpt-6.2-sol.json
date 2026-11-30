@@ -1,0 +1,384 @@
+{
+  "block": "themes",
+  "definition": "sha256:387273540df733d7b3e1462f20537a7a66bcc0eeedde754f8fb7e7cd6d2bc22b",
+  "checklist": "sha256:8e5f29b4c5c75a9855f2924ebf7c7ce44f53146007c5b9fe4b045848b146304b",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The headings say when managers need rotas, where staff swap shifts, and whose forecasts managers trust."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Every row has a direct quote about late rotas, WhatsApp swaps, or the forecast before Christmas."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "The speakers are identified by their store manager role and city: Lyon, Lille, and Nantes."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The three focused excerpts run 19, 21, and 25 words from top to bottom."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "The quotes are enclosed in quotation marks in the right column, behind a vertical dividing line."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Each row has the bold finding above a count on the left and a quote above its attribution in the same-width area on the right."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The rows say 12, 9, and 7 of 18 managers raised the respective themes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide contains findings, counts, and interview quotes in rows without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The bold findings introduce interview evidence rather than a plotted exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The interview counts are printed under the findings and there is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There are three finding labels, with no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The participant totals appear as supporting text under the findings, with no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The vertical rules divide quotations from findings and there is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The text reports manager interviews with no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Charcoal findings and quotes and the darker blue-gray counts and attributions read clearly on white."
+      }
+    },
+    "consulting": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The three statements name a need, a behavior, and a preference about rotas, swaps, and forecasts."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "The right side gives the Thursday-to-Monday scheduling quote, a WhatsApp quote, and the Christmas staffing quote."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Below each quote is the speaker’s role, Store manager, followed by a city."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The longest quote is the 25-word account of ignoring the system’s advice before Christmas."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "All quotes have quotation marks and sit to the right of a gray vertical rule."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Every row repeats the same left and right widths and the same finding, count, quote, and speaker layout."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The counts under the three findings are 12 of 18, 9 of 18, and 7 of 18 managers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The counts and quotes form a qualitative findings list without a statistical plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The three findings each sit beside a quote, without a chart exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide shows no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The bold headings are tied to individual interview findings and there is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The gray respondent counts are attached to individual findings and there is no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide has no system diagram amid the three evidence rows."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subject is manager feedback on staffing and there is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy findings and quotes and medium-dark gray secondary text are legible against white."
+      }
+    },
+    "editorial": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "All three headings assert concrete findings about advance notice, texting outside the app, and trust in local forecasts."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each finding sits next to a manager’s own words about the same issue."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "The attributions say Store manager and give Lyon, Lille, or Nantes, with no personal names."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Each quote takes two lines and the word counts are 19, 21, and 25."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "All three excerpts appear in quotation marks in a separate right-hand area marked by brown-gray vertical rules."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "In all three equal-width rows, findings sit above counts and quotes sit above attributions, with aligned dividers."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The three count lines credit 12, 9, and 7 of the 18 managers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The cream slide shows qualitative findings and their supporting evidence with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The statements have interview quotes as evidence and there is no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart is visible among the interview findings."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The cream slide has three row headings without an ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The numbers appear as counts beneath the headings and there is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The aligned rules divide text areas, with no C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The rota, swap, and staffing feedback appears without an IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black findings and quotes and dark brown-gray counts and attributions contrast with the cream surface."
+      }
+    },
+    "midnight": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The white headings state what managers need, how staff swap, and whose forecast managers trust."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "There is one direct manager excerpt in each of the three right-hand text areas."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "The speaker lines read Store manager, Lyon, Store manager, Lille, and Store manager, Nantes."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "All three excerpts fit within 25 words, with the holiday staffing excerpt the longest."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quoted words are marked with quotation marks and placed beside a light vertical rule on the right."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Equal-width rows repeat the same finding and count stack and the same quote and attribution stack."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The slate count lines show that 12, 9, and 7 managers raised the three findings."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark slide shows interview themes in three rows with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headings summarize what managers said, without an accompanying chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The dark slide contains no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The displayed headings go with individual themes and there is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Counts are printed under themes, with no statistical chart or its subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Three interview rows are visible without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide shows qualitative staffing findings without an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White findings and quotes and light slate counts and speaker lines contrast with deep navy."
+      }
+    },
+    "neutral": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The left headings state specific observations about rota deadlines, shift swapping, and local forecasting."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "One quote about each observation appears across from its theme."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Lyon, Lille, and Nantes distinguish the three speakers, each labeled Store manager."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The two-line excerpts contain 19, 21, and 25 words respectively."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "The excerpts sit in quotation marks to the right of gray rules, visibly separate from the findings."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "The three rows use the same widths and place the finding over its count and the quote over its attribution."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The counts show seven or more managers raised each individual finding."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide contains findings and interview excerpts without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The interview findings are text with supporting quotes and no charted exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart appears on the white slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The findings act as row headings and there is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The counts sit under each finding and there is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide has only text and vertical dividers, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The manager feedback is presented without an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark primary text and medium-dark gray counts and speaker labels stand out on white."
+      }
+    },
+    "technical": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "The headings identify a two-week rota need, off-app shift swaps, and greater trust in managers’ own forecasts."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each row pairs its finding with a direct quotation about rota timing, swaps, or holiday staffing."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "The three lines below the quotes identify store managers by role and city."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The three passages range from 19 to 25 words and each tells one short example."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotation marks and dark vertical dividers separate each right-hand quote from the theme at left."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "The rows have matching widths and dividers, with the same finding, count, quote, and speaker placement."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "The visible support counts are 12, 9, and 7 out of the same 18 managers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The pale blue-gray slide shows three findings with quotes and counts without a statistical plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Staffing observations are expressed in headings alongside interview excerpts without a chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The counts appear in text and there is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide has theme headings and no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The manager counts are labels within the rows and there is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide contains interview evidence without any C4 diagram elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The content concerns staffing interviews and contains no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy findings and quotes and dark slate counts and attributions stand out against pale blue-gray."
+      }
+    }
+  }
+}

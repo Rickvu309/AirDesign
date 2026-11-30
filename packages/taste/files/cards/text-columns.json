@@ -1,0 +1,170 @@
+{
+  "name": "text-columns",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Set two or three parallel ideas side by side, each a short heading over a few lines of text, when each idea needs more than a list item holds.",
+  "references": [
+    {
+      "title": "Intuit, Investor Day 2023 presentation",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 128,
+      "what was measured": "Three text columns under the caps headings SCALE, QUALITY AND EFFICIENCY and PRODUCT INNOVATIONS. Page [960, 540] pt, k=2.0. Columns x 104–559, 722–1200, 1361–1819 px; headings 32 px, text 28 px. Words per column 69, 47, 59. Narrowest column 455 px, about 30 characters a line. Measured tc-balance=95.2, tc-gutter-share=9.5, tc-heading-ratio=1.14, tc-words=47..69."
+    },
+    {
+      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
+      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "page": 20,
+      "what was measured": "Three trend columns, each a caps bold heading over a trend paragraph and an implications paragraph. Page [960, 540] pt, k=2.0. Columns x 86–657, 698–1271, 1310–1885 px; heading and text both 28 px (heading set apart by caps and weight). Words per column 94, 109, 90. Measured tc-balance=99.3, tc-gutter-share=2.2, tc-heading-ratio=1.0, tc-words=90..109."
+    },
+    {
+      "title": "McKinsey, AI for Luxury Real Estate, Luxury Market Summit 2026",
+      "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+      "page": 4,
+      "what was measured": "“Five beliefs”: five columns, each a large numeral over one sentence. Page [960, 540] pt, k=2.0. Columns x 108–384, 463–730, 818–1075, 1172–1464, 1527–1780 px; numerals 88 px, text 32 px. Words 10–14. Narrowest column 253 px, longest line 20 characters (“default productivity”). Measured tc-balance=86.6, tc-gutter-share=5.3, tc-heading-ratio=null (numeral headings, ratio 2.75), tc-words=10..14."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: council deck (2016)",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 24,
+      "what was measured": "Three numbered columns (Resources and Talent; Communication and Coordination; Execution and Accountability), each a bold heading over two marked points. Page [780, 540] pt, k=2.0. Columns x 297–656, 705–1060, 1114–1451 px; headings 31.7 px, text 28.1 px. Words 21, 22, 17. Narrowest column 337 px, longest line 24 characters. Measured tc-balance=93.9, tc-gutter-share=4.5, tc-heading-ratio=1.13, tc-words=17..22."
+    }
+  ],
+  "rules": [
+    {
+      "id": "tc-parallel",
+      "rule": "Are the columns ideas of one kind, with headings in one grammatical form (all noun phrases, or all verb phrases in one mood)?",
+      "source": {
+        "id": "MSL",
+        "section": "Make list items consistent in structure, for example all sentences or all fragments"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tc-equal",
+      "rule": "Are the columns equal in width, with headings on one baseline and their text starting at one height?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups: tiles in a group share height and width"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tc-order",
+      "rule": "Do the columns read left to right in an order that means something (importance, sequence or logic)?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups read left to right in order of importance"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tc-heading-set-apart",
+      "rule": "Is each column topped by a heading set apart from its text by weight, size, case or colour?",
+      "source": {
+        "id": "REF-INTUIT-INVESTOR-DAY-2023",
+        "section": "PDF p. 128, caps accent headings over 28 px text. Observed in 4 of 4 references (caps, bold or numerals)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "tc-heading-statement",
+      "rule": "Are the headings names or statements, not questions?",
+      "source": {
+        "id": "GOV-STRUCT",
+        "section": "Headings should not be questions: users want answers, not questions"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tc-similar-length",
+      "rule": "Are the columns' texts of similar length, the shortest at least half as long as the longest?",
+      "source": {
+        "id": "NNBL",
+        "section": "Keep items similar in length"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tc-not-comparison",
+      "rule": "Is the block free of an attribute-by-attribute comparison across columns, which belongs in a table?",
+      "source": {
+        "id": "NNCD",
+        "section": "Cards are not for comparison; inconsistent structure forces back-and-forth looking; use a list, grid or table"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tc-icons-all-or-none",
+      "rule": "If icons are used, does every column have one from one set, and does each column still read without its icon?",
+      "source": {
+        "id": "USIL",
+        "section": "Icon list: same icon treatment for every item; text carries the meaning"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 912 px: three columns of 288 px with 24 px gaps. A column must hold the heading word “Accountability” on one line at the heading size (286 px in Inter Bold 40 px) and the narrowest expert column's longest line, 20 characters (McKinsey Luxury Market Summit 2026 p. 4), at the text size (257 px in Inter 28 px). A smaller box is refused with the minimum named; never shrink the type."
+    },
+    {
+      "case": "Two columns and four columns",
+      "expected": "Two or three columns are the default; four is the most, each still at least 288 px. A fifth is refused: use a list, or the takeaways block for one-sentence points."
+    },
+    {
+      "case": "A long heading",
+      "expected": "Wrap to two lines; every column keeps the heading band of the tallest heading so the texts start level."
+    },
+    {
+      "case": "Long text in a column",
+      "expected": "Past about 60 words a column stops scanning: cut to the point or split the slide. Never shrink the type to fit."
+    },
+    {
+      "case": "A column with a heading but no text",
+      "expected": "Refuse: give it text or drop the column; headings alone are a list."
+    },
+    {
+      "case": "Columns that compare the same attributes",
+      "expected": "Refuse and point to the options table or a table: columns are for parallel ideas, not attribute grids."
+    }
+  ],
+  "measures": [
+    {
+      "id": "tc-balance",
+      "what": "Narrowest column relative to the widest",
+      "how": "Divide the narrowest column's text frame width by the widest. Multiply by 100.",
+      "min": 86.0,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry."
+    },
+    {
+      "id": "tc-gutter-share",
+      "what": "Gap between columns relative to the block width",
+      "how": "Subtract one column's right edge from the next column's left edge. Divide by the block width. Multiply by 100.",
+      "min": 2.0,
+      "max": 10.0,
+      "unit": "%",
+      "basis": "Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry."
+    },
+    {
+      "id": "tc-heading-ratio",
+      "what": "Heading size relative to the column text",
+      "how": "Divide the heading text size by the column text size, for word headings (numeral headings excluded).",
+      "min": 1.0,
+      "max": 1.15,
+      "unit": "ratio",
+      "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. McKinsey Luxury p. 4 uses numerals as headings and is excluded."
+    },
+    {
+      "id": "tc-words",
+      "what": "Words in one column's text",
+      "how": "Count the words in each column's text layers, heading excluded; report the smallest and largest.",
+      "min": 10,
+      "max": 109,
+      "unit": "words",
+      "basis": "Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry. The 90–109 word columns are a read-ahead report deck."
+    }
+  ]
+}
