@@ -91,6 +91,7 @@ export function level(fallback: number, most: number): Property<number> {
     type: `a whole number from 0 to ${String(most)}`,
     default: fallback,
     accepts: (value): value is number => Number.isInteger(value) && (value as number) >= 0 && (value as number) <= most,
+    options: Array.from({ length: most + 1 }, (_, at) => at),
   }
 }
 
@@ -296,6 +297,14 @@ export function reference(fallback: number | null, meaning = "a number, or null 
     type: meaning,
     default: fallback,
     accepts: (value): value is number | null => value === null || finite(value),
+  }
+}
+
+export function portion(fallback: number, meaning: string): Property<number> {
+  return {
+    type: `${meaning}, above 0 and at most 1`,
+    default: fallback,
+    accepts: (value): value is number => typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 1,
   }
 }
 

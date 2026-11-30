@@ -8,6 +8,7 @@ import { backdrop } from "./backdrop.js"
 import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
 import { boundary } from "./boundary.js"
+import { bubble } from "./bubble.js"
 import { bracket } from "./bracket.js"
 import { branch } from "./branch.js"
 import { caption } from "./caption.js"
@@ -15,6 +16,7 @@ import { card } from "./card.js"
 import { callout } from "./callout.js"
 import { cell } from "./cell.js"
 import { chevron } from "./chevron.js"
+import { colorScale } from "./color-scale.js"
 import { cycleArc } from "./cycle-arc.js"
 import { definition } from "./definition.js"
 import type { Group, Kit } from "./define-part.js"
@@ -23,6 +25,7 @@ import { deviceFrame } from "./device-frame.js"
 import { gridline } from "./gridline.js"
 import { header } from "./header.js"
 import { headerRow } from "./header-row.js"
+import { heatCell } from "./heat-cell.js"
 import { highlight } from "./highlight.js"
 import { iconBadge } from "./icon-badge.js"
 import { keycap } from "./keycap.js"
@@ -83,12 +86,14 @@ export const parts: readonly Part[] = [
   bigNumber,
   boundary,
   bracket,
+  bubble,
   branch,
   callout,
   caption,
   card,
   cell,
   chevron,
+  colorScale,
   cycleArc,
   definition,
   delta,
@@ -96,6 +101,7 @@ export const parts: readonly Part[] = [
   gridline,
   header,
   headerRow,
+  heatCell,
   highlight,
   iconBadge,
   keycap,
