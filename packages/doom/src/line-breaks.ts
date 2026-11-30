@@ -58,8 +58,10 @@ export function wordBoundary(char: string, next: string): boolean {
   return char === "\u00ad" || (char === space ? next !== space : isCjk(char) && isCjk(next))
 }
 
+export const fitSlack = (words: boolean): number => (words ? subpixel : tolerance)
+
 export function spansOf(glyphs: readonly Glyph[], first: number, rest: number, words: boolean): readonly LineSpan[] {
-  const slack = words ? subpixel : tolerance
+  const slack = fitSlack(words)
   const chars = glyphs.map((glyph) => glyph.char)
   const spans: LineSpan[] = []
   let start = 0

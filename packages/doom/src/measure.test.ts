@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { FontWidths } from "./line-breaks.js"
-import { type Text, type Theme, measureWith, textFromMarkdown } from "./index.js"
+import { type Text, type Theme, measureWith, measureWithLayout, textFromMarkdown } from "./index.js"
 import { textOf, theme } from "./sample-deck.js"
 
 const plain: Theme = {
@@ -203,4 +203,24 @@ it("sets tabular figures at the width of zero and carries them to the painted ru
   expect(width(tabular, plain, null).w).toBeCloseTo(20 * (0.6 * 3 + 0.25))
   expect(width(tabular, plain, null).lines[0]!.runs[0]).toMatchObject({ figures: "tabular" })
   expect(width(proportional, plain, null).lines[0]!.runs[0]).not.toHaveProperty("figures")
+})
+
+it("keeps a padded word on one line at the width it measured for itself, whatever engine lays it out", () => {
+  const charAdvance = 14.43
+  const face = { family: "Inter", weight: 400, style: "normal", variations: "" } as const
+  const strict = measureWithLayout(({ text, width }) => {
+    const fits = Math.min(text.length, Math.max(1, Math.floor(width / charAdvance)))
+    const ends = text.length * charAdvance <= width ? [text.length] : [fits, text.length]
+    return {
+      direction: "ltr",
+      lines: ends.map((end, at) => {
+        const start = at === 0 ? 0 : ends[at - 1]!
+        return { start, end, advance: (end - start) * charAdvance, faces: [{ start, end, face }] }
+      }),
+    }
+  })
+  const tag = words("Low", { padding: { t: 0, r: 12, b: 0, l: 12 } })
+  const own = strict(tag, plain, null)
+  expect(own.lines).toHaveLength(1)
+  expect(strict(tag, plain, own.w).lines.map(({ start, end }) => [start, end])).toEqual([[0, 3]])
 })
