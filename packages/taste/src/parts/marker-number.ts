@@ -1,0 +1,37 @@
+import { emphasis, emphases, text, whole } from "../block-props.js"
+import { definePart } from "./definition.js"
+import { textLayer } from "./text-layer.js"
+
+export const markerNumber = definePart({
+  name: "marker-number",
+  group: "annotation",
+  tier: "simple",
+  props: { name: text("Marker"), number: whole(1, 99), emphasis },
+  variants: emphases,
+  settings: {
+    size: "{part.marker-number.size}",
+    radius: "{part.marker-number.radius}",
+    fills: { default: "text", emphasised: "accent1", muted: "background2" },
+    inks: { default: "background", emphasised: "background", muted: "text2" },
+  },
+  build: ({ name, number, emphasis }, { size, radius, fills, inks }) => {
+    const layer = textLayer(
+      { name, text: String(number), emphasis: "default", align: "center" },
+      { style: "label", color: { var: inks[emphasis] }, figures: "tabular", alignV: "center" },
+    )
+    const { props } = layer
+    const written = props?.text
+    if (typeof written !== "object") throw new Error("marker-number: its number draws as text")
+    return {
+      ...layer,
+      props: {
+        ...props,
+        box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "fixed" },
+        radius,
+        fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
+        text: { ...written, resize: "fixed", wrap: "none", padding: { t: 0, r: 0, b: 0, l: 0 } },
+      },
+    }
+  },
+})

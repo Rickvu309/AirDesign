@@ -33,6 +33,14 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["part.status-mark.glyph", "part.status-mark.caution", 3],
   ["part.status-mark.glyph", "part.status-mark.negative", 3],
   ["part.status-mark.glyph", "part.status-mark.neutral", 3],
+  ["part.titled-box.outline", "color.surface.default", 1.2],
+  ["part.delta.good", "color.surface.default", 4.5],
+  ["part.delta.good", "color.surface.raised", 4.5],
+  ["part.delta.bad", "color.surface.default", 4.5],
+  ["part.delta.bad", "color.surface.raised", 4.5],
+  ["part.delta.neutral", "color.surface.default", 4.5],
+  ["part.delta.neutral", "color.surface.raised", 4.5],
+  ["part.quote.rule", "color.surface.default", 1.2],
 ]
 
 const channel = (hex: Hex, at: number) => {

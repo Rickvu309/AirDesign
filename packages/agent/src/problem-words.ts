@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
+import type { IconProblem } from "@airdesign/taste"
 
-export type Measured = doom.LayoutProblem | doom.ThemeProblem
+export type Measured = doom.LayoutProblem | doom.ThemeProblem | IconProblem
 export type Problem = Measured & { readonly note: string }
 
 function named(fold: doom.Doom, id: doom.NodeId): string {
@@ -49,6 +50,8 @@ export function problemNote(fold: doom.Doom, problem: Measured): string {
       return `${node}: ${problem.color} is not a theme colour, so a new template will not recolour it; the nearest is ${problem.to} (${doom.deckOf(fold).theme.colors[problem.to]}).`
     case "off-font":
       return `${node}: ${problem.font} is not the deck's heading or body font (${problem.to.join(", ")}).`
+    case "icon-off-style":
+      return `${named(fold, node)}: the ${problem.style} style uses no icons; remove this icon and let the words say what it meant.`
   }
 }
 

@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { problemRules } from "@airdesign/taste"
+import { iconProblems, problemRules } from "@airdesign/taste"
 
 import { namedIds, shownProblems } from "./budget.js"
 import type { DeckHost, Unmeasured } from "./deck-host.js"
@@ -83,14 +83,15 @@ export function listed(
 export async function layoutOf(host: DeckHost, fold: doom.Doom, touched: () => readonly doom.NodeId[]): Promise<Laid> {
   try {
     const slides = touched()
-    if (slides.length === 0 || host.measure === undefined) return { problems: [], layout: "untouched" }
+    const offStyle = worded(fold, iconProblems(fold, slides))
+    if (slides.length === 0 || host.measure === undefined) return { problems: offStyle, layout: "untouched" }
     const measured = await host.measure([fold])
-    if (typeof measured === "string") return { problems: [], layout: measured }
+    if (typeof measured === "string") return { problems: offStyle, layout: measured }
     const { measure, missing } = measured
     const boxes = new Map(slides.flatMap((slide) => [...doom.solveLayout(fold, slide, measure)]))
     const unread = doom.unmeasuredTexts(fold, slides, missing)
     return {
-      problems: worded(fold, doom.layoutProblems(fold, slides, measure, problemRules, missing)),
+      problems: [...worded(fold, doom.layoutProblems(fold, slides, measure, problemRules, missing)), ...offStyle],
       layout: "measured",
       boxes,
       unread,

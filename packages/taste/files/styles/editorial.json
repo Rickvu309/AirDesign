@@ -1,6 +1,7 @@
 {
   "id": "editorial",
   "name": "Editorial",
+  "icons": "none",
   "colors": {
     "text": "#231f1c",
     "background": "#fbf8f3",

@@ -15,10 +15,14 @@ type ThemePatch = {
   readonly variables?: VariableLayer
 }
 
+export const iconPolicies = ["none", "functional", "free"] as const
+export type IconPolicy = (typeof iconPolicies)[number]
+
 export type StyleVariant = { readonly name: string; readonly theme: Theme; readonly variables: VariableLayer }
 export type Style = {
   readonly id: string
   readonly name: string
+  readonly icons: IconPolicy
   readonly theme: Theme
   readonly variables: VariableLayer
   readonly variants: readonly StyleVariant[]
@@ -27,6 +31,7 @@ export type Style = {
 type StyleFile = {
   readonly id: string
   readonly name: string
+  readonly icons: string
   readonly powerPoint: { readonly map: string }
   readonly variables: VariableLayer
   readonly colors: unknown
@@ -61,11 +66,15 @@ function patched(
   )
 }
 
-function readStyle({ id, name, powerPoint: _powerPoint, variables, variants, ...values }: StyleFile): Style {
+const isPolicy = (value: string): value is IconPolicy => iconPolicies.some((each) => each === value)
+
+function readStyle({ id, name, icons, powerPoint: _powerPoint, variables, variants, ...values }: StyleFile): Style {
+  if (!isPolicy(icons)) throw new Error(`Invalid style ${id}.json: icons must be ${iconPolicies.join(", ")}`)
   const theme = parsed(values, `${id}.json`)
   return {
     id,
     name,
+    icons,
     theme,
     variables,
     variants: Object.entries(variants).map(([variant, patch]) => ({
@@ -107,6 +116,8 @@ export function styleMadeFrom(theme: Theme): { readonly style: Style; readonly v
   }
   return undefined
 }
+
+export const deckStyle = (theme: Theme): Style => (styleOf(theme) ?? styleMadeFrom(theme))?.style ?? neutralStyle
 
 export type StyleText = {
   readonly summary: string

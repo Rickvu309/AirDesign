@@ -134,7 +134,7 @@ The visual and layout choices an intent names for a slide or layer, such as its 
 _Avoid_: style, traits, fields
 
 **problem**:
-A code that `layoutProblems` measures on a slide (`overflow`, `overlap`, `line-crosses-text`, `rule-crosses-text`, `off-slide`, `small-text`, `lone-word`, `broken-word`, `low-contrast`) or `themeProblems` finds in an edit (`off-scale`, `off-palette`, `off-font`), with the layer and its numbers. Taste sets the limits as `ProblemRules`, and `packages/agent/src/problem-words.ts` words each one.
+A code that `layoutProblems` measures on a slide (`overflow`, `overlap`, `line-crosses-text`, `rule-crosses-text`, `off-slide`, `small-text`, `lone-word`, `broken-word`, `low-contrast`) or `themeProblems` finds in an edit (`off-scale`, `off-palette`, `off-font`), with the layer and its numbers. Taste's `iconProblems` adds `icon-off-style`, an icon in a style whose icon policy is `none`. Taste sets the limits as `ProblemRules`, and `packages/agent/src/problem-words.ts` words each one.
 _Avoid_: finding, note, warning
 
 **slide start**:

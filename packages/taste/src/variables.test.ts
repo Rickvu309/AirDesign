@@ -66,7 +66,13 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "dot",
     "marker.small",
     "marker",
-    "icon",
+    "icon.small",
+    "icon.medium",
+    "icon.large",
+    "avatar.small",
+    "avatar.medium",
+    "avatar.large",
+    "logo",
     "rule",
     "progress",
     "operator",
@@ -99,7 +105,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("layout.grid", ["columns", "gutter"]),
   ],
   radius: each("radius", ["none", "small", "medium", "large", "xlarge", "full", "card"]),
-  strokeWidth: each("stroke", ["hairline", "thin", "regular", "heavy"]),
+  strokeWidth: each("stroke", ["hairline", "thin", "regular", "heavy", "icon"]),
   strokeStyle: each("line", ["solid", "dashed", "dotted"]),
   shadow: each("shadow", ["soft", "lifted", "glow"]),
   opacity: each("opacity", [100, 200, 300, 400]),
@@ -122,9 +128,9 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("variables", () => {
-  it("lists 170 names in 17 categories and each part's settings in the part category", () => {
+  it("lists 177 names in 17 categories and each part's settings in the part category", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(170 + partSettings.length)
+    expect(Object.values(namesByCategory).flat()).toHaveLength(177 + partSettings.length)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {

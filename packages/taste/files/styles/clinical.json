@@ -1,6 +1,7 @@
 {
   "id": "clinical",
   "name": "Clinical",
+  "icons": "functional",
   "colors": {
     "text": "#212b32",
     "background": "#ffffff",

@@ -11,7 +11,7 @@ export const placementRules: PlacementRules = {
       gap: number("gap.group"),
       margin: number("layout.margin.side"),
       cardRadius: number("radius.card"),
-      iconSide: number("sizing.icon"),
+      iconSide: number("sizing.icon.large"),
       lineWeight: number("stroke.regular"),
       strokeWeight: number("stroke.thin"),
       shadowOpacity: number("opacity.300"),
