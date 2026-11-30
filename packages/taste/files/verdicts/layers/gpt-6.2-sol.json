@@ -1,0 +1,624 @@
+{
+  "block": "layers",
+  "definition": "sha256:cc061cd212e14258d3e59ae64c3132ab965e4a41b04272cca8ed01955daae802",
+  "checklist": "sha256:e94c746f260c862e0dc808f7115a104b2bb82a7593d04aef4530a7cd55b98e44",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "Thin white gutters separate neighboring bands, and every box stays inside its own band."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Channels, Products, Data and Infrastructure each occupy one gray band."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "One column descends from Channels to Products to Data to Infrastructure, with a label on each row."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "The rows group customer access points, banking offerings, data assets and infrastructure services separately."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "The boxes name broad capabilities or assets at their respective levels without exposing implementation detail."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "The captions say Products serves every channel, Data gives products a customer view, and Infrastructure runs and secures the data above."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "The three channel options sit in white boxes contained by the Channels band."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "Infrastructure is the lowest band and holds cloud hosting, identity and monitoring."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "The four left-aligned names use the same bold size and are larger than the box labels and captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every white box carries a name, from Mobile app through Monitoring."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The diagram groups banking capabilities by layer and shows no C4 node notation."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The gray rows describe the role of banking layers rather than C4 nodes."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The named boxes appear as layer members with no C4 container or component designation."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The white rectangular boxes repeat throughout the stack and carry no C4 shape code."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The slide contains bands and boxes with no BPMN decision points."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every member box is white, and the slide shows no C4 color categories."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black node names sit on white boxes, and dark blue-gray captions sit on pale gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit shows named architecture layers with no statistical data."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The text explains banking roles and presents no chart finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The top row is a Channels band in a stack, with no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Channels labels the first layer of the architecture exhibit, with no ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The sentences are layer captions in an architecture diagram with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a stack of banking layers with no C4 diagram notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Payments and Lending are named architecture elements, and the slide reports no financial figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The prominent band headings are near-black on pale gray."
+      }
+    },
+    "consulting": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "Each gray row borders only the gutter next to its immediate neighbor, with no spanning connector."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "There are four labeled gray strips, one each for Channels, Products, Data and Infrastructure."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "Channels, Products, Data and Infrastructure are named in descending order on a single stack."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "Mobile app and its peers are access channels, while the lower rows contain products, data assets and platform services respectively."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Items such as Lending and Ledger remain at the capability or asset level without showing workflows or internals."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "The lower captions explain shared products for channels, a unified customer view for products, and operation and security for data."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "Payments, Accounts and cards, and Lending sit inside Products as inset boxes."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "The bottom strip is Infrastructure, whose caption says it runs and secures the layers above."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "All band names align at the left in matching bold type larger than the member labels and gray captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All twelve inset boxes are labeled, including the center box in each row."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes are organized by banking layer without C4 notation."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The exhibit uses layer captions and contains no C4 node model."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Payments, Ledger and the other boxes are layer entries with no C4 containers or components depicted."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The repeated inset rectangles group layer members and encode no C4 shape meanings."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "There is no process flow or BPMN gateway in the four-row stack."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All twelve member boxes share a white fill with no C4 color encoding."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy labels stand against white boxes and the medium-dark gray captions against light gray rows."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The four strips describe banking architecture and present no statistical series."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit presents architecture roles and no chart finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The only prominent labels are band names, with no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The stack has architecture band labels and no ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Text beneath the boxes describes layer roles, with no statistical chart or subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The four functional bands show banking architecture without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The banking labels describe system capabilities without financial measures or reporting periods."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark navy headings have strong contrast on the light gray strips."
+      }
+    },
+    "editorial": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "The cream gutters are uninterrupted and no item reaches outside its beige band."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "The four beige strips each carry a distinct layer name with no repeated level."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "Four labeled strips progress from customer-facing Channels down through Products and Data to Infrastructure."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "The row contents are grouped as access surfaces, banking offerings, data assets and infrastructure capabilities."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Web banking, Accounts and cards, Ledger and Identity are broad entries, with no internals drawn beneath them."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "The captions describe Products serving channels, Data supplying the products' customer view, and Infrastructure running and securing data."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "The customer record, ledger and risk models remain inside the beige Data strip."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "The beige Infrastructure strip sits below every other level and includes cloud hosting."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "The left column uses the same large bold lettering for each band name, with smaller text inside the row."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each cream box contains a centered black name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The image depicts named banking layers with no C4 node notation."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Responsibilities are expressed as captions for banking layers, with no C4 nodes shown."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The cream boxes depict layer members without C4 container or component designation."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Uniform rectangles mark layer members throughout, with no C4 shape encoding."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The exhibit is a stack of capabilities and contains no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Cream fill is used for every member box and encodes no C4 distinctions."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black box names sit on cream, and the brown-gray captions remain distinct on light beige."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The labeled beige strips form a layer diagram without statistical data."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The diagram describes bank capabilities and shows no statistical exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The left-hand labels name layers and there is no ONS-style headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The top beige band is labeled Channels, and the diagram has no ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The sentences are captions about layer functions, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The scope is a banking stack depicted without C4 conventions."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The rows name banking capabilities without reporting values, units or time periods."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold, nearly black layer headings have strong contrast on beige."
+      }
+    },
+    "midnight": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "The dark separators run across the stack unbroken, and all boxes remain within a single row."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "One navy strip apiece is labeled Channels, Products, Data and Infrastructure."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "The labeled navy strips form one stack from Channels at the top to Infrastructure at the base."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "The boxes group access channels, banking products, data assets and enabling infrastructure in their own strips."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Each strip uses peer-level names, with no implementation paths or internals drawn in the dark boxes."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "The muted captions describe shared offerings for channels, a customer view for products, and running and securing the data above."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "The dark boxes for Cloud hosting, Identity and Monitoring are nested within Infrastructure."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "Infrastructure sits below Data as the strip that runs and secures the layers above."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "Each band name uses the same large white type at the left of its row and exceeds the size of the internal copy."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every inset dark box has a white label, including Risk models and Monitoring."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes are members of named banking layers and show no C4 node notation."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The visible captions explain the navy bands and no C4 node model is present."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The stacked boxes carry capability names without any C4 container or component designation."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Each member uses an identical dark rectangle and there is no C4 shape convention in play."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The dark rectangles contain capability names and show no BPMN gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All member boxes share one dark fill, with no C4 color categories."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White labels sit on near-black boxes and the light slate captions sit on dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide presents an architecture stack without statistical data."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The dark stack describes banking layers and presents no chart finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headings are band names and there is no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Channels names the first architecture band, with no ONS chart title shown."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The light slate captions state the layers' roles and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit uses four banking layers and shows no C4 diagram notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Payments and Lending label system capabilities without reported financial measures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large white band headings sit on dark navy."
+      }
+    },
+    "neutral": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "The white seams remain clear between rows, and no box or line crosses a seam."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Four distinct light gray bands represent the four named levels once each."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "A single labeled stack runs Channels, Products, Data and Infrastructure from top to bottom."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "The same-band boxes share a role, from the ways customers bank at the top to platform services at the bottom."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "The boxes give peer-level examples such as Mobile app and Branch tablets without expanding into details of either."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "Products supplies channels, Data supplies the product layer's customer view, and Infrastructure runs and secures data, as the captions state."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "Mobile app, Web banking and Branch tablets are inset boxes within Channels."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "The last light gray band is Infrastructure, containing hosting, identity and monitoring."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "All four band names align on the left in the same bold size, larger than the names and captions to their right."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every white rectangle displays a centered black name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The named rectangles are grouped by banking level without C4 node notation."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The sentences describe the roles of the four layers and no C4 nodes are depicted."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Entries such as Cloud hosting appear solely as members of a layer, with no C4 designation."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The uniformly sized inset rectangles carry no C4 shape or border code."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The four rows contain no decision symbols or BPMN workflow."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "White fill appears on every member box with no C4 color distinction."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black box labels sit on white, and dark gray captions sit on very light gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There are categorical descriptions of an architecture stack and no statistics."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The diagram describes layers without a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The four large labels name layers, and no ONS headline is present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide presents a layer stack without an ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The captions refer to the function of the adjacent boxes, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The four bands describe system layers without C4 notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The architecture labels include banking products but the exhibit reports no financial figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large black band names stand against very light gray."
+      }
+    },
+    "technical": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "The narrow blue-white gutters separate adjacent bands, with no marks spanning rows."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Channels, Products, Data and Infrastructure each appear on one pale blue strip."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "The four named strips align vertically in order from Channels down to Infrastructure."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "The member boxes are grouped into channel surfaces, product offerings, data assets and platform services."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "The stack names high-level entries such as Ledger and Cloud hosting without opening them into lower-level parts."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "Three captions explain distribution of products to channels, provision of a customer view to products, and operation and security of data."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "Cloud hosting, Identity and Monitoring are smaller boxes set inside the bottom strip."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "Infrastructure is the bottom strip, with its caption describing the operating foundation for data and products."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "The band names align down the left edge in one bold size larger than the box text and captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every inset rectangle has a visible name, including all three Data entries."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The image shows a hierarchy of banking layers without C4 node notation."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each band has a role caption and the exhibit contains no C4 nodes."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The inset rectangles are layer entries with no C4 container or component markers."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The repeated rectangles share one size and border treatment with no C4 shape meaning shown."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The diagram shows stacked capabilities without BPMN flow or gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Each member box uses the same pale fill, and no C4 color encoding is visible."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy names sit on nearly white tiles, with dark slate captions against pale blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide presents named layers and contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit shows banking capabilities and no chart finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The large text labels architecture bands, with no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first label names the Channels layer, and there is no ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text below the boxes explains each layer's role, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows a functional banking stack without C4 notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide names financial products as architectural elements without presenting an IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large navy band names have strong contrast on the pale blue strips."
+      }
+    }
+  }
+}
