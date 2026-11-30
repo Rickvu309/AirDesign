@@ -99,6 +99,10 @@
   ],
   "range": [
     {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 664 px. At 624 px the sample's display line wraps to 724 to 741 px, past the slide's 680 px body; it fits from 664 px in every style. Never shrink the type to fit a narrower box: refuse it and name the minimum."
+    },
+    {
       "case": "A short statement of five words or fewer",
       "expected": "Keep the display size; let the empty space carry it. Do not stretch it to fill the width or add filler."
     },

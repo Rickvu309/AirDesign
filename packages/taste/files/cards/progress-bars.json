@@ -91,7 +91,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum box of 480 × 200 px: names in a left column, tracks at least 126 px long (the shortest reference) and rows at least 0.88 name sizes thick. Below it, refuse and name the minimum; a narrow box takes a table with a status column."
+      "expected": "Declare a minimum width of 928 px: names in a left column, tracks at least 126 px long (the shortest reference) and rows at least 0.88 name sizes thick. At 624 px the sample's names and title wrap to 716 to 1006 px, past the slide's 680 px body, and consulting's larger words fit only from 928 px. Below it, refuse and name the minimum, and refuse goals that run past the body in the box they are placed in; a narrow box takes a table with a status column."
     },
     {
       "case": "Two goals",

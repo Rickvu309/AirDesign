@@ -3,7 +3,7 @@ import { BlockPropertyError, blockRules, focusIn, type Goal, goals, text } from 
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock, type Room } from "./definition.js"
 import { laidOut } from "./laid-out.js"
 
 const rules = blockRules({ most: 7, nameShare: 46, trackShare: 20, wordsShare: 18 })
@@ -53,9 +53,9 @@ function headerOf(title: string, subtitle: string, kit: Kit): readonly Child[] {
   ]
 }
 
-function fitProgressBars(tree: TreeNode, theme: Theme, variables: Variables) {
+function fitProgressBars(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
   const h = Number(variables["layout.region.body.h"])
-  const drawn = laidOut(tree, theme, h)
+  const drawn = laidOut(tree, theme, h, room)
   if (drawn !== undefined && drawn.box.h > h)
     throw new BlockPropertyError(
       "goals",
@@ -70,7 +70,7 @@ export const progressBars = defineBlock({
   guidance:
     'Give every goal a target on the same kind of measure and the period it is due in, such as "by 2030". Leave value null while there is no figure yet. Set focus to the goal the title is about.',
   layout: "plot",
-  minimum: blockRules({ w: 624 }),
+  minimum: blockRules({ w: 928 }),
   props: {
     title: text("Renewable power is close to target; materials are far behind", titleMeaning),
     subtitle: text("Progress against the group's published targets, group-wide, end of FY26", subtitleMeaning),

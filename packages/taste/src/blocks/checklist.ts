@@ -1,4 +1,4 @@
-import type { Props, Theme, TreeNode, Variables } from "@airdesign/doom"
+import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
@@ -130,8 +130,7 @@ export const checklist = defineBlock({
   },
   fit: (tree: TreeNode, theme: Theme, variables: Variables, room: Room) => {
     const h = Number(variables["layout.region.body.h"])
-    const props = tree.props as Props
-    const drawn = laidOut({ ...tree, props: { ...props, box: { ...props.box, w: room.w ?? props.box.w } } }, theme, h)
+    const drawn = laidOut(tree, theme, h, room)
     if (drawn !== undefined && drawn.box.h > h)
       throw new BlockPropertyError(
         "items",

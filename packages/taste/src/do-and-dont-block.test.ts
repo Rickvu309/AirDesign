@@ -1,9 +1,10 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, formats, style, variablesOf } from "./index.js"
+import { block, blocks, formats, style, variablesOf } from "./index.js"
 
 const estimate = doom.measureWith({})
+const least = blocks().find(({ name }) => name === "do-and-dont")!.minimum.w
 
 function drawn(props: object, w?: number) {
   const { theme } = style("consulting")!
@@ -20,9 +21,9 @@ function drawn(props: object, w?: number) {
   return { rows: root!.children, nameOf, textOf }
 }
 
-const refusal = (props: object) => {
+const refusal = (props: object, w?: number) => {
   try {
-    drawn(props)
+    drawn(props, w)
   } catch (error) {
     return error as Error & { field?: string }
   }
@@ -48,7 +49,7 @@ describe("do and don't", () => {
 
   it("keeps a long half and its partner in one row, so the next pair starts level", () => {
     const long = "Write the source under the chart with the publisher, the table and the date it was read"
-    const { rows } = drawn({ pairs: [pair(long, "Leave it out"), pair("Round", "Print every digit")] }, 624)
+    const { rows } = drawn({ pairs: [pair(long, "Leave it out"), pair("Round", "Print every digit")] }, least)
     const [, first, second] = rows
     const [right, wrong] = first!.children
     expect(right!.box.h).toBe(wrong!.box.h)
@@ -61,5 +62,14 @@ describe("do and don't", () => {
     expect(half.message).toContain("pair 1 has only one half")
     const six = Array.from({ length: 6 }, (_, at) => pair(`Do ${String(at)}`, `Don’t ${String(at)}`))
     expect(refusal({ pairs: six }).field).toBe("pairs")
+  })
+
+  it("refuses pairs that run past the slide's body in the box it is placed in, though they fit the full width", () => {
+    const long = "Name the source, the table and the date it was read under every chart, so the board can check it"
+    const five = Array.from({ length: 5 }, (_, at) => pair(`${long} ${String(at)}`, `${long} ${String(at)}`))
+    expect(drawn({ pairs: five }).rows).toHaveLength(6)
+    const crowded = refusal({ pairs: five }, least)
+    expect(crowded.field).toBe("rows")
+    expect(crowded.message).toContain("a slide's body holds")
   })
 })

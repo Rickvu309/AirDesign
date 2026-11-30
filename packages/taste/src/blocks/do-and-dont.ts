@@ -9,7 +9,7 @@ export const doAndDont = defineBlock({
   guidance:
     "One to five pairs, each a do and the don't about the same thing, do on the left. Make each don't say what is wrong with it, so the reader sees the fault and its fix together. Above five pairs, split the guidance across slides by theme. Points about what is true rather than what to do go to pros and cons.",
   layout: "grid",
-  minimum: blockRules({ w: 624 }),
+  minimum: blockRules({ w: 912 }),
   props: {
     headings: names(["Do", "Don’t"], { min: 2, max: 2 }),
     pairs: items(
@@ -51,12 +51,13 @@ export const doAndDont = defineBlock({
       pairs: pairs.map(({ do: right, dont: wrong }) => [right.trim(), wrong.trim()] as const),
     })
   },
-  fit: (tree, theme, variables) =>
+  fit: (tree, theme, variables, room) =>
     fitTable(
       "do-and-dont",
       "Keep the pairs that matter on this slide and move the rest to a second do and don't.",
       tree,
       theme,
       variables,
+      room,
     ),
 })

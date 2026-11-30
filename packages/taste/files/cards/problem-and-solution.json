@@ -85,7 +85,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 1100 × 420 px: two sides of 430 px with an arrow gutter, three rows of 101 px (BCG Dallas p. 42). A smaller box is refused with the minimum named."
+      "expected": "Declared minimum 1160 × 420 px: two sides of 430 px with an arrow gutter, three rows of 101 px (BCG Dallas p. 42), widened because at 1100 px the sample runs 739 px tall in consulting, past the slide's 680 px body. A smaller box is refused with the minimum named."
     },
     {
       "case": "One point and five points per side",

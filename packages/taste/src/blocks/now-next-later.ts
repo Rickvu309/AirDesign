@@ -1,7 +1,9 @@
+import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, type Item, items, names } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock, type Room } from "./definition.js"
+import { laidOut } from "./laid-out.js"
 
 type Priority = Item<"horizon" | "outcome" | "team" | "date">
 
@@ -85,6 +87,16 @@ function columnsOf(horizons: readonly string[], given: readonly Priority[]) {
   return columns
 }
 
+function fitHorizons(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
+  const h = Number(variables["layout.region.body.h"])
+  const drawn = laidOut(tree, theme, h, room)
+  if (drawn === undefined || drawn.box.h <= h) return
+  throw new BlockPropertyError(
+    "items",
+    `now-next-later: these items need ${String(Math.ceil(drawn.box.h))} px and a slide's body holds ${String(Math.floor(h))} px. Group the fullest horizon's items into fewer outcomes, or place the block wider.`,
+  )
+}
+
 export const nowNextLater = defineBlock({
   name: "now-next-later",
   need: "plan",
@@ -101,12 +113,9 @@ export const nowNextLater = defineBlock({
         { horizon: "Now", outcome: "40 Benelux stores opened", team: "Stores", date: "" },
         { horizon: "Now", outcome: "Nordic margin held at plan", team: "Commercial", date: "" },
         { horizon: "Now", outcome: "Every till staffed at peak", team: "People", date: "" },
-        { horizon: "Now", outcome: "Benelux orders delivered in two days", team: "Supply chain", date: "" },
         { horizon: "Next", outcome: "German shoppers reached online", team: "Commercial", date: "" },
         { horizon: "Next", outcome: "Online orders doubled in Benelux", team: "Digital", date: "" },
-        { horizon: "Next", outcome: "Shelves kept full in Benelux", team: "Supply chain", date: "" },
         { horizon: "Later", outcome: "Germany opened at Nordic margins", team: "Stores", date: "" },
-        { horizon: "Later", outcome: "City orders delivered same day", team: "Supply chain", date: "" },
       ],
       { min: 1, max: 15 },
     ),
@@ -149,4 +158,5 @@ export const nowNextLater = defineBlock({
       children: columns,
     }
   },
+  fit: fitHorizons,
 })

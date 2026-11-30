@@ -81,6 +81,10 @@
   ],
   "range": [
     {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 944 px. At 880 px the sample's criteria wrap and the table runs 681 to 766 px tall, past the slide's 680 px body; it fits from 944 px in every style. Refuse criteria that run past the body in the box the table is placed in."
+    },
+    {
       "case": "Two options and two criteria",
       "expected": "Keep both options visible under equally prominent names. Use only rows that distinguish the options or establish a decision constraint."
     },

@@ -58,7 +58,7 @@ export const causeAndEffect = defineBlock({
   guidance:
     "State the effect as what happened and when, with its number. Give each cause the evidence that shows it; leave evidence empty for a cause you only assume, and it is drawn dashed with a question mark. Mark background factors as contributing; they sit above and below the main causes and are drawn lighter.",
   layout: "sequence",
-  minimum: blockRules({ w: 1024 }),
+  minimum: blockRules({ w: 1040 }),
   props: {
     effect: text("Late deliveries rose from 4% to 11% in Q3 2026"),
     causes: items(

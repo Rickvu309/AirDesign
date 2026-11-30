@@ -105,6 +105,10 @@
   ],
   "range": [
     {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1144 px. Below it the sample system's elements wrap their jobs onto more lines and the diagram runs past the slide's 680 px body: 731 to 768 px tall at 960 px, by Doom's estimate in all six styles. Refuse a narrower box and name the minimum."
+    },
+    {
       "case": "Two elements and one link",
       "expected": "Draw both elements and the labelled one-way line. Keep the key only for the line and border styles actually used."
     },

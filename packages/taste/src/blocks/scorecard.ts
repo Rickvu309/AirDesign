@@ -230,13 +230,14 @@ export function scorecardBlock(definition: {
     props: scorecardProps(definition.rows),
     variants: [],
     build: (props, kit) => scorecardFrame(definition.name, definition.root, props, kit),
-    fit: (tree, theme, variables) =>
+    fit: (tree, theme, variables, room) =>
       fitTable(
         definition.name,
         "Cut to the items the decision turns on and keep the rest in a backup slide on the same scale.",
         tree,
         theme,
         variables,
+        room,
       ),
   })
 }
