@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { block, BlockPropertyError, placementRules, rebuildOf, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
+import { blockFreeBox } from "./block-free-box.js"
 import { belowMinimum, resizedBelowMinimum } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
@@ -290,15 +291,17 @@ function targeted(fields: Readonly<Record<string, unknown>>): Readonly<Record<st
 async function insert(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
   if (fields.kind === "block") {
     const { kind: _kind, block: name, parent, box: rawBox, ...props } = fields
-    const box = pasteBox(rawBox)
-    if ("fields" in box) stop(plan, op, "insert", box)
-    const piece = expanded(plan, op, "insert", ({ theme, size }) =>
-      block(name, props, { theme, size, room: roomOf(box.box) }),
-    )
-    const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box.box)
-    if (short !== undefined) stop(plan, op, "insert", short)
+    const given = pasteBox(rawBox)
+    if ("fields" in given) stop(plan, op, "insert", given)
+    const drawn = (room?: Partial<doom.Props["box"]>) =>
+      expanded(plan, op, "insert", ({ theme, size }) => block(name, props, { theme, size, room: roomOf(room) }))
     const into = nodeOf(plan, op, "insert", parent, "parent")
-    return roots(plan, await step(plan, op, "insert", { op: "paste", parent: into.id, piece, ...box }))
+    const box = given.box ?? blockFreeBox(plan.view, into.id, String(name), drawn())
+    if ("fields" in box) stop(plan, op, "insert", box)
+    const piece = drawn(box)
+    const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)
+    if (short !== undefined) stop(plan, op, "insert", short)
+    return roots(plan, await step(plan, op, "insert", { op: "paste", parent: into.id, piece, box }))
   }
   const added = await compile(plan, op, "insert", fields)
   if (fields.kind !== "slide") return roots(plan, added)
