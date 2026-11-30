@@ -117,6 +117,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "phone.w",
       "phone.h",
       "tiles.h",
+      "tiles.w",
       "hero.w",
       "pictureText.h",
       "source.y",
