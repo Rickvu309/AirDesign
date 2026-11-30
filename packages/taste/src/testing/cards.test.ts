@@ -86,6 +86,21 @@ describe("a block's checklist", () => {
     expect(checklistOf("bar").filter(({ card }) => card === "bar")).toHaveLength(cards().get("bar")!.rules.length)
   })
 
+  it("leaves out the part rules a block card answers instead, and keeps the block rule that replaces them", () => {
+    const ids = checklistOf("scorecard").map(({ id }) => id)
+    expect(cards().get("scorecard")?.instead).toEqual(["cell-missing"])
+    expect(ids).not.toContain("cell-missing")
+    expect(ids).toContain("scorecard-complete-ratings")
+    expect(ids).toContain("cell-text-alignment")
+  })
+
+  it("refuses an instead that names no part rule the block draws with", () => {
+    const all = new Map(cards())
+    const card = all.get("scorecard")!
+    all.set("scorecard", { ...card, instead: ["label-horizontal", "bar-zero-baseline"] })
+    expect(() => checklistOf("scorecard", all)).toThrow(CardError)
+  })
+
   it("refuses a block with no card", () => {
     expect(() => checklistOf("kpi", new Map())).toThrow(CardError)
   })

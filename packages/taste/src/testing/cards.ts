@@ -27,6 +27,7 @@ export type Card = {
   readonly references: readonly unknown[]
   readonly rules: readonly Rule[]
   readonly measures: readonly Measure[]
+  readonly instead?: readonly string[]
 }
 export type Check = { readonly card: string; readonly id: string; readonly rule: string }
 export type Sheet = {
@@ -67,6 +68,9 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
     if (typeof rule.id !== "string" || typeof rule.rule !== "string")
       throw new CardError(`${name}: every rule needs an id and a question`)
   }
+  const instead: unknown = card.instead
+  if (instead !== undefined && !(Array.isArray(instead) && instead.every((id) => typeof id === "string")))
+    throw new CardError(`${name} instead: name the part rules this card answers instead, as a list of rule ids`)
   for (const measure of (card.measures ?? []) as readonly Partial<Measure>[])
     if (!(typeof measure.min === "number" && typeof measure.max === "number" && measure.min <= measure.max))
       throw new CardError(`${name} ${String(measure.id)}: min and max must be numbers with min at most max`)
@@ -136,7 +140,14 @@ function atOwnBox(tree: TreeNode): TreeNode {
 export function checklistOf(name: string, all: ReadonlyMap<string, Card> = cards()): readonly Check[] {
   if (!all.has(name)) throw new CardError(`${name} has no card in packages/taste/files/cards`)
   const parts = partsOf(name).filter((part) => all.get(part)?.kind === "part")
-  return [name, ...parts].flatMap((card) => (all.get(card)?.rules ?? []).map(({ id, rule }) => ({ card, id, rule })))
+  const instead = new Set(all.get(name)?.instead ?? [])
+  const held = parts.flatMap((card) =>
+    (all.get(card)?.rules ?? []).flatMap(({ id, rule }) => (instead.has(id) ? [] : [{ card, id, rule }])),
+  )
+  const parted = new Set(parts.flatMap((card) => (all.get(card)?.rules ?? []).map(({ id }) => id)))
+  for (const id of instead)
+    if (!parted.has(id)) throw new CardError(`${name} instead: ${id} is no rule on a part card this block draws with`)
+  return [...(all.get(name)?.rules ?? []).map(({ id, rule }) => ({ card: name, id, rule })), ...held]
 }
 
 export function sheetOf(name: string, all: ReadonlyMap<string, Card> = cards()): Sheet {

@@ -82,6 +82,14 @@ export function whole(fallback: number, most: number): Property<number> {
   }
 }
 
+export function level(fallback: number, most: number): Property<number> {
+  return {
+    type: `a whole number from 0 to ${String(most)}`,
+    default: fallback,
+    accepts: (value): value is number => Number.isInteger(value) && (value as number) >= 0 && (value as number) <= most,
+  }
+}
+
 export const share: Property<number> = {
   type: "a number from 0.01 to 1000",
   default: 1,

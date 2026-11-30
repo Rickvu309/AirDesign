@@ -14,6 +14,7 @@ export const label = definePart({
     size: choice(["regular", "small", "caption", "minor"], "regular"),
     align: choice(aligns, "left"),
     side: choice(["none", ...sides], "none"),
+    fit: choice(["wrap", "hug"], "wrap"),
   },
   variants: emphases,
   settings: {
@@ -25,8 +26,8 @@ export const label = definePart({
     },
     gap: "{part.label.gap}",
   },
-  build: ({ size, side, ...words }, { looks, gap }) =>
+  build: ({ size, side, fit, ...words }, { looks, gap }) =>
     side === "none"
-      ? textLayer(words, looks[size])
-      : textBeside(words, looks[size], { ...beside(side, gap), hug: false }),
+      ? textLayer(words, { ...looks[size], hug: fit === "hug" })
+      : textBeside(words, looks[size], { ...beside(side, gap), hug: fit === "hug" }),
 })
