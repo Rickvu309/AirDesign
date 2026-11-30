@@ -86,6 +86,8 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "step.small",
     "decision",
     "status",
+    "row",
+    "row.dense",
     "node",
     "set",
     "lane",

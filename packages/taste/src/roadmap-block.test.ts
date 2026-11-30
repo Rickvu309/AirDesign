@@ -45,12 +45,12 @@ function drawn(props: object) {
 }
 
 const plan = {
-  workstreams: ["Open stores", "Grow online"],
+  themes: ["Open stores", "Grow online"],
   items: [
-    { workstream: "Open stores", label: "Pilot", start: "2027-01", end: "2027-06" },
-    { workstream: "Open stores", label: "Roll out", start: "2027-07", end: "2027-12" },
-    { workstream: "Grow online", label: "New app", start: "2027-04", end: "2027-09" },
-    { workstream: "Grow online", label: "Click and collect", start: "2027-07", end: "2027-12" },
+    { theme: "Open stores", label: "Pilot", start: "2027-01", end: "2027-06" },
+    { theme: "Open stores", label: "Roll out", start: "2027-07", end: "2027-12" },
+    { theme: "Grow online", label: "New app", start: "2027-04", end: "2027-09" },
+    { theme: "Grow online", label: "Click and collect", start: "2027-07", end: "2027-12" },
   ],
   milestones: [{ label: "Pilot review", date: "2027-06" }],
   period: "quarter",
@@ -59,11 +59,11 @@ const plan = {
 
 const streams = ["Stores", "Online", "Delivery", "Costs", "People", "Data", "Brand", "Finance"]
 const crowded = {
-  workstreams: streams,
-  items: streams.flatMap((workstream) =>
+  themes: streams,
+  items: streams.flatMap((theme) =>
     ["Plan", "Build", "Run"].map((step) => ({
-      workstream,
-      label: `${step} ${workstream}`,
+      theme,
+      label: `${step} ${theme}`,
       start: "2027-01",
       end: "2027-12",
     })),
@@ -90,8 +90,8 @@ describe("the roadmap block", () => {
   it("names each quarter once, with its year at the first period and each new year", () => {
     const map = drawn({
       ...plan,
-      items: [{ workstream: "Open stores", label: "Pilot", start: "2027-07", end: "2028-03" }],
-      workstreams: ["Open stores"],
+      items: [{ theme: "Open stores", label: "Pilot", start: "2027-07", end: "2028-03" }],
+      themes: ["Open stores"],
       milestones: [],
     })
     expect([1, 2, 3].map((at) => map.text(`Period ${String(at)}`))).toEqual(["Q3 2027", "Q4", "Q1 2028"])
@@ -100,7 +100,7 @@ describe("the roadmap block", () => {
     expect(centre(map.at("Period 2"))).toBeCloseTo(time.x + time.w / 2)
   })
 
-  it("keeps a sequence on one row and gives overlapping work its own row inside its workstream", () => {
+  it("keeps a sequence on one row and gives overlapping work its own row inside its theme", () => {
     const map = drawn(plan)
     expect(map.at("Bar: Roll out").y).toBeCloseTo(map.at("Bar: Pilot").y)
     expect(map.at("Bar: Click and collect").y).toBeGreaterThanOrEqual(
@@ -114,7 +114,7 @@ describe("the roadmap block", () => {
     expect(map.inside("Band: Grow online", "Label: Click and collect")).toBe(true)
   })
 
-  it("sets each workstream's name against the timeline, so the names share a right edge", () => {
+  it("sets each theme's name against the timeline, so the names share a right edge", () => {
     const map = drawn(plan)
     expect([map.align("Name: Open stores"), map.align("Name: Grow online"), map.align("Milestones name")]).toEqual([
       ["right"],
@@ -129,9 +129,9 @@ describe("the roadmap block", () => {
     const map = drawn({
       ...plan,
       items: [
-        { workstream: "Open stores", label: "Kick-off with every region", start: "2027-01", end: "2027-01" },
-        { workstream: "Open stores", label: "Pilot", start: "2027-02", end: "2027-06" },
-        { workstream: "Grow online", label: "New app", start: "2027-04", end: "2027-12" },
+        { theme: "Open stores", label: "Kick-off with every region", start: "2027-01", end: "2027-01" },
+        { theme: "Open stores", label: "Pilot", start: "2027-02", end: "2027-06" },
+        { theme: "Grow online", label: "New app", start: "2027-04", end: "2027-12" },
       ],
     })
     const month = map.at("Periods").w / 12
@@ -144,7 +144,7 @@ describe("the roadmap block", () => {
     expect(map.problems()).toEqual([])
   })
 
-  it("marks each milestone at the middle of its month on a track below the workstreams, its name under it", () => {
+  it("marks each milestone at the middle of its month on a track below the themes, its name under it", () => {
     const map = drawn(plan)
     const time = map.at("Periods")
     const marker = map.at("Marker: Pilot review")
@@ -165,10 +165,10 @@ describe("the roadmap block", () => {
   })
 
   it.each([
-    [{ items: [{ workstream: "Stores", label: "Pilot", start: "2027-01", end: "2027-03" }] }, "items", "Stores"],
+    [{ items: [{ theme: "Stores", label: "Pilot", start: "2027-01", end: "2027-03" }] }, "items", "Stores"],
     [{ items: [{ ...plan.items[0]!, start: "Q1 2027" }, plan.items[2]!] }, "items", "2027-03"],
     [{ items: [{ ...plan.items[0]!, start: "2027-08" }, plan.items[2]!] }, "items", "before"],
-    [{ workstreams: ["Open stores", "Grow online", "People"] }, "workstreams", "People"],
+    [{ themes: ["Open stores", "Grow online", "People"] }, "themes", "People"],
     [{ period: "month", items: [{ ...plan.items[0]!, end: "2028-06" }, plan.items[2]!] }, "period", "quarter"],
     [{ focus: "Launch" }, "focus", "Pilot"],
     [crowded, "box", "delivery themes"],

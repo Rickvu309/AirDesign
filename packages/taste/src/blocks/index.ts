@@ -41,6 +41,7 @@ import { driverEquation } from "./driver-equation.js"
 import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
+import { gantt } from "./gantt.js"
 import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
 import { issueTree } from "./issue-tree.js"
@@ -110,6 +111,7 @@ const definitions = [
   heroPicture,
   flowchart,
   funnel,
+  gantt,
   histogram,
   howItWorks,
   issueTree,
