@@ -27,6 +27,7 @@ import { findingsAndImplications } from "./findings-and-implications.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
 import { gantt } from "./gantt.js"
+import { gauge } from "./gauge.js"
 import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
 import { issueTree } from "./issue-tree.js"
@@ -127,6 +128,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   flowchart,
   funnel,
   gantt,
+  gauge,
   histogram,
   "how-it-works": howItWorks,
   "issue-tree": issueTree,

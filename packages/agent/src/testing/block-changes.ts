@@ -100,6 +100,7 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     order: "given",
     subtitle: "Operating cost against budget by line, FY26, $M",
   },
+  gauge: { value: 7.4, minimum: 0, maximum: 10, target: 8, targetName: "Standard", suffix: "", title: "" },
   "target-against-actual": {
     rows: [
       ["Cardiology", 94, 92],
