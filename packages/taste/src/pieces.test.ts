@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { guides, piece, pieces, problemRules, style, styles, variablesOf } from "./index.js"
+import { guides, needs, piece, pieces, problemRules, style, styles, variablesOf } from "./index.js"
 import { pieceFromFile } from "./pieces.js"
 import { testTheme } from "@airdesign/doom/testing"
 
@@ -35,7 +35,7 @@ describe("kit pieces", () => {
   it("has every piece a guide names", () => {
     const named = guides().flatMap((entry) => [...entry.markdown.matchAll(/kit\/([a-z0-9-]+)/g)].map((m) => m[1]))
     expect(named.length).toBeGreaterThan(0)
-    const known = pieces().map((each) => each.name)
+    const known = [...pieces().map((each) => each.name), ...Object.keys(needs)]
     expect([...new Set(named)].filter((name) => !known.includes(name!))).toEqual([])
   })
 
@@ -105,7 +105,7 @@ describe("kit pieces", () => {
   it("lists the structural pieces in the kit guide, and each names only layers its piece holds", () => {
     const lines = (guides().find((entry) => entry.name === "kit")?.markdown ?? "").split("\n").flatMap((line) => {
       const named = /^- `kit\/([a-z0-9-]+)`/.exec(line)
-      return named === null ? [] : [{ name: named[1]!, line }]
+      return named === null || Object.hasOwn(needs, named[1]!) ? [] : [{ name: named[1]!, line }]
     })
     expect(lines.map((each) => each.name).sort()).toEqual([
       "cover",

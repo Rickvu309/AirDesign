@@ -3,7 +3,8 @@ import { defineBlock } from "./definition.js"
 
 export const timeline = defineBlock({
   name: "timeline",
-  need: "Order dated steps.",
+  need: "plan",
+  purpose: "Order dated steps.",
   guidance: "Set focus to the label of the step the title is about.",
   layout: "sequence",
   minimum: blockRules({ w: 1168 }),

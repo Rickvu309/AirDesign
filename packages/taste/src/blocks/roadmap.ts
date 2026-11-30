@@ -160,7 +160,8 @@ function fitRoadmap(tree: TreeNode, theme: Theme, variables: Variables) {
 
 export const roadmap = defineBlock({
   name: "roadmap",
-  need: "Show what is delivered in each period.",
+  need: "plan",
+  purpose: "Show what is delivered in each period.",
   guidance:
     "Name each workstream by its outcome. Give each item a start and an end month as YYYY-MM, the end month included; work that overlaps in time gets its own row in its workstream. Choose the period so the plan spans 4 to 12 periods. Milestones are single months on their own track. Set focus to the item or milestone the title is about.",
   layout: "sequence",

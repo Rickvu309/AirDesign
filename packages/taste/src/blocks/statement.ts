@@ -3,7 +3,8 @@ import { defineBlock } from "./definition.js"
 
 export const statement = defineBlock({
   name: "statement",
-  need: "Feature one message.",
+  need: "state",
+  purpose: "Feature one message.",
   guidance: "Leave the lead or support empty to drop it.",
   layout: "sequence",
   minimum: blockRules({ w: 624 }),

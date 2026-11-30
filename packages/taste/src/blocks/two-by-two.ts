@@ -9,7 +9,8 @@ const looks = {
 
 export const twoByTwo = defineBlock({
   name: "two-by-two",
-  need: "Sort by two criteria.",
+  need: "compare",
+  purpose: "Sort by two criteria.",
   guidance:
     "Name each quadrant by the action it calls for. Give quadrants in reading order and put the priority action at top right. A narrow box uses smaller type.",
   layout: "grid",

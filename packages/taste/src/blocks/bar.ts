@@ -15,7 +15,8 @@ import { defineBlock } from "./definition.js"
 
 export const bar = defineBlock({
   name: "bar",
-  need: "Rank categories.",
+  need: "prove",
+  purpose: "Rank categories.",
   guidance: "Use short row names. The chart leaves room beside it for a takeaway or a second exhibit.",
   layout: "plot",
   minimum: blockRules({ w: 294, h: 428 }),

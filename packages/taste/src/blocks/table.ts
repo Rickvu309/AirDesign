@@ -5,6 +5,7 @@ import type { Kit } from "../parts/definition.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Minimum } from "./definition.js"
 import { laidOut } from "./laid-out.js"
+import type { Need } from "./needs.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 
 const tableProps = (
@@ -302,7 +303,8 @@ function fitTable(block: string, advice: string, tree: TreeNode, theme: Theme, v
 export function tableBlock(definition: {
   readonly name: string
   readonly root: string
-  readonly need: string
+  readonly need: Need
+  readonly purpose: string
   readonly guidance: string
   readonly minimum: Minimum
   readonly rows: readonly (readonly string[])[]
@@ -310,6 +312,7 @@ export function tableBlock(definition: {
   return defineBlock({
     name: definition.name,
     need: definition.need,
+    purpose: definition.purpose,
     guidance: definition.guidance,
     layout: "grid",
     minimum: definition.minimum,
@@ -330,7 +333,8 @@ export function tableBlock(definition: {
 export function optionsBlock(definition: {
   readonly name: string
   readonly root: string
-  readonly need: string
+  readonly need: Need
+  readonly purpose: string
   readonly guidance: string
   readonly minimum: Minimum
   readonly rows: readonly (readonly string[])[]
@@ -339,6 +343,7 @@ export function optionsBlock(definition: {
   return defineBlock({
     name: definition.name,
     need: definition.need,
+    purpose: definition.purpose,
     guidance: definition.guidance,
     layout: "grid",
     minimum: definition.minimum,
@@ -363,7 +368,8 @@ export function optionsBlock(definition: {
 export const table = tableBlock({
   name: "table",
   root: "Table",
-  need: "Look up exact values.",
+  need: "prove",
+  purpose: "Look up exact values.",
   minimum: blockRules({ w: 624 }),
   guidance:
     "Put the numbers the reader compares down a column. The first row is the header with each column's unit, the first column names the rows, and a last row starting Total becomes the total under a rule. More rows than a slide's body holds are refused: total the rest or split the slide.",

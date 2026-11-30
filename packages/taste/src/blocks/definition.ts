@@ -2,12 +2,14 @@ import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { type Schema, type Values, readProps } from "../block-props.js"
 import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
+import type { Need } from "./needs.js"
 
 export type Minimum = { readonly w: number; readonly h?: number }
 
 export function defineBlock<const S extends Schema, const F extends string = "default">(definition: {
   readonly name: string
-  readonly need: string
+  readonly need: Need
+  readonly purpose: string
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"
   readonly minimum: Minimum | Readonly<Record<F, Minimum>>

@@ -18,7 +18,8 @@ function namedPeriods(count: number): ReadonlySet<number> {
 
 export const line = defineBlock({
   name: "line",
-  need: "Show a trend over many periods.",
+  need: "prove",
+  purpose: "Show a trend over many periods.",
   guidance:
     "Give six periods or more and up to four series. A causal claim needs a matched control as a second series and a marker at the period the change began. Keep series names short so the end labels fit.",
   layout: "plot",

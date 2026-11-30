@@ -71,7 +71,8 @@ function leafRow(kit: Kit, { branch, depth }: Placed, levels: number, small: boo
 
 export const issueTree = defineBlock({
   name: "issue-tree",
-  need: "Map hypotheses.",
+  need: "explain",
+  purpose: "Map hypotheses.",
   guidance:
     "Give each parent two to four branches that together cover it. Use two or three levels and up to twelve leaves.",
   layout: "graph",

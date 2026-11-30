@@ -152,7 +152,8 @@ function groupFrame(
 
 export const keyboardShortcuts = defineBlock({
   name: "keyboard-shortcuts",
-  need: "Teach keyboard shortcuts.",
+  need: "explain",
+  purpose: "Teach keyboard shortcuts.",
   guidance:
     "Group the few shortcuts people use most by task, three to seven per group. Name each action with a verb. Write keys as on the keyboard: + joins keys pressed together, a comma separates keys pressed in turn (Alt+H, A, C). Use one platform's keys.",
   layout: "grid",

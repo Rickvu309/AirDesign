@@ -5,7 +5,8 @@ const letters = "ABC"
 
 export const comparison = defineBlock({
   name: "comparison",
-  need: "Compare options.",
+  need: "compare",
+  purpose: "Compare options.",
   guidance: "Use two or three options. For four or more, use a table.",
   layout: "grid",
   minimum: blockRules({ w: 624 }),

@@ -1,5 +1,6 @@
 export { BlockPropertyError } from "./block-props.js"
 export { block, blocks, rebuildOf } from "./blocks/index.js"
+export { type Need, needs } from "./blocks/needs.js"
 export { guide, type Guide, guides } from "./guides.js"
 export { piece, type Piece, pieces } from "./pieces.js"
 export { placementRules } from "./placement-rules.js"

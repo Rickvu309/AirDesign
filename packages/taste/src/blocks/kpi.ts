@@ -3,7 +3,8 @@ import { defineBlock } from "./definition.js"
 
 export const kpi = defineBlock({
   name: "kpi",
-  need: "Benchmark a metric.",
+  need: "prove",
+  purpose: "Benchmark a metric.",
   layout: "sequence",
   minimum: blockRules({ w: 200 }),
   props: {

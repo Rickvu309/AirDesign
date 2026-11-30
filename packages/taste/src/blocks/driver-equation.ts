@@ -74,7 +74,8 @@ function placesOf(form: Form, count: number): Places {
 
 export const driverEquation = defineBlock({
   name: "driver-equation",
-  need: "Explain a result's drivers.",
+  need: "explain",
+  purpose: "Explain a result's drivers.",
   guidance:
     "Name what each term counts and give its value and change in its note. In a narrow box the result moves below the terms. Narrower still, the terms stack.",
   layout: "sequence",

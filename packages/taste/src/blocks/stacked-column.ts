@@ -8,7 +8,8 @@ const rules = blockRules({ labelledShare: 0.07 })
 
 export const stackedColumn = defineBlock({
   name: "stacked-column",
-  need: "Split totals into parts.",
+  need: "prove",
+  purpose: "Split totals into parts.",
   guidance:
     "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. The chart leaves room beside it for a takeaway.",
   layout: "plot",

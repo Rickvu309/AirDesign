@@ -21,6 +21,7 @@ describe("the taste entry", () => {
       "formats",
       "guide",
       "guides",
+      "needs",
       "newDeckTheme",
       "piece",
       "pieces",

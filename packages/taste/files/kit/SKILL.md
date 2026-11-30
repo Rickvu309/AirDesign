@@ -7,9 +7,9 @@ description: "Ready slide blocks and pieces. Read it before you draw an exhibit 
 
 ## Blocks
 
-Find a block below and read its properties with `airdesign_read_skill({ name: "kit/<block>" })`. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. Text props accept Markdown. Structural edits inside the block detach it.
+Blocks are grouped by what the slide needs. Pick the need below and read its list with `airdesign_read_skill({ name: "kit/<need>" })`, then read one block's properties with `airdesign_read_skill({ name: "kit/<block>" })`. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. Text props accept Markdown. Structural edits inside the block detach it.
 
-{{blocks}}
+{{needs}}
 
 ## Pieces
 
