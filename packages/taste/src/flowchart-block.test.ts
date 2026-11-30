@@ -101,6 +101,18 @@ describe("flowchart", () => {
     expect(flow.box("Order cancelled").y).toBeLessThan(flow.box("In stock?").y)
   })
 
+  it("grows a long question's diamond until its words fit inside it", () => {
+    const long = "Is the total of this claim within the limit agreed for this trip?"
+    const flow = drawn({
+      steps: claims.steps.map((step) => (step.name === "Within the limit?" ? { ...step, name: long } : step)),
+      branches: claims.branches.map((branch) =>
+        branch.from === "Within the limit?" ? { ...branch, from: long } : branch,
+      ),
+    })
+    expect(flow.box(long).h).toBeGreaterThan(drawn(claims).box("Within the limit?").h)
+    expect(flow.problems()).toEqual([])
+  })
+
   const refused = (props: object) => () => block("flowchart", props, { theme, size })
 
   it.each([
@@ -131,22 +143,6 @@ describe("flowchart", () => {
       "a branch from a step",
       { ...claims, branches: [...claims.branches, { from: "Pay the claim", says: "No", name: "X", to: "" }] },
       /no decision/,
-    ],
-    [
-      "a question too long for its diamond",
-      {
-        steps: claims.steps.map((step) =>
-          step.name === "Within the limit?"
-            ? { ...step, name: "Is the total of this claim within the limit agreed for this trip?" }
-            : step,
-        ),
-        branches: claims.branches.map((branch) =>
-          branch.from === "Within the limit?"
-            ? { ...branch, from: "Is the total of this claim within the limit agreed for this trip?" }
-            : branch,
-        ),
-      },
-      /runs past its diamond/,
     ],
   ])("refuses %s", (_, props, message) => {
     expect(refused(props)).toThrow(message)

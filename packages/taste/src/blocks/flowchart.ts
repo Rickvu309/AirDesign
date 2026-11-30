@@ -1,16 +1,3 @@
-import {
-  type NodeId,
-  type Resolved,
-  type Theme,
-  type TreeNode,
-  type Variables,
-  doomFromTree,
-  measureWith,
-  propOf,
-  resolveSlide,
-  textArea,
-} from "@airdesign/doom"
-
 import { BlockPropertyError, blockRules, type Item, items } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { defineBlock } from "./definition.js"
@@ -85,29 +72,6 @@ function checkBranches(steps: readonly Step[], kinds: readonly Kind[], branches:
   })
 }
 
-const estimate = measureWith({})
-
-function fitQuestions(tree: TreeNode, theme: Theme, variables: Variables): void {
-  const props = typeof tree.props === "object" ? tree.props : {}
-  const placed: TreeNode = {
-    ...tree,
-    props: { ...props, ...(props.box === undefined ? {} : { box: { ...props.box, x: 0, y: 0 } }) },
-  }
-  const room = { w: props.box?.w ?? 0, h: Number(variables["layout.region.body.h"]) }
-  const grown = doomFromTree({ theme, size: room, slides: [{ children: [placed] }] })
-  const decisions = (resolveSlide(grown.doom, grown.slides[0]!, estimate)[0]?.children ?? []).filter(
-    (node: Resolved) => node.geometry?.kind === "preset" && node.geometry.name === "flowChartDecision",
-  )
-  for (const { id, box, geometry, text } of decisions) {
-    const need = (text?.lines ?? []).reduce((total, line) => total + line.h, 0)
-    if (need > textArea(geometry, box.w, box.h).h + 1)
-      refuse(
-        "steps",
-        `${propOf(grown.doom.nodes.get(id as NodeId), "name") ?? "a question"} runs past its diamond; ask the question in a few short words, such as "Receipts in order?"`,
-      )
-  }
-}
-
 export const flowchart = defineBlock({
   name: "flowchart",
   need: "explain",
@@ -135,7 +99,6 @@ export const flowchart = defineBlock({
     ),
   },
   variants: [],
-  fit: fitQuestions,
   build: ({ steps, branches }, kit) => {
     const kinds = checkLine(steps)
     checkBranches(steps, kinds, branches)

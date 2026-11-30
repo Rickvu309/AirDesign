@@ -208,6 +208,22 @@ describe("solveLayout of text", () => {
     expect(at("t")).toMatchObject({ w: 100, h: 2 * lineHeight })
   })
 
+  it.each([
+    ["a diamond", { kind: "preset", name: "diamond" }, 4 * lineHeight],
+    ["an ellipse", { kind: "ellipse" }, (2 * lineHeight) / Math.SQRT1_2],
+  ])("grows %s's height until its words fit its text area, not its whole box", (_, geometry, high) => {
+    const { at } = solved([label("t", "aaaa bbbb cccc", { geometry, box: spot(0, 0, 200, 5) }, { resize: "height" })])
+    expect(at("t").w).toBe(200)
+    expect(at("t").h).toBeCloseTo(high)
+  })
+
+  it("grows a diamond both ways until its words fit its text area", () => {
+    const diamond = { geometry: { kind: "preset", name: "diamond" } }
+    const { at } = solved([label("t", "Revenue", diamond, { resize: "widthAndHeight" })])
+    expect(at("t").w).toBeCloseTo(2 * 7 * advance)
+    expect(at("t").h).toBeCloseTo(2 * lineHeight)
+  })
+
   it("keeps a fixed box at its stored size however long its words are", () => {
     const { at } = solved([label("t", "aaaa bbbb cccc dddd eeee", { box: spot(0, 0, 100, 40) }, { resize: "fixed" })])
     expect(at("t")).toMatchObject({ w: 100, h: 40 })
