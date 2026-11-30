@@ -7,7 +7,7 @@ const rules = blockRules({ fewest: 3, most: 6, neck: 0.4, names: 1, funnel: 2, n
 
 const forms = ["beside", "compact"] as const
 type Form = (typeof forms)[number]
-const columns = { beside: { names: 0, lanes: 1, drops: 2 }, compact: { names: 1, lanes: 0, drops: 1 } } as const
+const columns = { beside: { names: 0, lanes: 1, drops: 2 }, compact: { names: 1, lanes: 0 } } as const
 
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const grouped = new Intl.NumberFormat("en-US")
@@ -124,7 +124,7 @@ function drop(kit: Kit, given: readonly Stage[], at: number, form: Form): readon
       name: `Drop ${String(at + 1)}`,
       props: {
         sizing: { w: "fill", h: form === "beside" ? "fill" : "hug" },
-        ...(form === "beside" ? { cell: { row: at, col: columns[form].drops } } : {}),
+        ...(form === "beside" ? { cell: { row: at, col: columns.beside.drops } } : {}),
         layout:
           form === "beside"
             ? { mode: "column", gap: "{space.050}", padding: none, align: "center-left" }
