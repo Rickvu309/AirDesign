@@ -50,7 +50,7 @@
       "rule": "Is each side named by its own heading, or marked by one mark used for every item on that side?",
       "source": {
         "id": "USIL",
-        "section": "When to use the icon list component / Do-and-don't pairs"
+        "section": "When to use the icon list component / Do-and-don't lists: \"This can be effective in a list, or pair of lists, that describe actions users should do or not do.\"; Usability guidance / Use similar icons: \"Use the same icon for each list item unless variation is meaningful, as with our check_circle icon and cancel icon.\""
       },
       "basis": "standard"
     },

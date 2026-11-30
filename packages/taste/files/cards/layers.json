@@ -8,7 +8,7 @@
       "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
       "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
       "page": 118,
-      "what was measured": "Printed slide 117, three named bands (Military systems layer, Application layer, Infrastructure layer) holding the named systems that sit in each, under a row of six enabler columns; the band names sit at the left, outside the bands. Source page [780.0, 540.0] pt, fitted at 2 px/pt and letterboxed to 1560 x 1080 px. Bands x=456.5-1488.2 (1031.7 px wide); band extents y=445.7-627.8 (182.1 px), 637.9-794.8 (156.9 px) and 804.9-972.5 (167.6 px); gaps 10.1 px; band names 28.1 px, items inside 24.0 px; block union starts at the names, x=193.5. Measured band-span 79.7%, band-height ratio 0.862 and band-name-size 28.1 px."
+      "what was measured": "Printed slide 117, three named bands (Military systems layer, Application layer, Infrastructure layer) holding the named systems that sit in each, under a row of six enabler columns; the band names sit at the left, outside the bands. Source page [780.0, 540.0] pt, fitted at 2 px/pt and letterboxed to 1560 x 1080 px. Bands x=456.5-1488.2 (1031.7 px wide); band extents y=445.7-627.8 (182.1 px), 637.9-794.8 (156.9 px) and 804.9-972.5 (167.6 px); gaps 10.1 px; band names 28.1 px, items inside about 24 px (drawn as images); a light grey wedge behind the names runs the height of the stack from x=68.2, so the block union starts there. Measured band-span 72.7%, band-height ratio 0.862 and band-name-size 28.1 px."
     },
     {
       "title": "McKinsey, Sovereign AI (Cambridge Judge Business School talk, 2026)",
@@ -100,22 +100,22 @@
         "id": "REF-MCK-SOVEREIGN-AI-2026",
         "section": "Printed slide 12, Infrastructure & Compute at the bottom and Applications at the top; the defence deck, the luxury deck and the OSDI deck do the same. Observed in 4 of 4 references."
       },
-      "basis": "measured, no published source"
+      "basis": "references"
     },
     {
       "id": "layers-names-in-one-place",
       "rule": "Do all band names sit on the same side of the stack, at one type size, larger than the text inside the bands?",
       "source": {
         "id": "REF-BCG-DEFENCE-2017-PART2",
-        "section": "Printed slide 117, three names at the left at 28.1 px over items at 24.0 px. Observed in 4 of 4 references; each deck picks one side and keeps it."
+        "section": "Printed slide 117, three names at the left at 28.1 px over items at about 24 px. Names on one side at one size in 4 of 4 references; larger than the text inside the bands in 3 of 4 (the OSDI bands hold no text besides their names)."
       },
       "basis": "measured, no published source"
     }
   ],
   "range": [
     {
-      "case": "Smallest box, 624 x 400 px",
-      "expected": "Fit three bands in 624 x 400 px and refuse a smaller box, naming the minimum. At 624 px the name column takes the measured 21% (133 px) and the bands keep 491 px; three bands of about 120 px with the measured gaps fill 390 px."
+      "case": "Smallest box, 1200 px wide",
+      "expected": "Declare 1200 px and refuse a narrower box, naming the minimum. With band names at the measured 28.1 to 36 px and the parts at the 24 px text floor, four bands of three parts need about 1150 px before a word breaks, more in real fonts; the 4:3 body, 1248 px, holds 1200."
     },
     {
       "case": "Two bands",
@@ -127,7 +127,7 @@
     },
     {
       "case": "Long band names",
-      "expected": "Wrap the name to two lines and widen the name column rather than shrink the type, keeping the band span inside 78.6% to 100% of the block."
+      "expected": "Wrap the name to two lines and widen the name column rather than shrink the type, keeping the band span inside 72.6% to 100% of the block."
     },
     {
       "case": "A band with nothing to show",
@@ -155,10 +155,10 @@
       "id": "layers-band-span",
       "what": "Width of the bands relative to the whole block",
       "how": "Take the union width of the bands. Divide it by the union width of the block, including the band names and any arrow or bracket beside the stack, then multiply by 100.",
-      "min": 78.6,
+      "min": 72.6,
       "max": 100.0,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references: the two that keep the names outside the bands give 78.6% and 79.7%, the two that set the names inside give 100%."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references: the two that keep the names outside the bands give 72.7% (a wedge beside the names) and 78.6% (an arrow beside the names), the two that set the names inside give 100%."
     },
     {
       "id": "layers-band-height-ratio",
@@ -176,7 +176,7 @@
       "min": 28.1,
       "max": 36.0,
       "unit": "px",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references; in all of them the band name is larger than the text inside the band, by 4 to 6 px in the three read decks."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references; in all of them the band name is larger than the text inside the band, by 3.8 to 4.1 px in the three decks with text inside the bands."
     }
   ]
 }
