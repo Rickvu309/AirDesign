@@ -9,7 +9,7 @@ const loopOf = (layers: readonly Layer[]) => {
   const top = Math.min(...union.map(({ y }) => y))
   const w = Math.max(...union.map(({ x, w: wide }) => x + wide)) - left
   const h = Math.max(...union.map(({ y, h: high }) => y + high)) - top
-  return { steps, hub: drawn.find(({ name }) => name === "Hub"), w, h, empty: union.length === 0 }
+  return { steps, w, h, empty: union.length === 0 }
 }
 
 const commonest = (values: readonly number[]): number | undefined => {
@@ -27,9 +27,5 @@ export const cycle = {
   "cycle-loop-aspect": (layers: readonly Layer[]) => {
     const loop = loopOf(layers)
     return loop.empty ? [] : [Math.max(loop.w, loop.h) / Math.min(loop.w, loop.h)]
-  },
-  "cycle-hub-share": (layers: readonly Layer[]) => {
-    const loop = loopOf(layers)
-    return loop.hub === undefined || loop.empty ? [] : [loop.hub.box.w / loop.w]
   },
 }

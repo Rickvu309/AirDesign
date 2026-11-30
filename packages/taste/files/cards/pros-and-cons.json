@@ -50,7 +50,7 @@
       "rule": "If more than one subject is weighed, does each subject get its own row with its own for and against, rather than several subjects sharing one pair of lists?",
       "source": {
         "id": "REF-MCK-DK-SUPPLY",
-        "section": "Printed slides 47 and 24. Observed in 3 of 5 references: every reference with more than one subject draws a grid with a row label per subject."
+        "section": "Printed slide 47, four initiatives as rows. Observed in 2 of 5 references, the other being the BCG Dallas slide; of the three references that weigh more than one subject, the ISM slide sets its two scenarios side by side as columns."
       },
       "basis": "measured, no published source"
     },
@@ -58,17 +58,17 @@
       "id": "pros-and-cons-both-sides-present",
       "rule": "Does every subject show both sides, with an explicit note where a side has nothing, rather than a blank?",
       "source": {
-        "id": "NNCT",
-        "section": "Best Practices for Comparison Tables / Be Consistent"
+        "id": "REF-MCK-DK-SUPPLY",
+        "section": "Printed slide 47, the three initiatives assessed elsewhere replace both cells with a band naming the page (\"Se separat beskrivelse ... side 25/26/28\"). Observed in 5 of 5 references: every subject shows both sides or a note in their place, and no side is left blank."
       },
-      "basis": "standard"
+      "basis": "references"
     },
     {
       "id": "pros-and-cons-sides-named",
       "rule": "Is each side named by its own heading, or marked by one mark used for every item on that side?",
       "source": {
         "id": "USIL",
-        "section": "When to use the icon list component / Do-and-don't pairs"
+        "section": "Usability guidance / Use similar icons: \"Use the same icon for each list item unless variation is meaningful, as with our check_circle icon and cancel icon.\""
       },
       "basis": "standard"
     },
@@ -77,7 +77,7 @@
       "rule": "Where marks rather than headings carry the sides, are the two marks a pair with clear and opposite meaning, so a reader can sort the items without reading them?",
       "source": {
         "id": "USIL",
-        "section": "When to use the icon list component / Do-and-don't pairs"
+        "section": "When to use the icon list component / Do-and-don't lists: \"A pair of icons with clear and opposite meaning, like check_circle and cancel, create an effective do-and-don't list.\""
       },
       "basis": "standard"
     },
@@ -94,10 +94,10 @@
       "id": "pros-and-cons-parallel-headings",
       "rule": "Are the two side headings a matched opposite pair in parallel structure, such as advantages and disadvantages, rather than two labels drawn from different ideas?",
       "source": {
-        "id": "USIL",
-        "section": "Usability guidance / Headings"
+        "id": "REF-MCK-UKELEC",
+        "section": "Printed slide 107, Advantages and Disadvantages. Observed in 3 of 5 references, every reference that heads its sides: Fordele and Ulemper on McKinsey Denmark slide 47, Fordele and Potentielle ulemper on slide 24. The two BCG references head no sides. USWDS asks for parallel headings inside an icon list, not for a pair of side headings, so it is not the source."
       },
-      "basis": "standard"
+      "basis": "measured, no published source"
     },
     {
       "id": "pros-and-cons-for-first",
@@ -120,8 +120,8 @@
   ],
   "range": [
     {
-      "case": "Smallest box, 624 x 400 px",
-      "expected": "Keep the two sides side by side at about 300 px each, with one heading band height across both. Narrow the gutter before the text."
+      "case": "Smallest box, 624 px wide",
+      "expected": "Keep the two sides side by side, with one heading band height across both, down to 880 px; below that, stack them, for above against, down to 624 px. Refuse a narrower box and name the minimum."
     },
     {
       "case": "Two items, one on each side",
@@ -157,11 +157,11 @@
     {
       "id": "pros-and-cons-side-item-balance",
       "what": "Item count on the shorter side relative to the longer side",
-      "how": "Count the items on each side, by heading where the sides are separated and by polarity mark where they are interleaved. Divide the smaller count by the larger. Multiply by 100.",
-      "min": 42.0,
+      "how": "Count the items on each side. Divide the smaller count by the larger. Multiply by 100.",
+      "min": 50.0,
       "max": 100.0,
       "unit": "%",
-      "basis": "Observed min-max from 5 measured PDF pages in 4 published decks. Each reference gives the page and sampled counts. The 42.9 low end is seven plus badges against three minus badges. A side with nothing on it scores 0 and fails, which is the one-sided advocacy this measure is for."
+      "basis": "Observed min-max from 3 measured PDF pages in 2 published decks. Each reference gives the page and sampled counts. The 50.0 low end is two points for and four against on slide 24. The two BCG references interleave the sides and pool several subjects in one grid, the options table form (D43); per subject they run 20.0 to 66.7, so they are left out. A side with nothing on it scores 0 and fails, which is the one-sided advocacy this measure is for."
     }
   ]
 }

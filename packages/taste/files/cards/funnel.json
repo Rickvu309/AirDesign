@@ -29,7 +29,7 @@
       "rule": "Is every stage made of what survived the stage before it, with the stages in the order things pass through them, widest first?",
       "source": {
         "id": "FIELD-prisma-2020-statement",
-        "section": "Item 16a: \"Describe the results of the search and selection process, from the number of records identified in the search to the number of studies included in the review, ideally using a flow diagram\""
+        "section": "Item 16a: \"Describe the results of the search and selection process, from the number of records identified in the search to the number of studies included in the review, ideally using a flow diagram\"; Fig 1 flow diagram: records identified, screened, sought, assessed, included, each box holding what is left after the exclusions beside the one before"
       },
       "basis": "standard"
     },
@@ -38,7 +38,7 @@
       "rule": "If the block shows drop-off in numbers, does every stage carry its own count or value?",
       "source": {
         "id": "FIELD-prisma-2020-statement",
-        "section": "Item 16a: the numbers from records identified to studies included. None of the three references carries numbers: they are qualitative screens, so this rule is checked only when the funnel claims a drop-off"
+        "section": "Item 16a and Fig 1: every box of the flow diagram carries its own \"(n= )\", from records identified to studies included. None of the three references carries numbers: they are qualitative screens, so this rule is checked only when the funnel claims a drop-off (D40)"
       },
       "basis": "standard"
     },
@@ -47,7 +47,7 @@
       "rule": "Where a stage drops items, does the block say how many were dropped and why, beside the step where it happened?",
       "source": {
         "id": "FIELD-prisma-2020-statement",
-        "section": "Item 16b: \"Cite studies that might appear to meet the inclusion criteria, but which were excluded, and explain why they were excluded\"; the three references each name the criterion that removes items at each stage"
+        "section": "Fig 1 flow diagram: \"Records excluded (n= )\" beside \"Records screened\" and \"Reports excluded: Reason 1 (n= ) Reason 2 (n= ) Reason 3 (n= ) etc\" beside \"Reports assessed for eligibility\"; item 16b asks to explain why studies were excluded. The three references name a reason or criterion beside each stage but give no count"
       },
       "basis": "standard"
     },

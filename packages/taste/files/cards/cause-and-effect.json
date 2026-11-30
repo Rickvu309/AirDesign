@@ -8,19 +8,19 @@
       "title": "NERC, Lesson Learned: Root-Cause Analysis Tools - Events and Causal Factors Charting (LL20241201), Figure 2",
       "url": "https://www.nerc.com/pa/rrm/ea/Lessons%20Learned%20Document%20Library/LL20241201_RCA_Tools_Events_Causal_Factors_Charting.pdf",
       "page": 3,
-      "what was measured": "Figure 2 on PDF p. 3, the published chart for a substation zone 3 trip: a primary line of event rectangles left to right ending in a star-shaped terminal event, condition ovals above and below it on thinner links, one inappropriate action turned into a diamond, two theorized conditions drawn with dashed outlines and a question mark, and two barrier call-outs beneath. Source page [1224.0, 792.0] pt, fitted at 1.3636 px/pt to 1669 x 1080 and letterboxed on a 1920 x 1080 slide. Ten event rectangles 100.1 px high and 56.8 to 145.3 px wide on the line at y=282.6; nine condition ovals above and below; shapes span x=77.2 to 1622.9 and y=112.6 to 666.5. Node text 10.1 px. Measured diagram span 92.6% and nine causes attached to the line."
+      "what was measured": "Figure 2 on PDF p. 3, the published chart for a substation zone 3 trip: a primary line of event rectangles left to right ending in a star-shaped terminal event, condition ovals above and below it on thinner links, one inappropriate action turned into a diamond, two theorized conditions drawn with dashed outlines and a question mark, and two barrier call-outs beneath. Source page [1224.0, 792.0] pt, fitted at 1.3636 px/pt to 1669 x 1080 and letterboxed on a 1920 x 1080 slide. Ten event rectangles 100.1 px high and 56.8 to 145.3 px wide on the line at y=282.6; nine condition ovals above and below; shapes span x=77.2 to 1622.9 and y=112.6 to 666.5. Node text 10.1 px. Measured diagram span 92.60% and seven causes attached to the line: six condition ovals and the polymer-insulator event on a secondary line. Three of the nine ovals feed another shape, not the line (Work configuration, Possible Moisture Intrusion?, Removing DC power)."
     },
     {
       "title": "NHS England improvement hub, How to construct a fishbone diagram",
       "url": "https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2011/06/How-to-construct-a-fishbone-diagram.pdf",
       "page": 4,
-      "what was measured": "Printed slide 4, the worked diagram for 'Why are 51% of patients staying longer than 5 days?': the problem statement in a box at the right, a thick spine running to it, six named cause categories on diagonal bones, and sub-causes written along each bone. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt to 1398 x 1080 and letterboxed. Problem box 209.9 x 159.7 px at (1070.3, 483.2); six category boxes 209.9 to 241.4 px wide and 44.9 to 73.7 px high, three at y=191.6 and three at y=862.1; spine a 4.6 px stroke from x=338.6 to 1059.5 at y=561.0, leaving a 10.8 px gap to the problem box; six bones at the same 4.6 px stroke. Node text 19.2 px. Measured diagram span 71.8% and six causes attached to the spine."
+      "what was measured": "Printed slide 4, the worked diagram for 'Why are 51% of patients staying longer than 5 days?': the problem statement in a box at the right, a thick spine running to it, six named cause categories on diagonal bones, and sub-causes written along each bone. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt to 1398 x 1080 and letterboxed. Problem box 209.9 x 159.7 px at (1070.3, 483.2); six category boxes 209.9 to 241.4 px wide and 44.9 to 73.7 px high, three at y=191.6 and three at y=862.1; spine a 4.6 px stroke from x=338.6 to 1059.5 at y=561.0, leaving a 10.8 px gap to the problem box; six bones at the same 4.6 px stroke. Node text 19.2 px. Category boxes and problem box span x=277.0 to 1280.2. Measured diagram span 71.78% and six causes attached to the spine."
     },
     {
       "title": "BCG for the United States Postal Service, Projecting US Mail volumes to 2020: Final Report - Detail",
       "url": "https://about.usps.com/future-postal-service/bcg-detailedpresentation.pdf",
       "page": 8,
-      "what was measured": "Printed slide 7, five mail classes each paired with a forecast and the key drivers behind it, joined by one chevron arrow per row under two column headings. Note the arrow runs from the outcome to its drivers, the reverse of this block's direction; the pairing and the one-arrow-per-cause-group structure are what was measured. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt to 1398 x 1080 and letterboxed. Five class label boxes 161.1 px wide and 67.9 to 158.2 px high from y=328.9 to 902.4 at x=82.9; two column heading rules 479.0 and 491.7 px wide at y=261.6; content spans x=82.9 to 1318.4. Node text 24.7 px. Measured diagram span 88.4% and five cause groups."
+      "what was measured": "Printed slide 7, five mail classes each paired with a forecast and the key drivers behind it, joined by six chevron arrows (one per forecast row; Other metrics has two) under two column headings. Note the arrow runs from the outcome to its drivers, the reverse of this block's direction; the pairing and the one-arrow-per-cause-group structure are what was measured. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt to 1398 x 1080 and letterboxed. Five class label boxes 161.1 px wide and 67.9 to 158.2 px high from y=328.9 to 902.4 at x=82.9; two column heading rules 479.0 and 491.7 px wide at y=261.6; content spans x=82.9 to 1318.4. Node text 24.7 px. Measured diagram span 88.4% and five cause groups."
     }
   ],
   "rules": [
@@ -92,9 +92,9 @@
       "rule": "Where there are more than five causes, are they grouped under named categories attached to the line, rather than listed flat?",
       "source": {
         "id": "REF-NHS-FISHBONE-HOWTO",
-        "section": "p. 2: agree the major cause categories and attach them to the centreline of the diagram; p. 4: work through the main headings drilling down through the causes"
+        "section": "p. 2: agree the major cause categories and attach them to the centreline of the diagram. The guide groups at every size; the five-cause threshold is not in it. Grouped in 2 of 3 references (NHS England six categories, BCG five class groups); NERC attaches seven causes to its line without categories."
       },
-      "basis": "standard"
+      "basis": "measured, no published source"
     },
     {
       "id": "cause-not-a-missing-thing",
@@ -116,8 +116,8 @@
       "expected": "Draw both causes with their own arrow into the effect. Do not add a category band or a spine for two: a spine with one bone per side reads as decoration."
     },
     {
-      "case": "More than eight causes",
-      "expected": "Group them under four to six named categories with their causes beneath, as in the NHS England reference, and move the rest to a follow-up slide with the same category names."
+      "case": "More than five causes",
+      "expected": "Group them under at most five named causes, each with its evidence and its sub-causes beneath, as the NHS England reference groups under named categories, or split the argument across two slides. Refuse more than five and say so."
     },
     {
       "case": "A long cause name",
@@ -149,19 +149,19 @@
       "id": "cause-diagram-span",
       "what": "Width the diagram's shapes span relative to the content canvas",
       "how": "Union the outer boxes of every cause node, every link and the effect node, excluding the title, the key and the source line. Divide the union width by the content canvas width, excluding any letterbox, then multiply by 100.",
-      "min": 71.8,
-      "max": 92.6,
+      "min": 71.7,
+      "max": 92.7,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three published diagrams: one US regulator investigation chart, one NHS England improvement tool page and one consulting client deck. The low end is the fishbone layout, whose bones angle inward; the high end is the wall-chart layout."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three published diagrams: one US regulator investigation chart, one NHS England improvement tool page and one consulting client deck. The low end is the fishbone layout, whose bones angle inward; the high end is the wall-chart layout. Values: 71.78 (NHS England), 88.4 (BCG), 92.60 (NERC)."
     },
     {
       "id": "cause-count",
       "what": "Number of causes attached directly to the effect or to its main line",
       "how": "Count the cause nodes whose link ends on the effect node or on the main line, not counting sub-causes written under a cause.",
       "min": 5,
-      "max": 9,
+      "max": 7,
       "unit": "count",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references: nine condition ovals (NERC), six named categories (NHS England) and five cause groups (BCG). Above nine the references group rather than add."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references: seven causes on the main line (NERC: six condition ovals and one secondary event; three further ovals feed other shapes and count as sub-causes), six named categories (NHS England) and five cause groups (BCG)."
     }
   ]
 }

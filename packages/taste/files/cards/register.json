@@ -303,7 +303,7 @@
   {
     "id": "CPI",
     "title": "IBM Carbon, Progress indicator usage",
-    "url": "https://carbondesignsystem.com/components/progress-indicator/usage/",
+    "url": "https://www.carbondesignsystem.com/building-blocks/core/components/progress-indicator/guidelines",
     "tier": 1,
     "read": "full"
   },
@@ -2618,13 +2618,6 @@
     "read": "summary"
   },
   {
-    "id": "REF-GROWTH-GATEWAY-FUNDRAISING-AFRICA",
-    "title": "UK Growth Gateway, Masterclass: Fundraising in Africa",
-    "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
-    "tier": 2,
-    "read": "summary"
-  },
-  {
     "id": "NES-PDSA",
     "title": "NHS Education for Scotland, Quality Improvement Zone: PDSA cycles",
     "url": "https://learn.nes.nhs.scot/2274/quality-improvement-zone/qi-tools/pdsa",
@@ -2691,6 +2684,34 @@
     "id": "REF-BCG-ICELAND-HCS-2011",
     "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System project, final report (long version)",
     "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "FIPS24",
+    "title": "National Bureau of Standards, FIPS PUB 24 (1973), Flowchart Symbols and Their Usage in Information Processing, adopting ANSI X3.5-1970 in whole",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub24.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "CO-ORGANOGRAM-GUIDE",
+    "title": "Cabinet Office, Organogram and Senior Salary Datasets: Quick Guide",
+    "url": "https://assets.publishing.service.gov.uk/media/5a78ceaa40f0b6324769a520/1920471.pdf",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "AF-SYM",
+    "title": "UK Government Analysis Function, Using symbols and shorthand",
+    "url": "https://analysisfunction.civilservice.gov.uk/policy-store/symbols-in-tables-definitions-and-help/",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "FIELD-prantl-photo-standards-2017",
+    "title": "Prantl, Brandl and Ceballos, A Proposal for Updated Standards of Photographic Documentation in Aesthetic Medicine, PRS Global Open 5(8):e1389 (2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5585426/",
     "tier": 2,
     "read": "summary"
   }

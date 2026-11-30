@@ -23,16 +23,16 @@
       "what was measured": "Printed slide 37, nine advertising improvements rated with Harvey balls in one Score column, ordered best score first, scale defined in footnote 1. Same page geometry as printed slide 35. Balls on centre x 894.5-921.8, each 27.3 px, at y 393.6, 457.3, 508.4, 545.7, 584.2, 621.4, 674.2, 723.9, 772.7; tightest one-line row band [439.0, 541.4, 957.8, 579.3]; row label type 21.2 px. Measured mark-size 1.288 em and row-height 1.788 em."
     },
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Unlocking the full potential of Landspitali",
+      "title": "McKinsey & Company for the Iceland Ministry of Welfare, Unlocking the full potential of Landspitali (2016)",
       "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/skyrslur2016/Unlocking-the-full-potential-of-Landspitalib.pdf",
       "page": 40,
-      "what was measured": "Exhibit 11, eleven quality targets in four named groups, each row a target name, a six-year sparkline and one red or green status dot, with a key reading Goal met / Goal not met above the first row. A4 report page [595.3, 841.9] pt fitted at 1.2828 px/pt to 763.7 x 1080 px. Status dots [367.3, 297.0, 380.6, 310.2] and five more below, each 13.2-13.3 px; key dots 9.5 px at y 263.0; row label box [154.6, 283.3, 218.7, 317.4]; row label type 6.5 px. Measured mark-size 2.031 em. Row height not measured: the rows hold charts, not one line of text."
+      "what was measured": "Exhibit 11, eleven quality targets in three named groups (Safe hospital, Good place to work, Efficient processes), each row a target name, a six-bar chart (2011 to 2015 and the 2015 goal) and one red or green status dot, with a key reading Goal met / Goal not met above the first row. A4 report page [595.3, 841.9] pt fitted at 1.2828 px/pt to 763.7 x 1080 px. Status dots [367.3, 297.0, 380.6, 310.2] and five more below, each 13.2-13.3 px; key dots 9.5 px at y 263.0; row label box [154.6, 283.3, 218.7, 317.4]; row label type 6.5 px. Measured mark-size 2.035 em. Row height not measured: the rows hold charts, not one line of text."
     },
     {
       "title": "BCG for WMATA, Bus Transformation Project update (board materials)",
       "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-bus-transformation-project-update.pdf",
       "page": 37,
-      "what was measured": "Printed slide 7, Survey Findings: Progress to Date. Three recommendations as rows, four jurisdictions as rating columns, a tick image in a cell where the jurisdiction has acted, and the column key drawn as four coloured tags above the first row. Source page [792.0, 612.0] pt, rotated 90, fitted at 1.7647 px/pt to 1397.6 x 1080 px. Tick images 41.1 x 41.2 px; key tags [1081.1, 205.4, 1145.4, 241.4], [1145.4, ...], [1213.5, ...], [1272.7, 205.4, 1341.1, 241.4], each 36.0 px high; row text from x 528.5, type 20.4 px. Measured mark-size 2.020 em. Row height not measured: the rows run to five lines."
+      "what was measured": "Printed slide 7, Survey Findings: Progress to Date. Three recommendations as rows, four jurisdictions as rating columns, a tick image in a cell where the jurisdiction has acted, and the four jurisdictions named in coloured column-heading tags above the first row; no key says what a tick means. Source page [792.0, 612.0] pt, rotated 90, fitted at 1.7647 px/pt to 1397.6 x 1080 px. Tick images 41.1 x 41.2 px; heading tags [1081.1, 205.4, 1145.4, 241.4], [1145.4, ...], [1213.5, ...], [1272.7, 205.4, 1341.1, 241.4], each 36.0 px high; row text from x 528.5, type 20.4 px. Measured mark-size 2.016 em. Row height not measured: the rows run to five lines."
     }
   ],
   "rules": [
@@ -41,7 +41,7 @@
       "rule": "Does every item carry a mark in every rating column, with an explicit \"not assessed\" or \"not applicable\" wherever no rating exists?",
       "source": {
         "id": "NNCT",
-        "section": "Best Practices for Comparison Tables / Be Consistent"
+        "section": "Best Practices for Comparison Tables / Be Consistent: \"if the information isn't complete for all compared products, it might as well not be in a comparison table at all.\""
       },
       "basis": "standard"
     },
@@ -59,7 +59,7 @@
       "rule": "Does one mark mean the same thing wherever it appears, so every rating column uses the same scale, direction and mark family?",
       "source": {
         "id": "NNCT",
-        "section": "Best Practices for Comparison Tables / Be Consistent"
+        "section": "Best Practices for Comparison Tables / Be Consistent: four columns write one value four ways, and \"it'd be better to leave these values equivalent and not distract users while they scan for differences.\""
       },
       "basis": "standard"
     },
@@ -85,10 +85,10 @@
       "id": "scorecard-rating-key",
       "rule": "Is the rating scale spelled out once on the slide, in a key or a footnote, saying what each fill level, colour or mark means?",
       "source": {
-        "id": "REF-BCG-USPS-MAIL-2010",
-        "section": "Printed slides 35 and 37, footnote 1 defines the score bands behind each ball. Observed in 4 of 5 references; the Iceland scorecard colours its value cells with no key."
+        "id": "AF-SYM",
+        "section": "Using symbols and shorthand: \"Whenever a table contains shorthand, you should mention it and explain what the shorthand means. The best place to do this is above the table.\" Observed in 3 of 5 references (USPS footnote 1 on both slides, the Landspitali Goal met / Goal not met key); Iceland and WMATA give no key."
       },
-      "basis": "references"
+      "basis": "standard"
     },
     {
       "id": "scorecard-marks-on-one-centre",
@@ -152,7 +152,7 @@
       "min": 1.2,
       "max": 2.1,
       "unit": "em",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Five references across four published decks: Harvey balls at 1.288, a status dot at 2.031, a tick at 2.020 and a colour-coded value cell at 2.055. The low end is a ball in a tight text table; the high end is a mark that fills its row."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Five references across four published decks: Harvey balls at 1.288, a status dot at 2.035, a tick at 2.016 and a colour-coded value cell at 2.055. The low end is a ball in a tight text table; the high end is a mark that fills its row."
     },
     {
       "id": "scorecard-row-height",
