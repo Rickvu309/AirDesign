@@ -40,6 +40,7 @@ import { pie } from "./pie.js"
 import { pictureAndText } from "./picture-and-text.js"
 import { pictureWithCaption } from "./picture-with-caption.js"
 import { planTable } from "./plan-table.js"
+import { principles } from "./principles.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
 import { progressBars } from "./progress-bars.js"
@@ -56,7 +57,9 @@ import { statStrip } from "./stat-strip.js"
 import { swot } from "./swot.js"
 import { table } from "./table.js"
 import { takeaways } from "./takeaways.js"
+import { textColumns } from "./text-columns.js"
 import { theAsk } from "./the-ask.js"
+import { themes } from "./themes.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 import { waterfall } from "./waterfall.js"
@@ -108,6 +111,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "picture-grid": pictureGrid,
   "picture-with-caption": pictureWithCaption,
   "plan-table": planTable,
+  principles,
   "problem-and-solution": problemAndSolution,
   "process-flow": processFlow,
   "progress-bars": progressBars,
@@ -124,7 +128,9 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   swot,
   table,
   takeaways,
+  "text-columns": textColumns,
   "the-ask": theAsk,
+  themes,
   timeline,
   "two-by-two": twoByTwo,
   waterfall,

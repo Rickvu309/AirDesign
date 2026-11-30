@@ -215,6 +215,39 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
       { heading: "Rising costs", body: "Energy now takes 31% of its budget", icon: "" },
     ],
   },
+  "text-columns": {
+    columns: [
+      {
+        heading: "Costs fall with scale",
+        text: "Each new depot cuts the cost of a delivery by 6%, because vans share routes and loads.",
+      },
+      { heading: "Service holds at peak", text: "Next-day delivery held at 97% through December, with no extra hire." },
+    ],
+  },
+  themes: {
+    themes: [
+      {
+        theme: "Drivers want fixed routes",
+        quote: "I know every door on my route; a new one costs me an hour.",
+        by: "Driver, Leeds",
+        raised: "Raised by 8 of 12 drivers",
+      },
+      { theme: "Depots plan loads by hand", quote: "", by: "", raised: "Raised by 6 of 12 drivers" },
+    ],
+  },
+  principles: {
+    principles: [
+      {
+        name: "Serve the nearest depot first",
+        explanation: "Orders go to the closest depot with stock, even when another is cheaper.",
+      },
+      {
+        name: "Keep one van per route",
+        explanation: "A driver who knows the route delivers 14% more parcels a day.\nSwap vans only for repairs",
+      },
+    ],
+    marker: "plain",
+  },
   "the-ask": {
     figure: "",
     ask: "Approve closing the Leeds plant by June",
