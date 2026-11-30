@@ -19,12 +19,14 @@ function drawn(props: object, room?: { readonly w: number }, look: doom.Theme = 
   const grown = doom.doomFromTree({ theme: look, size, slides: [{ children: [placed as doom.TreeNode] }] })
   const boxes = new Map<string, Box>()
   const nodes = new Map<string, doom.Node>()
+  const texts = new Map<string, NonNullable<doom.Resolved["text"]>>()
   const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
     for (const node of resolved) {
       const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
       const stored = grown.doom.nodes.get(node.id as doom.NodeId)!
       boxes.set(doom.propOf(stored, "name") ?? "", box)
       nodes.set(doom.propOf(stored, "name") ?? "", stored)
+      if (node.text !== null) texts.set(doom.propOf(stored, "name") ?? "", node.text)
       walk(node.children, box)
     }
   }
@@ -34,6 +36,11 @@ function drawn(props: object, room?: { readonly w: number }, look: doom.Theme = 
     named: (role: string) => [...boxes.keys()].filter((name) => name.startsWith(`${role}: `)),
     box: (name: string) => boxes.get(name)!,
     text: (name: string) => doom.propOf(nodes.get(name), "text")?.chars ?? "",
+    firstLine: (name: string) => {
+      const line = texts.get(name)!.lines[0]!
+      const [run] = line.runs
+      return { middle: boxes.get(name)!.y + line.y + line.h / 2, size: run!.size, font: run!.font }
+    },
     joins: (name: string) => {
       const geometry = doom.propOf(nodes.get(name), "geometry")
       if (geometry?.kind !== "line" || !("node" in geometry.start) || !("node" in geometry.end)) return []
@@ -130,6 +137,18 @@ describe("how it works", () => {
       const flow = drawn({}, { w: 624 }, look.theme)
       for (const label of card)
         expect(flow.box(`Caption: ${label}`).x, look.id).toBeCloseTo(flow.box(`Label: ${label}`).x)
+    }
+  })
+
+  it("sets each marker's number on its label's baseline when the steps run top to bottom, in every style", () => {
+    for (const look of styles) {
+      const flow = drawn({}, { w: 624 }, look.theme)
+      for (const n of [1, 2, 3, 4]) {
+        const number = flow.firstLine(`Marker ${String(n)}`)
+        const label = flow.firstLine(`Label ${String(n)}`)
+        expect({ size: number.size, font: number.font }, look.id).toEqual({ size: label.size, font: label.font })
+        expect(number.middle, look.id).toBeCloseTo(label.middle, 1)
+      }
     }
   })
 
