@@ -25,6 +25,7 @@ import { heroPicture } from "./hero-picture.js"
 import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
 import { issueTree } from "./issue-tree.js"
+import { kanban } from "./kanban.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { kpiWithTrend } from "./kpi-with-trend.js"
@@ -69,6 +70,7 @@ import { takeaways } from "./takeaways.js"
 import { targetAgainstActual } from "./target-against-actual.js"
 import { textColumns } from "./text-columns.js"
 import { theAsk } from "./the-ask.js"
+import { thirtySixtyNinety } from "./thirty-sixty-ninety.js"
 import { themes } from "./themes.js"
 import { thenAndNow } from "./then-and-now.js"
 import { tiers } from "./tiers.js"
@@ -105,6 +107,7 @@ export const definitions = [
   histogram,
   howItWorks,
   issueTree,
+  kanban,
   keyboardShortcuts,
   kpi,
   kpiWithTrend,
@@ -149,6 +152,7 @@ export const definitions = [
   targetAgainstActual,
   textColumns,
   theAsk,
+  thirtySixtyNinety,
   themes,
   thenAndNow,
   tiers,
