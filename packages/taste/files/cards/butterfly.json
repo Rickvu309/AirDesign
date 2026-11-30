@@ -1,0 +1,154 @@
+{
+  "name": "butterfly",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Two sets of bars back to back from one shared zero line, one set per group, across the same list of categories. Use it to compare the overall shape of two groups across the same categories, such as a population by age and sex.",
+  "references": [
+    {
+      "title": "United Nations Statistics Division, Workshop on Evaluation and Analysis of Census Data (Nay Pyi Taw, 2014), session 6: Analysis of age and sex distribution data",
+      "url": "https://unstats.un.org/unsd/demographic/meetings/wshops/Myanmar/2014/docs/s06.pdf",
+      "page": 8,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [720, 540] pt). “Population Pyramid, Italy 2010”: 101 single-year age rows, males left and females right of one zero line at x 635 px; the axis runs −600000 to 600000, the same range on both halves. Row pitch 4.5 px and bar height 4.5 px (bar share of pitch 1.0, no gap). Age labels every fifth year at 16.6 px on the outer left, not between the halves; youngest at the bottom. Two colours, one per sex, with a legend."
+    },
+    {
+      "title": "L.E.K. Consulting, 2018 Manufacturing Priorities Survey",
+      "url": "https://www.lek.com/sites/default/files/insights/pdf-attachments/Manufacturing-2018-Survey.pdf",
+      "page": 11,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 1.765 px/pt (page [792, 612] pt). “Manufacturers’ preferred strategy for the IoT market”: 8 category rows (Overall first, then industries) with “Follow” bars left and “Lead” bars right of one zero line at x 1124.7 px. Both halves share one scale: 4.5 to 4.9 px per percentage point on the left, 4.55 px per point on the right. Bar height 37.7 px on a 56.4 px pitch (share 0.67). Category names at 15.9 px on the outer left. The left half is stacked from three answers, which the stacked-halves rule here rejects; measured for proportions and scale only."
+    },
+    {
+      "title": "L.E.K. Consulting, 2018 Manufacturing Priorities Survey",
+      "url": "https://www.lek.com/sites/default/files/insights/pdf-attachments/Manufacturing-2018-Survey.pdf",
+      "page": 4,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 1.765 px/pt (page [792, 612] pt). “Opportunities for ecommerce partnership”: 8 rows, “No” bars left and “Yes” bars right of one zero line at x 958.7 px, Overall first and industries ranked by “Yes” (74% down to 52%). Bar height 36.8 px on a 55 to 58 px pitch (share 0.66). Category names at 15.9 px on the outer left; values printed on the bars. The halves are drawn on different scales (5.6 to 5.8 px per point for No, 3.2 to 3.5 for Yes), which the one-scale rule rejects; measured for proportions only."
+    }
+  ],
+  "rules": [
+    {
+      "id": "bfly-two-groups",
+      "rule": "Does the block compare exactly two groups, one per half, across one shared list of categories, with each half named?",
+      "source": {
+        "id": "WILKE-FDV-DISTRIBUTIONS",
+        "section": "7.2 Visualizing multiple distributions at the same time (the age pyramid “does not work when there are more than two distributions”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bfly-one-scale",
+      "rule": "Do both halves use one scale, so that the same value draws the same bar length on either side of the zero line?",
+      "source": {
+        "id": "IBCS-V12",
+        "section": "CH 4.1 Use identical scale for the same unit"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bfly-shared-zero",
+      "rule": "Do the two halves meet at one zero line in the middle, with the category names outside the bars at the outer edge rather than in a gap between the halves?",
+      "source": {
+        "id": "CENSUS-XD-POP-PYRAMID",
+        "section": "Always (“Place the y-axis in the middle of the x-axis at the zero marker”) and Not recommended (“Don't label the y-axis in the center of the chart”); observed in 3 of 3 references"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bfly-order",
+      "rule": "Are the categories in their natural sequence (age bands in order), or, when they have no natural order, ranked by the value of one half?",
+      "source": {
+        "id": "AF-C",
+        "section": "Bar charts > Using bar charts > Ranking (“Always rank bars by value, unless there is a natural order, for example, age or time”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bfly-even-bands",
+      "rule": "When the categories are bands of a number, such as age, are all bands the same width?",
+      "source": {
+        "id": "ONS-POP-PYRAMID",
+        "section": "Age bands (all age bands the same size, usually 1 or 5 years)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bfly-shares-for-unequal-groups",
+      "rule": "When the two groups differ in size, do the bars show each group's percentages rather than counts, as the scale's unit says?",
+      "source": {
+        "id": "ONS-POP-PYRAMID",
+        "section": "Comparing populations (use percentages, not absolute values, when comparing two groups)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bfly-amounts-not-rates",
+      "rule": "Do the bars show amounts or shares that make up each group, not rates such as a per-1,000 rate?",
+      "source": {
+        "id": "ONS-POP-PYRAMID",
+        "section": "What data to use (“Do not use a population pyramid to display rates”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bfly-single-bars",
+      "rule": "Is each half one plain bar per category in its group's single colour, with no stacked segments and no more than two colours in the block?",
+      "source": {
+        "id": "CENSUS-XD-POP-PYRAMID",
+        "section": "Never (“Never use more than two colors”); see also DW-DIVERGING-CASE on stacked bars that point both ways"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bfly-shape-not-gap",
+      "rule": "Does the title claim something about the two groups' overall shape across the categories, not about the gap in each category, which a single diverging bar per category would show more clearly?",
+      "source": {
+        "id": "DW-POP-PYRAMID-DIFF",
+        "section": "Body (the two sides of a pyramid are hard to compare; when the point is the difference, plot the difference itself); also DW-DIVERGING-CASE, Summary (back-to-back bars suit a whole shape)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box, 720 × 400 px",
+      "expected": "Declare 720 × 400 px. Width: a name column of 18 characters at 20 px (18 × 0.55 × 20 = 198 px, plus 48 px for real fonts, 250 px), a 16 px gap, then two halves of 205 px each, each a 160 px bar run (a five-point difference stays at least 8 px) plus a 45 px value label such as “48%” outside the bar end: 250 + 16 + 410 = 676 px, rounded up to 720 px for the group names over each half. Height: a 36 px row for the group names, 8 category rows on a 36 px pitch (a 24 px line of 20 px text, bars at two thirds of the pitch) and a 36 px scale row: 360 px, rounded up to 400 px. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Two categories",
+      "expected": "Refuse: four numbers do not need a butterfly. Use the bar block with two series, or state the four values."
+    },
+    {
+      "case": "The most categories",
+      "expected": "Named categories: up to 20 rows (20 × 36 px fits the slide body). Number bands such as single years of age: up to 101 rows with no gaps between bars and a label on every fifth band, as the UN reference does. More than that, merge into wider equal bands (five-year ages) or cut to the categories the message needs."
+    },
+    {
+      "case": "Long category names",
+      "expected": "Wrap the name onto a second line in the outer name column and let that row grow. Never move names between the halves, write them inside bars, or shrink them below the label size."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Draw no bar on that side and write “No data” at the zero line on that side, so the gap does not read as zero."
+    },
+    {
+      "case": "More than two groups",
+      "expected": "Refuse: a back-to-back layout holds two groups only. Use small multiples, one panel per group, or the bar block with grouped bars."
+    },
+    {
+      "case": "Signed values, or one value per category",
+      "expected": "Refuse: a butterfly shows two amounts that point away from zero. Use a diverging bar, one signed bar per category."
+    },
+    {
+      "case": "Rates, such as deaths per 1,000",
+      "expected": "Refuse and use the bar block with two series; rates do not add up to a group, so a back-to-back shape misleads."
+    }
+  ],
+  "measures": [
+    {
+      "id": "bfly-bar-share",
+      "what": "Bar thickness as a share of the row pitch",
+      "how": "For each half, read the bar layers' heights and the distance between the tops of neighbouring bars at 1920 × 1080; divide the median height by the median pitch.",
+      "min": 0.65,
+      "max": 1,
+      "unit": "ratio",
+      "basis": "Measured, no published source for the number (AF-C asks for narrow gaps; CENSUS-XD-POP-PYRAMID recommends space between rows). Observed 0.66, 0.67 and 1.0 in the three exhibits, min rounded down and max rounded up. Thin: two of three exhibits are from one L.E.K. deck, and one of them breaks the one-scale rule."
+    }
+  ]
+}
