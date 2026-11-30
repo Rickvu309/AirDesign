@@ -16,6 +16,7 @@ import { callout } from "./callout.js"
 import { cell } from "./cell.js"
 import { chevron } from "./chevron.js"
 import { cycleArc } from "./cycle-arc.js"
+import { definition } from "./definition.js"
 import type { Group, Kit } from "./define-part.js"
 import { delta } from "./delta.js"
 import { deviceFrame } from "./device-frame.js"
@@ -88,6 +89,7 @@ export const parts: readonly Part[] = [
   cell,
   chevron,
   cycleArc,
+  definition,
   delta,
   deviceFrame,
   gridline,
