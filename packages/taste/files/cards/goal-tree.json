@@ -1,0 +1,151 @@
+{
+  "name": "goal-tree",
+  "kind": "block",
+  "layout": "graph",
+  "job": "A goal split into sub-goals, each with its measure, so the reader sees how a top target cascades and what each part must deliver. Use it to show how targets cascade or how a result is driven; use an issue tree when the nodes are questions, a driver equation when one number is the product or sum of others in a line, and an org chart when the nodes are people.",
+  "references": [
+    {
+      "title": "NHS England (NHS Improvement), An example of driver diagrams",
+      "url": "https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2018/06/An-example-of-driver-diagrams-1.pdf",
+      "page": 1,
+      "what was measured": "Page 1 (A3 landscape, [1190.6, 841.9] pt), worked example \"How do I decrease my fuel costs?\": the goal at the left (Decrease fuel costs), three primary drivers (Reduce fuel price per gallon, Reduce miles driven, Increase efficiency (mpg)), secondary and tertiary drivers to the right, projects at the leaves and a balancing measure (No increase in lateness for work) beside the tree; page 2 gives a second example for enhanced recovery in colorectal surgery. Read for its structure: three levels below the goal, every driver worded as a change (reduce, increase, improve)."
+    },
+    {
+      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret (2017), part 2",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "page": 231,
+      "what was measured": "Right-hand exhibit on printed page 230, \"Opstilling af nettopotentiale på 25,8 mio. kr.\": the net potential (root) splits into gross savings and the cost of running the change, then into eight line items, each ending in its value in mio. kr. Page [780, 540] pt, fitted at 2 px/pt, measured as for the issue-tree card (REF-BCG-DK-DEFENCE-NET-POTENTIAL-TREE): node envelope x=287-739 pt, root box 103 pt wide (root share 22.9%), ranks of 1, 2 and 8 nodes, two levels below the root, every leaf carrying a value."
+    },
+    {
+      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
+      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "page": 393,
+      "what was measured": "Slide A6, \"Decline in RoE in recent years is driven by an increase in cost of funds ...\": RoE (root) splits into RoAA and equity to assets, then into P&L lines, with the operators on the joins and a 2014-2016 value strip in every node. Measured as for the issue-tree card (REF-MCK-LEBANON-ROE-TREE): ranks of 1, 2, 4 and 4 nodes, three levels below the root, root share 20.5%, every node with values."
+    },
+    {
+      "title": "Munich Re, Ambition 2030 (Investor Day, December 2025)",
+      "url": "https://www.munichre.com/content/dam/munichre/mrwebsiteslaunches/2025-investors-day/MunichRe-Ambition-2030_Investor-Day.pdf/_jcr_content/renditions/original./MunichRe-Ambition-2030_Investor-Day.pdf",
+      "page": 7,
+      "what was measured": "Slide 7, \"Our highly consistent performance - extending several levels down the organisation - was fundamental for this success\": Group at the top, three segments (Reinsurance, ERGO, GIM-MEAG) below and eight units below them, each node with a tick in a circle and a key \"Delivery on Ambition 2025\". Page [720, 405] pt, fitted at 2.6667 px/pt; top-down, two levels below the root."
+    }
+  ],
+  "rules": [
+    {
+      "id": "goal-root-measurable",
+      "rule": "Does the root state one goal that is measurable, saying how much and by when?",
+      "source": {
+        "id": "NHSI-DRIVER-DIAGRAM",
+        "section": "To create a driver diagram: \"Start with a clearly defined, measurable goal. It should describe what you intend to achieve and by when.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "goal-every-node-measured",
+      "rule": "Does every sub-goal carry its measure: a target value, a current value or its status against target?",
+      "source": {
+        "id": "NHSI-DRIVER-DIAGRAM",
+        "section": "\"Make sure ... each driver is clearly defined and measurable\"; \"It ... provides a measurement framework for monitoring progress\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "goal-change-words",
+      "rule": "Is every goal written as a change in a measure (reduce, increase, improve), not as an activity?",
+      "source": {
+        "id": "NHSI-DRIVER-DIAGRAM",
+        "section": "\"Make sure you use language like 'improve' or 'decrease'\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "goal-children-account",
+      "rule": "Do the sub-goals under each goal together account for it, with any sum or operator shown on the join?",
+      "source": {
+        "id": "REF-MCK-LEBANON-ROE-TREE",
+        "section": "Operators on the joins (McKinsey); savings minus costs equal the 25.8 mio. kr. root (BCG); units roll up to the group (Munich Re). Observed in 3 of 4 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "goal-one-direction",
+      "rule": "Does the tree run in one direction from the root, with every level at one position?",
+      "source": {
+        "id": "REF-BCG-DK-DEFENCE-NET-POTENTIAL-TREE",
+        "section": "Left to right in the NHS, BCG and McKinsey trees, top down in Munich Re's, each with its levels in ranks. Observed in 4 of 4 references"
+      },
+      "basis": "references"
+    },
+    {
+      "id": "goal-balancing-shown",
+      "rule": "If a goal could be met at the cost of another, does the block show that balancing measure beside the tree?",
+      "source": {
+        "id": "NHSI-DRIVER-DIAGRAM",
+        "section": "5. Balancing goals or measures: \"decreasing your fuel costs should not occur at the expense of being routinely late for work\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "goal-status-not-colour",
+      "rule": "If nodes show progress against target, is the status written or marked with a symbol, not only coloured?",
+      "source": {
+        "id": "WCAG-COLOR",
+        "section": "Use of Color: colour is not the only visual means of conveying information; Munich Re marks each node with a tick and a key"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 870 x 440 px",
+      "expected": "Fit a goal, two sub-goals and four leaves left to right, each node a two-line name and its value, and refuse a smaller box naming the minimum. Derived: a node is 240 px wide (two lines of 24 px text) and 96 px tall (the name and a 24 px value line with padding); three ranks with two 72 px gaps make 864 px. Four leaves with 16 px gaps are 4 x 96 + 3 x 16 = 432 px."
+    },
+    {
+      "case": "A goal with one sub-goal",
+      "expected": "Use a KPI with its target, or a statement."
+    },
+    {
+      "case": "More than three levels below the goal or more than twelve leaves",
+      "expected": "Split the tree by branch onto separate slides, keeping the goal on each."
+    },
+    {
+      "case": "Long goal names",
+      "expected": "Wrap to two lines at one size; put the measure on its own line."
+    },
+    {
+      "case": "A sub-goal with no measure yet",
+      "expected": "Write \"Measure to be set\" in its value line rather than leaving it blank."
+    },
+    {
+      "case": "Nodes are questions to answer",
+      "expected": "Use an issue tree."
+    },
+    {
+      "case": "One number is the product or sum of a few others in a row",
+      "expected": "Use a driver equation."
+    },
+    {
+      "case": "Nodes are people or units and their reporting lines",
+      "expected": "Use an org chart."
+    }
+  ],
+  "measures": [
+    {
+      "id": "goal-depth",
+      "what": "Levels below the goal",
+      "how": "Count the ranks below the root on the deepest path.",
+      "min": 2,
+      "max": 3,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in the cited exhibits: 3 (NHS), 2 (BCG), 3 (McKinsey), 2 (Munich Re)."
+    },
+    {
+      "id": "goal-root-share",
+      "what": "Width of the goal node against the tree",
+      "how": "For a left-to-right tree, divide the root box's width by the width of the node envelope.",
+      "min": 20.5,
+      "max": 23.0,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed in the cited exhibits (from the issue-tree card's measurements): 20.5% (McKinsey) and 22.9% (BCG), max rounded up; the NHS and Munich Re trees are not measured for this."
+    }
+  ]
+}

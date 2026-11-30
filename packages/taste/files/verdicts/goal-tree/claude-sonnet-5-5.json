@@ -1,0 +1,384 @@
+{
+  "block": "goal-tree",
+  "definition": "sha256:677999dcf4b22857be1002f8506502a7c74ab565ae6d44226da8905d82b14ef1",
+  "checklist": "sha256:5496c9328c2133a3dba1c3f17b3d59eb30616ba104a7405fa8b2eb7a90600def",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Root box reads 'Cut operating costs by 2027' with 'Target €12M, now €4.6M', so it gives the amount (€12M) and the date (2027)."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "All 5 sub-goal boxes, from 'Reduce energy costs' to 'Reduce empty return miles', carry a 'Target €X, now €Y' second line."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Every title opens with Cut, Reduce, Lower or Increase applied to a measure such as energy costs, truck fill or empty return miles; none is an activity."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "€5M+€4M+€3M = €12M under the root, €3M+€2M = €5M under energy, €2.5M+€1.5M = €4M under logistics, and a '+' mark sits on each join."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Tree flows left to right from the root box; the three mid boxes share one left edge near x=549 and the four leaf boxes share another near x=1203."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "Line under the tree reads 'Balancing measure: Keep shelf availability at 97% or above', the counter-measure to cutting costs."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Progress is written as 'Target €5M, now €2.1M' in every box; the boxes are one flat pale grey-blue with no status colouring."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, so it does not apply; every box in any case carries a bold visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; plain goal boxes only, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes here, only goal and measure boxes, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 containers or components appear, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 key is needed; the only shape difference is the blue outline on the root box, and this is not a C4 diagram."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways or diamonds exist in this image, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "No C4 colour coding; all sub-goal boxes use the same pale fill, so there is no inconsistency."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal text on pale grey-blue boxes is high contrast, and the slate 'Balancing measure' line on white is well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Root 'Cut operating costs by 2027' is paired with 'Target €12M, now €4.6M', stating how much and by when."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Each of the 5 child boxes shows its own 'Target … now …' pair, for example 'Target €3M, now €1.6M' on store power use."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Goal names begin with Reduce, Lower or Increase plus a measure (costs, unit price, truck fill, miles), so each reads as a change in a measure."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Child targets add up: 5+4+3 = 12, 3+2 = 5 and 2.5+1.5 = 4 (€M), and a '+' glyph marks the join to each child."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Single left-to-right flow from the blue-outlined root; mid-level boxes align in one column and leaf boxes in one column further right."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "Grey caption 'Balancing measure: Keep shelf availability at 97% or above' sits directly under the tree."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Status is spelled out as 'Target' and 'now' figures in each box; all boxes are the same neutral grey, so colour carries nothing."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, so it does not apply; all boxes still show a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 nodes in this goal tree, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes in this goal tree, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component nodes appear, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The image is not a C4 diagram and shape carries no C4 meaning; boxes are plain rectangles, so the rule does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No diamonds or BPMN gateways are drawn, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "No C4 colour meaning; every goal box shares one light grey fill, so colours are consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy text on light grey boxes is very high contrast, and the medium grey balancing caption on white still reads comfortably above 4.5:1."
+      }
+    },
+    "editorial": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Rust-outlined root reads 'Cut operating costs by 2027' with 'Target €12M, now €4.6M', giving size and deadline."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "All five sub-goal boxes on the beige fill include a 'Target €…M, now €…M' line under the title."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Titles use Reduce, Lower, Increase and Cut with a measurable object such as energy unit price or truck fill; no activity verbs like 'review' or 'launch'."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Sums hold at every level (€5M+€4M+€3M = €12M; €3M+€2M = €5M; €2.5M+€1.5M = €4M) and each branch carries a '+' mark."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Layout reads left to right from the root; the three level-1 boxes share one x position and the four level-2 boxes another."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "Brown-grey line below the tree: 'Balancing measure: Keep shelf availability at 97% or above'."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Progress appears as written 'Target' and 'now' amounts; all boxes use the same beige, with the rust outline only on the root."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This is a goal tree, not an architecture diagram, so the rule does not apply; each node has a bold title anyway."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes are present, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 containers or components are present, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape or border meaning is used; the rust outline marks only the root goal and the image is not C4."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "There are no BPMN diamonds in this image, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "No C4 colour semantics; all sub-goal boxes use a single beige tone, so colour use is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige boxes is high contrast; the muted brown balancing caption on cream is lighter but still readable and above about 4.5:1."
+      }
+    },
+    "midnight": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Blue-outlined root box states 'Cut operating costs by 2027' and 'Target €12M, now €4.6M': amount and date both present."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Each of the five navy sub-goal boxes shows 'Target … now …', e.g. 'Target €3M, now €0.8M' on overhead costs."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Goals are phrased 'Reduce store power use', 'Lower the energy unit price', 'Increase truck fill': each is a change in a measure."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Child targets sum to the parent at each level (12 = 5+4+3, 5 = 3+2, 4 = 2.5+1.5) and light '+' marks sit on every join."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Tree grows rightward from the root; level-1 boxes line up at one left edge and level-2 boxes at another."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey text under the tree reads 'Balancing measure: Keep shelf availability at 97% or above'."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Status is conveyed by written target and current figures in white text; the sub-goal boxes are all the same dark navy."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, so it does not apply; every box has a visible bold name regardless."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram appears, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes appear, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component nodes appear, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The image is not C4 and shape or border carries no C4 meaning (only the root has a blue outline), so the rule does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways or diamonds are drawn, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "No C4 colour meaning here; all sub-goal boxes share the same navy fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy (#0f1626-like background with slightly lighter boxes) is very high contrast, and the light grey-blue balancing line is also clearly above 4.5:1."
+      }
+    },
+    "neutral": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Root 'Cut operating costs by 2027' with 'Target €12M, now €4.6M' gives both how much and by when."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "All sub-goals, from 'Reduce energy costs' to 'Reduce empty return miles', show a 'Target €X, now €Y' line."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Each title starts with Reduce, Lower, Increase or Cut and names a measure such as logistics costs or truck fill, so none reads as an activity."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Child targets total the parent (€5M+€4M+€3M = €12M; €3M+€2M = €5M; €2.5M+€1.5M = €4M) with '+' shown on each connector."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Single rightward flow from the root; mid-level boxes share one column and leaf boxes share a second column."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "Grey caption beneath reads 'Balancing measure: Keep shelf availability at 97% or above'."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Written 'Target' and 'now' figures give status in every node; boxes are one uniform very light grey with no status colour."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram, so it does not apply; every node shows a bold name in any case."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 nodes in this image, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes in this image, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 containers or components in this image, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape meaning is used; plain rectangles with a blue outline only on the root, so the rule does not apply."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN diamonds or gateways are present, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "No C4 colour meaning; all sub-goal boxes use the same pale grey fill, so colour use is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on very light grey boxes is high contrast, and the mid-grey 'Balancing measure' line on white sits at about 4.8:1 or better."
+      }
+    },
+    "technical": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Deep-blue-outlined root reads 'Cut operating costs by 2027' with 'Target €12M, now €4.6M': a size and a deadline."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Every one of the five sub-goal boxes on the pale blue-grey fill carries its own 'Target … now …' line."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Names such as 'Reduce logistics costs', 'Increase truck fill' and 'Reduce empty return miles' are each a change in a measure."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Targets add up at each join (5+4+3 = 12, 3+2 = 5, 2.5+1.5 = 4, in €M) and '+' marks are shown on all connectors."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Tree runs left to right from the root; level-1 boxes share one x edge and level-2 boxes share one x edge."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "Slate text under the tree states 'Balancing measure: Keep shelf availability at 97% or above'."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Progress is written out as target and now amounts in each node; all node fills are the same light blue-grey."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This is a goal tree, not an architecture diagram, so the rule does not apply; all nodes still have bold visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes are shown, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 containers or components are shown, so the rule does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No C4 shape or border meaning is in play; only the root has a darker outline, and the image is not C4."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways or diamonds appear, so the rule does not apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "No C4 colour meaning is used; all sub-goal boxes share one light blue-grey fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light blue-grey boxes is high contrast, and the slate 'Balancing measure' line on the near-white background clears 4.5:1."
+      }
+    }
+  }
+}

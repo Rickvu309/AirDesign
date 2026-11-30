@@ -1,0 +1,141 @@
+{
+  "name": "decision-tree",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Questions that branch to outcomes, each branch labelled with its answer, ending in one outcome per path. Use it to show how a choice is reached under each condition; use a flowchart when paths loop back or join again, and an issue tree when the branches are parts of a problem rather than answers to questions.",
+  "references": [
+    {
+      "title": "Victorian Government, Brand Victoria Guidelines (2018)",
+      "url": "https://www.vic.gov.au/sites/default/files/2018-11/brand-victoria-guidelines.pdf",
+      "page": 10,
+      "what was measured": "Page 10, \"1.3 Decision Tree - Deciding if a logo needs to be developed under Brand Victoria\": a Start node, then yes-or-no questions with the answers written on each branch, five question ranks on the deepest path and nine outcomes (a logo type or \"No logo to be created\"), with the possible outcomes listed under each half. Page [841.9, 595.3] pt, fitted at 1.814 px/pt. Questions 14.5 px, answers 13.1 px, outcome names 13.1 px; nine questions, nine Yes and twelve No labels; branches only split, none joins."
+    },
+    {
+      "title": "ClimateXChange (University of Strathclyde), Economic opportunities in Scotland's net zero and climate adaptation economy (2024)",
+      "url": "https://strathprints.strath.ac.uk/89881/1/O-Gorman-etal-CXC-2024-Economic-Opportunities-in-Scotlands-Net-Zero-and-Climate-Adaption-Economy.pdf",
+      "page": 71,
+      "what was measured": "Page 71, \"Figure 3 - The full decision tree\": left to right from Sector/subsector through four criterion ranks (breadth of opportunity, supply chain capability, export capability, interdependencies), the condition written in each node (\">= 5\", \"< 5\", \"High\"), ending in coloured end results with a key (\"Progress to SWOT\", \"Further investigation required\"). Page [1190.6, 841.9] pt, fitted at 1.283 px/pt. Node text 10.0 px; four end results \"Include in short list\" and six \"Qualitative check\"; leaves at different depths; no path rejoins."
+    },
+    {
+      "title": "FAO, Towards the Assessment of Trees Outside Forests, Part 1 (2013)",
+      "url": "https://www.fao.org/4/aq071e/aq071e02.pdf",
+      "page": 45,
+      "what was measured": "Figure 4 on printed p. 47. One root asks whether there are trees or shrubs. Eight question nodes are drawn in total, with five on each deepest path. Nine leaves, counting each separately drawn terminal: five OLwNoTC, two OWL, one OLwTC and one FOREST. Yes/no conditions label the branches. Questions branch right and down, all endpoints sit on the right, and no paths rejoin. The four land types are expanded below the figure. Page [555.7, 770.9] pt, fitted at 1.401 px/pt. Questions 15.1 px, branch labels 12.5 px, outcomes 17.6 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "dtree-one-root",
+      "rule": "Does the tree start from one root (the starting point or first question) that every path leads back to?",
+      "source": {
+        "id": "REF-BRAND-VICTORIA",
+        "section": "Victoria starts at Start, ClimateXChange at Sector/subsector and FAO at the trees-or-shrubs question. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "dtree-only-splits",
+      "rule": "Do paths only split, with no two branches joining again and no path looping back?",
+      "source": {
+        "id": "WDT",
+        "section": "WDT (Wikipedia, tier 4) describes a decision tree as having splitting paths with no convergence. All three references split without rejoining or looping."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "dtree-branches-labelled",
+      "rule": "Is every branch labelled with the answer or condition it stands for (Yes, No, >= 5)?",
+      "source": {
+        "id": "FIPS24",
+        "section": "Decision symbol: the exits are labelled with the conditions. Victoria and FAO label the branches yes/no, and ClimateXChange writes the conditions in the nodes."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dtree-questions-answerable",
+      "rule": "Is every split a question or test with a defined set of answers, rather than a step or a statement?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "Gateways (clause 10.5, as cited by the flowchart card's flowchart-decision-is-a-question): a decision has a defined set of alternative outgoing paths"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dtree-every-path-ends",
+      "rule": "Does every path end in a named outcome, with no branch stopping at a question?",
+      "source": {
+        "id": "REF-CXC-SCOTLAND-NETZERO-2024",
+        "section": "The three examples end each path in a named result. FAO repeats land types when distinct paths produce the same outcome. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "dtree-outcomes-explained",
+      "rule": "If outcomes differ in colour or shape, does a key say what each kind of outcome means?",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and General / meaning of shapes and colours. ClimateXChange keys the end-result colours, and FAO expands its outcome codes below the figure."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dtree-one-direction",
+      "rule": "Does the tree grow in one direction, left to right or top to bottom, with every rank of questions at one position?",
+      "source": {
+        "id": "WDT",
+        "section": "WDT (Wikipedia, tier 4) describes left-to-right orientation. Victoria grows top to bottom and ClimateXChange grows left to right. FAO places all outcomes on the right and branches right and down, so its question ranks do not share one position."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 920 x 430 px",
+      "expected": "Fit two ranks of questions and four outcomes left to right, and refuse a smaller box naming the minimum. Derived: a question node is 240 px wide (three lines of 24 px text) and an outcome 240 px; three ranks with two 96 px gaps that hold the 24 px answer labels make 912 px. Four outcomes 88 px tall with three 24 px gaps make 424 px."
+    },
+    {
+      "case": "One question with two answers",
+      "expected": "Use a comparison, or a flowchart step with one decision."
+    },
+    {
+      "case": "More than five question ranks or sixteen outcomes",
+      "expected": "Split the tree at a question onto a second slide, or turn it into a table of conditions and outcomes."
+    },
+    {
+      "case": "Long questions",
+      "expected": "Wrap to three lines and widen every node in that rank by the same amount; shorten the question rather than shrinking it."
+    },
+    {
+      "case": "An answer with no outcome decided yet",
+      "expected": "End that branch in an outcome named \"To be decided\" rather than leaving it open."
+    },
+    {
+      "case": "Paths that join again or loop back",
+      "expected": "Use a flowchart."
+    },
+    {
+      "case": "Branches that break a problem into parts",
+      "expected": "Use an issue tree."
+    }
+  ],
+  "measures": [
+    {
+      "id": "dtree-rank-count",
+      "what": "Question ranks on the deepest path",
+      "how": "Count the question nodes on the longest path from the root to an outcome.",
+      "min": 4,
+      "max": 5,
+      "unit": "count",
+      "basis": "Measured, no published source. Deepest path: 5 (Victoria), 4 (ClimateXChange) and 5 (FAO)."
+    },
+    {
+      "id": "dtree-outcome-count",
+      "what": "Outcomes",
+      "how": "Count the leaf outcomes.",
+      "min": 9,
+      "max": 10,
+      "unit": "count",
+      "basis": "Measured, no published source. Drawn leaves: 9 (Victoria), 10 (ClimateXChange) and 9 (FAO)."
+    }
+  ]
+}

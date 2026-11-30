@@ -1,0 +1,147 @@
+import { BlockPropertyError, blockRules, choice, keysOf, text } from "../block-props.js"
+import { type SubGoal, subgoals } from "../tree-props.js"
+import type { Child } from "../block-tree.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({ split: 4, levels: 3, leaves: 12, rootShare: 1, branchShare: 1.6 })
+
+const unmeasured = "Measure to be set"
+const operators = { plus: "+", times: "×", none: "" } as const
+
+type Placed = { readonly goal: SubGoal; readonly depth: number; readonly parent?: number }
+
+const refuse = (note: string): never => {
+  throw new BlockPropertyError("subgoals", `goal-tree: ${note}`)
+}
+
+function placed(root: SubGoal): readonly Placed[] {
+  const all: Placed[] = []
+  const walk = (goal: SubGoal, depth: number, parent: number | undefined) => {
+    const kids = goal.subgoals ?? []
+    if (kids.length === 1)
+      refuse(
+        `"${goal.goal}" has one sub-goal, which only restates it; split it into 2 to ${String(rules.split)} or show it as a KPI with its target`,
+      )
+    if (kids.length > rules.split)
+      refuse(`"${goal.goal}" splits into ${String(kids.length)}; a goal takes 2 to ${String(rules.split)} sub-goals`)
+    all.push({ goal, depth, ...(parent === undefined ? {} : { parent }) })
+    const at = all.length - 1
+    for (const kid of kids) walk(kid, depth + 1, at)
+  }
+  walk(root, 0, undefined)
+  const said = all.map(({ goal }) => goal.goal.trim())
+  const twice = said.find((each, at) => said.indexOf(each) !== at)
+  if (twice !== undefined) refuse(`"${twice}" appears twice; each goal in the tree names a different change`)
+  return all
+}
+
+export const goalTree = defineBlock({
+  name: "goal-tree",
+  need: "explain",
+  purpose: "Show how a goal splits into the sub-goals that deliver it.",
+  guidance:
+    "Name each goal as a change in a measure (reduce, increase, improve) and give it its measure: a target, the value now, or its status in words. Give each goal two to four sub-goals that together account for it, and set joins to plus or times when they add up or multiply. Keep to three levels below the goal and twelve leaves. Name in balancing the measure that must not get worse.",
+  layout: "graph",
+  minimum: blockRules({ w: 1040 }),
+  props: {
+    goal: text("Cut operating costs by 2027"),
+    measure: text("Target €12M, now €4.6M"),
+    subgoals: subgoals(
+      [
+        {
+          goal: "Reduce energy costs",
+          measure: "Target €5M, now €2.1M",
+          subgoals: [
+            { goal: "Reduce store power use", measure: "Target €3M, now €1.6M" },
+            { goal: "Lower the energy unit price", measure: "Target €2M, now €0.5M" },
+          ],
+        },
+        {
+          goal: "Reduce logistics costs",
+          measure: "Target €4M, now €1.7M",
+          subgoals: [
+            { goal: "Increase truck fill", measure: "Target €2.5M, now €1.2M" },
+            { goal: "Reduce empty return miles", measure: "Target €1.5M, now €0.5M" },
+          ],
+        },
+        { goal: "Reduce overhead costs", measure: "Target €3M, now €0.8M" },
+      ],
+      rules.levels,
+    ),
+    joins: choice(["plus", "times", "none"], "plus"),
+    balancing: text("Keep shelf availability at 97% or above"),
+  },
+  variants: [],
+  build: ({ goal, measure, subgoals: tree, joins, balancing }, kit) => {
+    if (goal.trim() === "") throw new BlockPropertyError("goal", "goal-tree: name the goal the tree delivers")
+    if (tree.length === 0) refuse(`give the goal 2 to ${String(rules.split)} sub-goals`)
+    const all = placed({ goal, measure, subgoals: tree })
+    const leaves = all.filter(({ goal: each }) => (each.subgoals ?? []).length === 0)
+    if (leaves.length > rules.leaves)
+      refuse(
+        `the tree has ${String(leaves.length)} leaves; keep ${String(rules.leaves)} at most, or give each branch its own slide with the goal on each`,
+      )
+    const levels = Math.max(...all.map(({ depth }) => depth))
+    const keys = keysOf(all.map(({ goal: each }) => each.goal))
+    const nodes = all.map(({ goal: each, depth }, at): Child =>
+      kit.part(
+        "node",
+        {
+          name: keys[at]!,
+          text: each.goal,
+          does: (each.measure ?? "").trim() === "" ? unmeasured : each.measure,
+          size: "detail",
+          emphasis: depth === 0 ? "emphasised" : "default",
+        },
+        { sizing: { w: "fill", h: "hug" }, graph: { rank: depth } },
+      ),
+    )
+    const lines = all.flatMap(({ parent }, at) =>
+      parent === undefined
+        ? []
+        : [
+            kit.part("branch", {
+              name: `${keys[parent]!} to ${keys[at]!}`,
+              from: keys[parent]!,
+              to: keys[at]!,
+              label: operators[joins],
+            }),
+          ],
+    )
+    const tracks = Array.from({ length: levels + 1 }, (_, rank) => ({
+      fr: rank === 0 ? rules.rootShare : rules.branchShare,
+    }))
+    const drawn: Child = {
+      type: "frame",
+      name: "Goals",
+      props: {
+        sizing: { w: "fill", h: "hug" },
+        layout: {
+          mode: "graph",
+          direction: "right",
+          arrange: "tree",
+          ranks: tracks,
+          rankGap: "{space.300}",
+          gap: "{space.100}",
+          padding: { t: 0, r: 0, b: 0, l: 0 },
+        },
+      },
+      children: [...nodes, ...lines],
+    }
+    return {
+      type: "frame",
+      name: "Goal tree",
+      props: {
+        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+      },
+      children: [
+        drawn,
+        ...(balancing.trim() === ""
+          ? []
+          : [kit.part("caption", { name: "Balancing measure", text: `**Balancing measure:** ${balancing}` })]),
+      ],
+    }
+  },
+})

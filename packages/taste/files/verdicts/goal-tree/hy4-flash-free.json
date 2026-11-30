@@ -1,0 +1,384 @@
+{
+  "block": "goal-tree",
+  "definition": "sha256:677999dcf4b22857be1002f8506502a7c74ab565ae6d44226da8905d82b14ef1",
+  "checklist": "sha256:5496c9328c2133a3dba1c3f17b3d59eb30616ba104a7405fa8b2eb7a90600def",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Root reads 'Cut operating costs by 2027' with 'Target €12M, now €4.6M' - one measurable goal with an amount and a year."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Every node carries a Target and a now figure, down to the leaves, e.g. 'Reduce store power use - Target €3M, now €1.6M'."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Labels use change verbs - Cut, Reduce, Lower, Increase - rather than activity descriptions."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Children add to their parent (€5M+€4M+€3M=€12M, €3M+€2M=€5M, €2.5M+€1.5M=€4M) and each join is marked with a '+'."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Root is at the far left, the second level in the middle and the leaves at the right; all connectors run left to right."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' is written below the tree on the left."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Status is given as written 'Target … now …' values; no progress is signalled by colour alone."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This is a goal tree, not an architecture diagram, so there are no architecture nodes needing names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; no node types are required here."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the nodes are goals with measures rather than elements needing responsibilities."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components in this goal tree, so technology does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes are plain rectangles with no shape, size or border meaning to recover from a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is a goal tree with bracket joins, not BPMN, so no diamond gateways appear."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Colour only separates the white root and pale grey nodes from the page; it carries no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text is clearly legible on the near-white page and pale grey node fills, including the small 'now' values."
+      }
+    },
+    "consulting": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "The root states 'Cut operating costs by 2027' and quantifies it as 'Target €12M, now €4.6M'."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Each of the seven sub-goals shows both a Target and a now value, for instance 'Lower the energy unit price - Target €2M, now €0.5M'."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Every label begins with a change verb - Cut, Reduce, Lower or Increase - not an activity."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Branches sum exactly (€5M+€4M+€3M=€12M, €3M+€2M=€5M, €2.5M+€1.5M=€4M) and plus signs mark the joins."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "The tree grows only to the right from the root, with one node per level and no back-links."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "A 'Balancing measure: Keep shelf availability at 97% or above' line sits under the tree at lower left."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Targets and current values are spelled out numerically; colour is not used to show progress."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "No architecture diagram is present; this is a labelled goal tree."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The image is a goal tree, not C4, so node types are not in scope."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Nodes state goals and figures, not C4 responsibilities, so the rule does not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component is drawn, so there is no technology to identify."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Uniform rectangles with identical borders carry no C4 shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateways or diamonds are drawn in this goal tree."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The blue root outline and grey fills distinguish levels visually, not by any C4 colour convention."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white and light grey panels remains readable; even the lighter 'Balancing measure:' label stands out against white."
+      }
+    },
+    "editorial": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Root reads 'Cut operating costs by 2027' with a measurable 'Target €12M, now €4.6M'."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Every goal box, including 'Reduce overhead costs - Target €3M, now €0.8M', has its own target and current value."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Phrasing is change-oriented throughout: Cut, Reduce, Lower, Increase."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "The plus joins show €5M+€4M+€3M=€12M and €3M+€2M=€5M and €2.5M+€1.5M=€4M, so children account for parents."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Root on the left, mid-level in the centre, leaves on the right - a single left-to-right direction."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "The bottom line 'Balancing measure: Keep shelf availability at 97% or above' is beside the tree."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Progress is expressed in words and numbers such as 'now €1.6M', not as coloured status."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The block is a goal tree rather than an architecture diagram, so this does not apply."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, hence no node types to check."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; nodes are measured goals without responsibility statements."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component nodes exist in this goal tree."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All boxes share one rectangular shape and border style, so no key is needed."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Bracket connectors with plus signs are not BPMN diamonds, so the rule cannot apply."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Warm tan fills and the brown root outline are stylistic; they do not encode C4 meanings."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text reads cleanly on the cream page and tan panels, including the balancing line."
+      }
+    },
+    "midnight": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "The highlighted root says 'Cut operating costs by 2027' with 'Target €12M, now €4.6M', giving amount and deadline."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "All sub-goals show figures, e.g. 'Increase truck fill - Target €2.5M, now €1.2M', so none is unmeasured."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Each goal uses a change verb: Cut, Reduce, Lower or Increase."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Plus-marked joins tie children to parents: €3M+€2M=€5M, €2.5M+€1.5M=€4M and €5M+€4M+€3M=€12M."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "The root, branch and leaf columns progress steadily from left to right in one direction."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "'Balancing measure: Keep shelf availability at 97% or above' is printed beneath the tree."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Target and now values are written out; the dark theme does not encode status in colour."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This is a goal tree, not an architecture diagram, so no architecture node names are required."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 types are present or called for in this goal tree."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the boxes are labelled goals with numbers."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 containers or components, so technology identification does not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Every node is the same rectangle with no shape or border convention to decode."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No diamond gateways appear; the connectors are ordinary bracket joins."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Lighter navy panels on a dark navy field are a theme choice, not a C4 colour code."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text has strong contrast on the dark navy panels and background, including the grey balancing line."
+      }
+    },
+    "neutral": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "Root states 'Cut operating costs by 2027' and measures it as 'Target €12M, now €4.6M'."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Each sub-goal has both a target and a current figure, such as 'Reduce empty return miles - Target €1.5M, now €0.5M'."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "All goals are framed as changes - Cut, Reduce, Lower, Increase - not activities."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "The plus joins show the sums €5M+€4M+€3M=€12M, €3M+€2M=€5M and €2.5M+€1.5M=€4M."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "Levels are placed root-left, branches centre, leaves right, with no reverse connections."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "A balancing measure line - keep shelf availability at 97% or above - is written below the tree."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "The 'Target …, now …' text carries status in writing rather than through colour."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "A goal tree is not an architecture diagram, so this rule cannot apply."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present, thus no node type labels are needed."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; each node simply names a goal and its measure."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "There are no C4 container or component nodes to carry a technology label."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes are identical rectangles, so shape and border carry no meaning requiring a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN diamond gateway is drawn in this goal tree."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue outline and light grey fills separate the root and nodes stylistically, not as C4 colour meanings."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white and light grey panels is easy to read, including the small numeric lines."
+      }
+    },
+    "technical": {
+      "goal-root-measurable": {
+        "answer": "yes",
+        "evidence": "The root box reads 'Cut operating costs by 2027' with 'Target €12M, now €4.6M' - a measurable amount and date."
+      },
+      "goal-every-node-measured": {
+        "answer": "yes",
+        "evidence": "Every goal box has a Target and now value, e.g. 'Reduce logistics costs - Target €4M, now €1.7M'."
+      },
+      "goal-change-words": {
+        "answer": "yes",
+        "evidence": "Every label is a change in a measure - Cut, Reduce, Lower, Increase - with no activity-only wording."
+      },
+      "goal-children-account": {
+        "answer": "yes",
+        "evidence": "Children match their parents and the joins show '+': €5M+€4M+€3M=€12M, €3M+€2M=€5M, €2.5M+€1.5M=€4M."
+      },
+      "goal-one-direction": {
+        "answer": "yes",
+        "evidence": "The tree fans out only to the right from a single root at the left edge."
+      },
+      "goal-balancing-shown": {
+        "answer": "yes",
+        "evidence": "The line 'Balancing measure: Keep shelf availability at 97% or above' sits below the tree on the left."
+      },
+      "goal-status-not-colour": {
+        "answer": "yes",
+        "evidence": "Status appears only as written figures like 'now €0.8M'; no colour is used as a status marker."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "This is a goal tree rather than an architecture diagram, so architecture node names do not apply."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so no node type identification is required."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; nodes are goals with target and current values, not responsibility descriptions."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component exists, so there is no technology to show."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All nodes use the same rectangle and border, with no encoded shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The diagram has bracket joins rather than BPMN diamond gateways."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The blue root outline and pale grey boxes are styling only, not a C4 colour scheme."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white and pale grey backgrounds is legible throughout, including the balancing line."
+      }
+    }
+  }
+}

@@ -13,9 +13,11 @@ import { compositionBar } from "./composition-bar.js"
 import { contact } from "./contact.js"
 import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
+import { decisionTree } from "./decision-tree.js"
 import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
+import { goalTree } from "./goal-tree.js"
 import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
@@ -81,9 +83,11 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   contact,
   "customer-quote": customerQuote,
   cycle,
+  "decision-tree": decisionTree,
   "decisions-needed": decisionsNeeded,
   "do-and-dont": doAndDont,
   "driver-equation": driverEquation,
+  "goal-tree": goalTree,
   "hero-picture": heroPicture,
   flowchart,
   funnel,
