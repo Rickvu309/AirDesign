@@ -9,19 +9,26 @@ function found(children: readonly TreeNode[]) {
   return { ids: grown.ids, problems: layoutProblems(grown.doom, grown.slides, measure, rules) }
 }
 
+const pretty = { paras: [{ wrap: "pretty" as const }] }
+
 describe("layout problems: words in a shape's text area", () => {
   it("finds no overflow in a diamond that grows until its words fit its text area", () => {
     const diamond = { geometry: { kind: "preset", name: "diamond" }, box: spot(100, 100, 200, 30) }
-    expect(found([label("question", "aaaa bbbb cccc", diamond)]).problems).toEqual([])
+    expect(found([label("question", "aaaa bbbb cccc", diamond, pretty)]).problems).toEqual([])
   })
 
   it("names a growing diamond held too short for its words, by the height its box needs for them", () => {
     const { ids, problems } = found([
-      label("question", "aaaa bbbb cccc", {
-        geometry: { kind: "preset", name: "diamond" },
-        box: spot(100, 100, 200, 30),
-        sizing: { w: "fixed", h: "hug", maxH: 80 },
-      }),
+      label(
+        "question",
+        "aaaa bbbb cccc",
+        {
+          geometry: { kind: "preset", name: "diamond" },
+          box: spot(100, 100, 200, 30),
+          sizing: { w: "fixed", h: "hug", maxH: 80 },
+        },
+        pretty,
+      ),
     ])
     expect(problems).toEqual([{ code: "overflow", node: ids.question, need: 120, room: 80 }])
   })

@@ -1,4 +1,5 @@
 import { splitsWord } from "./line-breaks.js"
+import { loneWordExtra } from "./lone-words.js"
 import { charsByFace } from "./measure.js"
 import { deckOf } from "./deck-of.js"
 import type { Doom, Write } from "./doom.js"
@@ -14,7 +15,7 @@ import { resolveSlide, slideBackground } from "./resolve-slide.js"
 import type { Rgb } from "./color.js"
 import type { Resolved, ResolvedLine } from "./resolved.js"
 import { strokeDash } from "./stroke-dash.js"
-import type { Text, TextStyleName } from "./text.js"
+import type { Text } from "./text.js"
 import { paragraphCuts } from "./text-ellipsis.js"
 import type { Theme } from "./theme.js"
 
@@ -41,7 +42,6 @@ export type LayoutProblem = { readonly node: NodeId } & (
 
 export type ProblemRules = {
   readonly onHeight: number
-  readonly loneWord: readonly TextStyleName[]
   readonly readable: number
   readonly contrast?: Contrast
   readonly thinRule?: number
@@ -269,20 +269,9 @@ export function missingGlyphsIn(doom: Doom, id: NodeId, missing: MissingGlyphs):
 
 const unread = (slide: Slide, id: string) => missingGlyphsIn(slide.doom, id as NodeId, slide.missing).length > 0
 
-const words = new Intl.Segmenter(undefined, { granularity: "word" })
-
-function judgeLastLine(slide: Slide, id: NodeId, text: Text, lines: readonly ResolvedLine[], width: number): void {
-  if (!slide.rules.loneWord.includes(text.style)) return
-  const last = lines.at(-1)
-  const previous = lines.at(-2)
-  if (last === undefined || previous === undefined || text.chars.slice(previous.start, last.start).includes("\n"))
-    return
-  const line = last.runs.map((run) => run.text).join("")
-  if ([...words.segment(line)].filter((word) => word.isWordLike).length !== 1) return
-  const full = slide.measure(text, slide.theme, null).lines.at(-1)
-  if (full === undefined) return
-  const extra = Math.max(0, Math.ceil(full.x + full.ink + (text.padding?.r ?? 0) - width))
-  slide.found.push({ code: "lone-word", node: id, extra })
+function judgeLoneWords(slide: Slide, id: NodeId, text: Text, lines: readonly ResolvedLine[], width: number): void {
+  const extra = loneWordExtra(slide.measure, slide.theme, text, lines, width)
+  if (extra !== undefined) slide.found.push({ code: "lone-word", node: id, extra })
 }
 
 function judgeBrokenWord(slide: Slide, id: NodeId, { chars }: Text, lines: readonly ResolvedLine[]): void {
@@ -326,8 +315,7 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
     }
   }
   if (measured && node.text.sourceLines === undefined) {
-    const width = geometry?.kind === "preset" ? Infinity : box.w
-    judgeLastLine(slide, stored.id, text, node.text.lines, width)
+    judgeLoneWords(slide, stored.id, text, node.text.lines, textArea(geometry, box.w, box.h).w)
     judgeBrokenWord(slide, stored.id, text, node.text.lines)
   }
   const sizes = node.text.lines.flatMap((line) =>

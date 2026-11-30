@@ -30,7 +30,6 @@ export type TextLook = {
   readonly fill?: boolean
   readonly hug?: boolean
   readonly lastWordsTogether?: boolean
-  readonly pretty?: boolean
   readonly lines?: number
 }
 
@@ -65,7 +64,7 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
     ...para,
     ...band,
     ...(aligned === "left" ? {} : { align: aligned }),
-    ...(look.pretty === true ? { wrap: "pretty" as const } : {}),
+    wrap: "pretty" as const,
   }))
   const hug = placed?.hug === true || look.hug === true
   return {

@@ -17,7 +17,7 @@ describe("layout problems: a layer painted by some of its sides", () => {
     }
     const { problems } = found([
       block("rule", 160, 60, { box: spot(100, 100, 160, 60), ...rule }),
-      label("cell", "aaaa bbbb cccc dddd", { box: spot(100, 120, 200, 30) }),
+      label("cell", "aaaa bbbb cccc dddd eeee", { box: spot(100, 120, 200, 30) }),
     ])
     expect(problems).toEqual([])
     const crossing = found([
