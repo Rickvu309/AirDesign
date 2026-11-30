@@ -78,9 +78,9 @@ export const shown = (value: number, digits: number, suffix: string) =>
 export const signed = (value: number, digits: number, suffix: string) =>
   `${value < 0 ? "" : "+"}${shown(value, digits, suffix)}`
 
-export function printed(rows: readonly Row[], suffix: string): readonly string[] {
+export function printed(rows: readonly Row[], suffix: string, missing = "No data"): readonly string[] {
   const digits = digitsOf(rows.map(([, value]) => value))
-  return rows.map(([, value]) => (value === null ? "No data" : shown(value, digits, suffix)))
+  return rows.map(([, value]) => (value === null ? missing : shown(value, digits, suffix)))
 }
 
 export function lit(block: string, rows: readonly Row[], focus: string) {
