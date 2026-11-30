@@ -74,6 +74,12 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ["part.delta.neutral", "color.surface.raised", 4.5],
   ["part.quote.rule", "color.surface.default", 1.2],
   ["part.swimlane.rule", "color.surface.default", 1.2],
+  ["part.video-placeholder.disc.default", "color.surface.raised", 3],
+  ["part.video-placeholder.disc.emphasised", "color.surface.raised", 3],
+  ["part.video-placeholder.disc.muted", "color.surface.raised", 3],
+  ["part.video-placeholder.glyph", "part.video-placeholder.disc.default", 3],
+  ["part.video-placeholder.glyph", "part.video-placeholder.disc.emphasised", 3],
+  ["part.video-placeholder.glyph", "part.video-placeholder.disc.muted", 3],
 ]
 
 const channel = (hex: Hex, at: number) => {

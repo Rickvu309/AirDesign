@@ -28,6 +28,7 @@ import { headerRow } from "./header-row.js"
 import { heatCell } from "./heat-cell.js"
 import { highlight } from "./highlight.js"
 import { iconBadge } from "./icon-badge.js"
+import { iconWithText } from "./icon-with-text.js"
 import { keycap } from "./keycap.js"
 import { keyValue } from "./key-value.js"
 import { kicker } from "./kicker.js"
@@ -37,6 +38,7 @@ import { legend } from "./legend.js"
 import { line } from "./line.js"
 import { listItem } from "./list-item.js"
 import { logo } from "./logo.js"
+import { logoTile } from "./logo-tile.js"
 import { markerNumber } from "./marker-number.js"
 import { milestone } from "./milestone.js"
 import { node } from "./node.js"
@@ -68,6 +70,7 @@ import { timeAxis } from "./time-axis.js"
 import { titledBox } from "./titled-box.js"
 import { track } from "./track.js"
 import { valueLabel } from "./value-label.js"
+import { videoPlaceholder } from "./video-placeholder.js"
 
 type Part = {
   readonly name: string
@@ -106,6 +109,7 @@ export const parts: readonly Part[] = [
   heatCell,
   highlight,
   iconBadge,
+  iconWithText,
   keycap,
   keyValue,
   kicker,
@@ -115,6 +119,7 @@ export const parts: readonly Part[] = [
   line,
   listItem,
   logo,
+  logoTile,
   markerNumber,
   milestone,
   node,
@@ -146,6 +151,7 @@ export const parts: readonly Part[] = [
   titledBox,
   track,
   valueLabel,
+  videoPlaceholder,
 ]
 
 const registered = new Map(parts.map((part) => [part.name, part]))
