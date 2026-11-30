@@ -1,0 +1,360 @@
+{
+  "block": "principles",
+  "definition": "sha256:54caeb9b865d0ea325a04516bbd851bb59dbd0b331242940bbd1312296096e5f",
+  "checklist": "sha256:fc3c71ff2f2980f72e84ea79a521488190d4b2ab340537b4c23e20ae21926c93",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four numbered principles are shown, inside the default three-to-five range."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name is one choice: close before opening, delivery over floor space, manager-set rotas, profit-based bonuses."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "All four names are six words or fewer and bold against the lighter explanation text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation gives a reason: 2019 overspend, 38% online growth, managers seeing trade first, 2 points of margin lost."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each principle argues for a side someone could reject, such as delivery ahead of floor space."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All names open with imperatives: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A principles list is not a statistical chart, so no chart title applies."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart or exhibit is present, so no finding headline is required."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; no headline to count."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; no headline to assess."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white is about 14:1 contrast."
+      }
+    },
+    "consulting": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Exactly four principles are listed."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Every item states a single decision rather than two ideas joined by 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Short bold names of six words or fewer precede the explanations."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation grounds the principle in a concrete outcome or reason."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "The principles favour specific choices, including profit over sales bonuses."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names are imperative commands."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears on this principles slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Nothing on the slide is a chart exhibit, so this rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle is shown."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white background has nearly 17:1 contrast."
+      }
+    },
+    "editorial": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles are shown, well within the limit."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each numbered principle carries one idea, even where the name wraps onto two lines."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Names are at most six words and are bold against the regular explanation text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations explain the reason for each stand, from overspend to lost margin."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each item takes a debatable position rather than a truism."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "The four names are consistently imperative in form."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a principles list, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart exhibit here."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline exists."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline exists."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle exists."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram exists."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit exists."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the cream background is about 15:1 contrast."
+      }
+    },
+    "midnight": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles numbered 1 through 4 are shown."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each principle is one decision, not two ideas conjoined."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Names are six words or fewer, bold white set apart from lighter explanations."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Every explanation tells what the principle means in practice and why it matters."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each principle chooses a contestable side, such as closing before opening."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names are imperative phrases."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears on this dark-themed list."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No exhibit or chart headline is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark navy background measures about 16.7:1."
+      }
+    },
+    "neutral": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles are listed."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one clear instruction."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "The names are short, six words or fewer, and bold."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each explanation supplies a concrete reason or consequence."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "All four take specific positions someone could argue with."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Every name is an imperative: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white is about 17.6:1 contrast."
+      }
+    },
+    "technical": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four principles are displayed, within the recommended count."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each item expresses a single decision rather than two combined ideas."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Names are six words or fewer and bold against the explanation text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "The explanations state the practical reason for each principle."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each principle argues for a debatable choice."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names begin with imperative verbs."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on this technical-styled principles slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit is visible."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline is visible."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline is visible."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is visible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is visible."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the near-white blue tint is about 15.9:1."
+      }
+    }
+  }
+}

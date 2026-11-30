@@ -1,0 +1,384 @@
+{
+  "block": "themes",
+  "definition": "sha256:38032ca05aca1759e9d782cd05c9d98cfe4f2f1450a67e7a68211fae693e4f44",
+  "checklist": "sha256:8e5f29b4c5c75a9855f2924ebf7c7ce44f53146007c5b9fe4b045848b146304b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Themes read as findings: 'Managers need the rota two weeks ahead', 'Staff swap shifts by text, outside the app', 'Managers trust their own forecast over the system's'."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each of the three themes has a direct quote at the right in quotation marks."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Quotes are credited to 'Store manager, Lyon/Lille/Nantes', a role and place, and the counts say 18 managers were asked."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The quotes run about 19 to 25 words, under the 30 word limit."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotes sit in their own right-hand column behind a slate vertical rule and in curly quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "All three rows repeat bold theme, grey count, vertical rule, quote and attribution in the same order and the same column widths."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Each theme shows a count, 'Raised by 12 of 18 managers', 9 of 18 and 7 of 18."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on this slide, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is on this slide, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline is on this slide, so the rule does not apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style title is on this slide, so the rule does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is on this slide, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate main text and mid slate grey secondary text on white both look comfortably above 4.5:1."
+      }
+    },
+    "consulting": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Each theme is a finding about what managers need, do or trust, not a topic word."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Every theme carries one direct quote in curly quotation marks."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Attributions are 'Store manager, Lyon', 'Lille' and 'Nantes', roles not personal names, and counts name 18 managers."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The three quotes are roughly 19, 21 and 25 words, all under 30."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotes are in their own column to the right of a grey vertical rule and wrapped in quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "The rows share the same layout and widths: heading and count on the left, rule, quote and attribution on the right, evenly spaced."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "'Raised by 12 of 18 managers', '9 of 18' and '7 of 18' show support for each theme."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart appears, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline appears, so the rule does not apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style title appears, so the rule does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle appears, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text and mid-grey secondary lines on white, the grey being around 5.5:1 or better."
+      }
+    },
+    "editorial": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Theme names are findings such as 'Staff swap shifts by text, outside the app'."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "A direct quote in quotation marks sits beside each theme."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Quotes are attributed to 'Store manager' with a city, not to a named person, and the counts refer to 18 managers."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is one or two lines, around 19 to 25 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "A brown-grey vertical rule separates the right-hand quote column, and the quotes carry curly quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Three rows with identical structure and widths: bold theme, count line, rule, quote, attribution."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Counts of 12, 9 and 7 out of 18 managers appear under each theme."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart on this slide, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no finding-led chart on this slide, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style headline on this slide, so the rule does not apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style title on this slide, so the rule does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no chart subtitle on this slide, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black main text and warm grey secondary text on cream both appear above 4.5:1."
+      }
+    },
+    "midnight": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Themes are named as findings about managers and staff behaviour, not as topics."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Every theme has a quoted passage in quotation marks to its right."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Each quote is credited to 'Store manager' and a city, and the counts say 18 managers were asked."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Quotes are two lines each, about 19 to 25 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotes sit in a separate column behind a light vertical rule and are enclosed in curly quotes."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "All three themes use the same parts in the same order with identical column positions and widths."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Each theme has a 'Raised by N of 18 managers' count."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on this dark slide, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is on this dark slide, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline is on this dark slide, so the rule does not apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style title is on this dark slide, so the rule does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is on this dark slide, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White main text and light blue-grey secondary text on dark navy are well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Each theme states a finding, for example 'Managers trust their own forecast over the system's'."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "A direct quote in quotation marks accompanies each theme."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Quotes are attributed to 'Store manager, Lyon', 'Lille' and 'Nantes' with no personal names."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The quotes are about 19, 21 and 25 words, each short enough."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotes have curly quotation marks and their own column beyond a grey vertical rule."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "The three rows repeat one structure and column widths, with the heading block at the left and quote block at the right."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "'Raised by 12 of 18 managers', '9 of 18' and '7 of 18' sit under the themes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is shown, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is shown, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline is shown, so the rule does not apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style title is shown, so the rule does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is shown, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black text and mid grey secondary text on white; the grey appears around 5.5:1 or better."
+      }
+    },
+    "technical": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Theme names state what managers need, do or trust, not topic labels."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each of the three rows holds a direct quote in quotation marks."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Quotes are credited to a role and city, 'Store manager, Lyon' and so on, and counts cite 18 managers."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Each quote fits on two lines and is about 19 to 25 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "A slate vertical rule divides off the quote column and the quotes carry curly quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "All themes follow the same pattern of bold two-line theme, count, rule, quote, attribution with equal column positions."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Each theme has a count, 'Raised by 12 of 18 managers', 9 of 18, 7 of 18."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on the slide, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is on the slide, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline is on the slide, so the rule does not apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style title is on the slide, so the rule does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is on the slide, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text and slate secondary text on a very pale background look comfortably above 4.5:1."
+      }
+    }
+  }
+}
