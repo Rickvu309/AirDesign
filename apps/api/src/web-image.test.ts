@@ -140,6 +140,23 @@ describe("an agent adds an image from the web to a Doom deck through the MCP add
     }
   })
 
+  it("names a stored picture drawn past its own pixels, when it is added and when its slide is read again", async () => {
+    const { client, made } = await opened()
+    const codes = (answer: unknown) => (answer as { problems: { code: string }[] }).problems.map(({ code }) => code)
+    try {
+      const added = await client.callTool({ name: "airdesign_execute", arguments: add(made, logo) })
+      expect(codes(added.structuredContent)).toEqual(["low-resolution"])
+      const slide = made.slides[0]
+      const read = await client.callTool({
+        name: "airdesign_execute",
+        arguments: { deck: made.deck, script: `get({ target: "${slide}" })` },
+      })
+      expect(codes((read.structuredContent as { result: unknown }).result)).toEqual(["low-resolution"])
+    } finally {
+      await client.close()
+    }
+  })
+
   it("sizes a picture added with no box to the shape of the file it fetched", async () => {
     const { client, made } = await opened()
     try {

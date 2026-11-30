@@ -1,3 +1,4 @@
+import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { colorWords, paintWords } from "./agent-read.js"
@@ -52,12 +53,18 @@ export function readNodes(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]
 
 const laidViews = new WeakMap<object, { readonly view: doom.Doom; readonly laid: Map<string, Promise<Laid>> }>()
 
-export function laidOnce(run: object, host: DeckHost, view: doom.Doom, slides: readonly doom.NodeId[]): Promise<Laid> {
+export function laidOnce(
+  run: object,
+  host: DeckHost,
+  deck: DeckId,
+  view: doom.Doom,
+  slides: readonly doom.NodeId[],
+): Promise<Laid> {
   const held = laidViews.get(run)
   const cache = held?.view === view ? held.laid : new Map<string, Promise<Laid>>()
   if (held?.view !== view) laidViews.set(run, { view, laid: cache })
   const key = slides.join(" ")
-  const laid = cache.get(key) ?? layoutOf(host, view, () => slides)
+  const laid = cache.get(key) ?? layoutOf(host, deck, view, () => slides)
   cache.set(key, laid)
   return laid
 }

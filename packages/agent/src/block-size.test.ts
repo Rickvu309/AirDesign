@@ -8,6 +8,9 @@ import { memoryDecks } from "./testing/memory-decks.js"
 
 const estimate = doom.measureWith({})
 
+const ignoringEmptyPictures = (problems: readonly { readonly code: string }[]) =>
+  problems.filter(({ code }) => code !== "missing-image")
+
 function agent(size: doom.Props["size"]) {
   const decks = memoryDecks(
     () => doom.doomFromTree({ theme: testTheme, size, slides: [{ name: "Title", children: [] }] }).doom,
@@ -70,7 +73,11 @@ describe("a block's size", () => {
             )
             expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
             const fits = { problems: [], pastTheBody: 0 }
-            expect(answer.fields.result, `${block} in ${style}`).toEqual([fits, fits, fits])
+            const drawn = answer.fields.result.map((size: { problems: { code: string }[]; pastTheBody: number }) => ({
+              ...size,
+              problems: ignoringEmptyPictures(size.problems),
+            }))
+            expect(drawn, `${block} in ${style}`).toEqual([fits, fits, fits])
           },
         )
       })
@@ -165,7 +172,7 @@ describe("a block without a box", () => {
       )
       expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
       const { body, size, box, problems } = answer.fields.result
-      expect(problems).toEqual([])
+      expect(ignoringEmptyPictures(problems)).toEqual([])
       expect({ w: box.w, h: box.h }).toEqual(size)
       expect(box.x).toBeGreaterThanOrEqual(body.x)
       expect(box.y).toBeGreaterThan(body.y)
@@ -190,7 +197,7 @@ describe("a block without a box", () => {
       )
       expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
       const { box, problems, slide, other } = answer.fields.result
-      expect(problems).toEqual([])
+      expect(ignoringEmptyPictures(problems)).toEqual([])
       expect(box).toEqual({ x: 0, y: 0, ...slide })
       const crowded = await by.execute(
         `${titled(other)}

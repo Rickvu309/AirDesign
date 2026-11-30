@@ -43,6 +43,7 @@ export type ProblemRules = {
   readonly readable: number
   readonly contrast?: Contrast
   readonly thinRule?: number
+  readonly imageScale?: number
 }
 
 const spill = 1

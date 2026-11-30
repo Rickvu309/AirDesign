@@ -1,4 +1,4 @@
-import { catalog, projectTools } from "@airdesign/catalog"
+import { type DeckId, catalog, projectTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
@@ -187,7 +187,7 @@ describe("layout problems in the answers, measured by the host with the deck's f
 describe("the layout call never fails a landed edit", () => {
   it("answers a fault when working out the touched slides throws", async () => {
     const host = { ...memoryDecks(titled), measure: async () => measured() }
-    const laid = await layoutOf(host, titled(), () => {
+    const laid = await layoutOf(host, "deck" as DeckId, titled(), () => {
       throw new Error("touched broke")
     })
     expect(laid).toEqual({ problems: [], layout: "fault" })

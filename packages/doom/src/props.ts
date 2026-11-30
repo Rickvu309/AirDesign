@@ -88,7 +88,7 @@ export type Props = {
   readonly clip: boolean
   readonly mask: boolean
   readonly link: string | NodeId
-  readonly role: "title" | "subtitle" | "body" | "number" | "footer"
+  readonly role: "title" | "subtitle" | "body" | "number" | "footer" | "picture"
   readonly notes: Text
   readonly transition: { readonly kind: "none" | "fade" | "push" | "smartMove"; readonly ms: number }
   readonly skipped: boolean
@@ -133,6 +133,7 @@ export const accepts = {
     "clip",
     "mask",
     "link",
+    "role",
     "origin",
     "bound",
   ],
@@ -241,7 +242,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   clip: spec(boolean),
   mask: spec(boolean),
   link: spec(readLink),
-  role: spec(literal(["title", "subtitle", "body", "number", "footer"])),
+  role: spec(literal(["title", "subtitle", "body", "number", "footer", "picture"])),
   notes: spec(readText, "base"),
   transition: spec(object({ kind: literal(["none", "fade", "push", "smartMove"]), ms: integer(0, 60_000) })),
   skipped: spec(boolean),

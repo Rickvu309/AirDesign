@@ -21,7 +21,7 @@ it("hands other packs only the Doom names they import", () => {
     `Align9 Author Bake Bounds Box Clipboard Color ColorVar Copies Corners Direction Doom Edit Effect End Expectation Face FaceNeeds FontFace FontWidths
     Geometry Grown Hex ImageCrop ImagePaint Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy
     Landed Landing LayerPositions Layout LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType Misbinding MissingGlyphs
-    Node NodeId NodeKind NodeType OrderKey Paint Para PlacedBox PlacementRules Point Pressed ProblemRules PropName Props Refusal Replaced
+    Node NodeId NodeKind NodeType OrderKey Paint Para PictureProblem PixelSize PlacedBox PlacementRules Point Pressed ProblemRules PropName Props Refusal Replaced
     Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Sides Site SlideContent
     SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeSlide UndoBy
     Undoable Undoing Undone VariableLayer Variables Write WriteKey adjustDefaults applyEdit applyMatrix artMatrix bakeLayout bakeTextLayers
@@ -31,7 +31,7 @@ it("hands other packs only the Doom names they import", () => {
     intentSession intentWrites intentsSchema invertMatrix isLaidOut isLive isRefusal labelStyle land landEdit layerKind layoutProblems
     leavingRoots limits lineArrowheads liveRuns lockedIn lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout
     mediaSize mediaTypeOf mediaTypes misbinding missingGlyphsIn moveToSlide namedColor nodeId nodeKinds notesText numberVariable oldVariableNames onDeck onTop orderKeyBetween
-    overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit placeBox placeSlide
+    overPixelLimit paintedFace paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit pictureProblems placeBox placeSlide
     presetHolds presetOutline propOf props readColor readEdit readFold readIntent readLanded readLinkAddress readNodeId
     readRunEdit readRuns readStoredNode reorderWrites replacedBy resolveColor resolveSlide resolveVariables returningRoots rev revsToJson routeDistance routeSpots
     runsToJson sameColor sameValue shapeNames siteSpot slideBackground slideGroups slideKeyText slideOf

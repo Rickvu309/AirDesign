@@ -2,7 +2,10 @@ import * as doom from "@airdesign/doom"
 import { iconProblems, problemRules } from "@airdesign/taste"
 
 import { namedIds, shownProblems } from "./budget.js"
+import type { DeckId } from "@airdesign/catalog"
+
 import type { DeckHost, Unmeasured } from "./deck-host.js"
+import { pictureSizes } from "./picture-sizes.js"
 import { type Problem, worded } from "./problem-words.js"
 
 export type Layout = "measured" | "untouched" | "fault" | Unmeasured
@@ -80,7 +83,12 @@ export function listed(
     .map((found) => (layoutCodes.has(found.code) ? { code: found.code, node: found.node, note: found.note } : found))
 }
 
-export async function layoutOf(host: DeckHost, fold: doom.Doom, touched: () => readonly doom.NodeId[]): Promise<Laid> {
+export async function layoutOf(
+  host: DeckHost,
+  deck: DeckId,
+  fold: doom.Doom,
+  touched: () => readonly doom.NodeId[],
+): Promise<Laid> {
   try {
     const slides = touched()
     const offStyle = worded(fold, iconProblems(fold, slides))
@@ -90,8 +98,11 @@ export async function layoutOf(host: DeckHost, fold: doom.Doom, touched: () => r
     const { measure, missing } = measured
     const boxes = new Map(slides.flatMap((slide) => [...doom.solveLayout(fold, slide, measure)]))
     const unread = doom.unmeasuredTexts(fold, slides, missing)
+    const pictures = await pictureSizes(host, deck, fold, slides)
+    const laidOut = doom.layoutProblems(fold, slides, measure, problemRules, missing)
+    const pictured = doom.pictureProblems(fold, slides, measure, pictures, problemRules)
     return {
-      problems: [...worded(fold, doom.layoutProblems(fold, slides, measure, problemRules, missing)), ...offStyle],
+      problems: [...worded(fold, [...laidOut, ...pictured]), ...offStyle],
       layout: "measured",
       boxes,
       unread,

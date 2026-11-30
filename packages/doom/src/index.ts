@@ -35,6 +35,7 @@ export {
   touchedSlides,
   unmeasuredTexts,
 } from "./layout-problems.js"
+export { type PictureProblem, pictureProblems } from "./picture-problems.js"
 export { kindOf as layerKind } from "./layer-kind.js"
 export { uniformAlign, uniformColor } from "./intent-look.js"
 export { applyEdit, countsOf, hasDeck, landEdit } from "./apply-edit.js"
@@ -139,7 +140,7 @@ export { titleSlideWrites } from "./slide-placeholders.js"
 export { type SlideStart, slideStartWrites, slideStarts } from "./slide-starts.js"
 export { deckNameFollows } from "./deck-name-from-title.js"
 export { bytesOf, limits } from "./limits.js"
-export { type MediaType, mediaSize, mediaTypeOf, mediaTypes, overPixelLimit } from "./media-bytes.js"
+export { type MediaType, type PixelSize, mediaSize, mediaTypeOf, mediaTypes, overPixelLimit } from "./media-bytes.js"
 export { type FontFace, type FontWidths, fontFace } from "./line-breaks.js"
 export { familyOf, paintedFace, storedFace } from "./painted-face.js"
 export { type OrderKey, orderKeyBetween } from "./order-key.js"
