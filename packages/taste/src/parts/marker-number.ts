@@ -10,15 +10,16 @@ export const markerNumber = definePart({
   variants: emphases,
   settings: {
     sizes: { regular: "{part.marker-number.size}", large: "{part.marker-number.size.large}" },
+    numbers: { regular: { style: "label" }, large: { style: "body2", bold: true } },
     radius: "{part.marker-number.radius}",
     fills: { default: "text", emphasised: "accent1", muted: "background2" },
     inks: { default: "background", emphasised: "background", muted: "text2" },
   },
-  build: ({ name, number, size, emphasis }, { sizes, radius, fills, inks }) => {
+  build: ({ name, number, size, emphasis }, { sizes, numbers, radius, fills, inks }) => {
     const side = sizes[size]
     const layer = textLayer(
       { name, text: String(number), emphasis: "default", align: "center" },
-      { style: "label", color: { var: inks[emphasis] }, figures: "tabular", alignV: "center" },
+      { ...numbers[size], color: { var: inks[emphasis] }, figures: "tabular", alignV: "center" },
     )
     const { props } = layer
     const written = props?.text
