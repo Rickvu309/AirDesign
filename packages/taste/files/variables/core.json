@@ -293,6 +293,8 @@
   "part.titled-box.inset": "{inset.card}",
   "part.titled-box.strip": "{space.150}",
   "part.titled-box.gap": "{gap.related}",
+  "part.definition.gap": "{space.200}",
+  "part.definition.spelled": "{space.050}",
   "part.delta.good": "{color.status.positive}",
   "part.delta.bad": "{color.status.negative}",
   "part.delta.neutral": "{color.text.muted}",
