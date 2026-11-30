@@ -32,6 +32,7 @@ import { issueTree } from "./issue-tree.js"
 import { kanban } from "./kanban.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
+import { kpiDashboard } from "./kpi-dashboard.js"
 import { kpiWithTrend } from "./kpi-with-trend.js"
 import { layers } from "./layers.js"
 import { line } from "./line.js"
@@ -70,6 +71,7 @@ import { scorecard } from "./scorecard.js"
 import { screenshot } from "./screenshot.js"
 import { shareBox } from "./share-box.js"
 import { situationComplicationResolution } from "./situation-complication-resolution.js"
+import { sparklineTable } from "./sparkline-table.js"
 import { slope } from "./slope.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statStrip } from "./stat-strip.js"
@@ -125,6 +127,7 @@ export const definitions = [
   kanban,
   keyboardShortcuts,
   kpi,
+  kpiDashboard,
   kpiWithTrend,
   layers,
   line,
@@ -163,6 +166,7 @@ export const definitions = [
   screenshot,
   shareBox,
   situationComplicationResolution,
+  sparklineTable,
   slope,
   stackedColumn,
   statement,

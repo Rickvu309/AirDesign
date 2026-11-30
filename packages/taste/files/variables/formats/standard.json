@@ -24,6 +24,7 @@
   "layout.region.tracker.w": 480,
   "layout.region.scorecard.w": 1104,
   "layout.region.rating.w": 200,
+  "layout.region.sparklineTable.w": 1248,
   "layout.region.picture.w": 828,
   "layout.region.picture.h": 680,
   "layout.region.screen.w": 828,

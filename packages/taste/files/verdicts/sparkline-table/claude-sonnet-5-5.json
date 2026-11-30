@@ -1,0 +1,576 @@
+{
+  "block": "sparkline-table",
+  "definition": "sha256:a974b8bfd5b86d7a0c3702700e7cad7e4c5cef6c7decdc88fb60070ddb8fb5fc",
+  "checklist": "sha256:cd14534509a47e8f6ecf42e1b91ca24f4c02f9aa5280b22bad629e990ac65b0b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "sparkt-row-anatomy": {
+        "answer": "yes",
+        "evidence": "Each of the six rows has the measure name at left, Oct 2025 value in bold and the blue trend line at far right, all on one baseline (e.g. Calls answered within a minute / 83.4% / line)."
+      },
+      "sparkt-one-geometry": {
+        "answer": "yes",
+        "evidence": "All six lines sit in the Trend column at x about 1190 to 1322, same width and about 35px height, with one stated span Nov 2024 to Oct 2025."
+      },
+      "sparkt-scaling-stated": {
+        "answer": "yes",
+        "evidence": "Footnote under the table reads 'Trend lines run from Nov 2024 to Oct 2025, each on its own scale.'"
+      },
+      "sparkt-change-direct": {
+        "answer": "yes",
+        "evidence": "A 'vs Sep 2025' column gives signed figures per row (+0.7 pts, +0.7 pts, -0.1 min, -0.6 pts, -0.8 pts, +0.7 pts)."
+      },
+      "sparkt-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Only the two rows that miss target (67.9% and 88.3%) carry the amber exclamation mark; the other four rows and all six lines are one neutral blue."
+      },
+      "sparkt-row-order": {
+        "answer": "yes",
+        "evidence": "Rows sit under the named group headings 'Speed' (3 rows) and 'Quality' (3 rows)."
+      },
+      "sparkt-period-once": {
+        "answer": "yes",
+        "evidence": "Column header 'Oct 2025' dates the latest value and the single footnote gives the line span Nov 2024 to Oct 2025; nothing repeats per row."
+      },
+      "sparkt-no-frames": {
+        "answer": "yes",
+        "evidence": "Lines float in their rows between thin hairline row rules; no box or frame around any line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names such as 'Issues resolved on first contact' and headers 'Target', 'Oct 2025', 'vs Sep 2025', 'Trend' say exactly what each cell is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use everyday words (answered within a minute, closed within ten days) and the footnote reuses the same terms 'target' and 'trend lines'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every row label and column header is set horizontally; nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name 'Customers satisfied with the call' fits on one line in the Measure column; no name needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Measure names and group headings are set in a clean sans serif (Source Sans style)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard abbreviations pts, min and vs appear; none looks invented to make a label fit, and this is not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted grey-blue headers, change figures and footnote (76,98,114) on white measure about 6.4:1; body text about 14:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Target values share a right edge near x=878, Oct 2025 values near 1019 and change values near 1167, with min and % rows lining up."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Measure names and the Speed and Quality group headings all start at the same left edge x=120."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Every Target, Oct 2025 and change value carries one decimal place (80.0%, 83.4%, +0.7, 7.0 min, 6.6 min, -0.1 min)."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "Sub-one decimals are written +0.7, -0.1, -0.6 and -0.8, each with a leading zero."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by spacing and hairlines only; no blank spacer row or column is inserted."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every measure row has all four values filled; no missing cell to mark."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark figures about 14:1 on white and grey-blue change figures 6.4:1; the white exclamation mark sits on a dark amber disc."
+      }
+    },
+    "consulting": {
+      "sparkt-row-anatomy": {
+        "answer": "yes",
+        "evidence": "Name, bold Oct 2025 value and bright blue trend line share a single line in all six rows, with the target and change columns between them."
+      },
+      "sparkt-one-geometry": {
+        "answer": "yes",
+        "evidence": "The six sparklines occupy an identical Trend column box (x about 1190 to 1322, about 35px tall) and all cover Nov 2024 to Oct 2025."
+      },
+      "sparkt-scaling-stated": {
+        "answer": "yes",
+        "evidence": "Footnote says the trend lines run Nov 2024 to Oct 2025 'each on its own scale'."
+      },
+      "sparkt-change-direct": {
+        "answer": "yes",
+        "evidence": "'vs Sep 2025' column states each change as a signed figure such as +0.7 pts and -0.8 pts, no subtraction needed."
+      },
+      "sparkt-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Amber alert marks appear only on 67.9% and 88.3%; all lines are the same blue and the other rows carry no mark."
+      },
+      "sparkt-row-order": {
+        "answer": "yes",
+        "evidence": "Rows are grouped under the labelled headings Speed and Quality."
+      },
+      "sparkt-period-once": {
+        "answer": "yes",
+        "evidence": "One 'Oct 2025' column header for the latest value and one footnote for the Nov 2024 to Oct 2025 span; not repeated per row."
+      },
+      "sparkt-no-frames": {
+        "answer": "yes",
+        "evidence": "Each blue line runs directly in its row, with only hairline row rules and no box around it."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row names its measure in words (Emails answered within a day) and columns are headed Target, Oct 2025, vs Sep 2025, Trend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording throughout and the footnote's 'target' and 'trend lines' match the column headers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No name is long enough to need cutting; the longest sits whole on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so nothing to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Row and group labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Abbreviations are the ordinary pts, min and vs; none is coined to squeeze a label in."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey header, change and footnote text (101,101,101) on white is about 5.8:1; main text about 17:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numbers right-align per column: Target at about x=878, Oct 2025 at 1019, change at 1167."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Measure names and group headings sit flush left at x=120."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Each numeric column uses one decimal throughout (80.0%, 7.0 min, 83.4%, 6.6 min, +0.7, -0.1)."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "Values under one show a leading zero (+0.7 pts, -0.1 min)."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns; separation is by row height and thin rules."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No blank data cell in any measure row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Text pairs measure 5.8:1 for grey and above 17:1 for dark figures on white."
+      }
+    },
+    "editorial": {
+      "sparkt-row-anatomy": {
+        "answer": "yes",
+        "evidence": "On the cream background each row reads across: measure name, bold Oct 2025 figure and rust trend line on one line."
+      },
+      "sparkt-one-geometry": {
+        "answer": "yes",
+        "evidence": "All six rust lines are the same size (about 132 by 35px) in one Trend column starting x=1190, with one Nov 2024 to Oct 2025 span."
+      },
+      "sparkt-scaling-stated": {
+        "answer": "yes",
+        "evidence": "Footnote: 'Trend lines run from Nov 2024 to Oct 2025, each on its own scale.'"
+      },
+      "sparkt-change-direct": {
+        "answer": "yes",
+        "evidence": "The 'vs Sep 2025' column holds signed changes (+0.7 pts, -0.1 min, -0.6 pts and so on)."
+      },
+      "sparkt-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Amber marks only on the 67.9% and 88.3% rows; all other rows are unmarked and every line is the same rust colour."
+      },
+      "sparkt-row-order": {
+        "answer": "yes",
+        "evidence": "Two named groups, Speed and Quality, each with its three rows."
+      },
+      "sparkt-period-once": {
+        "answer": "yes",
+        "evidence": "'Oct 2025' column header plus a single footnote giving the line span; no per-row dates."
+      },
+      "sparkt-no-frames": {
+        "answer": "yes",
+        "evidence": "No box around any rust line; only thin hairlines between rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names and column headers (Target, Oct 2025, vs Sep 2025, Trend) make clear what each value is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Everyday words in the row names, and the footnote uses the same words 'target' and 'trend lines' as the headers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated or angled text anywhere."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest label 'Customers satisfied with the call' is whole on one line; none is truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bar chart is present, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Row labels and group headings are in a sans serif, with letter-spaced sans column headers."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only pts, min and vs appear, all standard; no coined abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted brown-grey text (107,93,82) on cream (251,248,243) is about 6.0:1; body text about 15:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Target values share a right edge at about x=842, Oct 2025 at 993 and changes at 1167."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Measure names and group headings are flush left at x=120."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "One decimal place in every Target, Oct 2025 and change cell."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "Changes read +0.7, -0.1, -0.6, -0.8 with leading zeros."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No blank rows or columns used as spacers."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All data cells are filled; nothing missing to mark."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-brown figures 6.0:1 on cream and dark figures about 15:1."
+      }
+    },
+    "midnight": {
+      "sparkt-row-anatomy": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide each row has the white measure name, bold Oct 2025 value and light-blue trend line on a single line."
+      },
+      "sparkt-one-geometry": {
+        "answer": "yes",
+        "evidence": "All six light-blue lines occupy the same Trend column box (x 1190 to 1322, about 35px tall) over one Nov 2024 to Oct 2025 span."
+      },
+      "sparkt-scaling-stated": {
+        "answer": "yes",
+        "evidence": "Footnote in grey: 'Trend lines run from Nov 2024 to Oct 2025, each on its own scale.'"
+      },
+      "sparkt-change-direct": {
+        "answer": "yes",
+        "evidence": "'vs Sep 2025' column gives signed numbers (+0.7 pts, -0.6 pts, -0.1 min and so on)."
+      },
+      "sparkt-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Yellow-amber alert marks only on 67.9% and 88.3%; all lines are one blue and other rows are plain."
+      },
+      "sparkt-row-order": {
+        "answer": "yes",
+        "evidence": "Rows sit under the group headings Speed and Quality."
+      },
+      "sparkt-period-once": {
+        "answer": "yes",
+        "evidence": "One 'Oct 2025' column header and one footnote for the span; no per-row repetition."
+      },
+      "sparkt-no-frames": {
+        "answer": "yes",
+        "evidence": "Lines have no box or border; only thin row rules cross the table."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row names the measure in full and the headers name each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms in names and consistent 'target' and 'trend lines' between the headers and the footnote."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and headers are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category name is long enough to need shortening; each fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All row and group labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the common pts, min and vs; nothing invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey text (154,166,186) on navy (14,22,38) measures about 7.4:1; white body text about 16.7:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Each numeric column shares a right edge: Target about x=850, Oct 2025 about 1001, change 1167."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Measure names and group headings are left-aligned at x=120."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "One decimal throughout all three numeric columns."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "Fractions are written with a leading zero (+0.7, -0.1, -0.8)."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns; spacing comes from row padding."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing value in any measure row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy about 16.7:1 and grey on navy about 7.4:1; the dark exclamation mark sits on a bright amber disc."
+      }
+    },
+    "neutral": {
+      "sparkt-row-anatomy": {
+        "answer": "yes",
+        "evidence": "Each of the six rows has measure name, bold latest value (Oct 2025) and blue trend line on the same horizontal line."
+      },
+      "sparkt-one-geometry": {
+        "answer": "yes",
+        "evidence": "Lines are all the same width and height in the Trend column at x 1190 to 1322, all covering Nov 2024 to Oct 2025."
+      },
+      "sparkt-scaling-stated": {
+        "answer": "yes",
+        "evidence": "Note below the table says each trend line is on its own scale."
+      },
+      "sparkt-change-direct": {
+        "answer": "yes",
+        "evidence": "Signed changes in the 'vs Sep 2025' column: +0.7 pts, +0.7 pts, -0.1 min, -0.6 pts, -0.8 pts, +0.7 pts."
+      },
+      "sparkt-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Only the 67.9% and 88.3% rows have the amber mark; remaining rows and all blue lines are neutral."
+      },
+      "sparkt-row-order": {
+        "answer": "yes",
+        "evidence": "Speed and Quality group headings organise the rows."
+      },
+      "sparkt-period-once": {
+        "answer": "yes",
+        "evidence": "Latest-value date in the 'Oct 2025' header and the line period once in the footnote."
+      },
+      "sparkt-no-frames": {
+        "answer": "yes",
+        "evidence": "No frame around any trend line; rows are separated by hairlines only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names like 'Complaints closed within ten days' and clear column headers identify every figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording, and the footnote repeats the headers' own terms (target, trend lines)."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is so long it needs cutting; the longest fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a neutral sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "pts, min and vs are the only abbreviations and all are standard, not invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey secondary text (95,100,107) on white is about 6.0:1 and dark text about 17.6:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right edges line up per column: Target about x=850, Oct 2025 about 1001, change about 1167."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text cells are flush left at x=120."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All numbers keep one decimal place within and across the numeric columns."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "Every decimal below one has a leading zero (0.7, 0.1, 0.6, 0.8)."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows or columns; only padding and thin rules."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All data cells are populated; nothing to mark as missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Grey change figures 6.0:1 and dark numbers about 17.6:1 on white."
+      }
+    },
+    "technical": {
+      "sparkt-row-anatomy": {
+        "answer": "yes",
+        "evidence": "On the off-white slide, each row puts name, bold Oct 2025 value and navy trend line on one line."
+      },
+      "sparkt-one-geometry": {
+        "answer": "yes",
+        "evidence": "All six navy lines share one box size and one column (x 1190 to 1322, about 35px tall), same Nov 2024 to Oct 2025 span."
+      },
+      "sparkt-scaling-stated": {
+        "answer": "yes",
+        "evidence": "Footnote states 'each on its own scale' for the trend lines."
+      },
+      "sparkt-change-direct": {
+        "answer": "yes",
+        "evidence": "'vs Sep 2025' column states signed changes in every row (+0.7 pts, -0.1 min, -0.8 pts and so on)."
+      },
+      "sparkt-exceptions-only": {
+        "answer": "yes",
+        "evidence": "The amber exclamation mark is on only the two missed-target rows; every line is the same navy."
+      },
+      "sparkt-row-order": {
+        "answer": "yes",
+        "evidence": "Rows are set under the named groups Speed and Quality."
+      },
+      "sparkt-period-once": {
+        "answer": "yes",
+        "evidence": "The 'Oct 2025' column header and one footnote (Nov 2024 to Oct 2025) state the period once; rows carry no dates."
+      },
+      "sparkt-no-frames": {
+        "answer": "yes",
+        "evidence": "No box around any line; just hairline rules between rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names are explicit and the four column headers say what each column is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms are used and the footnote mirrors the table's own words 'target' and 'trend lines'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text is present."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest name sits in full on one line, so nothing is truncated or obscured."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels use a modern sans serif (Inter style)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "pts, min and vs are conventional and none is a new invention; the table is not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate secondary text (70,85,110) on (248,250,255) is about 7.2:1; dark text about 15.9:1."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numeric cells right-align per column at about x=848 (Target), 995 (Oct 2025) and 1167 (change)."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Names and group headings are left-aligned at x=120."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "One decimal everywhere across Target, Oct 2025 and change columns."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "All sub-one figures have a leading zero (+0.7, -0.1, -0.6)."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No blank spacer row or column inserted between groups or cells."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No empty data cell in the measure rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Slate 7.2:1 and dark navy about 15.9:1 against the pale background."
+      }
+    }
+  }
+}

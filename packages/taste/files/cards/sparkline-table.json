@@ -1,0 +1,160 @@
+{
+  "name": "sparkline table",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Rows of measures, each with its latest value, its change and a word-sized trend line, so a reader scans many measures on one page. Use it for three to eighteen measures that each need their history. For one to four headline figures with a trend use KPI with trend; for figures without history use KPI or stat strip; for ratings rather than values use scorecard; for a tile per measure with a larger chart use KPI dashboard.",
+  "references": [
+    {
+      "title": "Sheffield Teaching Hospitals NHS Foundation Trust, Integrated Performance Report, Board of Directors, February 2018 (Enclosure B2)",
+      "url": "https://www.sth.nhs.uk/clientfiles/File/Enclosure%20B2%20-%20IPR%20for%20Feb%20Board%20-%20Dec%2017%20data%20draft%20120218.pdf",
+      "page": 7,
+      "what was measured": "“Trust performance overview”: one table of about 50 indicators, each row an indicator, its measure, standard, target type, data month, month actual, year to date, a Trend sparkline and a data-quality mark. Page [841.9, 595.3] pt fitted at 1.8142 px/pt. Trend lines are images in one column at x 1307.4-1370.0, each 62.6 × 16.3 px (aspect 3.84); row pitch 17.0 px; row text 9.9 px Arial; header 11.4 px bold on a dark band. The data month is a column, so the period is stated on every row. Red, amber and green fill most value cells."
+    },
+    {
+      "title": "Ashford and St Peter’s Hospitals NHS Foundation Trust, Integrated Performance Report, Council of Governors, September 2026 (paper 6-2)",
+      "url": "https://www.ashfordstpeters.info/images/members-meetings/2026-09-08/Paper6-2-Integrated-Performance-Report-Sep-2026.pdf",
+      "page": 43,
+      "what was measured": "“Cancer – Published Performance”, lower right panel: 26 rows in two stacked tables (28-day faster diagnosis, 62-day combined), each grouped by division in a left band; each row a specialty, its target, the last six months as numbers and a Trend sparkline. Page [780, 540] pt fitted at 2 px/pt. Trend lines are images in one column at x 1486.1-1544.6, each 58.5 × 15.8 px (aspect 3.70); row text 13.2 px Calibri; month headers 13.2 px bold. The reporting period sits once in the slide header (“Monthly, May (Provisional data)”)."
+    },
+    {
+      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2022",
+      "url": "https://www.lazard.com/media/lkqbg0gg/global-automotive-supplier-study-2022.pdf",
+      "page": 14,
+      "what was measured": "“Labor market developments”: three measures as rows (labor wage per hour, open job vacancies, inflation), four regions as columns, one line per cell from 2018 to 2022. Page [959.9, 540] pt fitted at 2 px/pt. Each row has one value axis printed once at its left (0-40, 0-15,000, 0-20) shared by its four lines; plot areas 192-240 × 129.7 px (aspect 1.48-1.85); row labels 24 px with the unit in brackets; year ticks 20 px; change printed beside the line as “+3%”, “+38%” at 20 px bold. Rows are about 200 px apart."
+    },
+    {
+      "title": "McKinsey & Company, Challenges in Mining: Scarcity or Opportunity? (World Materials Forum, 2015)",
+      "url": "https://worldmaterialsforum.com/files/downloads/5-Rare_20Raw_20Material_20Issues.pdf",
+      "page": 37,
+      "what was measured": "“Historical and future price estimates, dollars per kg”: five rare-earth elements as rows, each a line from 2002 to 2017 with its own printed value axis, the latest values printed at the line’s right end (89, 1 019, 1 144, 93, 1 269 at 23 px) and a comment per row at the right. Page [705.6, 529.2] pt fitted at 2.0408 px/pt. One year axis under the last row only; row labels 24.5 px bold in a shaded left band; row pitch about 155 px; plot about 709 × 110 px (aspect 6.4). A full chart per row rather than a word-sized line, so it is left out of the aspect measure."
+    }
+  ],
+  "rules": [
+    {
+      "id": "sparkt-row-anatomy",
+      "rule": "Does every row put one measure’s name, its latest value and its trend line on the same line, so each measure reads across?",
+      "source": {
+        "id": "TUF-SPARK",
+        "section": "Sparklines: Intense, Simple, Word-Sized Graphics (the latest value is printed beside the line it ends; a sparkline sits where a word or number can be, in a table row)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sparkt-one-geometry",
+      "rule": "Do all trend lines share one width, one height and one time span, set in one column at the same place on every row?",
+      "source": {
+        "id": "TUF-SPARK",
+        "section": "Aspect ratio (for multiple sparklines, one global aspect ratio)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sparkt-scaling-stated",
+      "rule": "Can the reader tell how the lines are scaled: one shared scale or index across the rows, a value axis printed for each row, or a note saying each line has its own scale?",
+      "source": {
+        "id": "FEW-SPARK-SCALE",
+        "section": "Methods 3 to 5 (shared scales for comparing magnitudes) and closing (people must be taught how the sparklines are scaled)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sparkt-change-direct",
+      "rule": "Does each row state its change against its comparison (prior period, plan or target) as a signed figure, rather than leave two numbers for the reader to subtract?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #4: Expressing Measures Indirectly"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sparkt-exceptions-only",
+      "rule": "Are alert colour and status marks kept to the rows that need attention, with every other row and line in one neutral colour?",
+      "source": {
+        "id": "FEW-RICH-POOR",
+        "section": "Techniques for Highlighting What Needs Attention (“When you highlight everything, nothing stands out”; no green, yellow and red on every item)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sparkt-row-order",
+      "rule": "Are the rows sorted by value or by change, or set under named groups, rather than in an arbitrary order?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #9: Arranging the Data Poorly (group related data; place by importance; put data to compare side by side)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sparkt-period-once",
+      "rule": "Does the table state, once in a header, column or note, the period the lines cover and the date of the latest value?",
+      "source": {
+        "id": "AF-DASH-BUILD",
+        "section": "Stage 3: Live (“Always make it clear which dates or period your dashboard is relevant to.”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sparkt-no-frames",
+      "rule": "Do the lines sit in their rows with no box or frame drawn around each line?",
+      "source": {
+        "id": "TUF-SPARK",
+        "section": "Unintentional optical clutter (strong frames and boxes around sparklines produce clutter)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 704 × 200 px. Width: a name of 18 characters at the 20 px label size is 18 × 0.55 × 20 = 198 px plus 48 px real-font slack = 246 px; the value “97.8%” is 55 + 48 = 103 px, set as 104; the change “+1.2 pt” is 77 + 48 = 125 px, set as 128; the line is one row high (40 px, two label sizes) times the 3.8 aspect of the word-sized references = 152 px; three 24 px gutters = 72 px; total 702, set as 704. Height: a 40 px header, three 40 px rows and a 32 px period line = 192, set as 200. Below it, refuse and name the minimum; a narrower box takes the KPI with trend block for up to four measures."
+    },
+    {
+      "case": "Two measures",
+      "expected": "Refuse the table; two measures with history go to KPI with trend, two without history to KPI."
+    },
+    {
+      "case": "The most rows",
+      "expected": "At the 20 px label size a 40 px row fits 18 rows under a header in a slide body of about 780 px. The references carry 26 and 50 rows only because they set text at 9.9-13.2 px for a printed board pack. Past 18 rows, split into named groups in two halves side by side when the box is at least 1432 px wide (two minimum tables and a gutter), up to 36 rows; beyond that keep the rows that need attention and move the rest to a backup slide with the same columns."
+    },
+    {
+      "case": "A long measure name",
+      "expected": "Wrap the name to two lines inside its column and let that row grow; keep the line, value and change centred on the row. Never shrink the name below the label size or the line below the shared size."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Print “n/a” or “No data” in the value cell and break the line at the gap; a row with no history prints “No data yet” in the trend cell rather than an empty or flat line. Never let a gap read as a zero."
+    },
+    {
+      "case": "A measure with only two periods",
+      "expected": "Drop its line and give the change alone; two points are a comparison, not a trend. If most rows have two periods, use a table."
+    },
+    {
+      "case": "The reader must compare levels across rows",
+      "expected": "Put the rows on one shared scale or an index and say so. If the rows do not share a unit, use a bar chart for the latest values or a line chart with one axis instead."
+    },
+    {
+      "case": "Ratings or statuses instead of values",
+      "expected": "Use the scorecard; a sparkline table draws numeric history."
+    }
+  ],
+  "measures": [
+    {
+      "id": "sparkt-line-aspect",
+      "what": "Trend line width against its height",
+      "how": "Take the box of one trend line (the line’s cell, or its plot area when the row prints a value axis). Divide its width by its height.",
+      "min": 1.4,
+      "max": 3.9,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in 3 of the 4 cited exhibits, min rounded down and max rounded up: 3.84 (Sheffield), 3.70 (Ashford), 1.48 and 1.85 (Roland Berger and Lazard). The McKinsey exhibit draws a full chart per row (aspect 6.4) and is left out. Tufte’s guide (slopes near 45 degrees, word-sized) points to the high end."
+    },
+    {
+      "id": "sparkt-rows",
+      "what": "Number of measure rows",
+      "how": "Count the rows that carry a trend line.",
+      "min": 3,
+      "max": 50,
+      "unit": "rows",
+      "basis": "Measured, no published source. Observed min-max in the 4 cited exhibits: 3 (Roland Berger and Lazard), 5 (McKinsey), 26 (Ashford), about 50 (Sheffield). The two board packs reach 26 and 50 rows only at 9.9-13.2 px text; at the card’s 20 px label size the block holds 18 rows (see range)."
+    }
+  ]
+}

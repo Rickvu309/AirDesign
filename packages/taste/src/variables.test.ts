@@ -136,6 +136,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "hero.w",
       "pictureText.h",
       "source.y",
+      "sparklineTable.w",
     ]),
     ...each("layout.grid", ["columns", "gutter"]),
   ],

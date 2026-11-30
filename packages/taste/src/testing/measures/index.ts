@@ -33,6 +33,7 @@ import { issueTree } from "./issue-tree.js"
 import { kanban } from "./kanban.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
+import { kpiDashboard } from "./kpi-dashboard.js"
 import { kpiWithTrend } from "./kpi-with-trend.js"
 import { layers } from "./layers.js"
 import { line } from "./line.js"
@@ -72,6 +73,7 @@ import { screenshot } from "./screenshot.js"
 import { situationComplicationResolution } from "./situation-complication-resolution.js"
 import { shareBox } from "./share-box.js"
 import { slope } from "./slope.js"
+import { sparklineTable } from "./sparkline-table.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
 import { statStrip } from "./stat-strip.js"
@@ -131,6 +133,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   kanban,
   "keyboard-shortcuts": keyboardShortcuts,
   kpi,
+  "kpi-dashboard": kpiDashboard,
   "kpi-with-trend": kpiWithTrend,
   layers,
   line,
@@ -170,6 +173,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "situation-complication-resolution": situationComplicationResolution,
   "share-box": shareBox,
   slope,
+  "sparkline-table": sparklineTable,
   "stacked-column": stackedColumn,
   statement,
   "stat-strip": statStrip,

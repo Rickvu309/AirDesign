@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, text } from "../block-props.js"
+import { choice, emphasis, emphases, level, text } from "../block-props.js"
 import { beside, sides } from "./beside.js"
 import { definePart } from "./define-part.js"
 import { aligns, textBeside, textLayer } from "./text-layer.js"
@@ -16,6 +16,7 @@ export const label = definePart({
     side: choice(["none", ...sides], "none"),
     fit: choice(["wrap", "hug"], "wrap"),
     on: choice(["page", "accent"], "page"),
+    lines: level(0, 16),
   },
   variants: emphases,
   settings: {
@@ -28,10 +29,10 @@ export const label = definePart({
     gap: "{part.label.gap}",
     onAccent: { var: "background" },
   },
-  build: ({ size, side, fit, on, ...words }, { looks, gap, onAccent }) => {
+  build: ({ size, side, fit, on, lines, ...words }, { looks, gap, onAccent }) => {
     const look = on === "accent" ? { ...looks[size], color: onAccent } : looks[size]
     return side === "none"
-      ? textLayer(words, { ...look, hug: fit === "hug" })
+      ? textLayer(words, { ...look, hug: fit === "hug", ...(lines === 0 ? {} : { lines }) })
       : textBeside(words, look, { ...beside(side, gap), hug: fit === "hug" })
   },
 })
