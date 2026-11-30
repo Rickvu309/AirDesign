@@ -25,6 +25,7 @@ import { line } from "./line.js"
 import { list } from "./list.js"
 import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
+import { nowNextLater } from "./now-next-later.js"
 import { optionsTable } from "./options-table.js"
 import { orgChart } from "./org-chart.js"
 import { phases } from "./phases.js"
@@ -82,6 +83,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   list,
   "message-with-support": messageWithSupport,
   milestones,
+  "now-next-later": nowNextLater,
   "options-table": optionsTable,
   "org-chart": orgChart,
   phases,

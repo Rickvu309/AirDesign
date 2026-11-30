@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, text } from "../block-props.js"
+import { choice, emphasis, emphases, text, whole } from "../block-props.js"
 import { definePart } from "./definition.js"
 import { textLayer } from "./text-layer.js"
 
@@ -12,6 +12,8 @@ export const listItem = definePart({
     emphasis,
     size: choice(["regular", "small", "caption"], "regular"),
     marker: choice(["bullet", "number"], "bullet"),
+    startAt: whole(1, 99),
+    lastWords: choice(["apart", "together"], "apart"),
   },
   variants: emphases,
   settings: {
@@ -19,6 +21,13 @@ export const listItem = definePart({
     color: { var: "text2" },
     spaceAfter: "{part.list-item.spaceAfter}",
   },
-  build: ({ size, marker, ...words }, { styles, color, spaceAfter }) =>
-    textLayer(words, { style: styles[size], color, para: { list: marker, spaceAfter } }),
+  build: ({ size, marker, startAt, lastWords, ...words }, { styles, color, spaceAfter }) => {
+    const counted = marker === "number" && startAt > 1 ? { startAt } : {}
+    return textLayer(words, {
+      style: styles[size],
+      color,
+      para: { list: marker, ...counted, spaceAfter },
+      lastWordsTogether: lastWords === "together",
+    })
+  },
 })
