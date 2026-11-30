@@ -1,4 +1,4 @@
-import { emphasis, emphases, filled, text } from "../block-props.js"
+import { choice, emphasis, emphases, filled, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
@@ -9,11 +9,12 @@ export const swimlane = definePart({
   props: {
     name: text("Lane"),
     owner: filled("Finance team", "the team, role or system that owns the lane, on one line"),
+    band: choice(["regular", "wide"], "regular"),
     emphasis,
   },
   variants: emphases,
   settings: {
-    band: "{part.swimlane.band}",
+    bands: { regular: "{part.swimlane.band}", wide: "{part.swimlane.band.wide}" },
     inset: "{part.swimlane.inset}",
     gap: "{part.swimlane.gap}",
     rule: "{part.swimlane.rule}",
@@ -21,7 +22,7 @@ export const swimlane = definePart({
     fills: { default: "background2", emphasised: "accent1", muted: "background2" },
     inks: { default: "text", emphasised: "background", muted: "text2" },
   },
-  build: ({ name, owner, emphasis }, { band, inset, gap, rule, weight, fills, inks }, content) => {
+  build: ({ name, owner, band, emphasis }, { bands, inset, gap, rule, weight, fills, inks }, content) => {
     const named = textLayer(
       { name: `${name} owner`, text: owner, emphasis: "default" },
       { style: "caption", bold: true, color: { var: inks[emphasis] }, alignV: "center", inset },
@@ -40,7 +41,7 @@ export const swimlane = definePart({
           ...named,
           props: {
             ...named.props,
-            box: { x: 0, y: 0, w: band, h: 0, rotation: 0, flipH: false, flipV: false },
+            box: { x: 0, y: 0, w: bands[band], h: 0, rotation: 0, flipH: false, flipV: false },
             sizing: { w: "fixed", h: "fill" },
             fills: [{ kind: "solid", color: { var: fills[emphasis] } }],
           },

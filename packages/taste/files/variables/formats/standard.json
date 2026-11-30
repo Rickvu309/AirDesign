@@ -6,6 +6,7 @@
   "layout.region.body.y": 280,
   "layout.region.body.w": 1248,
   "layout.region.roadmapNames.w": 280,
+  "layout.region.laneNames.w": 224,
   "layout.region.barNames.w": 235,
   "layout.region.stack.w": 1248,
   "layout.region.steps.w": 1248,

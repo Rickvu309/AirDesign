@@ -12,14 +12,8 @@ import {
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
-import { type Places, type Span, timeColumns } from "./time-columns.js"
+import { monthOf, periodGrid, periodName, periods, periodsOf, rowsOf, timeGrid, wordsOf } from "./month-periods.js"
 
-const rules = blockRules({ month: 1, quarter: 3, half: 6, year: 12, mostPeriods: 12 })
-const periods = ["month", "quarter", "half", "year"] as const
-type Period = (typeof periods)[number]
-
-const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-const monthPattern = /^(\d{4})-(0[1-9]|1[0-2])$/
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const sides = { t: 0, r: "{space.200}", b: 0, l: "{space.200}" } as const
 const nameColumn = {
@@ -32,87 +26,8 @@ const nameColumn = {
   flipV: false,
 } as const
 
-function monthOf(field: string, date: string): number {
-  const found = monthPattern.exec(date.trim())
-  if (found === null)
-    throw new BlockPropertyError(
-      field,
-      `roadmap: give ${field} dates as a year and month such as 2027-03, not ${JSON.stringify(date)}`,
-    )
-  return Number(found[1]) * rules.year + Number(found[2]) - 1
-}
-
-function periodName(period: Period, month: number, first: boolean): string {
-  const year = String(Math.floor(month / rules.year))
-  const within = month % rules.year
-  if (period === "year") return year
-  const shown = {
-    month: monthNames[within]!,
-    quarter: `Q${String(within / rules.quarter + 1)}`,
-    half: `H${String(within / rules.half + 1)}`,
-  }[period]
-  return first || within === 0 ? `${shown} ${year}` : shown
-}
-
 const lightOf = (focus: string, label: string): Emphasis =>
   focus === "" ? "default" : label === focus ? "emphasised" : "muted"
-
-const overlaps = (a: Span, b: Span) => a.from < b.to && b.from < a.to
-
-function wordsOf(span: Span, months: number, total: number) {
-  if (span.to - span.from >= months) return { place: span, align: "left" } as const
-  if (span.to + months <= total) return { place: { from: span.to, to: span.to + months }, align: "left" } as const
-  if (span.from - months >= 0) return { place: { from: span.from - months, to: span.from }, align: "right" } as const
-  return { place: span, align: "left" } as const
-}
-
-function lanesOf<T extends { readonly room: Span }>(entries: readonly T[]): readonly (readonly T[])[] {
-  const lanes: T[][] = []
-  for (const entry of entries.toSorted((a, b) => a.room.from - b.room.from)) {
-    const free = lanes.find((lane) => lane.every((taken) => !overlaps(taken.room, entry.room)))
-    if (free === undefined) lanes.push([entry])
-    else free.push(entry)
-  }
-  return lanes
-}
-
-function timeGrid(
-  name: string,
-  spans: readonly Span[],
-  total: number,
-  fill: (places: Places) => readonly Child[],
-  top: `{${string}}` | 0 = 0,
-  ticks: readonly number[] = [],
-): LayoutFrame {
-  const { columns, places } = timeColumns(spans, total, ticks)
-  return {
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "grid", columns, rows: ["hug"], gap: 0, padding: { ...none, t: top } },
-    },
-    children: fill(places),
-  }
-}
-
-function periodGrid(name: string, count: number, children: readonly Child[]): LayoutFrame {
-  return {
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: Array.from({ length: count }, () => ({ fr: 1 })),
-        rows: ["hug"],
-        gap: 0,
-        padding: none,
-      },
-    },
-    children,
-  }
-}
 
 function nameOf(kit: Kit, column: string, name: string, words: string, top: "{space.150}" | 0): LayoutFrame {
   return {
@@ -199,8 +114,8 @@ export const roadmap = defineBlock({
       )
     const itemKeys = keysOf(given.map(({ label }) => label))
     const dated = given.map((item, at) => {
-      const start = monthOf("items", item.start)
-      const end = monthOf("items", item.end) + 1
+      const start = monthOf("roadmap", "items", item.start)
+      const end = monthOf("roadmap", "items", item.end) + 1
       if (end <= start)
         throw new BlockPropertyError("items", `roadmap: ${JSON.stringify(item.label)} ends before it starts`)
       return { ...item, key: itemKeys[at]!, start, end, light: lightOf(focus, item.label) }
@@ -209,20 +124,12 @@ export const roadmap = defineBlock({
     const dates = milestones.map((milestone, at) => ({
       ...milestone,
       key: milestoneKeys[at]!,
-      month: monthOf("milestones", milestone.date),
+      month: monthOf("roadmap", "milestones", milestone.date),
       light: lightOf(focus, milestone.label),
     }))
-    const months = rules[period]
     const earliest = Math.min(...dated.map(({ start }) => start), ...dates.map(({ month }) => month))
     const latest = Math.max(...dated.map(({ end }) => end), ...dates.map(({ month }) => month + 1))
-    const first = Math.floor(earliest / months) * months
-    const count = Math.ceil(latest / months) - first / months
-    if (count > rules.mostPeriods)
-      throw new BlockPropertyError(
-        "period",
-        `roadmap: the plan spans ${String(count)} ${period}s and a roadmap shows at most ${String(rules.mostPeriods)}; choose a longer period than ${period}, such as ${period === "month" ? "quarter" : "year"}`,
-      )
-    const total = count * months
+    const { months, first, count, total } = periodsOf("roadmap", period, earliest, latest)
     const placed = dated.map((item) => {
       const span = { from: item.start - first, to: item.end - first }
       const words = wordsOf(span, months, total)
@@ -312,7 +219,7 @@ export const roadmap = defineBlock({
                 sizing: { w: "fill", h: "hug" },
                 layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
               },
-              children: lanesOf(placed.filter((item) => item.theme === theme)).map(laneOf),
+              children: rowsOf(placed.filter((item) => item.theme === theme)).map(laneOf),
             },
           ],
         },
@@ -358,7 +265,7 @@ export const roadmap = defineBlock({
                       })),
                     ],
                   ),
-                  ...lanesOf(notes).map((lane, index) =>
+                  ...rowsOf(notes).map((lane, index) =>
                     timeGrid(
                       `Notes ${String(index + 1)}`,
                       lane.map(({ shown }) => shown),

@@ -106,6 +106,7 @@ import { varianceChart } from "./variance-chart.js"
 import { venn } from "./venn.js"
 import { waterfall } from "./waterfall.js"
 import { weightedScoring } from "./weighted-scoring.js"
+import { workstreams } from "./workstreams.js"
 
 export type MeasureOf = (
   layers: readonly Layer[],
@@ -220,4 +221,5 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   venn,
   waterfall,
   "weighted-scoring": weightedScoring,
+  workstreams,
 }

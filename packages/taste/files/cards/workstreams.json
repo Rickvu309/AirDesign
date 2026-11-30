@@ -1,0 +1,156 @@
+{
+  "name": "workstreams",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show parallel work: one lane per team, unit or owner across a shared time axis, with that team's pieces of work as bars in its lane and hand-offs between teams as markers. Use it when the point is who works on what at the same time. A roadmap groups deliverables by theme per period, and a Gantt gives every task its own row.",
+  "references": [
+    {
+      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling del 1, \"Indfasningen af nyordningen skal ses i et samlet perspektiv\"",
+      "url": "https://fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-1-budgetanalyse-af-det-operative-omraade-.pdf",
+      "page": 13,
+      "what was measured": "Printed slide 12. Page [780, 540] pt fitted at 2.000 px/pt (vector). Six lanes, one per unit (Udvikling, Hæren, Flyvevåbnet, Skole, Søværnet, SOKOM, the last redacted), each a grey label box with its activities and bars; 20 quarter columns 2018-2022; completion triangles at bar ends. Lane label x=40.2-182.7 px, activity text x=187.5-708.7 px, calendar x=708.7-1448.2 px; bars 11.2 px high at a 22.3 px row pitch, text 18.0 px. Measured lane-label-share=10.1%, time-share=52.5%, lanes=6."
+    },
+    {
+      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling del 2, \"Process will come in waves\"",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "page": 112,
+      "what was measured": "Printed slide 111. Page [780, 540] pt fitted at 2.000 px/pt (vector). Eleven lanes, one per IT area (IT enablers, Radar and sensors, Simulators ... Network), tinted in three families, two or three levers per lane each with its own bar; a preparation column and years 2017-2022; a savings column at the right. Lane label x=45.8-153.5 px, lever text x=156.0-858.2 px, time area x=858.2-1374.0 px (savings column excluded); bars 18.2 px. Measured lane-label-share=8.1%, time-share=38.8%, lanes=11."
+    },
+    {
+      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018), \"Proposed timeline of next steps\"",
+      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "page": 1139,
+      "what was measured": "Page [705.6, 529.2] pt fitted at 2.041 px/pt (vector), marked \"Preliminary\" with the working-copy watermark allowed by D35. Three green lanes (Interim Economic Team Set-Up, Interim Economic Team Operation, PMDU Set-Up) holding 3, 5 and 3 activities, months Nov 2018-Dec 2019, a Responsible column. Lane label x=26.9-156.2 px, calendar x=656.8-1192.4 px (Responsible column excluded); bars 6.1 px. Measured lane-label-share=11.1%, time-share=46.0%, lanes=3."
+    },
+    {
+      "title": "McKinsey & Company for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK (2012), \"Current and planned policies span all 3 sectors with 7 key mechanisms\"",
+      "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
+      "page": 24,
+      "what was measured": "Printed page 23. Page [705.6, 529.2] pt fitted at 2.041 px/pt (vector). Three lanes, one per sector with its demand (Residential, Services, Industrial), six or seven policy bars per lane labelled inside the bar, a 2007-2020 axis and a colour key with a dashed style for policies under review. Lane label x=32.7-230.1 px, time area x=284.9-1051.8 px; bars 30.6 px at a 35.7 px pitch, labels 24.5 px. Measured lane-label-share=19.4%, time-share=75.3%, lanes=3."
+    }
+  ],
+  "rules": [
+    {
+      "id": "workstreams-lane-per-team",
+      "rule": "Is each lane named for one team, unit, role or system (who does the work), rather than for a task or a period?",
+      "source": {
+        "id": "BPMN",
+        "section": "Clause 10.8 Lanes: lanes organise activities by internal roles, systems or departments"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "workstreams-lane-full-width",
+      "rule": "Does every lane run the full length of the time axis, with its name inside the lane at the left?",
+      "source": {
+        "id": "BPMN",
+        "section": "Clause 10.8 Lanes: a lane extends the entire length of the process; its label sits within the lane"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "workstreams-shared-axis",
+      "rule": "Do all lanes share one time axis of equal periods, so the same date sits at the same x in every lane?",
+      "source": {
+        "id": "REF-BCG-DEFENCE-2017-PART1",
+        "section": "Printed slide 12, one quarter grid across six lanes. Observed in 4 of 4 references; D15 sets positions proportional to elapsed time."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "workstreams-bar-in-one-lane",
+      "rule": "Does every bar sit wholly inside one lane, so each piece of work has exactly one team?",
+      "source": {
+        "id": "REF-MCK-UKELEC",
+        "section": "Printed page 23, policy bars repeated per sector rather than spanning lanes. Observed in 4 of 4 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "workstreams-parallel-rows",
+      "rule": "When a team does two things at once, are their bars on separate rows inside its lane, so no bar hides another?",
+      "source": {
+        "id": "REF-BCG-DEFENCE-2017-PART2",
+        "section": "Printed slide 111, two or three levers per lane each on its own row. Observed in 4 of 4 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "workstreams-handoffs",
+      "rule": "If one team's work waits on another's, is the hand-off drawn as a named milestone at its date, so the dependency between lanes is visible?",
+      "source": {
+        "id": "GAO-SAG",
+        "section": "Best Practice 5: giver/receiver milestones mark hand-offs between teams and must be clearly identified"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "workstreams-lane-count",
+      "rule": "Does the block hold 2 to 6 lanes, with more teams grouped into families?",
+      "source": {
+        "id": "REF-MCK-LEBANON-2018",
+        "section": "Report page 1139, three lanes. Observed in 3 of 4 references (3, 3 and 6 lanes); the fourth tints eleven lanes into three families."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "workstreams-not-gantt-roadmap",
+      "rule": "Is each lane one team's body of work over time, rather than one task per row with its own dates (Gantt) or a theme listing what is delivered each period (roadmap)?",
+      "source": {
+        "id": "GAO-SAG",
+        "section": "Best Practice 1: an intermediate schedule summarises activities by trade or resource group, between the detailed and the summary schedule"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 816 px. Sample: four lanes (Store team, Logistics team, Tech team, Finance team), quarters Q1-Q4 2027, bars labelled inside at 24 px: Hire crews Q1, Train crews Q2, Run pilot stores Q3-Q4; Lease vans Q1, Plan routes Q2, Run van fleet Q3-Q4; Build order app Q1-Q2 with Set up help desk Q2-Q3 on a second row; Set budget Q1, Track pilot costs Q2-Q4; one hand-off \"App ready\" at the end of Q2. Lane column: lane names wrap on whole words, longest word \"Logistics\" 101 px (Inter, widest of four fonts) + 2 x 16 px = 134 px. Calendar: the widest one-quarter label \"Train crews\" 134 px + 2 x 12 px padding = 158 px a quarter, 632 px for four. 134 + 632 + 48 px real-font margin = 814, rounded up to 816 px. Height: three one-row lanes at 86 px (two wrapped label lines) + the two-row Tech lane at 108 px + 47 px header = 413 px, inside the 680 px body. Below 816 px refuse and name the minimum."
+    },
+    {
+      "case": "Two lanes",
+      "expected": "Keep both lanes at their normal height on the shared axis; do not stretch lanes to fill the box. One lane is a timeline or a roadmap, not workstreams."
+    },
+    {
+      "case": "Six lanes (the most)",
+      "expected": "Six lanes of up to two rows at the tightest pitch (1.4 label sizes = 33.6 px, 12 px lane padding) take 6 x 79 = 475 px + 47 px header = 522 px, inside the body. Refuse a seventh lane: group teams into families (as the BCG IT lanes do) or split across slides with the same axis."
+    },
+    {
+      "case": "A long team name or a bar too short for its label",
+      "expected": "Wrap the team name on whole words inside its lane. Put a label that does not fit inside its bar just after the bar's end on the same row; never let it cross into the next lane."
+    },
+    {
+      "case": "A team with no work in part of the period",
+      "expected": "Leave that stretch of the lane empty; do not draw a filler bar. A team with no work at all is left out."
+    },
+    {
+      "case": "Work shared by two teams",
+      "expected": "Draw it in the lane of the team that owns it and add a hand-off milestone in the other team's lane; never draw one bar across two lanes."
+    },
+    {
+      "case": "Tasks that each need their own dates and rows (outside the range)",
+      "expected": "Refuse workstreams and use a Gantt; for themes and deliverables per period use a roadmap; for the stages of one programme use phases."
+    }
+  ],
+  "measures": [
+    {
+      "id": "workstreams-lane-label-share",
+      "what": "Share of the block width taken by the lane name column",
+      "how": "Divide the width of the lane name column by the width from the left edge of the lanes to the right edge of the time axis. Exclude right-hand columns such as owner or value. Multiply by 100.",
+      "min": 8,
+      "max": 20,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed in 4 references (10.1, 8.1, 11.1, 19.4)."
+    },
+    {
+      "id": "workstreams-time-share",
+      "what": "Share of the block width taken by the time axis",
+      "how": "Divide the width of the time axis (first to last period edge) by the width from the left edge of the lanes to the right edge of the time axis. Multiply by 100.",
+      "min": 38,
+      "max": 76,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed in 4 references (52.5, 38.8, 46.0, 75.3); the low end carries a separate activity text column."
+    }
+  ]
+}

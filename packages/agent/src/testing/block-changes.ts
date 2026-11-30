@@ -300,6 +300,17 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     today: "2027-05-03",
     focus: "Fit the stores",
   },
+  workstreams: {
+    work: [
+      { team: "Store team", work: "Sign leases", start: "2027-03", end: "2027-05" },
+      { team: "Store team", work: "Open stores", start: "2027-06", end: "2027-12" },
+      { team: "Tech team", work: "Rebuild the app", start: "2027-03", end: "2027-08" },
+      { team: "Tech team", work: "Train staff", start: "2027-06", end: "2027-07" },
+    ],
+    handoffs: [{ team: "Store team", handoff: "App live", date: "2027-08" }],
+    period: "quarter",
+    focus: "Tech team",
+  },
   roadmap: {
     themes: ["Open stores", "Grow online"],
     items: [
