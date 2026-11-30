@@ -44,7 +44,8 @@ export type Sheet = {
 
 export class CardError extends Error {}
 
-const registerFile = "register.json"
+const registerFolder = "register"
+const registerPath = "packages/taste/files/cards/register"
 const cardsDir = () => nodePath().join(filesDir(), "cards")
 
 const between = (what: string, list: unknown, low: number, high: number) => {
@@ -61,7 +62,7 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
   between(`${name} references`, card.references, 3, 5)
   for (const rule of between(`${name} rules`, card.rules, 5, 10) as readonly Partial<Rule>[]) {
     const source = register.get(rule.source?.id ?? "")
-    if (source === undefined) throw new CardError(`${name} ${String(rule.id)}: cite a source from ${registerFile}`)
+    if (source === undefined) throw new CardError(`${name} ${String(rule.id)}: cite a source from ${registerPath}`)
     if (!readable.includes(source.read))
       throw new CardError(
         `${name} ${String(rule.id)}: ${source.id} was not read; cite a source read in full or in summary`,
@@ -82,11 +83,22 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
 
 export function cards(dir = cardsDir()): ReadonlyMap<string, Card> {
   const read = (file: string): unknown => JSON.parse(fs().readFileSync(nodePath().join(dir, file), "utf8"))
-  const register = new Map((read(registerFile) as readonly Source[]).map((source) => [source.id, source]))
+  const register = new Map<string, Source>()
+  const sourceFiles = fs()
+    .readdirSync(nodePath().join(dir, registerFolder))
+    .filter((file) => file.endsWith(".json"))
+    .sort()
+  for (const file of sourceFiles) {
+    const name = file.slice(0, -".json".length)
+    const source = read(nodePath().join(registerFolder, file)) as Source
+    if (register.has(source.id)) throw new CardError(`${file}: ${source.id} already has a source file`)
+    if (source.id !== name) throw new CardError(`${file}: source id ${source.id} must match its file name ${name}`)
+    register.set(source.id, source)
+  }
   const found = new Map(
     fs()
       .readdirSync(dir)
-      .filter((file) => file.endsWith(".json") && file !== registerFile)
+      .filter((file) => file.endsWith(".json"))
       .sort()
       .map((file) => {
         const name = file.slice(0, -".json".length)

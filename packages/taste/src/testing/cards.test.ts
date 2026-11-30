@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "node:fs"
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
@@ -24,6 +24,14 @@ const good = {
   measures: [{ id: "size", how: "Read it.", min: 1, max: 2, unit: "px" }],
 }
 const refused = (card: object) => () => parseCard("sample", card, register)
+const writeSource = (dir: string, file: string, source: { id: string; read: string }) => {
+  const folder = join(dir, "register")
+  mkdirSync(folder, { recursive: true })
+  writeFileSync(join(folder, file), JSON.stringify(source))
+}
+const writeRegister = (dir: string, sources: Iterable<{ id: string; read: string }>) => {
+  for (const source of sources) writeSource(dir, `${source.id}.json`, source)
+}
 
 describe("a quality card", () => {
   it("parses every card in the repo, the KPI card with its seven rules", () => {
@@ -62,9 +70,39 @@ describe("a quality card", () => {
 
   it("refuses two cards that share a rule id", () => {
     const dir = mkdtempSync(join(tmpdir(), "cards-"))
-    writeFileSync(join(dir, "register.json"), JSON.stringify([...register.values()]))
+    writeRegister(dir, register.values())
     writeFileSync(join(dir, "one.json"), JSON.stringify(good))
     writeFileSync(join(dir, "two.json"), JSON.stringify({ ...good, kind: "part" }))
+    expect(() => cards(dir)).toThrow(CardError)
+  })
+
+  it("reads one source entry from each register file", () => {
+    const dir = mkdtempSync(join(tmpdir(), "cards-"))
+    writeRegister(dir, register.values())
+    writeFileSync(join(dir, "one.json"), JSON.stringify(good))
+    expect(cards(dir).has("one")).toBe(true)
+  })
+
+  it("refuses two source files with the same id", () => {
+    const dir = mkdtempSync(join(tmpdir(), "cards-"))
+    writeSource(dir, "READ.json", { id: "READ", read: "full" })
+    writeSource(dir, "COPY.json", { id: "READ", read: "summary" })
+    expect(() => cards(dir)).toThrow(CardError)
+  })
+
+  it("refuses a source file whose name differs from its id", () => {
+    const dir = mkdtempSync(join(tmpdir(), "cards-"))
+    writeSource(dir, "READ.json", { id: "OTHER", read: "full" })
+    expect(() => cards(dir)).toThrow(CardError)
+  })
+
+  it("refuses a card citing a source with no register file", () => {
+    const dir = mkdtempSync(join(tmpdir(), "cards-"))
+    writeRegister(dir, register.values())
+    writeFileSync(
+      join(dir, "one.json"),
+      JSON.stringify({ ...good, rules: [rule("a", "NOWHERE"), ...good.rules.slice(1)] }),
+    )
     expect(() => cards(dir)).toThrow(CardError)
   })
 })
