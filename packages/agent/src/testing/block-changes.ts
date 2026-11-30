@@ -242,6 +242,29 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     note: "$250k to $1M: too few men in the sample",
     title: "",
   },
+  "kpi-dashboard": {
+    periods: ["Jul", "Aug", "Sep", "Oct"],
+    measures: [
+      { name: "Orders shipped on time", unit: "%", target: 95, values: [93.5, 94.1, 95.6, 96.2] },
+      { name: "Average days to deliver", unit: " days", target: 3, better: "down", values: [3.4, 3.3, 3.1, 3.2] },
+      { name: "Parcels lost", values: [41, 37, null, 30] },
+    ],
+  },
+  "sparkline-table": {
+    periods: ["Jul", "Aug", "Sep", "Oct"],
+    measures: [
+      { name: "Orders shipped on time", unit: "%", target: 95, group: "Delivery", values: [93.5, 94.1, 95.6, 96.2] },
+      {
+        name: "Average days to deliver",
+        unit: " days",
+        target: 3,
+        better: "down",
+        group: "Delivery",
+        values: [3.4, 3.3, 3.1, 3.2],
+      },
+      { name: "Parcels lost", group: "Loss", values: [41, 37, null, 30] },
+    ],
+  },
   "ranked-list": {
     rows: [
       ["Dublin", 31],

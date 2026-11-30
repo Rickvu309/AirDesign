@@ -1,0 +1,432 @@
+{
+  "block": "kpi-dashboard",
+  "definition": "sha256:f63f66ba89a3f6969b55f814b28662dab5d82f6d507a883cd71a25a27f6b2586",
+  "checklist": "sha256:a421f086bfc9fbe4f1fdeb274303435d5b7bc98c33317a8d9989a801ca6334bd",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "dash-one-anatomy": {
+        "answer": "yes",
+        "evidence": "All six tiles stack title, large figure, 'vs target' change line, then a sparkline with a grey target line; every chart is the same line sparkline with an end dot."
+      },
+      "dash-one-grid": {
+        "answer": "yes",
+        "evidence": "Three columns (x about 120-664, 688-1232, 1256-1800) and two rows (y about 280-534, 558-813) with the same 24px gap, edges aligned."
+      },
+      "dash-comparison-count": {
+        "answer": "yes",
+        "evidence": "Each tile shows one comparison, the change 'vs target' (the grey line in the sparkline is the same target); none carries a second."
+      },
+      "dash-current-first": {
+        "answer": "yes",
+        "evidence": "The 87.1%, 214, 8.5 days figures are about 40px and dark, clearly larger than the thin small sparkline beneath."
+      },
+      "dash-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Only the two missed-target tiles (87.1% and 214) have a red change figure and an amber '!' mark; the other four are grey with no status colour."
+      },
+      "dash-status-symbol": {
+        "answer": "yes",
+        "evidence": "The amber circled '!' on two tiles is explained by the key 'Misses its target' under the grid, and the mark reads without colour."
+      },
+      "dash-priority-order": {
+        "answer": "yes",
+        "evidence": "Top left is 'Repairs fixed on the first visit', a flagged headline measure, with the other flagged tile next to it; repair-speed measures sit in the top row and service measures in the bottom."
+      },
+      "dash-period": {
+        "answer": "yes",
+        "evidence": "One note under the tiles reads 'Figures for Oct 2025, as of 7 Nov 2025; trends since Nov 2024', stating period and data date once."
+      },
+      "dash-tile-limit": {
+        "answer": "yes",
+        "evidence": "Six tiles in a 3 by 2 grid, well under twelve."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tile names such as 'Repairs open past their due date' and 'Calls answered within two minutes' say exactly what is measured."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and the note use plain words ('target', 'trends') and the same 'vs target' wording on every tile."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every tile title, figure, change line and the footnote is set horizontally; no rotated chart text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart has category names; the longest tile title 'Calls answered within two minutes' fits on one line unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All tile titles and labels are in a clean sans serif typeface (a humanist sans, GOV.UK-like)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Not a technical figure; the only short forms are the everyday 'pts' and 'vs' in the change line, and titles are written out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on pixels: red change text about 4.6:1 on the light tile, grey text about 5.8:1, footnote about 6.4:1, titles above 13:1."
+      }
+    },
+    "consulting": {
+      "dash-one-anatomy": {
+        "answer": "yes",
+        "evidence": "Every tile repeats title, serif figure, 'vs target' change and a line sparkline with grey target line in the same positions; one chart type throughout."
+      },
+      "dash-one-grid": {
+        "answer": "yes",
+        "evidence": "Three equal columns and two rows (y about 280-532 and 556-807) separated by the same 24px gaps; tile edges line up."
+      },
+      "dash-comparison-count": {
+        "answer": "yes",
+        "evidence": "Each tile carries a single comparison, 'vs target', repeated by the grey target line; no tile shows two different ones."
+      },
+      "dash-current-first": {
+        "answer": "yes",
+        "evidence": "The large serif figures (87.1%, 214, 8.5 days) dominate each tile over the small thin sparkline."
+      },
+      "dash-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Red change text and the amber '!' appear only on '87.1%' and '214'; the four on-target tiles are plain grey."
+      },
+      "dash-status-symbol": {
+        "answer": "yes",
+        "evidence": "Amber '!' marks are keyed at the bottom left as 'Misses its target', so status reads by symbol and word, not colour alone."
+      },
+      "dash-priority-order": {
+        "answer": "yes",
+        "evidence": "'Repairs fixed on the first visit' leads at top left with the other flagged tile beside it; related repair measures share the top row, service measures the bottom."
+      },
+      "dash-period": {
+        "answer": "yes",
+        "evidence": "The single footnote states 'Figures for Oct 2025, as of 7 Nov 2025; trends since Nov 2024'."
+      },
+      "dash-tile-limit": {
+        "answer": "yes",
+        "evidence": "Six tiles are shown, under the twelve limit."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles like 'Emergencies made safe in a day' and 'Tenants satisfied with their repair' name the measure clearly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words throughout and 'target' is used the same way in the tiles and the footnote."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and the note are horizontal; nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category axis; the longest title fits on one line without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Tile titles and labels are sans serif; only the big figures use a serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Not a technical figure; titles are spelled out and only the common 'pts' and 'vs' appear in the change line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on pixels: red change text about 4.5:1 on the grey tile, grey text about 5.1:1, footnote about 5.8:1, titles above 15:1."
+      }
+    },
+    "editorial": {
+      "dash-one-anatomy": {
+        "answer": "yes",
+        "evidence": "All six tiles show title, serif figure, 'vs target' change and a rust-coloured line sparkline with a grey target line in identical places."
+      },
+      "dash-one-grid": {
+        "answer": "yes",
+        "evidence": "Three columns and two rows on the cream background with equal 24px gaps; tile edges align across rows and columns."
+      },
+      "dash-comparison-count": {
+        "answer": "yes",
+        "evidence": "Each tile has one comparison, the change 'vs target', with the grey target line as the same reference."
+      },
+      "dash-current-first": {
+        "answer": "yes",
+        "evidence": "Serif figures at about 40px dominate; the sparkline below is thin and small."
+      },
+      "dash-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Crimson change text and the amber '!' appear only on the 87.1% and 214 tiles; the rest are muted brown-grey."
+      },
+      "dash-status-symbol": {
+        "answer": "yes",
+        "evidence": "The amber '!' is explained by the key 'Misses its target' under the grid, so it reads without colour."
+      },
+      "dash-priority-order": {
+        "answer": "yes",
+        "evidence": "'Repairs fixed on the first visit' is top left with the other flagged tile next to it; related measures are grouped by row."
+      },
+      "dash-period": {
+        "answer": "yes",
+        "evidence": "One footnote reads 'Figures for Oct 2025, as of 7 Nov 2025; trends since Nov 2024'."
+      },
+      "dash-tile-limit": {
+        "answer": "yes",
+        "evidence": "Six tiles, under twelve."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles such as 'Average time to finish a repair' make clear what each tile measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording and the same 'target' term in tiles and note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal, no rotated labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category axis; the longest title fits on one line unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars present, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Tile titles and labels are set in sans serif, with serif used only for the figures."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Not a technical figure; titles are full words and only the everyday 'pts' and 'vs' are used in the change line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on pixels: crimson change text about 4.6:1 on the cream tile, brown-grey text about 5.2:1, footnote about 6.0:1, titles above 13:1."
+      }
+    },
+    "midnight": {
+      "dash-one-anatomy": {
+        "answer": "yes",
+        "evidence": "Every tile has title, bold white figure, 'vs target' change and a blue line sparkline with a grey target line in the same positions."
+      },
+      "dash-one-grid": {
+        "answer": "yes",
+        "evidence": "Three columns and two rows of navy tiles on a darker background with the same 24px gaps; edges line up."
+      },
+      "dash-comparison-count": {
+        "answer": "yes",
+        "evidence": "Each tile shows exactly one comparison, 'vs target', echoed by the grey target line."
+      },
+      "dash-current-first": {
+        "answer": "yes",
+        "evidence": "The large white figures outweigh the small thin blue sparklines in every tile."
+      },
+      "dash-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Pink-red change text and the amber '!' appear only on 87.1% and 214; the other four tiles use grey-blue text."
+      },
+      "dash-status-symbol": {
+        "answer": "yes",
+        "evidence": "The amber '!' marks are explained by the key 'Misses its target' under the tiles, readable without colour."
+      },
+      "dash-priority-order": {
+        "answer": "yes",
+        "evidence": "'Repairs fixed on the first visit' sits top left with the other flagged tile beside it; related measures sit together by row."
+      },
+      "dash-period": {
+        "answer": "yes",
+        "evidence": "The note states 'Figures for Oct 2025, as of 7 Nov 2025; trends since Nov 2024' once."
+      },
+      "dash-tile-limit": {
+        "answer": "yes",
+        "evidence": "Six tiles only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles like 'Repairs open past their due date' say what each tile counts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording, with 'target' used the same way in the tiles and the note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the slide is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category axis; the longest title fits on one line without being cut."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on this slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels and titles are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Not a technical figure; titles are written out and only the common 'pts' and 'vs' appear in change lines."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on pixels: light text on navy, with pink-red change text about 4.7:1, muted grey about 6.3:1, footnote about 7.4:1, titles above 14:1."
+      }
+    },
+    "neutral": {
+      "dash-one-anatomy": {
+        "answer": "yes",
+        "evidence": "All six tiles use the same stack of title, large figure, 'vs target' change, and a blue line sparkline with a grey target line."
+      },
+      "dash-one-grid": {
+        "answer": "yes",
+        "evidence": "Tiles form three columns by two rows with equal 24px gutters and aligned edges."
+      },
+      "dash-comparison-count": {
+        "answer": "yes",
+        "evidence": "One comparison per tile, 'vs target', and the grey sparkline line is the same target."
+      },
+      "dash-current-first": {
+        "answer": "yes",
+        "evidence": "The bold dark figures are far larger than the sparkline in each tile."
+      },
+      "dash-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Red change text and the amber '!' appear on just the 87.1% and 214 tiles; the remaining four are grey."
+      },
+      "dash-status-symbol": {
+        "answer": "yes",
+        "evidence": "The amber '!' is keyed as 'Misses its target' under the grid, so status reads without colour."
+      },
+      "dash-priority-order": {
+        "answer": "yes",
+        "evidence": "Top-left tile 'Repairs fixed on the first visit' is a flagged headline, with the other flagged tile next to it and related measures in rows."
+      },
+      "dash-period": {
+        "answer": "yes",
+        "evidence": "The footnote says 'Figures for Oct 2025, as of 7 Nov 2025; trends since Nov 2024'."
+      },
+      "dash-tile-limit": {
+        "answer": "yes",
+        "evidence": "Six tiles, under twelve."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles like 'Tenants satisfied with their repair' name each measure clearly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms and a consistent 'target' wording across tiles and note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label and note is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category axis; the longest title fits on one line unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Titles, figures and labels are all sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Not a technical figure; titles are in full and only the everyday 'pts' and 'vs' are used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on pixels: red change text about 4.6:1 on the light grey tile, grey text about 5.4:1, footnote about 6.0:1, titles about 16:1."
+      }
+    },
+    "technical": {
+      "dash-one-anatomy": {
+        "answer": "yes",
+        "evidence": "Each tile repeats title, figure, 'vs target' change and a line sparkline with grey target line, with the same placement in all six."
+      },
+      "dash-one-grid": {
+        "answer": "yes",
+        "evidence": "Three columns and two rows (y about 280-525 and 549-794) with equal 24px gaps; edges align."
+      },
+      "dash-comparison-count": {
+        "answer": "yes",
+        "evidence": "Every tile carries one comparison, 'vs target', and the grey line shows that same target."
+      },
+      "dash-current-first": {
+        "answer": "yes",
+        "evidence": "The bold figures are much larger than the thin sparklines below them."
+      },
+      "dash-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Red change text and the amber '!' mark only the 87.1% and 214 tiles; the other four tiles are in muted slate."
+      },
+      "dash-status-symbol": {
+        "answer": "yes",
+        "evidence": "The amber '!' is explained by 'Misses its target' in a key under the tiles, so it reads without colour."
+      },
+      "dash-priority-order": {
+        "answer": "yes",
+        "evidence": "'Repairs fixed on the first visit' is top left with the other flagged tile beside it; related measures are grouped by row."
+      },
+      "dash-period": {
+        "answer": "yes",
+        "evidence": "One note states 'Figures for Oct 2025, as of 7 Nov 2025; trends since Nov 2024'."
+      },
+      "dash-tile-limit": {
+        "answer": "yes",
+        "evidence": "Six tiles shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Titles such as 'Calls answered within two minutes' state precisely what is measured."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording is used, with 'target' consistent between tiles and note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal; none rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category axis; the longest title fits on one line without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on this slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All titles and labels are set in a geometric sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Not a technical figure; titles are spelled out and only the everyday 'pts' and 'vs' appear in the change line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Measured on pixels: red change text about 4.6:1 on the pale tile, slate grey about 6.7:1, footnote about 7.2:1, titles about 15:1."
+      }
+    }
+  }
+}

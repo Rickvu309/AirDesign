@@ -1,0 +1,169 @@
+{
+  "name": "KPI dashboard",
+  "kind": "block",
+  "layout": "grid",
+  "job": "A grid of three to twelve tiles, each a measure with its current figure, its change and a small chart of its history, with a status mark only where a measure needs attention. Use it to give the status of one objective or area at a glance. For one to four headline figures use KPI or KPI with trend; for three to five equal facts without history use stat strip; for many measures as rows use sparkline table; for ratings of a field use scorecard.",
+  "references": [
+    {
+      "title": "McKinsey & Company, COVID-19: Briefing materials, Global health and crisis response (March 2020)",
+      "url": "https://confimprese.it/wp-content/uploads/2020/04/Mckinsey-Covid-19.pdf.pdf.pdf",
+      "page": 49,
+      "what was measured": "“COVID-19 Leading indicator dashboard for China”: three panels (Hubei impact, China economic restart, China consumer confidence) split by vertical rules at x 619.7 and 1273.4, each with a 22.1 px bold heading, a question, a status figure in accent blue at 24 px (“Late Q2”, “Late Q1”, “Q2”) and its small charts. Page [960, 540] pt fitted at 2 px/pt. Panel widths 532.3, 653.7 and 559.2 px, one height (y 227.0-971.3): largest over smallest area 1.23. “Current as of March 25, 2020” once at the top right. Chart types differ from panel to panel (circles, paired bars)."
+    },
+    {
+      "title": "Global Fashion Group, Capital Markets Day 2023 presentation",
+      "url": "https://irpages2.eqs.com/download/companies/globalfashion/Presentations/GFG_2023CMD_presentation.pdf",
+      "page": 22,
+      "what was measured": "“Our progress as a platform business”: three framed tiles (Marketplace, Fulfilled by GFG and cross-docking, Platform services), each a heading, its unit, a change pill (“+1.8x”) and the same column chart of 2019, 2022 and a dashed goal. Page [960, 540] pt fitted at 2 px/pt. Tiles [133.4, 297.6, 649.9, 932.6], [701.3, 298.1, 1217.8, 933.1], [1270.1, 299.5, 1786.6, 934.6], each 516.5 × 635.0 px: area ratio 1.00; gaps 51.4 and 52.3 px, 0.10 of a tile width. Each tile has its own scale: the 3% column in the third tile draws 157.9 px tall, the 35% column in the second 245.8 px."
+    },
+    {
+      "title": "Sandwell and West Birmingham Hospitals NHS Trust, Integrated Performance Reporting, Board Level Metrics, July 2022",
+      "url": "https://www.swbh.nhs.uk/wp-content/uploads/2024/01/024a-BL_PMC__JULY2022-v4.1.pdf",
+      "page": 9,
+      "what was measured": "“Patients”: four tiles in a two-by-two grid, each a statistical process control chart of one measure (doctor vacancies, nurse band 5 vacancies, FFT combined score, ambulance handovers) with its mean, process limits, target line, a variation and assurance icon in the corner, and a commentary column beside it. Landscape A4 [842, 595.2] pt, rotated, fitted at 1.8145 px/pt. Chart boxes about 533 × 459, 514 × 456, 495 × 510 and 534 × 515 px: area ratio 1.17. Tile titles 22.0 px; commentary heading 18.1 px; gap between tiles 15.5 px, 0.022 of a tile (chart plus commentary, 696 px)."
+    },
+    {
+      "title": "Ashford and St Peter’s Hospitals NHS Foundation Trust, Integrated Performance Report, Council of Governors, September 2026 (paper 6-2)",
+      "url": "https://www.ashfordstpeters.info/images/members-meetings/2026-09-08/Paper6-2-Integrated-Performance-Report-Sep-2026.pdf",
+      "page": 43,
+      "what was measured": "“Cancer – Published Performance”: four framed tiles in a two-by-two grid, three line charts of the trust against the national average with a dotted target line and the latest value flagged at the line’s end (“87.0%”, 16.1 px on a filled tag), and a table tile. Page [780, 540] pt fitted at 2 px/pt. Chart tiles 756.1 × 427.7, 746.2 × 427.7 and 761.9 × 460.3 px: area ratio 1.10; gaps 19.4 px across (0.026 of a tile) and 17.5 px down. Reporting period once in the header band (“Monthly, May (Provisional data)”)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "dash-one-anatomy",
+      "rule": "Do all tiles share one layout, with name, figure, change and chart in the same places, and one chart type for the same kind of measure?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #6: Introducing Meaningless Variety"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dash-one-grid",
+      "rule": "Do the tiles sit on one grid with equal gaps, so their edges line up in rows and columns?",
+      "source": {
+        "id": "CARBON-DASH",
+        "section": "Consistency is key (all charts use the same layout and spacing)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dash-comparison-count",
+      "rule": "Does every tile carry one comparison (target, plan, prior period or benchmark), and no tile more than two?",
+      "source": {
+        "id": "FEW-RICH-POOR",
+        "section": "Rich Information Displays (“choose the one best comparison … two comparisons at most”, trend aside)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dash-current-first",
+      "rule": "In each tile, is the current figure more prominent than the chart of its history?",
+      "source": {
+        "id": "FEW-RAPID-MONITOR",
+        "section": "Judging criteria (“Greater focus on what is currently happening than on what happened in the past”) and The Winning Solution (sparklines give history less emphasis than the current measure)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dash-exceptions-only",
+      "rule": "Is alert colour or a status mark kept to the tiles that need attention, never a red, amber or green on every tile?",
+      "source": {
+        "id": "FEW-RICH-POOR",
+        "section": "Techniques for Highlighting What Needs Attention"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dash-status-symbol",
+      "rule": "Where a tile carries a status, is it a symbol or word that a key on the slide explains, so it reads without colour?",
+      "source": {
+        "id": "NHS-MDC",
+        "section": "Making information digestible: using icons (variation and assurance icons with a defined key replace red/green RAG)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dash-priority-order",
+      "rule": "Is the most important tile at the top left, with tiles that belong together side by side or under one group heading?",
+      "source": {
+        "id": "FEW-DASH-PITFALLS",
+        "section": "Pitfall #9: Arranging the Data Poorly (top-left is prime space; group related data; put data to compare side by side)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dash-period",
+      "rule": "Does the slide state once the period the figures refer to and the date of the data?",
+      "source": {
+        "id": "AF-DASH-BUILD",
+        "section": "Stage 3: Live (“Always make it clear which dates or period your dashboard is relevant to.”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dash-tile-limit",
+      "rule": "Does the dashboard hold twelve tiles or fewer?",
+      "source": {
+        "id": "ONS-SMALL-MULT",
+        "section": "Number of panels (“Limit the number of panels in a small multiple chart to 12 or fewer.”)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 624 × 528 px, a two-by-two grid. Tile width: a name of 20 characters at the 20 px label size is 20 × 0.55 × 20 = 220 px plus 48 px real-font slack = 268 px, plus 16 px padding each side = 300 px; a 48 px figure “97.8%” needs 5 × 0.55 × 48 = 132 + 48 = 180 px and fits. Tile height: name 28 + 8 + figure 58 + change 28 + 8 + chart 72 (1.5 figure heights) + padding 32 = 234 px. Grid: 2 × 300 + a 24 px gap (0.08 of a tile, inside the measured 0.02-0.11) = 624; 2 × 234 + 24 + a 32 px period line = 524, set as 528. Below it, refuse and name the minimum; a narrower box takes the sparkline table, which holds the same measures as rows from 704 px wide."
+    },
+    {
+      "case": "Two tiles",
+      "expected": "Refuse the dashboard; two figures with history go to KPI with trend, two without history to KPI."
+    },
+    {
+      "case": "Twelve tiles",
+      "expected": "Lay them out four across and three down: 4 × 300 + 3 × 24 = 1272 px by 3 × 234 + 2 × 24 + 32 = 782 px, which fits a slide body. Past twelve, keep the tiles that need attention and put every measure as a row in a sparkline table, or split by objective into two slides."
+    },
+    {
+      "case": "A long measure name",
+      "expected": "Wrap the name to two lines inside the tile and give every tile in that grid row the same two-line name area, so figures share one baseline. Never shrink one tile’s figure to fit."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Keep the tile and print “No data for” the period in place of the figure; break the chart at the gap and give no status mark. Never drop the tile or show a zero."
+    },
+    {
+      "case": "Tiles in different units",
+      "expected": "Give each tile its unit beside its figure and keep its own chart scale; where two tiles chart the same measure in the same unit, give them one scale."
+    },
+    {
+      "case": "The slide must explain one finding",
+      "expected": "Use a chart with a message title instead; a dashboard monitors status and does not explain what is happening in the data."
+    },
+    {
+      "case": "Headline facts without history or comparison",
+      "expected": "Use the stat strip or KPI block; a dashboard tile without a chart and a comparison is a stat."
+    }
+  ],
+  "measures": [
+    {
+      "id": "dash-tile-size-ratio",
+      "what": "Largest tile against the smallest",
+      "how": "Take the drawn box (frame, fill or rule-bounded panel) of every tile. Divide the largest area by the smallest.",
+      "min": 1.0,
+      "max": 1.23,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in the 4 cited exhibits, max rounded up: 1.00 (Global Fashion Group), 1.10 (Ashford), 1.17 (Sandwell and West Birmingham), 1.23 (McKinsey, three panels of unequal width)."
+    },
+    {
+      "id": "dash-tile-gap",
+      "what": "Gap between tiles against tile width",
+      "how": "Take the horizontal gap between two neighbouring tiles. Divide it by the width of the left tile.",
+      "min": 0.02,
+      "max": 0.11,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in 3 of the 4 cited exhibits, min rounded down and max rounded up: 0.022 (Sandwell and West Birmingham), 0.026 (Ashford), 0.10 (Global Fashion Group). The McKinsey panels are split by rules, not gaps. Thin: no reference sets a large figure in every tile, so the figure size has no measured range on this card."
+    }
+  ]
+}
