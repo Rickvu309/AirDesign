@@ -1,7 +1,7 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { beside, side } from "./beside.js"
+import { beside, sides } from "./beside.js"
 import { definePart } from "./definition.js"
-import { textBeside } from "./text-layer.js"
+import { textBeside, textLayer } from "./text-layer.js"
 
 export const valueLabel = definePart({
   name: "value-label",
@@ -11,7 +11,7 @@ export const valueLabel = definePart({
     name: text("Value"),
     text: text(""),
     emphasis,
-    side: side("right"),
+    side: choice(["none", ...sides], "right"),
     on: choice(["page", "accent"], "page"),
     size: choice(["regular", "large"], "regular"),
   },
@@ -21,10 +21,13 @@ export const valueLabel = definePart({
     gap: "{part.value-label.gap}",
     onAccent: { var: "background" },
   },
-  build: ({ name, text, emphasis, side, on, size }, { styles, gap, onAccent }) =>
-    textBeside(
-      { name, text, emphasis: emphasis === "muted" ? "muted" : "default" },
-      { style: styles[size], bold: emphasis === "emphasised", ...(on === "accent" ? { color: onAccent } : {}) },
-      { ...beside(side, gap), hug: true },
-    ),
+  build: ({ name, text, emphasis, side, on, size }, { styles, gap, onAccent }) => {
+    const words = { name, text, emphasis: emphasis === "muted" ? "muted" : "default" } as const
+    const look = {
+      style: styles[size],
+      bold: emphasis === "emphasised",
+      ...(on === "accent" ? { color: onAccent } : {}),
+    }
+    return side === "none" ? textLayer(words, look) : textBeside(words, look, { ...beside(side, gap), hug: true })
+  },
 })

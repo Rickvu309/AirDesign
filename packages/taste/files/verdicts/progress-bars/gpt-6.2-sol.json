@@ -1,0 +1,744 @@
+{
+  "block": "progress-bars",
+  "definition": "sha256:618d8d14ef2d987a05cb1a16afa6196fbf41cf56c4931ffc6dce45e2d29c04ce",
+  "checklist": "sha256:2efb179d5438e02a09d0b0c1dc48fe88560a1d92fbf18c443e868339e98dd652",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "The blue fills start at the left and cover roughly 23%, 68%, 43% and 80% of the tracks, matching each current value divided by its target."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Each goal name is centered vertically beside the left end of its own track."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "The four rows pair 14% with 60%, 68% with 100%, 41% with 95% and 72% with 90% in text."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "All four pale tracks span the same distance from the left baseline to the right endpoint."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Four horizontal blue rectangles show progress."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Every fill is the same blue, with pale gray reserved for the unused portion of each track."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "Names on the left identify materials, suppliers, packaging and power, and each target line on the right ends in a year."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline about renewable power and materials stands above the subtitle and bars."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies power as close to target and materials as far behind, matching the longest and shortest fills."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible headline has 10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with renewable power being close to target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies progress against published targets, group-wide coverage and the end of FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The heading sits above goal progress bars and the exhibit has no C4 architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header describes group-wide progress against published targets at end of FY26, with percentage units shown in the rows."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and dark slate subtitle are set against white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "For example, the supplier audit label sits directly beside the bar whose target is 100% by 2028."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels repeat the headline's terms renewable power and materials."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All four category names read horizontally from left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label, Sustainable materials in net merchandise value, fits on one line and retains what the percentage measures."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The text endings for all four categories line up just left of the tracks."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category names use sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The goal names are written out in full and introduce no abbreviated category terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category names appear in near-black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The positive percentages sit to the right of the tracks and therefore to the right of the blue fill ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart has horizontal tracks and no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Current and target percentages are printed separately and no variance mark appears."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit uses four bars with no line series or point labels."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every printed percentage is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The percentages are whole numbers and the only four-digit numerals are deadline years."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black current values and dark slate target lines sit on white."
+      }
+    },
+    "consulting": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "The left-anchored royal-blue fills run from just under a quarter for 14 of 60 to four-fifths for 72 of 90, with the middle two at 68% and about 43% of track."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Each large category name ends a short distance from its own track's left edge at the same row height."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Each right-hand group contains a bold current percentage over a target percentage, including 41% over 95% for packaging."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "The four light gray tracks have identical start and end positions."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "The blue sections are flat horizontal rectangles."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Royal blue denotes the filled part in every row, with no status-specific hue."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "Each row pairs a named goal with a dated target, such as supplier labour audits with 100% by 2028."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent navy title above the exhibit reads that renewable power is close to target and materials are far behind."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title describes the largest progress share, renewable power, and the smallest share, sustainable materials."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline from Renewable to behind contains 10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first clause gives the leading result, renewable power being close to target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The gray subtitle identifies the measure as progress against published targets, the coverage as group-wide and the time as end of FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide depicts progress against targets with four bars, so there is no C4 diagram type or scope to name."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the reporting scope, the group, and the period, end of FY26, while the rows express progress in percentages."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is deep navy and the subtitle is dark gray, both on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The packaging label leads straight across to the third blue bar and its 41% value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The header's renewable power and materials appear in the corresponding first and last goal names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every goal name appears as a single horizontal line."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Sustainable materials in net merchandise value fits legibly on one line and names both the category and the basis of the share."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The category labels form a flush right edge beside the tracks despite their different lengths."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The large navy goal names are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All four category names use spelled-out words, including labour standards and renewable power."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy category text sits on a plain white field."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The current values form a right-hand column beyond the ends of all four positive horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The only data marks are the four horizontal progress bars."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The values accompany current fills and dated targets, with no separate change mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The current values label bars and there are no plotted line points."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The current and target figures printed at right are all positive percentages."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The percentages carry no decimals and the largest, 100%, has three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The values are dark navy and the target lines dark gray against white."
+      }
+    },
+    "editorial": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "The rust fills share a left edge and occupy about 23%, 68%, 43% and 80% of their beige tracks, as implied by the current and target pairs."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "The labels are placed immediately left of the bars, with Own operations on renewable power on the bottom bar's centerline."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "The right side of each row prints a current value and target, including 72% above 90% target by 2027."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "Each beige track ends at the same right edge and starts at the same left edge."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "The rust sections run straight across the rectangular beige tracks."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Rust is the fill color in every row and beige marks the remaining track in each one."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "Each goal has a name at left and a target with a year at right, including the 2030 target for reusable or recyclable packaging."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark bold title occupies its own line above the progress rows."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title calls out renewable power and materials, and their rust fills are the longest and shortest respectively."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold finding is stated in 10 words on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words name renewable power and immediately state its position relative to target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states progress against the group's published targets, group-wide, at the end of FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The rows show percentage goals and there is no diagram of software architecture."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide identifies the group as the reporting scope, end of FY26 as the observation period and progress towards targets as the measure, with percentages in each row."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heading and dark brown-gray subtitle have a light cream background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The long materials name sits in line with the first track and the 14% value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The category names retain the terms materials and renewable power used in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names read left to right without any rotation."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The materials label fits on one line while specifying that the measure is in net merchandise value."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The endings value, standards, recyclable and power align just left of the rust bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category lettering uses a sans serif face, visible in Packaging reusable or recyclable."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The category names spell out such terms as net merchandise value and labour standards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The four names are near-black on the light cream slide."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The four bold positive percentages are all to the right of the rust fill endpoints."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The filled marks run horizontally and there are no columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "A current percentage and a dated target appear for each row, with no separate variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There are four independent bar fills with no plotted line or labeled points."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The visible percentages range from 14% to 100% and none is negative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Current and target percentages are written as whole numbers with up to three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The current values are near-black and the target text is dark brown-gray against cream."
+      }
+    },
+    "midnight": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "Each light-blue fill starts at the left edge of a navy track, and the four fill shares are about 23%, 68%, 43% and 80%, consistent with the printed value-to-target ratios."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Each white goal label sits directly left of its blue fill on the same line."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "At the right of every row, a white current percentage is followed underneath by a target, as in 68% and 100% target by 2028."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "The four navy tracks line up at both ends and represent equal widths for the whole of each target."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "The light-blue progress marks are straight and horizontal with square ends."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "The same light blue marks all four progress amounts and the same dark navy marks every unfilled segment."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "All four rows give a goal and year, including sustainable materials with its 60% target by 2030."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold white sentence heads the exhibit above the slate subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide's statement about power being close and materials far behind matches the nearly full bottom track and the short top fill."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline contains 10 words from Renewable to behind."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Renewable power and its proximity to target are the opening words and finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle identifies progress against published targets, says group-wide and dates the snapshot to end of FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image shows four sustainability progress bars with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies group-wide scope and end of FY26, and the rows give progress and targets as percentages."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is near-white and the subtitle light slate against the dark navy background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The supplier audit name shares a row with the second track and the figures 68% and 100%."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The long and short fills are labeled with the same renewable power and materials terms used in the finding."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All four white goal names read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label gives sustainable materials and the basis in net merchandise value on one readable line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Each white category label ends at the same right edge before the tracks."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The four white goal names have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Goal text spells out net merchandise value and uses no abbreviation to fit beside the bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category labels are bright white on dark navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The bold positive current values stand to the right of every light-blue endpoint."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All marks extend horizontally across the slide, with no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The right-hand labels are values and future targets, with no variance mark anywhere in the plot."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The bold percentages sit alongside four separate bars and no line passes through the plot."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The right-hand labels contain only positive percentages and deadline years."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The percentages use whole numbers, with 100% the sole three-digit percentage."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The current values are near-white and the target lines light blue-gray on the dark navy slide."
+      }
+    },
+    "neutral": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "The blue fills start flush left and span roughly 23%, 68%, 43% and 80% of the gray tracks, matching the four current-to-target ratios."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "The row names are set just to the left of the track starts, each aligned with its own bar."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Every row has a bold current percentage and a second line with the target percentage, including 14% and 60% for materials."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "The gray tracks start and stop at common left and right boundaries across all four goals."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Progress is shown by four blue rectangles extending horizontally."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Blue represents progress and pale gray the rest of the track in all four rows, with no status coding."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "Each goal name is followed across its row by a specific year on the target line, including 2027 for renewable power."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The top line above the bars is a bold title naming renewable power and materials."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's comparison matches renewable power's four-fifths fill and the materials fill of less than a quarter."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is a single line of 10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins by giving the renewable power finding directly."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measure as progress against the group's published targets, covers the whole group and locates the observation at end of FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit consists of target progress bars with no C4 entities or relationships."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header describes progress against published targets group-wide at end of FY26, and the exhibit supplies percentage units."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "A nearly black title and dark gray subtitle sit on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The label Packaging reusable or recyclable lines up with the third track and its 41% current value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels Sustainable materials and Own operations on renewable power use the same nouns as the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category names run level with the bars."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Sustainable materials in net merchandise value fits without wrapping and keeps the basis of the percentage explicit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The category names terminate at a shared right edge just before the blue fills."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The goal names have plain sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The row labels spell out their terms, including reusable or recyclable and net merchandise value."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category lettering is almost black on the white slide."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The positive current values appear in a column beyond the right edge of the tracks and fills."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are four horizontal bars and no vertical data marks."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The exhibit shows progress fills and targets without a separate mark for the gap."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The numbers label four discrete bars and there is no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All the values at the right edge are positive percentages or years."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The current values and targets are displayed as whole percentages, with a maximum of three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The current percentages are near-black and the target text is dark gray against white."
+      }
+    },
+    "technical": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "From a common left edge, the deep-blue fills cover about 23%, 68%, 43% and 80% of their pale tracks, matching 14/60, 68/100, 41/95 and 72/90."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Each category name is immediately beside the left end of its own horizontal bar."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "Bold current values sit over lighter target lines in each row, including 41% over 95% target by 2030."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "All four pale tracks have the same width and line up at both ends."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "The progress fills are straight horizontal strips with square corners."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "The same deep blue and pale blue-gray show attained and remaining progress in every row."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "Each row shows its named goal and a deadline on the right, including supplier labour audits at 100% by 2028."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy title about renewable power and materials appears above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The finding compares renewable power and materials, whose bars show the highest and lowest fractions of their targets."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible bold title contains 10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with renewable power being close to its target."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the group's published targets as the basis, says group-wide and states end of FY26."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit contains four target bars with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Group-wide and end of FY26 specify the reporting scope and period in the subtitle, and the rows show the measure in percentages."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is very dark navy and the subtitle is dark slate blue on a pale blue-gray background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Own operations on renewable power sits on the same row as the bottom track and the 72% value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The words materials and renewable power in the title match the words in the first and fourth row labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Each category name is printed horizontally on a single baseline."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest category label fits and spells out that sustainable materials are measured in net merchandise value."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All four labels finish at the same right margin, a small gap before the bars begin."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category names use sans serif lettering, visible in the strokes of Suppliers audited on labour standards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All four category labels are spelled out, including net merchandise value."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category names use dark navy text on the very light blue-gray slide."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The bold positive value labels are outside the horizontal bars, to the right of all four fill tips."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All data marks are horizontal bars and there are no columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The exhibit labels attained values and targets but includes no dedicated variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The displayed values accompany horizontal fills and there are no line points to label."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The current and target percentages shown at right are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The percentages are whole numbers, from two-digit current values up to the three-digit 100% target."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The current percentages are dark navy and the target percentages dark slate blue on pale blue-gray."
+      }
+    }
+  }
+}

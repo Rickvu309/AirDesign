@@ -154,6 +154,7 @@
   "part.node.weight": "{stroke.regular}",
   "part.operator.width": "{sizing.operator}",
   "part.progress-bar.height": "{sizing.progress}",
+  "part.progress-bar.height.small": "{space.600}",
   "part.range-bar.gap": "{space.050}",
   "part.range-bar.radius": "{radius.small}",
   "part.range-bar.tint": "{opacity.300}",

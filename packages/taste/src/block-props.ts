@@ -169,6 +169,38 @@ export function names(
   }
 }
 
+export type Goal = {
+  readonly goal: string
+  readonly period: string
+  readonly value: number | null
+  readonly target: number
+}
+
+export function goals(fallback: readonly Goal[], count: Count): Property<readonly Goal[]> {
+  const words = text("")
+  const fields: ReadonlySet<string> = new Set(["goal", "period", "value", "target"])
+  const isGoal = (each: unknown): each is Goal => {
+    if (typeof each !== "object" || each === null || Array.isArray(each)) return false
+    const { goal, period, value, target } = each as Record<string, unknown>
+    return (
+      Object.keys(each).every((key) => fields.has(key)) &&
+      isFilled(goal) &&
+      words.accepts(period) &&
+      finite(target) &&
+      (value === null || finite(value))
+    )
+  }
+  return {
+    type: `a list of ${counted(count)} goals, each { goal, period, value, target }: goal and period in text, target a number above zero, value a number or null when there is no figure yet`,
+    default: fallback,
+    accepts: (value): value is readonly Goal[] =>
+      Array.isArray(value) &&
+      between(value, count) &&
+      value.every(isGoal) &&
+      distinct(value.map((each: Goal) => each.goal)),
+  }
+}
+
 export type Series = readonly [name: string, values: readonly (number | null)[]]
 
 export function series(fallback: readonly Series[], count: Count): Property<readonly Series[]> {

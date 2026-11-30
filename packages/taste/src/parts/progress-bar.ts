@@ -1,22 +1,27 @@
-import { emphasis, emphases, fraction, text } from "../block-props.js"
+import { choice, emphasis, emphases, fraction, text } from "../block-props.js"
 import { definePart } from "./definition.js"
 
 export const progressBar = definePart({
   name: "progress-bar",
   group: "mark",
   tier: "simple",
-  props: { name: text("Bar"), share: fraction(0.5), emphasis },
+  props: {
+    name: text("Bar"),
+    share: fraction(0.5),
+    emphasis,
+    size: choice(["regular", "small"], "regular"),
+  },
   variants: emphases,
   settings: {
-    height: "{part.progress-bar.height}",
+    heights: { regular: "{part.progress-bar.height}", small: "{part.progress-bar.height.small}" },
     fills: { default: "text", emphasised: "accent1", muted: "text2" },
     track: "background2",
   },
-  build: ({ name, share, emphasis }, { height, fills, track }) => ({
+  build: ({ name, share, emphasis, size }, { heights, fills, track }) => ({
     type: "frame",
     name,
     props: {
-      box: { x: 0, y: 0, w: 0, h: height, rotation: 0, flipH: false, flipV: false },
+      box: { x: 0, y: 0, w: 0, h: heights[size], rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fill", h: "fixed" },
       layout: {
         mode: "plot",
