@@ -1,12 +1,14 @@
 import { createHash, randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
+import { newDeckTheme } from "@airdesign/taste"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import type { PinnedNet, Resolved } from "./platform/pinned-net.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
+import { FontSource } from "./platform/font-source.js"
 
 const origins = { publicOrigin: "https://app.example", siteOrigin: "https://site.example" }
 const logo = "https://images.example.com/logo.png"
@@ -52,11 +54,13 @@ type Answer = { readonly deck: string; readonly rev: number; readonly slides: re
 describe("an agent adds an image from the web to a Doom deck through the MCP address", () => {
   const mails: Mail[] = []
   const store = new LocalOriginalStore()
+  const fonts = new FontSource(store)
   let base = ""
   let pool: Sql = openPool("postgres://deck@127.0.0.1/api")
   let close = async () => {}
 
   beforeAll(async () => {
+    for (const font of Object.values(newDeckTheme.fonts)) await fonts.family(font)
     const info = await postgresInfo()
     const session = openPool(info.session, "web-image-session")
     pool = openPool(info.deck, "web-image-deck")
@@ -67,6 +71,7 @@ describe("an agent adds an image from the web to a Doom deck through the MCP add
       deck: pool,
       listen,
       originals: store,
+      fonts,
       imageNet: net,
       send: async (mail) => void mails.push(mail),
     })
