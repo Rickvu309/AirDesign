@@ -1,0 +1,154 @@
+{
+  "name": "picture-grid",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show a set of examples as equal picture tiles, each with its label. Use it when several pictures together make the point.",
+  "references": [
+    {
+      "title": "NYC Department of Sanitation with McKinsey & Company, The Future of Trash: Waste Containerization Models and Viability in New York City (2023)",
+      "url": "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf",
+      "page": 11,
+      "what was measured": "Why containerization matters: three street photos (rats, pedestrian obstruction, dirty streets) under a paragraph. Page 960x540 pt, k=2. Tiles [36,509,632,952], [664,509,1259,951], [1287,509,1883,952], each about 596x442; gutters 32 and 28 px. Bold Arial 28.1 px label ABOVE each tile, 14 px in from the tile edge. Measured grid-tile-count=3, grid-columns=3, grid-gutter-share=5.0, grid-tile-balance=99.8, grid-caption-size=28.1."
+    },
+    {
+      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
+      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "page": 16,
+      "what was measured": "Key trends in the industry: three landscape photos (retail investing, energy transition, Web 3), each with a bold label above (red tick at left) and a three-line paragraph below. Page 960x540 pt, k=2. Tiles [66,335,655,689], [671,335,1260,689], [1276,336,1866,689], 589x354; gutters 16 px. Label 40.1 px bold above; body 31.9 px below. Measured grid-tile-count=3, grid-columns=3, grid-gutter-share=2.7, grid-tile-balance=99.7, grid-caption-size=40.1 (label; body 31.9)."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023 presentation",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 53,
+      "what was measured": "Content formats: six grey cards (Images, Videos, Products, Ads, Boards, Atomized content), each with a label and an example picture, beside a bar chart. Page 1920x1080 pt, k=1. Cards 345x400 in 3x2 at [801..1880]x[99..920]; gutters 22 px across, 21 px down. Label 30 px above the picture inside each card. Pictures inside differ (smallest 213x188, largest 163x279). Measured grid-tile-count=6, grid-columns=3, grid-gutter-share=6.4, grid-tile-balance=100 (cards; pictures inside 88.1), grid-caption-size=30.0."
+    },
+    {
+      "title": "TKH Group, Capital Markets Day 2025 presentations",
+      "url": "https://storage.tkhgroup.com/cms/assets/Presentations_TKH_Capital_Markets_Day_2025_092510d3ab.pdf",
+      "page": 47,
+      "what was measured": "What does Machine Vision achieve: four photos (inspection, automation, optimization, digitalization), each with a navy label band and a grey description panel. Page 960x540 pt, k=2. Tiles 419 px wide at x 80, 525, 970, 1415; gutters 25-26 px. Photos visible 419x280 above a navy band [618..730] carrying a 31.9 px label in lime; 24 px description below. Measured grid-tile-count=4, grid-columns=4, grid-gutter-share=6.1, grid-tile-balance=100 (visible photo; raw image boxes 92.3), grid-caption-size=31.9."
+    },
+    {
+      "title": "Deloitte for New Mexico State University, Staffing Study: Opportunities for Cost Reduction (2015)",
+      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "page": 19,
+      "what was measured": "How to read this document: four page thumbnails in a 2x2 grid, each with a two-line grey explanation underneath. Page 720x540 pt (4:3), k=2, canvas 1440x1080. Framed thumbnails 426x320 at x 168 and 813, y 129 and 586; column gap 219 px, row gap 137 px. Caption 18 px grey, centred under each tile. Measured grid-tile-count=4, grid-columns=2, grid-gutter-share=51.4 (row gap 32.2), grid-tile-balance=100, grid-caption-size=18.0."
+    }
+  ],
+  "rules": [
+    {
+      "id": "picture-grid-equal-tiles",
+      "rule": "Are all tiles the same width and height, with matching heights across each row?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups: tiles in a group share height and width"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "picture-grid-one-treatment",
+      "rule": "Do all pictures share one crop shape and one treatment, with no tile styled differently?",
+      "source": {
+        "id": "CTILE",
+        "section": "Do not mix tile variants in one group"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "picture-grid-each-example",
+      "rule": "Does every picture show an example of what the header names, with none there to fill a gap?",
+      "source": {
+        "id": "GOVIMG",
+        "section": "Images: avoid images used only for decoration"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "picture-grid-order",
+      "rule": "Do the tiles read left to right, top to bottom, in the order the header or captions imply?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups read left to right in order of importance"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "picture-grid-captions-parallel",
+      "rule": "Does every tile carry a caption or label, in the same place and the same grammatical form?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: parallel structure"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "picture-grid-name-people",
+      "rule": "If tiles show people, does each caption name the person shown?",
+      "source": {
+        "id": "GOVIMG2",
+        "section": "Images: captions name people shown"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 720 × 420 px: two tiles of 340 px with one gutter and a label line, from the smallest measured tile (Pinterest Investor Day 2023 p. 53, 345 px cards). A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Two tiles and six tiles",
+      "expected": "Two tiles sit side by side at equal size; three or four go in one row; five or six go in three columns of two rows. More than six is refused: split the set or choose the strongest six."
+    },
+    {
+      "case": "Pictures of different shapes",
+      "expected": "Crop every picture to one shared aspect, or place each inside an equal card when cropping would lose the subject; never mix tile sizes."
+    },
+    {
+      "case": "A long label",
+      "expected": "Labels are one to three words; a sentence goes below the picture in the smaller caption style, the same for every tile."
+    },
+    {
+      "case": "One picture missing",
+      "expected": "Keep its tile at full size with a neutral fill and its label, and report the missing picture; the grid never reflows around a gap."
+    }
+  ],
+  "measures": [
+    {
+      "id": "picture-grid-tiles",
+      "what": "Tiles in the grid",
+      "how": "Count the picture tile layers.",
+      "min": 3,
+      "max": 6,
+      "unit": "tiles",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "picture-grid-gutter-share",
+      "what": "Gap between tiles relative to tile width",
+      "how": "Subtract one tile's right edge from the next tile's left edge in the same row. Divide by the tile width. Multiply by 100.",
+      "min": 2.7,
+      "max": 6.4,
+      "unit": "%",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Deloitte NMSU p. 19 is left out of this measure: its tiles are framed page thumbnails 51.4% apart, a different job."
+    },
+    {
+      "id": "picture-grid-tile-balance",
+      "what": "Smallest tile relative to the largest",
+      "how": "Divide the smallest tile's area by the largest tile's area. Multiply by 100.",
+      "min": 99.7,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "picture-grid-caption-size",
+      "what": "Tile label or caption size",
+      "how": "Read each tile label or caption text layer's font size on a 1920 × 1080 slide.",
+      "min": 18.0,
+      "max": 40.1,
+      "unit": "px",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    }
+  ]
+}

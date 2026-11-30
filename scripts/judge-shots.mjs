@@ -5,6 +5,21 @@ import { packageBuild } from "./package-build.mjs"
 
 const slideSize = { width: 1920, height: 1080 }
 
+const picturesOn = (doom, fold, slide) =>
+  doom
+    .descendantsOf(fold, slide)
+    .flatMap((node) => doom.propOf(node, "fills") ?? [])
+    .filter((paint) => paint.kind === "image").length
+
+const loaded = (box) =>
+  Promise.all(
+    [...box.querySelectorAll('[data-paint="image"]')].map((layer) => {
+      const image = new Image()
+      image.src = /url\("?(.*?)"?\)/.exec(getComputedStyle(layer).backgroundImage)?.[1] ?? ""
+      return image.decode()
+    }),
+  ).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
+
 const placing = ({ block, props }) =>
   [
     `const S = insert({ kind: "slide" })`,
@@ -33,7 +48,8 @@ export default async function drive(kit) {
       slides.push({ slide: landed.result, image: `${placed.block}-${style}.png` })
     }
     const opened = await post(doomRoutes.open, { deck }, cookie)
-    const order = doom.slidesOf(doom.readFold(opened.json.fold)).map((slide) => slide.id)
+    const fold = doom.readFold(opened.json.fold)
+    const order = doom.slidesOf(fold).map((slide) => slide.id)
     await page.goto(`/s/${deck}`)
     await page.locator(`[data-editor-ready="${deck}"]`).waitFor({ timeout: 60_000 })
     const canvas = page.locator("[data-canvas-stage]")
@@ -46,6 +62,10 @@ export default async function drive(kit) {
       await page.keyboard.press("Shift+Digit0")
       await page.mouse.move(5, 5)
       await expect(page.locator("[data-fonts-pending], [data-font-pending]")).toHaveCount(0, { timeout: 30_000 })
+      await expect(paint.locator('[data-paint="image"]')).toHaveCount(picturesOn(doom, fold, slide), {
+        timeout: 60_000,
+      })
+      await paint.evaluate(loaded)
       await expect(paint).toHaveCSS("width", `${slideSize.width}px`)
       const box = await paint.boundingBox()
       expect(
