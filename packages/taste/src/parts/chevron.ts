@@ -1,0 +1,54 @@
+import { choice, emphasis, emphases, text } from "../block-props.js"
+import { definePart } from "./definition.js"
+import { tones } from "./node.js"
+import { textLayer } from "./text-layer.js"
+
+export const tails = ["notched", "flat"] as const
+
+export const chevron = definePart({
+  name: "chevron",
+  group: "connector",
+  tier: "simple",
+  props: {
+    name: text("Chevron"),
+    text: text(""),
+    emphasis,
+    tone: choice(tones, "quiet"),
+    tail: choice(tails, "notched"),
+  },
+  variants: emphases,
+  settings: {
+    height: "{part.chevron.height}",
+    inset: "{part.chevron.inset}",
+    behind: "{part.chevron.behind}",
+    fills: { quiet: "background2", light: "accent1" },
+    inks: { default: "text", emphasised: "text", muted: "text2" },
+    onFill: "background",
+  },
+  build: ({ name, text, emphasis, tone, tail }, { height, inset, behind, fills, inks, onFill }) => {
+    const solid = tone === "light" && emphasis === "emphasised"
+    const layer = textLayer(
+      { name, text, emphasis: "default", align: "center" },
+      { style: "body2", bold: true, alignV: "center", color: { var: solid ? onFill : inks[emphasis] } },
+    )
+    const written = layer.props?.text
+    if (typeof written !== "object") throw new Error("chevron: its name draws as text")
+    return {
+      ...layer,
+      props: {
+        ...layer.props,
+        geometry: { kind: "preset", name: tail === "flat" ? "homePlate" : "chevron" },
+        box: { x: 0, y: 0, w: 0, h: height, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fill", h: "fixed" },
+        fills: [
+          {
+            kind: "solid",
+            color: { var: fills[tone] },
+            ...(tone === "light" && !solid ? { opacity: behind } : {}),
+          },
+        ],
+        text: { ...written, resize: "fixed", padding: { t: inset, r: inset, b: inset, l: inset } },
+      },
+    }
+  },
+})

@@ -39,6 +39,7 @@ import { list } from "./list.js"
 import { milestones } from "./milestones.js"
 import { type Need, needs } from "./needs.js"
 import { optionsTable } from "./options-table.js"
+import { phases } from "./phases.js"
 import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
@@ -77,6 +78,7 @@ const definitions = [
   list,
   milestones,
   optionsTable,
+  phases,
   pie,
   planTable,
   processFlow,
