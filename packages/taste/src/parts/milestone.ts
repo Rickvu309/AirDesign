@@ -2,24 +2,26 @@ import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 
 export const reached = ["done", "planned"] as const
+export const markerShapes = ["dot", "diamond"] as const
 
 export const milestone = definePart({
   name: "milestone",
   group: "mark",
   tier: "simple",
-  props: { name: text("Marker"), state: choice(reached, "done"), emphasis },
+  props: { name: text("Marker"), state: choice(reached, "done"), shape: choice(markerShapes, "dot"), emphasis },
   variants: emphases,
   settings: {
     size: "{part.milestone.size}",
     weight: "{part.milestone.weight}",
     fills: { default: "text", emphasised: "accent1", muted: "text2" },
     behind: "background",
+    geometries: { dot: { kind: "ellipse" }, diamond: { kind: "preset", name: "diamond" } },
   },
-  build: ({ name, state, emphasis }, { size, weight, fills, behind }) => ({
+  build: ({ name, state, shape, emphasis }, { size, weight, fills, behind, geometries }) => ({
     type: "shape",
     name,
     props: {
-      geometry: { kind: "ellipse" },
+      geometry: geometries[shape],
       box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fixed", h: "fixed" },
       ...(state === "planned"

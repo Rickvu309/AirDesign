@@ -97,6 +97,8 @@
   "sizing.decision": 128,
   "sizing.step.small": 104,
   "sizing.status": 170,
+  "sizing.row": 42,
+  "sizing.row.dense": 34,
   "sizing.node": 440,
   "sizing.set": 400,
   "sizing.lane": 176,

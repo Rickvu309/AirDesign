@@ -242,13 +242,23 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     title: "",
     subtitle: "Top 3 of 24 cities by share of online orders, FY26, %",
   },
+  gantt: {
+    tasks: [
+      { group: "Open stores", task: "Sign store leases", start: "2027-02-01", end: "2027-03-31", owner: "Lea" },
+      { group: "Open stores", task: "Fit the stores", start: "2027-04-01", end: "~2027-06-30", owner: "" },
+      { group: "Grow online", task: "Rebuild the app", start: "2027-03-01", end: "2027-08-31", owner: "Ana" },
+    ],
+    milestones: [{ group: "Open stores", milestone: "First store opened", date: "2027-07-01" }],
+    today: "2027-05-03",
+    focus: "Fit the stores",
+  },
   roadmap: {
-    workstreams: ["Open stores", "Grow online"],
+    themes: ["Open stores", "Grow online"],
     items: [
-      { workstream: "Open stores", label: "Pilot", start: "2027-03", end: "2027-08" },
-      { workstream: "Open stores", label: "Roll out", start: "2027-09", end: "2028-02" },
-      { workstream: "Grow online", label: "New app", start: "2027-05", end: "2027-12" },
-      { workstream: "Grow online", label: "Click and collect", start: "2027-10", end: "2028-03" },
+      { theme: "Open stores", label: "Pilot", start: "2027-03", end: "2027-08" },
+      { theme: "Open stores", label: "Roll out", start: "2027-09", end: "2028-02" },
+      { theme: "Grow online", label: "New app", start: "2027-05", end: "2027-12" },
+      { theme: "Grow online", label: "Click and collect", start: "2027-10", end: "2028-03" },
     ],
     milestones: [{ label: "Go-live", date: "2027-12" }],
     period: "quarter",

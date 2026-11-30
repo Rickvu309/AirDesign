@@ -1,0 +1,166 @@
+{
+  "name": "Gantt",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Show a detailed schedule: one task per row, each with a bar from its start to its end on a shared calendar, milestones as points and, when reporting, a line at today. Use it when the reader needs to see each task's dates. A roadmap shows what is delivered per period by theme, workstreams show one lane per team, and milestones show key dates only.",
+  "references": [
+    {
+      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling del 2, \"Plan for implementering af Bedre kommercielle indkøb\"",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "page": 53,
+      "what was measured": "Printed slide 52. Page [780, 540] pt fitted at 2.000 px/pt (vector). Two labelled groups (Optimering af vilkår, Proaktiv kontrakt- og leverandørstyring), 14 task rows plus two \"Indfasning af potentiale\" rows with Harvey-ball milestones; 20 quarter columns over five years; a legend for bar types. Task name column x=72.8-483.7 px, calendar x=483.7-1365.0 px (the right-hand \"Netto potentiale\" column excluded). Row pitch 27.0 px, task names 18.0 px, bars 18.2 px high. Measured name-share=31.8%, row-pitch=1.50 label sizes, task-rows=14."
+    },
+    {
+      "title": "McKinsey & Company with Danish partners, SDG Guide for Business Leaders (2019), \"In order to track and control the new initiatives, draw up a timeline and appoint a person in charge of each initiative\"",
+      "url": "https://vl.dk/wp-content/uploads/2019/06/McKinsey-SDG-Practical-Guide.pdf",
+      "page": 37,
+      "what was measured": "Page [720, 405] pt fitted at 2.667 px/pt (vector), a published worked example (Palsgaard). Three initiatives as group headings, three tasks each; months Jun-Jan; deadlines as diamonds with their dates; a \"Today: June 6\" line down the calendar; a Responsible column. Name column x=414.1-947.5 px, calendar x=947.5-1556.2 px (Responsible column excluded). Row pitch 49.85 px, task names 29.4 px, process lines 8.0 px, diamonds 29.4 px. Measured name-share=46.7%, row-pitch=1.70 label sizes, task-rows=9."
+    },
+    {
+      "title": "McKinsey & Company for the New Jersey Economic Development Authority, Economic Impact Consulting Services for COVID-19 (29 April 2020), Exhibit 1 \"Proposed workstreams, activities, and timing options\"",
+      "url": "https://nj.gov/covid19oversight/transparency/contracts/pdfs/eda_mckinsey.pdf",
+      "page": 13,
+      "what was measured": "Page [612, 792] pt fitted at 1.364 px/pt (vector exhibit in a portrait proposal). Twelve numbered activities under three workstream heading bars, months May-Dec 2020, colour-coded option bars with a key. Activity column x=104.0-464.6 px, calendar x=464.6-740.6 px. Single-line row pitch 13.0 px, activity text 9.3 px, bars 4.3 px. Measured name-share=56.6%, row-pitch=1.40 label sizes, task-rows=12."
+    },
+    {
+      "title": "BCG, Proposal for Spend Analysis and Procurement Consulting Services, Commonwealth of Virginia (16 May 2022), Figure 31 \"Detailed Workplan - Phase 1\"",
+      "url": "https://bloximages.newyork1.vip.townnews.com/richmond.com/content/tncms/assets/v3/editorial/0/07/007c62da-5bcc-517c-88b6-438aff9f5bbf/638a6fc44b48c.pdf.pdf",
+      "page": 45,
+      "what was measured": "Printed page 32, an embedded raster (1319 x 742 px) read from 150 and 300 dpi renders; estimated. Eleven numbered requirements (1a-1k), six 15-day columns, bars as shaded cells filling the row, bi-weekly status updates as triangles and three key deliverables as stars below. Name column about 428 and calendar about 592 render px wide; row pitch about 69 px at 300 dpi against an estimated 31 px type size. Measured name-share=42.0% (estimated), row-pitch=2.2 label sizes (estimated), task-rows=11."
+    },
+    {
+      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018), \"Gantt Chart for Tripoli Outsourcing park\"",
+      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "page": 1272,
+      "what was measured": "Page [705.6, 529.2] pt fitted at 2.041 px/pt (vector), marked \"Very preliminary\" and carrying the dated working-copy watermark allowed by D35. Fifteen activities in four blocks separated by heavy rules, weekly columns Aug-Jan, three workshops as diamonds with labels, a Responsible column. Activity column x=27.6-549.3 px, calendar x=549.3-1230.9 px (Responsible column excluded). Single-line row pitch 41.0 px, activity text 18.4 px, bars 6.1 px. Measured name-share=43.4%, row-pitch=2.23 label sizes, task-rows=15."
+    }
+  ],
+  "rules": [
+    {
+      "id": "gantt-one-task-per-row",
+      "rule": "Does each row hold exactly one task, with its name at the left and its bar or milestone on the same row?",
+      "source": {
+        "id": "REF-BCG-DEFENCE-2017-PART2",
+        "section": "Printed slide 52, one activity and one bar per row. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "gantt-task-names",
+      "rule": "Is every task named as an action, a verb and a noun such as \"Train store crews\", worded the same way across rows and clear without reading its group heading?",
+      "source": {
+        "id": "GAO-SAG",
+        "section": "Best Practice 1, Activity Names: present-tense verb-noun names, unique and clear without the summary activity"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gantt-milestones-points",
+      "rule": "Is every milestone drawn as a point (diamond, triangle or star) on its date and named for an event or deliverable, never as a bar?",
+      "source": {
+        "id": "GAO-SAG",
+        "section": "Best Practice 1, Milestone, Detail, and Summary Activities: milestones are points in time with no duration, used only for major events or deliverables"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gantt-even-calendar",
+      "rule": "Is the calendar one continuous run of equal periods with no gaps, so that every bar's start, end and length can be read as dates?",
+      "source": {
+        "id": "REF-MCK-LEBANON-2018",
+        "section": "Report page 1272, equal weekly columns Aug-Jan. Observed in 5 of 5 references; D15 sets positions proportional to elapsed time."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "gantt-grouped",
+      "rule": "When there are more than about seven tasks, are they split into groups (workstreams or phases) by a heading or a rule?",
+      "source": {
+        "id": "REF-MCK-NJ-EDA-2020",
+        "section": "Exhibit 1, three workstream heading bars over twelve activities. Observed in 4 of 5 references (the Virginia figure lists eleven tasks in one group)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "gantt-status-date",
+      "rule": "If the Gantt reports progress, is there a single labelled line at today's date across every row, with nothing still to do drawn as finished before it?",
+      "source": {
+        "id": "GAO-SAG",
+        "section": "Best Practice 9, Statusing Progress: one status date divides completed from remaining work; no dates in the past are estimates"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gantt-row-limit",
+      "rule": "Does the block hold at most 15 task rows, with a longer plan split across slides or rolled up?",
+      "source": {
+        "id": "REF-MCK-LEBANON-2018",
+        "section": "Report page 1272, fifteen activities. Observed in 5 of 5 references (9 to 15 task rows)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "gantt-not-roadmap",
+      "rule": "Does every bar stand for one task with its own start and end, rather than a theme or delivery period (roadmap), a team's lane of work (workstreams) or a single date (milestones)?",
+      "source": {
+        "id": "GAO-SAG",
+        "section": "Best Practice 1: detail activities are discrete work with a duration; summary schedules of summary activities and milestones serve decision makers"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 800 px. Sample: groups \"Prepare the pilot\" and \"Run the pilot\", seven tasks (Map current order flow, Choose pilot stores, Hire store crews, Fit store shelving, Train store crews, Launch two-day delivery, Measure delivery times), milestones \"Pilot plan approved\" (15 Mar) and \"Go/no-go decision\" (30 Jun), a \"Today, 14 April\" line, Jan-Jun 2027, all at 24 px. Name column: \"Launch two-day delivery\" 282 px (Inter, widest of four fonts) + 2 x 16 px = 314 px. Calendar: \"Pilot plan approved\" 219 px + 8 px gap + 24 px diamond must fit in the 3.5 months after 15 Mar, so a month needs 72 px; six months = 432 px. 314 + 432 + 48 px real-font margin = 794, rounded up to 800 px. Height: 11 rows (2 headings, 7 tasks, 2 milestones) x 42 px (1.75 label sizes) = 462 + 78 px two-tier header + 40 px today label = 580 px, inside the 680 px body. Below 800 px refuse and name the minimum; the task names would wrap off their bar's baseline."
+    },
+    {
+      "case": "Two tasks",
+      "expected": "Draw both rows at the normal row pitch with no group heading; do not stretch rows to fill the box. Two tasks with no overlap may read better as a timeline or milestones."
+    },
+    {
+      "case": "Fifteen tasks (the most)",
+      "expected": "Fifteen task rows and two group headings at the tightest reference pitch (1.4 label sizes = 33.6 px) take 17 x 33.6 = 571 px + 78 px header = 649 px, inside the 680 px body. Refuse a sixteenth task: split the plan by group across slides on the same calendar, or roll tasks up into a roadmap for decision makers."
+    },
+    {
+      "case": "A long task name",
+      "expected": "Keep one baseline per row: shorten the name to its verb and noun, or wrap to a second line and give that row the height of two lines with the bar centred on the first. Never shrink one name's type."
+    },
+    {
+      "case": "A task with no end date yet",
+      "expected": "Draw the bar to its best estimate and end it with an open or dashed edge and \"End to be confirmed\" beside it; never invent a firm end."
+    },
+    {
+      "case": "Tasks over several years",
+      "expected": "Use a two-tier header, years above quarters, with each year's edge on a quarter boundary; keep positions proportional to time."
+    },
+    {
+      "case": "Owners for each task",
+      "expected": "Add a Responsible column at the right, outside the calendar, as two of five references do; it does not count toward the name share."
+    },
+    {
+      "case": "Only themes and periods, no task dates (outside the range)",
+      "expected": "Refuse the Gantt and use a roadmap; for one lane per team use workstreams; for key dates only use milestones."
+    }
+  ],
+  "measures": [
+    {
+      "id": "gantt-name-share",
+      "what": "Share of the block width taken by the task name column",
+      "how": "Divide the task name column width by the width from the left edge of the name column to the right edge of the calendar. Exclude right-hand columns such as owner or value. Multiply by 100.",
+      "min": 31,
+      "max": 57,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed in 5 references (31.8, 46.7, 56.6, 42.0 estimated, 43.4)."
+    },
+    {
+      "id": "gantt-row-pitch",
+      "what": "Row pitch in task-name sizes",
+      "how": "Take the distance between the tops of two consecutive single-line task rows. Divide by the font size of the task names.",
+      "min": 1.4,
+      "max": 2.3,
+      "unit": "label sizes",
+      "basis": "Measured, no published source. Observed in 5 references (1.50, 1.70, 1.40, 2.2 estimated, 2.23)."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "name": "roadmap",
   "kind": "block",
   "layout": "sequence",
-  "job": "Show what will be delivered in each period. Group time spans into workstreams on a shared horizontal timeline and mark important delivery points where dates are known.",
+  "job": "Show what will be delivered in each period. Group time spans into themes on a shared horizontal timeline and mark important delivery points where dates are known.",
   "references": [
     {
       "title": "BCG Germany, BdB proposal: Time and milestone planning",

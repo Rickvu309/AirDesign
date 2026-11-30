@@ -1,11 +1,11 @@
-import { emphasis, emphases, text } from "../block-props.js"
+import { blockRules, choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 
 export const rangeBar = definePart({
   name: "range-bar",
   group: "mark",
   tier: "simple",
-  props: { name: text("Bar"), emphasis },
+  props: { name: text("Bar"), end: choice(["firm", "open"], "firm"), emphasis },
   variants: emphases,
   settings: {
     gap: "{part.range-bar.gap}",
@@ -15,8 +15,10 @@ export const rangeBar = definePart({
       emphasised: { color: "accent1", opacity: "{part.range-bar.tint.emphasised}" },
       muted: { color: "text", opacity: "{part.range-bar.tint.muted}" },
     },
+    behind: "background",
+    fade: blockRules({ from: 0.5 }).from,
   },
-  build: ({ name, emphasis }, { gap, radius, tints }) => ({
+  build: ({ name, end, emphasis }, { gap, radius, tints, behind, fade }) => ({
     type: "frame",
     name,
     props: {
@@ -31,7 +33,21 @@ export const rangeBar = definePart({
           geometry: { kind: "rect" },
           sizing: { w: "fill", h: "fill" },
           radius,
-          fills: [{ kind: "solid", color: { var: tints[emphasis].color }, opacity: tints[emphasis].opacity }],
+          fills: [
+            end === "firm"
+              ? { kind: "solid", color: { var: tints[emphasis].color }, opacity: tints[emphasis].opacity }
+              : {
+                  kind: "gradient",
+                  shape: "linear",
+                  angle: 0,
+                  stops: [
+                    { at: 0, color: { var: tints[emphasis].color } },
+                    { at: fade, color: { var: tints[emphasis].color } },
+                    { at: 1, color: { var: behind } },
+                  ],
+                  opacity: tints[emphasis].opacity,
+                },
+          ],
         },
       },
     ],

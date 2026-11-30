@@ -22,6 +22,7 @@ import { goalTree } from "./goal-tree.js"
 import { heroPicture } from "./hero-picture.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
+import { gantt } from "./gantt.js"
 import { histogram } from "./histogram.js"
 import { howItWorks } from "./how-it-works.js"
 import { issueTree } from "./issue-tree.js"
@@ -101,6 +102,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "hero-picture": heroPicture,
   flowchart,
   funnel,
+  gantt,
   histogram,
   "how-it-works": howItWorks,
   "issue-tree": issueTree,

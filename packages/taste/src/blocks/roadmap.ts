@@ -9,16 +9,14 @@ import {
   text,
   keysOf,
 } from "../block-props.js"
-import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
+import { type Places, type Span, timeColumns } from "./time-columns.js"
 
 const rules = blockRules({ month: 1, quarter: 3, half: 6, year: 12, mostPeriods: 12 })
 const periods = ["month", "quarter", "half", "year"] as const
 type Period = (typeof periods)[number]
-
-type Span = { readonly from: number; readonly to: number }
-type Cell = (span: Span) => NonNullable<LayoutProps["cell"]>
 
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const monthPattern = /^(\d{4})-(0[1-9]|1[0-2])$/
@@ -78,8 +76,6 @@ function lanesOf<T extends { readonly room: Span }>(entries: readonly T[]): read
   return lanes
 }
 
-type Places = { readonly cell: Cell; readonly tick: (edge: number) => NonNullable<LayoutProps["cell"]> }
-
 function timeGrid(
   name: string,
   spans: readonly Span[],
@@ -88,28 +84,15 @@ function timeGrid(
   top: `{${string}}` | 0 = 0,
   ticks: readonly number[] = [],
 ): LayoutFrame {
-  const edges = [...new Set([0, total, ...ticks, ...spans.flatMap(({ from, to }) => [from, to])])].toSorted(
-    (a, b) => a - b,
-  )
-  const cell: Cell = ({ from, to }) => ({
-    row: 0,
-    col: edges.indexOf(from),
-    colSpan: edges.indexOf(to) - edges.indexOf(from),
-  })
+  const { columns, places } = timeColumns(spans, total, ticks)
   return {
     type: "frame",
     name,
     props: {
       sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: edges.slice(1).map((edge, at) => ({ fr: edge - edges[at]! })),
-        rows: ["hug"],
-        gap: 0,
-        padding: { ...none, t: top },
-      },
+      layout: { mode: "grid", columns, rows: ["hug"], gap: 0, padding: { ...none, t: top } },
     },
-    children: fill({ cell, tick: (edge) => ({ row: 0, col: edges.indexOf(edge) }) }),
+    children: fill(places),
   }
 }
 
@@ -161,28 +144,28 @@ export const roadmap = defineBlock({
   need: "plan",
   purpose: "Show what is delivered in each period.",
   guidance:
-    "Name each workstream by its outcome. Give each item a start and an end month as YYYY-MM, the end month included; work that overlaps in time gets its own row in its workstream. Choose the period so the plan spans 4 to 12 periods. Milestones are single months on their own track. Set focus to the item or milestone the title is about.",
+    "Group the items into a few themes and name each theme by its outcome. Give each item a start and an end month as YYYY-MM, the end month included; work that overlaps in time gets its own row in its theme. Choose the period so the plan spans 4 to 12 periods. Milestones are single months on their own track. Set focus to the item or milestone the title is about.",
   layout: "sequence",
   minimum: blockRules({ w: 960 }),
   props: {
-    workstreams: names(["Open new markets", "Grow online sales", "Cut delivery times", "Lower store costs"], {
+    themes: names(["Open new markets", "Grow online sales", "Cut delivery times", "Lower store costs"], {
       min: 1,
       max: 8,
     }),
     items: items(
-      ["workstream", "label", "start", "end"],
+      ["theme", "label", "start", "end"],
       [
-        { workstream: "Open new markets", label: "Pilot in the Nordics", start: "2027-01", end: "2027-06" },
-        { workstream: "Open new markets", label: "Open in Benelux", start: "2027-07", end: "2027-12" },
-        { workstream: "Open new markets", label: "Open in Germany", start: "2028-01", end: "2028-06" },
-        { workstream: "Grow online sales", label: "Rebuild the app", start: "2027-01", end: "2027-09" },
-        { workstream: "Grow online sales", label: "Click and collect", start: "2027-07", end: "2028-03" },
-        { workstream: "Grow online sales", label: "Loyalty programme", start: "2027-10", end: "2028-06" },
-        { workstream: "Cut delivery times", label: "Map new routes", start: "2027-01", end: "2027-04" },
-        { workstream: "Cut delivery times", label: "Open two hubs", start: "2027-05", end: "2027-12" },
-        { workstream: "Cut delivery times", label: "Same-day delivery", start: "2028-01", end: "2028-06" },
-        { workstream: "Lower store costs", label: "Energy retrofit", start: "2027-04", end: "2027-12" },
-        { workstream: "Lower store costs", label: "Self-checkout", start: "2027-10", end: "2028-06" },
+        { theme: "Open new markets", label: "Pilot in the Nordics", start: "2027-01", end: "2027-06" },
+        { theme: "Open new markets", label: "Open in Benelux", start: "2027-07", end: "2027-12" },
+        { theme: "Open new markets", label: "Open in Germany", start: "2028-01", end: "2028-06" },
+        { theme: "Grow online sales", label: "Rebuild the app", start: "2027-01", end: "2027-09" },
+        { theme: "Grow online sales", label: "Click and collect", start: "2027-07", end: "2028-03" },
+        { theme: "Grow online sales", label: "Loyalty programme", start: "2027-10", end: "2028-06" },
+        { theme: "Cut delivery times", label: "Map new routes", start: "2027-01", end: "2027-04" },
+        { theme: "Cut delivery times", label: "Open two hubs", start: "2027-05", end: "2027-12" },
+        { theme: "Cut delivery times", label: "Same-day delivery", start: "2028-01", end: "2028-06" },
+        { theme: "Lower store costs", label: "Energy retrofit", start: "2027-04", end: "2027-12" },
+        { theme: "Lower store costs", label: "Self-checkout", start: "2027-10", end: "2028-06" },
       ],
       { min: 1, max: 30 },
     ),
@@ -200,19 +183,19 @@ export const roadmap = defineBlock({
     milestonesName: text("Milestones", "the name of the milestones track"),
   },
   variants: [],
-  build: ({ workstreams, items: given, milestones, period, focus, milestonesName }, kit) => {
+  build: ({ themes, items: given, milestones, period, focus, milestonesName }, kit) => {
     focusIn("roadmap", focus, [...given.map(({ label }) => label), ...milestones.map(({ label }) => label)])
-    const stray = given.find(({ workstream }) => !workstreams.includes(workstream))
+    const stray = given.find(({ theme }) => !themes.includes(theme))
     if (stray !== undefined)
       throw new BlockPropertyError(
         "items",
-        `roadmap: ${JSON.stringify(stray.label)} names the workstream ${JSON.stringify(stray.workstream)}; give one of ${workstreams.map((each) => JSON.stringify(each)).join(", ")}`,
+        `roadmap: ${JSON.stringify(stray.label)} names the theme ${JSON.stringify(stray.theme)}; give one of ${themes.map((each) => JSON.stringify(each)).join(", ")}`,
       )
-    const empty = workstreams.find((workstream) => !given.some((item) => item.workstream === workstream))
+    const empty = themes.find((theme) => !given.some((item) => item.theme === theme))
     if (empty !== undefined)
       throw new BlockPropertyError(
-        "workstreams",
-        `roadmap: the workstream ${JSON.stringify(empty)} has no items; give it an item or leave it out`,
+        "themes",
+        `roadmap: the theme ${JSON.stringify(empty)} has no items; give it an item or leave it out`,
       )
     const itemKeys = keysOf(given.map(({ label }) => label))
     const dated = given.map((item, at) => {
@@ -307,11 +290,11 @@ export const roadmap = defineBlock({
       )
     }
 
-    const workstreamKeys = keysOf(workstreams)
-    const bandOf = (workstream: string, at: number): Child =>
+    const themeKeys = keysOf(themes)
+    const bandOf = (theme: string, at: number): Child =>
       kit.part(
         "card",
-        { name: `Band: ${workstreamKeys[at]!}` },
+        { name: `Band: ${themeKeys[at]!}` },
         {
           sizing: { w: "fill", h: "hug" },
           layout: {
@@ -321,13 +304,7 @@ export const roadmap = defineBlock({
             align: "top-left",
           },
           children: [
-            nameOf(
-              kit,
-              `Name column: ${workstreamKeys[at]!}`,
-              `Name: ${workstreamKeys[at]!}`,
-              workstream,
-              "{space.150}",
-            ),
+            nameOf(kit, `Name column: ${themeKeys[at]!}`, `Name: ${themeKeys[at]!}`, theme, "{space.150}"),
             {
               type: "frame",
               name: "Lanes",
@@ -335,7 +312,7 @@ export const roadmap = defineBlock({
                 sizing: { w: "fill", h: "hug" },
                 layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
               },
-              children: lanesOf(placed.filter((item) => item.workstream === workstream)).map(laneOf),
+              children: lanesOf(placed.filter((item) => item.theme === theme)).map(laneOf),
             },
           ],
         },
@@ -410,9 +387,8 @@ export const roadmap = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: "{space.050}", padding: none, align: "top-left" },
       },
-      children: [header, ...workstreams.map(bandOf), ...track],
+      children: [header, ...themes.map(bandOf), ...track],
     }
   },
-  advice:
-    "Group the activities into a few delivery themes, or split the workstreams across slides with the same period.",
+  advice: "Group the activities into a few delivery themes, or split the themes across slides with the same period.",
 })
