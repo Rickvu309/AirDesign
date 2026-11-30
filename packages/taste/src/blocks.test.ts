@@ -96,6 +96,26 @@ describe("the form a block draws for its box", () => {
     expect(formIn("two-by-two", wide, { w: 380 })).toBe("compact")
   })
 
+  it("refuses an unknown block by naming the closest spellings and the kit skill, not every block", () => {
+    const refusal = (name: unknown) => {
+      try {
+        block(name, {}, { theme, size: wide })
+      } catch (error) {
+        return error as { field: string; message: string }
+      }
+      throw new Error(`${String(name)} drew a block`)
+    }
+    const misspelt = refusal("timelin")
+    expect(misspelt.field).toBe("block")
+    expect(misspelt.message).toContain("timeline")
+    expect(misspelt.message).toContain('airdesign_read_skill({ name: "kit" })')
+    expect(misspelt.message).not.toContain("waterfall")
+    expect(refusal("colum").message).toMatch(/column(?!-)/)
+    expect(refusal(undefined).message).toContain('airdesign_read_skill({ name: "kit" })')
+    for (const name of ["timelin", "stacked-colum", "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz", undefined])
+      expect(refusal(name).message.length).toBeLessThan(160)
+  })
+
   it("draws every form of every block with parts and layout frames, down to a box too narrow for any", () => {
     for (const { name } of blocks()) expect(() => block(name, {}, { theme, size: wide, room: { w: 1 } })).not.toThrow()
   })

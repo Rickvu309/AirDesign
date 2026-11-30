@@ -211,14 +211,42 @@ type Definition = (typeof definitions)[number]
 
 const estimate = measureWith({})
 
+function spellingDistance(from: string, to: string): number {
+  let previous = Array.from({ length: to.length + 1 }, (_, at) => at)
+  for (let row = 1; row <= from.length; row += 1) {
+    const current = [row]
+    for (let column = 1; column <= to.length; column += 1)
+      current[column] = Math.min(
+        previous[column]! + 1,
+        current[column - 1]! + 1,
+        previous[column - 1]! + (from[row - 1] === to[column - 1] ? 0 : 1),
+      )
+    previous = current
+  }
+  return previous[to.length]!
+}
+
+function closestBlocks(name: string): readonly string[] {
+  const ranked = definitions
+    .map((each) => ({ name: each.name, distance: spellingDistance(name, each.name) }))
+    .sort((left, right) => left.distance - right.distance)
+  const best = ranked[0]!.distance
+  return ranked
+    .slice(0, 2)
+    .filter(({ distance }) => distance <= best + 1)
+    .map((each) => each.name)
+}
+
+const kitSkill = 'airdesign_read_skill({ name: "kit" }) lists every block.'
+
 function definitionOf(name: unknown): Definition {
   const definition = typeof name === "string" ? registered.get(name) : undefined
-  if (definition === undefined)
-    throw new BlockPropertyError(
-      "block",
-      `Choose a block from the kit skill: ${definitions.map((each) => each.name).join(", ")}.`,
-    )
-  return definition
+  if (definition !== undefined) return definition
+  if (typeof name !== "string" || name === "") throw new BlockPropertyError("block", `Name a block. ${kitSkill}`)
+  throw new BlockPropertyError(
+    "block",
+    `No block has that name. The closest spelling is ${closestBlocks(name).join(" or ")}. ${kitSkill}`,
+  )
 }
 
 function drawing(definition: Definition, raw: unknown, { theme, size }: Deck) {
