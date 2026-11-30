@@ -101,6 +101,15 @@ describe("the picture grid block", () => {
     ])
   })
 
+  it("crops no picture wider than the slide's own 16:9, for two to six tiles in every style and format", () => {
+    for (const { id, theme } of styles)
+      for (const format of formats)
+        for (const count of [2, 3, 4, 5, 6]) {
+          const { box } = drawn({ tiles: tiles(count) }, { theme, size: format.size }).pictures()[0]!
+          expect(box.w / box.h, `${String(count)} tiles in ${id} / ${format.name}`).toBeLessThanOrEqual(16 / 9)
+        }
+  })
+
   it("refuses one picture, pointing to picture with caption, and more than six, asking for the strongest six", () => {
     expect(refusal({ tiles: tiles(1) })).toEqual({
       field: "tiles",

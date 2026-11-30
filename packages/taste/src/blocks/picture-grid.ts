@@ -106,7 +106,7 @@ export const pictureGrid = defineBlock({
         box: {
           x: 0,
           y: 0,
-          w: "{layout.region.body.w}",
+          w: columns === tileRules.columnsInTwoRows ? "{layout.region.tiles.w}" : "{layout.region.body.w}",
           h: tall ? "{layout.region.body.h}" : "{layout.region.tiles.h}",
           rotation: 0,
           flipH: false,
