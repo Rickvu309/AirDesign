@@ -1,0 +1,408 @@
+{
+  "block": "cycle",
+  "definition": "sha256:b2a7e4b722847cb61a9dea65e29641a3f72d60bb74a2914c30efa2f4ad5f505e",
+  "checklist": "sha256:7a2e552e6cf3094abadf735615b40622cd725d1610b76d6b604a1ef8786c53f4",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "The upper-left arrow returns from Sales per seller rise to More sellers join, closing the four-box circuit."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "Higher sales per seller feed back into more sellers joining, which widens choice and draws more buyers again."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "The arrows connect four outer steps."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "Each step is a subject followed by a present-tense verb: sellers join, choice widens, buyers come, and sales rise."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "The four steps share a pale gray fill and the four arrows share a solid slate stroke. The blue accent marks the separate hub."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "The arrowheads lead from top to right to bottom to left and back to top, all clockwise."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four step boxes use matching rectangular dimensions, the same fill, and bold centered labels."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "The central box reads Growth flywheel, naming the feedback loop."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The figure shows a growth cycle with a visible label in every box."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes describe changes in marketplace activity within a flywheel, so C4 typing does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The labels describe market events such as Choice widens, so C4 node responsibilities do not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The four steps refer to sellers, choice, buyers, and sales, so there are no C4 containers or components to identify."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rectangles distinguish steps and the central subject by placement in a cycle, with no C4 shape encoding."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Each arrow leads to a single next step and the cycle contains no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The shared pale fill marks the four cycle steps and the blue fill accents the subject. Neither represents a C4 category."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black text stands clearly against the pale gray step fills and the light blue hub fill."
+      }
+    },
+    "consulting": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "A curved arrow from the left-hand sales step enters the top seller step, completing the loop."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "The arrows show wider choice bringing buyers, raising sales per seller, and bringing in more sellers to widen choice again."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "One connected step sits at each of the top, right, bottom, and left positions."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four labels are simple present-tense statements about changes in the marketplace, including More buyers come and Sales per seller rise."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "Each step has the same light gray fill and each connector the same solid gray stroke. The periwinkle box names the whole loop."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "The connectors go clockwise from sellers to choice to buyers to sales and return to sellers."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "Each peripheral box has the same size, rectangular shape, gray fill, and bold type treatment."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "Growth flywheel appears in the separate center box as the name of the cycle."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each rectangle in the flywheel, including its center, contains a visible name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The arrows link business outcomes in a flywheel, so C4 types do not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The outer labels describe outcomes such as rising sales per seller, so C4 responsibilities do not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The seller and buyer steps are business events and the diagram shows no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The center border accents the flywheel name and conveys no C4 node category."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The four arrows form a single unbranched path with no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The gray boxes are marketplace steps and the blue-bordered box names the loop, so C4 color semantics do not apply."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark navy labels stand out from the light neutral step fills and the light periwinkle center."
+      }
+    },
+    "editorial": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "The upper-left curve carries the flow from Sales per seller rise back into More sellers join."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "The return from higher sales to new sellers restarts the sequence of widening choice and attracting buyers."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "Four beige boxes take part in the arrowed circuit."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "The four step names are subject-plus-present-tense-verb clauses that each state a marketplace change."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "The step fills are uniformly beige and the arcs uniformly solid brown-gray. Terracotta is reserved for the title in the center."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "The right arc leads down, the lower arcs carry the flow back left, and the upper-left arc leads up to the top step, completing a clockwise route."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "The four beige boxes are equal rectangles with matching label weight and centered alignment."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "The terracotta center says Growth flywheel and sits inside the ring of steps."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All five boxes in this flywheel have legible labels."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The figure is a marketplace feedback cycle, so C4 node types do not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The labeled boxes describe changes in sellers, choice, buyers, and sales, so C4 responsibilities do not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes depict market events and the loop title, with no C4 container or component."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The outlined rectangle is the cycle title and the surrounding rectangles are steps, with no C4 shape encoding."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The loop has one successor per step and no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Beige fills the cycle steps and terracotta highlights the subject, so C4 node colors do not apply."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text is clearly visible on the cream step boxes and the muted terracotta center."
+      }
+    },
+    "midnight": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "The light arrow at upper left links the sales box back to the top seller box and closes the loop."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "The seller, choice, buyer, and sales changes feed into one another, with the rise in sales drawing more sellers into the next round."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "Four dark step boxes are joined by the light arrows."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "Every step states a change using a subject and simple present verb, including Choice widens and More sellers join."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "All four steps use the same navy fill and all four arcs use the same solid light stroke. The brighter blue center labels the loop."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "The four light arrowheads advance clockwise through the top, right, bottom, and left steps."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "The four step boxes share the same size, shape, navy fill, and white bold label treatment."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "The blue center is labeled Growth flywheel, the subject of the surrounding circuit."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White lettering visibly names each stage and the center of the flywheel."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The diagram shows a repeating market process, so C4 types do not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The steps are marketplace changes such as More buyers come, with no C4 responsibility fields to assess."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The named stages describe people and sales, with no C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The outline distinguishes the cycle title in the center and does not encode a C4 node shape."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Every step connects directly to the next, with no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The navy fills mark steps and the brighter blue center holds the cycle title, with no C4 color coding."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bright white bold lettering stands out against both the dark navy step fills and the blue center fill."
+      }
+    },
+    "neutral": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "The left-side sales box has an outgoing arrow that enters the top sellers box and completes the circuit."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "The arrow from rising sales to sellers joining indicates that wider choice and increased buyer activity recur."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "The ring contains four labeled steps around its center."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "Each label describes an outcome in the same subject-and-present-tense-verb form."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "The outer steps repeat the same light gray fill while all four connectors repeat the same solid gray stroke. The blue rectangle is the hub."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "The arrowheads take the reader clockwise from sellers through choice, buyers, and sales back to sellers."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four light gray steps have equal rectangular footprints and matching bold label styling."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "The blue-bordered central rectangle reads Growth flywheel and names the entire cycle."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box in the growth cycle has visible text naming what it represents."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The visible labels and circuit depict a business feedback loop, so C4 typing does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The boxes state successive business outcomes, so there are no C4 node responsibilities to describe."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The diagram has market steps and a hub title, with no C4 container or component."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The outlined center names the flywheel and the other rectangles form its circuit, with no C4 shape semantics."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The route has four direct links and no places where it branches through a BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The blue tint sets off the hub and the gray boxes mark steps, with no C4 color categories."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold text has strong visual contrast against both the near-white gray steps and the light blue hub."
+      }
+    },
+    "technical": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "The arrow leaving the left-hand two-line sales label leads back into More sellers join at the top."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "The sales increase feeds another round of sellers joining, widening choice and drawing buyers again."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "Four outer cards participate in the loop, including the wrapped sales step at left."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "Sellers join, choice widens, buyers come, and sales rise each use a subject and a present-tense verb to state a change."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "The four step boxes share one pale blue-gray fill, and all connectors use solid slate strokes. The darker blue-gray fill identifies the hub visually."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "The arrowheads progress clockwise from the top box to the right, bottom, and left boxes and then return to the top."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four steps have matching box dimensions and label weight, including the left label that wraps to a second line."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "The middle box reads Growth flywheel and identifies the subject of the outer steps."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box has a visible label, including the full two-line Sales per seller rise."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The four boxes describe marketplace changes linked in a cycle, so C4 type labels do not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The boxes name market events rather than software roles, so C4 responsibility descriptions do not apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The visible cycle stages are business changes, with no C4 container or component shown."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The blue border frames the flywheel title and encodes no C4 shape category."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Every outer box has one outgoing arrow and the diagram shows no BPMN gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The pale boxes are cycle steps and the accent box names the loop, so C4 color coding does not apply."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold lettering reads clearly against the pale blue-gray step boxes and the muted blue-gray hub."
+      }
+    }
+  }
+}
