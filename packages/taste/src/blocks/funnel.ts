@@ -3,7 +3,7 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock } from "./definition.js"
 
-const rules = blockRules({ fewest: 3, most: 6, neck: 0.4, names: 1, funnel: 2, notes: 1.5, words: 1 })
+const rules = blockRules({ fewest: 3, most: 6, neck: 0.4, names: 1, funnel: 2, notes: 1.5, cone: 1, words: 1.4 })
 
 const forms = ["beside", "compact"] as const
 type Form = (typeof forms)[number]
@@ -56,7 +56,7 @@ function lane(kit: Kit, at: number, count: number, words: string, form: Form): L
     name: `Lane ${String(at + 1)}`,
     props: {
       sizing: { w: "fill", h: "fill" },
-      cell: { row: at, col: columns[form].lanes },
+      cell: { row: at * 2, col: columns[form].lanes, rowSpan: 2 },
       layout: {
         mode: "grid",
         columns: kept.map(({ share }) => ({ fr: share })),
@@ -123,12 +123,12 @@ function drop(kit: Kit, given: readonly Stage[], at: number, form: Form): readon
       type: "frame",
       name: `Drop ${String(at + 1)}`,
       props: {
-        sizing: { w: "fill", h: form === "beside" ? "fill" : "hug" },
-        ...(form === "beside" ? { cell: { row: at, col: columns.beside.drops } } : {}),
+        sizing: { w: "fill", h: "fill" },
+        cell: { row: at * 2 - 1, col: form === "beside" ? columns.beside.drops : columns.compact.names, rowSpan: 2 },
         layout:
           form === "beside"
             ? { mode: "column", gap: "{space.050}", padding: none, align: "center-left" }
-            : { mode: "row", gap: "{space.150}", padding: none, align: "top-left" },
+            : { mode: "row", gap: "{space.150}", padding: none, align: "center-left" },
       },
       children: said,
     },
@@ -147,9 +147,9 @@ export const funnel = defineBlock({
     stages: stages(
       [
         { name: "Leads", count: 12400, reason: "" },
-        { name: "Qualified", count: 3720, reason: "Outside the target segment" },
-        { name: "Proposal sent", count: 890, reason: "No budget this year" },
-        { name: "Won", count: 214, reason: "Lost on price or timing" },
+        { name: "Qualified leads", count: 3720, reason: "No fit with the target segment" },
+        { name: "Proposals sent", count: 890, reason: "No budget this year" },
+        { name: "Deals won", count: 214, reason: "No agreement on price or timing" },
       ],
       { min: rules.fewest, max: rules.most },
     ),
@@ -178,8 +178,8 @@ export const funnel = defineBlock({
           columns:
             form === "beside"
               ? [{ fr: rules.names }, { fr: rules.funnel }, { fr: rules.notes }]
-              : [{ fr: rules.words }, { fr: rules.words }],
-          rows: given.map(() => ({ fr: 1 })),
+              : [{ fr: rules.cone }, { fr: rules.words }],
+          rows: given.flatMap(() => [{ fr: 1 }, { fr: 1 }]),
           gap: "{space.100}",
           padding: none,
         },
@@ -191,10 +191,10 @@ export const funnel = defineBlock({
           name: `Stage ${String(at + 1)}`,
           props: {
             sizing: { w: "fill", h: "fill" },
-            cell: { row: at, col: columns[form].names },
+            cell: { row: at * 2, col: columns[form].names, rowSpan: 2 },
             layout: {
               mode: "column",
-              gap: "{space.050}",
+              gap: 0,
               padding: none,
               align: form === "beside" ? "center-right" : "center-left",
             },
@@ -205,11 +205,10 @@ export const funnel = defineBlock({
               text: name,
               align: form === "beside" ? "right" : "left",
             }),
-            ...(form === "compact" ? dropped : []),
           ],
         }
         const words = !counted ? "" : typeof count === "number" ? grouped.format(count) : notMeasured
-        return [stage, lane(kit, at, given.length, words, form), ...(form === "beside" ? dropped : [])]
+        return [stage, lane(kit, at, given.length, words, form), ...dropped]
       }),
     }
   },

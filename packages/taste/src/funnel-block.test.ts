@@ -96,6 +96,21 @@ describe("the funnel", () => {
     }
   })
 
+  it("sets each stage's name level with its count, and each drop on the line between the two stages it falls between", () => {
+    const funnel = drawn({ stages: pipeline })
+    const middle = ({ y, h }: Box) => y + h / 2
+    for (const at of [1, 2, 3, 4]) {
+      const tier = funnel.box(`Tier ${String(at)}`)!
+      expect(middle(funnel.box(`Name ${String(at)}`)!)).toBeCloseTo(middle(tier), 0)
+      expect(middle(funnel.box(`Value ${String(at)}`)!)).toBeCloseTo(middle(tier), 0)
+    }
+    for (const at of [2, 3, 4]) {
+      const above = funnel.box(`Tier ${String(at - 1)}`)!
+      const below = funnel.box(`Tier ${String(at)}`)!
+      expect(middle(funnel.box(`Drop ${String(at)}`)!)).toBeCloseTo((above.y + above.h + below.y) / 2, 0)
+    }
+  })
+
   it("draws a screen by criteria with no counts, and marks one missing count without inventing a drop", () => {
     const screen = drawn({
       stages: [
