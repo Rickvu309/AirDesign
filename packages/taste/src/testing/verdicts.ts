@@ -37,7 +37,7 @@ export function standing(sheet: Sheet, filed: readonly Filed[]): readonly string
   const current = filed.filter((each) => !stale.includes(each)).map(({ verdict }) => verdict)
   const problems = stale.map(
     ({ file, verdict }) =>
-      `${file} is stale: the block or its checklist changed after ${verdict.judge.model} judged it. Judge it again and replace the file.`,
+      `${file} is stale: the block's drawing or its checklist changed after ${verdict.judge.model} judged it. Judge it again and replace the file.`,
   )
   if (vendorsOf(current).size < 2)
     return [
