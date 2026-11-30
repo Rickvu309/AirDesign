@@ -1,0 +1,384 @@
+{
+  "block": "questions-and-answers",
+  "definition": "sha256:2c45751b2734008d3315e68ac925d84ab00217cb813182cf4a9a4e488561b337",
+  "checklist": "sha256:de7f275433f3b98b922abb84c574c7612285171ccd10c185b256c179866567bc",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "Four first-person worries a support team would voice: 'Will anyone lose their job?', 'When does the move happen?', 'Who pays to relocate?', 'What happens to waiting times?'; none is a retitled section heading."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "Answers open with the verdict or fact: 'No.', 'In two waves:', 'We do,', 'They should fall from 6 hours to 2,' with the reason only after."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions are bold dark text in a left column at x=120, the regular-weight answers sit in a separate column at x=712, so the left column reads alone."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each answer is on the same baseline as its question (e.g. 'Who pays to relocate?' beside 'We do, up to EUR 8,000...'), four rows in matching order."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "Title 'Moving support to Porto: what the team will ask' and all four questions concern that move (jobs, timing, relocation cost, waiting times)."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Every answer fits on one line, the longest being 'They should fall from 6 hours to 2, because every shift is fully staffed.'"
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Plain sentences with concrete numbers (140 agents, EUR 8,000, 6 hours to 2); no adjectives or promotional wording."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart on this slide, so the rule does not apply; the slide does carry a bold title at the top-left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is shown (only a question-and-answer list), so the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart is present; the slide title is nine words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart is present; the title does start with the subject 'Moving support to Porto'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart and no subtitle appear on the slide, so there is nothing to qualify."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram; it is a two-column list, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit appears; the only figures are inline in answers, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on a plain white background, clearly above 4.5:1 for both the bold questions and the regular answers."
+      }
+    },
+    "consulting": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "The questions ('Will anyone lose their job?', 'Who pays to relocate?', 'What happens to waiting times?') are what staff would ask about a site move, in everyday words."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "Each answer begins with the answer: 'No.', 'In two waves:', 'We do,', 'They should fall from 6 hours to 2,' and explains afterward."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions are set in bold near-black type in their own left column, clearly heavier than the right-hand answers."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Answers sit on the same row as their question in the right column, four rows in the same order top to bottom."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "The title names the Porto support move and all four questions are about that move."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "All four answers are a single line each, none wrapping to a second line."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Direct, plain statements such as 'We do, up to EUR 8,000 a person plus three months' rent.' with no sales tone."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on the slide so the rule cannot apply; a bold navy title sits at the top-left anyway."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no finding-led chart, only a Q&A list, so this rule is not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; the slide's title is only nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; the title opens with the subject 'Moving support to Porto' regardless."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart or subtitle is on the slide; nothing needs statistical context."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy text on a pure white background gives very high contrast for questions, answers and title."
+      }
+    },
+    "editorial": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "The four questions read as things a worried employee would say aloud: job loss, timing, who pays, waiting times; they are not section labels in question form."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "'No. All 140 agents...' and 'We do, up to...' lead with the direct answer; 'They should fall from 6 hours to 2,' leads with the claim before the because-clause."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Bold dark questions form a left column on the cream background, visibly separate from the lighter-weight answer column."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each answer shares a baseline with its question across four evenly spaced rows in the same order."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "Title 'Moving support to Porto: what the team will ask' covers all four questions, which are all about the Porto move."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "No answer wraps; each is one line of text next to its question."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Short plain sentences with numbers and no marketing language, for example 'In two waves: billing in March, then technical support in June.'"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart here, so the rule cannot apply; a bold title still heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart exists on this Q&A slide, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart exists; the title is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart exists; the title leads with 'Moving support to Porto' anyway."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or chart is visible, so there is no measure or period to identify."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on a warm off-white background reads at high contrast for title, questions and answers."
+      }
+    },
+    "midnight": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "Questions like 'Will anyone lose their job?' and 'Who pays to relocate?' are in the words staff would use, not heading rewrites."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "Answers start with 'No.', 'In two waves:', 'We do,' and 'They should fall from 6 hours to 2,' putting the answer before any explanation."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions are bold white text in a left column, while the answers are lighter-weight in a separate column to the right."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each answer is level with its question across four rows, in the same order."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "The title names the Porto move and every question is about it."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Each answer is a single line; the longest ends at x=1546 without wrapping."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Plain, factual sentences with figures (140 agents, EUR 8,000, 6 hours to 2) and no hype."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on this slide so the rule does not apply; a bold white title sits at the top-left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is present; the slide is a Q&A list."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart is shown; the title is nine words in any case."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart is shown; the title still starts with the subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or chart appears, so there is nothing to specify."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White text on a very dark navy background (about #0f1626) is far above 4.5:1 for every line on the slide."
+      }
+    },
+    "neutral": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "The questions are ones a support agent would ask in their own words about job security, timing, who pays and waiting times."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "'No.' opens the first answer, 'In two waves:' the second, 'We do,' the third and 'They should fall from 6 hours to 2,' the fourth; reasons follow."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Bold near-black questions are aligned in their own left column, distinct from the regular-weight answer column."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Answers are on the same line as their question in four rows, in the same order."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "Every question concerns the Porto move named in the title."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "No answer wraps; each fits on one line."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Answers are plain sentences with concrete numbers, with no sales language."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears, so the rule cannot apply; the slide has a bold title at top-left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is on the slide, so the rule is not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; the title is nine words in any case."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; the title still opens with 'Moving support to Porto'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle and no chart, so nothing needs a measure or period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This slide is not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This slide is not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on a white background gives contrast well above 4.5:1."
+      }
+    },
+    "technical": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "'Will anyone lose their job?', 'When does the move happen?', 'Who pays to relocate?' and 'What happens to waiting times?' are genuine audience questions, not retitled headings."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "Each answer leads with a yes/no, a timing, a payer or a number: 'No.', 'In two waves:', 'We do,', 'They should fall from 6 hours to 2,'."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions are bold dark navy in a left-hand column that can be scanned alone, answers are in a lighter weight at x=712."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each answer lines up on the same row as its question, four rows, same order."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "The title says 'Moving support to Porto' and all four questions are about that move."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "All answers are one line each, the longest reaching x=1594 without wrapping."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Plain wording and concrete figures, for example 'We do, up to EUR 8,000 a person plus three months' rent.'"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is shown, so this rule cannot apply; the slide does have a bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is present on this Q&A slide."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; the visible title is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart; the title still puts the subject first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or chart is on the slide, so there is nothing to qualify."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide is not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on a near-white background is clearly above 4.5:1 for all text, including the lighter-weight answers."
+      }
+    }
+  }
+}

@@ -188,6 +188,7 @@ const withoutRepeatedItems: ReadonlySet<string> = new Set([
   "pros-and-cons",
   "screenshot",
   "share-box",
+  "situation-complication-resolution",
   "statement",
   "swot",
   "two-by-two",

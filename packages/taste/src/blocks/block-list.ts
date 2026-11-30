@@ -17,6 +17,7 @@ import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
+import { findingsAndImplications } from "./findings-and-implications.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
 import { gantt } from "./gantt.js"
@@ -52,6 +53,7 @@ import { processFlow } from "./process-flow.js"
 import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
+import { questionsAndAnswers } from "./questions-and-answers.js"
 import { rankedList } from "./ranked-list.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
@@ -59,6 +61,7 @@ import { scenarioComparison } from "./scenario-comparison.js"
 import { scorecard } from "./scorecard.js"
 import { screenshot } from "./screenshot.js"
 import { shareBox } from "./share-box.js"
+import { situationComplicationResolution } from "./situation-complication-resolution.js"
 import { slope } from "./slope.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statStrip } from "./stat-strip.js"
@@ -97,6 +100,7 @@ export const definitions = [
   doAndDont,
   dotPlot,
   driverEquation,
+  findingsAndImplications,
   flowchart,
   funnel,
   gantt,
@@ -132,6 +136,7 @@ export const definitions = [
   progressBars,
   prosAndCons,
   pyramid,
+  questionsAndAnswers,
   rankedList,
   recommendation,
   roadmap,
@@ -139,6 +144,7 @@ export const definitions = [
   scorecard,
   screenshot,
   shareBox,
+  situationComplicationResolution,
   slope,
   stackedColumn,
   statement,
