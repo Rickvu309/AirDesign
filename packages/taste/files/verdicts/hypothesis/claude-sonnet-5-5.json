@@ -1,0 +1,528 @@
+{
+  "block": "hypothesis",
+  "definition": "sha256:163d84c6c880cbf87409623ecef101522b577d2e39109830d3885d18d91e42fa",
+  "checklist": "sha256:387beb3c5bfec3ee63a6a5c29aebd50f06dbd1f5e6ae8c509afd91c33f0201de",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "All three, such as 'Customers pay EUR 4.90 for delivery within two hours', are assertions that data could contradict."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The 'What would prove it' column gives the data in each row: pilot baskets against four matched stores, a price test on 3,000 app orders, two Lyon store closures."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Thresholds are stated: at least 10% in row one, 'proof is orders falling less than 15%' in row two, under 2% in row three."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Each hypothesis makes one claim (basket rise, price acceptance, closure cost) with no 'and' joining two claims."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "The Status column uses Supported, Not yet tested and Rejected, a small fixed set."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each answer would change a decision: roll out same-day delivery, set the delivery price, close the weakest stores."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No column holds standalone numeric cells; the numbers sit inside text sentences, so the rule does not apply."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The hypothesis and evidence text cells are flush left in their columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No column of comparable numeric cells exists; the figures are in prose, so nothing is mismatched."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The decimals 4.90 and 3.4 are above one, so no leading zero is missing."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are split by hairlines with padding and no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every cell has content, so there is no missing value needing an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white and the slate header are well above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags read Supported, Not yet tested and Rejected, at most three words and 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag, including 'Not yet tested', sits on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The labels Supported, Not yet tested and Rejected are descriptive status words."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter of each label is capitalised, as in 'Not yet tested'."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The status is spelled out in the tag text, and the three tags share the same pale grey fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag's text sits on the same baseline as the first line of its row's hypothesis and evidence text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags use the same light grey-green fill; no status repeats with a different fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold tag text on the very pale grey fill gives strong contrast."
+      }
+    },
+    "consulting": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Each hypothesis, such as 'Closing the five weakest stores costs under 2% of group sales', is a testable statement."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The middle column names the data: 14% against 3% in four matched stores over eight weeks, a price test on 3,000 app orders, and the Lyon closures."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Cut-offs are shown: at least 10%, orders falling less than 15%, under 2% of group sales."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Each row tests a single claim; none joins two claims with 'and'."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Status tags use only Supported, Not yet tested and Rejected."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each outcome decides a choice: the delivery rollout, the EUR 4.90 price, and whether to close stores."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There are no standalone numeric columns; figures live in sentences, so the rule is not triggered."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text cells in the first two columns start at the same left edge on each row."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numeric column exists to compare; figures are embedded in prose."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The only decimals, 4.90 and 3.4, are greater than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline dividers and padding separate rows with no blank rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All nine cells are filled, so no missing value arises."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text and a mid-grey header on white are well above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The longest tag is 'Not yet tested', three words and 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All three tags render on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Supported, Not yet tested and Rejected are descriptive status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels are in sentence case, with only the first word capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Meaning is carried by the words in the tags; the fills are the same light grey."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag lines up with the top line of text in its row at the same height."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The three tags share one light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black tag text on the pale grey fill is clearly legible."
+      }
+    },
+    "editorial": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Each hypothesis, for example 'Same-day delivery raises the average basket by at least 10% in city stores', is a falsifiable statement and none is a question."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Evidence is named in each row: matched stores over eight weeks, 3,000 app orders in March, the two Lyon store closures."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Thresholds are visible: 'at least 10%', 'proof is orders falling less than 15%', 'under 2%'."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Each hypothesis tests one thing, with no 'and' joining claims."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "The tags use Supported, Not yet tested and Rejected, one small set."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "The pricing, rollout and closure decisions each depend on the answer."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The table has no numeric-only column; figures appear inside sentences."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Hypothesis and evidence text are flush left in their columns on every row."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No column of comparable numeric cells exists, so precision cannot be mismatched."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The decimals 4.90 and 3.4 are above one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Only hairlines and padding divide the rows; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every cell has content, so there is nothing to mark as missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text and the brown-grey header on the cream ground read at well over 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one to three words, with 'Not yet tested' the longest at 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag fits on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Supported, Not yet tested and Rejected describe where each test stands."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first word is capitalised in each tag."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words alone state the status, and all tags share the same beige fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag's text height matches the first line of the row's text across the columns."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags carry the same beige fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark tag text on the pale beige fill has high contrast."
+      }
+    },
+    "midnight": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "All three are assertions that could prove false, such as 'Customers pay EUR 4.90 for delivery within two hours'."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "Each row's evidence column shows the data or test: pilot baskets in four matched stores, a price test on 3,000 orders, the Lyon closures."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "At least 10%, 'proof is orders falling less than 15%' and under 2% give clear cut-offs."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "Every hypothesis holds one claim only."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "The pill tags say Supported, Not yet tested or Rejected, a fixed small set."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each outcome would change what is rolled out, priced or closed."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There are no pure numeric cells in any column; the numbers sit in prose."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "White text cells are left-aligned at a common margin in each column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numeric column exists to compare precision across."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal below one appears; 4.90 and 3.4 are above one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Faint hairlines and padding separate rows with no blank rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No cell is empty, so no missing value needs an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text and light slate headers on the dark navy background are very high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The pill labels are two or three words and under 20 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each pill, including 'Not yet tested', stays on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Supported, Not yet tested and Rejected are descriptive status words."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first word of each label is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The tag wording gives the status, and the fills are identical across the three pills."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each pill sits level with the first line of text in its row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three pills are the same slightly lighter navy fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White tag text on dark navy pills is clearly high contrast."
+      }
+    },
+    "neutral": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Each row, such as 'Closing the five weakest stores costs under 2% of group sales', is a claim that could turn out false."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The middle column names the data in each row: matched-store comparison over eight weeks, a 3,000-order price test, two Lyon closures."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "Thresholds are stated: at least 10%, falling less than 15%, under 2% of group sales."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "No hypothesis joins two claims with 'and'."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Pill tags read Supported, Not yet tested and Rejected, one small set."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "Each result would change the delivery, pricing or store-closure choice."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No column consists of numeric cells; numbers are inside sentences, so the rule is not triggered."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Hypothesis and evidence text begin at one left edge per column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No comparable numeric cells sit in a column, so there is no precision mismatch."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The decimals 4.90 and 3.4 are above one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rules and padding separate the rows; no spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every cell is filled, so nothing is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black text and a mid-grey header on white pass 4.5:1 easily."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The pills are one to three words, the longest 'Not yet tested' at 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "All three pill labels render on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Supported, Not yet tested and Rejected are status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Each label has only its first word capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The status is readable from the tag words; all pills share one light grey fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each pill's text sits level with the first line of its row's text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The three pills use the same light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold text on light grey pills is clear and high contrast."
+      }
+    },
+    "technical": {
+      "hy-claim": {
+        "answer": "yes",
+        "evidence": "Each hypothesis, for instance 'Same-day delivery raises the average basket by at least 10% in city stores', is a statement that data could disprove."
+      },
+      "hy-test": {
+        "answer": "yes",
+        "evidence": "The evidence column shows the data behind each: four matched stores over eight weeks, a price test on 3,000 app orders in March, two Lyon closures."
+      },
+      "hy-threshold": {
+        "answer": "yes",
+        "evidence": "At least 10%, 'proof is orders falling less than 15%' and under 2% state what counts as proof."
+      },
+      "hy-discrete": {
+        "answer": "yes",
+        "evidence": "One claim per row, with no 'and' joining two claims."
+      },
+      "hy-status": {
+        "answer": "yes",
+        "evidence": "Status tags are limited to Supported, Not yet tested and Rejected."
+      },
+      "hy-matters": {
+        "answer": "yes",
+        "evidence": "The answers drive the rollout, the EUR 4.90 price and any store closures."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No column holds standalone numbers; figures are embedded in text so the rule does not apply."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The bold hypothesis text and evidence text are flush left in their columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "There is no numeric column in which precision could differ."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal below one is shown; 4.90 and 3.4 exceed one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are divided by hairlines and padding with no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No cell is blank, so no missing value arises."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text and the slate header on the near-white background are well above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags are brief: Supported, Rejected and 'Not yet tested' at 14 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag is a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Supported, Not yet tested and Rejected describe the state of each test."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first word of each tag label is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The meaning is in the tag words, and the same pale blue-grey fill is on all three."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag lines up with the first line of the hypothesis and evidence text beside it."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags share the same pale blue-grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold text on the pale fill has strong contrast."
+      }
+    }
+  }
+}
