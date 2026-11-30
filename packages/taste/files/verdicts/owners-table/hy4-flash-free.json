@@ -1,0 +1,552 @@
+{
+  "block": "owners-table",
+  "definition": "sha256:2a64e96cb3636b4e34285164f0a589837b5907a903f680937fdc8aa82ae9545c",
+  "checklist": "sha256:ede708bd54fa0f4a4ca31f6fafb63ebbdc1fb48cb8f076fadf312f1cf7930c1f",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "Each of the five rows has one A — Finance alone on the budget row, and Operations or Technology via R/A on two others."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "Every row carries an R: Operations on budget, People on crew training, and R/A cells on stores and the app."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "The line above the table spells out R Responsible, A Accountable, C Consulted and I Informed."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Filled cells hold only R, A, C, I or the R/A pairing, and unused intersections such as People on the stores row are blank."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "All five task names start with a verb — Set, Choose, Hire, Set up, Report — in the same verb-plus-object form."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "The column heads are Operations, Finance, People and Technology, all functions rather than individuals."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "There are five task rows and four role columns, under the ten-task and six-role caps."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "Cells distribute RACI participation across four functions; there is no date or single-owner plan column."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "This RACI grid has no numeric cells, so there are no numeric edges to align."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Task names and column heads are set flush left in their cells."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers appear, so comparable figures cannot differ in precision."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal values smaller than one appear anywhere in the table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin grey rules divide the rows; no empty spacer row or column is inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy text on white measured about 14:1 and the blue A letters about 6.4:1, both above AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 'Task' header names the left column and each function header names its own column of letters."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Heads like People and Technology use the same plain wording as the key's role names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every header, key entry and cell letter is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart is present and no long category name needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or beside-bar labels on this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "No chart categories exist, and the type shown is a clean sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key defines R, A, C and I; R/A only pairs two letters already defined."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Key, headers and cell letters are dark on white with measured ratios above 6:1."
+      }
+    },
+    "consulting": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "One A sits in each row: Finance on budget, Operations and Technology through the two R/A cells."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "Each row has a doer — an R in the budget, crew and results rows and R/A in the other two."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "R Responsible, A Accountable, C Consulted and I Informed are defined in the line above the table."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Only the keyed letters and R/A fill cells; the People cell on the stores row, for example, is blank."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "The five tasks all open with a verb and follow the same naming pattern down the column."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "Operations, Finance, People and Technology are named as functions, not as named individuals."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Five tasks and four columns stay inside the ten-task and six-role limits."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "The point is shared responsibility across functions; no dates or one-owner-per-action columns appear."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The table contains letters only, so no numeric right edges need checking."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Task text and the taupe column heads sit left-aligned in their cells."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "There are no figures in the cells, so precision is not at issue."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal smaller than one occurs in this table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Faint horizontal rules separate rows without any blank spacer row or column."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white measured about 17:1 and the bright blue A letters about 5.7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Task head identifies the left column and each function head identifies the letters beneath it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heads use everyday function names that match the plain wording of the key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the key, headers and rows runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart or long category label is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear, so there are no bar-side label boxes to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There is no chart category text, and the visible text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R, A, C and I are all defined above; the R/A cells combine only those defined letters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Key and header text are dark on white and the highlighted letters clear 5:1."
+      }
+    },
+    "editorial": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "Every row shows a single accountable letter, with the rust A or R/A marking just one per task."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "All five rows include an R, either alone or inside the R/A cells."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "The key above the table lists R Responsible, A Accountable, C Consulted and I Informed."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Cells use only R, A, C and I, including the R/A pair, with blanks where a function has no role."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "Set, Choose, Hire, Set up and Report open the five tasks in a consistent verb-first style."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "The heads Operations, Finance, People and Technology each name a team or function."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Five task rows and four role columns fit within the stated maximums."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "The grid is about how functions share each task, with no dates or per-action owner column."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There are no numeric entries in this RACI table."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Task labels and headers are aligned left in their columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers are shown, so precision cannot vary."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The table holds no decimals at all."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rules divide the rows and no empty spacer row or column is present."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on the warm cream background is about 15:1 and the rust letters about 5.3:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Task head and the four function heads make clear what each column names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heads and key use ordinary words such as Finance and People without jargon."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including the key, is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing here is a chart category, so there is no long name to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or adjacent category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "No chart labels exist; the table typeface is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All four letters are spelled out in the key, so no abbreviation is invented to save space."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Key, heads and cell letters read dark on cream or cream on rust at ratios above 5:1."
+      }
+    },
+    "midnight": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "One A appears per row — the blue A or the A inside R/A — so accountability is single."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "Each task row includes an R, including the two R/A cells, so someone performs the work."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "Above the grid the key defines R Responsible, A Accountable, C Consulted and I Informed."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Only the defined letters and their R/A combination fill cells, with blanks for non-participating functions."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "Every task label begins with a verb and uses the same phrasing pattern."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "Operations, Finance, People and Technology name functions, not individual people."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Five tasks and four roles are shown, within the 10-task and 6-role limits."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "Cells show shared RACI participation and there are no dates or single-owner plan fields."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells exist in this dark-styled RACI table."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Task names and headers are left-aligned in their columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No figures appear, so there is no precision to compare."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "There are no decimal numbers smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Subtle horizontal rules separate the rows without blank spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the navy background is about 16.7:1 and the blue A letters about 6.7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Task head and the four function heads tell the reader what each column names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Heads and key entries use plain terms like People and Technology."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and key text run horizontally across the slide."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories are present, so no name needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars and therefore no bar-category labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There is no chart category text; the type is a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key defines R, A, C and I, and R/A is only a pairing of two of them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark background and the blue accents all exceed 6:1."
+      }
+    },
+    "neutral": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "Each row contains exactly one A, either on its own or as part of an R/A cell."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "Every row shows an R — on budget, crews and results, or inside R/A on stores and the app."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "The four letters are spelled out as Responsible, Accountable, Consulted and Informed above the table."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Filled cells are limited to the keyed letters and R/A; non-participating cells are left empty."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "The tasks are verb-led (Set, Choose, Hire, Set up, Report) and worded consistently."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "Column heads name four functions rather than naming individual staff."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Five tasks and four role columns sit comfortably below the stated caps."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "The content is RACI sharing across functions, not a dated plan with one owner per action."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There are no numbers in the cells, so alignment of numerics is not applicable."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Task text and gray headers are flush left."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numeric values are present to compare for precision."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals below one appear in the table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light rules mark row boundaries with no added empty rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white is about 17:1 and the blue A letters about 5.9:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Task header and each function header clearly identify what their column contains."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain-language heads such as Operations and Finance match the plain key wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every piece of text in the key and table is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There is no chart category name that could be too long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars are drawn, so no beside-bar labels are present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "No chart labels exist, and the visible type is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R, A, C and I are defined in the key; nothing new is coined for the cells."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Headers, key and letters are dark on white with ratios near or above 6:1."
+      }
+    },
+    "technical": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "Each of the five rows has a single A, with two of them shown inside R/A cells."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "All rows contain an R, including the wrapped 'Hire and train store crews' row with R under People."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "R Responsible, A Accountable, C Consulted and I Informed are defined just above the table."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Cells contain only the defined letters or R/A, with blanks such as Technology on the crews row."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "All five tasks start with a verb and follow the same pattern; the crew task merely wraps onto two lines."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "The four heads Operations, Finance, People and Technology are functions rather than individuals."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Five tasks and four roles are displayed, within the 10 and 6 maximums."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "The table allocates roles to shared tasks and contains no dates or single-owner columns."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "This table has no numeric cells, so there is nothing to align."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Task names and headers are left-aligned in their columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers are present, so precision is not in question."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal values occur in any cell."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules divide the rows, with no empty spacer rows or columns inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the pale blue-white background is about 16:1 and the blue A letters about 7.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Task head and the function heads make each column's target clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heads and key use plain words such as People and Technology with no invented jargon."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All header, key and cell text is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories exist, so there is no long category label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars or label boxes appear on the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There are no chart labels, and the table text is a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key establishes R, A, C and I; R/A uses only those established letters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Key, heads and cell letters are dark on the light background at ratios above 7:1."
+      }
+    }
+  }
+}

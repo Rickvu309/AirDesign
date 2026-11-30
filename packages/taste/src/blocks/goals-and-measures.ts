@@ -1,0 +1,300 @@
+import { BlockPropertyError, blockRules, filled, type Item, items, keysOf } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import type { states } from "../parts/status-mark.js"
+import { defineBlock } from "./define-block.js"
+import { type Grid, ruledRows, shared, stacked, underRule } from "./table.js"
+
+type Measure = Item<"goal" | "measure" | "baseline" | "target" | "progress" | "status">
+
+const goalRules = blockRules({ fewest: 2, most: 5, measuresEach: 3, rows: 8, whole: 100 })
+const reporting = blockRules({ goal: 0.17, measure: 0.27, baseline: 0.11, target: 0.11, progress: 0.19, status: 0.15 })
+const setting = blockRules({ goal: 0.26, measure: 0.4, baseline: 0.17, target: 0.17 })
+const statuses: Readonly<Record<string, (typeof states)[number]>> = {
+  "On track": "positive",
+  "At risk": "caution",
+  Behind: "negative",
+}
+const statusWords = Object.keys(statuses)
+const percent = /^(\d{1,3}(?:\.\d+)?)\s*%?$/u
+const gutter = "{space.200}"
+const band = "{space.150}"
+const noBaseline = "No baseline yet"
+const noData = "No data yet"
+const noStatus = "Status to be confirmed"
+const valueBox = { x: 0, y: 0, w: "{sizing.percent}", h: 0, rotation: 0, flipH: false, flipV: false } as const
+const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
+
+const advice = "Keep the main measure for each goal on this slide and move the rest to a backup slide."
+
+type Column = keyof typeof reporting
+
+const figures: readonly Column[] = ["baseline", "target"]
+const alignOf = (column: Column) => (figures.includes(column) ? "end" : "start")
+
+function progressOf(measure: Measure): number | undefined {
+  const said = measure.progress.trim()
+  if (said === "") return undefined
+  const found = percent.exec(said)
+  const value = found === null ? Number.NaN : Number(found[1])
+  if (!(value >= 0 && value <= goalRules.whole))
+    throw new BlockPropertyError(
+      "measures",
+      `goals-and-measures: give the progress of ${JSON.stringify(measure.measure)} as the share of the way from its baseline to its target, 0 to 100, not ${JSON.stringify(said)}.`,
+    )
+  return value
+}
+
+function statusOf(measure: Measure): string {
+  const said = measure.status.trim()
+  if (said === "") return ""
+  const status = statusWords.find((each) => each.toLowerCase() === said.toLowerCase())
+  if (status === undefined)
+    throw new BlockPropertyError(
+      "measures",
+      `goals-and-measures: give the status of ${JSON.stringify(measure.measure)} as On track, At risk or Behind, or leave it empty, not ${JSON.stringify(said)}.`,
+    )
+  return status
+}
+
+function goalsOf(measures: readonly Measure[]) {
+  const goals: { goal: string; measures: Measure[] }[] = []
+  for (const measure of measures) {
+    const last = goals.at(-1)
+    if (last !== undefined && last.goal === measure.goal) last.measures.push(measure)
+    else goals.push({ goal: measure.goal, measures: [measure] })
+  }
+  const names = goals.map(({ goal }) => goal)
+  const repeated = names.find((name, at) => names.indexOf(name) !== at)
+  if (repeated !== undefined)
+    throw new BlockPropertyError(
+      "measures",
+      `goals-and-measures: list the measures of the goal ${JSON.stringify(repeated)} together, one goal after another.`,
+    )
+  const empty = measures.find(({ goal, measure }) => goal.trim() === "" || measure.trim() === "")
+  if (empty !== undefined)
+    throw new BlockPropertyError(
+      "measures",
+      "goals-and-measures: name every goal and every measure. A goal without a measure is a statement or a takeaway.",
+    )
+  const untargeted = measures.find(({ target }) => target.trim() === "")
+  if (untargeted !== undefined)
+    throw new BlockPropertyError(
+      "measures",
+      `goals-and-measures: give ${JSON.stringify(untargeted.measure)} a target. For headline figures alone use the kpi block.`,
+    )
+  if (goals.length < goalRules.fewest || goals.length > goalRules.most)
+    throw new BlockPropertyError(
+      "measures",
+      `goals-and-measures: give two to five goals, not ${String(goals.length)}. ${goals.length < goalRules.fewest ? "One goal with its measures reads better as progress bars or a kpi." : advice}`,
+    )
+  const crowded = goals.find((each) => each.measures.length > goalRules.measuresEach)
+  if (crowded !== undefined)
+    throw new BlockPropertyError(
+      "measures",
+      `goals-and-measures: give ${JSON.stringify(crowded.goal)} at most three measures. ${advice}`,
+    )
+  if (measures.length > goalRules.rows)
+    throw new BlockPropertyError("measures", `goals-and-measures: show at most eight measures. ${advice}`)
+  return goals
+}
+
+export const goalsAndMeasures = defineBlock({
+  name: "goals-and-measures",
+  need: "plan",
+  purpose: "Say what success means and how far along it is.",
+  guidance:
+    "One row per measure: its goal, the measure as a quantity with its unit, its baseline, its target by the year in by, and, when reporting, its progress as the share of the way from baseline to target (0 to 100) and its status On track, At risk or Behind. Measures of one goal sit together and the goal is named once. Name each goal as an outcome. Leave progress and status empty on every measure to set goals; an empty baseline reads No baseline yet. Two to five goals, at most three measures each and eight in all. For headline figures alone use kpi, to rate items on shared criteria use the scorecard, and for progress without baselines use progress bars.",
+  layout: "grid",
+  minimum: blockRules({ w: 1248 }),
+  props: {
+    by: filled("2027", "the year or date every target is due by, such as 2027 or Q4 2026"),
+    measures: items(
+      ["goal", "measure", "baseline", "target", "progress", "status"],
+      [
+        {
+          goal: "Faster delivery",
+          measure: "Orders delivered in two days, %",
+          baseline: "38%",
+          target: "80%",
+          progress: "55",
+          status: "On track",
+        },
+        {
+          goal: "Faster delivery",
+          measure: "Average delivery time, days",
+          baseline: "4.2",
+          target: "2.0",
+          progress: "41",
+          status: "At risk",
+        },
+        {
+          goal: "Lower costs",
+          measure: "Cost to serve, % of sales",
+          baseline: "12%",
+          target: "9%",
+          progress: "22",
+          status: "Behind",
+        },
+        {
+          goal: "Happier crews",
+          measure: "Crew rating, out of 10",
+          baseline: "6.1",
+          target: "7.5",
+          progress: "64",
+          status: "On track",
+        },
+        {
+          goal: "Happier crews",
+          measure: "Crews staying a full year, %",
+          baseline: "58%",
+          target: "75%",
+          progress: "35",
+          status: "At risk",
+        },
+      ],
+      { min: 1, max: 24 },
+    ),
+  },
+  variants: [],
+  build: ({ by, measures }, kit) => {
+    const goals = goalsOf(measures)
+    const reported = measures.some(({ progress, status }) => progress.trim() !== "" || status.trim() !== "")
+    const shares: Readonly<Partial<Record<Column, number>>> = reported ? reporting : setting
+    const columns = (Object.keys(shares) as Column[]).filter((column) => shares[column] !== undefined)
+    const heads: Readonly<Record<Column, string>> = {
+      goal: "Goal",
+      measure: "Measure",
+      baseline: "Baseline",
+      target: `Target ${by.trim()}`,
+      progress: "Progress to target",
+      status: "Status",
+    }
+    const [, ...inner] = columns
+    const innerShares = inner.map((column) => shares[column]!)
+    const holder = (column: Column, at: number, kind: "head" | "body", children: readonly Child[]): Child => ({
+      type: "frame",
+      name: heads[column],
+      props: {
+        cell: { row: at, col: kind === "head" || column === "goal" ? columns.indexOf(column) : inner.indexOf(column) },
+        sizing: { w: "fill", h: "fill" },
+        layout: {
+          mode: "column",
+          gap: 0,
+          padding: {
+            t: kind === "head" ? 0 : band,
+            r: column === columns.at(-1) ? 0 : gutter,
+            b: band,
+            l: column === "progress" || column === "status" ? gutter : 0,
+          },
+          align: kind === "head" ? "bottom-left" : "top-left",
+        },
+      },
+      children,
+    })
+    const said = (words: string, missing: string, column: Column = "measure") =>
+      words.trim() === ""
+        ? kit.part("cell", { name: "Words", text: missing, emphasis: "muted", align: alignOf(column) })
+        : kit.part("cell", { name: "Words", text: words.trim(), align: alignOf(column) })
+    const inline = (name: string, children: readonly Child[]): readonly Child[] => [
+      {
+        type: "frame",
+        name,
+        props: {
+          sizing: { w: "fill", h: "hug" },
+          layout: { mode: "row", gap: "{space.150}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
+        },
+        children,
+      },
+    ]
+    const progress = (measure: Measure): readonly Child[] => {
+      const value = progressOf(measure)
+      if (value === undefined) return [said("", noData)]
+      return inline("Track", [
+        kit.part("progress-bar", { name: "Bar", share: value / goalRules.whole, emphasis: "emphasised", size: "thin" }),
+        kit.part(
+          "cell",
+          { name: "Value", text: `${String(Math.round(value))}%`, align: "end" },
+          { box: valueBox, sizing: { w: "fixed", h: "hug" } },
+        ),
+      ])
+    }
+    const status = (measure: Measure): readonly Child[] => {
+      const word = statusOf(measure)
+      if (word === "") return [said("", noStatus)]
+      return inline("State", [
+        kit.part("status-mark", { name: "Mark", state: statuses[word] }),
+        kit.part("cell", { name: "Words", text: word }),
+      ])
+    }
+    const entries: Readonly<Record<Exclude<Column, "goal">, (measure: Measure) => readonly Child[]>> = {
+      measure: (measure) => [said(measure.measure, "")],
+      baseline: (measure) => [said(measure.baseline, noBaseline, "baseline")],
+      target: (measure) => [said(measure.target, "", "target")],
+      progress,
+      status,
+    }
+    const measureKeys = keysOf(measures.map(({ measure }) => measure))
+    let at = 0
+    const rowOf = (goal: (typeof goals)[number]): readonly Child[] => [
+      holder("goal", 0, "body", [kit.part("cell", { name: "Words", text: goal.goal, weight: "bold" })]),
+      {
+        type: "frame",
+        name: "Measures",
+        props: {
+          cell: { row: 0, col: 1 },
+          sizing: { w: "fill", h: "hug" },
+          layout: {
+            mode: "grid",
+            columns: shared(innerShares),
+            rows: goal.measures.map(() => "hug" as const),
+            gap: 0,
+            padding: { t: 0, r: 0, b: 0, l: 0 },
+          },
+        },
+        children: goal.measures.flatMap((measure, row) => {
+          const key = measureKeys[at++]!
+          return inner.map((column) => ({
+            ...(holder(
+              column as Exclude<Column, "goal">,
+              row,
+              "body",
+              entries[column as Exclude<Column, "goal">](measure),
+            ) as LayoutFrame),
+            name: `${heads[column]}: ${key}`,
+          }))
+        }),
+      },
+    ]
+    const grid: Grid = (kind) => ({
+      sizing: { w: "fill", h: "hug" },
+      layout: {
+        mode: "grid",
+        columns:
+          kind === "head"
+            ? shared(columns.map((column) => shares[column]!))
+            : shared([shares.goal!, innerShares.reduce((sum, share) => sum + share, 0)]),
+        rows: ["hug"],
+        gap: 0,
+        padding: underRule(kind),
+      },
+    })
+    const root: LayoutFrame = {
+      type: "frame",
+      name: "Goals",
+      props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
+      children: ruledRows(kit, {
+        header: columns.map((column) =>
+          holder(column, 0, "head", [
+            kit.part("cell", { name: "Name", text: heads[column], role: "head", align: alignOf(column) }),
+          ]),
+        ),
+        body: goals.map(rowOf),
+        rowNames: keysOf(goals.map(({ goal }) => goal)).map((key) => `Goal: ${key}`),
+        total: false,
+        grid,
+      }),
+    }
+    return root
+  },
+  advice,
+})
