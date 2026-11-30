@@ -13,6 +13,7 @@ import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { competitorGrid } from "./competitor-grid.js"
 import { compositionBar } from "./composition-bar.js"
+import { concentricCircles } from "./concentric-circles.js"
 import { contact } from "./contact.js"
 import { customerQuote } from "./customer-quote.js"
 import { cycle } from "./cycle.js"
@@ -25,6 +26,7 @@ import { driverEquation } from "./driver-equation.js"
 import { featureMatrix } from "./feature-matrix.js"
 import { findingsAndImplications } from "./findings-and-implications.js"
 import { flowchart } from "./flowchart.js"
+import { framework } from "./framework.js"
 import { funnel } from "./funnel.js"
 import { gantt } from "./gantt.js"
 import { gauge } from "./gauge.js"
@@ -84,6 +86,7 @@ import { stackedColumn } from "./stacked-column.js"
 import { statStrip } from "./stat-strip.js"
 import { statement } from "./statement.js"
 import { swot } from "./swot.js"
+import { swimlaneFlow } from "./swimlane-flow.js"
 import { table } from "./table.js"
 import { takeaways } from "./takeaways.js"
 import { targetAgainstActual } from "./target-against-actual.js"
@@ -97,6 +100,7 @@ import { tiers } from "./tiers.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 import { varianceChart } from "./variance-chart.js"
+import { venn } from "./venn.js"
 import { waterfall } from "./waterfall.js"
 import { weightedScoring } from "./weighted-scoring.js"
 
@@ -116,6 +120,7 @@ export const definitions = [
   comparison,
   competitorGrid,
   compositionBar,
+  concentricCircles,
   contact,
   customerQuote,
   cycle,
@@ -128,6 +133,7 @@ export const definitions = [
   featureMatrix,
   findingsAndImplications,
   flowchart,
+  framework,
   funnel,
   gantt,
   gauge,
@@ -187,6 +193,7 @@ export const definitions = [
   statement,
   statStrip,
   swot,
+  swimlaneFlow,
   table,
   takeaways,
   targetAgainstActual,
@@ -199,6 +206,7 @@ export const definitions = [
   tiers,
   timeline,
   twoByTwo,
+  venn,
   varianceChart,
   waterfall,
   weightedScoring,

@@ -1,0 +1,80 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { block, formats, problemRules, styles } from "./index.js"
+
+const estimate = doom.measureWith({})
+const { theme } = styles.find(({ id }) => id === "consulting")!
+const { size } = formats[0]!
+
+type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+function drawn(props: object) {
+  const grown = doom.doomFromTree({
+    theme,
+    size,
+    slides: [{ children: [block("swimlane-flow", props, { theme, size })] }],
+  })
+  const boxes = new Map<string, Box>()
+  const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }) => {
+    for (const node of resolved) {
+      const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
+      boxes.set(doom.propOf(grown.doom.nodes.get(node.id as doom.NodeId)!, "name") ?? "", box)
+      walk(node.children, box)
+    }
+  }
+  walk(doom.resolveSlide(grown.doom, grown.slides[0]!, estimate), { x: 0, y: 0 })
+  return {
+    box: (name: string) => boxes.get(name)!,
+    problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
+  }
+}
+
+const claim = {
+  lanes: ["Patient", "Clinic"],
+  steps: [
+    { lane: "Patient", step: "Books a visit" },
+    { lane: "Clinic", step: "Sees the patient" },
+    { lane: "Patient", step: "Pays the bill" },
+  ],
+}
+
+const inside = (inner: Box, outer: Box) =>
+  inner.y >= outer.y && inner.y + inner.h <= outer.y + outer.h && inner.x >= outer.x
+
+describe("swimlane-flow", () => {
+  it("puts each step in its owner's lane, left to right in order, from Start to End", () => {
+    const flow = drawn(claim)
+    expect(inside(flow.box("Books a visit"), flow.box("Lane: Patient"))).toBe(true)
+    expect(inside(flow.box("Sees the patient"), flow.box("Lane: Clinic"))).toBe(true)
+    const order = ["Start", "Books a visit", "Sees the patient", "Pays the bill", "End"].map((name) => flow.box(name).x)
+    expect(order).toEqual(order.toSorted((one, two) => one - two))
+    expect(flow.box("Sees the patient to Pays the bill")).toBeDefined()
+    expect(flow.problems()).toEqual([])
+  })
+
+  it("draws its default without a problem", () => {
+    expect(drawn({}).problems()).toEqual([])
+  })
+
+  const refused = (props: object) => () => block("swimlane-flow", props, { theme, size })
+
+  it.each([
+    ["one lane", { lanes: ["Patient"] }, /process flow/],
+    ["a lane named twice", { lanes: ["Patient", "Patient"] }, /named "Patient"/],
+    ["a step in no lane", { steps: [...claim.steps, { lane: "Billing", step: "Sends a bill" }] }, /Owner to be agreed/],
+    ["every step with one owner", { steps: claim.steps.filter(({ lane }) => lane === "Patient") }, /same owner/],
+    [
+      "seven steps along a lane",
+      {
+        steps: Array.from({ length: 8 }, (_, at) => ({
+          lane: at === 7 ? "Clinic" : "Patient",
+          step: `Step ${String(at)}`,
+        })),
+      },
+      /split the process at a hand-off/,
+    ],
+  ])("refuses %s, naming the fix", (_, props, note) => {
+    expect(refused({ ...claim, ...props })).toThrow(note)
+  })
+})

@@ -474,4 +474,29 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     current: "Managed",
     target: "",
   },
+  "concentric-circles": {
+    rings: [{ name: "Health system" }, { name: "Trust" }, { name: "Hospital" }, { name: "Ward" }],
+    focus: "Ward",
+  },
+  "swimlane-flow": {
+    lanes: ["Patient", "Clinic"],
+    steps: [
+      { lane: "Patient", step: "Books a visit" },
+      { lane: "Clinic", step: "Sees the patient" },
+      { lane: "Patient", step: "Pays the bill" },
+    ],
+  },
+  framework: {
+    model: "Digital strategy: three pillars and their enablers",
+    elements: [
+      { name: "Digital producer", findings: "Two software exporters of scale" },
+      { name: "Digital economy", findings: "" },
+      { name: "Digital government", findings: "Tax filing online since 2024" },
+    ],
+    enabler: [{ name: "Enablers", findings: "Fibre reaches 61% of homes" }],
+  },
+  venn: {
+    sets: [{ name: "Need it" }, { name: "Do it well" }, { name: "Rivals weak" }],
+    zones: [{ in: "Need it + Do it well + Rivals weak", says: "Sweet spot" }],
+  },
 }

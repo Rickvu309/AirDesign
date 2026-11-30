@@ -1,0 +1,141 @@
+{
+  "name": "concentric-circles",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Rings inside rings, from the core outward, each named. Use it when each outer level contains or surrounds the one inside it: a market inside a larger market, a team inside an organisation inside a system; use Venn when groups only partly overlap, a pyramid when levels rank without containing each other, and a bar chart when the sizes must be compared exactly.",
+  "references": [
+    {
+      "title": "BCG, Ecosystems in chemicals: A largely untapped potential (EPCA Annual Meeting, 2023)",
+      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "page": 23,
+      "what was measured": "Printed slide 22, \"Textile fiber-to-fiber recycling exemplifies challenges\": four nested circles sharing a bottom edge (Total PET, Polyester fiber, Polyester fiber for clothing, Fiber-to-fiber recycling), names inside each ring, and a description per ring at the right joined by leader lines, the innermost marked \"<<1%\" in red. Page [960, 540] pt at 2 px/pt. Diameters 665.3, 358.8, 246.5 and 89.5 px (successive ratios 0.54, 0.69, 0.36); ring names 28.1 px; description headings 31.9 px and text 28.1 px."
+    },
+    {
+      "title": "Munich Re, Ambition 2030 (Investor Day, December 2025)",
+      "url": "https://www.munichre.com/content/dam/munichre/mrwebsiteslaunches/2025-investors-day/MunichRe-Ambition-2030_Investor-Day.pdf/_jcr_content/renditions/original./MunichRe-Ambition-2030_Investor-Day.pdf",
+      "page": 46,
+      "what was measured": "Slide 46, \"Entering the highly attractive US SMB market ...\", left exhibit: nested market circles sharing a bottom edge (US commercial insurance market US$400-410bn, US SMB US$171-181bn, Small SMB US$81-83bn), each value printed inside its ring, the focus ring red, with brackets at the right for NEXT's coverage and the extended sweet spot. Page [720, 405] pt, fitted at 2.6667 px/pt. Outer circle 294.3 x 284.8 px, red inner circle 172.9 x 167.5 px (ratio 0.59 across the drawn rings); ring text 20.2 px."
+    },
+    {
+      "title": "Johnson Service Group, Interim Results for 30 June 2026 (Investor Presentation)",
+      "url": "https://www.jsg.com/media/2249842/jsg-2606-investor-presentation-final.pdf",
+      "page": 22,
+      "what was measured": "Slide 22, Significant Runway for Growth. Three bottom-aligned nested circles carry the estimated market values (~£3.0bn and ~£2.0bn) and 2025 JSG revenue (~£0.5bn). A leader links each ring to its name. The blue fills lighten toward the core and the three figures share the same typography. No scale note. Page [960, 540] pt at 2 px/pt. Vector diameters 659.9, 478.3 and 263.7 px. Successive diameter ratios 0.7249 and 0.5513. Names 21.1–21.2 px and values 28.1 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "conc-each-inside-next",
+      "rule": "Is each ring wholly inside the next larger ring, so every inner level is part of the level around it?",
+      "source": {
+        "id": "REF-BCG-EPCA-CHEMICALS-2023",
+        "section": "BCG nests stages of polyester use and recycling, Munich Re nests SMB segments within the US commercial insurance market, and JSG places its revenue inside two levels of addressable market. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "conc-order-core-out",
+      "rule": "Do the rings run in one order from the core outward, and are they named in that order?",
+      "source": {
+        "id": "CDC-SEM",
+        "section": "A framework for prevention: the social-ecological model's four levels run from the first (individual) through relationship and community to the fourth (societal)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "conc-every-ring-named",
+      "rule": "Is every ring named, inside its own band or beside it with a leader line to it?",
+      "source": {
+        "id": "REF-BCG-EPCA-CHEMICALS-2023",
+        "section": "BCG names the rings inside and adds descriptions with leaders, Munich Re prints the names and values inside, and JSG prints values inside and connects each ring to its name using a leader. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "conc-values-printed",
+      "rule": "If the rings stand for quantities, is each ring's value printed on it, and does the block say whether the circles are drawn to scale?",
+      "source": {
+        "id": "SW-18",
+        "section": "Market Sizing Slides: TAM, SAM and SOM each carry their value. Munich Re and JSG print values for every level. JSG supplies sources for market estimates and omits a scale note. Slideworks is tier 3, so convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "conc-ring-count",
+      "rule": "Does the block show at least 2 and at most 5 rings?",
+      "source": {
+        "id": "CDC-SEM",
+        "section": "The social-ecological model has four levels. The expert examples show four rings (BCG), three levels (Munich Re) and three rings (JSG). These examples support the middle of the 2–5 rule."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "conc-focus-set-apart",
+      "rule": "Is the ring the message is about set apart from the others by an accent and a label, not by colour alone?",
+      "source": {
+        "id": "REF-MUNICHRE-AMBITION-2030-INVESTOR-DAY-2025",
+        "section": "Munich Re accents small SMB in red and adds its own bracket labels. BCG accents the innermost level with a red percentage. JSG uses a blue progression and gives all three values the same type treatment. An explicit focus accent was observed in 2 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "conc-influence-stated",
+      "rule": "If the rings are levels that influence each other rather than subsets, does the title or a note say so?",
+      "source": {
+        "id": "CDC-SEM",
+        "section": "\"The overlapping rings in the model illustrate how factors at one level influence factors at another level\""
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 980 x 540 px",
+      "expected": "Fit three rings with names inside and a description beside each, and refuse a smaller box naming the minimum. Derived: the inner circle holds a two-line 28 px name (about 190 px), so 200 px; each ring band holds a two-line name, 2 x 34 + 16 = 84 px, so the middle circle is 368 px and the outer 536 px; a 40 px gap and a 400 px description column (three lines of 24 px text) make 976 px wide. Without descriptions the rings need 540 x 540 px."
+    },
+    {
+      "case": "One ring",
+      "expected": "Use a KPI or a statement."
+    },
+    {
+      "case": "Six or more rings",
+      "expected": "Five is the cap. Merge neighbouring levels, or use a pyramid or layers."
+    },
+    {
+      "case": "Long ring names",
+      "expected": "Wrap to two lines inside the band or move the name beside the ring with a leader line; never shrink one ring's name."
+    },
+    {
+      "case": "A ring with no value",
+      "expected": "Print the name and \"Not estimated\" so the reader sees the gap."
+    },
+    {
+      "case": "Groups that only partly overlap",
+      "expected": "Use Venn."
+    },
+    {
+      "case": "Sizes the reader must compare exactly",
+      "expected": "Use a bar chart, or print the values and say the circles are not to scale."
+    }
+  ],
+  "measures": [
+    {
+      "id": "conc-ring-step",
+      "what": "How much smaller each ring is than the one around it",
+      "how": "Divide each ring's diameter by the diameter of the ring around it; take the range.",
+      "min": 0.36,
+      "max": 0.73,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Successive diameter ratios: about 0.36 to 0.69 (BCG), 0.59 across the drawn rings (Munich Re) and 0.5513 to 0.7249 (JSG)."
+    },
+    {
+      "id": "conc-ring-count",
+      "what": "Rings",
+      "how": "Count the nested rings or levels.",
+      "min": 3,
+      "max": 4,
+      "unit": "count",
+      "basis": "Measured, no published source. Ring or level counts: 4 (BCG), 3 (Munich Re) and 3 (JSG)."
+    }
+  ]
+}
