@@ -82,6 +82,31 @@ describe("next steps", () => {
     expect(meta.box.x + meta.box.w).toBeCloseTo(row.box.w, 0)
   })
 
+  it("sets each step's owner and date on the first baseline of its action, in every style and format", () => {
+    const firstLine = (node: doom.Resolved, top: number) => {
+      const line = node.text!.lines[0]!
+      const [run] = line.runs
+      return { middle: top + node.box.y + line.y + line.h / 2, size: run!.size, font: run!.font }
+    }
+    for (const format of formats)
+      for (const { id } of styles) {
+        const { root, named } = drawn({}, id, format)
+        for (const row of named(root, "Steps")!.children) {
+          const words = named(row, "Words")!
+          const meta = named(row, "Meta")!
+          const action = firstLine(named(words, "Action")!, row.box.y + words.box.y)
+          for (const said of ["Owner", "Date"]) {
+            const beside = firstLine(named(meta, said)!, row.box.y + meta.box.y)
+            expect({ size: beside.size, font: beside.font }, `${said} ${id} ${format.name}`).toEqual({
+              size: action.size,
+              font: action.font,
+            })
+            expect(beside.middle, `${said} ${id} ${format.name}`).toBeCloseTo(action.middle, 1)
+          }
+        }
+      }
+  })
+
   it("prints the owner and the date that are still to be agreed instead of leaving them blank", () => {
     const { root, named, wordsOf } = drawn({ steps: [step({ owner: "", date: "" })] })
     const only = named(named(root, "Steps")!, "Step: Sign the agencies")!

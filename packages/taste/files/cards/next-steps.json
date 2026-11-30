@@ -94,7 +94,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 960 px. At 624 px, half the 4:3 body like the plan table, the sample runs 772 to 856 px tall, past the slide's 680 px body, and a consulting step wraps past three lines; at 952 px consulting still needs 723 px. It fits from 960 px in every style. Refuse a narrower box and name the minimum."
+      "expected": "Declare a minimum width of 1104 px. The owner and the date sit on one line beside each step, on its first baseline, so the step keeps less room: at 960 px the sample runs 684 to 716 px tall in four styles, past the slide's 680 px body, and a consulting step wraps to four lines; at 1080 px consulting still needs 706 px. It fits from 1104 px in every style. Refuse a narrower box and name the minimum."
     },
     {
       "case": "Two steps",
