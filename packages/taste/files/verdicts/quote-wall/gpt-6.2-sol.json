@@ -1,0 +1,576 @@
+{
+  "block": "quote-wall",
+  "definition": "sha256:b688436d03c1fffaf5a38d803dc5103d5ac3c5115ae9e5fca665606bf58a0715",
+  "checklist": "sha256:389ea7fbb4bdf005f023d90ec63ca8ba00717d9e7a88aa3815c9fa5461578b88",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "Paperwork waits, a missed window, a customs surprise at the barrier and lost trips all support the gate-delay headline."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Every card follows the passage with a left-aligned role, from the experienced truck driver to the dispatcher."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "The four attributed passages read as continuous interview speech with no visible cuts or inserted text."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "The customs passage uses two short sentences and the other three each use one."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "All four passages use the same size and weight on pale cards with a vertical rule."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "Each pair of quotation marks sits at the beginning and end of the text at regular text size."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "All four cards consist of text and rules with no photo slots."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold gate-delay title appears directly above the interview cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title calls out lost time at the gate, and the first driver explicitly compares ship time with gate time."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The displayed headline contains eleven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening clause states that drivers lose time at the gate."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide has interview cards and a source note below them, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Four interview passages make up the exhibit and no system diagram is shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The cards report interview experiences and contain no financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline stands clearly against the near-white page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each role is grouped inside the same card as the passage it attributes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Truck driver and Dispatcher in the cards match the role terms in the interview source note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Each role label reads on a horizontal line."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The role descriptions each fit on one line and there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The vertical lines are quote accents and there are no bars with category boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The role labels use sans-serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The displayed credits spell out the speaker roles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray role lines read clearly on the pale blue-gray cards."
+      }
+    },
+    "consulting": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "The four accounts give causes or consequences of lost gate time, including waiting for papers and making two trips instead of three."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Each pale gray card sets a stakeholder role on the line immediately below the quotation."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "The slide presents four coherent pieces of direct speech and a source note crediting interviews."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "The missed-window, ship and dispatcher passages each use one sentence and the customs passage uses two."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "Each quote uses a matching dark type size, gray background and left rule."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "The marks sit inline with the quoted sentences throughout the four cards."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "Each card uses the same text-only layout without portraits."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large blue-black headline above the cards identifies the gate-delay topic."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes the delays that the drivers and dispatcher report."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eleven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Where drivers lose time is stated in the first clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The interview source is a footnote below the cards and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The layout consists of interview cards without C4 architecture."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The quoted accounts describe the operational effect of gate delays without a financial reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark blue-black heading is sharply visible on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The gray Owner-driver line is inside the missed-window card, and the other speaker lines are placed inside their own cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The source note names truck drivers and dispatchers, terms also used in the credits."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The role lines are all horizontal below the quotations."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Plain role descriptions fit the cards and no chart category names are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit has four quote cards with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The stakeholder attributions are in sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The credits use full role terms such as Owner-driver and Dispatcher."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray attributions stand out against the light gray card fills."
+      }
+    },
+    "editorial": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "All four passages point to delays at the gate or their effect on loads and daily trips."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Each beige card places the role credit directly under the speaker's words in the same treatment."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "The cards show complete direct-speech excerpts credited to interview roles, with no visible splice."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "The longest passage by sentence count is the two-sentence customs account."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "All quotes have the same type treatment, left rule and square-cornered beige card."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "The curly quotation marks run inline with the words at the same size."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "All four beige cards are text-only."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold title on the cream canvas identifies lost time at the gate."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The gate-delay headline reflects accounts of a long wait, lost loads, a late customs notice and lost trips."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible headline totals eleven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline names the drivers and gate delays in its opening clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "An interview source note follows the four cards and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The four panels contain personal testimony and no C4 diagram elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The headline introduces interview testimony rather than a reporting period or financial measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heading contrasts clearly with its cream background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The speaker role appears under the corresponding words inside each beige card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The cards and source note share role names including truck driver and dispatcher."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The four attribution lines have horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Even the shipping line driver credit fits in one line, and no chart categories are displayed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only rules beside the text are vertical quote accents, with no horizontal bars to label."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The speaker credits have plain sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Speaker descriptions such as regional haulier and shipping line contract are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray credits stand out from the light beige card surfaces."
+      }
+    },
+    "midnight": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "The ship-to-gate comparison and the accounts of missed loads, customs holds and lost trips all describe the gate bottleneck."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Each rounded card puts a muted role line beneath the white quoted words."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "The four quoted excerpts read as complete utterances tied to interview roles, with no visible changes of voice or cuts."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "All four selected passages take one or two sentences."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "Matching white body type, light side rules and rounded dark cards give all four quotes equal treatment."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "The curly marks sit at the edges of the text at body size."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "None of the four dark cards includes a photo or reserves an image slot."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The white headline is identifiable above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Drivers losing time at the gate is both the headline claim and the recurring content of the cards."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single-line headline contains eleven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline gives gate delays first and mentions the cranes in the second clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide displays quotations and a source line without a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The grid contains interview text and no C4 nodes or links."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The content is operating experience from drivers and a dispatcher without financial figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white heading has clear contrast against the deep navy background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each light blue-gray role is grouped with the quote immediately above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The credits and source note use familiar role names for drivers and dispatchers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All four speaker roles are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no chart categories and each role fits neatly on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear in the quote grid."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Every attribution uses sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The role under each quote is written out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light blue-gray attribution text stays distinct from the dark blue card fill."
+      }
+    },
+    "neutral": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "Each quote names a gate-side problem or consequence, from the paperwork wait to the dispatcher reporting fewer trips."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "All four roles appear beneath their excerpts in the same muted style and left alignment."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "The words are presented as uninterrupted direct speech from speakers identified by role, with interviews cited below."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Three quotes are single sentences and the lower-left quote is two short sentences."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "Every card uses the same rounded gray shape, vertical accent and quote type size."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "The visible opening and closing marks sit inline with the quoted type."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "The four cards consistently use no photos."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The black gate-delay heading is set separately above all four cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title singles out time lost at the gate, which the interviews illustrate with waits and missed trips."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eleven words make up the headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with where drivers lose time."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The only line outside the header and cards names the interview source below the grid."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Four role-attributed passages are displayed without system architecture."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No financial report is shown among the four stakeholder passages."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is nearly black on an almost white page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The muted credit under each passage stays inside that passage's rounded card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Truck driver and dispatcher are the same role terms in the attributions and the source line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text identifying each speaker is on a horizontal line."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The roles are short phrases and the slide shows no chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The layout includes no horizontal bars or corresponding label boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The dark gray role labels use a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The credit lines give the stakeholder roles without abbreviating them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate attribution text is distinct on the pale gray cards."
+      }
+    },
+    "technical": {
+      "quote-wall-one-point": {
+        "answer": "yes",
+        "evidence": "The interviews show an hour spent waiting, a lost second load, a surprise customs hold and a missed third trip, all tied to the gate."
+      },
+      "quote-wall-attributed": {
+        "answer": "yes",
+        "evidence": "Every two-line quote has a blue-gray role credit immediately below it."
+      },
+      "quote-wall-exact": {
+        "answer": "yes",
+        "evidence": "Each marked passage is a coherent piece of direct speech with a named role and no visible edits."
+      },
+      "quote-wall-brief": {
+        "answer": "yes",
+        "evidence": "Each two-line passage contains only one or two sentences."
+      },
+      "quote-wall-one-style": {
+        "answer": "yes",
+        "evidence": "The lines of quote text share one size and weight across four matching pale blue cards with side rules."
+      },
+      "quote-wall-marks-inline": {
+        "answer": "yes",
+        "evidence": "Small inline marks enclose all four passages."
+      },
+      "quote-wall-portraits-all-or-none": {
+        "answer": "yes",
+        "evidence": "All four cards use text and a side rule, with no portraits shown."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is a bold navy title above the interview grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The lead statement about the gate accords with the delay examples in all four cards."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title contains eleven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline identifies the gate as the source of lost time before mentioning cranes."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The count of interviewees is in the source line below the quotations and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide has four interview excerpts and no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit presents testimony about gate operations with no financial reporting subject."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline stands out on the pale blue-gray page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each credit is aligned within its card beneath the two lines it attributes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The attributions use the same driver and dispatcher role names as the source note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All role labels read left to right on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Role names and qualifiers fit on single lines and no chart categories are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four horizontal card shapes hold quotes and there is no bar chart."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The credit lines are set in sans-serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The speaker credits contain complete words, including dispatcher and haulage firm."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark blue-gray attribution lines visibly contrast with the light blue-gray fills."
+      }
+    }
+  }
+}

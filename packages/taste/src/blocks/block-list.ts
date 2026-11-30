@@ -9,6 +9,7 @@ import { bubble } from "./bubble.js"
 import { budgetTable } from "./budget-table.js"
 import { butterfly } from "./butterfly.js"
 import { calloutBox } from "./callout-box.js"
+import { caseCard } from "./case-card.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { checklist } from "./checklist.js"
 import { column } from "./column.js"
@@ -42,6 +43,7 @@ import { histogram } from "./histogram.js"
 import { historyTimeline } from "./history-timeline.js"
 import { howItWorks } from "./how-it-works.js"
 import { hypothesis } from "./hypothesis.js"
+import { iconGrid } from "./icon-grid.js"
 import { issueTree } from "./issue-tree.js"
 import { kanban } from "./kanban.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
@@ -78,6 +80,7 @@ import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
 import { question } from "./question.js"
 import { questionsAndAnswers } from "./questions-and-answers.js"
+import { quoteWall } from "./quote-wall.js"
 import { rankedList } from "./ranked-list.js"
 import { rankingTable } from "./ranking-table.js"
 import { recommendation } from "./recommendation.js"
@@ -129,6 +132,7 @@ export const definitions = [
   budgetTable,
   butterfly,
   calloutBox,
+  caseCard,
   causeAndEffect,
   checklist,
   column,
@@ -162,6 +166,7 @@ export const definitions = [
   historyTimeline,
   howItWorks,
   hypothesis,
+  iconGrid,
   issueTree,
   kanban,
   keyboardShortcuts,
@@ -198,6 +203,7 @@ export const definitions = [
   pyramid,
   question,
   questionsAndAnswers,
+  quoteWall,
   rankedList,
   rankingTable,
   recommendation,

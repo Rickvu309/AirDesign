@@ -9,6 +9,7 @@ import { benchmarkTable } from "./benchmark-table.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { bubble } from "./bubble.js"
 import { calloutBox } from "./callout-box.js"
+import { caseCard } from "./case-card.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { checklist } from "./checklist.js"
 import { column } from "./column.js"
@@ -41,6 +42,7 @@ import { histogram } from "./histogram.js"
 import { historyTimeline } from "./history-timeline.js"
 import { howItWorks } from "./how-it-works.js"
 import { hypothesis } from "./hypothesis.js"
+import { iconGrid } from "./icon-grid.js"
 import { issueTree } from "./issue-tree.js"
 import { kanban } from "./kanban.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
@@ -76,6 +78,7 @@ import { progressBars } from "./progress-bars.js"
 import { progressTracker } from "./progress-tracker.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
+import { quoteWall } from "./quote-wall.js"
 import { rankedList } from "./ranked-list.js"
 import { rankingTable } from "./ranking-table.js"
 import { recommendation } from "./recommendation.js"
@@ -134,6 +137,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "before-and-after": beforeAndAfter,
   bubble,
   "callout-box": calloutBox,
+  "case-card": caseCard,
   "cause-and-effect": causeAndEffect,
   checklist,
   column,
@@ -166,6 +170,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "history-timeline": historyTimeline,
   "how-it-works": howItWorks,
   hypothesis,
+  "icon-grid": iconGrid,
   "issue-tree": issueTree,
   kanban,
   "keyboard-shortcuts": keyboardShortcuts,
@@ -201,6 +206,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "progress-tracker": progressTracker,
   "pros-and-cons": prosAndCons,
   pyramid,
+  "quote-wall": quoteWall,
   "ranked-list": rankedList,
   "ranking-table": rankingTable,
   recommendation,

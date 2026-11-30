@@ -1,0 +1,146 @@
+{
+  "name": "icon-grid",
+  "kind": "block",
+  "layout": "grid",
+  "job": "List features or benefits as a grid of icons, each with a short label and an optional line. Use it when several parallel items are each easier to find with a mark.",
+  "references": [
+    {
+      "title": "Pinterest, Investor Day 2023 presentation",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 86,
+      "what was measured": "Ads product focus areas: five grey rounded tiles 320 × 417 px in one row, 60 px apart (pitch 380.5), each a coloured glyph icon (41-59 px tall) over a two- or three-line bold label at 36 px, centred. Page 1920 × 1080 pt, k=1. Labels are 2-5 words. Measured icon-grid-items=5, icon-grid-icon-size=59, icon-grid-label-size=36, icon-grid-icon-ratio=1.64, icon-grid-gutter-share=35.5 (content gap 135 / pitch 380.5). Block box [40, 332, 1880, 748]."
+    },
+    {
+      "title": "BCG for the UK Government Growth Gateway, Masterclass: Fundraising in Africa (2025)",
+      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "page": 18,
+      "what was measured": "Investor types: seven line icons in 133 px ringed circles over a row of chevron bands carrying a bold white label at 28.1 px, each with a description of 9-20 words at 24 px below. Page 960 × 540 pt, k=2. Pitch 246 px; text columns 17-38 px apart. Measured icon-grid-items=7, icon-grid-icon-size=133 (badge), icon-grid-label-size=28.1, icon-grid-icon-ratio=4.73, icon-grid-gutter-share=6.9 (content gap 17 / pitch 246). Block box [100, 234, 1826, 710]."
+    },
+    {
+      "title": "Infineon Technologies, Q3 FY2026 Investor Presentation (5 August 2026)",
+      "url": "https://www.infineon.com/row/public/documents/corporate/investors/presentations/2026/2026-08-05-q3-fy26-investor-presentation-v01-00-en.pdf",
+      "page": 37,
+      "what was measured": "Examples of MOSFET applications: sixteen line icons of one set (teal, 56 px tall) in eight columns and two rows, each over a one- or two-line label at 18 px, centred, no tiles; the grid takes the left half of the slide. Page 960 × 540 pt, k=2. Pitch about 125 px. Labels 1-4 words. Measured icon-grid-items=16, icon-grid-icon-size=56, icon-grid-label-size=18, icon-grid-icon-ratio=3.11, icon-grid-gutter-share=14.4 (content gap 18 / pitch 125). Block box [64, 300, 1053, 590]."
+    }
+  ],
+  "rules": [
+    {
+      "id": "icon-grid-labelled",
+      "rule": "Does every icon have a visible text label beside or under it, so the text carries the meaning and the icon only supports it?",
+      "source": {
+        "id": "NNIC",
+        "section": "Icons Need a Text Label"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "icon-grid-one-set",
+      "rule": "Are all icons from one set, at one size, one stroke weight and one colour treatment?",
+      "source": {
+        "id": "HIG",
+        "section": "Icons: consistent size, level of detail, stroke thickness (or weight), and perspective"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "icon-grid-fitting",
+      "rule": "Does each icon picture its own item so a reader could guess it in a few seconds, with no icon used for two different items?",
+      "source": {
+        "id": "NNIC",
+        "section": "Keep the design simple and schematic; if an icon takes more than 5 seconds to think of, it will not carry the meaning"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "icon-grid-parallel",
+      "rule": "Are all labels in one grammatical form and about the same length?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: parallel structure"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "icon-grid-equal-items",
+      "rule": "Does every item take the same width and the same parts in the same places, aligned on one grid?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups: tiles in a group share height and width"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "icon-grid-short",
+      "rule": "Is each label five words or fewer, with any line under it two sentences at most?",
+      "source": {
+        "id": "REF-PINTEREST-INVESTOR-DAY-2023",
+        "section": "p. 86, labels of 2-5 words. Observed in 3 of 3 references (labels 1-5 words; BCG p. 18 adds one sentence of 9-20 words)."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 720 × 240 px: three items in 240 px columns, a 64 px icon over a label at 28 px on up to two lines and a line at 24 px on up to two lines (at 18 px Infineon p. 37 fits 125 px columns; at 28 px a label word like \"measurement\" needs about 180 px). A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Two items and sixteen items",
+      "expected": "Two items are refused: use a comparison or a list. Three to seven sit in one row; eight to sixteen go in two equal rows. More than sixteen is refused: group the items or cut to the ones the point needs."
+    },
+    {
+      "case": "A long label",
+      "expected": "Wrap to two lines on word boundaries at the shared size; a label that needs a third line is cut to its noun phrase and the rest moves to the line under it."
+    },
+    {
+      "case": "A missing icon",
+      "expected": "Draw no icons in any item rather than leave one item bare or borrow from another set, and report it."
+    },
+    {
+      "case": "A style with no icons",
+      "expected": "In a style whose icon policy is none (consulting, editorial), draw the same grid with each label set bold at the top of its item and no icons; never mix icons and none."
+    },
+    {
+      "case": "Items in a sequence",
+      "expected": "Refuse and point to how it works or process flow when the items are steps in order."
+    }
+  ],
+  "measures": [
+    {
+      "id": "icon-grid-items",
+      "what": "Items in the grid",
+      "how": "Count the icon layers.",
+      "min": 5,
+      "max": 16,
+      "unit": "items",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "icon-grid-icon-ratio",
+      "what": "Icon height relative to the label",
+      "how": "Divide one icon (or icon badge) layer's height by the label text size.",
+      "min": 1.64,
+      "max": 4.73,
+      "unit": "label sizes",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "icon-grid-label-size",
+      "what": "Label size",
+      "how": "Read the item label text layer's font size on a 1920 × 1080 slide.",
+      "min": 18.0,
+      "max": 36.0,
+      "unit": "px",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Infineon p. 37 sits below the 20 px read-deck floor; the floor still applies."
+    },
+    {
+      "id": "icon-grid-gutter-share",
+      "what": "Clear space between neighbouring items",
+      "how": "The smallest clear gap in a row between the content of neighbouring items (the drawn tile where there is one, otherwise the union of the icon and its text), divided by the column pitch (the distance between neighbouring item centres). Multiply by 100.",
+      "min": 6.9,
+      "max": 35.5,
+      "unit": "%",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up."
+    }
+  ]
+}

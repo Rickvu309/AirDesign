@@ -1,0 +1,552 @@
+{
+  "block": "case-card",
+  "definition": "sha256:7f0237acf32b2d5f7b7a3f49b9899a929628e0c3f40659853e81c62f94053dd3",
+  "checklist": "sha256:bb5d8fbefeaf7690dc49b397edbb2cce26f00fe80926ffeeee6921824754f467",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "case-card-order": {
+        "answer": "yes",
+        "evidence": "Each card reads client line, then what was done, then the big result figure."
+      },
+      "case-card-figure-first": {
+        "answer": "yes",
+        "evidence": "'-38%' and '+24%' are large blue figures with a short bold label under each, and are the biggest text on the cards."
+      },
+      "case-card-comparison": {
+        "answer": "yes",
+        "evidence": "'six months on the year before' and 'same berths before and after' say what changed against what, and the note gives the period."
+      },
+      "case-card-client": {
+        "answer": "yes",
+        "evidence": "Clients described by sector, region and size: 'A North Sea container terminal, 2.1M boxes a year' and 'A Baltic freight port, 900 ship calls a year'."
+      },
+      "case-card-marked-estimates": {
+        "answer": "yes",
+        "evidence": "The right card carries the note 'Pilot result on three of nine berths over four months'; the left is marked as measured from gate logs."
+      },
+      "case-card-equal": {
+        "answer": "yes",
+        "evidence": "Two cards of the same size with client, action, figure, label and note in the same places."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Headline 'Two ports move trucks and boxes faster after our work' is above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the two figures show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the key information, 'Two ports move trucks and boxes faster'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is shown; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on white reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'truck time per visit' and 'boxes per crane hour' name exactly what each figure measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words (trucks, boxes, crane) that match the description text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label fits on one line and is not truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels and notes are all sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the number form '2.1M' appears; no invented abbreviation in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold labels and slate-grey notes on pale grey cards are legible."
+      }
+    },
+    "consulting": {
+      "case-card-order": {
+        "answer": "yes",
+        "evidence": "Each card runs client, what was done, then the result figure."
+      },
+      "case-card-figure-first": {
+        "answer": "yes",
+        "evidence": "'-38%' and '+24%' in large bright blue serif are the largest text with a short bold label beneath."
+      },
+      "case-card-comparison": {
+        "answer": "yes",
+        "evidence": "'six months on the year before' and 'same berths before and after' give the comparison, with the period in the notes."
+      },
+      "case-card-client": {
+        "answer": "yes",
+        "evidence": "Clients given by sector, region and size, e.g. 'A Baltic freight port, 900 ship calls a year'."
+      },
+      "case-card-marked-estimates": {
+        "answer": "yes",
+        "evidence": "'Pilot result on three of nine berths over four months' flags the second case as a pilot."
+      },
+      "case-card-equal": {
+        "answer": "yes",
+        "evidence": "Two cards of identical size with the same parts in the same places."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy headline 'Two ports move trucks and boxes faster after our work' is at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the result the two cards show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key claim comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on white is strong."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold label names its measure, truck time per visit and boxes per crane hour."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same plain words as the description lines."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels fit on one line without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on the slide; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels and notes are sans serif; only the large figures are serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only '2.1M' appears as a number form; no new abbreviation in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels and mid-grey notes on light grey cards are readable."
+      }
+    },
+    "editorial": {
+      "case-card-order": {
+        "answer": "yes",
+        "evidence": "Client line first, then the action sentence, then the rust-coloured result."
+      },
+      "case-card-figure-first": {
+        "answer": "yes",
+        "evidence": "'-38%' and '+24%' in large rust serif are the biggest text, each with a short bold label."
+      },
+      "case-card-comparison": {
+        "answer": "yes",
+        "evidence": "'six months on the year before' and 'same berths before and after' state the comparison, and the notes give the period."
+      },
+      "case-card-client": {
+        "answer": "yes",
+        "evidence": "'A North Sea container terminal, 2.1M boxes a year' describes the client by sector, region and size."
+      },
+      "case-card-marked-estimates": {
+        "answer": "yes",
+        "evidence": "The note 'Pilot result on three of nine berths over four months' marks the pilot."
+      },
+      "case-card-equal": {
+        "answer": "yes",
+        "evidence": "Two beige cards of the same size with matching parts in matching places."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Headline 'Two ports move trucks and boxes faster after our work' is above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the figures show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with its main claim."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Warm near-black headline on cream reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold labels clearly name the measure under each figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the plain words from the description text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is too long; each sits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels and notes are sans serif; only the figures are serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviation; '2.1M' is a plain number form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold labels and brown-grey notes on beige cards are legible; the rust figures are large text."
+      }
+    },
+    "midnight": {
+      "case-card-order": {
+        "answer": "yes",
+        "evidence": "Each card shows the client, then the action, then the big figure."
+      },
+      "case-card-figure-first": {
+        "answer": "yes",
+        "evidence": "'-38%' and '+24%' in large periwinkle are the largest text, with a short bold label under each."
+      },
+      "case-card-comparison": {
+        "answer": "yes",
+        "evidence": "'six months on the year before' and 'same berths before and after' give change against baseline; notes give the period."
+      },
+      "case-card-client": {
+        "answer": "yes",
+        "evidence": "Clients named by sector, region and size, such as 'A Baltic freight port, 900 ship calls a year'."
+      },
+      "case-card-marked-estimates": {
+        "answer": "yes",
+        "evidence": "'Pilot result on three of nine berths over four months' marks the second result as a pilot."
+      },
+      "case-card-equal": {
+        "answer": "yes",
+        "evidence": "Two dark rounded cards of equal size with parts in the same places."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White headline 'Two ports move trucks and boxes faster after our work' sits above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the figures show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the key claim."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle appears; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline on very dark navy is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold labels name what each figure measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the plain words found in the description text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels fit on one line without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text, including figures, is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; '2.1M' is a plain number form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and grey-blue notes on dark navy cards are readable."
+      }
+    },
+    "neutral": {
+      "case-card-order": {
+        "answer": "yes",
+        "evidence": "Each card goes client, what was done, then result."
+      },
+      "case-card-figure-first": {
+        "answer": "yes",
+        "evidence": "'-38%' and '+24%' in large medium-blue sans are the biggest text with a short bold label beneath."
+      },
+      "case-card-comparison": {
+        "answer": "yes",
+        "evidence": "'six months on the year before' and 'same berths before and after' state the comparison, and the notes give the period."
+      },
+      "case-card-client": {
+        "answer": "yes",
+        "evidence": "Clients are described by sector, region and size, e.g. 'A North Sea container terminal, 2.1M boxes a year'."
+      },
+      "case-card-marked-estimates": {
+        "answer": "yes",
+        "evidence": "The note 'Pilot result on three of nine berths over four months' marks the pilot."
+      },
+      "case-card-equal": {
+        "answer": "yes",
+        "evidence": "Two pale grey cards of equal size with matching layout."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline 'Two ports move trucks and boxes faster after our work' above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the figures show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It leads with the main claim."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is shown; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on white reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold labels name the measure for each figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words that match the description text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long enough to need shortening; each fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviation; '2.1M' is a plain number form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and grey notes on pale cards are legible."
+      }
+    },
+    "technical": {
+      "case-card-order": {
+        "answer": "yes",
+        "evidence": "Each card reads client line, action sentence, then the result figure."
+      },
+      "case-card-figure-first": {
+        "answer": "yes",
+        "evidence": "'-38%' and '+24%' in large deep-blue type are the biggest text, each with a short bold label."
+      },
+      "case-card-comparison": {
+        "answer": "yes",
+        "evidence": "'six months on the year before' and 'same berths before and after' say what changed against what, with the period in the notes."
+      },
+      "case-card-client": {
+        "answer": "yes",
+        "evidence": "'A Baltic freight port, 900 ship calls a year' and the North Sea terminal line describe clients by sector, region and size."
+      },
+      "case-card-marked-estimates": {
+        "answer": "yes",
+        "evidence": "'Pilot result on three of nine berths over four months' flags the second result as a pilot."
+      },
+      "case-card-equal": {
+        "answer": "yes",
+        "evidence": "Two cards of equal size with the same parts in the same places."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Navy headline 'Two ports move trucks and boxes faster after our work' above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the figures show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key claim comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle; the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on near-white reads clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold labels name what each figure measures."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words that match the description text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels fit on a single line with no truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars on the slide; the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text, including the figures, is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviation; '2.1M' is a plain number form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and slate notes on pale blue-grey cards are clearly legible."
+      }
+    }
+  }
+}
