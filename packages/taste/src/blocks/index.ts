@@ -63,7 +63,6 @@ import { pie } from "./pie.js"
 import { pictureAndText } from "./picture-and-text.js"
 import { pictureWithCaption } from "./picture-with-caption.js"
 import { planTable } from "./plan-table.js"
-import { principles } from "./principles.js"
 import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
 import { progressBars } from "./progress-bars.js"
@@ -80,8 +79,6 @@ import { statStrip } from "./stat-strip.js"
 import { swot } from "./swot.js"
 import { table } from "./table.js"
 import { takeaways } from "./takeaways.js"
-import { textColumns } from "./text-columns.js"
-import { themes } from "./themes.js"
 import { theAsk } from "./the-ask.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
@@ -129,7 +126,6 @@ const definitions = [
   pictureGrid,
   pictureWithCaption,
   planTable,
-  principles,
   problemAndSolution,
   processFlow,
   progressBars,
@@ -146,9 +142,7 @@ const definitions = [
   swot,
   table,
   takeaways,
-  textColumns,
   theAsk,
-  themes,
   timeline,
   twoByTwo,
   waterfall,
