@@ -1,0 +1,360 @@
+{
+  "block": "principles",
+  "definition": "sha256:3c3a85c06f9c273003b01295c37d91c287d12af5e1e56ff01459446218c74328",
+  "checklist": "sha256:fc3c71ff2f2980f72e84ea79a521488190d4b2ab340537b4c23e20ae21926c93",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Exactly four numbered principles (1-4), inside the three-to-five default."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one decision: close before opening, delivery over floor space, managers set rotas, profit over sales; none joins two ideas with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "All four names are six words or fewer and rendered in bold against the regular-weight explanation text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give concrete reasons: the 2019 overspend, 38% online growth against flat store sales, managers seeing trade first, and two points of margin lost to discounting."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each name picks a contestable side (close first, fund delivery, local rotas, profit bonuses) instead of a truism."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names open with imperative verbs: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears; this is a numbered principles list, so a chart title cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart or chart headline exists on this slide; the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists here; the rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists here; the rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle exists; the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is present; the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text sits on white with strong separation; bold names and white-on-dark number badges are clearly above WCAG AA."
+      }
+    },
+    "consulting": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Exactly four numbered principles (1-4), inside the three-to-five default."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one decision: close before opening, delivery over floor space, managers set rotas, profit over sales; none joins two ideas with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "All four names are six words or fewer and rendered in bold against the regular-weight explanation text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give concrete reasons: the 2019 overspend, 38% online growth against flat store sales, managers seeing trade first, and two points of margin lost to discounting."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each name picks a contestable side (close first, fund delivery, local rotas, profit bonuses) instead of a truism."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names open with imperative verbs: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears; this is a numbered principles list, so a chart title cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart or chart headline exists on this slide; the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists here; the rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists here; the rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle exists; the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is present; the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white is highly legible; bold names and white-on-dark number badges are clearly above WCAG AA."
+      }
+    },
+    "editorial": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Exactly four numbered principles (1-4), inside the three-to-five default."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one decision: close before opening, delivery over floor space, managers set rotas, profit over sales; none joins two ideas with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "All four names are six words or fewer and separated from the explanation by bold weight, even where they wrap to two lines."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give concrete reasons: the 2019 overspend, 38% online growth against flat store sales, managers seeing trade first, and two points of margin lost to discounting."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each name picks a contestable side (close first, fund delivery, local rotas, profit bonuses) instead of a truism."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names open with imperative verbs: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears; this is a numbered principles list, so a chart title cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart or chart headline exists on this slide; the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists here; the rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists here; the rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle exists; the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is present; the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the warm off-white background reads clearly; bold names and white-on-dark number badges are well above WCAG AA."
+      }
+    },
+    "midnight": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Exactly four numbered principles (1-4), inside the three-to-five default."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one decision: close before opening, delivery over floor space, managers set rotas, profit over sales; none joins two ideas with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "All four names are six words or fewer and separated from the explanation by bold weight, even where they wrap to two lines."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give concrete reasons: the 2019 overspend, 38% online growth against flat store sales, managers seeing trade first, and two points of margin lost to discounting."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each name picks a contestable side (close first, fund delivery, local rotas, profit bonuses) instead of a truism."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names open with imperative verbs: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears; this is a numbered principles list, so a chart title cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart or chart headline exists on this slide; the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists here; the rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists here; the rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle exists; the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is present; the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the dark navy background is high-contrast; dark numbers on white circles are equally legible."
+      }
+    },
+    "neutral": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Exactly four numbered principles (1-4), inside the three-to-five default."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one decision: close before opening, delivery over floor space, managers set rotas, profit over sales; none joins two ideas with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "All four names are six words or fewer and separated from the explanation by bold weight, even where they wrap to two lines."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give concrete reasons: the 2019 overspend, 38% online growth against flat store sales, managers seeing trade first, and two points of margin lost to discounting."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each name picks a contestable side (close first, fund delivery, local rotas, profit bonuses) instead of a truism."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names open with imperative verbs: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears; this is a numbered principles list, so a chart title cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart or chart headline exists on this slide; the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists here; the rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists here; the rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle exists; the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is present; the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white reads clearly; bold names and white-on-dark number badges are well above WCAG AA."
+      }
+    },
+    "technical": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Exactly four numbered principles (1-4), inside the three-to-five default."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name holds one decision: close before opening, delivery over floor space, managers set rotas, profit over sales; none joins two ideas with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "All four names are six words or fewer and separated from the explanation by bold weight, even where they wrap to two lines."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give concrete reasons: the 2019 overspend, 38% online growth against flat store sales, managers seeing trade first, and two points of margin lost to discounting."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each name picks a contestable side (close first, fund delivery, local rotas, profit bonuses) instead of a truism."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four names open with imperative verbs: Close, Put, Let, Pay."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart appears; this is a numbered principles list, so a chart title cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart or chart headline exists on this slide; the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists here; the rule cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists here; the rule cannot apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart subtitle exists; the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present; the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is present; the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the very light background is highly legible; bold names and white-on-dark number badges are clearly above WCAG AA."
+      }
+    }
+  }
+}
