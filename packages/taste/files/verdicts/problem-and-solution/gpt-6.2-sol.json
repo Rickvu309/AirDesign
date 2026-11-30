@@ -1,0 +1,528 @@
+{
+  "block": "problem-and-solution",
+  "definition": "sha256:321532a30140a80f2d489bd6f90344580f77206d427e59fc17414452e4817ebc",
+  "checklist": "sha256:d549d5f7b8439a9017d345f294dce299c8eb91e3e24d7bb28fb47e1b0de1df21",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "The problem is on the left and each arrow leads right to Our solution."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Horizontal arrows pair the wait with call-backs, repeated bill questions with a bill explainer, and triple entry with one case screen."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "The two card stacks have equal widths and sit under The problem and Our solution."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "The left column gives 14-minute peak waits, 31% of calls repeating a bill question, and agents re-keying every case into three systems."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "The blue outline appears only on the three solution cards."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The percentage is written in a problem card and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit pairs customer-service issues with fixes and has no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The two role headings sit above text cards and there is no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headings identify the roles of two card stacks and there is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The area above the cards contains role headings only and there is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The arrows link problems to fixes in a service workflow and there is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The bill appears as a reason for repeat calls and there is no IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both charcoal headings have about 14.4:1 contrast against the near-white slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each role heading aligns to the left edge of its own card stack."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The problem and Our solution describe the issues and remedies written underneath them."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headings and every card sentence run left to right on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The card sentences fit in full and there are no chart categories to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The gray rectangles hold sentences and do not encode values as bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The service comparison has no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The cards spell out minutes and systems and use no shortened technical names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark lettering has about 13.0:1 contrast against the light gray card fill on both sides."
+      }
+    },
+    "consulting": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "The problem stack starts on the left and Our solution begins on the right."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Each straight arrow stays on its row as it connects the peak-hour wait, bill questions, or duplicate entry to its corresponding remedy."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "The two sets of rectangles span the same width under the short serif role headings."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "The cards quantify peak-hour waits at 14 minutes and repeat bill questions at 31%, and say agents use three systems for every case."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Bright blue frames the cards under Our solution while the problem cards are plain gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide contains connected statements and no statistical plot to title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The serif headings identify problem and solution columns in a text comparison."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible headings name the card columns and there is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS chart title above the two labeled columns."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The 31% figure appears within row copy and there is no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The diagram connects call-center issues and remedies and has no C4 system view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide describes billing inquiries and case handling without an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif headings against the near-white slide measure about 17.4:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left serif heading names the gray stack and the right heading names the blue-framed stack."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The role labels correspond to the problems and proposed fixes in the cards."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both serif headings and all six card lines read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full case-entry and call-back sentences fit inside their boxes and there are no chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The equal-length boxes are text containers and there are no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The serif labels head the problem and solution stacks and do not label UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The role headings and row text use full words with no introduced acronyms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy row text measures about 15.2:1 against the pale gray cards."
+      }
+    },
+    "editorial": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "The problem stands over the left stack and Our solution stands over the right stack."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "The call-back, bill explainer, and shared case screen each sit directly across from the issue they address."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Equal-width cream cards form two columns under the brief problem and solution headings."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "The problem statements name callers and agents and specify 14 minutes, 31% of calls, and three systems for every case."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Rust-colored borders mark only the right-hand solution cards."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Six text cards make up the exhibit and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide presents three issue-and-fix pairs with no finding-led statistical exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Only the role headings appear above the cream cards and there is no ONS headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The contents are organized by two role headings and there is no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Wait time and call share are written inside the cards and there is no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The arrows connect proposed fixes to service problems and there is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The bill explainer is a proposed service fix and there is no financial reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black serif headings measure about 15.4:1 against the ivory slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading sits just above its stack and shares the stack's left edge."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The plain-language role headings agree with the service issues and fixes listed in the cards."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All card text and both serif headings sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Even the case re-entry sentence is shown in full and there are no chart category labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rust-framed and unframed rectangles hold statements and there are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The display is a problem-and-solution comparison without UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The call-back, bill explainer, and case screen are named in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black card lettering measures about 13.4:1 against the warm cream fill."
+      }
+    },
+    "midnight": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "The left heading introduces the problems and the arrows point right into the solutions."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "The three level arrows keep queue to call-back, bill question to explainer, and case re-entry to single screen in order."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "The dark card stacks have the same width and each has a two-word role heading."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "The problems give a wait time at peak hours, a share of repeat billing calls, and a system count for every case agents enter."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "The saturated blue strokes surround only the solution cards and the connectors are muted gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark slide shows paired statements with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two headings introduce issue and remedy lists and there is no plotted finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible headings name the columns and there is no ONS-style headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS chart title in the space above the paired dark stacks."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Both numbers are part of the left-hand statements and there is no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The links show which service remedy answers each issue and there is no C4 architecture view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The references to bills concern repeat calls and there is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both near-white headings measure about 16.7:1 against the dark navy canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each white heading is directly above the stack it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The problem and Our solution match the issue and remedy statements beneath them."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The white text reads horizontally in every card and heading."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All six statements are visible end to end and no chart category is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The dark cards all span fixed widths and serve as text boxes rather than data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "There are no UK government chart category labels in the two stacks."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The visible text spells out call-backs, minutes, and systems without introducing technical abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light card text has about 14.3:1 contrast against the dark blue-gray fill."
+      }
+    },
+    "neutral": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "The problem column is left of Our solution and all arrowheads point right."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Call-backs, a bill explainer, and one case screen sit on the same rows as the queue, repeat billing calls, and triple entry they address."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "The card edges show equal column widths under The problem and Our solution."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "The left cards specify a 14-minute wait at peak, 31% of calls repeating a bill question, and agents re-keying every case into three systems."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "The blue outlines appear on the right-hand cards only."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The call share is set as text inside a card and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The content is a side-by-side list of service problems and fixes with no finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The two bold phrases are column headings and there is no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title appears on the slide."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The time and percentage appear in row copy and there is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide maps issues to remedies without any C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit discusses wait times, bill questions, and case entry without IBCS reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headings have about 17.6:1 contrast against the near-white slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold headings sit immediately over their own stacks, with the blue frames reinforcing the right-side grouping."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headings use direct role names consistent with the problems and solutions written underneath."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every heading and card sentence reads straight across."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The sentences all fit without clipping and there are no long chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The pale rectangles contain sentences and there are no horizontal value bars to label."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The two stacks contain no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The row sentences use full terms such as case screen and bill explainer, with no new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The essential card text has about 16.0:1 contrast against the pale gray fill."
+      }
+    },
+    "technical": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "The problem cards are stacked on the left and the solution cards are stacked on the right."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Three horizontal arrows link the wait to call-backs, repeat bill questions to the explainer, and three-system data entry to one case screen."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "The two blue-gray stacks span equal widths beneath short headings that name their roles."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "The cards name callers and agents and specify 14 minutes at peak hours, 31% of calls, and three system entries per case."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Only the solution stack has strong blue borders and both sides share the same light card fill."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The numbers are written in the problem sentences and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two columns pair operational issues with fixes and display no finding-led statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The two role labels are the only headings and there is no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The blue-gray card comparison has no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The 14 minutes and 31% are in the cards and no chart subtitle is shown."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The arrows connect service issues and remedies without a C4 system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The bill reference describes why people call and there is no IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings against the pale slide background measure about 15.9:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading shares the left alignment of the cards it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The problem and Our solution accurately name the issues and remedies in the row text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The exhibit uses horizontal text throughout the headings and cards."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The body text fits in full and no long chart category label appears."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The paired rectangles contain text and do not represent horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The display has no UK government chart category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels and statements spell out terms such as peak hours and case screen and introduce no acronym."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy card text measures about 14.8:1 against the pale blue-gray fill."
+      }
+    }
+  }
+}

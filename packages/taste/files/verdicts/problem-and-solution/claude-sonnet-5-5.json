@@ -1,0 +1,528 @@
+{
+  "block": "problem-and-solution",
+  "definition": "sha256:321532a30140a80f2d489bd6f90344580f77206d427e59fc17414452e4817ebc",
+  "checklist": "sha256:d549d5f7b8439a9017d345f294dce299c8eb91e3e24d7bb28fb47e1b0de1df21",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "The problem column with 'The problem' heading sits on the left and 'Our solution' on the right."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Three arrows join each problem row to the level solution row: wait time to call-backs, repeat bill questions to bill explainer, re-keying to one case screen."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Both columns are about 776px wide (x 120-896 and 1024-1800), under short headings 'The problem' and 'Our solution'."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "Problem rows give '14 minutes at peak hours', '31% of calls' and 'three systems' for callers and agents."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Only the solution boxes have the blue outline; problem boxes are plain grey fill."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart here; the slide is two labelled text columns, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; no exhibit, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; headings are two to three words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings 'The problem' and 'Our solution' lead with the key word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle and no statistical chart, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings on white and dark text on pale grey boxes are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading plainly names its column and each arrow joins the two boxes it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words such as 'queue', 'bill', 'case screen' used consistently across both sides."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, headings and box text, is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; every label fits on one line unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; text is set in a sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear; every term is spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on light grey boxes and white has contrast well over 4.5:1."
+      }
+    },
+    "consulting": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "Problem heading and boxes on the left, solution on the right, arrows pointing left to right."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Each arrow links a problem row to the solution row at the same height, same order of three."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Both columns span 776px, equal width, with serif headings 'The problem' and 'Our solution'."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "'Callers wait 14 minutes', '31% of calls repeat a question' and 'three systems' are concrete figures."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Blue outline appears only on the solution boxes; problem boxes are neutral grey."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on this slide; the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is shown, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the headings are two to three words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings begin with their key noun."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle and no statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy serif headings on white, strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings clearly name each side and arrows tie each pair together."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain terms ('peak hours', 'three systems') recur in both columns."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names present; all labels short and intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; box text is sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light grey boxes is well above 4.5:1."
+      }
+    },
+    "editorial": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "'The problem' is the left column and 'Our solution' the right, read left to right."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Three arrows connect problem and solution boxes level with each other in matching order."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Columns are identical in width (about 776px each) with short role headings."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "States 14 minutes, 31% of calls and three systems, so how much and how often are named."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Rust-orange outline only on solution boxes; problem boxes are plain beige."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on the slide, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit to state a finding about; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are brief and lead with the key word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle and no statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black serif headings on cream background, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each column; arrows show which problem each solution answers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Everyday words used consistently on both sides."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; body text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on beige boxes, well above 4.5:1."
+      }
+    },
+    "midnight": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "Problem column is on the left and the solution column on the right of the dark slide."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Each of the three arrows joins a problem box to the solution box at the same height and order."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Both sides are 776px wide; headings 'The problem' and 'Our solution' name their roles."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "'14 minutes at peak hours', '31% of calls' and 'three systems' are specific."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Only the solution boxes have the bright blue outline; problem boxes have none."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart here; not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings lead with their key words."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle, no statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headings on very dark navy, contrast far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each side; arrows pair the rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain language repeated consistently between the two columns."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; all text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white text on dark navy boxes, strong contrast."
+      }
+    },
+    "neutral": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "Problem is left with its heading, solution right, arrows run left to right."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Arrows link each problem row to the level solution row, same sequence of three."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Columns are equal width (776px) under short headings 'The problem' and 'Our solution'."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "Rows cite 14 minutes, 31% of calls and three systems, naming callers and agents."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Blue outline is only on solution boxes; problem boxes are plain light grey."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart; not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are two or three words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are short and lead with the key word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headings on white, maximum-level contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name the sides; arrows show which boxes pair."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms across both columns."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; type is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on very pale grey boxes, high contrast."
+      }
+    },
+    "technical": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "'The problem' column sits left and 'Our solution' right, in reading order."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Three level arrows pair each problem with its answering solution in the same order."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Both columns are 776px wide with short role headings."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "Includes '14 minutes at peak hours', '31% of calls' and 'three systems' as specifics."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Only solution boxes carry the dark blue outline; problem boxes are plain pale fill."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on the slide; not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings lead with their key word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle and no statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings on near-white background, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each side and arrows tie each row pair."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain terms used on both sides."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on pale blue-grey boxes, well above 4.5:1."
+      }
+    }
+  }
+}
