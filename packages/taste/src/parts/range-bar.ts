@@ -1,0 +1,39 @@
+import { emphasis, emphases, text } from "../block-props.js"
+import { definePart } from "./definition.js"
+
+export const rangeBar = definePart({
+  name: "range-bar",
+  group: "mark",
+  tier: "simple",
+  props: { name: text("Bar"), emphasis },
+  variants: emphases,
+  settings: {
+    gap: "{part.range-bar.gap}",
+    radius: "{part.range-bar.radius}",
+    tints: {
+      default: { color: "accent1", opacity: "{part.range-bar.tint}" },
+      emphasised: { color: "accent1", opacity: "{part.range-bar.tint.emphasised}" },
+      muted: { color: "text", opacity: "{part.range-bar.tint.muted}" },
+    },
+  },
+  build: ({ name, emphasis }, { gap, radius, tints }) => ({
+    type: "frame",
+    name,
+    props: {
+      sizing: { w: "fill", h: "fill" },
+      layout: { mode: "row", gap: 0, padding: { t: gap, r: gap, b: gap, l: 0 }, align: "top-left" },
+    },
+    children: [
+      {
+        type: "shape",
+        name: "Fill",
+        props: {
+          geometry: { kind: "rect" },
+          sizing: { w: "fill", h: "fill" },
+          radius,
+          fills: [{ kind: "solid", color: { var: tints[emphasis].color }, opacity: tints[emphasis].opacity }],
+        },
+      },
+    ],
+  }),
+})

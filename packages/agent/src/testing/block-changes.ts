@@ -109,6 +109,18 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
       },
     ],
   },
+  roadmap: {
+    workstreams: ["Open stores", "Grow online"],
+    items: [
+      { workstream: "Open stores", label: "Pilot", start: "2027-03", end: "2027-08" },
+      { workstream: "Open stores", label: "Roll out", start: "2027-09", end: "2028-02" },
+      { workstream: "Grow online", label: "New app", start: "2027-05", end: "2027-12" },
+      { workstream: "Grow online", label: "Click and collect", start: "2027-10", end: "2028-03" },
+    ],
+    milestones: [{ label: "Go-live", date: "2027-12" }],
+    period: "quarter",
+    focus: "New app",
+  },
   timeline: {
     steps: [
       { date: "May", label: "Sign the lease", note: "Two sites" },

@@ -1,8 +1,9 @@
-import { doomFromTree, measureWith, resolveSlide, type Theme, type TreeNode, type Variables } from "@airdesign/doom"
+import type { Theme, TreeNode, Variables } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import { defineBlock, type Minimum } from "./definition.js"
+import { laidOut } from "./laid-out.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 
 const tableProps = (rows: readonly (readonly string[])[]) => ({
@@ -117,18 +118,9 @@ function tableFrame(block: string, root: string, { rows, widths, focus }: TableP
   }
 }
 
-const estimate = measureWith({})
-
 function fitTable(block: string, tree: TreeNode, theme: Theme, variables: Variables) {
-  const props = typeof tree.props === "object" ? tree.props : {}
-  const w = props.box?.w ?? 0
   const h = Number(variables["layout.region.body.h"])
-  const placed: TreeNode = {
-    ...tree,
-    props: { ...props, ...(props.box === undefined ? {} : { box: { ...props.box, x: 0, y: 0 } }) },
-  }
-  const grown = doomFromTree({ theme, size: { w, h }, slides: [{ children: [placed] }] })
-  const [table] = resolveSlide(grown.doom, grown.slides[0]!, estimate)
+  const table = laidOut(tree, theme, h)
   if (table !== undefined && table.box.h > h)
     throw new BlockPropertyError(
       "rows",

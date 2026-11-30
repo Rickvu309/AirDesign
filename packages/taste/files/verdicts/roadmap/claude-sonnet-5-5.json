@@ -1,0 +1,360 @@
+{
+  "block": "roadmap",
+  "definition": "sha256:da250225730d4dffa82e1e04d4fd8a0bbf58e1d99c3a3ecd042ccffbda3ad3c5",
+  "checklist": "sha256:a3ebf8c7106e0e7804b2bce0f4acc5f1c37bfe42a13fb319e2987953d2fb2d00",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One header row Q1 2027, Q2, Q3, Q4, Q1 2028, Q2 centred over six equal columns; every band and the Milestones row use the same column edges (bars start and end at 480, 697, 915, 1132, 1349 and 1567 in the image), so a quarter traces straight down the slide."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Five pale grey-blue bands separated by thin white gaps, each with a right-aligned bold label (Open new markets, Grow online sales, Cut delivery times, Lower store costs, Milestones); every light-blue bar sits inside exactly one band, and the two-subrow bands (Grow online sales, Lower store costs) hold their subrows within one band box."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect (Q3 to Q1 2028) overlaps Rebuild the app and Loyalty programme and sits on its own second subrow; Self-checkout overlaps Energy retrofit in Q4 and sits on a separate subrow below it, so both overlaps are visible."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three dark navy dots on a thin line in a Milestones row, round and clearly unlike the rectangular light-blue bars; Pilot review sits at the end of Q2 where Pilot in the Nordics ends, Board decides on Germany at the end of Q4 just before Open in Germany starts, First German store at the end of Q2 2028."
+      },
+      "roadmap-period-grouping": {
+        "answer": "yes",
+        "evidence": "The header has a single row of quarters and no broader band above it (the years are written inside Q1 2027 and Q1 2028), so there are no grouped periods whose boundaries could be misaligned."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "yes",
+        "evidence": "This is a retail growth roadmap, not a UX one, so the rule does not apply; the four workstream names (Open new markets, Grow online sales, Cut delivery times, Lower store costs) are anyway plain outcomes readable at a glance."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold label at the left lines up with its band, and each bar carries its own name; milestone names sit directly under their dots, with First German store right-aligned but still under its dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is plain (Rebuild the app, Open two hubs, Same-day delivery, Pilot review) and the same term is used for the bar and the workstream it serves; there is no other exhibit text that uses a different word for the same thing."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All workstream labels, quarter labels, bar text and milestone labels are set horizontally; nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest names (Board decides on Germany, Grow online sales) fit on one line in full; no label is cut off or abbreviated, so the rule has nothing to break."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The five left labels Open new markets, Grow online sales, Cut delivery times, Lower store costs and Milestones all end on one right edge near x=455, just before the bars begin."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a humanist sans serif with no serifs on any label."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q1 to Q4 for quarters appear, a standard abbreviation, and every other label is written out in full; no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate bold labels on pale grey-blue and dark text on light-blue bars are high contrast; the slate-blue quarter labels on white look well above 4.5:1 by eye (visual estimate, not measured)."
+      }
+    },
+    "consulting": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One header Q1 2027 to Q2 2028 centred over six equal columns, and every band and the Milestones row share those column edges, so the same quarter reads straight down from header to bars to dots."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Five light grey bands with thin white gaps, each with a right-aligned bold label; all periwinkle bars fall inside one band, and the two-subrow bands keep both subrows inside the same band box."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect overlaps Rebuild the app and Loyalty programme but sits in its own subrow; Self-checkout overlaps Energy retrofit in Q4 on a separate subrow, so overlapping periods are visible side by side."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three round near-black navy dots on a hairline in the Milestones row, clearly different from the rectangular periwinkle bars, placed at the end of Q2, the end of Q4 and the end of Q2 2028 to match the pilot end, the Germany decision and the first German store."
+      },
+      "roadmap-period-grouping": {
+        "answer": "yes",
+        "evidence": "Only a single row of quarters is shown, with no year band above it, so there is no broader-period grouping to misalign."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "yes",
+        "evidence": "Not a UX roadmap, so the rule does not apply; workstream names such as Cut delivery times and Lower store costs are plain outcomes understood at a glance."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold workstream labels align with their bands, each bar names its own activity, and each milestone name is directly below its dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Everyday words throughout (Loyalty programme, Click and collect, Self-checkout) and the same term is not renamed elsewhere on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, quarter heading and bar caption runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label, Board decides on Germany, is shown in full on one line; nothing is truncated or shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The left labels (Open new markets through Milestones) all finish at the same right edge near x=455."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a sans serif face (humanist, Source Sans style)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard Q1 to Q4 quarter labels are abbreviated; every activity and workstream name is spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy text on light grey bands and on periwinkle bars is strongly legible; the mid-grey quarter labels on white look comfortably above 4.5:1 by eye (visual estimate, not measured)."
+      }
+    },
+    "editorial": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "A single quarter header Q1 2027 to Q2 2028 sits centred over six equal columns and all bands and the Milestones row use the same column edges on the cream background, so periods trace vertically."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Five beige bands with thin gaps, each with a bold right-aligned label; every tan bar sits wholly inside one band, with the two-subrow bands (Grow online sales, Lower store costs) kept inside their own box."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect is on a second subrow under Rebuild the app and Loyalty programme, and Self-checkout is on a second subrow under Energy retrofit, so both overlapping pairs are visible."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three round near-black dots on a thin line in the Milestones row read as events apart from the rectangular tan bars, and sit at the end of Q2, Q4 and Q2 2028 to line up with the pilot end, the Germany decision and the first German store."
+      },
+      "roadmap-period-grouping": {
+        "answer": "yes",
+        "evidence": "The header is one row of quarters with no broader band above, so there is no period grouping to misalign."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "yes",
+        "evidence": "Not a UX roadmap, so the rule does not apply; the workstreams (Open new markets, Grow online sales) read as plain outcomes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold label aligns with its band and each bar and milestone is named in place; milestone names sit directly under their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms such as Open two hubs and Energy retrofit are used once each, with no second name for the same thing on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including the left labels, quarter headings and milestone names, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Board decides on Germany and Grow online sales are in full on one line, not cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All five left labels share one right edge at about x=455, next to the start of the bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a clean grotesque sans serif; no serif face appears."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the usual Q1 to Q4 quarter labels are abbreviated; no invented short forms to fit the bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on tan bars and beige bands is high contrast; the warm grey quarter labels on cream look around or above 4.5:1 by eye, the weakest text on the slide (visual estimate, not measured)."
+      }
+    },
+    "midnight": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One header Q1 2027 to Q2 2028 in muted blue-grey is centred over six equal columns on the navy slide, and all bands and the Milestones row share the same column edges, so periods trace vertically."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Five slightly lighter navy bands separated by thin dark gaps, each with a right-aligned white label, and every mid-blue bar sits inside one band, the two-subrow bands included."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect sits on a separate second subrow under Rebuild the app and Loyalty programme, and Self-checkout on a separate subrow under Energy retrofit, so the overlaps are visible."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three round white dots on a faint line in the Milestones row stand out from the rectangular blue bars and land at the end of Q2, Q4 and Q2 2028, matching the pilot, the Germany decision and the first German store."
+      },
+      "roadmap-period-grouping": {
+        "answer": "yes",
+        "evidence": "Only a single row of quarters in the header, with no year band above it, so there is nothing to misalign."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "yes",
+        "evidence": "Not a UX roadmap, so the rule does not apply; workstream names like Cut delivery times and Lower store costs are plain outcomes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold labels align with their bands, bars carry their own captions, and milestone captions sit under their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is everyday English (Map new routes, Same-day delivery, Pilot review) and not renamed elsewhere on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, quarter headings and bar text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Board decides on Germany and the other long labels are shown whole on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The five left labels (Open new markets down to Milestones) all end on one right edge near x=455."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a modern sans serif; no serif face is used."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only Q1 to Q4 for quarters are abbreviated; everything else is written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white text on mid-blue bars and on dark navy bands is strongly legible; the muted blue-grey quarter labels on the dark navy look above 4.5:1 by eye (visual estimate, not measured)."
+      }
+    },
+    "neutral": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One quarter header Q1 2027 to Q2 2028 centred over six equal columns on the white slide, with all bands and the Milestones row sharing the same column edges, so each period can be traced straight down."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Five very light grey bands with thin white gaps and a bold right-aligned label each; every periwinkle bar lies inside exactly one band, and the two-subrow bands hold both subrows."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect overlaps both bars in Grow online sales and is placed in its own subrow, and Self-checkout overlaps Energy retrofit in Q4 on a separate subrow, so overlaps are visible."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three round near-black dots on a hairline in the Milestones row are clearly events, not bars, and fall at the end of Q2, Q4 and Q2 2028 in line with the pilot end, the Germany decision and the first German store."
+      },
+      "roadmap-period-grouping": {
+        "answer": "yes",
+        "evidence": "The header has only one row of quarters, no broader period band above, so no grouping can be misaligned."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "yes",
+        "evidence": "Not a UX roadmap, so the rule does not apply; workstreams such as Grow online sales and Open new markets are plain outcomes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold black labels sit level with their bands, bars are named inside, and each milestone name is under its own dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words such as Rebuild the app and Click and collect appear once and are not renamed elsewhere on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label and caption on the slide runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Board decides on Germany and other long names are shown in full on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All five left labels share one right edge near x=455, just before the bars start."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a neutral sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard Q1 to Q4 quarter labels are abbreviated; no invented abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on periwinkle bars and light grey bands is strongly legible; the grey quarter labels on white look above 4.5:1 by eye (visual estimate, not measured)."
+      }
+    },
+    "technical": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One header Q1 2027 to Q2 2028 centred over six equal columns on the pale blue-tinted slide, and every band and the Milestones row share those column edges, so periods trace down the slide."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Five pale blue-grey bands, each with a bold right-aligned label, and each slate-blue bar sits inside one band; the Grow online sales and Lower store costs bands each hold two subrows within one box."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Click and collect sits on its own subrow under Rebuild the app and Loyalty programme, and Self-checkout on its own subrow under Energy retrofit, so both overlaps are visible."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "Three round dark navy dots on a hairline in the Milestones row are distinct from the rectangular slate bars and align to the end of Q2, Q4 and Q2 2028, matching the pilot end, the Germany decision and the first German store."
+      },
+      "roadmap-period-grouping": {
+        "answer": "yes",
+        "evidence": "Only one row of quarters in the header, with no broader band above it, so no grouping to misalign."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "yes",
+        "evidence": "Not a UX roadmap, so the rule does not apply; workstream names (Open new markets, Cut delivery times) are plain outcomes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold dark labels align with their bands, bars are named inside, and milestone names sit under their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms such as Map new routes and Open two hubs appear once each and are not renamed elsewhere on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the slide, including the left labels and quarter headings, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Board decides on Germany and other long labels are in full on one line, none cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The five left labels all end on one right edge near x=455."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard Q1 to Q4 labels are abbreviated; no invented abbreviations were used to fit text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on slate-blue bars and pale bands is high contrast; the slate quarter labels on the near-white slide look above 4.5:1 by eye (visual estimate, not measured)."
+      }
+    }
+  }
+}
