@@ -1,0 +1,140 @@
+{
+  "name": "next steps",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "End a deck with the few immediate actions that start the work: what happens next, who does it and by when. A full schedule belongs in a plan table or roadmap.",
+  "references": [
+    {
+      "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic, \"Where are the next steps for Carolina?\"",
+      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+      "page": 15,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 1.843 px/pt (page [765.9, 585.9] pt, text set rotated). Four bulleted steps, the first with one sub-point; owners named inside the text (\"Chancellor to lead selection of options\"). Step text 44.2 px, sub-point 36.8 px. Measured step-count=4, step-size=44.2 px."
+    },
+    {
+      "title": "BCG for WMATA, Bus Transformation Project update to the Board, \"Next Steps to Transform the Bus\"",
+      "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-bus-transformation-project-update.pdf",
+      "page": 25,
+      "what was measured": "Deck slide 14 (\"Page 56 of 120\"), placed rotated on a letter page, so only counts were measured. Three verb-first steps, the second with two sub-points; no owners or dates. Measured step-count=3."
+    },
+    {
+      "title": "McKinsey client report, Next Steps (published in Slideworks' next steps examples)",
+      "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_example_2_af6b4b7a11.png",
+      "page": "Slide 149, published as an image in Slideworks' next steps article",
+      "what was measured": "Raster: the slide card spans x=63–2480 and y=72–1895 of the 2544 × 2032 image (4:3), scaled to 1080 px high at 0.592 px per raster px; type size estimated as line pitch / 1.2, rounded. Three verb-first steps in a centred outlined box, no owners or dates. Wrapped-line pitch 90 raster px. Measured step-count=3, step-size about 44 px."
+    },
+    {
+      "title": "McKinsey for the MDR-TB Working Group, overview of suggested next steps (published in Slideworks' next steps examples)",
+      "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_example_3_3d308caf3a.png",
+      "page": "Slide 51, published as an image in Slideworks' next steps article",
+      "what was measured": "Raster: the slide card spans x=63–2480 and y=72–1895 of the 2544 × 2032 image (4:3), scaled to 1080 px high at 0.592 px per raster px; type size estimated as line pitch / 1.2, rounded. Five verb-first steps in a filled box headed \"Next steps\", no owners or dates. Wrapped-line pitch 50 raster px. Measured step-count=5, step-size about 25 px."
+    },
+    {
+      "title": "BCG, Iceland health care system project, \"Proposal for next steps: Primary care & private care\" (published in Slideworks' next steps examples)",
+      "url": "https://slideworks-cms.imgix.net/BCG_example_next_steps_1_c579cefabc.png",
+      "page": "Slide 112, published as an image in Slideworks' next steps article",
+      "what was measured": "Raster: the right-hand slide of a 1709 × 579 pair, about 718 px wide, scaled to 1080 px high (4:3); rounded. Six steps in a \"Proposed next step\" column beside separate \"Timeline\" (Nov-Dec to Jan 2012) and \"Team\" columns. Measured step-count=6, step-size about 26 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "next-steps-verb-first",
+      "rule": "Does each step start with an action verb, worded the same way across steps?",
+      "source": {
+        "id": "USPL",
+        "section": "Usage guidance: parallel step headings, each step an action (with USIL)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "next-steps-count",
+      "rule": "Does the block show 3 to 7 steps, with the rest moved to a plan table or backup slide?",
+      "source": {
+        "id": "SW-15",
+        "section": "Next steps: the 3-7 most important actions. Observed in 5 of 5 references (3 to 6 steps)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "next-steps-who-when",
+      "rule": "Does each step say who will carry it out and in what timeframe, or say plainly that the owner or date is still to be agreed?",
+      "source": {
+        "id": "OTC-BOARD",
+        "section": "Next Steps: what will happen next, who will carry this out and in what timeframe. See disagreement D-PLAN-1: 4 of 5 references print neither."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "next-steps-immediate",
+      "rule": "Are the steps the immediate actions that start the work, rather than the deck's recommendations restated?",
+      "source": {
+        "id": "SW-15",
+        "section": "Next steps vs. recommendations"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "next-steps-one-level",
+      "rule": "Does any step carry at most one level of sub-points?",
+      "source": {
+        "id": "REF-BAIN-UNIVERSITY-OF-NORTH-CAROLINA-AT-CHAPEL-HILL-COST-DIAGNOSTIC-FINAL-REPORT-SUMMARY",
+        "section": "Slide 15, one sub-point under the first step. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "next-steps-groups",
+      "rule": "When steps belong to different parties, meaning organisations such as the client and the project team rather than the people who own each step, is each party's group labelled with that party?",
+      "source": {
+        "id": "REF-MCKINSEY-WMATA-NEXT-STEPS",
+        "section": "Slide 81, \"For this effort\" and \"Next steps for WMATA\". Observed in the 2 references that split steps by party (also BCG Iceland's Team column)."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 960 px. At 624 px, half the 4:3 body like the plan table, the sample runs 772 to 856 px tall, past the slide's 680 px body, and a consulting step wraps past three lines; at 952 px consulting still needs 723 px. It fits from 960 px in every style. Refuse a narrower box and name the minimum."
+    },
+    {
+      "case": "Two steps",
+      "expected": "Keep the list at the same type size; do not pad it with filler steps."
+    },
+    {
+      "case": "Twelve steps",
+      "expected": "Show the seven most immediate and send the rest to a plan table with owners and dates. Refuse more than seven and say where the rest belong."
+    },
+    {
+      "case": "A long step",
+      "expected": "Wrap within the step, at most three lines; split a step that needs more into two."
+    },
+    {
+      "case": "A step with no owner or date yet",
+      "expected": "Print \"Owner to be agreed\" or \"Date to be agreed\" in its place. Never leave it blank."
+    },
+    {
+      "case": "Steps for several parties (organisations such as the client and the project team)",
+      "expected": "Group them under one label per party, side by side or one after another, in the same order on every slide."
+    }
+  ],
+  "measures": [
+    {
+      "id": "next-steps-count",
+      "what": "Number of top-level steps",
+      "how": "Count the top-level list items in the block; sub-points do not count.",
+      "min": 3,
+      "max": 6,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in 5 references (4, 3, 3, 5, 6); agrees with Slideworks' 3-7."
+    },
+    {
+      "id": "next-steps-size",
+      "what": "Type size of the step text",
+      "how": "Read the font size of the top-level step text, in px on a 1920 × 1080 slide.",
+      "min": 25,
+      "max": 45,
+      "unit": "px",
+      "basis": "Measured, no published source. One vector value (44.2 px, Bain UNC) and three raster estimates (about 44, 25, 26 px); the rotated WMATA page is left out. Raster values are rounded."
+    }
+  ]
+}

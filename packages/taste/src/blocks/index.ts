@@ -30,6 +30,7 @@ import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
 import { cycle } from "./cycle.js"
+import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
 import { heroPicture } from "./hero-picture.js"
@@ -45,6 +46,7 @@ import { line } from "./line.js"
 import { list } from "./list.js"
 import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
+import { nextSteps } from "./next-steps.js"
 import { type Need, needs } from "./needs.js"
 import { nowNextLater } from "./now-next-later.js"
 import { numberWithPicture } from "./number-with-picture.js"
@@ -90,6 +92,7 @@ const definitions = [
   comparison,
   compositionBar,
   cycle,
+  decisionsNeeded,
   doAndDont,
   driverEquation,
   heroPicture,
@@ -105,6 +108,7 @@ const definitions = [
   list,
   messageWithSupport,
   milestones,
+  nextSteps,
   nowNextLater,
   numberWithPicture,
   optionsTable,

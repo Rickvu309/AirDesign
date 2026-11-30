@@ -1,0 +1,744 @@
+{
+  "block": "next-steps",
+  "definition": "sha256:9a0dc75df5a76389f0fb70fc85603892ec1a521a8bdd1300bcc778f76fe41a53",
+  "checklist": "sha256:960b770149e9523dfd05eb4234ef85087f3d32664afccefb6d4590d8143da266",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "All five steps open with base-form action verbs: Sign, Size, Price, Bring, Appoint."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Exactly five numbered steps are shown, inside the 3 to 7 range."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Each step has a name and date at right; step 5 says 'Owner to be agreed' with 12 Mar 2027."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Steps are concrete starting actions such as signing agencies, sizing demand and pricing leases, not restated recommendations."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only step 2 has a sub-point, 'Use the Nordic pilot's basket data', and it is one level deep."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "No grouping by party or organisation appears; owners are named individuals, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No exhibit labels are present, only step numbers, so the rule does not apply."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There are no chart labels or accompanying exhibit text to compare for wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels appear that could be rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names are present to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is a next-steps list, not a UK government chart, so the rule does not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure or abbreviations appear on the slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "No labels exist; dark navy text and muted slate-blue details on white are clearly readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five steps are imperative verb-plus-object phrases, and the sub-point 'Use...' follows the same form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The sequential steps carry circular badges numbered 1 through 5."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The steps are sequential and numbered; only the non-sequential sub-point uses a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Five steps set up the Benelux launch by March' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a single short clause with no second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No step or sub-point ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The only markers are numbered circles 1 to 5, whose change consistently conveys step order."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy steps on white and the slightly lighter slate sub-point and dates remain well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present; the slide still has an identifiable heading, 'Five steps set up the Benelux launch by March'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a next-steps list, not a finding-led chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading is nine words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading begins with 'Five steps', putting the key point first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart or subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no IBCS financial exhibit on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy heading on white is high contrast and easily read."
+      }
+    },
+    "consulting": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "All five steps open with base-form action verbs: Sign, Size, Price, Bring, Appoint."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Exactly five numbered steps are shown, inside the 3 to 7 range."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Each step has a name and date at right; step 5 says 'Owner to be agreed' with 12 Mar 2027."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Steps are concrete starting actions such as signing agencies, sizing demand and pricing leases, not restated recommendations."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only step 2 has a sub-point, 'Use the Nordic pilot's basket data', and it is one level deep."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "No grouping by party or organisation appears; owners are named individuals, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No exhibit labels are present, only step numbers, so the rule does not apply."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There are no chart labels or accompanying exhibit text to compare for wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels appear that could be rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names are present to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is a next-steps list, not a UK government chart, so the rule does not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure or abbreviations appear on the slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "No labels exist; near-black serif text and medium-gray details on white are clearly readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five steps are imperative verb-plus-object phrases, and the sub-point 'Use...' follows the same form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The sequential steps carry circular badges numbered 1 through 5."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The steps are sequential and numbered; only the non-sequential sub-point uses a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Five steps set up the Benelux launch by March' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a single short clause with no second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No step or sub-point ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The only markers are numbered circles 1 to 5, whose change consistently conveys step order."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black serif steps on white and the medium-gray sub-point and dates read clearly above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present; the slide still has an identifiable heading, 'Five steps set up the Benelux launch by March'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a next-steps list, not a finding-led chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading is nine words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading begins with 'Five steps', putting the key point first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart or subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no IBCS financial exhibit on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black serif heading on white is high contrast and easily read."
+      }
+    },
+    "editorial": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "All five steps open with base-form action verbs: Sign, Size, Price, Bring, Appoint."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Exactly five numbered steps are shown, inside the 3 to 7 range."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Each step has a name and date at right; step 5 says 'Owner to be agreed' with 12 Mar 2027."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Steps are concrete starting actions such as signing agencies, sizing demand and pricing leases, not restated recommendations."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only step 2 has a sub-point, 'Use the Nordic pilot's basket data', and it is one level deep."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "No grouping by party or organisation appears; owners are named individuals, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No exhibit labels are present, only step numbers, so the rule does not apply."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There are no chart labels or accompanying exhibit text to compare for wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels appear that could be rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names are present to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is a next-steps list, not a UK government chart, so the rule does not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure or abbreviations appear on the slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "No labels exist; dark brown text and muted brown details on cream are clearly readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five steps are imperative verb-plus-object phrases, and the sub-point 'Use...' follows the same form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The sequential steps carry circular badges numbered 1 through 5."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The steps are sequential and numbered; only the non-sequential sub-point uses a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Five steps set up the Benelux launch by March' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a single short clause with no second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No step or sub-point ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The only markers are numbered circles 1 to 5, whose change consistently conveys step order."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown serif steps on cream and the muted brown sub-point and dates remain above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present; the slide still has an identifiable heading, 'Five steps set up the Benelux launch by March'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a next-steps list, not a finding-led chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading is nine words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading begins with 'Five steps', putting the key point first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart or subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no IBCS financial exhibit on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark brown heading on cream is high contrast and easily read."
+      }
+    },
+    "midnight": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "All five steps open with base-form action verbs: Sign, Size, Price, Bring, Appoint."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Exactly five numbered steps are shown, inside the 3 to 7 range."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Each step has a name and date at right; step 5 says 'Owner to be agreed' with 12 Mar 2027."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Steps are concrete starting actions such as signing agencies, sizing demand and pricing leases, not restated recommendations."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only step 2 has a sub-point, 'Use the Nordic pilot's basket data', and it is one level deep."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "No grouping by party or organisation appears; owners are named individuals, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No exhibit labels are present, only step numbers, so the rule does not apply."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There are no chart labels or accompanying exhibit text to compare for wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels appear that could be rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names are present to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is a next-steps list, not a UK government chart, so the rule does not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure or abbreviations appear on the slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "No labels exist; near-white text and light blue-gray details on dark navy are clearly readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five steps are imperative verb-plus-object phrases, and the sub-point 'Use...' follows the same form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The sequential steps carry circular badges numbered 1 through 5."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The steps are sequential and numbered; only the non-sequential sub-point uses a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Five steps set up the Benelux launch by March' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a single short clause with no second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No step or sub-point ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The only markers are numbered circles 1 to 5, whose change consistently conveys step order."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white steps on dark navy and the light blue-gray sub-point and dates are high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present; the slide still has an identifiable heading, 'Five steps set up the Benelux launch by March'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a next-steps list, not a finding-led chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading is nine words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading begins with 'Five steps', putting the key point first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart or subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no IBCS financial exhibit on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-white heading on dark navy is high contrast and easily read."
+      }
+    },
+    "neutral": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "All five steps open with base-form action verbs: Sign, Size, Price, Bring, Appoint."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Exactly five numbered steps are shown, inside the 3 to 7 range."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Each step has a name and date at right; step 5 says 'Owner to be agreed' with 12 Mar 2027."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Steps are concrete starting actions such as signing agencies, sizing demand and pricing leases, not restated recommendations."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only step 2 has a sub-point, 'Use the Nordic pilot's basket data', and it is one level deep."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "No grouping by party or organisation appears; owners are named individuals, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No exhibit labels are present, only step numbers, so the rule does not apply."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There are no chart labels or accompanying exhibit text to compare for wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels appear that could be rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names are present to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is a next-steps list, not a UK government chart, so the rule does not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure or abbreviations appear on the slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "No labels exist; dark navy text and gray details on white are clearly readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five steps are imperative verb-plus-object phrases, and the sub-point 'Use...' follows the same form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The sequential steps carry circular badges numbered 1 through 5."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The steps are sequential and numbered; only the non-sequential sub-point uses a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Five steps set up the Benelux launch by March' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a single short clause with no second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No step or sub-point ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The only markers are numbered circles 1 to 5, whose change consistently conveys step order."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy steps on white and the gray sub-point and dates remain well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present; the slide still has an identifiable heading, 'Five steps set up the Benelux launch by March'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a next-steps list, not a finding-led chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading is nine words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading begins with 'Five steps', putting the key point first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart or subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no IBCS financial exhibit on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy heading on white is high contrast and easily read."
+      }
+    },
+    "technical": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "All five steps open with base-form action verbs: Sign, Size, Price, Bring, Appoint."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Exactly five numbered steps are shown, inside the 3 to 7 range."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Each step has a name and date at right; step 5 says 'Owner to be agreed' with 12 Mar 2027."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Steps are concrete starting actions such as signing agencies, sizing demand and pricing leases, not restated recommendations."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only step 2 has a sub-point, 'Use the Nordic pilot's basket data', and it is one level deep."
+      },
+      "next-steps-groups": {
+        "answer": "yes",
+        "evidence": "No grouping by party or organisation appears; owners are named individuals, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No exhibit labels are present, only step numbers, so the rule does not apply."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There are no chart labels or accompanying exhibit text to compare for wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels appear that could be rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names are present to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is a next-steps list, not a UK government chart, so the rule does not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure or abbreviations appear on the slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "No labels exist; dark navy text and blue-gray details on the pale background are clearly readable."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five steps are imperative verb-plus-object phrases, and the sub-point 'Use...' follows the same form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The sequential steps carry circular badges numbered 1 through 5."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The steps are sequential and numbered; only the non-sequential sub-point uses a bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Five steps set up the Benelux launch by March' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every item is a single short clause with no second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No step or sub-point ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The only markers are numbered circles 1 to 5, whose change consistently conveys step order."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy steps on the pale background and the blue-gray sub-point and dates remain well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is present; the slide still has an identifiable heading, 'Five steps set up the Benelux launch by March'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide is a next-steps list, not a finding-led chart, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading is nine words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the heading begins with 'Five steps', putting the key point first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart or subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no IBCS financial exhibit on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy heading on the pale background is high contrast and easily read."
+      }
+    }
+  }
+}

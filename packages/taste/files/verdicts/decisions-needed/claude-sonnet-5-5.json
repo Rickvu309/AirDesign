@@ -1,0 +1,552 @@
+{
+  "block": "decisions-needed",
+  "definition": "sha256:7dc6efc79807f9c2c386018e187016cb688e40146d6924f513929f2bd0f8049a",
+  "checklist": "sha256:94669845992e60a81879010fcef8f501f71348540e61c7fd9aa8584da7a3f277",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each decision is a clear ask (Fund the Benelux launch, Set the margin that opens Germany, Choose the delivery model) with options to pick from."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options are listed per decision and one carries a blue Recommended tag."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "All three rows are choices; no updates or notes appear."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Decides column names Board, Board and Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Needed by column gives 26 Feb 2027, 26 Feb 2027 and 12 Mar 2027."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Each row names its subject and options; none say 'the proposal above'."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions, under seven."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric-only column; the dates are left-aligned text sharing a left edge at x=1539."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Decision, options, decides and date text cells are all left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "$14M and $9M, and 4%, 6%, 8%, use whole numbers consistently."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear in any cell."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by hairlines and column gaps, with no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No data value is missing; blank space beside non-recommended options is just no tag."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text, blue option text and white-on-blue tags on white all look above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag reads 'Recommended', 11 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each Recommended tag renders on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is a descriptive status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "'Recommended' has only its first letter capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word Recommended carries the meaning without relying on blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag is vertically centred on its option text line (for example both at y=369 in row 1)."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags use the same blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Recommended' on solid mid-dark blue fill is above 4.5:1."
+      }
+    },
+    "consulting": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each row states what is to be funded, set or chosen, with options listed beside it."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Every decision lists three options and marks one with a Recommended tag."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Only three choice rows appear; nothing for noting."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Board, Board and Jonas, COO are named under Decides."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Needed by shows dates 26 Feb 2027 and 12 Mar 2027."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Each decision reads on its own with no reference to other slides or rows."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric-only column exists; the dates are left-aligned text cells."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All text cells are left-aligned under their headers."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Money in whole millions ($14M, $9M) and whole-number percentages throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals in the table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Separation is by row rules and column widths, with no blank spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values; every decision has options, decider and date."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black text, royal-blue option text and white-on-blue tags on white clear 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag text is one word, 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Tags sit on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter of 'Recommended' is upper case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Status is readable from the word itself, not just the blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags line up vertically with the option text beside them in all three rows."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags share one royal-blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on saturated blue fill is well above 4.5:1."
+      }
+    },
+    "editorial": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each decision says what to fund, set or choose and lists the choices."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options per decision with a rust Recommended tag on one."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "The table holds only decisions."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Decides names Board, Board and Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Needed by lists 26 Feb 2027, 26 Feb 2027 and 12 Mar 2027."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Rows are self-contained and do not point to other content."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No pure numeric column; dates are left-aligned text."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All text cells are left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole-million dollar figures and whole percentages are used consistently."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and column widths do the separating; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No data value is missing from any row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, rust option text and white on rust tag all look at or above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag is the single word 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Tag text is on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is an adjective-like status word."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Capital R then lower case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The meaning is in the word, not only the rust colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag is centred on the same line as its option text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags are the same rust fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark rust fill is about 5.5:1 or better."
+      }
+    },
+    "midnight": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each row states what is funded, set or chosen and shows the options to pick from."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options each, one marked with a light-blue Recommended pill."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Only decision rows appear."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Decides column reads Board, Board, Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Needed by column carries a date on every row."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "No row depends on another or on a slide above."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric-only column; the date cells are left-aligned text."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text cells are all left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole-number money and percentages consistently."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal values are shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Only thin row rules and column gaps; no blank spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Nothing is missing in any row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White and light-blue text on dark navy, and dark text on the light-blue pill, are well above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag is just 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each pill holds its text on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Sentence case, capital R only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word itself carries the meaning independent of the blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills are vertically centred on the option text next to them."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three pills share the same light-blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on a light blue pill is around 6:1 or better."
+      }
+    },
+    "neutral": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Decision names say what is to be funded, set or chosen, with options beside each."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Each decision shows three options and a blue pill marks the recommended one."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "Only decision rows are present."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Board, Board and Jonas, COO appear under Decides."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Every row has a Needed by date."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Rows read fully on their own."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There is no numeric-only column; date cells are left-aligned text."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All text cells are left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Consistent whole-number dollars and percentages."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows separated by rules only, with no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing data values in the table."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black text, blue option text and white on blue pill, all on white, are above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag is the one word 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Tag text does not wrap."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is a descriptive status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Capital R followed by lower case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Text states the status without needing the blue colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each pill sits on the same line as its option text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three pills are the same blue."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on mid-dark royal blue is above 4.5:1."
+      }
+    },
+    "technical": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each row states the funding, margin or delivery model to be chosen, with options."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Three options per decision, one flagged by a navy Recommended tag."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "The table holds only decisions."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "Board, Board and Jonas, COO are named."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "Each row has a Needed by date."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Every decision can be read without another slide."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric-only column; dates are left-aligned text."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text cells share left alignment under their headers."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole-million dollars and whole percentages are used consistently."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals in any cell."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rules and column gaps only, no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No data value is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text, blue option text and white on navy tags on a pale background clear 4.5:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Single word 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Tag text is on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word conveys the status without the fill colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags are vertically centred with the adjacent option text in all rows."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three tags use the same navy-blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy-blue fill is well above 4.5:1."
+      }
+    }
+  }
+}
