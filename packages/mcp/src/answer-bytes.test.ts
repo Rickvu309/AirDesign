@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs"
+
 import { callTool, guides, type Answer, type Session } from "@airdesign/agent"
 import { evalDeckId, memoryDecks, suite } from "@airdesign/agent/testing/evals"
 import { blocks, type Need, needs, styles } from "@airdesign/taste"
@@ -11,16 +13,22 @@ type SkillDetail = { readonly name: string; readonly ok: boolean }
 
 async function largestAnswers(): Promise<{
   readonly largest: Readonly<Record<string, number>>
+  readonly largestCalls: Readonly<Record<string, unknown>>
   readonly skillIndex: Answer
   readonly skillDetails: readonly SkillDetail[]
 }> {
   const largest: Record<string, number> = {}
+  const largestCalls: Record<string, unknown> = {}
   const skillDetails: SkillDetail[] = []
   let calls = 0
   const session: Session = { agent: "eval", mint: () => `call${String((calls += 1))}` }
   const call = async (decks: ReturnType<typeof memoryDecks>, name: string, raw: unknown) => {
     const answer = await callTool(name, raw, session, decks)
-    largest[name] = Math.max(largest[name] ?? 0, sizeOf(answer))
+    const size = sizeOf(answer)
+    if (size > (largest[name] ?? 0)) {
+      largest[name] = size
+      largestCalls[name] = raw
+    }
     return answer
   }
   for (const row of suite) {
@@ -47,7 +55,7 @@ async function largestAnswers(): Promise<{
   }
   await call(decks, "airdesign_get_style", {})
   for (const { id: name } of styles) await call(decks, "airdesign_get_style", { name })
-  return { largest, skillIndex, skillDetails }
+  return { largest, largestCalls, skillIndex, skillDetails }
 }
 
 const statedBytes = {
@@ -58,6 +66,15 @@ const statedBytes = {
   airdesign_stop_run: 1_000,
   airdesign_undo_run: 1_000,
 }
+
+const warnedShare = 0.9
+
+const answerSources = [
+  new URL("../../agent/src/execute/", import.meta.url),
+  new URL("../../agent/src/look/", import.meta.url),
+  new URL("../../taste/files/", import.meta.url),
+  new URL("../../taste/src/", import.meta.url),
+]
 
 const plannedBlocks = { prove: 55, explain: 40, compare: 28, plan: 25, show: 28, state: 24 } satisfies Record<
   Need,
@@ -103,8 +120,20 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
   expect(JSON.stringify(encode(largest.skillIndex))).not.toContain("principles/")
   for (const { name, ok } of largest.skillDetails) expect(ok, name).toBe(true)
   expect(Object.keys(largest.largest).sort()).toEqual(Object.keys(statedBytes))
-  for (const [tool, stated] of Object.entries(statedBytes))
-    expect(largest.largest[tool], tool).toBeLessThanOrEqual(stated)
+  for (const [tool, stated] of Object.entries(statedBytes)) {
+    const size = largest.largest[tool]!
+    if (size > stated * warnedShare) {
+      const input = JSON.stringify(largest.largestCalls[tool]).slice(0, 80)
+      console.warn(
+        `${tool} ${input} answers ${String(size)} bytes, ${String(Math.round((100 * size) / stated))}% of its ${String(stated)}-byte cap.`,
+      )
+    }
+    expect(size, tool).toBeLessThanOrEqual(stated)
+  }
+})
+
+it("builds its answers from the guide and taste folders, so a change there runs it in the gate", () => {
+  for (const folder of answerSources) expect(readdirSync(folder), folder.pathname).not.toEqual([])
 })
 
 it("fits each need's planned blocks and a fifth more at the longest entry in 70% of a kit answer", () => {
