@@ -1,0 +1,744 @@
+{
+  "block": "ranked-list",
+  "definition": "sha256:5fc57884daa80097540b954e221b5e8ef692cbf59fa68210995e12c199ef3d73",
+  "checklist": "sha256:51ff8bb3250d0be8d512474a41f610aa6bff1f76b9c7943c7c36c4725157f5fa",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "rank-order": {
+        "answer": "yes",
+        "evidence": "Rows run London 412, Paris 196, Berlin 174, Madrid 138, Milan 121, Amsterdam 94 down to Copenhagen 47, strictly descending and not alphabetical."
+      },
+      "rank-rest-last": {
+        "answer": "yes",
+        "evidence": "The subtitle states the cut 'Top 10 of 86 European cities', so the 76 cities left out are covered by a stated cut and no Rest row is needed."
+      },
+      "rank-zero": {
+        "answer": "yes",
+        "evidence": "All ten grey and blue bars begin at the same left edge (x about 450) and bar lengths scale consistently with the values; nothing is clipped."
+      },
+      "rank-values": {
+        "answer": "yes",
+        "evidence": "Every one of the ten rows prints its number at the bar end, 412 in bold down to 47."
+      },
+      "rank-selection-named": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives the items, count shown, measure, period and unit."
+      },
+      "rank-focus": {
+        "answer": "yes",
+        "evidence": "Only the London bar (and its rank-1 badge) is strong blue, matching the title about London; the other nine bars are one uniform light grey."
+      },
+      "rank-items-not-periods": {
+        "answer": "yes",
+        "evidence": "Rows are cities (London, Paris, Berlin ... Copenhagen), not time periods."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark title 'London brings in twice the sales of any other city' sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding, and the exhibit shows it: London 412 is about double Paris 196."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 10 words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the key subject and claim, 'London brings in twice the sales', before the qualifier."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measure (store sales, $M), the coverage (86 European cities) and the period (FY26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a ranked bar chart, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title plus subtitle give the subject (store sales by European city), the unit ($M) and the period (FY26); the reporting unit is only implicit, a mild close call."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white is far above 4.5:1; the slate-grey subtitle is also clearly readable on white at large size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bar has its city name right beside it, plus a rank badge, so the target of every bar is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "City names plain and the same as the 'cities' used in the title and subtitle; no jargon."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All city names, rank numbers and values are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest name, Copenhagen, fits in full on one line; none is truncated or abbreviated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "City names are right-aligned and all end at the same edge (x about 430), just left of the bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "City labels are set in a humanist sans serif with no serifs."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only FY26 and $M appear, both standard and placed in the subtitle; no invented short forms in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark city names on white and dark-slate rank numbers on pale circles are comfortably above AA."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and sit to the right of their bar ends (412 right of the blue bar, 196 right of Paris, etc.)."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart has horizontal bars, no vertical columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are drawn, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart in the image, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear; all ten values are positive integers."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are whole numbers of at most three digits (412, 196 ... 47) with the $M unit in the subtitle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark text on white, with 412 in bold, easily above 4.5:1."
+      }
+    },
+    "consulting": {
+      "rank-order": {
+        "answer": "yes",
+        "evidence": "Values descend 412, 196, 174, 138, 121, 94, 76, 63, 54, 47 from top to bottom, so the order is by size and not by name."
+      },
+      "rank-rest-last": {
+        "answer": "yes",
+        "evidence": "The stated cut 'Top 10 of 86 European cities' in the subtitle accounts for everything left out; there is no Rest row and none is needed."
+      },
+      "rank-zero": {
+        "answer": "yes",
+        "evidence": "Every bar starts at the same vertical baseline at the left of the bar area and lengths are proportional; no bar is cut short."
+      },
+      "rank-values": {
+        "answer": "yes",
+        "evidence": "Each of the ten bars has its number printed just past its end, with 412 in bold."
+      },
+      "rank-selection-named": {
+        "answer": "yes",
+        "evidence": "'Top 10 of 86 European cities by store sales, FY26, $M' names the items, how many are shown, the measure, the period and the unit."
+      },
+      "rank-focus": {
+        "answer": "yes",
+        "evidence": "Only London (bar and rank-1 badge) is bright royal blue, as the title is about London; Paris to Copenhagen are all the same pale grey."
+      },
+      "rank-items-not-periods": {
+        "answer": "yes",
+        "evidence": "Rows are European cities, not months or years."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold dark-navy title reads 'London brings in twice the sales of any other city'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the takeaway, and the chart supports it: 412 against 196 for Paris is roughly twice."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is 10 words, within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It starts with 'London brings in twice the sales', the key message, and ends with the minor words."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle identifies the measure (store sales, $M), geography (European cities) and period (FY26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is a ranked bar chart and not a C4 diagram, so this does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject is store sales by city, with $M as the unit and FY26 as the period; the reporting entity is implied rather than stated, a minor close call."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black on white; the mid-grey subtitle on white is about 5:1 or better and is also large text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City names sit directly left of each bar in line with it, so each bar is clearly tied to its city."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are ordinary city names that match the 'cities' wording in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category names, rank numbers and value labels are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Copenhagen, the longest label, is shown whole; none needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All ten city names are right-aligned to the same edge just left of the bar start."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "City names are in a clean sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation is invented for labels; FY26 and $M are standard finance shorthand in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark city names on white and dark-grey numerals on light-grey rank circles are high contrast."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and are placed outside, to the right of, each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns exist in this horizontal bar chart, so it does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "There are no variance marks on the slide, so it does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The slide has no line chart, so it does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "There are no negative numbers; every value is a plain positive integer."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Numbers are at most three digits (412 to 47), already in $M per the subtitle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values are dark navy or black on white, with 412 in bold, well above AA."
+      }
+    },
+    "editorial": {
+      "rank-order": {
+        "answer": "yes",
+        "evidence": "Rows descend 412, 196, 174, 138, 121, 94, 76, 63, 54, 47 from London to Copenhagen, so the list is ranked, not alphabetical."
+      },
+      "rank-rest-last": {
+        "answer": "yes",
+        "evidence": "The cut is stated in the subtitle ('Top 10 of 86 European cities'), so omitting the rest is covered and no Rest row is needed."
+      },
+      "rank-zero": {
+        "answer": "yes",
+        "evidence": "All bars, rust and beige-grey, start at one shared left edge on the cream background and scale together; none is broken or clipped."
+      },
+      "rank-values": {
+        "answer": "yes",
+        "evidence": "Each row has its number just right of the bar, 412 bold and the rest regular, down to 47."
+      },
+      "rank-selection-named": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' covers items, count, measure, period and unit."
+      },
+      "rank-focus": {
+        "answer": "yes",
+        "evidence": "Only London's bar and badge are rust orange, which is what the title is about; the other nine bars share one warm-grey tone."
+      },
+      "rank-items-not-periods": {
+        "answer": "yes",
+        "evidence": "The rows are cities, not periods."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black title 'London brings in twice the sales of any other city' heads the chart on the cream slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states a finding the bars show: London at 412 is about twice Paris at 196."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 10 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with London and the doubling claim, which is the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measure (store sales, $M), the geography (European cities) and the period (FY26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "It is a ranked bar chart, not a C4 diagram, so the rule is not relevant."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Store sales by city, in $M for FY26, is readable from title and subtitle; the reporting unit is implicit, a slight close call."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black on cream; the warm-grey subtitle is lighter, near 4.5:1 on cream, but at about 28 px it counts as large text and clears 3:1, so a close call."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City names sit beside each bar in the same row, with rank circles at far left, so each bar's subject is obvious."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain city names that match the 'cities' wording in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and numerals in the chart are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Copenhagen, the longest label, appears in full; nothing is shortened or cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "City names are right-aligned to one common edge just before the bar start."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The city labels are in a grotesque sans serif, with no serifs."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels invent no abbreviations; FY26 and $M are standard and sit in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black city names on cream and brown-grey rank numerals on beige circles read clearly above AA."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and printed to the right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no vertical columns, only horizontal bars, so it does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear in this ranked list, so it does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is shown, so it does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are shown; all are positive whole numbers."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Every value is a whole number of three digits or fewer, with units given as $M in the subtitle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value numerals are near-black on cream, and 412 is bold, well above 4.5:1."
+      }
+    },
+    "midnight": {
+      "rank-order": {
+        "answer": "yes",
+        "evidence": "Rows go from London 412 down through Paris 196, Berlin 174 and so on to Copenhagen 47, always descending."
+      },
+      "rank-rest-last": {
+        "answer": "yes",
+        "evidence": "The subtitle 'Top 10 of 86 European cities' states the cut; the remaining 76 are left out by that cut, so no Rest row is required."
+      },
+      "rank-zero": {
+        "answer": "yes",
+        "evidence": "All bars start from the same left edge on the dark navy slide and their lengths are in proportion to the values; none is clipped."
+      },
+      "rank-values": {
+        "answer": "yes",
+        "evidence": "Every bar has its number in white right at its end, including 412 in bold."
+      },
+      "rank-selection-named": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' names items, count, measure, period and unit."
+      },
+      "rank-focus": {
+        "answer": "yes",
+        "evidence": "Only the London bar and rank-1 badge are bright light blue, matching the title; all other bars are one dark slate-grey."
+      },
+      "rank-items-not-periods": {
+        "answer": "yes",
+        "evidence": "The ten rows are cities, not time periods."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title 'London brings in twice the sales of any other city' sits at the top of the chart on the dark background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the main finding, which the bars confirm: 412 is about twice 196."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 10 words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with 'London brings in twice the sales', the key point."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measure (store sales, $M), the geographic scope (European cities) and the period (FY26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a ranked bar chart and not a C4 diagram, so this does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Measure (store sales), unit ($M) and period (FY26) are in the subtitle; the reporting unit is implied by 'European cities', a small close call."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white title on dark navy is very high contrast; the light grey-blue subtitle is also well over 4.5:1 on the navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White city names sit directly left of each bar in its row, plus a rank badge, so each bar maps to a city."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain city names that agree with the 'cities' wording in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All city names, rank numbers and values read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Copenhagen, the longest name, is shown in full and none needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "City names end on one shared right edge next to the bar start."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a modern sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation was coined to fit a label; FY26 and $M are standard and in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White city names on dark navy and light grey-blue rank numerals on dark circles are strongly legible."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and sit outside, to the right of, the bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart uses horizontal bars only, so the column rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are present, so it does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart on the slide, so it does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are shown; every number is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All values are whole numbers of at most three digits, in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values are white on dark navy, with 412 in bold; contrast is far above 4.5:1. The grey bars are low contrast against the navy, but they are not text."
+      }
+    },
+    "neutral": {
+      "rank-order": {
+        "answer": "yes",
+        "evidence": "The rows run 412, 196, 174, 138, 121, 94, 76, 63, 54, 47, in size order, with London first and Copenhagen last."
+      },
+      "rank-rest-last": {
+        "answer": "yes",
+        "evidence": "The subtitle's 'Top 10 of 86 European cities' states the cut that leaves the others out, so no Rest row is needed."
+      },
+      "rank-zero": {
+        "answer": "yes",
+        "evidence": "Every bar starts at one common left edge and lengths follow the values on one scale; no bar is broken or clipped."
+      },
+      "rank-values": {
+        "answer": "yes",
+        "evidence": "All ten rows print their value next to the bar end, London's 412 in bold."
+      },
+      "rank-selection-named": {
+        "answer": "yes",
+        "evidence": "'Top 10 of 86 European cities by store sales, FY26, $M' tells what is ranked, the measure, period, unit and number shown."
+      },
+      "rank-focus": {
+        "answer": "yes",
+        "evidence": "Only London's bar and badge are medium blue, as the title is about London; the other nine bars are one light grey."
+      },
+      "rank-items-not-periods": {
+        "answer": "yes",
+        "evidence": "The rows are cities, not time periods."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black title 'London brings in twice the sales of any other city' sits above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title is a finding that the chart shows: London 412 against Paris 196."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 10 words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key claim 'London brings in twice the sales' comes at the start of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle states the measure (store sales, $M), the coverage (European cities) and the period (FY26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "It is a bar ranking, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle gives measure (store sales), unit ($M) and period (FY26); the reporting entity is only implied, a slight close call."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black title on white is very high contrast and the mid-grey subtitle on white is above 4.5:1 and is large text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each city name is placed beside its own bar on the same row, with a rank circle at far left."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain city names, consistent with the 'cities' used in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text in the chart is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Copenhagen, the longest label, is in full, and no label is cut."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Names are right-aligned and share one right edge just left of the bar origin."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a neutral sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations in the labels; only the standard FY26 and $M appear, in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black city names on white and dark-grey numerals on light-grey circles pass AA easily."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and are placed to the right of each bar's end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart has horizontal bars, not columns, so it does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "There are no variance marks, so it does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears, so it does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear on the slide."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are whole numbers of three digits at most (412 to 47) in $M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are black on white, bold for 412, well above 4.5:1."
+      }
+    },
+    "technical": {
+      "rank-order": {
+        "answer": "yes",
+        "evidence": "Top to bottom the rows read 412, 196, 174, 138, 121, 94, 76, 63, 54, 47 for London through Copenhagen, descending and not alphabetical."
+      },
+      "rank-rest-last": {
+        "answer": "yes",
+        "evidence": "The cut is stated as 'Top 10 of 86 European cities' in the subtitle, so leaving out the rest is covered and no Rest row is needed."
+      },
+      "rank-zero": {
+        "answer": "yes",
+        "evidence": "All ten bars start at the same left edge on one shared scale; none is truncated or broken."
+      },
+      "rank-values": {
+        "answer": "yes",
+        "evidence": "Each bar carries its number just past its end, 412 in bold and the others regular."
+      },
+      "rank-selection-named": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' names the items, the count, the measure, the period and the unit."
+      },
+      "rank-focus": {
+        "answer": "yes",
+        "evidence": "Only London is highlighted in deep blue (bar and badge), matching the title; the other nine bars are one blue-grey tone."
+      },
+      "rank-items-not-periods": {
+        "answer": "yes",
+        "evidence": "Rows are cities, not time periods."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark-navy title 'London brings in twice the sales of any other city' appears at the top of the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the finding, which the exhibit shows: 412 is roughly double Paris at 196."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "It is 10 words, within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with London and the 'twice the sales' claim, the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle states the measure (store sales, $M), the coverage (European cities) and the period (FY26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image is a ranked bar chart and not a C4 diagram, so this does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Measure (store sales), unit ($M) and period (FY26) are all in the subtitle; the reporting unit is implied, a mild close call."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy title on the pale off-white background is very high contrast and the slate-blue subtitle passes at large size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City names sit beside their bars on the same row and rank circles mark the order, so each bar is clearly tied to a city."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain city names that match the 'cities' wording in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All city names, ranks and values are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Copenhagen is the longest label and appears whole; none needed to be shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The names end on one shared right edge immediately left of the bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a geometric sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation is created for a label; FY26 and $M are standard and in the subtitle. A technical figure might want a glossary, but nothing new is coined."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy city names on the pale background and dark blue-grey rank numerals on pale circles pass AA."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and are set outside, to the right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no vertical columns; the chart is horizontal, so it does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks exist, so it does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart in the image, so it does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "There are no negative values on the slide."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All values are whole numbers of at most three digits, with the unit in the subtitle."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values are dark navy on near-white, 412 in bold, well above 4.5:1."
+      }
+    }
+  }
+}

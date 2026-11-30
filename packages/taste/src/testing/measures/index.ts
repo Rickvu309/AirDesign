@@ -36,6 +36,7 @@ import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
 import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
+import { rankedList } from "./ranked-list.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
 import { scorecard } from "./scorecard.js"
@@ -94,6 +95,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "process-flow": processFlow,
   "progress-bars": progressBars,
   "pros-and-cons": prosAndCons,
+  "ranked-list": rankedList,
   recommendation,
   roadmap,
   scorecard,

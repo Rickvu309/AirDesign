@@ -119,7 +119,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
   strokeStyle: each("line", ["solid", "dashed", "dotted"]),
   shadow: each("shadow", ["soft", "lifted", "glow"]),
   opacity: each("opacity", [100, 200, 300, 400]),
-  chart: each("chart", ["barShare", "barMax", "columnMax", "stackShare", "stackMax"]),
+  chart: each("chart", ["barShare", "barMax", "columnMax", "stackShare", "stackMax", "rankBar"]),
   blur: each("blur", ["soft", "strong"]),
   part: partSettings,
 }
@@ -138,9 +138,9 @@ const looks = styles.flatMap((style) =>
 )
 
 describe("variables", () => {
-  it("lists 187 names in 17 categories and each part's settings in the part category", () => {
+  it("lists 188 names in 17 categories and each part's settings in the part category", () => {
     expect(Object.keys(namesByCategory).sort()).toEqual(variableCategories.map(({ name }) => name).sort())
-    expect(Object.values(namesByCategory).flat()).toHaveLength(187 + partSettings.length)
+    expect(Object.values(namesByCategory).flat()).toHaveLength(188 + partSettings.length)
   })
 
   it.each(looks)("defines every name of every category in $label", ({ theme, size }) => {

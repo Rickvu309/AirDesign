@@ -171,6 +171,18 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     title: "",
     suffix: "%",
   },
+  "ranked-list": {
+    rows: [
+      ["Dublin", 31],
+      ["Porto", 31],
+      ["Lisbon", null],
+      ["Rest of Europe", 38],
+    ],
+    focus: "Dublin",
+    suffix: "%",
+    title: "",
+    subtitle: "Top 3 of 24 cities by share of online orders, FY26, %",
+  },
   roadmap: {
     workstreams: ["Open stores", "Grow online"],
     items: [
