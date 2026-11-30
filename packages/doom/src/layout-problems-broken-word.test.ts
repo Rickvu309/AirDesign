@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { label, measure, plainTheme, spot, words } from "./testing/doom-fixtures-art.js"
 import { doomFromTree, type TreeNode } from "./doom-tree.js"
 import { layoutProblems, type ProblemRules } from "./layout-problems.js"
+import { strictMeasure } from "./testing/strict-layout.js"
 
 const rules: ProblemRules = { onHeight: 1080, readable: 1 }
 
@@ -30,5 +31,23 @@ describe("words broken across lines", () => {
     ["text in a script that breaks between its characters", "利益が減った理由を調べる", "利益"],
   ])("leaves %s alone", (_, chars, widest) => {
     expect(found(narrow(chars, wordWidth(widest) + 2)).problems).toEqual([])
+  })
+
+  describe("laid out by the engine that paints them", () => {
+    const painted = (text: TreeNode) => {
+      const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [text] }] })
+      return { ids: grown.ids, problems: layoutProblems(grown.doom, grown.slides, strictMeasure, rules) }
+    }
+    const tag = (props: object, resize: "height" | "widthAndHeight") =>
+      label("tag", "Low", props, { style: "body", padding: { t: 0, r: 12, b: 0, l: 12 }, resize })
+
+    it("names a word the engine breaks across two lines", () => {
+      const { ids, problems } = painted(tag({ box: spot(100, 100, 50, 100) }, "height"))
+      expect(problems).toContainEqual({ code: "broken-word", node: ids.tag, word: "Low" })
+    })
+
+    it("draws a padded word that hugs its width whole, so there is nothing to name", () => {
+      expect(painted(tag({ box: spot(100, 100, 0, 0) }, "widthAndHeight")).problems).toEqual([])
+    })
   })
 })
