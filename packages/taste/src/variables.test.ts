@@ -146,6 +146,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "tiles.h",
       "tiles.w",
       "hero.w",
+      "equation.h",
       "pictureText.h",
       "source.y",
       "sparklineTable.w",

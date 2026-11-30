@@ -1,0 +1,576 @@
+{
+  "block": "cost-benefit",
+  "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+  "checklist": "sha256:3c17e751ad795b6a6e870ec77406fe5b88ba45113f692b419105ddb74c28ce96",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "All four figures are £ millions on one present-value basis in 2025 prices discounted at 3.5%, drawn from one zero line."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "£4.1m is printed in bold above the grey Net benefit column, set apart by weight and label."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "12.4 minus 5.9 minus 2.4 equals 4.1; the low and high cases also net to 0.7 and 7.0."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Minus signs between columns and the headings 'Benefits', 'Running costs' separate costs from benefits without relying on colour."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The note says the present value covers ten years."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "The note states ten years, 2025 prices, 3.5% discounting and that the figures are central estimates with low and high cases."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Beneath every column is a low-to-high range, for example £10.1m to £14.6m."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "'Not valued in money: Staff wellbeing' names the omitted benefit."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "These are vertical columns, so horizontal-bar label placement does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All four positive values sit just above their column ends."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The minus signs carry no value labels, so this variance-label rule has nothing to check."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative value label is shown, so there is no formatting inconsistency."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are scaled to millions with one decimal, at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark figure labels on the white field are well above AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each column is named directly below it, so the labels name their columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels like 'Build and rollout' and 'Net benefit' are plain terms matching the exhibit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and the footnotes are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Build and rollout' fits on one line without abbreviation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels are below vertical columns, not beside horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels are in a sans serif face; the block gives no indication it is a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is coined; only the £ unit and m are used conventionally."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and notes have high contrast on white."
+      }
+    },
+    "consulting": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "All figures are £ millions of present value in 2025 prices discounted at 3.5%, on a single scale from zero."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "£4.1m is bold above the grey net column with 'Net benefit' emphasised beneath."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "Benefits 12.4 less 5.9 and 2.4 gives 4.1, and the low and high ranges reconcile."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Minus and equals signs between the columns plus the headings distinguish costs from benefits without colour."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The note gives a ten-year period for the present value."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Ten years, 2025 prices, 3.5% discount rate and central estimates are all stated."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Every column carries a low-to-high range underneath."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "Staff wellbeing is explicitly named as not valued in money."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive value labels are outside and above the column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The arithmetic signs have no attached value labels."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart with point labels."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative numeric labels are present."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Figures are rounded to millions with one decimal place."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white are comfortably legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column names sit under the columns they identify."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Everyday terms such as 'Running costs' are used."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label 'Build and rollout' fits unaltered."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Not applicable: labels belong to vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels are sans serif and nothing on the block marks it as a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviation appears."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the white slide meets AA."
+      }
+    },
+    "editorial": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "Every amount is a £ million present value in 2025 prices at 3.5% discount, all on the same zero-based scale."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "The net figure £4.1m is bold and its label 'Net benefit' is coloured and emphasised."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "12.4 minus 5.9 minus 2.4 equals 4.1, and the low and high ranges net correctly to 0.7 and 7.0."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "The minus signs and the headings, including 'Running costs', tell costs from benefits without colour."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The note states the money is a present value over ten years."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Period, 2025 price year, 3.5% discount rate and the central-estimate status are all written out."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Each column shows a range such as £5.4m to £6.8m beneath it."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "Staff wellbeing is named as not valued in money."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The exhibit uses vertical columns, not horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All four positive values sit outside and above their columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The minus and equals marks have no value labels attached."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is drawn."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "There are no negative numeric labels to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Numbers are scaled to millions with a single decimal, no more than three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value labels have high contrast on the cream ground."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name is directly below its column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain names such as 'Benefits' and 'Net benefit' match the exhibit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Build and rollout' fits fully on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels sit below vertical columns, so this horizontal-bar rule is not relevant."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The block is an appraisal chart with no UK government marker, so the sans-serif condition is not triggered here."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only £ and m are used conventionally, with no new abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown text on the cream background has strong contrast."
+      }
+    },
+    "midnight": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "All four figures are £ million present values in 2025 prices discounted at 3.5%, on one zero-based scale."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "£4.1m is printed bold above the slate net column with a coloured Net benefit label."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "12.4 minus 5.9 minus 2.4 is 4.1 and the low and high cases net to the shown 0.7 and 7.0."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Minus and equals signs between columns and the word 'costs' in the headings separate costs from benefits without colour."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The footnote says present value over ten years."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Ten years, 2025 prices, 3.5% discounting and central estimates with cases are written in the footnote."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "A low-to-high range appears beneath every column."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "The line 'Not valued in money: Staff wellbeing' names the unmonetised item."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All four positive labels are placed above their column ends."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark has a value label."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "There are no negative value labels."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are shown in millions with one decimal place."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White value labels on the dark background exceed AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column names are directly under the columns they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use plain terms like 'Build and rollout'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is too long to fit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels are under vertical columns, not beside horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Nothing identifies this as a UK government chart and the labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pale text on the deep navy field is high contrast."
+      }
+    },
+    "neutral": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "One currency (£m), one present-value basis in 2025 prices discounted at 3.5%, and one scale for all columns."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "The bold £4.1m figure and coloured Net benefit heading mark the net result apart."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "12.4 minus 5.9 minus 2.4 is 4.1, and both low and high ranges reconcile."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "The minus signs and headings such as 'Running costs' identify costs independently of colour."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The note gives a ten-year period."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "The footnote states years, 2025 prices, 3.5% discount rate and central estimates with cases."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Each column has its own low-to-high range below the name."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "Staff wellbeing is named as not valued in money."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All positive values are placed above their column tops."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The arithmetic signs carry no value labels."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative labels need formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Numbers use millions with one decimal, no more than three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white have strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is positioned under its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain labels such as 'Net benefit' are used."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest name fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No side-labelled horizontal bars are drawn."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels are sans serif and the block is not identified as a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations are present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white is well above AA."
+      }
+    },
+    "technical": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "All amounts are £ millions of present value at 2025 prices discounted at 3.5%, drawn on one scale."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "The net result £4.1m is bold above the grey net column with a coloured label."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "12.4 minus 5.9 minus 2.4 equals 4.1; the low and high cases also give the shown 0.7 and 7.0."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Minus and equals marks and the headings make costs distinguishable from benefits without colour."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The note states the present value is over ten years."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Period, price year, discount rate and estimate status are all given in the footnote."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Every column shows a low and high figure beneath it."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "'Not valued in money: Staff wellbeing' names the excluded benefit."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars with outside labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All positive labels are outside, above the column ends."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No value label is attached to the minus or equals marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All numeric labels are positive, so no negative formatting is tested."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Figures are scaled to millions with one decimal, within three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark values read clearly on the pale blue-tinted ground."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each column name is directly beneath the column it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain terms consistent with the exhibit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Build and rollout' is shown in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels belong to vertical columns, so this rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels are sans serif and no UK government context is visible on the block."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only conventional £ and m are used, with no new abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the light background is high contrast."
+      }
+    }
+  }
+}
