@@ -256,7 +256,15 @@ export type Landing = { readonly doom: Doom; readonly delta: Counts }
 
 const noChange: Counts = { elements: 0, slides: 0 }
 
-const livesAsElement = (node: Node | undefined) => node !== undefined && parentOf(node) != null
+const livesAsElement = (nodes: ReadonlyMap<NodeId, Node>, id: NodeId) =>
+  nodes.get(id)?.type !== "deck" && onDeck(nodes, id)
+
+function movesWith(doom: Doom, root: NodeId, moved: ReadonlySet<NodeId>): number {
+  const held = [root]
+  for (let at = 0; at < held.length; at += 1)
+    for (const child of doom.children.get(held[at]!) ?? []) if (!moved.has(child)) held.push(child)
+  return held.length
+}
 
 function livesAsSlide(nodes: ReadonlyMap<NodeId, Node>, node: Node | undefined): boolean {
   if (node === undefined || node.type !== "slide") return false
@@ -273,7 +281,7 @@ export function countsOf(doom: Doom): Counts {
   let elements = 0
   let slides = 0
   for (const node of doom.nodes.values()) {
-    if (livesAsElement(node)) elements += 1
+    if (livesAsElement(doom.nodes, node.id)) elements += 1
     if (livesAsSlide(doom.nodes, node)) slides += 1
   }
   const counts = { elements, slides }
@@ -289,11 +297,15 @@ export const hasDeck = (doom: Doom): boolean => {
 function countDelta(work: Working, doom: Doom, landed: Landed): Counts {
   if (!work.regrouped) return noChange
   let elements = 0
+  const moved = new Set(landed.writes.flatMap((each) => (each.prop === "parent" ? [each.node] : [])))
+  for (const id of moved) {
+    const change = Number(livesAsElement(work.nodes, id)) - Number(livesAsElement(doom.nodes, id))
+    if (change !== 0) elements += change * movesWith(doom, id, moved)
+  }
   const slides = new Set<NodeId>()
   for (const id of new Set(landed.writes.map((each) => each.node))) {
     const before = doom.nodes.get(id)
     const after = work.nodes.get(id)
-    elements += Number(livesAsElement(after)) - Number(livesAsElement(before))
     if (before?.type === "slide" || after?.type === "slide") slides.add(id)
     if (after?.type === "slideRow")
       for (const slide of [...(doom.children.get(id) ?? []), ...(work.children.get(id) ?? [])]) slides.add(slide)
