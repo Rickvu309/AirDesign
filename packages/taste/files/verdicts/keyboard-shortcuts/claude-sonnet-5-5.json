@@ -1,6 +1,6 @@
 {
   "block": "keyboard-shortcuts",
-  "definition": "sha256:12f3c06a882223cebab90e58c3fee1cee61c7b09b62e26869e8991905fcd6c0e",
+  "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
   "checklist": "sha256:65da3382f3c0adc63716468a2094fc50c801e01346afe3dd6e0bc2e5fa405cba",
   "judge": {
     "vendor": "anthropic",

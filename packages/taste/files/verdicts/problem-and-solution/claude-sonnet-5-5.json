@@ -1,6 +1,6 @@
 {
   "block": "problem-and-solution",
-  "definition": "sha256:321532a30140a80f2d489bd6f90344580f77206d427e59fc17414452e4817ebc",
+  "definition": "sha256:4a8488e112c156d1353bceed69956b8247c55a061cba96b511f631c64d49601f",
   "checklist": "sha256:d549d5f7b8439a9017d345f294dce299c8eb91e3e24d7bb28fb47e1b0de1df21",
   "judge": {
     "vendor": "anthropic",

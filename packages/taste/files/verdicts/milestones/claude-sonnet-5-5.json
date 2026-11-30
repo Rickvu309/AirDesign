@@ -1,6 +1,6 @@
 {
   "block": "milestones",
-  "definition": "sha256:e9ab5bead88c683b78329b66be05ed07e293ba561fd8485d267fbf18ecb18f2e",
+  "definition": "sha256:52e66175afb4b895e50c26990fba3331cf822182b5ba0360c76f310f16d41428",
   "checklist": "sha256:0a15814c142e59fcd808f61ee688b9168ae635ff78835c14b8701af3630846d3",
   "judge": {
     "vendor": "anthropic",

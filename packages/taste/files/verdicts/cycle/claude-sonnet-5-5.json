@@ -1,6 +1,6 @@
 {
   "block": "cycle",
-  "definition": "sha256:b2a7e4b722847cb61a9dea65e29641a3f72d60bb74a2914c30efa2f4ad5f505e",
+  "definition": "sha256:7a5f416765410cc0efe7971583f136e84fa8b9c7d12bdd4e1c9b1a4a14b497ec",
   "checklist": "sha256:7a2e552e6cf3094abadf735615b40622cd725d1610b76d6b604a1ef8786c53f4",
   "judge": {
     "vendor": "anthropic",

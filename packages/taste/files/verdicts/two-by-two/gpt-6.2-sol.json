@@ -1,6 +1,6 @@
 {
   "block": "two-by-two",
-  "definition": "sha256:5dab525c316f7c07675a8a7dbee82657aec0719a3900f9622b4c209340dd5a0d",
+  "definition": "sha256:462e46a76e2db86e797048774088f4925099b44daeefc50cc04f8f75cdd1d2f6",
   "checklist": "sha256:c5010b401ad7633a9190d473befeefabe8236eca9df0fd21d5ff15790a06508d",
   "judge": {
     "vendor": "openai",

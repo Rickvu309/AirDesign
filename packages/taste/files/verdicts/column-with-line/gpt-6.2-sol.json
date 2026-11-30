@@ -1,6 +1,6 @@
 {
   "block": "column-with-line",
-  "definition": "sha256:29be22b9fbd3d4a38eade41fb97d3995fbdb302370551591bede7aaec896de93",
+  "definition": "sha256:1b44815104726761decaed1df18af79ca2d2ddd98555b0597f9d103dbfc6b108",
   "checklist": "sha256:c6996d8c56d290b4dc7a1a5eaaeead161e6dbf17bd6112a021376b220c1e866a",
   "judge": {
     "vendor": "openai",

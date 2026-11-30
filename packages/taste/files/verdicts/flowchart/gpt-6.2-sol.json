@@ -1,6 +1,6 @@
 {
   "block": "flowchart",
-  "definition": "sha256:51d957ede585889b0b49f6a8aa2a5e8e168296b6633fb32728ab9baf8bbc9a0d",
+  "definition": "sha256:1da9f1b9774c35635d185435602710471ea08b90f8ff76d1cf4ebf3b5fe2f4a5",
   "checklist": "sha256:be05cacb71e11b72a48f26719d76f91e4702ba59c441cd60959ce97f5af61287",
   "judge": {
     "vendor": "openai",

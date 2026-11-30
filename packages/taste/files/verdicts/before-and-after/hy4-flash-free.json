@@ -1,6 +1,6 @@
 {
   "block": "before-and-after",
-  "definition": "sha256:5ff9038adf5c426ab97e3d4c22c198921d885f732da1e38f608d21e640200534",
+  "definition": "sha256:68c67784779ce4afbbf2d8123b73d4ac468a1ea3b0addd4ebe5fc59a9f582360",
   "checklist": "sha256:0568963c848962f7bb95be1e2691bae50bc58fc372c76ef92a03caafc387bfb3",
   "judge": {
     "vendor": "tencent",

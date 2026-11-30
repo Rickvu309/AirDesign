@@ -1,6 +1,6 @@
 {
   "block": "the-ask",
-  "definition": "sha256:ea73334ae102a19b2557de176d3a56a17e94b6d386120d50dbdb18c59924e2b6",
+  "definition": "sha256:7efbc528e91a9c26878fdf9b05ef8ea4cf28676b95650ac2b0ac879d2e01c62f",
   "checklist": "sha256:7c1bbc486eb5d9a8460b39683b364cb505afefcec05b2d29a4f4de6079e82ed4",
   "judge": {
     "vendor": "openai",

@@ -1,6 +1,6 @@
 {
   "block": "cause-and-effect",
-  "definition": "sha256:a1913d0bc465567974ab266b81b9148e5514e84990c6aa71da1be8b5ec1e2301",
+  "definition": "sha256:c0d90cb23a498498e8b02667ce7dbf88d678478b0921702a17d48fd7e9c69822",
   "checklist": "sha256:eb748ba26fd6bc156373faf67976147019a820a62695b6fab6cdfb6c64ca1136",
   "judge": {
     "vendor": "openai",

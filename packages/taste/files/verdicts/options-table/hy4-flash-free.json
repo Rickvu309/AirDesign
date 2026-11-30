@@ -1,6 +1,6 @@
 {
   "block": "options-table",
-  "definition": "sha256:44f5775013931387c91f2618cce592dd36948decbc55ec2334f14df6de3af018",
+  "definition": "sha256:45f820194d8fa82d440a11b2725eca3e12116b5170e30934f1adaf5ffde0599e",
   "checklist": "sha256:2e9f6742a5dc96a4ec4deac79026e897cd37e2b9b12ba52c57c098a349c435e1",
   "judge": {
     "vendor": "tencent",

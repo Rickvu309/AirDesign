@@ -1,6 +1,6 @@
 {
   "block": "driver-equation",
-  "definition": "sha256:a5629bac99a342fde502d75dc1c42f767dc6dd122a0a11324398e0329b255ddb",
+  "definition": "sha256:a941d420fc53eaf449cab13404e3cccc980ac0084898bbdf9ab9fb685711f11c",
   "checklist": "sha256:fb5e3838e3ec87f6d952c8f4c8155d971f3f5e5786c0d118e652ad2c9c24cd93",
   "judge": {
     "vendor": "anthropic",
