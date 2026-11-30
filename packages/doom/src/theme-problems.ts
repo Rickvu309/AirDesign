@@ -38,15 +38,30 @@ function nearestStyle(theme: Theme, size: number): TextStyleName {
   return best
 }
 
-const paintColors = (paints: readonly Paint[]): readonly Color[] =>
-  paints.flatMap((paint) =>
-    paint.kind === "solid" ? [paint.color] : paint.kind === "gradient" ? paint.stops.map((stop) => stop.color) : [],
+type Placed = { readonly color: Color; readonly field: string }
+
+const fieldOf = (...steps: readonly (string | number)[]) => steps.join(".")
+
+const paintColors = (prop: string, paints: readonly Paint[]): readonly Placed[] =>
+  paints.flatMap((paint, at) =>
+    paint.kind === "solid"
+      ? [{ color: paint.color, field: fieldOf(prop, at, "color") }]
+      : paint.kind === "gradient"
+        ? paint.stops.map((stop, step) => ({
+            color: stop.color,
+            field: fieldOf(prop, at, "stops", step, "color"),
+          }))
+        : [],
   )
 
-function colorsOf(write: Write): readonly Color[] {
+function colorsOf(write: Write): readonly Placed[] {
   if (write.value === null) return []
-  if (write.prop === "fills" || write.prop === "strokes") return paintColors(write.value as readonly Paint[])
-  if (write.prop === "text") return (write.value as Text).spans.flatMap((span) => span.color ?? [])
+  if (write.prop === "fills" || write.prop === "strokes")
+    return paintColors(write.prop, write.value as readonly Paint[])
+  if (write.prop === "text")
+    return (write.value as Text).spans.flatMap((span, at) =>
+      span.color === undefined ? [] : [{ color: span.color, field: fieldOf("text", "spans", at, "color") }],
+    )
   return []
 }
 
@@ -70,8 +85,9 @@ export function themeProblems(after: Doom, writes: readonly Write[]): readonly T
   }
   for (const write of writes) {
     const { node, prop, value } = write
-    for (const color of colorsOf(write))
-      if (typeof color === "string" && !palette.has(color.toLowerCase())) {
+    const bound = propOf(after.nodes.get(node), "bound") ?? {}
+    for (const { color, field } of colorsOf(write))
+      if (typeof color === "string" && !palette.has(color.toLowerCase()) && bound[field] === undefined) {
         keep(`${node}|${color}`, { code: "off-palette", node, color, to: nearestColor(theme, color) })
       }
     if (prop !== "text" || value === null) continue

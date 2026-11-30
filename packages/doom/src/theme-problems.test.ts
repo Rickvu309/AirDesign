@@ -58,6 +58,31 @@ describe("value problems: the edit lands, and the answer names the nearest named
     }
   })
 
+  it("leaves out a colour bound to a variable, since a style switch restyles it", () => {
+    const bound = land(sampleDeck(), [
+      { node: ids.card, prop: "fills", value: [{ kind: "solid", color: red }] },
+      { node: ids.card, prop: "bound", value: { "fills.0.color": "part.status-mark.caution" } },
+      { node: ids.title, prop: "bound", value: { "text.spans.0.color": "part.status-mark.caution" } },
+    ])
+    const spans = {
+      ...textOf("Revenue"),
+      spans: [
+        { end: 3, color: red },
+        { end: 7, color: nearRed },
+      ],
+    }
+    expect(
+      themeProblems(bound, [
+        { node: ids.card, prop: "fills", value: [{ kind: "solid", color: red }] },
+        { node: ids.card, prop: "strokes", value: [{ kind: "solid", color: nearRed }] },
+        { node: ids.title, prop: "text", value: spans },
+      ]),
+    ).toMatchObject([
+      { code: "off-palette", node: ids.card, color: nearRed },
+      { code: "off-palette", node: ids.title, color: nearRed },
+    ])
+  })
+
   it("names a size off the type scale and a font that is not the theme's, with the nearest style", () => {
     const sized = { ...textOf("Revenue"), spans: [{ end: 7, size: 72, font: "Comic Neue" }] }
     const found = themeProblems(sampleDeck(), [{ node: ids.title, prop: "text", value: sized }])
