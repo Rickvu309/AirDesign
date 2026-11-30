@@ -38,7 +38,7 @@ export function ratedRows(
     columns,
     rows,
     role,
-    basis,
+    notes,
     detailAlign,
   }: {
     readonly root: string
@@ -46,7 +46,7 @@ export function ratedRows(
     readonly columns: readonly [Column, Column, Column]
     readonly rows: readonly RatedRow[]
     readonly role: string
-    readonly basis: string
+    readonly notes: readonly { readonly name: string; readonly text: string }[]
     readonly detailAlign: "start" | "end"
   },
 ): LayoutFrame {
@@ -87,6 +87,11 @@ export function ratedRows(
       sizing: { w: "fixed", h: "hug" },
       layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
     },
-    children: [table, ...(basis.trim() === "" ? [] : [kit.part("caption", { name: "Basis", text: basis.trim() })])],
+    children: [
+      table,
+      ...notes.flatMap(({ name, text }) =>
+        text.trim() === "" ? [] : [kit.part("caption", { name, text: text.trim() })],
+      ),
+    ],
   }
 }

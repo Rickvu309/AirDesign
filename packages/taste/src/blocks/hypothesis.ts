@@ -82,7 +82,7 @@ export const hypothesis = defineBlock({
         rating: statusOf(status, at),
       })),
       role: "Hypothesis",
-      basis,
+      notes: [{ name: "Basis", text: basis }],
       detailAlign: "start",
     }),
 })
