@@ -1,0 +1,151 @@
+{
+  "name": "owners-table",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show how responsibility for each task is shared: tasks as rows, roles or teams as columns, and in each cell a letter from a key (Responsible, Accountable, Consulted, Informed) saying how that role takes part. Use it when the point is who does, approves and is consulted on each task. A plan table gives one owner and a date per action, and next steps list the immediate actions.",
+  "instead": ["cell-missing"],
+  "references": [
+    {
+      "title": "Installation Geospatial Information and Services Governance Group, SDSFIE Governance Plan, Revision 4, May 2023, Table 2, RACI by Objective",
+      "url": "https://www.sdsfie.mil/data/SDSFIE_Governance_Plan-Revision_4-FINAL-20230508.pdf",
+      "page": 23,
+      "what was measured": "Page [612, 792] pt fit at 1.3636 px/pt. Vector table at x=72.26–540.10 pt with the first role column starting at 249.53 pt (x=98.54, 340.27 and 736.50 fitted px). Task share 37.89%. First two role-column midpoints are about 32.0 pt apart, with 6.96 pt letters, giving 4.60 text sizes. There are 9 role columns and 24 populated assignment rows, excluding group headings. All have R. Three rows have two A assignments. The key is on PDF p. 22."
+    },
+    {
+      "title": "Tyler Technologies for the City of Camas, Statement of Work, City Council packet of November 15, 2021, Stage 1, Initial Coordination",
+      "url": "https://mccmeetings.blob.core.usgovcloudapi.net/camaswa-pubu/MEET-Packet-fd2078f4133747a0b57717afcc6526b9.pdf",
+      "page": 171,
+      "what was measured": "Page [630, 810] pt fit at 1.3333 px/pt. Vector table at x=72.02–558.12 pt with first role column starting at 212.81 pt (x=96.03, 283.75 and 744.16 fitted px). Task share 28.96%. First two role-column midpoints are about 20.22 pt apart, with 9.96 pt letters, giving 2.03 text sizes. There are 17 roles and 5 tasks, each with one A and at least one R. The key occupies the task-side header."
+    },
+    {
+      "title": "Tyler Technologies for the City of Warren, Code Enforcement Statement of Work, City Council packet of May 20, 2025, Stage 1, Stakeholder Meeting",
+      "url": "https://www.cityofwarren.org/wp-content/uploads/2025/07/Completed-Packet-5.20.2025_compressed.pdf",
+      "page": 398,
+      "what was measured": "Page [612, 792] pt fit at 1.3636 px/pt. Scan estimated at the first task-row boundary: table x≈76.5–559.5 pt, first role begins at x≈189.5 pt (x≈104.32, 258.41 and 762.95 fitted px). Task share ≈23.40%. First two role centers are ≈21.5 pt apart. Cell capitals are ≈6.75 pt high; a 0.70 cap-height-to-em estimate gives ≈9.6 pt type and ≈2.24 text sizes. There are 17 visible roles including Technical Leads, and 3 tasks, each with one A and at least one R. The key is inside the task-side header."
+    }
+  ],
+  "rules": [
+    {
+      "id": "owners-table-one-accountable",
+      "rule": "Does every task row show exactly one A (accountable or approver), so a single role answers for each task?",
+      "source": {
+        "id": "REF-SDSFIE-GOVERNANCE-R4-2023",
+        "section": "PDF p. 23 uses several approvers in 3 of 24 assignment rows. The Camas and Warren work packages have one A in every measured row. One A is the AirDesign policy for clearly assigning accountability. Observed in 2 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "owners-table-someone-does-it",
+      "rule": "Does every task row show at least one R, so some role does the work?",
+      "source": {
+        "id": "REF-SDSFIE-GOVERNANCE-R4-2023",
+        "section": "PDF p. 23 uses at least one R in all 24 assignment rows. Camas and Warren show the same in every measured row. Observed in 3 of 3 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "owners-table-key",
+      "rule": "Is every letter used in the cells spelled out in a key placed above or beside the table?",
+      "source": {
+        "id": "REF-TYLER-CAMAS-SOW-2021",
+        "section": "PDF p. 171 puts its key in the header beside the role names, as does Warren. SDSFIE explains its letters one page before the matrix. Observed in 2 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "owners-table-letters-only",
+      "rule": "Do filled cells use the letters defined in the key, with blank cells where a role takes no part?",
+      "source": {
+        "id": "REF-TYLER-CAMAS-SOW-2021",
+        "section": "PDF p. 171 uses the key letters or blank cells. SDSFIE also combines letters and adds a footnote marker. The same coding holds in Warren. Observed in 3 of 3 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "owners-table-task-wording",
+      "rule": "Is every task named as an action starting with a verb, worded the same way down the column?",
+      "source": {
+        "id": "GOVTASKPAT",
+        "section": "Name tasks to describe the activity, starting with a verb"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "owners-table-roles",
+      "rule": "Does each column name one role, team or organisation (a person's name may sit under it), rather than a person alone?",
+      "source": {
+        "id": "REF-TYLER-CAMAS-SOW-2021",
+        "section": "PDF p. 171 groups named roles under Tyler and Client. Warren and SDSFIE also use role or organisation headings. Observed in 3 of 3 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "owners-table-limits",
+      "rule": "Does the block hold at most 10 tasks and 6 roles, with a larger matrix split by workstream across slides?",
+      "source": {
+        "id": "REF-TYLER-CAMAS-SOW-2021",
+        "section": "PDF p. 171 uses 17 role columns in a contract exhibit. Its work is split into work packages. Ten tasks and six roles are AirDesign slide limits."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "owners-table-not-plan-table",
+      "rule": "Is the point how several roles share each task, rather than one owner and one date per action (plan table)?",
+      "source": {
+        "id": "REF-SDSFIE-GOVERNANCE-R4-2023",
+        "section": "PDF p. 23 crosses work with roles and assigns participation letters. Camas and Warren do the same. Observed in 3 of 3 references."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 944 px, measured on the built block: the task column takes 36% (340 px, the longest sample task wraps on whole words to two lines of 28 px cell text) and four role columns 151 px each, so the widest header, Technology (134 px at 24 px), stays whole and the letters, set at body size so they read as marks, sit 4.2 to 4.7 letter sizes apart, inside the measured pitch. The card's first estimate of 1040 px set letters at 24 px, which puts the role pitch at 6.9, outside its own range. Height: key, header and five rows of 504 to 547 px across the six styles, inside the 680 px body. Refuse a narrower box and name the minimum; six roles need a wider box, which the refusal names."
+    },
+    {
+      "case": "Two tasks or two roles",
+      "expected": "Keep the matrix with the same row and column sizes; do not stretch cells to fill the box. One role only is a plan table, not an owners table: refuse and say so."
+    },
+    {
+      "case": "Ten tasks and six roles (the most)",
+      "expected": "Ten rows of 55 px plus header and key take 660 px, inside the body; six roles need 6 x 166 + 325 + 48 = 1369 px. Refuse an eleventh task or a seventh role: split the matrix by workstream across slides with the same columns, as the Camas statement of work does by work package."
+    },
+    {
+      "case": "A long task or role name",
+      "expected": "Wrap the task on whole words to a second line and give that row two lines; shorten a role to its common short name (Finance, not Finance and Procurement Department). Never shrink one name's type."
+    },
+    {
+      "case": "A task with no accountable role yet",
+      "expected": "Print \"Accountable to be agreed\" in the task's row instead of leaving the row without an A; never leave it looking complete."
+    },
+    {
+      "case": "Several roles accountable for one task",
+      "expected": "Refuse: one task has one accountable role. Split the task into the parts each role answers for."
+    },
+    {
+      "case": "One owner and a date per action (outside the range)",
+      "expected": "Refuse the owners table and use a plan table; for the few immediate actions use next steps."
+    }
+  ],
+  "measures": [
+    {
+      "id": "owners-table-task-share",
+      "what": "Share of the table width given to the task names",
+      "how": "Divide the width from the table's left edge to the left edge of the first role column by the full table width. Multiply by 100.",
+      "min": 23,
+      "max": 38,
+      "unit": "%",
+      "basis": "Measured, no published source. SDSFIE 37.89%, Camas 28.96%, Warren approximately 23.40% (scan). Camas and Warren are different client exhibits by the same vendor."
+    },
+    {
+      "id": "owners-table-role-pitch",
+      "what": "Width of one role column in cell text sizes",
+      "how": "Divide the centre-to-centre distance of adjacent role columns by the font size of the cell letters.",
+      "min": 2,
+      "max": 5,
+      "unit": "text sizes",
+      "basis": "Measured, no published source. SDSFIE 4.60, Camas 2.03, Warren approximately 2.24 (cell font size estimated from scanned capitals). Each reference samples the first two role-column centers."
+    }
+  ]
+}

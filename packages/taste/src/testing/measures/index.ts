@@ -108,6 +108,10 @@ import { venn } from "./venn.js"
 import { waterfall } from "./waterfall.js"
 import { weightedScoring } from "./weighted-scoring.js"
 import { workstreams } from "./workstreams.js"
+import { budgetTable } from "./budget-table.js"
+import { goalsAndMeasures } from "./goals-and-measures.js"
+import { ownersTable } from "./owners-table.js"
+import { riskRegister } from "./risk-register.js"
 
 export type MeasureOf = (
   layers: readonly Layer[],
@@ -224,4 +228,8 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   waterfall,
   "weighted-scoring": weightedScoring,
   workstreams,
+  "budget-table": budgetTable,
+  "goals-and-measures": goalsAndMeasures,
+  "owners-table": ownersTable,
+  "risk-register": riskRegister,
 }

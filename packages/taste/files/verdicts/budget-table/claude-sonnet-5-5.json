@@ -1,0 +1,552 @@
+{
+  "block": "budget-table",
+  "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+  "checklist": "sha256:27aaa487c0da696542c57ed8029b5f3d7e6710df20a82e4017f40058442530a9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "Columns 2027, 2028, 2029 run left to right then Total; each cost line is its own row."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "A bold Total row under a heavy rule reads 2,370 / 1,020 / 740e / 4,130e."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "yes",
+        "evidence": "The four cost lines are not grouped, so no subtotals are needed; only the grand total follows."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "'$ thousand' appears once in the top-left header and cells show bare numbers."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "160e, 420e, 740e and 4,130e carry an 'e', explained by the note 'Figures marked e are estimates.'"
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "Store fit-out, Crew hiring and training, Delivery vans, Software licences are noun phrases of what the money buys."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "It lists cost lines by year with a total; no revenue or profit lines."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numbers are right-aligned: 2027 values all end at x=976, 2028 at 1250, 2029 at 1525, Total at 1800."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Cost-line names are left-aligned at x=120."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All figures are whole numbers with thousands separators."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and padding separate rows; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The missing 2029 Store fit-out value is marked with an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Slate header and note about 6.4:1 on white; body figures near-black about 14:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Year headers, the $ thousand unit and the Total label make clear what each figure is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words: Total, estimates, and ordinary cost names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All headers and row labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest row label, Crew hiring and training, fits on one line without cutting."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars; row labels share a left edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviation, e, is explained by the footnote under the table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header and note about 6.4:1 on white."
+      }
+    },
+    "consulting": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "2027, 2028, 2029 and Total run left to right with one cost line per row."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "Bold Total row with a rule above gives 2,370, 1,020, 740e, 4,130e."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "yes",
+        "evidence": "No groups of lines are shown, so no group subtotals are required."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "'$ thousand' stated once in the header cell; figures carry no repeated units."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "Estimated cells end in 'e' and a note below says Figures marked e are estimates."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "Cost lines are consistent noun phrases: Store fit-out, Delivery vans, Software licences, Crew hiring and training."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "Costs by period only, with no revenue or profit."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Each numeric column shares a right edge, e.g. 1,200 and 450 and 120 all end at x=976."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels flush left."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Every figure is a whole number."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No blank spacer rows or columns; rules and padding only."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The empty 2029 Store fit-out slot shows an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Grey header and note about 5.8:1 on white; dark figures about 17:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Year columns, Total and the $ thousand unit identify every figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Everyday wording throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Crew hiring and training fits in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; row labels are left-aligned together."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'e', defined by the footnote."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey header text about 5.8:1 on white."
+      }
+    },
+    "editorial": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "Years 2027 to 2029 across, earliest left, plus Total; one cost line per row."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "Bold Total row at the bottom: 2,370, 1,020, 740e, 4,130e."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "yes",
+        "evidence": "No grouping of cost lines, so no subtotal rows are needed."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "'$ thousand' is stated once in the header and every cell is a plain number."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "160e, 420e, 740e, 4,130e marked with e, with the note 'Figures marked e are estimates.'"
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "Noun phrases for what money buys, worded alike: Store fit-out, Delivery vans, etc."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "Plan costs by year only; no revenue or profit."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right edges line up per column: 2027 figures end at x=976, 2028 at 1250, 2029 at 1525, Total at 1800."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text labels left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All values are integers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The missing value is shown as an em dash in the 2029 Store fit-out cell."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey header and note about 6.0:1 on cream; figures near-black about 15:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers and row names plainly identify each cost line and year."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest label fits unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; labels share a left edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only e, explained in the note."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header and note about 6.0:1 against cream."
+      }
+    },
+    "midnight": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "2027, 2028, 2029 and Total in columns from left to right, one cost line per row."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "A bold Total row beneath a white rule closes the table."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "yes",
+        "evidence": "No groups, so no subtotal rows are required."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "'$ thousand' once in the header cell; cells are bare numbers."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "Estimated figures end in e and the note says Figures marked e are estimates."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "Consistent noun phrases: Store fit-out, Crew hiring and training, Delivery vans, Software licences."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "Only costs by period; no revenue or profit rows."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numbers in each column end at the same x: 976, 1250, 1525 and 1800."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels flush left."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole numbers throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Faint rules and padding; no blank spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The empty cell is marked with an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue header and note about 7.4:1 on navy; white-ish figures about 16:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Year headers, Total and the $ thousand unit make each figure clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label needs shortening; Crew hiring and training fits."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only e, which the footnote defines."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header and note about 7.4:1 on navy."
+      }
+    },
+    "neutral": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "Years run 2027 to 2029 left to right, then Total, with one line per row."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "Bold Total row at the foot shows the cost per period and overall."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "yes",
+        "evidence": "Lines are not grouped, so only the grand total is needed."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "'$ thousand' appears once in the top-left header."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "Estimates carry an e and the note under the table explains it."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "Noun phrases worded alike: Store fit-out, Delivery vans, Software licences, Crew hiring and training."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "Cost lines by period only; no revenue or profit."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Figures are right-aligned; each column's numbers end at the same x."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text labels are left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All values are whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Missing 2029 Store fit-out value shown as an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Grey header and note about 6.0:1 on white; figures about 17.6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers and row names make each figure's meaning obvious."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names; all fit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; row labels share a left edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only e, defined in the note."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header text about 6.0:1 on white."
+      }
+    },
+    "technical": {
+      "budget-table-periods-across": {
+        "answer": "yes",
+        "evidence": "Columns 2027, 2028, 2029, Total in order; one cost line per row."
+      },
+      "budget-table-grand-total": {
+        "answer": "yes",
+        "evidence": "Total row with a rule above ends the table: 2,370, 1,020, 740e, 4,130e."
+      },
+      "budget-table-group-subtotals": {
+        "answer": "yes",
+        "evidence": "No groups of cost lines, so no subtotals are needed."
+      },
+      "budget-table-unit": {
+        "answer": "yes",
+        "evidence": "'$ thousand' stated once in the header; cells hold plain numbers."
+      },
+      "budget-table-estimates": {
+        "answer": "yes",
+        "evidence": "e suffix on 160e, 420e, 740e, 4,130e plus the footnote."
+      },
+      "budget-table-line-names": {
+        "answer": "yes",
+        "evidence": "Cost lines are noun phrases of the same kind."
+      },
+      "budget-table-not-statement": {
+        "answer": "yes",
+        "evidence": "Costs by period only; no revenue or profit."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right edges align per column at x=976, 1250, 1525, 1800."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels flush left."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Whole numbers throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Only rules and padding; no blank spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The missing cell shows an em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-blue header and note about 7.2:1 on pale ground; figures about 16:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Year and Total headers with the unit identify every number."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Crew hiring and training fits unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only e, defined by the footnote."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header text about 7.2:1 against the pale background."
+      }
+    }
+  }
+}

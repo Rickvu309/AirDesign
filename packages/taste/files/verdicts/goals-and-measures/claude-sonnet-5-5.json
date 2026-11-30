@@ -1,0 +1,360 @@
+{
+  "block": "goals-and-measures",
+  "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
+  "checklist": "sha256:367c95aa80c7eb310149e920ce99cdd0b1ffa21568b27ea341ab67f90e6f5e23",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Faster delivery, Lower costs and Happier crews each have 1-2 measures, and every row shows a Baseline value and a Target 2027 value."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "The target column header reads 'Target 2027', so each target (80%, 2.0, 9%, 7.5, 75%) carries its year."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Every row ends in the words On track, At risk or Behind, each beside a distinct icon (plus, exclamation, minus), so status is not colour alone."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Each blue bar sits in a pale track and its value (55%, 41%, 22%, 64%, 35%) is printed to the right of the track, outside it."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews); measures follow 'quantity, unit' down the column, e.g. 'Orders delivered in two days, %', 'Average delivery time, days'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, with two, one and two measures, within 2-5 goals and at most 3 measures each."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "The table pairs each goal with its measures, baseline, target and progress, so it reads as goals measured against targets, not headline figures or a shared-criteria scorecard."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Baseline values all end at the same right edge (~x=1027), target values at ~x=1212, and progress percentages at ~x=1531, so 4.2 and 38% line up on their right edges."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Goal and Measure text cells all start at the same left edge (x=120 and x=406)."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Percentages are whole numbers throughout (38%, 80%, 12%, 9%, 58%, 75%) and the non-percent values use one decimal (4.2, 2.0, 6.1, 7.5)."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No value below one appears; the decimals shown are 4.2, 2.0, 6.1 and 7.5."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by padding and hairline rules only; there are no empty spacer rows or columns, and the blank goal cell under Faster delivery is a grouped goal, not a spacer."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every cell holds a value, so there is no missing value to mark."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for goals, measures and values, and the slate-grey column headers on white are well above 4.5:1; the status words are dark text."
+      }
+    },
+    "consulting": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "All three goals have at least one measure, and each measure row shows a Baseline and a Target 2027 value."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "The column header 'Target 2027' puts the year on every target."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Status is written as On track, At risk or Behind next to a plus, exclamation or minus icon, not colour alone."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Bright-blue bars on a light grey track, with the value (55%, 41%, 22%, 64%, 35%) printed as text to the right of each track."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews) and every measure is 'quantity, unit' such as 'Cost to serve, % of sales' and 'Crew rating, out of 10'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals with at most two measures each."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "The slide shows each goal measured by named quantities against a dated target with progress, which is neither a KPI stat strip nor a criteria scorecard."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Baseline numbers share a right edge at ~x=1027, targets at ~x=1212 and progress values at ~x=1531, with decimals and percents lining up."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Goal names and measure names are left-aligned in their columns (x=120 and x=406)."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Percentage values are all whole numbers and the day and rating values all carry one decimal (4.2, 2.0, 6.1, 7.5)."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal under one appears in any cell."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No blank spacer rows or columns; separation is by row padding and thin dividing rules."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No cell is empty of data, so nothing is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black body text on white and mid-grey headers on white clear 4.5:1; the status words are in dark text."
+      }
+    },
+    "editorial": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Each of the three goals has one or two measures, each with a Baseline and a Target 2027 value."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "The header reads 'Target 2027', so every target has its date."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Words On track, At risk and Behind sit beside distinct plus, exclamation and minus icons."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Rust bars on a pale track, with the percent value (55%, 41%, 22%, 64%, 35%) printed to the right, outside the track."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews) and measures consistently read 'quantity, unit', e.g. 'Average delivery time, days'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, none with more than two measures."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "The structure is goal, measure, baseline, target, progress and status, so the point is what each goal is measured by, not headline figures or a scorecard."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Baseline, target and progress numbers each end on a shared right edge (~x=1027, ~x=1212, ~x=1531)."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Goal and Measure cells are flush left in their columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Percentages are integers throughout and the non-percent values all have one decimal place (4.2, 2.0, 6.1, 7.5)."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No value is a decimal smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns appear; rows are divided with padding and thin rules."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All cells contain values, so no em dash is needed."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the cream background is high contrast, and the brown-grey column headers on cream are about 5:1 or better."
+      }
+    },
+    "midnight": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "All three goals have measures, and each measure row displays both a Baseline and a Target 2027 value."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "The target column is headed 'Target 2027'."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "White text reads On track, At risk or Behind next to a plus, exclamation or minus icon, so status is not by colour alone."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Light-blue bars on a dark track with the values 55%, 41%, 22%, 64% and 35% printed in white to the right of each track."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews) and measures follow 'quantity, unit', e.g. 'Crews staying a full year, %'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals with one or two measures each."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "It is a goals-to-measures table with baselines, dated targets and progress, not a KPI headline strip or rated-criteria scorecard."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numeric columns are right-aligned: baseline ends at ~x=1027, target at ~x=1212, progress value at ~x=1531."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Goal and Measure text is left-aligned at x=120 and x=406."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All percentages are whole numbers and all non-percent figures use one decimal (4.2, 2.0, 6.1, 7.5)."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal below one is shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No blank spacer rows or columns; rows are separated by spacing and thin rules."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No cell is blank, so there is no missing value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White and light text on the dark navy background is very high contrast, and the grey-blue headers on navy remain well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "Faster delivery, Lower costs and Happier crews each carry at least one measure with a Baseline and a Target 2027 value."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "'Target 2027' heads the target column."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Each row states On track, At risk or Behind in words, with a plus, exclamation or minus icon."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Royal-blue bars on a light track with the percent figure printed to the right of each track (55%, 41%, 22%, 64%, 35%)."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes and the five measures all read 'quantity, unit' (e.g. 'Cost to serve, % of sales', 'Crew rating, out of 10')."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, with two, one and two measures."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "The slide lists what each goal is measured by plus baseline, target year and progress, not headline numbers alone or shared-criteria ratings."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Baseline, target and progress numbers each align on a common right edge (~x=1027, ~x=1212, ~x=1531)."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text cells in the Goal and Measure columns are left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Percent values are integers and day or rating values have one decimal (4.2, 2.0, 6.1, 7.5), consistent within kind."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No value under one appears, so no missing leading zero."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "There are no empty spacer rows or columns, only row padding and rules."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every cell is filled; nothing is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white and grey headers on white (roughly 6:1) meet AA."
+      }
+    },
+    "technical": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "All three goals have one or two measures and each measure row shows a Baseline and a Target 2027 value."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "The column header 'Target 2027' dates every target."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Words On track, At risk and Behind appear with plus, exclamation and minus icons beside each row."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Navy bars on a pale track; the values 55%, 41%, 22%, 64% and 35% are printed as text to the right of the tracks."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews); measures all use 'quantity, unit' wording such as 'Average delivery time, days'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals; the most measures under any goal is two."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "It is a goal-by-measure table with baseline, dated target and progress, not a KPI strip or scorecard."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Baseline numbers end at ~x=1027, target numbers at ~x=1212 and progress values at ~x=1531, each sharing a right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Goal and Measure cells start at the same left edge (x=120 and x=406)."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Percent values are all integers and the non-percent values each have one decimal (4.2, 2.0, 6.1, 7.5)."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal smaller than one appears in the table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns; separation is by spacing and thin rules."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every cell has a value, so there is nothing to mark as missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text and slate-blue headers on the near-white background are well over 4.5:1."
+      }
+    }
+  }
+}

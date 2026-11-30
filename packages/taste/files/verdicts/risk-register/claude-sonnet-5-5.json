@@ -1,0 +1,576 @@
+{
+  "block": "risk-register",
+  "definition": "sha256:8953d500267c41f6d84df7cf2f311b41960c6f015f90ed710af10f0080deb59e",
+  "checklist": "sha256:fbacd4ba0042fbeaa47334b38a7645a142b63ff96bed340a934a466395126f69",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk is an event plus consequence, such as Supplier misses dates, so two stores open late and Crews quit mid-training, so stores run short."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Every row carries a worded rating tag: High, Medium, Medium, Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "One team per row: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Responses are concrete actions, e.g. Order shelving from a second supplier and Test the app in two stores for a month first."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Columns run Risk, Rating, Owner, Response from left to right."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "Rows run High, Medium, Medium, Low, highest first."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Only four risks are listed."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The table names an owner and response per risk; there is no likelihood-impact grid."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The table has no numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Risk, owner and response text are all left-aligned in their columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers need matching precision."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by hairlines and padding; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every cell has a value; nothing is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue headers on white are about 6.4:1 and the body text is near-black."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags read High, Medium and Low, one short word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag sits on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags use descriptive adjectives High, Medium, Low."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels are capitalised only on the first letter: High, Medium, Low."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words High, Medium and Low carry the level without needing the blue or grey fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag lines up with the first line of its row's risk text, with centres at about the same height."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags use the same light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue High tag is about 6.4:1, dark on light grey Medium about 13:1, and grey-blue on light grey Low about 5.7:1."
+      }
+    },
+    "consulting": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Risks read as event and consequence, e.g. The app fails at launch, so orders are lost."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Each row has a word rating tag: High, Medium, Medium, Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Every risk names one team: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Responses name actions like Pay a bonus to crews who finish training, not restatements of the risk."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Left to right the columns are Risk, Rating, Owner, Response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "Ratings descend High, Medium, Medium, Low down the rows."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "The table holds four risks."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The focus is who acts and how; there is no likelihood-by-impact plot."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells are present."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text cells are flush left in all four columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "There are no numbers to compare."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Spacing comes from row padding and thin rules; no blank spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No cell is empty."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headers on white measure about 5.8:1 and row text is near-black."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are single words: High, Medium, Low."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag renders on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low are adjectives describing the rating."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Each label has only its first letter capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word on each tag tells the level without relying on its blue or grey fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Tags sit level with the first line of each risk, about 353 px for the first row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The two Medium tags share the same light grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on bright blue High is about 5.7:1, dark on light grey Medium about 15:1, and grey on light grey Low about 5.1:1."
+      }
+    },
+    "editorial": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk is an event with a consequence, e.g. Sales miss target, so the board delays Benelux."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "A worded rating tag appears on every row: High, Medium, Medium, Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Each risk has one owner team: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Responses such as Order shelving from a second supplier and Report sales weekly and agree a fallback in March are concrete actions."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "The columns go Risk, Rating, Owner, Response, from risk to assessment to treatment."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "Rows are ordered High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks only."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "It is a register naming owner and response, with no likelihood-impact matrix."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells exist."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All text columns are left-aligned on the cream background."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numeric values appear."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals are shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairlines and padding separate rows; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All cells are filled."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey headers on cream measure about 6.0:1; body text is near-black."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are one short word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low each stay on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Descriptive adjectives High, Medium, Low are used."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter of each label is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The rust High tag and beige Medium and Low tags all carry the level as text."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag sits at the height of its row's first text line, within a couple of pixels."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags use the same beige fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Cream on rust High is about 5.3:1, dark on beige Medium about 13:1, and brown-grey on beige Low about 5.2:1."
+      }
+    },
+    "midnight": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk states an event and its consequence, e.g. Crews quit mid-training, so stores run short."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Words High, Medium, Medium, Low appear in a pill on every row."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "One team named per row: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Each response is an action, like Test the app in two stores for a month first."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Columns read Risk, Rating, Owner, Response left to right."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High is on top, then two Medium, then Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks are shown."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The table centres on owners and responses; no risk matrix is drawn."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells to align."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text in every column is left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers are shown."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules and padding separate rows; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No empty cells; every risk has all four fields."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey headers on navy are about 7.4:1 and the body text is near white."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are the single words High, Medium, Low."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every pill holds one line of text."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The adjectives High, Medium and Low describe the status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Labels have a single leading capital."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word in each pill states the level independent of its blue or slate fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills sit level with the first line of each risk statement, about 353 px on the first row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium pills have the same dark slate fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light-blue High is about 6.7:1, near-white on slate Medium about 14:1, and grey on slate Low about 6.3:1."
+      }
+    },
+    "neutral": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Risks are phrased as event plus consequence, e.g. Supplier misses dates, so two stores open late."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Every row shows a worded pill: High, Medium, Medium, Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "A single team owns each risk: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Responses are concrete actions such as Pay a bonus to crews who finish training."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Columns run Risk, Rating, Owner, Response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "The order is High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Only four rows."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The block is an owner and response register, not a likelihood-impact grid."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells are present."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All text cells are left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "There are no numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals appear."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Row spacing is done with padding and hairlines; no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All cells are filled."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Grey headers on white measure about 6.0:1 and body text is near-black."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tag labels are one short word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag is on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "High, Medium and Low are descriptive adjectives."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter of each tag is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The level is written in each pill so it reads without the fill colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Pills are level with the first text line in each row, about 1 px apart."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium pills share the same pale grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue High is about 5.9:1, dark on pale grey Medium about 16:1, and grey on pale grey Low about 5.4:1."
+      }
+    },
+    "technical": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Each risk gives an event and consequence, e.g. The app fails at launch, so orders are lost."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "A word rating tag appears on each row: High, Medium, Medium, Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "One owner team per row: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Responses state actions, e.g. Report sales weekly and agree a fallback in March."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Columns are in the order Risk, Rating, Owner, Response."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "High comes first, then Medium twice, then Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "The table lists four risks."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "It focuses on owner and response; there is no matrix plot."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells appear."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text in each column is flush left."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers to compare."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals are shown."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Hairline rules and padding separate rows; there are no empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No empty cells in the register."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Slate headers on the pale background are about 7.2:1 and row text is dark navy."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags read High, Medium, Low."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every tag renders on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags use descriptive adjectives."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Each label is capitalised only on its first letter."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word High, Medium or Low is printed in the tag, so the level reads without the fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "Each tag centres on the first line of its row's risk text, about 351 px on the first row."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The two Medium tags have the same pale blue-grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Pale on navy High is about 7.5:1, dark on pale Medium about 14.8:1, and slate on pale Low about 6.7:1."
+      }
+    }
+  }
+}

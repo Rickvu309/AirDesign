@@ -1,0 +1,137 @@
+{
+  "name": "budget-table",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show what a plan costs: one cost line per row, the periods as columns from earliest to latest, and a total for the whole plan. Use it when the reader must see what is spent when. A financial table is a statement with revenue, subtotals and profit; a table holds other exact figures.",
+  "references": [
+    {
+      "title": "Deloitte for the Town of Tillsonburg, IT Strategic Review: Council Update, \"Cost summary (hardware, software, and licensing)\"",
+      "url": "https://www.tillsonburg.ca/media/v3gnjreo/h21cb3ub_deloitte-it-strategic-review-2014.pdf",
+      "page": 12,
+      "what was measured": "Page [792, 612] pt fitted at 1.765 px/pt (vector). Numbered cost lines (2.1 Network baseline/upgrades, 2.2 ...) as rows, years 2014-2018 as five columns (headers 16.9 px bold), cell text 17.3 px, a bold \"Total hardware and software\" row at the foot, ranges such as \"40,000 - 60,000\" for estimates, dashes for no spend; numbers set left in their columns. Item column from 106 to the first year column at 389.9 of a table running to 1299: label share 23.8%. Five period columns."
+    },
+    {
+      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, \"Samlet set identificerer budgetanalysen et potentiale på 855-1.135 mio. kr. i 2022\"",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-konsulentrapport-budgetanalyser-af-forsvaret-2017-.pdf",
+      "page": 8,
+      "what was measured": "Page [780, 540] pt fitted at 2.000 px/pt (vector). Net savings by area (mio. kr.) as rows, years 2018 to 2023+ as six columns under one unit header (24 px bold), lines at 18 px with area subtotal rows and a bold total row, ranges for estimates (\"265-325\"), footnotes on method; values centred in their columns. Label column 60 to the first period column at 598.6 of a table running to 1490: label share 37.7%. Six period columns."
+    },
+    {
+      "title": "WMATA Board, Revised FY2025 Proposed Budget and FY2026 Forecast, \"Summary: Operating Budget – Revenue and Expenses\"",
+      "url": "https://www.wmata.com/about/board/meetings/board-pdfs/upload/3A-Revised-FY2025-Proposed-Budget-and-FY2026-Forecast.pdf",
+      "page": 27,
+      "what was measured": "Page [960, 540] pt fitted at 2.000 px/pt (vector). A public transit authority's board deck. Revenue and expense lines as rows ($M in the header), FY2025 Revised Proposed Budget, FY2026 Forecast and $ Variance as columns, total revenue, total expense and subsidy rows in bold, numbers right-aligned at 19.9 px. Header cells x=831.1-1695.0; label column 831.1-1282.3: label share 52.2%. Two period columns plus a variance column."
+    }
+  ],
+  "rules": [
+    {
+      "id": "budget-table-periods-across",
+      "rule": "Do the periods run as columns, earliest at the left, with one cost line per row?",
+      "source": {
+        "id": "IBCS",
+        "section": "EX 1.2 and UN 4.1: time and scenarios in columns, time ascending (as summarised in sources/standards-charts-tables.md). Observed in 3 of 3 references."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "budget-table-grand-total",
+      "rule": "Does the table end with a total row for the whole plan, so the reader sees the plan's cost per period?",
+      "source": {
+        "id": "REF-DELOITTE-TILLSONBURG",
+        "section": "Page 12, Total hardware and software. Observed in 3 of 3 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "budget-table-group-subtotals",
+      "rule": "When cost lines fall into groups, does each group end with a subtotal row above the grand total?",
+      "source": {
+        "id": "REF-BCG-DEFENCE-2017",
+        "section": "Page 8, area subtotals above the total. Observed in 3 of 3 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "budget-table-unit",
+      "rule": "Is the currency and unit stated once, in the header or the title (for example \"$ thousand\"), and do all cells use it?",
+      "source": {
+        "id": "AF-T",
+        "section": "Units in the column header, or in the title when all columns share one"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "budget-table-estimates",
+      "rule": "Are estimated figures marked as estimates, by a range, an \"e\" or a note?",
+      "source": {
+        "id": "REF-BCG-DEFENCE-2017",
+        "section": "Page 8, ranges and footnotes; Deloitte for Tillsonburg also prints ranges. Observed in 2 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "budget-table-line-names",
+      "rule": "Is each cost line a noun phrase naming what the money buys (Store fit-out, Delivery vans), worded the same way down the column?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: make list items parallel in structure"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "budget-table-not-statement",
+      "rule": "Is it a plan's costs by period, rather than a statement with revenue, subtotals and profit (financial table)?",
+      "source": {
+        "id": "REF-DELOITTE-TILLSONBURG",
+        "section": "Page 12: cost lines and their total only, no revenue or margin"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 800 px. Sample: four cost lines (Store fit-out, Crew hiring and training, Delivery vans, Software licences) and a Total cost row, three years and a Total column, $ thousand, at 24 px. Label column: \"Crew hiring and training\" 272 px in the widest of Inter, Geist and Source Sans 3, plus 32 px padding = 304 px; four number columns of 109 px (\"12,480\" 77 px plus 32) = 436 px; 740 px plus 48 px for real fonts = 788, rounded to 800. Label share 41%, inside the measured range. Height: header 63 px, five rows of 55 px = 338 px."
+    },
+    {
+      "case": "Two cost lines or one period",
+      "expected": "Keep the table at its row size; do not stretch rows. One period with no split is a total, better shown as a KPI or a sentence."
+    },
+    {
+      "case": "Twelve cost lines and eight periods (the most)",
+      "expected": "Twelve rows, two subtotals and a total of 55 px plus the header take 888 px, past the 680 px body: group small lines into \"Other\", keep at most eight lines and their subtotals, and at most six periods (six fit in 1400 px). Refuse more and send the detail to a backup slide."
+    },
+    {
+      "case": "A long cost line name",
+      "expected": "Wrap on whole words to two lines and give that row two lines; never shrink one row's type."
+    },
+    {
+      "case": "A period with no spend or an unknown figure",
+      "expected": "Print a dash for no spend; print \"Not yet costed\" in the cell for an unknown figure, never a blank or a zero."
+    },
+    {
+      "case": "Revenue, margin and profit (outside the range)",
+      "expected": "Refuse the budget table and use a financial table; for figures that are not a plan's costs use a table."
+    }
+  ],
+  "measures": [
+    {
+      "id": "budget-table-label-share",
+      "what": "Share of the table width given to the cost line names",
+      "how": "Divide the width of the label column (table left edge to the first period column's left edge) by the table width. Multiply by 100.",
+      "min": 23,
+      "max": 53,
+      "unit": "%",
+      "basis": "Measured, no published source. Three references: Deloitte 23.8%, BCG 37.7%, WMATA 52.2%."
+    },
+    {
+      "id": "budget-table-periods",
+      "what": "Number of period columns",
+      "how": "Count the period columns, not the total or variance columns.",
+      "min": 2,
+      "max": 6,
+      "unit": "count",
+      "basis": "Measured, no published source. Three references: 5, 6, 2."
+    }
+  ]
+}

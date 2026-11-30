@@ -107,6 +107,10 @@ import { venn } from "./venn.js"
 import { waterfall } from "./waterfall.js"
 import { weightedScoring } from "./weighted-scoring.js"
 import { workstreams } from "./workstreams.js"
+import { budgetTable } from "./budget-table.js"
+import { goalsAndMeasures } from "./goals-and-measures.js"
+import { ownersTable } from "./owners-table.js"
+import { riskRegister } from "./risk-register.js"
 
 export const definitions = [
   agenda,
@@ -218,4 +222,8 @@ export const definitions = [
   waterfall,
   weightedScoring,
   workstreams,
+  budgetTable,
+  goalsAndMeasures,
+  ownersTable,
+  riskRegister,
 ]

@@ -9,11 +9,15 @@ export const progressBar = definePart({
     name: text("Bar"),
     share: fraction(0.5),
     emphasis,
-    size: choice(["regular", "small"], "regular"),
+    size: choice(["regular", "small", "thin"], "regular"),
   },
   variants: emphases,
   settings: {
-    heights: { regular: "{part.progress-bar.height}", small: "{part.progress-bar.height.small}" },
+    heights: {
+      regular: "{part.progress-bar.height}",
+      small: "{part.progress-bar.height.small}",
+      thin: "{part.progress-bar.height.thin}",
+    },
     fills: { default: "text", emphasised: "accent1", muted: "text2" },
     track: "background2",
   },

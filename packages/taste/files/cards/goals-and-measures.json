@@ -1,0 +1,128 @@
+{
+  "name": "goals-and-measures",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Set or report objectives: each goal with the measures that show it is met, each measure with its starting level, its target and its date, and, when reporting, its progress and status in words. Use it when the point is what success means and how far along it is. KPI shows headline figures alone; a scorecard rates many items on shared criteria; progress bars show progress without targets and baselines.",
+  "references": [
+    {
+      "title": "BCG for Dallas Animal Services, Loose dogs in Dallas: Strategic Recommendations, \"A scorecard focuses effort and creates transparency\"",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 164,
+      "what was measured": "Page [756.12, 540] pt fit at 2.000 px/pt. Five objectives as merged labels, eleven metric rows, and Current Level, 2017 Target and 2019 Target columns. Vector table edges at x=32.20 and 723.93 pt and first value column at x=519.84 pt (x=64.40, 1447.86 and 1039.68 fitted px). Name share 70.50%."
+    },
+    {
+      "title": "Essex County Council, Corporate Performance Report Summary, January 2025, \"Strong, Inclusive & Sustainable Economy\"",
+      "url": "https://data.essex.gov.uk/download/2oo95/fv3/Corporate%20Performance%20Report%20Q2%20Scrutiny%2021.01.2025%20%281%29.pdf",
+      "page": 13,
+      "what was measured": "Page [960, 540] pt fit at 2.000 px/pt. One named goal with four measure rows, five quarters, and a Target column. The first quarter is historical performance and has no formal baseline label. Latest-quarter cells use red/green fill, with separate commentary beside the table. Vector table edges at x=65.18 and 639.77 pt and first value column at x=232.62 pt (x=130.36, 1279.54 and 465.24 fitted px). Name share 29.14%."
+    },
+    {
+      "title": "CRL Rights Commission, Annual Report 2019/20, Table 4, Public Engagement and Education",
+      "url": "https://www.crlcommission.org.za/wp-content/uploads/2023/02/CRL-Annual-Report-2019-2020.pdf",
+      "page": 64,
+      "what was measured": "Page [623.62, 822.05] pt with sideways table. In reading orientation [822.05, 623.62] pt fit at 1.7318 px/pt. Vector table edges at reading x=75.71 and 745.12 pt and first value column, Baseline 2018/19, at x=350.59 pt (x=131.12, 1290.41 and 607.16 fitted px). Name share 41.06%, including the intervening sub-strategy labels. Seven measures under one overarching objective, with baseline or New measure, annual target and actual grouped under 2019/20, and written variance."
+    }
+  ],
+  "rules": [
+    {
+      "id": "goals-and-measures-measure-per-goal",
+      "rule": "Does every goal have at least one measure, and does each measure show a target and either a starting level or an explicit missing-baseline label?",
+      "source": {
+        "id": "REF-CRL-RIGHTS-ANNUAL-REPORT-2019-20",
+        "section": "PDF p. 64 and Dallas p. 164 show explicit baseline/current-level fields and targets. CRL names missing baselines. Essex shows prior quarters and targets but no designated starting level. Observed in 2 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "goals-and-measures-target-date",
+      "rule": "Does each target say by when, in its column header or beside it (2027, Q4 2026)?",
+      "source": {
+        "id": "REF-CRL-RIGHTS-ANNUAL-REPORT-2019-20",
+        "section": "PDF p. 64 groups targets under the 2019/20 reporting year, and Dallas dates each target column. The Essex target column is undated and its cells give inconsistent time labels. Observed in 2 of 3 references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "goals-and-measures-status-words",
+      "rule": "When reporting, is each measure's status written in words or shown by a shape (On track, At risk, Behind), not by colour alone?",
+      "source": {
+        "id": "GOVTAG",
+        "section": "Never use colour alone; tags use adjectives"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "goals-and-measures-progress-value",
+      "rule": "Where progress is drawn as a bar, is its value printed as text outside the track?",
+      "source": {
+        "id": "CARBON-PROGRESS",
+        "section": "Labels and helper text outside the indicator (D38)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "goals-and-measures-wording",
+      "rule": "Is each goal an outcome (Faster delivery) and each measure a quantity with its unit (Share of orders delivered in two days, %), worded the same way down each column?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: make list items parallel in structure"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "goals-and-measures-count",
+      "rule": "Does the block hold 2 to 5 goals with at most 3 measures each?",
+      "source": {
+        "id": "REF-BCG-DALLAS",
+        "section": "PDF p. 164 shows five objectives with one to three measures each. Essex and CRL show one overarching goal with four or seven measures. Two to five goals and up to three measures each are AirDesign slide limits."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "goals-and-measures-not-kpi",
+      "rule": "Is the point what each goal is measured by and its target, rather than headline figures alone (KPI) or items rated on shared criteria (scorecard)?",
+      "source": {
+        "id": "REF-CRL-RIGHTS-ANNUAL-REPORT-2019-20",
+        "section": "PDF p. 64 pairs a named objective with its measures and targets, as do Dallas and Essex. Observed in 3 of 3 references."
+      },
+      "basis": "references"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1248 px. Sample: three goals (Faster delivery, Lower cost to serve, Happier store crews), one or two measures each, columns Goal, Measure, Baseline, Target 2027, Progress (bar and value) and Status, at 24 px. Goal 257 px (\"Lower cost to serve\" 225 px in the widest of Inter, Geist and Source Sans 3 plus 32), measure 272 px (\"Share of orders delivered in two days\" 425 px wraps to two lines), baseline and target 128 px each (\"Baseline\" 96 px plus 32), progress 257 px (a 160 px track, 12 px gap, \"62%\" 53 px, plus 32), status 153 px (\"On track\" 97 px in a tag); 1195 px plus 48 px for real fonts = 1243, rounded to 1248. Height: header 63 px, five measure rows of 86 px = 493 px."
+    },
+    {
+      "case": "Setting goals with no progress yet",
+      "expected": "Drop the Progress and Status columns; keep goal, measure, baseline and target. The minimum falls to 838 px."
+    },
+    {
+      "case": "Two goals",
+      "expected": "Keep rows at their normal height; do not stretch them."
+    },
+    {
+      "case": "Five goals with three measures each (the most)",
+      "expected": "Fifteen measure rows do not fit the 680 px body at 55 px each (888 px with header): show at most eight measure rows, the main measure per goal, and move the rest to a backup slide. Refuse more and say where they belong."
+    },
+    {
+      "case": "A measure with no baseline or no data yet",
+      "expected": "Print \"No baseline yet\" or \"First data in Q1 2027\" in the cell; never a blank or a zero."
+    },
+    {
+      "case": "A goal with no measure (outside the range)",
+      "expected": "Refuse: a goal without a measure is a statement or takeaway. For headline figures alone use KPI; for items rated on shared criteria use a scorecard."
+    }
+  ],
+  "measures": [
+    {
+      "id": "goals-and-measures-name-share",
+      "what": "Share of the table width given to goal and measure names",
+      "how": "Divide the width from the table's left edge to the first value column (baseline, current level or first period) by the table width. Multiply by 100.",
+      "min": 29,
+      "max": 71,
+      "unit": "%",
+      "basis": "Measured, no published source. Essex 29.14%, CRL Rights Commission 41.06%, BCG Dallas 70.50%."
+    }
+  ]
+}
