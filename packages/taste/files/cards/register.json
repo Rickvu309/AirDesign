@@ -910,6 +910,20 @@
     "read": "full"
   },
   {
+    "id": "HIG-KEYS",
+    "title": "Apple Human Interface Guidelines, Keyboards",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "HTML-KBD",
+    "title": "WHATWG HTML Living Standard, The kbd element",
+    "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-kbd-element",
+    "tier": 1,
+    "read": "summary"
+  },
+  {
     "id": "IBC-ISSUE",
     "title": "Illinois Business Consulting, Consultant Resources: Issue Trees",
     "url": "https://giesgroups.illinois.edu/ibc/consultant-resources/#issue-trees",
@@ -1155,6 +1169,13 @@
     "read": "full"
   },
   {
+    "id": "MANTINE-KBD",
+    "title": "Mantine 7.17, Kbd styles",
+    "url": "https://unpkg.com/@mantine/core@7.17.0/styles.css",
+    "tier": 3,
+    "read": "full"
+  },
+  {
     "id": "MATERIAL",
     "title": "Material Design 2 Data visualization",
     "url": "https://m2.material.io/design/communication/data-visualization.html",
@@ -1180,6 +1201,27 @@
     "title": "barbaraminto.com (home, /concept)",
     "url": "https://barbaraminto.com",
     "tier": 3,
+    "read": "full"
+  },
+  {
+    "id": "MS-EXCEL-KEYS",
+    "title": "Microsoft Support, Keyboard shortcuts in Excel",
+    "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "MSINSTR",
+    "title": "Microsoft Writing Style Guide, Formatting text in instructions",
+    "url": "https://learn.microsoft.com/en-us/style-guide/procedures-instructions/formatting-text-in-instructions",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "MSKEYS",
+    "title": "Microsoft Writing Style Guide, Keys and keyboard shortcuts",
+    "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/keys-keyboard-shortcuts",
+    "tier": 1,
     "read": "full"
   },
   {
@@ -1341,6 +1383,20 @@
     "title": "ProductPlan, \"What is a product roadmap?\"",
     "url": "https://productplan.com/learn/what-is-a-product-roadmap/",
     "tier": 4,
+    "read": "full"
+  },
+  {
+    "id": "PRIMER-KBD",
+    "title": "GitHub Primer React, KeybindingHint (Chord.module.css and utils.ts)",
+    "url": "https://github.com/primer/react/tree/main/packages/react/src/KeybindingHint",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "RADIX-KBD",
+    "title": "Radix Themes 3.2.1, Kbd styles (.rt-Kbd)",
+    "url": "https://unpkg.com/@radix-ui/themes@3.2.1/styles.css",
+    "tier": 3,
     "read": "full"
   },
   {
@@ -1519,11 +1575,25 @@
     "read": "summary"
   },
   {
+    "id": "REF-FE-EXCEL-2022",
+    "title": "Financial Edge Training, Microsoft Excel Shortcuts fact sheet, 2022",
+    "url": "https://media.felix.fe.training/2025/09/Fact-Sheet-Microsoft-Excel-Word-PowerPoint-and-Windows-Digital-Protected-pbypbstl.pdf",
+    "tier": 2,
+    "read": "full"
+  },
+  {
     "id": "REF-GFG-CMD",
     "title": "Global Fashion Group, Capital Markets Day 2023 presentation",
     "url": "https://irpages2.eqs.com/download/companies/globalfashion/Presentations/GFG_2023CMD_presentation.pdf",
     "tier": 2,
     "read": "summary"
+  },
+  {
+    "id": "REF-JETBRAINS-IDEA",
+    "title": "JetBrains, IntelliJ IDEA reference card, Windows and Linux keymap",
+    "url": "https://resources.jetbrains.com/storage/products/intellij-idea/docs/IntelliJIDEA_ReferenceCard.pdf",
+    "tier": 2,
+    "read": "full"
   },
   {
     "id": "REF-MCC-NIGER",
@@ -1631,6 +1701,13 @@
     "read": "summary"
   },
   {
+    "id": "REF-VSCODE-WIN",
+    "title": "Microsoft, Visual Studio Code keyboard shortcuts for Windows",
+    "url": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf",
+    "tier": 2,
+    "read": "full"
+  },
+  {
     "id": "REF-WB-TOGO",
     "title": "World Bank, Togo: Reviving the Traditional Sectors and Preparing for the Future",
     "url": "https://documents1.worldbank.org/curated/en/926311468119669280/pdf/537110ESW0Repl1B01PUBLIC01219120101.pdf",
@@ -1643,6 +1720,13 @@
     "url": "https://garrreynolds.com/design-tips",
     "tier": 3,
     "read": "summary"
+  },
+  {
+    "id": "SHADCN-KBD",
+    "title": "shadcn/ui, Kbd component source (new-york-v4)",
+    "url": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/kbd.tsx",
+    "tier": 3,
+    "read": "full"
   },
   {
     "id": "SW-1",

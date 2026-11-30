@@ -1,0 +1,181 @@
+{
+  "name": "keyboard shortcuts",
+  "kind": "block",
+  "layout": "grid",
+  "job": "The keys for the actions people use most, grouped by task, each action beside its keys drawn as keycaps. Use it when teaching a tool to new users, launching a feature or onboarding analysts to a spreadsheet.",
+  "references": [
+    {
+      "title": "Financial Edge Training, Microsoft Excel Shortcuts fact sheet, 2022",
+      "url": "https://media.felix.fe.training/2025/09/Fact-Sheet-Microsoft-Excel-Word-PowerPoint-and-Windows-Digital-Protected-pbypbstl.pdf",
+      "page": 1,
+      "what was measured": "Fitted proportionally to 1920 × 1080: A4 portrait page [595.3, 841.9] pt, read at 1 pt per unit and compared as ratios. “Keyboard Shortcuts” section: groups Columns and Rows, Data, View, Formulas and F Keys under 8 pt headings, 2 to 6 rows each. Action at the left in 7 pt, keys at the right as filled keycaps, 63 keycaps 17.5 pt tall with 6 pt names (2.92 name sizes), the narrowest 17.6 pt wide (1.00 of its height), widest 34.8 pt (Backspace). Keys pressed together sit 2.83 pt apart (0.47 name sizes); keys pressed in turn are split by a chevron. Row pitch 22.7 pt (3.24 action sizes). Key name 6 pt against action 7 pt (0.86)."
+    },
+    {
+      "title": "Microsoft, Visual Studio Code keyboard shortcuts for Windows",
+      "url": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf",
+      "page": 1,
+      "what was measured": "Fitted proportionally to 1920 × 1080: letter landscape page [792, 612] pt, compared as ratios. Groups General, Basic editing, Navigation and others under 10 pt headings, keys in a 7 pt semibold column, action in a 7 pt regular column on the same line. Key and action both 7 pt (1.00). Row pitch median 10.7 pt (1.53 action sizes), 9.2 to 13.4. Keys pressed together joined by +, keys pressed in turn by a space (Ctrl+K Ctrl+S). Keys drawn as text, no keycaps."
+    },
+    {
+      "title": "JetBrains, IntelliJ IDEA reference card, Windows and Linux keymap",
+      "url": "https://resources.jetbrains.com/storage/products/intellij-idea/docs/IntelliJIDEA_ReferenceCard.pdf",
+      "page": 1,
+      "what was measured": "Fitted proportionally to 1920 × 1080: A4 landscape page [841.9, 595.3] pt, compared as ratios. Groups (Remember these shortcuts, General, Debugging and others) under 7 pt bold caps headings; action at the left in 7 pt light, keys in a column at x 192.9 in 7 pt medium (1.00). Row pitch median 9.6 pt (1.37 action sizes). Modifiers first in the order Ctrl, Alt, Shift, joined by “ + ”, the main key last (Ctrl + Alt + Shift + S)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "shortcuts-few",
+      "rule": "Does each group hold only a few shortcuts, two to seven, rather than every shortcut the tool has?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: lists of two to seven items (list length per block, D11)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shortcuts-grouped",
+      "rule": "Are the shortcuts grouped by task under short headings that name the task, such as Edit or Format?",
+      "source": {
+        "id": "HIG-KEYS",
+        "section": "visionOS: the shortcut interface shows commands in categories such as File, Edit and View"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shortcuts-action-named",
+      "rule": "Does each action say in plain words what the shortcut does, clear without its group heading?",
+      "source": {
+        "id": "HIG-KEYS",
+        "section": "visionOS: Write descriptive shortcut titles"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shortcuts-modifier-order",
+      "rule": "In every shortcut, do the modifier keys come first in one fixed order (Ctrl, Alt, Shift on Windows; Control, Option, Shift, Command on a Mac), with the main key last?",
+      "source": {
+        "id": "HIG-KEYS",
+        "section": "Custom keyboard shortcuts: List modifier keys in the correct order"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shortcuts-key-names",
+      "rule": "Is each key named as on the keyboard with a capital first letter (Ctrl, Shift, Esc, F4, Page down), not in lower case or with an invented name?",
+      "source": {
+        "id": "MSKEYS",
+        "section": "Key names"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shortcuts-together-or-in-turn",
+      "rule": "Can the reader tell keys pressed together from keys pressed one after another, shown the same way in every row?",
+      "source": {
+        "id": "MSKEYS",
+        "section": "Keyboard actions and access: key combination and key sequence"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shortcuts-one-platform",
+      "rule": "Are all keys from one platform, with no Mac key (Command, Option) mixed with Windows keys (Ctrl, Alt) unless each platform is named?",
+      "source": {
+        "id": "MSKEYS",
+        "section": "Key names: Ctrl, don't use for the Mac keyboard; Command and Control on the Mac keyboard"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shortcuts-keys-aligned",
+      "rule": "Does each row hold one action and its keys on one line, with the keys of every row lined up in one column?",
+      "source": {
+        "id": "REF-FE-EXCEL-2022",
+        "section": "Keyboard Shortcuts section, keys right-aligned beside each action. Observed in 3 of 3 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1168 px, two columns inside the 1248 px body of a 4:3 slide. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "One group or one shortcut",
+      "expected": "Draw one column with its heading; keep the keycaps at their size."
+    },
+    {
+      "case": "Sixteen shortcuts",
+      "expected": "Balance whole groups across two columns by row count. Refuse more than sixteen: split them by task across slides."
+    },
+    {
+      "case": "A long action",
+      "expected": "Wrap the action on word boundaries beside its keys; never wrap or shrink the keys."
+    },
+    {
+      "case": "Keys pressed in turn (Alt+H, A, C)",
+      "expected": "Draw each step's keycaps side by side and put the word then between steps."
+    },
+    {
+      "case": "A key written in lower case or a short form (ctrl+pgdn)",
+      "expected": "Draw the standard name (Ctrl, Page down) and sort the modifiers into Ctrl, Alt, Shift, Command order."
+    },
+    {
+      "case": "An empty key (Ctrl++)",
+      "expected": "Refuse and ask for the key to be spelled out (Plus sign, Comma)."
+    },
+    {
+      "case": "A group listed in two places",
+      "expected": "Refuse and ask for each group's shortcuts to be listed together."
+    }
+  ],
+  "measures": [
+    {
+      "id": "shortcuts-key-action-size",
+      "what": "Key name size against action size",
+      "how": "Divide the font size of a keycap's name by the font size of the action on the same row.",
+      "min": 0.85,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min–max in the three references: Financial Edge 0.86, Visual Studio Code 1.00, IntelliJ IDEA 1.00."
+    },
+    {
+      "id": "shortcuts-keycap-height",
+      "what": "Keycap height against its name",
+      "how": "Divide each keycap's height by the font size of its name.",
+      "min": 1.66,
+      "max": 2.92,
+      "unit": "name sizes",
+      "basis": "Measured, no published source. Observed min–max in the keycap part's references: shadcn/ui 1.67 and Primer 1.67, Radix 1.75, Mantine 2.38, Financial Edge 2.92."
+    },
+    {
+      "id": "shortcuts-keycap-narrowest",
+      "what": "Narrowest keycap's width against its height",
+      "how": "Take the narrowest keycap. Divide its width by its height.",
+      "min": 1.0,
+      "max": 1.01,
+      "unit": "ratio",
+      "basis": "Measured, no published source. A single-character key is square in 4 of 5 keycap references (shadcn/ui min-w-5 with h-5, Radix 1.75em both ways, Primer min-width 20px at 20px tall, Financial Edge 17.6 by 17.5 pt)."
+    },
+    {
+      "id": "shortcuts-combo-gap",
+      "what": "Gap between keys pressed together",
+      "how": "Divide the gap between two neighbouring keycaps of one step by the font size of their names.",
+      "min": 0.33,
+      "max": 0.48,
+      "unit": "name sizes",
+      "basis": "Measured, no published source. Observed min–max: shadcn/ui KbdGroup gap-1 at text-xs 0.33, Financial Edge 0.47."
+    },
+    {
+      "id": "shortcuts-row-pitch",
+      "what": "Row pitch against action size",
+      "how": "Divide the distance from one row's top to the next row's top in a group by the action's font size.",
+      "min": 1.37,
+      "max": 3.25,
+      "unit": "action sizes",
+      "basis": "Measured, no published source. Observed min–max in the three references: IntelliJ IDEA 1.37, Visual Studio Code 1.53, Financial Edge 3.24 (keycap rows)."
+    }
+  ]
+}

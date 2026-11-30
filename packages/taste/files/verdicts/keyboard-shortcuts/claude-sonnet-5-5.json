@@ -1,0 +1,744 @@
+{
+  "block": "keyboard-shortcuts",
+  "definition": "sha256:12f3c06a882223cebab90e58c3fee1cee61c7b09b62e26869e8991905fcd6c0e",
+  "checklist": "sha256:65da3382f3c0adc63716468a2094fc50c801e01346afe3dd6e0bc2e5fa405cba",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Four groups (Edit, Move and select, Format, Formulas) each hold exactly three shortcuts."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Bold short headings Edit, Move and select, Format and Formulas each name a task, with related rows beneath."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Rows such as 'Fill down', 'Go to the next sheet' and 'Recalculate all workbooks' read clearly without the heading."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, V and Ctrl, Shift, ! put modifiers first in Ctrl-Alt-Shift order with the main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Keycaps read Ctrl, Alt, Shift, F2, End, Page down, Spacebar, all capitalised as on a keyboard."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Chords sit as adjacent keycaps with no word between; the sequence in 'Center the contents' uses the grey word 'then' between Alt H, A and C."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Only Windows keys (Ctrl, Alt, Shift) appear; no Command or Option."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row has the action on the left and its keys on the same line, right-aligned to one common edge in each column."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide holds no statistical chart, so the rule cannot apply; the four group headings do label each block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is shown, so the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline is present; the headings are one to three words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title is present; the headings lead with the task word (Edit, Format)."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle appears, so the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is shown, so the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings on the white background are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row label such as 'Insert a sum' sits on the same line as the keys it names, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words (Fill down, Cycle reference types) and there is no other exhibit text to contradict them."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All row labels and headings run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; the longest, 'Recalculate all workbooks', fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard key names (Ctrl, Alt, F2) appear; no new abbreviation was invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy row labels on white are high contrast; the muted 'then' still looks readable against white."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Ctrl Alt V shows three separate keycaps and each keycap holds one key name."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "Ctrl, D, Page down, F2 and ! caps all share the same height in a row."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps D, V, 1, !, =, H, A, C are about as wide as tall (about 46 by 46 px)."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key names such as Ctrl, Page down and F4 sit centred inside their caps."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Dark slate outline and light grey fill clearly stand out against the white slide."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on a pale grey keycap fill is high contrast."
+      }
+    },
+    "consulting": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Each of the four groups lists three shortcuts."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Large bold headings Edit, Move and select, Format and Formulas name the task of each block."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Actions like 'Open Paste Special' and 'Cycle reference types' are plain and self-explanatory."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl Shift ! and Ctrl Alt V show modifiers first in a fixed order and the main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, Shift, End, Page down, Spacebar, F4 and F9 are all capitalised keyboard names."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Simultaneous keys are adjacent caps; the Alt H A C row inserts the grey word 'then' between steps, identical wording wherever used."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "All modifiers are Ctrl, Alt or Shift; no Mac keys appear."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Action text and keys share one line per row, and keycaps end at the same right edge in each column."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on the slide, so the rule cannot apply; the group headings label each block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart appears, so the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the headings are only one to three words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists; the headings start with the task word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle is shown, so the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is shown, so the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy headings on white are far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row label sits on one line with its keys, so a reader knows which action the keys belong to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words such as 'Go to the last cell'; no conflicting terms elsewhere on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; the longest fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a sans serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard key names appear; no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on white are high contrast; the grey 'then' looks readable but is the lightest text."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Every cap holds a single key, e.g. Ctrl, Shift and ! are three caps."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "All caps are the same height, including the wide 'Page down' and 'Spacebar'."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "D, V, 1, ! and = caps are square, roughly 46 by 46 px."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Labels sit centred horizontally and vertically in each cap."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "A mid-grey border and light grey fill stand out from the white background."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on a light grey fill is well above 4.5:1."
+      }
+    },
+    "editorial": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Four groups of exactly three shortcuts each."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Short task headings Edit, Move and select, Format, Formulas sit above their rows."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "'Go to the last cell' and 'Insert a sum' say what the keys do without needing the heading."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl Alt V, Ctrl Shift ! and Alt = all list modifiers first in the same order, main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Key labels Ctrl, Alt, Shift, End, Page down, Spacebar and F9 are capitalised and standard."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Adjacent caps mean together and the muted word 'then' separates sequential steps in Alt H then A then C."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Only Ctrl, Alt and Shift appear; no Command or Option."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "One action and its keys per line, with keycaps flush to a shared right edge per column."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on the slide, so the rule cannot apply; the headings label each group."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart appears, so the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the headings are one to three words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists; the headings begin with the task word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle is shown, so the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is shown, so the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings on the cream background are high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label shares a line with its keycaps, so the action it names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words like 'Fill down' and 'Insert a sum'; nothing else on the slide uses different terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; 'Recalculate all workbooks' fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard key names appear; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black labels on cream are high contrast; the brownish 'then' appears readable."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Each cream keycap holds one key; three-key shortcuts show three caps."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "All caps are equal height regardless of label length (F2 versus Page down)."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps (D, V, 1, !, =, H, A, C) are square at about 46 px."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Text is centred in each cap, including the narrow '!' and '='."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Dark brown outline and tan fill clearly separate the caps from the cream slide."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black brown text on a light tan fill has high contrast."
+      }
+    },
+    "midnight": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Each of the four groups has three shortcuts."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "White headings Edit, Move and select, Format, Formulas name the tasks."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Actions such as 'Apply the number format' and 'Select the column' are plain and standalone."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, V and Ctrl, Shift, ! keep modifiers first in one order and the main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, Shift, End, Page down, Spacebar, F2 are capitalised standard names."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Together keys are adjacent caps; 'then' in dimmer text separates the steps in the Alt H A C row."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "All Windows keys; no Command or Option shown."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Each row holds action and keys on one line with keys ending at a common right edge per column."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on the slide, so the rule cannot apply; the white group headings label each block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart appears, so the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the headings are one to three words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists; the headings begin with the task word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle is shown, so the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is shown, so the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headings on the dark navy background are very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits on a line with its keycaps, so the action it names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording such as 'Go to the next sheet'; no conflicting terms on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; each fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard key names appear; nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on dark navy are high contrast; the dim grey 'then' is lighter but still clearly legible on the dark ground."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Each outlined cap holds one key, e.g. three caps for Ctrl Alt V."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "All caps are the same height, wide ones included."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "D, V, 1, !, = caps are about as wide as tall."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key names sit centred inside the outlined caps."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "A light blue-grey outline on the dark navy slide stands out strongly."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "White key text on a dark navy keycap fill is high contrast."
+      }
+    },
+    "neutral": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Four groups with three shortcuts each."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Bold task headings Edit, Move and select, Format and Formulas group the rows."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "'Center the contents' and 'Open Format Cells' read plainly with no heading needed."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl Alt V and Ctrl Shift ! have modifiers first in the same order, main key last."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Capitalised keyboard names: Ctrl, Alt, Shift, End, Page down, Spacebar, F4."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Chords are adjacent caps and sequence steps are split by the grey word 'then', used the same way throughout."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Only Ctrl, Alt and Shift modifiers are used."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "Action and keys share a line in each row; keys sit flush right in a single column per group."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on the slide, so the rule cannot apply; the group headings label each block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart appears, so the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the headings are one to three words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists; the headings begin with the task word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle is shown, so the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is shown, so the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings on white are high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is on the same line as its keys, so the action it names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording; no conflicting terms elsewhere on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; each fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a sans serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard key names appear; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white are high contrast; the mid-grey 'then' looks readable."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "One key per cap, three caps for three-key shortcuts."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "Every cap is the same height, from F2 to Page down."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps D, V, 1, ! and = measure about 46 by 46 px."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Labels are centred in each cap."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Dark grey outline and light grey fill stand out from the white slide."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey cap fill is high contrast."
+      }
+    },
+    "technical": {
+      "shortcuts-few": {
+        "answer": "yes",
+        "evidence": "Each of the four groups shows three shortcuts."
+      },
+      "shortcuts-grouped": {
+        "answer": "yes",
+        "evidence": "Headings Edit, Move and select, Format and Formulas are short and name the task."
+      },
+      "shortcuts-action-named": {
+        "answer": "yes",
+        "evidence": "Actions like 'Recalculate all workbooks' and 'Go to the next sheet' are clear alone."
+      },
+      "shortcuts-modifier-order": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, V and Ctrl, Shift, ! list modifiers in one fixed order before the main key."
+      },
+      "shortcuts-key-names": {
+        "answer": "yes",
+        "evidence": "Ctrl, Alt, Shift, End, Page down, Spacebar, F2 and F9 are capitalised standard names."
+      },
+      "shortcuts-together-or-in-turn": {
+        "answer": "yes",
+        "evidence": "Adjacent caps for together; the muted blue-grey 'then' separates steps in Alt H then A then C."
+      },
+      "shortcuts-one-platform": {
+        "answer": "yes",
+        "evidence": "Windows keys only; no Mac keys appear."
+      },
+      "shortcuts-keys-aligned": {
+        "answer": "yes",
+        "evidence": "One action and its keycaps per line, with caps right-aligned to the same edge in each column."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on the slide, so the rule cannot apply; the group headings label each block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart appears, so the rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart headline exists; the headings are one to three words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists; the headings begin with the task word."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle is shown, so the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title is shown, so the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings on the near-white slide are high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is on the same line as its keycaps, so the action it names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording such as 'Cycle reference types'; nothing else on the slide uses different terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; each fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard key names appear; no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on near-white are high contrast; the blue-grey 'then' looks readable."
+      },
+      "keycap-one-key": {
+        "answer": "yes",
+        "evidence": "Each keycap holds exactly one key name."
+      },
+      "keycap-same-height": {
+        "answer": "yes",
+        "evidence": "All caps share one height including Spacebar and Page down."
+      },
+      "keycap-square": {
+        "answer": "yes",
+        "evidence": "Single-character caps D, V, 1, !, = are square, about 46 px each way."
+      },
+      "keycap-centred": {
+        "answer": "yes",
+        "evidence": "Key names are centred in their caps."
+      },
+      "keycap-reads-as-key": {
+        "answer": "yes",
+        "evidence": "Dark slate outline on pale blue-grey fill stands out against the near-white slide."
+      },
+      "keycap-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on pale cap fill is well above 4.5:1."
+      }
+    }
+  }
+}

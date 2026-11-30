@@ -11,6 +11,7 @@ import { cell } from "./cell.js"
 import type { Group, Kit } from "./definition.js"
 import { gridline } from "./gridline.js"
 import { header } from "./header.js"
+import { keycap } from "./keycap.js"
 import { headerRow } from "./header-row.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
@@ -52,6 +53,7 @@ export const parts: readonly Part[] = [
   gridline,
   header,
   headerRow,
+  keycap,
   kicker,
   label,
   legend,

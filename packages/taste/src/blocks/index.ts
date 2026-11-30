@@ -22,6 +22,7 @@ import { column } from "./column.js"
 import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
 import { issueTree } from "./issue-tree.js"
+import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { line } from "./line.js"
 import { planTable } from "./plan-table.js"
@@ -41,6 +42,7 @@ const definitions = [
   comparison,
   driverEquation,
   issueTree,
+  keyboardShortcuts,
   kpi,
   line,
   planTable,
