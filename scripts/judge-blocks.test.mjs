@@ -1,0 +1,115 @@
+import assert from "node:assert/strict"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import os from "node:os"
+import path from "node:path"
+
+import { commitFolder, judgeText } from "./judge-blocks.mjs"
+
+const roots = []
+process.on("exit", () => {
+  for (const root of roots) rmSync(root, { recursive: true, force: true })
+})
+
+const required = ["images", "images/kpi-standard.png", "images.json", "judge.md", "manifest.json"]
+const destination = () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "judge-blocks-test-"))
+  roots.push(root)
+  return path.join(root, "judges")
+}
+const write = (folder, files) => {
+  mkdirSync(folder, { recursive: true })
+  for (const file of files) {
+    const target = path.join(folder, file)
+    mkdirSync(path.dirname(target), { recursive: true })
+    if (file === "images") mkdirSync(target, { recursive: true })
+    else writeFileSync(target, file)
+  }
+}
+const complete = async (folder, existed = false) => {
+  await commitFolder(folder, async (partial) => {
+    assert.equal(existsSync(folder), existed, "the destination appears before the render finishes")
+    assert.equal(existsSync(partial), true, "the render has no partial folder")
+    write(partial, required)
+    return required
+  })
+}
+
+const fresh = destination()
+await complete(fresh)
+assert.equal(existsSync(`${fresh}.partial`), false, "the partial folder remains after a commit")
+assert.deepEqual(readdirSync(fresh).sort(), ["images", "images.json", "judge.md", "manifest.json"])
+for (const file of required) {
+  assert.equal(existsSync(path.join(fresh, file)), true, `${file} was not committed`)
+  if (file !== "images") assert.equal(readFileSync(path.join(fresh, file), "utf8"), file)
+}
+
+const empty = destination()
+mkdirSync(empty)
+await complete(empty, true)
+assert.equal(existsSync(empty), true, "an existing empty folder cannot hold the render")
+
+const occupied = destination()
+write(occupied, ["keep.txt"])
+let called = false
+await assert.rejects(
+  commitFolder(occupied, () => {
+    called = true
+    return required
+  }),
+  /already contains files/,
+)
+assert.equal(called, false, "a render starts in an occupied destination")
+assert.deepEqual(readdirSync(occupied), ["keep.txt"])
+assert.equal(existsSync(`${occupied}.partial`), false)
+
+const incomplete = destination()
+await assert.rejects(
+  commitFolder(incomplete, (partial) => {
+    write(partial, ["images"])
+    return required
+  }),
+  /missing images\/kpi-standard\.png, images\.json, judge\.md, manifest\.json/,
+)
+assert.equal(existsSync(incomplete), false, "an incomplete render becomes visible")
+assert.equal(existsSync(`${incomplete}.partial`), false, "an incomplete partial folder remains")
+
+const failed = destination()
+const failure = new Error("render failed")
+await assert.rejects(
+  commitFolder(failed, (partial) => {
+    write(partial, required)
+    throw failure
+  }),
+  (error) => error === failure,
+)
+assert.equal(existsSync(failed), false)
+assert.equal(existsSync(`${failed}.partial`), false, "a failed partial folder remains")
+
+const raced = destination()
+await assert.rejects(
+  commitFolder(raced, (partial) => {
+    write(partial, required)
+    write(raced, ["raced.txt"])
+    return required
+  }),
+  /already contains files/,
+)
+assert.deepEqual(readdirSync(raced), ["raced.txt"], "a destination filled during rendering is overwritten")
+assert.equal(existsSync(`${raced}.partial`), false)
+
+const stale = destination()
+write(`${stale}.partial`, ["keep.txt"])
+await assert.rejects(
+  commitFolder(stale, () => required),
+  /already exists/,
+)
+assert.deepEqual(readdirSync(`${stale}.partial`), ["keep.txt"], "an existing partial folder is deleted")
+assert.equal(existsSync(stale), false)
+
+const firstLine = "If any file named below is missing, stop and report it; do not answer."
+assert.equal(
+  judgeText([{ block: "kpi", styles: ["standard"], rules: [{ id: "kpi.rule", rule: "Is it clear?" }] }]).split("\n")[0],
+  firstLine,
+)
+
+console.log("judge-blocks tests passed")

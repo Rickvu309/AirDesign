@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -21,6 +21,35 @@ const stop = (message) => {
   process.exit(1)
 }
 
+const refuseOccupied = (folder) => {
+  const entry = statSync(folder, { throwIfNoEntry: false })
+  if (entry && (!entry.isDirectory() || readdirSync(folder).length > 0))
+    throw new Error(`Refusing to render into ${folder}: it already contains files.`)
+}
+
+export const commitFolder = async (folder, write) => {
+  const partial = `${folder}.partial`
+  refuseOccupied(folder)
+  mkdirSync(path.dirname(partial), { recursive: true })
+  mkdirSync(partial)
+  try {
+    const required = await write(partial)
+    const missing = required.filter((file) => !existsSync(path.join(partial, file)))
+    if (missing.length > 0) throw new Error(`Cannot commit ${folder}: missing ${missing.join(", ")}.`)
+    refuseOccupied(folder)
+    try {
+      renameSync(partial, folder)
+    } catch (error) {
+      if (error.code === "EEXIST" || error.code === "ENOTEMPTY")
+        throw new Error(`Refusing to render into ${folder}: it already contains files.`)
+      throw error
+    }
+  } catch (error) {
+    rmSync(partial, { recursive: true, force: true })
+    throw error
+  }
+}
+
 const imageOf = (block, style) => `${block}-${style}.png`
 
 const verifying = (args, env = process.env) =>
@@ -31,7 +60,9 @@ const verifying = (args, env = process.env) =>
     stdio: ["ignore", "pipe", "inherit"],
   })
 
-const judgeText = (sheets) => `# Block judge
+export const judgeText = (sheets) => `If any file named below is missing, stop and report it; do not answer.
+
+# Block judge
 
 You check slide images against yes-or-no rules. This folder holds:
 
@@ -69,31 +100,42 @@ Every answer is exactly \`"yes"\` or \`"no"\`, lower case.
 `
 
 async function render(folder, names) {
-  const images = path.join(folder, "images")
-  mkdirSync(images, { recursive: true })
-  const { run } = JSON.parse(verifying(["launch"]).trim().split("\n").at(-1))
-  try {
-    const taste = await packageBuild(repo, "@airdesign/taste")
-    const { sheetOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
-    const sheets = (names.length > 0 ? names : taste.blocks().map(({ name }) => name)).map((name) => sheetOf(name))
-    const { format, styles } = sheets[0]
-    const env = {
-      ...process.env,
-      JUDGE_SHOTS: JSON.stringify({ blocks: sheets.map(({ block }) => block), format, styles, out: images }),
+  let rendered
+  await commitFolder(folder, async (partial) => {
+    const images = path.join(partial, "images")
+    mkdirSync(images, { recursive: true })
+    const { run } = JSON.parse(verifying(["launch"]).trim().split("\n").at(-1))
+    try {
+      const taste = await packageBuild(repo, "@airdesign/taste")
+      const { sheetOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
+      const sheets = (names.length > 0 ? names : taste.blocks().map(({ name }) => name)).map((name) => sheetOf(name))
+      const { format, styles } = sheets[0]
+      const env = {
+        ...process.env,
+        JUDGE_SHOTS: JSON.stringify({ blocks: sheets.map(({ block }) => block), format, styles, out: images }),
+      }
+      process.stdout.write(verifying(["journey", run, shots], env))
+      const shown = Object.fromEntries(
+        sheets.flatMap(({ block }) => styles.map((style) => [imageOf(block, style), block])),
+      )
+      writeFileSync(path.join(partial, "images.json"), `${JSON.stringify(shown, null, 1)}\n`)
+      writeFileSync(path.join(partial, "judge.md"), judgeText(sheets))
+      writeFileSync(path.join(partial, "manifest.json"), `${JSON.stringify({ sheets }, null, 1)}\n`)
+      rendered = { shown, sheets }
+      return [
+        "images",
+        ...Object.keys(shown).map((image) => path.join("images", image)),
+        "images.json",
+        "judge.md",
+        "manifest.json",
+      ]
+    } finally {
+      verifying(["stop", run])
     }
-    process.stdout.write(verifying(["journey", run, shots], env))
-    const shown = Object.fromEntries(
-      sheets.flatMap(({ block }) => styles.map((style) => [imageOf(block, style), block])),
-    )
-    writeFileSync(path.join(folder, "images.json"), `${JSON.stringify(shown, null, 1)}\n`)
-    writeFileSync(path.join(folder, "judge.md"), judgeText(sheets))
-    writeFileSync(path.join(folder, "manifest.json"), `${JSON.stringify({ sheets }, null, 1)}\n`)
-    process.stdout.write(
-      `${folder}: ${String(Object.keys(shown).length)} images of ${sheets.map(({ block }) => block).join(", ")}\n`,
-    )
-  } finally {
-    verifying(["stop", run])
-  }
+  })
+  process.stdout.write(
+    `${folder}: ${String(Object.keys(rendered.shown).length)} images of ${rendered.sheets.map(({ block }) => block).join(", ")}\n`,
+  )
 }
 
 function record(folder, answersFile, { vendor, model }) {
@@ -138,12 +180,18 @@ function record(folder, answersFile, { vendor, model }) {
   }
 }
 
-const [command, folder, ...rest] = process.argv.slice(2)
-const flag = (name) => {
-  const at = rest.indexOf(`--${name}`)
-  return at === -1 ? undefined : rest[at + 1]
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [command, folder, ...rest] = process.argv.slice(2)
+  const flag = (name) => {
+    const at = rest.indexOf(`--${name}`)
+    return at === -1 ? undefined : rest[at + 1]
+  }
+  try {
+    if (command === "render" && folder !== undefined) await render(path.resolve(folder), rest)
+    else if (command === "record" && folder !== undefined && rest[0] !== undefined)
+      record(path.resolve(folder), path.resolve(rest[0]), { vendor: flag("vendor"), model: flag("model") })
+    else stop(usage)
+  } catch (error) {
+    stop(error instanceof Error ? error.message : String(error))
+  }
 }
-if (command === "render" && folder !== undefined) await render(path.resolve(folder), rest)
-else if (command === "record" && folder !== undefined && rest[0] !== undefined)
-  record(path.resolve(folder), path.resolve(rest[0]), { vendor: flag("vendor"), model: flag("model") })
-else stop(usage)
