@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, blocks, formats, problemRules, style, styles, variablesOf } from "./index.js"
+import { block, blocks, formats, problemRules, rebuildOf, style, styles, variablesOf } from "./index.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "before-and-after")!.minimum.w
@@ -38,6 +38,20 @@ const textOf = (node: doom.Node) => doom.propOf(node, "text")?.chars
 const styleOf = (node: doom.Node) => doom.propOf(node, "text")?.style
 
 describe("the before and after block", () => {
+  it("rebuilds a block placed when its state headings were named before and after, under their new names", () => {
+    const { theme } = style("consulting")!
+    const { size } = formats[0]!
+    const placed = block("before-and-after", { earlier: "Today", later: "Target 2028" }, { theme, size })
+    const origin = (placed.props as { origin: doom.Props["origin"] }).origin
+    const { earlier, later, ...kept } = origin.props
+    const stored = { ...origin, props: { ...kept, before: earlier!, after: later! } }
+    const { next } = rebuildOf(stored, { change: "Shift" }, { theme, size, room: {} })
+    expect((next.props as { origin: doom.Props["origin"] }).origin.props).toEqual({
+      ...origin.props,
+      change: "Shift",
+    })
+  })
+
   for (const format of formats)
     for (const { id } of styles)
       it(`draws in ${id} / ${format.name} with no problems at its own width and at its minimum`, () => {

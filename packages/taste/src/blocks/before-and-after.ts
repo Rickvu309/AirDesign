@@ -110,12 +110,12 @@ export const beforeAndAfter = defineBlock({
   need: "compare",
   purpose: "Show one subject before and after.",
   guidance:
-    'One subject in two states, never two competing options: those go to the comparison block. Name each state, with its date where that matters, and keep the earlier state on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Write a state that is not yet decided as "To be agreed", never as nothing. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and that row reads as an em dash, with the arrow carrying the change. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
+    'One subject in two states, never two competing options: those go to the comparison block. Name each state in earlier and later, with its date where that matters; the earlier state sits on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Write a state that is not yet decided as "To be agreed", never as nothing. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and that row reads as an em dash, with the arrow carrying the change. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
   layout: "grid",
   minimum: blockRules({ w: 1176 }),
   props: {
-    before: filled("Field service today", "the earlier state's heading, with its date where that matters"),
-    after: filled("Field service, target 2028", "the later state's heading, with its date where that matters"),
+    earlier: filled("Field service today", "the earlier state's heading, with its date where that matters"),
+    later: filled("Field service, target 2028", "the later state's heading, with its date where that matters"),
     change: filled("Change", "the change column's heading"),
     aspects: items(
       ["name", "before", "after", "change"],
@@ -148,8 +148,9 @@ export const beforeAndAfter = defineBlock({
       { min: 2, max: 5 },
     ),
   },
+  renamed: { before: "earlier", after: "later" },
   variants: [],
-  build: ({ before, after, change, aspects }, kit) => {
+  build: ({ earlier, later, change, aspects }, kit) => {
     const names = aspects.map(({ name }) => name.trim())
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)
@@ -180,8 +181,8 @@ export const beforeAndAfter = defineBlock({
             sizing: { w: "fill", h: "hug" },
             layout: { ...paired, padding: { ...flat, b: "{space.150}" } },
             children: [
-              headingOf(kit, "Before", before),
-              headingOf(kit, "After", after),
+              headingOf(kit, "Before", earlier),
+              headingOf(kit, "After", later),
               ...(aspects.some((aspect) => aspect.change.trim() !== "") ? [headingOf(kit, "Change", change)] : []),
             ],
           },

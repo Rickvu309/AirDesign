@@ -59,12 +59,12 @@ export const profile = defineBlock({
   name: "profile",
   need: "show",
   purpose: "Introduce one person or one organisation with its picture and a few key facts as labels and values.",
-  guidance: `Give one subject: a person (kind person, shown in a circle) or an organisation (kind organisation, shown by its logo). Give picture only for a real photo of the person or the organisation's own logo; without one, a person shows initials and an organisation its name. Give three to ${String(profileRules.most)} facts that help the audience judge the subject for this slide, each a short label and its value with its unit or currency ("Revenue 2025", "€4.2bn"), and the year or "as of" date for a figure that changes. A fact with no value is dropped. Seven or more facts sit in two columns. For several people use team-grid.`,
+  guidance: `Give one subject: a person (subjectKind person, shown in a circle) or an organisation (subjectKind organisation, shown by its logo). Give picture only for a real photo of the person or the organisation's own logo; without one, a person shows initials and an organisation its name. Give three to ${String(profileRules.most)} facts that help the audience judge the subject for this slide, each a short label and its value with its unit or currency ("Revenue 2025", "€4.2bn"), and the year or "as of" date for a figure that changes. A fact with no value is dropped. Seven or more facts sit in two columns. For several people use team-grid.`,
   layout: "grid",
   minimum: blockRules({ w: 880 }),
   props: {
     subject: filled("Christina Koch", "the person's or organisation's name"),
-    kind: choice(["person", "organisation"], "person"),
+    subjectKind: choice(["person", "organisation"], "person"),
     role: text("Mission specialist, Artemis II"),
     picture: picture(),
     facts: items(
@@ -79,8 +79,9 @@ export const profile = defineBlock({
       { min: 1, max: 16 },
     ),
   },
+  renamed: { kind: "subjectKind" },
   variants: [],
-  build: ({ subject, kind, role, picture: shown, facts }, kit) => {
+  build: ({ subject, subjectKind, role, picture: shown, facts }, kit) => {
     const listed = factsOf(facts)
     const keys = keysOf(listed.map(({ label }) => label))
     const split = listed.length > profileRules.oneColumn ? Math.ceil(listed.length / 2) : listed.length
@@ -94,7 +95,7 @@ export const profile = defineBlock({
         layout: { mode: "row", gap: "{gap.section}", padding: flat, align: "top-left", wrap: true },
       },
       children: [
-        pictureOf(kit, kind, subject, shown),
+        pictureOf(kit, subjectKind, subject, shown),
         {
           type: "frame",
           name: "About",
