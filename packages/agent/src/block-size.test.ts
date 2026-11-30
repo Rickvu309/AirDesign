@@ -100,3 +100,72 @@ describe("a block's size", () => {
     expect((await place({ x: 120, y: 600, w: minimum.w })).ok).toBe(true)
   })
 })
+
+describe("a block without a box", () => {
+  const by = agent(formats[0]!.size)
+  let created: { deck: string; slides: string[] }
+  beforeAll(async () => {
+    created = await by.made()
+  })
+  const titled = (slide: string) => `
+    const v = variables({})
+    const title = insert({ kind: "text", parent: "${slide}", text: "A title", textStyle: "title" })
+    const body = { x: v["layout.margin.side"], w: v["layout.region.body.w"], bottom: v["layout.region.body.y"] + v["layout.region.body.h"] }
+    const under = get({ target: title }).box
+    body.y = under.y + under.h
+  `
+
+  it.each([...blocks()])("places $name in the slide's free body area at its default size", async ({ name: block }) => {
+    const { deck, slides } = created
+    const answer = await by.execute(
+      `
+      ${titled(slides[0]!)}
+      const sized = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { x: body.x, y: body.y } })
+      const { w, h } = get({ target: sized }).box
+      remove({ target: sized })
+      const placed = insert({ kind: "block", block: "${block}", parent: "${slides[0]}" })
+      const { box, problems } = get({ target: placed })
+      remove({ target: placed })
+      remove({ target: title })
+      ;({ body, size: { w, h }, box, problems })
+    `,
+      deck,
+    )
+    expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+    const { body, size, box, problems } = answer.fields.result
+    expect(problems).toEqual([])
+    expect({ w: box.w, h: box.h }).toEqual(size)
+    expect(box.x).toBeGreaterThanOrEqual(body.x)
+    expect(box.y).toBeGreaterThan(body.y)
+    expect(box.x + box.w).toBeLessThanOrEqual(body.x + body.w)
+    expect(box.y + box.h).toBeLessThanOrEqual(body.bottom)
+  })
+
+  it("shrinks toward its minimum when the free area is smaller, and refuses with the room it needs when even that does not fit", async () => {
+    const { minimum } = blocks().find(({ name }) => name === "timeline")!
+    const fill = async (w: number) => {
+      const { deck, slides } = await by.made()
+      return by.execute(
+        `
+        ${titled(slides[0]!)}
+        const wall = body.x + body.w - ${String(w)}
+        insert({ kind: "shape", parent: "${slides[0]}", box: { x: wall, y: body.y, w: ${String(w)}, h: body.bottom - body.y } })
+        const placed = insert({ kind: "block", block: "timeline", parent: "${slides[0]}" })
+        ;({ wall, box: get({ target: placed }).box })
+      `,
+        deck,
+      )
+    }
+    const squeezed = await fill(300)
+    expect(squeezed.ok, JSON.stringify(squeezed.fields)).toBe(true)
+    const { wall, box } = squeezed.fields.result
+    expect(box.x + box.w).toBeLessThan(wall)
+    expect(box.w).toBeGreaterThanOrEqual(minimum.w)
+    const crowded = await fill(800)
+    expect(crowded.ok).toBe(false)
+    expect(crowded.fields).toMatchObject({
+      field: "box",
+      note: expect.stringContaining(`at least ${String(minimum.w)} px wide`),
+    })
+  })
+})
