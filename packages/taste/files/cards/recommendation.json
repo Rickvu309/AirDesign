@@ -1,0 +1,139 @@
+{
+  "name": "recommendation",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Ask for a decision: state what to do in one bold sentence or titled box, with the reasons beneath it.",
+  "references": [
+    {
+      "title": "KPMG for the Township of South Glengarry, Service Delivery and Process Review final report (2022)",
+      "url": "https://www.southglengarry.com/media/4lqdhje5/service-delivery-and-process-review-final-report.pdf",
+      "page": 12,
+      "what was measured": "Opportunity page. The recommendation is the slide title \"4. Develop a Long-Term Financial Plan\" (72 px bold). Under \"Assessment Rationale\" four titled boxes (Financial impact, Citizen impact, Risks, Strategic alignment), each with an 18 px paragraph whose verdict phrase is bold. 720x540 pt, k=2.0. Marked \"KPMG Public\". Measured rec-reasons=4, rec-words=6, rec-title-ratio=4.0."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 255,
+      "what was measured": "Initiative page: summary box on top, then two ruled columns titled \"Recommendation\" and \"Rationale\" (28.1 px bold headers). The recommendation is one bold 24 px sentence; the rationale is two bold 24 px statements, one with a regular sub-bullet. 756x540 pt, k=2.0. Measured rec-reasons=2, rec-words=20, rec-title-ratio=1.0 (statement and reasons the same size; the column header carries the hierarchy)."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 162,
+      "what was measured": "Same template: \"Recommendation\" column holds a bold 24 px statement plus one quoted example; \"Rationale\" column holds three regular 24 px bullets. 756x540 pt, k=2.0. Measured rec-reasons=3, rec-words=14, rec-title-ratio=1.0."
+    },
+    {
+      "title": "BCG with Struensee & Co. for the Danish Ministry of Defence, Budget analysis materials part 2 (2017)",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "page": 116,
+      "what was measured": "Title \"Our recommendation for next steps\"; five numbered action boxes with descriptions. Action 2 \"Commit to savings of 100-120 or 200-220 mil. DKK\" (28.1 px bold, orange highlight) is outlined with a dashed frame and an arrow runs to a dashed box below, \"Rationale for recommendation of the large savings model\", holding four 24 px bullets. 780x540 pt, k=2.0. Measured rec-reasons=4, rec-words=9, rec-title-ratio=1.17."
+    }
+  ],
+  "rules": [
+    {
+      "id": "recommendation-one-sentence",
+      "rule": "Is the recommendation one bold sentence that says what to do, as an imperative or 'X should ...'?",
+      "source": {
+        "id": "REF-BCG-DALLAS",
+        "section": "PDF pp. 162 and 255. Observed in 4 of 4 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "recommendation-rationale-heading",
+      "rule": "Do the reasons sit as separate short items under a heading that names them as the rationale?",
+      "source": {
+        "id": "REF-KPMG-SOUTH-GLENGARRY-2022",
+        "section": "PDF p. 12, 'Assessment Rationale'. Observed in 4 of 4 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "recommendation-glance",
+      "rule": "Can the recommendation be read and understood within three seconds?",
+      "source": {
+        "id": "FIELD-the-glance-test",
+        "section": "The glance test: meaning clear in three seconds or less"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "recommendation-set-apart-once",
+      "rule": "Is the recommendation the only boxed or set-apart text in the block, with the reasons left plain?",
+      "source": {
+        "id": "GOVIN",
+        "section": "Inset text: use very sparingly, it is less effective if overused"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "recommendation-reasons-support",
+      "rule": "Does every reason under it support the recommendation, with none that argues something else?",
+      "source": {
+        "id": "SW-3",
+        "section": "Nothing in the body that is irrelevant to the action title"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "recommendation-reasons-count",
+      "rule": "Are there at most five reasons, each twenty words or fewer?",
+      "source": {
+        "id": "USSB",
+        "section": "Summary box: five bullets or fewer, 20 words or fewer each"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 960 × 540 px: a two-line statement and two reasons at the part's type size. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Two reasons and five reasons",
+      "expected": "Two to four reasons as separate short items under the rationale heading, beneath the statement or in a column beside it. A sixth reason is refused: merge reasons or move detail to backup."
+    },
+    {
+      "case": "A long recommendation",
+      "expected": "Wrap to two lines at the same size; past twenty words, cut to actor, action and purpose."
+    },
+    {
+      "case": "No reasons given",
+      "expected": "Refuse: a recommendation without reasons is a statement block."
+    },
+    {
+      "case": "Several recommendations",
+      "expected": "Refuse and point to a list or a numbered recommendations overview; one block holds one recommendation."
+    }
+  ],
+  "measures": [
+    {
+      "id": "recommendation-reasons",
+      "what": "Reasons under the recommendation",
+      "how": "Count the reason item layers.",
+      "min": 2,
+      "max": 4,
+      "unit": "reasons",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "recommendation-words",
+      "what": "Words in the recommendation",
+      "how": "Count the words in the recommendation text layer.",
+      "min": 6,
+      "max": 20,
+      "unit": "words",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "recommendation-size-ratio",
+      "what": "Recommendation size relative to the reasons",
+      "how": "Divide the recommendation text size by the reason text size.",
+      "min": 1.0,
+      "max": 1.17,
+      "unit": "ratio",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. KPMG South Glengarry p. 12 is left out: its recommendation is the slide title (ratio 4.0), a header, not the block."
+    }
+  ]
+}
