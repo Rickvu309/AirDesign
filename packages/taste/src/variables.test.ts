@@ -86,6 +86,8 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "decision",
     "status",
     "node",
+    "set",
+    "lane",
     "post",
     "accent.w",
     "accent.h",

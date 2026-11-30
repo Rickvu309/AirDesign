@@ -49,11 +49,13 @@ import { referenceLine } from "./reference-line.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
 import { segment } from "./segment.js"
+import { set } from "./set.js"
 import { slice } from "./slice.js"
 import { sparkline } from "./sparkline.js"
 import { statusMark } from "./status-mark.js"
 import { stepIndicator } from "./step-indicator.js"
 import { stepLine } from "./step-line.js"
+import { swimlane } from "./swimlane.js"
 import { tag } from "./tag.js"
 import { takeaway } from "./takeaway.js"
 import { thresholdLabel } from "./threshold-label.js"
@@ -122,11 +124,13 @@ export const parts: readonly Part[] = [
   row,
   rule,
   segment,
+  set,
   slice,
   sparkline,
   statusMark,
   stepIndicator,
   stepLine,
+  swimlane,
   tag,
   takeaway,
   thresholdLabel,
