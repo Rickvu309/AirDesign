@@ -27,6 +27,8 @@
   "layout.region.phone.w": 480,
   "layout.region.phone.h": 680,
   "layout.region.tiles.h": 336,
+  "layout.region.hero.w": 1040,
+  "layout.region.pictureText.h": 432,
   "layout.region.body.h": 680,
   "layout.region.source.y": 990,
   "layout.grid.columns": 8,

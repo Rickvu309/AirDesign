@@ -23,9 +23,21 @@ function within(area: Area, region: Area | undefined): Area {
   return { x, y, w: Math.max(0, w), h: Math.max(0, h) }
 }
 
+function wholeSlide(view: doom.Doom, parent: doom.NodeId, name: string): Box | Answer {
+  const empty = view.nodes.get(parent)?.type === "slide" && doom.childrenOf(view, parent).length === 0
+  return empty
+    ? { x: 0, y: 0 }
+    : refused("field", {
+        field: "box",
+        note: `${name} fills the whole slide. Place it on an empty slide, or give it a box.`,
+      })
+}
+
 export function blockFreeBox(view: doom.Doom, parent: doom.NodeId, name: string, drawn: doom.TreeNode): Box | Answer {
   const { box, sizing } = drawn.props as Partial<doom.Props>
-  const least = blocks().find((each) => each.name === name)?.minimum ?? { w: 0 }
+  const listed = blocks().find((each) => each.name === name)
+  if (listed?.fills === "slide") return wholeSlide(view, parent, name)
+  const least = listed?.minimum ?? { w: 0 }
   const free = doom.contentAreaOf(view, parent, placementRules)
   const area = free === undefined ? undefined : within(free, bodyRegion(view, parent))
   if (area === undefined || area.w < least.w || area.h < (least.h ?? 0))

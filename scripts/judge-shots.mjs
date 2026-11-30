@@ -20,11 +20,12 @@ const loaded = (box) =>
     }),
   ).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
 
-const placing = ({ block, props }) =>
+const placing = ({ block, props, whole }) =>
   [
     `const S = insert({ kind: "slide" })`,
     `const v = variables({})`,
-    `insert({ ...${JSON.stringify(props)}, kind: "block", block: ${JSON.stringify(block)}, parent: S, box: { x: v["layout.margin.side"], y: v["layout.region.body.y"] } })`,
+    `const at = ${String(whole)} ? { x: 0, y: 0 } : { x: v["layout.margin.side"], y: v["layout.region.body.y"] }`,
+    `insert({ ...${JSON.stringify(props)}, kind: "block", block: ${JSON.stringify(block)}, parent: S, box: at })`,
     "S",
   ].join("\n")
 

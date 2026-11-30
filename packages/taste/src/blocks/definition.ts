@@ -13,6 +13,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly purpose: string
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"
+  readonly fills?: "slide"
   readonly minimum: Minimum | Readonly<Record<F, Minimum>> | ((props: Values<S>) => Minimum)
   readonly props: S
   readonly variants: readonly string[]

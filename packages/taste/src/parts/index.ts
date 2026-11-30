@@ -4,6 +4,7 @@ import { area } from "./area.js"
 import { arrow } from "./arrow.js"
 import { avatar } from "./avatar.js"
 import { axis } from "./axis.js"
+import { backdrop } from "./backdrop.js"
 import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
 import { boundary } from "./boundary.js"
@@ -75,6 +76,7 @@ export const parts: readonly Part[] = [
   arrow,
   avatar,
   axis,
+  backdrop,
   bar,
   bigNumber,
   boundary,
