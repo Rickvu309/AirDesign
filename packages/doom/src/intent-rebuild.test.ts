@@ -132,6 +132,45 @@ describe("rebuild redraws a placed block from its definition", () => {
     expect(textOf(rebuilt, value)).toBe("57")
   })
 
+  it("keeps a layer's id and hand edits when it moves to another parent, matching by a name the block holds once", () => {
+    const board = (side: string): TreeNode => ({
+      type: "frame",
+      name: "Board",
+      props: { box: spot(0, 0, 400, 200), origin: { block: "board", props: { side } } },
+      children: ["Left", "Right"].map((name, at) => ({
+        type: "frame",
+        name,
+        props: { box: spot(at * 200, 0, 200, 200) },
+        children: [
+          { type: "shape", name: "Heading", props: { box: spot(0, 0, 200, 40), text: words(name) } },
+          ...(name === side
+            ? [
+                {
+                  type: "shape" as const,
+                  name: "Card: Paris",
+                  props: { box: spot(0, 40, 200, 40), text: words("Paris") },
+                },
+              ]
+            : []),
+        ],
+      })),
+    })
+    const doom = build(agentDeck(), { op: "paste", piece: board("Left"), parent: ids.slide, box: spotAt })
+    const root = lastChild(doom, ids.slide).id
+    const card = layer(doom, root, "Left", "Card: Paris")
+    const heading = layer(doom, root, "Right", "Heading")
+    const typed = edited(doom, [
+      { node: card, prop: "text", value: words("Paris, head office") },
+      { node: heading, prop: "fills", value: solid("accent3") },
+    ])
+    const moved = redraw(typed, { op: "rebuild", target: root, base: board("Left"), next: board("Right") })
+    expect(layer(moved, root, "Right", "Card: Paris")).toBe(card)
+    expect(textOf(moved, card)).toBe("Paris, head office")
+    expect(childrenOf(moved, layer(moved, root, "Left")).map((child) => propOf(child, "name"))).toEqual(["Heading"])
+    expect(propOf(moved.nodes.get(layer(moved, root, "Right", "Heading")), "fills")).toEqual(solid("accent3"))
+    expect(propOf(moved.nodes.get(root), "origin")).toEqual({ block: "board", props: { side: "Right" } })
+  })
+
   it("keeps where the block sits and any size a person gave it, and takes the new size otherwise", () => {
     const { doom, root } = placed(first)
     const grown = redraw(doom, rebuild(root, first, second))
