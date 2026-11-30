@@ -40,6 +40,7 @@ import { pictureWithCaption } from "./picture-with-caption.js"
 import { progressBar } from "./progress-bar.js"
 import { quote } from "./quote.js"
 import { rangeBar } from "./range-bar.js"
+import { rating } from "./rating.js"
 import { referenceLine } from "./reference-line.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
@@ -106,6 +107,7 @@ export const parts: readonly Part[] = [
   progressBar,
   quote,
   rangeBar,
+  rating,
   referenceLine,
   row,
   rule,

@@ -17,6 +17,8 @@
   "layout.region.checklist.w": 1248,
   "layout.region.cycle.w": 960,
   "layout.region.tracker.w": 480,
+  "layout.region.scorecard.w": 1104,
+  "layout.region.rating.w": 200,
   "layout.region.body.h": 680,
   "layout.region.source.y": 990,
   "layout.grid.columns": 8,

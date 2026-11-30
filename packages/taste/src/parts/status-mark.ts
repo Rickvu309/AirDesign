@@ -3,6 +3,7 @@ import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./definition.js"
 
 export const states = ["positive", "caution", "negative", "neutral"] as const
+export const markSizes = ["regular", "large"] as const
 
 type Named = `{${string}}`
 
@@ -21,10 +22,10 @@ export const statusMark = definePart({
   name: "status-mark",
   group: "mark",
   tier: "simple",
-  props: { name: text("Mark"), state: choice(states, "neutral"), emphasis },
+  props: { name: text("Mark"), state: choice(states, "neutral"), size: choice(markSizes, "regular"), emphasis },
   variants: emphases,
   settings: {
-    size: "{part.status-mark.size}",
+    sizes: { regular: "{part.status-mark.size}", large: "{part.status-mark.size.large}" },
     length: "{part.status-mark.length}",
     weight: "{part.status-mark.weight}",
     arm: "{part.status-mark.arm}",
@@ -40,7 +41,7 @@ export const statusMark = definePart({
     },
     faded: "{part.status-mark.faded}",
   },
-  build: ({ name, state, emphasis }, { size, length, weight, arm, tall, gap, radius, ink, fills, faded }) => {
+  build: ({ name, state, size, emphasis }, { sizes, length, weight, arm, tall, gap, radius, ink, fills, faded }) => {
     const glyphs = {
       positive: [
         stroke("Top", weight, arm, ink),
@@ -55,7 +56,7 @@ export const statusMark = definePart({
       type: "frame",
       name,
       props: {
-        box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+        box: { x: 0, y: 0, w: sizes[size], h: sizes[size], rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },
         radius,
         fills: [{ kind: "solid", color: fills[state], ...(emphasis === "muted" ? { opacity: faded } : {}) }],

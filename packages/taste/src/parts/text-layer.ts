@@ -23,6 +23,7 @@ export type TextLook = {
   readonly alignV?: Text["alignV"]
   readonly inset?: `{${string}}`
   readonly fill?: boolean
+  readonly hug?: boolean
   readonly lastWordsTogether?: boolean
 }
 
@@ -57,7 +58,7 @@ function written({ name, text, emphasis, align = "left" }: Words, look: TextLook
     made.chars.length === 0 || Object.keys(run).length === 0 ? made.spans : runs.map((span) => ({ ...span, ...run }))
   const aligned = placed?.align ?? align
   const paras = made.paras.map((para) => ({ ...look.para, ...para, ...(aligned === "left" ? {} : { align: aligned }) }))
-  const hug = placed?.hug === true
+  const hug = placed?.hug === true || look.hug === true
   return {
     type: "shape",
     name,

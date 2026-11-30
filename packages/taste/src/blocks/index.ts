@@ -52,6 +52,7 @@ import { processFlow } from "./process-flow.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
+import { scorecard } from "./scorecard.js"
 import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
@@ -100,6 +101,7 @@ const definitions = [
   prosAndCons,
   recommendation,
   roadmap,
+  scorecard,
   shareBox,
   stackedColumn,
   statement,

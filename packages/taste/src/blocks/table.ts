@@ -19,7 +19,7 @@ const tableProps = (
 })
 
 type TableProps = Values<ReturnType<typeof tableProps>>
-type Grid = (kind: "head" | "body" | "last") => LayoutProps
+export type Grid = (kind: "head" | "body" | "last") => LayoutProps
 
 function unique(names: readonly string[], fallback: (at: number) => string, taken: readonly string[] = []) {
   const used = new Set(taken)
@@ -40,11 +40,12 @@ function sharesOf(columns: readonly (readonly string[])[], aligns: readonly ("st
   return [besideNumbers ? Math.max(lead, rest.length / 2) : lead, ...rest]
 }
 
-function readTable(
+export function readTable(
   block: string,
   rows: TableProps["rows"],
   widths: TableProps["widths"],
   taken: readonly string[] = [],
+  reserved: readonly string[] = ["Header"],
 ) {
   const columns = Math.max(0, ...rows.map((row) => row.length))
   if (rows.length < 2 || columns === 0)
@@ -60,12 +61,12 @@ function readTable(
   const rowNames = unique(
     body.map((row) => row[0] ?? ""),
     (at) => `Row ${String(at + 1)}`,
-    ["Header"],
+    reserved,
   )
   return { header, body, names, rowNames }
 }
 
-function ruledRows(
+export function ruledRows(
   kit: Kit,
   {
     header,
@@ -73,17 +74,20 @@ function ruledRows(
     rowNames,
     total,
     grid,
+    heading,
   }: {
     readonly header: readonly Child[]
     readonly body: readonly (readonly Child[])[]
     readonly rowNames: readonly string[]
     readonly total: boolean
     readonly grid: Grid
+    readonly heading?: (at: number) => boolean
   },
 ): readonly Child[] {
   const rowOf = (children: readonly Child[], at: number): Child => {
     const name = rowNames[at] ?? ""
     const last = at === body.length - 1
+    if (heading?.(at) === true) return kit.part("header-row", { name, side: "bottom" }, { ...grid("body"), children })
     if (total && last) return kit.part("header-row", { name, side: "top" }, { ...grid("body"), children })
     if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("last"), children }
     return kit.part("row", { name }, { ...grid("body"), children })
@@ -122,7 +126,7 @@ function tableFrame(block: string, root: string, { rows, widths, focus }: TableP
         emphasis: lit || column === focusColumn ? "emphasised" : "default",
       }),
     )
-  const grid = gridOf(shares, "{space.350}", (kind) => ({
+  const grid = gridOf(shared(shares), "{space.350}", (kind) => ({
     t: kind === "head" ? 0 : "{space.150}",
     r: 0,
     b: "{space.150}",
@@ -145,19 +149,29 @@ function tableFrame(block: string, root: string, { rows, widths, focus }: TableP
   }
 }
 
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
-const stacked = { mode: "column", gap: 0, padding: none, align: "top-left" } as const
+export const none = { t: 0, r: 0, b: 0, l: 0 } as const
+export const stacked = { mode: "column", gap: 0, padding: none, align: "top-left" } as const
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 
 type Space = 0 | `{${string}}`
 type Padding = { readonly t: Space; readonly r: Space; readonly b: Space; readonly l: Space }
+export type Column = { readonly fr: number } | "hug"
 
-const gridOf =
-  (shares: readonly number[], gap: Space, padding: (kind: Parameters<Grid>[0]) => Padding): Grid =>
+export const gridOf =
+  (columns: readonly Column[], gap: Space, padding: (kind: Parameters<Grid>[0]) => Padding): Grid =>
   (kind) => ({
     sizing: { w: "fill", h: "hug" },
-    layout: { mode: "grid", columns: shares.map((fr) => ({ fr })), rows: ["hug"], gap, padding: padding(kind) },
+    layout: { mode: "grid", columns, rows: ["hug"], gap, padding: padding(kind) },
   })
+
+export const shared = (shares: readonly number[]): readonly Column[] => shares.map((fr) => ({ fr }))
+
+export const underRule = (kind: Parameters<Grid>[0]): Padding => ({
+  t: 0,
+  r: 0,
+  b: kind === "head" ? "{part.header-row.weight}" : kind === "body" ? "{part.row.weight}" : 0,
+  l: 0,
+})
 
 const optionRules = blockRules({ fewest: 2, most: 5, criteriaShare: 0.22, criteriaShareFrom: 3 })
 const marks: Readonly<Record<string, (typeof states)[number]>> = {
@@ -276,12 +290,7 @@ function optionsFrame(block: string, root: string, { rows, widths, focus }: Tabl
       ),
     ),
   ]
-  const grid = gridOf(shares, 0, (kind) => ({
-    t: 0,
-    r: 0,
-    b: kind === "head" ? "{part.header-row.weight}" : kind === "body" ? "{part.row.weight}" : 0,
-    l: 0,
-  }))
+  const grid = gridOf(shared(shares), 0, underRule)
   return {
     type: "frame",
     name: root,
@@ -304,7 +313,7 @@ export function pairedFrame(
     readonly pairs: readonly (readonly [string, string])[]
   },
 ): LayoutFrame {
-  const grid = gridOf([1, 1], "{space.600}", (kind) => ({
+  const grid = gridOf(shared([1, 1]), "{space.600}", (kind) => ({
     t: kind === "head" ? 0 : "{space.250}",
     r: 0,
     b: "{space.250}",

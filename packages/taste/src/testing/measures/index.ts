@@ -34,6 +34,7 @@ import { processFlow } from "./process-flow.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
+import { scorecard } from "./scorecard.js"
 import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
@@ -87,6 +88,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "pros-and-cons": prosAndCons,
   recommendation,
   roadmap,
+  scorecard,
   "share-box": shareBox,
   "stacked-column": stackedColumn,
   statement,
