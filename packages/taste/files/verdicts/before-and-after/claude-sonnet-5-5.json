@@ -1,6 +1,6 @@
 {
   "block": "before-and-after",
-  "definition": "sha256:68c67784779ce4afbbf2d8123b73d4ac468a1ea3b0addd4ebe5fc59a9f582360",
+  "definition": "sha256:2348ac7dce606d42f842d5e5ff7ea91a5b9b993fb323de8e0c4b9f8ee0107aaf",
   "checklist": "sha256:0568963c848962f7bb95be1e2691bae50bc58fc372c76ef92a03caafc387bfb3",
   "judge": {
     "vendor": "anthropic",
@@ -11,541 +11,541 @@
     "clinical": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "Both headings begin 'Field service'; one is today, the other the 2028 target for the same four aspects."
+        "evidence": "Both column heads read 'Field service', one 'today' and one 'target 2028', so it is one subject in two states."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "'Field service today' is the left column and 'Field service, target 2028' sits to its right."
+        "evidence": "'Field service today' is the left column and 'Field service, target 2028' the right; each head names its state and the later one carries a year."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Left and right cells use the same pale blue-grey fill, text size, regular weight and dark slate colour."
+        "evidence": "Left and right panels have the same pale grey-blue fill, the same text size and weight, and the same height in all four rows."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "Each state has its own heading and column of boxes, with a wide white gap crossed by arrows."
+        "evidence": "Two separate tinted panel columns with a gap and an arrow between them, each under its own heading above a rule line."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "Dispatch, first visits, van stock and jobs a day each have a filled box on both sides in the same row order."
+        "evidence": "Dispatch, First visits, Van stock and Jobs a day each have a left and a right statement on the same aspect in the same order."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Four labelled rows each join the before box to the after box with a horizontal arrow on one line."
+        "evidence": "Each aspect is its own row with before, arrow, after and change on one line, with a bold row label at the left."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "A 'Change' column gives 'Same day', '+24 pts', '−18% of stock' and '+1.5 jobs', beside the row arrows."
+        "evidence": "A 'Change' column states Same day, +24 pts, -18% of stock, +1.5 jobs, and arrows mark each before-to-after step."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold row label is level with its pair of boxes and each column heading starts at its column's text edge."
+        "evidence": "Bold row labels Dispatch, First visits, Van stock and Jobs a day sit on the same line as the statements they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'First visits', 'Jobs a day' and 'Van stock' echo the cell or change wording, and 'Dispatch' plainly names the job-assigning row."
+        "evidence": "Row labels use the same plain words as the row text (jobs, van, parts, first visit)."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All headings and row labels read flat, left to right."
+        "evidence": "All labels and headings are set horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest row label is 'First visits' or 'Jobs a day', short and complete in its column."
+        "evidence": "No long category names; the longest label 'Field service, target 2028' fits on one line unclipped."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The slide has text boxes and arrows but no horizontal bars, so the rule does not apply."
+        "evidence": "No bars in this block; the row labels share a left edge at the margin and none is cramped against a bar."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Row labels are set in a bold sans serif with no serifs on the letterforms."
+        "evidence": "All text is in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Row labels are spelled out; only the common units 'pts' and 'k' appear, in values rather than squeezed labels."
+        "evidence": "Only 'pts' and '$11k' appear, both common short forms, and this is not a technical figure with invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate headings and bold labels stand on white at clearly more than 4.5:1."
+        "evidence": "Dark slate text on white or very pale grey panels is high contrast, well above 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "The Change column's figures all end on the same right edge near the end of the header rule."
+        "evidence": "The Change column values end on the same right edge at the right margin."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Row labels and both sentence columns are flush left; only the mainly numeric Change column is flush right."
+        "evidence": "The ordinary text cells in the row labels and both state panels start on a shared left edge."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "4.1 and 5.6 jobs both carry one decimal, and the other figures measure different things."
+        "evidence": "Comparable numbers match in form: 61% and 85%, $11k and $9k, 4.1 and 5.6, each pair at one precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal below one appears; the decimals shown are 4.1, 5.6 and 1.5."
+        "evidence": "No decimal below one appears; the decimals are 4.1, 5.6 and 1.5."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rows are parted by thin white gaps and the middle channel holds arrows, with no empty row or column of cells."
+        "evidence": "Rows are separated by gaps between the panels and there are no empty spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "All four rows have a before, after and change entry, so nothing is missing."
+        "evidence": "No value is missing; every row has a before, an after and a change."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate cell text on very pale blue-grey boxes and white is strongly legible."
+        "evidence": "Dark slate text on near-white panels, and the same on the white page, is clearly above 4.5:1."
       }
     },
     "consulting": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "The slide compares field service now with field service as targeted for 2028, aspect by aspect."
+        "evidence": "Heads 'Field service today' and 'Field service, target 2028' name one subject at two times."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "The 'today' heading is at the left and the 'target 2028' heading follows to the right."
+        "evidence": "Today sits on the left, target 2028 on the right, and each head names its state, with a year on the later one."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Both columns have identical light grey boxes and the same near-black regular text."
+        "evidence": "Both panel columns use the same neutral grey fill, the same type and the same row height in every row."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "Two headed grey columns stand apart, divided by a white channel holding grey arrows."
+        "evidence": "Two grey panel columns split by a gap and an arrow, each under its own heading above a dark rule."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "Every left box, from planners' dispatch to jobs a day, has a counterpart directly opposite."
+        "evidence": "The four aspects each have a left and a right sentence on the same topic in the same order."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Each of the four aspects occupies its own row with an arrow from the old statement to the new."
+        "evidence": "Every aspect is a single row: label, before panel, arrow, after panel, change on one line."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "The right-hand 'Change' column states a difference or result for every row."
+        "evidence": "The 'Change' column gives Same day, +24 pts, -18% of stock, +1.5 jobs and arrows join each pair."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "'Dispatch', 'First visits', 'Van stock' and 'Jobs a day' each line up with one row only."
+        "evidence": "Bold labels Dispatch, First visits, Van stock, Jobs a day are on the same line as the text they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use everyday words matching 'first visit', 'jobs a day' and 'stock' elsewhere, with 'Dispatch' over the assigning sentences."
+        "evidence": "Labels and row text use the same everyday words (dispatch, visit, van, parts, jobs)."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No heading or label is rotated or stacked."
+        "evidence": "All label text runs horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Category names are two or three words at most and none is cut off."
+        "evidence": "No category label is long or cut; the longest heading fits on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No bar chart is present, only paired text cells."
+        "evidence": "The block has no bars; row labels all start at the same left edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The category names use a plain bold sans serif."
+        "evidence": "All labels are in a sans serif typeface."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No label is abbreviated; '+24 pts' and '$11k' are conventional short units."
+        "evidence": "Only 'pts' and '$11k' are shortened, which are common forms; no new abbreviation is invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black navy headings and labels on white have very high contrast."
+        "evidence": "Near-black text on white and on light grey panels is far above 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "'+24 pts', '−18% of stock' and '+1.5 jobs' share the right edge under 'Change'."
+        "evidence": "The Change values all end on one right edge at the right margin."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Sentences in both state columns start at one left edge each, as do the row labels."
+        "evidence": "Text in the label column and in both panel columns is left-aligned on common edges."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Jobs per day use one decimal on both sides; percentages and dollar figures are consistently whole."
+        "evidence": "The paired figures 61% and 85%, $11k and $9k, 4.1 and 5.6 match in precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "The table contains no value smaller than one written as a decimal."
+        "evidence": "No decimal under one is shown; the decimals are 4.1, 5.6 and 1.5."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Narrow gaps separate the grey row boxes and no blank filler row or column is visible."
+        "evidence": "Spacing between panels does the separating; there are no blank spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "No blank value cell appears anywhere in the four rows."
+        "evidence": "All cells have values, so nothing is missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on light grey fills reads easily and far exceeds the threshold."
+        "evidence": "Near-black text on light grey panels reads clearly, well above 4.5:1."
       }
     },
     "editorial": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "Both columns describe field service dispatch, visits, vans and workload in two points of time."
+        "evidence": "The two heads, 'Field service today' and 'Field service, target 2028', are one subject in two states."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "Reading left to right gives 'today' first and 'target 2028' second."
+        "evidence": "Today is left, target 2028 is right; heads name their state and the target has its year."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Both states sit in matching beige boxes with the same dark type; neither is highlighted."
+        "evidence": "Both columns have identical beige fills, type size and row heights; nothing is emphasised on one side only."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "Separate headings, two box columns and an arrow channel on cream keep the states distinct."
+        "evidence": "Two beige panel columns with a gap and an arrow between them, under separate headings and a rule on the cream page."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "The four sentences on the right answer the four on the left in identical order, mostly with parallel wording."
+        "evidence": "Each of the four labelled aspects has a before and an after statement on the same subject."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Before, arrow, after and change all run along a single line for each aspect."
+        "evidence": "Each row holds its label, before, arrow, after and change on one line."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "'Change' lists 'Same day', '+24 pts', '−18% of stock' and '+1.5 jobs'."
+        "evidence": "The Change column shows Same day, +24 pts, -18% of stock, +1.5 jobs, with an arrow in every row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold label at the start of each beige row clearly belongs to that row."
+        "evidence": "Bold row labels sit on the line of the statements they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Van stock' pairs with 'of stock', 'First visits' with 'first visit', and nothing renames an item confusingly."
+        "evidence": "Row labels reuse plain words from the row text (jobs, van, first visit, parts)."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label is set on a level baseline."
+        "evidence": "All labels and headings are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The left-hand names are brief and fit well before the first box."
+        "evidence": "No long category names; labels are one to three words and nothing is clipped."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "There are no bars; the beige shapes are text cells, so the rule cannot apply."
+        "evidence": "No bars here; row labels line up on one left edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Labels such as 'Dispatch' are drawn in a bold sans serif despite the editorial cream style."
+        "evidence": "Labels use a sans serif face, not a serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The labels contain full words only, with no coined short forms."
+        "evidence": "Only the familiar 'pts' and 'k' shortenings appear, and this is not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels and headings on cream are strongly contrasted."
+        "evidence": "Dark brown-black text on cream and on beige panels is high contrast, above 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "The numeric change entries are right-aligned to the end of the header rule."
+        "evidence": "Change column entries share a right edge at the right margin."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "All descriptive cells in the two state columns are left-aligned with even inner padding."
+        "evidence": "Row labels and panel sentences are left-aligned on shared edges."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "4.1 and 5.6 match in precision, as do 61% and 85% and also $11k and $9k."
+        "evidence": "Paired numbers 61% and 85%, $11k and $9k, 4.1 and 5.6 use the same precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No sub-one decimal is shown, so there is nothing lacking a leading zero."
+        "evidence": "No decimal below one appears."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Cream gutters between boxes provide the spacing without empty table rows or columns."
+        "evidence": "Rows are spaced by gaps only; no empty spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Each cell under the three headings carries content for every aspect."
+        "evidence": "No cell is empty or missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black body text on beige boxes remains clearly above 4.5:1."
+        "evidence": "Charcoal text on beige panels reads clearly, above 4.5:1."
       }
     },
     "midnight": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "The two headed columns are field service today and the same service's 2028 target."
+        "evidence": "'Field service today' and 'Field service, target 2028' are the same subject now and later."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "The present state is in the left column and the dated future state is in the right."
+        "evidence": "Today is on the left and target 2028 on the right, each head names its state, the later one with a year."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Left and right boxes are the same raised navy with the same white text."
+        "evidence": "Both panel columns have the same dark navy fill, white text and row heights, so neither side is favoured."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "A dark channel with pale arrows and two separate headings divide the box columns."
+        "evidence": "Two slightly lighter navy panel columns split by a gap and an arrow, under separate headings and a white rule."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "No row is one-sided: each of four aspects shows a statement in both navy columns."
+        "evidence": "Dispatch, First visits, Van stock and Jobs a day each have a left and a right sentence in the same order."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Each changing aspect is a single row linked across by its own arrow."
+        "evidence": "Each aspect is one row with label, before, arrow, after and change on the same line."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "White figures under 'Change' spell out the shift for each row."
+        "evidence": "The Change column gives Same day, +24 pts, -18% of stock, +1.5 jobs, and arrows link each pair."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold white row labels align vertically with the middle of their own boxes."
+        "evidence": "Bold white row labels sit on the line of the statements they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The labels' plain words agree with the cells on visits and jobs and with the change column on stock; 'Dispatch' covers job assignment."
+        "evidence": "Labels use the same plain words as the row text."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text on the dark slide runs horizontally."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No category name is very long; each fits on one line."
+        "evidence": "No long category names; every label fits on one line unclipped."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The exhibit has no bars to place category labels beside."
+        "evidence": "No bars in the block; the row labels share one left edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The white category text is a sans serif."
+        "evidence": "All text is set in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Headings and row names are unabbreviated; 'pts' and 'k' are ordinary value units."
+        "evidence": "Only 'pts' and 'k' are shortened, both common, and the figure is not technical."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White headings and labels on deep navy are very high contrast."
+        "evidence": "White text on dark navy panels and on the near-black navy page is far above 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "Change figures of differing lengths all finish at the same right edge."
+        "evidence": "The Change values end on a common right edge."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "The state sentences hug a common left edge in each navy column."
+        "evidence": "Row labels and panel texts are left-aligned on shared edges."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "The jobs figures keep one decimal in both states and no like-for-like numbers differ in precision."
+        "evidence": "Paired figures 61% and 85%, $11k and $9k, 4.1 and 5.6 match in precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "All decimals visible are above one: 4.1, 5.6 and 1.5."
+        "evidence": "No decimal under one appears."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Thin dark gaps separate rows and the arrow channel is occupied, so no spacer cells are used."
+        "evidence": "Gaps separate the rows; no empty spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "The grid is fully populated with no absent values."
+        "evidence": "Every cell holds a value."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "White cell text on the lighter navy boxes is easily readable."
+        "evidence": "White text on the dark navy panels has very high contrast."
       }
     },
     "neutral": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "Both sides report on field service, first as it is and then as targeted."
+        "evidence": "Both heads say 'Field service', with 'today' and 'target 2028', so one subject in two states."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "'Field service today' precedes 'Field service, target 2028' from left to right."
+        "evidence": "Today is left, target 2028 right; each head names its state and the later one gives a year."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "The pale cool-grey fill, black type and padding are identical across both states."
+        "evidence": "Both columns share the same light grey fill, type and row heights; nothing is applied to one side only."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "The two labelled columns are split by white space and a run of grey arrows."
+        "evidence": "Two grey panel columns with a gap and an arrow between them, under their own headings and a rule."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "Rows keep one aspect each, so every left point has its right counterpart in place."
+        "evidence": "Each of the four aspects has a before sentence and an after sentence on the same topic in the same order."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "The reader follows one horizontal line from old sentence through arrow to new sentence."
+        "evidence": "One row per aspect with label, before, arrow, after and change on a single line."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "A separate right column headed 'Change' quantifies or names each shift."
+        "evidence": "The Change column states Same day, +24 pts, -18% of stock, +1.5 jobs, and arrows mark each step."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names at far left and headings above leave no doubt which cells they name."
+        "evidence": "Bold labels Dispatch, First visits, Van stock, Jobs a day sit on the line of the text they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Jobs a day' repeats the cell phrase, 'First visits' the visit phrase, and 'Van stock' the change wording."
+        "evidence": "Labels and row text share plain terms such as jobs, van, parts and first visit."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Headings and row names are all level."
+        "evidence": "All label text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Row names are compact, so no shortening was needed and none obscures meaning."
+        "evidence": "No long category names; nothing is truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars are drawn on this slide."
+        "evidence": "No bars here; the row labels share a left edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The bold row names are in a clean sans serif."
+        "evidence": "Labels are in a clean sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviation appears in any row name or heading."
+        "evidence": "Only 'pts' and 'k' are shortened, both familiar; no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black headings and labels on white are far above the minimum contrast."
+        "evidence": "Black text on white and on pale grey panels is well above 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "The Change values, including '−18% of stock', are flush at one right edge."
+        "evidence": "The Change entries end on one right edge."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Text in the label, today and target columns is left-aligned."
+        "evidence": "Row labels and panel text are left-aligned on shared edges."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "Paired numbers match in format: 61%/85%, $11k/$9k and 4.1/5.6."
+        "evidence": "Paired values 61% and 85%, $11k and $9k, 4.1 and 5.6 have matching precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No fraction under one occurs in any cell."
+        "evidence": "No decimal below one appears."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Row separation comes from small white gaps, not blank inserted rows or columns."
+        "evidence": "Spacing alone separates the rows; there are no blank spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Every row is complete across before, after and change."
+        "evidence": "No cell is blank or missing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black cell text on a very pale grey fill reads at high contrast."
+        "evidence": "Black text on very light grey panels is far above 4.5:1."
       }
     },
     "technical": {
       "before-after-same-subject": {
         "answer": "yes",
-        "evidence": "One subject, field service, is shown today and at its 2028 target."
+        "evidence": "'Field service today' and 'Field service, target 2028' are the same subject in two states."
       },
       "before-after-state-order": {
         "answer": "yes",
-        "evidence": "The current column leads on the left and the 2028 column is placed after it."
+        "evidence": "Today sits left and target 2028 right; each head names its state and the target has its year."
       },
       "before-after-even-treatment": {
         "answer": "yes",
-        "evidence": "Both sides share the faint blue-grey boxes and dark navy text with no one-sided accent."
+        "evidence": "Both panel columns have the same pale blue-grey fill, type size and row heights."
       },
       "before-after-states-separated": {
         "answer": "yes",
-        "evidence": "Distinct headings, separate faint boxes and slate arrows between them mark two states."
+        "evidence": "Two pale panel columns separated by a gap and an arrow, with separate headings above a navy rule."
       },
       "before-after-matching-aspects": {
         "answer": "yes",
-        "evidence": "Dispatch, visits, stock and daily jobs appear on both sides in matching sequence."
+        "evidence": "Every aspect (Dispatch, First visits, Van stock, Jobs a day) has a left and right counterpart in the same order."
       },
       "before-after-paired-rows": {
         "answer": "yes",
-        "evidence": "Every aspect has its before and after side by side on its own row."
+        "evidence": "Each aspect is one row with before, arrow, after and change aligned on one line."
       },
       "before-after-change-named": {
         "answer": "yes",
-        "evidence": "The 'Change' column and the arrows tell the reader what moved without diffing the sentences."
+        "evidence": "The Change column gives Same day, +24 pts, -18% of stock, +1.5 jobs, and arrows link each pair."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each bold left label sits on the same baseline as the row it describes."
+        "evidence": "Bold row labels sit on the same line as the statements they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Row names are plain words consistent with the visit, stock and jobs wording, and 'Dispatch' fits the assignment text."
+        "evidence": "Labels use the same plain terms as the row text (jobs, van, parts, first visit)."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "There is no angled or vertical text."
+        "evidence": "All labels and headings are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "All four category names are short and shown in full."
+        "evidence": "No long category names; all labels are short and unclipped."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "This is a text comparison with no bars, so alignment beside bars is not at issue."
+        "evidence": "No bars in this block; row labels share a left edge."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Category names use a grotesque sans serif."
+        "evidence": "All text is in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels are full words; the short units 'pts' and 'k' are established ones."
+        "evidence": "Only 'pts' and '$11k' are shortened, both common forms, with no invented abbreviation to make a label fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels and headings on the near-white blue background contrast strongly."
+        "evidence": "Dark navy text on near-white and pale blue-grey panels is high contrast, above 4.5:1."
       },
       "cell-numeric-alignment": {
         "answer": "yes",
-        "evidence": "The change figures line up at the right under the 'Change' heading."
+        "evidence": "Change column values share a right edge at the right margin."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Both state columns set their sentences from a consistent left edge."
+        "evidence": "Row labels and panel sentences are left-aligned on common edges."
       },
       "cell-precision": {
         "answer": "yes",
-        "evidence": "The two jobs-per-day values both show tenths; other pairs are both whole numbers."
+        "evidence": "Paired numbers 61% and 85%, $11k and $9k, 4.1 and 5.6 match in precision."
       },
       "cell-leading-zero": {
         "answer": "yes",
-        "evidence": "No decimal smaller than one is present on the slide."
+        "evidence": "No decimal below one appears."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Consistent narrow gaps part the rows, with no empty spacer row or column."
+        "evidence": "Rows are separated by spacing only; no empty spacer rows or columns."
       },
       "cell-missing": {
         "answer": "yes",
-        "evidence": "Nothing is left blank in any value column."
+        "evidence": "Every cell has a value."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy cell text on faint blue-grey boxes is clearly legible."
+        "evidence": "Dark navy text on pale panels reads clearly, above 4.5:1."
       }
     }
   }
