@@ -47,7 +47,7 @@ describe("the before and after block", () => {
 
   it("heads two panels of one width, the earlier state left, with the aspect names in a column outside them", () => {
     const { header, rows, named, nameOf, stored } = drawn({})
-    expect(header.children.map(nameOf)).toEqual(["Before", "After"])
+    expect(header.children.map(nameOf)).toEqual(["Before", "After", "Change"])
     const before = named(header, "Before")!
     const after = named(header, "After")!
     expect(before.box.x).toBeLessThan(after.box.x)
@@ -119,7 +119,7 @@ describe("the before and after block", () => {
       return Math.round(amount.box.x + amount.box.w)
     })
     expect(new Set(edges).size).toBe(1)
-    expect(changes).toEqual(["—", "+24 pts", "−18%", "+1.5"])
+    expect(changes).toEqual(["Same day", "+24 pts", "−18% of stock", "+1.5 jobs"])
     for (const row of rows.children) {
       const name = nameOf(row)!
       const after = named(row, `${name} after`)!
@@ -130,6 +130,30 @@ describe("the before and after block", () => {
       expect(row.box.y + after.box.y + words.box.y).toBe(row.box.y + change.box.y + amount.box.y)
       expect(styleOf(stored(amount))).toBe(styleOf(stored(words)))
     }
+  })
+
+  it("heads the change column only where a row has a change, set to the right edge its amounts share, and writes an em dash where one has none", () => {
+    const { header, rows, named, nameOf, stored } = drawn({
+      aspects: [
+        { name: "Cover", before: "Nine regional teams", after: "One national team", change: "" },
+        { name: "Cost", before: "$6.2M a year", after: "$4.1M a year", change: "−34% of cost" },
+      ],
+    })
+    expect(header.children.map(nameOf)).toEqual(["Before", "After", "Change"])
+    const heading = named(header, "Change")!.children[0]!
+    expect(textOf(stored(heading))).toBe("Change")
+    const amounts = rows.children.map((row) => named(row, `${nameOf(row)!} change`)!.children[0]!)
+    expect(amounts.map((amount) => textOf(stored(amount)))).toEqual(["—", "−34% of cost"])
+    const alignOf = (node: doom.Resolved) => doom.propOf(stored(node), "text")?.paras[0]?.align
+    expect([heading, ...amounts].map(alignOf)).toEqual(["right", "right", "right"])
+    expect(new Set([heading, ...amounts].map(({ box }) => Math.round(box.x + box.w))).size).toBe(1)
+    const none = drawn({
+      aspects: [
+        { name: "Cover", before: "Nine regional teams", after: "One national team", change: "" },
+        { name: "Cost", before: "$6.2M a year", after: "$4.1M a year", change: "" },
+      ],
+    })
+    expect(none.header.children.map(none.nameOf)).toEqual(["Before", "After"])
   })
 
   it("writes what is not yet agreed in place of a missing state, and never leaves one blank", () => {
