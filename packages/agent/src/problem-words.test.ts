@@ -12,6 +12,7 @@ const grown = doom.doomFromTree({
         { type: "shape", name: "Region", props: {} },
         { type: "shape", name: "Note rule", props: {} },
         { type: "shape", props: {} },
+        { type: "frame", name: "Figures", props: {} },
       ],
     },
   ],
@@ -19,6 +20,7 @@ const grown = doom.doomFromTree({
 const fold = grown.doom
 const region = grown.ids.Region!
 const rule = grown.ids["Note rule"]!
+const figures = grown.ids.Figures!
 const id = "t:6" as doom.NodeId
 const theme = doom.deckOf(fold).theme
 
@@ -28,6 +30,16 @@ describe("the agent words each problem Doom measures", () => {
       "spilled words",
       { code: "overflow", node: id, need: 60, room: 30 },
       "t:6: its words need 60 px of height and its box holds 30, so they spill out; make the box at least 60 tall or cut words.",
+    ],
+    [
+      "a frame too short for the words it holds",
+      { code: "overflow", node: figures, need: 449, room: 420 },
+      `Figures (${figures}): the words it holds need 449 px of height and it has 420, so they spill out; give it 29 px more height or cut words.`,
+    ],
+    [
+      "a row too narrow for its words",
+      { code: "overflow", node: figures, need: 176, room: 150, side: "w" },
+      `Figures (${figures}): the words it holds need 176 px of width and it has 150, so they spill out; give it 26 px more width or cut words.`,
     ],
     [
       "a label cut on its width",
