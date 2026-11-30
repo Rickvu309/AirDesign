@@ -1,0 +1,158 @@
+{
+  "name": "screenshot",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show a product's screen, optionally inside a phone outline, with at most two short callouts. Use it when the real product is the evidence.",
+  "references": [
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 183,
+      "what was measured": "Facebook page of a volunteer rescue group, full page screenshot on the left plus a zoomed crop under the text column. Page 756x540 pt, k=2, canvas 1512x1080. Main screen frame (1 px black stroke) [71,236,720,965] 649x728; zoomed crop [760,648,1462,965]. One callout: a rounded green note [1083,741,1296,924] on the zoomed crop, 28.1 px Arial, five short lines. Measured shot-width-share=42.9 (main screen), shot-callout-count=1, shot-callout-size=28.1, shot-frame=none."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023 presentation",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 15,
+      "what was measured": "Phone screen of a Pinterest pin (red dress with matched products) beside a three-line headline and two stats. Page 1920x1080 pt, k=1. Screen image [1240,79,1720,1120] 480 px wide with the phone's rounded corners and status bar, no bezel drawn; it runs off the bottom edge. No callouts. Measured shot-width-share=25.0, shot-callout-count=0, shot-callout-size=null (no callouts), shot-frame=phone."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023 presentation",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 97,
+      "what was measured": "Pinterest Creative Studio desktop tool shown as a white app window on a lavender slide, text left. Page 1920x1080 pt, k=1. The raster [525,-44,2115,841] includes a soft shadow; the window measured from pixels is [762,40,1878,740] 1116x700 with a title bar ('Pinterest Creative Studio', close cross) and no browser chrome. No callouts. Measured shot-width-share=58.1, shot-callout-count=0, shot-callout-size=null, shot-frame=none (app window card)."
+    },
+    {
+      "title": "Intuit, Investor Day 2023 presentation",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 61,
+      "what was measured": "Identity flow: a phone frame (Credit Karma to TurboTax sign-in) in front of a desktop dialog (Mailchimp to QuickBooks), text column left. Page 960x540 pt, k=2. Phone frame [890,263,1365,984] 474 px; desktop dialog [1158,418,1919,983] runs off the right edge; union 1029 px. Two callouts: blue tag shapes 265x72 and 272x72 px, white 22 px caps, two lines each, each overlapping the screen it names. Measured shot-width-share=53.6 (union; phone alone 24.7), shot-callout-count=2, shot-callout-size=22.0, shot-frame=phone."
+    },
+    {
+      "title": "Intuit, Investor Day 2023 presentation",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 80,
+      "what was measured": "QuickBooks Live desktop dashboard, text column left. Page 960x540 pt, k=2. Screenshot [1020,317,1920,986] 900x669 with a 1 px grey stroke, running off the right edge. One callout: blue tag [1627,357,1920,415] with white 22 px caps 'QUICKBOOKS LIVE' over the screen's top right. Measured shot-width-share=46.9, shot-callout-count=1, shot-callout-size=22.0, shot-frame=none."
+    }
+  ],
+  "rules": [
+    {
+      "id": "screenshot-cropped",
+      "rule": "Is the screen cropped or zoomed to the part that makes the point, rather than a whole window shrunk to fit?",
+      "source": {
+        "id": "GDS",
+        "section": "Screenshots: crop to show the relevant information"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "screenshot-legible",
+      "rule": "Can the words on the screen that the point depends on be read at slide size, or are they enlarged or called out?",
+      "source": {
+        "id": "FIELD-how-to-design-a-better-pitch-deck",
+        "section": "Avoid screenshots: almost always illegible, complex and non-obvious"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "screenshot-introduced",
+      "rule": "Does a sentence in the header or a caption say what the screen shows?",
+      "source": {
+        "id": "GDS",
+        "section": "Figures: introduce a figure with a complete sentence"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "screenshot-private-data",
+      "rule": "Is any real person's data replaced by fictional data or covered with a solid opaque box, never blurred?",
+      "source": {
+        "id": "GDS",
+        "section": "Screenshots: hide personal data with a solid 100% opaque overlay"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "screenshot-straight-on",
+      "rule": "Is the screen shown straight on, not tilted or rendered in 3D, with the product's real screen inside any device outline?",
+      "source": {
+        "id": "APPLEMKT",
+        "section": "Custom Photography: straight-on product shots preferred; Screen Content: display your app as it appears when running"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "screenshot-few-callouts",
+      "rule": "Are there at most two callouts, each a few words on a solid shape?",
+      "source": {
+        "id": "REF-INTUIT-INVESTOR-DAY-2023",
+        "section": "PDF pp. 61 and 80, one and two callouts on filled tags. Observed in 5 of 5 references (0 to 2 callouts)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "screenshot-one-style",
+      "rule": "If several screens are shown, do they share one device, one operating system look and one scale?",
+      "source": {
+        "id": "GDS",
+        "section": "Screenshots: one operating system and visual style across a set"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 480 × 640 px for a phone screen (Pinterest Investor Day 2023 p. 15, 480 px wide) and 820 × 520 px for a desktop screen (BCG Dallas p. 183, 42.9% of the slide). A smaller box is refused with the minimum named; crop the screen to the detail instead."
+    },
+    {
+      "case": "No callout and two callouts",
+      "expected": "With none, the header carries the point. With two, place them on different parts of the screen so they never overlap each other or the detail they name. A third callout is refused: zoom a crop of the detail instead."
+    },
+    {
+      "case": "A long callout",
+      "expected": "Keep callouts to a few words on two lines at most; a longer note moves to the text beside the screen."
+    },
+    {
+      "case": "A missing screen image",
+      "expected": "Keep the frame with a neutral fill and the phone outline if any, and report the missing image."
+    },
+    {
+      "case": "Two screens of one flow",
+      "expected": "Allow a phone in front of a desktop screen, each with its own tag. Three or more screens are refused: use a picture grid."
+    },
+    {
+      "case": "A screen with real customer data",
+      "expected": "Replace it with fictional data or cover it with a solid opaque box before placing it."
+    }
+  ],
+  "measures": [
+    {
+      "id": "screenshot-width-share",
+      "what": "Screen width relative to the slide",
+      "how": "Divide the screen frame's width (the phone outline when drawn; the union when a phone sits in front of a desktop screen) by the slide width. Multiply by 100.",
+      "min": 25.0,
+      "max": 58.1,
+      "unit": "%",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. A single phone is 25%; desktop screens are 43-58%."
+    },
+    {
+      "id": "screenshot-callouts",
+      "what": "Callouts pointing into the screen",
+      "how": "Count the callout layers attached to the screen.",
+      "min": 0,
+      "max": 2,
+      "unit": "callouts",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "screenshot-callout-size",
+      "what": "Callout text size",
+      "how": "Read each callout text layer's font size on a 1920 × 1080 slide.",
+      "min": 22.0,
+      "max": 28.1,
+      "unit": "px",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Measured on the 3 references with callouts."
+    }
+  ]
+}

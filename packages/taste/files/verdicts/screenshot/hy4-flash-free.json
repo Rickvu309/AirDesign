@@ -1,0 +1,192 @@
+{
+  "block": "screenshot",
+  "definition": "sha256:9d5e92a358631e59d92cb98c5f106340c4e8ddd7a7e176e95f683905de65a317",
+  "checklist": "sha256:85a7e8a2f2d0b162bb920303272823624a52a4df75f0e9dfc378b1195964320b",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+      }
+    },
+    "consulting": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+      }
+    },
+    "editorial": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid brown shape."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+      }
+    },
+    "midnight": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid steel-blue shape."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+      }
+    },
+    "neutral": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+      }
+    },
+    "technical": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The frame shows only the editor's tab bar and slide 2, cropped from the full window rather than a whole window shrunk to fit."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The point-carrying words 'Agent's slide named' and 'Planning agent is editing slide 3' are readable at slide size."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption 'While you review slide 2, the editor shows that an agent is changing slide 3.' states what the screen shows."
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The only data shown is fictional country revenue figures; no real person's data appears and nothing is blurred."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The editor screen is flat and straight-on with no tilt, 3D perspective or device outline around it."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "There is a single callout, 'Agent's slide named', as a few words on one solid blue shape."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, so there is no mix of devices, OS looks or scales."
+      }
+    }
+  }
+}

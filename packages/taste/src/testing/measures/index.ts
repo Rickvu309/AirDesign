@@ -41,6 +41,7 @@ import { rankedList } from "./ranked-list.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
 import { scorecard } from "./scorecard.js"
+import { screenshot } from "./screenshot.js"
 import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
 import { statement } from "./statement.js"
@@ -101,6 +102,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   recommendation,
   roadmap,
   scorecard,
+  screenshot,
   "share-box": shareBox,
   "stacked-column": stackedColumn,
   statement,

@@ -1,6 +1,7 @@
 import { type Para, type Span, type Text, type TextStyleName, textFromMarkdown } from "@airdesign/doom"
 
 import type { Emphasis } from "../block-props.js"
+import { joinLastWords } from "../last-words.js"
 import type { TemplateNode } from "../block-tree.js"
 import type { beside } from "./beside.js"
 
@@ -29,11 +30,6 @@ export type TextLook = {
   readonly fill?: boolean
   readonly hug?: boolean
   readonly lastWordsTogether?: boolean
-}
-
-const joinLastWords = (paragraph: string) => {
-  const at = paragraph.lastIndexOf(" ")
-  return at > paragraph.indexOf(" ") ? `${paragraph.slice(0, at)}\u00a0${paragraph.slice(at + 1)}` : paragraph
 }
 
 const colors = { default: undefined, emphasised: { var: "accent1" }, muted: { var: "text2" } } as const
