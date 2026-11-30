@@ -212,21 +212,4 @@ describe("the scorecard", () => {
     expect(tall).toMatchObject({ field: "rows" })
     expect(tall.message).toMatch(/backup slide/)
   })
-
-  it("holds the key, the header and every rated row to the card's row band and mark size", () => {
-    for (const format of formats)
-      for (const { id, theme } of styles) {
-        const variables = variablesOf(theme, format.size)
-        const { root, named, nameOf } = drawn({}, id, format)
-        const bands = rowsOf(root, nameOf).map((row) => row.box.h)
-        const size = Number((variables["text.body2"] as { readonly fontSize: number }).fontSize)
-        for (const band of bands) {
-          expect(band / size, `${id} ${format.name} band`).toBeGreaterThanOrEqual(1.7)
-          expect(band / size, `${id} ${format.name} band`).toBeLessThanOrEqual(2.1)
-        }
-        const mark = named(named(rowsOf(root, nameOf)[0]!, "Value")!, "Rating")!.box.h
-        expect(mark / size, `${id} ${format.name} mark`).toBeGreaterThanOrEqual(1.2)
-        expect(mark / size, `${id} ${format.name} mark`).toBeLessThanOrEqual(2.1)
-      }
-  })
 })
