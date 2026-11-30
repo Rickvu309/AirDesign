@@ -34,6 +34,7 @@ import { list } from "./list.js"
 import { maturityLadder } from "./maturity-ladder.js"
 import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
+import { mythAndFact } from "./myth-and-fact.js"
 import { nextSteps } from "./next-steps.js"
 import { nowNextLater } from "./now-next-later.js"
 import { numberWithPicture } from "./number-with-picture.js"
@@ -76,6 +77,7 @@ import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 import { varianceChart } from "./variance-chart.js"
 import { waterfall } from "./waterfall.js"
+import { weightedScoring } from "./weighted-scoring.js"
 
 export const definitions = [
   agenda,
@@ -114,6 +116,7 @@ export const definitions = [
   maturityLadder,
   messageWithSupport,
   milestones,
+  mythAndFact,
   nextSteps,
   nowNextLater,
   numberWithPicture,
@@ -156,4 +159,5 @@ export const definitions = [
   twoByTwo,
   varianceChart,
   waterfall,
+  weightedScoring,
 ]

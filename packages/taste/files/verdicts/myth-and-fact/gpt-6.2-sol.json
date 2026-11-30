@@ -1,0 +1,576 @@
+{
+  "block": "myth-and-fact",
+  "definition": "sha256:5ef256a2aa0341cbd4eae0d55303cdeff9ebf5730af820421e25e2286868f814",
+  "checklist": "sha256:f72449bb214e4c57fe853c45ad5d687cbf76512e97c2ac0ea4266f05adce6ffd",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "myth-fact-paired": {
+        "answer": "yes",
+        "evidence": "The correction to each belief sits in the adjoining right cell between the same row dividers."
+      },
+      "myth-fact-myth-flagged": {
+        "answer": "yes",
+        "evidence": "The Myth heading appears above the first claim and labels the entire left column."
+      },
+      "myth-fact-myth-then-fact": {
+        "answer": "yes",
+        "evidence": "Each row reads from a single myth at left to the corresponding bold fact and its reason at right."
+      },
+      "myth-fact-states-the-truth": {
+        "answer": "yes",
+        "evidence": "The right-hand statements supply concrete corrections, including that flu can be a serious illness."
+      },
+      "myth-fact-gives-the-reason": {
+        "answer": "yes",
+        "evidence": "The four reason lines point to vaccine contents, waning protection and virus changes, pneumonia, and the distinction between viruses and bacteria."
+      },
+      "myth-fact-fact-as-prominent": {
+        "answer": "yes",
+        "evidence": "The opening statement in each fact cell is bolder than its myth, and the evidence line retains the same dark text."
+      },
+      "myth-fact-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The headings explicitly say Myth and Fact in the same dark ink."
+      },
+      "myth-fact-beliefs-only": {
+        "answer": "yes",
+        "evidence": "The left entries are all assertions about what a jab, flu or antibiotics do."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Myth labels the claims on the left and Fact labels the bold statements and reasons on the right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two heading words plainly describe their respective columns."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both headings and all the body text run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two category labels, Myth and Fact, fit in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block uses prose cells and has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both headings and the category text have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The wording uses familiar “flu” and “jab” without introducing technical initialisms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The two dark headings are clearly legible against white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The age 65 appears within a sentence, and there is no numeric comparison column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text begins at the left edge of each of the two columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The block contains no column of comparable numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No fractional decimal appears in the written facts."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Three dividers separate four filled pairs without inserting blank rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Both cells in all four pairs contain text."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy body text and bold corrections stand out on white."
+      }
+    },
+    "consulting": {
+      "myth-fact-paired": {
+        "answer": "yes",
+        "evidence": "Each fact aligns with its correcting myth in a shared row, such as the antibiotic pair at the bottom."
+      },
+      "myth-fact-myth-flagged": {
+        "answer": "yes",
+        "evidence": "“Myth” heads the left column before the four beliefs."
+      },
+      "myth-fact-myth-then-fact": {
+        "answer": "yes",
+        "evidence": "Reading each row left to right gives the claim once, followed by its correction and reason."
+      },
+      "myth-fact-states-the-truth": {
+        "answer": "yes",
+        "evidence": "The right column gives specific alternatives, such as the need for a new jab each autumn."
+      },
+      "myth-fact-gives-the-reason": {
+        "answer": "yes",
+        "evidence": "Each fact has a separate supporting sentence, including the second row's explanation about changing viruses and fading protection."
+      },
+      "myth-fact-fact-as-prominent": {
+        "answer": "yes",
+        "evidence": "Each correction is bold and as large as the myth, with dark supporting text beneath."
+      },
+      "myth-fact-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Myth and Fact are spelled out over columns that use the same text colour."
+      },
+      "myth-fact-beliefs-only": {
+        "answer": "yes",
+        "evidence": "The four left entries assert beliefs about the jab, flu severity and antibiotic effectiveness."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The headings align with the respective statements beneath them."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Myth” and “Fact” name the two types of content in ordinary language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and statements are set on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two short category names are fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "This two-column text layout includes no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The heading and body lettering is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels contain no technical abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark column headings have a clear white immediate background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The lone numeral is embedded in prose and there is no numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All left-hand statements share a left edge, as do all right-hand statements and reasons."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "There is no series of comparable numeric cell values."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal fraction appears anywhere in the block."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin horizontal rules separate adjacent pairs, and both columns are populated throughout."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every myth cell has a corresponding filled fact cell."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The nearly black myth, fact and reason text stands out strongly on white."
+      }
+    },
+    "editorial": {
+      "myth-fact-paired": {
+        "answer": "yes",
+        "evidence": "The last-year vaccination claim and its renewal correction sit in the same row, as do the other three pairs."
+      },
+      "myth-fact-myth-flagged": {
+        "answer": "yes",
+        "evidence": "The heading “Myth” comes above all of the left-hand statements."
+      },
+      "myth-fact-myth-then-fact": {
+        "answer": "yes",
+        "evidence": "Each belief appears once at left before its fact and reason on the right of the same pair."
+      },
+      "myth-fact-states-the-truth": {
+        "answer": "yes",
+        "evidence": "The fact cells make affirmative corrections about protection and seriousness and specifically state what the jab and antibiotics do."
+      },
+      "myth-fact-gives-the-reason": {
+        "answer": "yes",
+        "evidence": "The fact cells explain their answers with a line below each bold statement, including pneumonia as the example of serious illness."
+      },
+      "myth-fact-fact-as-prominent": {
+        "answer": "yes",
+        "evidence": "The fact lead in every row is bold at the same text size as the myth, without a paler fill."
+      },
+      "myth-fact-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The labels Myth and Fact explicitly distinguish the two sides on the same cream field."
+      },
+      "myth-fact-beliefs-only": {
+        "answer": "yes",
+        "evidence": "Every left entry is phrased as a claim of fact, including “Flu is just a heavy cold.”"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading begins above the left edge of the text it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headings are the plain labels “Myth” and “Fact.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both column labels and all supporting copy read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Neither category label requires shortening to fit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block has text and dividing rules and contains no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Despite the warm palette, the visible heading and body letters are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The wording contains no abbreviated technical labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headings stand out clearly on the pale cream field."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The age in the pneumonia sentence is prose rather than a value in a numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The myth text and all fact text start at their respective left column edges."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No column compares numeric values at different precision."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No value is shown as a decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The cream pairs follow one another with thin rules and no blank structural track."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All four pairs contain both a myth and a fact with a reason line."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black cell text provides strong contrast against cream."
+      }
+    },
+    "midnight": {
+      "myth-fact-paired": {
+        "answer": "yes",
+        "evidence": "Each bold correction sits directly to the right of its myth before the next divider."
+      },
+      "myth-fact-myth-flagged": {
+        "answer": "yes",
+        "evidence": "A white Myth heading labels the left column above all four claims."
+      },
+      "myth-fact-myth-then-fact": {
+        "answer": "yes",
+        "evidence": "Each pair starts at left with its one myth and ends at right with the correction and support."
+      },
+      "myth-fact-states-the-truth": {
+        "answer": "yes",
+        "evidence": "The correction lines say what applies instead, including that flu can be a serious illness."
+      },
+      "myth-fact-gives-the-reason": {
+        "answer": "yes",
+        "evidence": "Each bold sentence has its own supporting line, including the contrast between a virus and the bacterial targets of antibiotics."
+      },
+      "myth-fact-fact-as-prominent": {
+        "answer": "yes",
+        "evidence": "Corrections are bold white at the same apparent size as the regular white myths."
+      },
+      "myth-fact-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "“Myth” and “Fact” are distinct written headings even though both use white."
+      },
+      "myth-fact-beliefs-only": {
+        "answer": "yes",
+        "evidence": "All the left-side lines are beliefs about causes, protection, illness or treatment effects."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two heading words are directly above their respective text blocks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headings use simple familiar words to identify claims and corrections."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text has horizontal lines, including the two lines on the fact side."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Myth and Fact are short and appear in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bar glyphs represent any values in this text block."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both column headings and their body text are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No specialist initialism appears in the two headings or in the claims."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White headings have strong contrast against the navy background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There is no numeric column, and 65 appears only inside the pneumonia explanation."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The first characters of every myth align at left, as do the first characters of the facts and their reasons."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The block compares prose rather than comparable numerical cell entries."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The text contains no fractional decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The two columns have four populated rows divided by thin lines with no empty spacer row."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every left-hand claim has an explicit fact cell and no blank value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White body lettering stands out from the dark blue field on both sides."
+      }
+    },
+    "neutral": {
+      "myth-fact-paired": {
+        "answer": "yes",
+        "evidence": "The bold correction and reason share a row with the claim they address, including the first pair about the jab."
+      },
+      "myth-fact-myth-flagged": {
+        "answer": "yes",
+        "evidence": "“Myth” sits above the entire left-hand group before any claim is printed."
+      },
+      "myth-fact-myth-then-fact": {
+        "answer": "yes",
+        "evidence": "There is one myth at the left of each row, followed by the correction and its support at right."
+      },
+      "myth-fact-states-the-truth": {
+        "answer": "yes",
+        "evidence": "Each fact supplies a specific corrected proposition, such as that antibiotics do nothing for flu."
+      },
+      "myth-fact-gives-the-reason": {
+        "answer": "yes",
+        "evidence": "Each correction is followed by a reason, including that the injected vaccine holds no live virus in the first pair."
+      },
+      "myth-fact-fact-as-prominent": {
+        "answer": "yes",
+        "evidence": "All right-hand fact leads are as large as and heavier than the left-hand myths, using the same dark ink."
+      },
+      "myth-fact-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The words “Myth” and “Fact” remain explicit in grayscale."
+      },
+      "myth-fact-beliefs-only": {
+        "answer": "yes",
+        "evidence": "The four left-hand statements describe supposed facts rather than giving instructions or asking questions."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The headings mark which of the two text columns contains myths and which contains facts."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Myth and Fact are clear plain-language descriptions of those groups."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headings and body statements are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both category labels are short words that fit with room to spare."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block shows written statements and no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The letters in both category labels have sans serif forms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The block uses no unfamiliar shortened label or technical initialism."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings contrast clearly with the white background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The only numeral is inside a fact sentence, with no numeric data column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Each column uses one left edge for all its displayed text, including the fact support lines."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "There are no comparable numbers in a column."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal value is visible."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The pair separators cross the full block and sit between occupied rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All four myth rows include the corresponding fact and its evidence line."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark body and bold text have strong contrast against the near-white surface."
+      }
+    },
+    "technical": {
+      "myth-fact-paired": {
+        "answer": "yes",
+        "evidence": "The fact about flu seriousness sits directly beside the heavy-cold myth, with the same paired arrangement in every row."
+      },
+      "myth-fact-myth-flagged": {
+        "answer": "yes",
+        "evidence": "The left column begins with Myth as a heading above all the claims."
+      },
+      "myth-fact-myth-then-fact": {
+        "answer": "yes",
+        "evidence": "The claims each appear once on the left, with the fact and explanation following to the right."
+      },
+      "myth-fact-states-the-truth": {
+        "answer": "yes",
+        "evidence": "Each right cell gives a concrete corrected claim, including the difference between flu and a heavy cold."
+      },
+      "myth-fact-gives-the-reason": {
+        "answer": "yes",
+        "evidence": "The evidence lines name the absence of live virus, fading protection and changing strains, pneumonia risk, and the bacteria-versus-virus explanation."
+      },
+      "myth-fact-fact-as-prominent": {
+        "answer": "yes",
+        "evidence": "The fact leads are bold navy at the same apparent size as the myths, with equally dark explanations."
+      },
+      "myth-fact-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The text headings alone distinguish Myth from Fact on the common pale background."
+      },
+      "myth-fact-beliefs-only": {
+        "answer": "yes",
+        "evidence": "All four myths are expressed as beliefs about the world, such as last year's jab still protecting you."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left and right headings align with the claims and corrections they classify."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two group labels use the simple words Myth and Fact."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headings and each line of text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Myth and Fact are fully visible and contain only one word each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The block has no horizontal bars beside category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category headings are in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The text spells out technical terms such as vaccine and antibiotics and introduces no shortened initialisms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy headings contrast with the pale blue-gray background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There is no separate numeric column in the two-sided prose layout."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Each text stack starts on a consistent left edge within its column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The number 65 occurs only in prose, with no comparable numbers to match."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No fractional decimals are present."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin dividers separate the four populated rows with no empty rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Each cell contains either a myth or its fact plus reason."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy prose and bold fact lines maintain strong contrast on the pale blue-gray field."
+      }
+    }
+  }
+}

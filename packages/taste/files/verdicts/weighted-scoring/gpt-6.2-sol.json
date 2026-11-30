@@ -1,0 +1,768 @@
+{
+  "block": "weighted-scoring",
+  "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+  "checklist": "sha256:81f32a7eee2c5569a89beb1cd6f0eef890a43063aca95a3448a9ef6536857852",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "ws-weights-shown": {
+        "answer": "yes",
+        "evidence": "35%, 25%, 20% and 20% sit below their respective criteria and sum to 100%."
+      },
+      "ws-one-scale": {
+        "answer": "yes",
+        "evidence": "The note above the table names 0 as worst and 100 as best for the scores."
+      },
+      "ws-total-per-option": {
+        "answer": "yes",
+        "evidence": "Each option ends at right in a bold value under Weighted total."
+      },
+      "ws-order": {
+        "answer": "yes",
+        "evidence": "The totals go 74, 67, 63 and 60 from top to bottom."
+      },
+      "ws-choice-explained": {
+        "answer": "yes",
+        "evidence": "Shared service carries the blue Chosen tag and has the highest total, 74."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The weighted columns cover service quality, room to grow, ease of delivery and staff support, with no cost column."
+      },
+      "ws-criteria-grouped": {
+        "answer": "yes",
+        "evidence": "Four criteria are shown, below the threshold for grouping."
+      },
+      "ws-baseline-scored": {
+        "answer": "yes",
+        "evidence": "Keep in-house carries “Current,” four criterion scores and a weighted total of 60."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The headings sit over their respective score stacks, and each status tag is on the row it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The criterion names use direct phrases such as “Room to grow” and “Staff support.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All column labels, tag text and the scale note run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "“Ease of delivery” fits on one line without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four criteria use printed scores with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The option and criterion labels use sans serif letters."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Column headings and the scale note spell out all concepts without initialisms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate labels and scale note are clearly visible on white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The numbers line up at the right edge of each score column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The option names begin at a common left edge under Option."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Scores and weighted totals are all displayed as whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No score or total is a fractional decimal."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules separate four filled rows, and the tag area has visible content."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every option has four scores and one total, with no missing numeric value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark numbers and option names contrast against white and the pale shaded row."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The labels are the single words Chosen and Current."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both words fit in one line inside their tags."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Chosen and Current describe the status of the options."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Both labels have an uppercase initial letter and lowercase remaining letters."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words “Chosen” and “Current” state the statuses directly."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tags sit at the vertical center of the Shared service and Keep in-house rows with their names."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Each distinct status occurs only once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Chosen text stands out on deep blue, and dark Current text stands out on light gray."
+      }
+    },
+    "consulting": {
+      "ws-weights-shown": {
+        "answer": "yes",
+        "evidence": "The percentages directly beneath the four criteria are 35%, 25%, 20% and 20%, which add to 100%."
+      },
+      "ws-one-scale": {
+        "answer": "yes",
+        "evidence": "The upper note defines the shared range as 0, worst, to 100, best."
+      },
+      "ws-total-per-option": {
+        "answer": "yes",
+        "evidence": "The rightmost column gives every row one bold weighted total after Staff support."
+      },
+      "ws-order": {
+        "answer": "yes",
+        "evidence": "The four totals descend in order from 74 to 60."
+      },
+      "ws-choice-explained": {
+        "answer": "yes",
+        "evidence": "Shared service is tagged Chosen in the first row and leads at 74."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The four listed criteria are non-cost measures, and the table shows no cost score."
+      },
+      "ws-criteria-grouped": {
+        "answer": "yes",
+        "evidence": "Only four criteria appear between Option and Weighted total."
+      },
+      "ws-baseline-scored": {
+        "answer": "yes",
+        "evidence": "Keep in-house is marked Current and is scored across the same four columns with a total of 60."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column labels name their score stacks, and the Chosen tag lines up with Shared service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Service quality” and the other headings name the criteria in familiar words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The scale note, option names and criterion headings read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full longer phrase “Ease of delivery” is visible within its column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are numbers in the score cells and no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use full terms rather than introducing abbreviated criterion names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray headings and scale text stand out against white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The score values align by their right edge throughout the criterion and total columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The option names, including Keep in-house, start at the same left position."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The displayed scores and totals consistently use integer precision."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The table has no decimal values below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Row rules provide spacing for the four populated options, and the tag lane carries status on two rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No score or weighted total is missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black values remain legible against the lightly shaded and white rows."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Chosen and Current each occupy one short word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The tags sit on single lines with no wrap."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "“Chosen” identifies the decision and “Current” identifies the baseline status."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Each tag is written in sentence case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The text labels are explicit even with the two fills removed."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The bright blue tag sits on the Shared service text line and the gray tag sits on the Keep in-house line."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Neither status is repeated."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White Chosen text is readable on saturated blue, and Current uses dark text on pale gray."
+      }
+    },
+    "editorial": {
+      "ws-weights-shown": {
+        "answer": "yes",
+        "evidence": "Each criterion has a percentage below its heading, and 35 plus 25 plus 20 plus 20 equals 100."
+      },
+      "ws-one-scale": {
+        "answer": "yes",
+        "evidence": "The scale line explicitly gives 0 as worst and 100 as best."
+      },
+      "ws-total-per-option": {
+        "answer": "yes",
+        "evidence": "A bold total follows the four scores in a separate column at the right of each row."
+      },
+      "ws-order": {
+        "answer": "yes",
+        "evidence": "Shared service, Hybrid model, Outsource and Keep in-house appear in descending order of their totals."
+      },
+      "ws-choice-explained": {
+        "answer": "yes",
+        "evidence": "The 74-point leader has the terracotta Chosen tag."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "No cost appears among the four scored headings."
+      },
+      "ws-criteria-grouped": {
+        "answer": "yes",
+        "evidence": "The block compares each option on four criteria, so named groups are unnecessary."
+      },
+      "ws-baseline-scored": {
+        "answer": "yes",
+        "evidence": "The Current tag points to Keep in-house, which has a full score row and total of 60."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The values fall beneath their criterion labels, and the boxed tags share rows with the options they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The terms “Room to grow” and “Ease of delivery” directly name their scoring dimensions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The scale line and all column and row labels run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longer criterion names remain intact within their individual columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit displays the scores as numbers without any bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The row and column labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The visible criterion labels have no shortened technical initialisms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The warm dark-gray labels are clearly set off from the cream field."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Scores have a shared right edge within each of the five numeric columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All four option names begin at the left edge of their text column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Every option score and weighted total is displayed as an integer."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal number is printed."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The populated rows are separated by light rules, with no wholly empty row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Each option has all four criteria scores and a total."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark body figures and names stand out on cream and on the tan lead row."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags use just Chosen and Current, one word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both status words fit on single lines in their square-corner boxes."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The labels respectively describe selection and current practice."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Both use one initial capital and lowercase letters thereafter."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words themselves distinguish the selected option from the baseline."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The terracotta Chosen tag centers on the first option line and Current centers on the last."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Each visible status appears a single time."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Chosen is white on dark terracotta and Current is dark on a pale tan fill."
+      }
+    },
+    "midnight": {
+      "ws-weights-shown": {
+        "answer": "yes",
+        "evidence": "The four percentages directly under the criterion names total 100%."
+      },
+      "ws-one-scale": {
+        "answer": "yes",
+        "evidence": "A single line above the table specifies the common 0-to-100 range and names both ends."
+      },
+      "ws-total-per-option": {
+        "answer": "yes",
+        "evidence": "Each row ends with a single bold Weighted total after its four criterion values."
+      },
+      "ws-order": {
+        "answer": "yes",
+        "evidence": "The displayed total sequence is 74, 67, 63, 60."
+      },
+      "ws-choice-explained": {
+        "answer": "yes",
+        "evidence": "The blue Chosen pill belongs to Shared service, the option with the largest total."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The score columns cover service, growth, delivery and staff support without a cost measure."
+      },
+      "ws-criteria-grouped": {
+        "answer": "yes",
+        "evidence": "With only four scoring criteria the grouping condition does not arise."
+      },
+      "ws-baseline-scored": {
+        "answer": "yes",
+        "evidence": "Keep in-house is tagged Current and includes four scores and a 60 total."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Option names sit at left and every numeric stack has its own heading."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The scale note uses the plain words “worst” and “best,” and the criteria use full phrases."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headers, note and option labels all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All four criterion headings fit as full single-line labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The table has no horizontal bars beside labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels and option names use sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels contain no new or compressed technical initialisms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light slate headings and scale text are readable against the dark navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The printed numbers have aligned right edges in each score column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Each of the four option names starts on the same left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All the scores and totals are shown as whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No numeric cell shows a decimal fraction."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The rows are separated by thin lines and all the exhibited columns carry data or status."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The current and proposed options all have complete numeric entries."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The option names and numbers are white on both the navy field and its lighter band."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Chosen and Current each have fewer than 20 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each pill shows its text in one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Chosen and Current are descriptive status labels."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Both pill labels use sentence case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words state the meanings independently of their blue and navy fills."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The pills align with the middle of their surrounding option names and score cells."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "There is one Chosen pill and one Current pill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Chosen uses near-black lettering on bright blue, while Current uses white lettering on dark slate."
+      }
+    },
+    "neutral": {
+      "ws-weights-shown": {
+        "answer": "yes",
+        "evidence": "The four header weights appear beside their criteria and add to 100%."
+      },
+      "ws-one-scale": {
+        "answer": "yes",
+        "evidence": "The text above the matrix names 0 as the worst and 100 as the best for all scoring."
+      },
+      "ws-total-per-option": {
+        "answer": "yes",
+        "evidence": "Each row has one bold value in the final Weighted total column."
+      },
+      "ws-order": {
+        "answer": "yes",
+        "evidence": "The totals decrease from 74 to 67 to 63 to 60."
+      },
+      "ws-choice-explained": {
+        "answer": "yes",
+        "evidence": "The top-scoring row for Shared service is explicitly marked Chosen."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "No cost appears in the four criterion columns or as a separate value."
+      },
+      "ws-criteria-grouped": {
+        "answer": "yes",
+        "evidence": "Four criteria appear, from Service quality to Staff support."
+      },
+      "ws-baseline-scored": {
+        "answer": "yes",
+        "evidence": "The last row labels Keep in-house as Current and shows its scores and total."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The scale note labels the numbers generally, and each score column has a distinct criterion heading."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Criterion phrases such as Room to grow are given in plain language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The rendered row names and headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Ease of delivery and the other full criterion names fit comfortably in one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The options are scored in numeric cells and there are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The option names, headers and scale line use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The words in the criterion headings are spelled out in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray labels stand out against the white table background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The scores and totals share right edges within each numeric column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All option text aligns to the start of the Option column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All comparison scores and weighted totals show zero decimal places."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The printed scores contain no fractional decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin row separators and cell padding organize four populated options without any empty structural row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All sixteen criterion scores and the four weighted totals are present."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numbers and names read clearly on the white rows and the pale blue-gray band."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each tag contains just one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both pills display the whole label on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The words Chosen and Current describe the status of the two marked rows."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Both words use initial capitalization only."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Choice and current status are legible directly from the words."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The pill centers align vertically with the names of their respective options."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Each of the two status texts is used once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White lettering contrasts with the blue Chosen fill, and the dark Current lettering contrasts with pale gray."
+      }
+    },
+    "technical": {
+      "ws-weights-shown": {
+        "answer": "yes",
+        "evidence": "35% is under Service quality, 25% under Room to grow and 20% under each remaining criterion, totaling 100%."
+      },
+      "ws-one-scale": {
+        "answer": "yes",
+        "evidence": "The note shares one scale across the table, from 0, worst, to 100, best."
+      },
+      "ws-total-per-option": {
+        "answer": "yes",
+        "evidence": "A distinct rightmost column holds a single heavy weighted total on each option line."
+      },
+      "ws-order": {
+        "answer": "yes",
+        "evidence": "The options run from 74 for Shared service down to 60 for Keep in-house."
+      },
+      "ws-choice-explained": {
+        "answer": "yes",
+        "evidence": "The navy Chosen tag identifies Shared service, whose 74 is highest."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The visible weighted criteria do not include costs."
+      },
+      "ws-criteria-grouped": {
+        "answer": "yes",
+        "evidence": "The comparison uses four criteria, all named in the header."
+      },
+      "ws-baseline-scored": {
+        "answer": "yes",
+        "evidence": "The last option is marked Current and gets the same four scores and a weighted total."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each criterion and the weighted total has its own clearly attached heading."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The block uses straightforward terms such as “Staff support,” “Current” and “Chosen.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names, scoring note and column headers are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full criterion names fit on one line each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The table presents values as text, without horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All the category labels use sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The criterion and option labels do not introduce shortened technical terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate headings and note stand out against very light blue-gray."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Each stack of scores ends on a shared right edge under its header."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Shared service and the three other options start on a shared left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The individual and total scores all use integer precision."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "There are no decimal fractions in the table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules separate four populated rows, and the available tag area is used by the two status labels."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No criterion score or total is omitted in any row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The navy option text and numeric values stand out on the pale canvas and selection band."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Chosen and Current are each one short word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Neither tag wraps."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags name the chosen state and the status quo."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Each status word uses sentence case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Both statuses can be identified by reading the text inside their badges."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The Current tag lines up vertically with Keep in-house, and Chosen with Shared service."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "The slide contains a single instance of each status."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on deep blue and dark navy on pale blue-gray give the two tag labels clear text contrast."
+      }
+    }
+  }
+}
