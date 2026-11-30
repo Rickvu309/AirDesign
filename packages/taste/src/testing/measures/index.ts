@@ -4,6 +4,7 @@ import { architecture } from "./architecture.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { causeAndEffect } from "./cause-and-effect.js"
+import { checklist } from "./checklist.js"
 import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
@@ -45,6 +46,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   area,
   bar,
   "cause-and-effect": causeAndEffect,
+  checklist,
   column,
   "column-with-line": columnWithLine,
   comparison,

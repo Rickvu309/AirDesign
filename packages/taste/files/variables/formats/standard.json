@@ -14,6 +14,7 @@
   "layout.region.pie.w": 960,
   "layout.region.kpi.w": 400,
   "layout.region.callout.w": 720,
+  "layout.region.checklist.w": 1248,
   "layout.region.cycle.w": 960,
   "layout.region.tracker.w": 480,
   "layout.region.body.h": 680,

@@ -22,6 +22,7 @@ import { area } from "./area.js"
 import { bar } from "./bar.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { column } from "./column.js"
+import { checklist } from "./checklist.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
@@ -58,6 +59,7 @@ const definitions = [
   area,
   bar,
   causeAndEffect,
+  checklist,
   column,
   columnWithLine,
   comparison,

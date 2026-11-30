@@ -1,0 +1,137 @@
+{
+  "name": "checklist",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Show what must be done or checked, or what is done: items each with a tick box or status, grouped by stage when there are many.",
+  "references": [
+    {
+      "title": "BCG, COVID-19 Rapid Response Checklist for Leaders (as of 03/21/2020), \"1 Team health & safety\"",
+      "url": "https://www.aberje.com.br/wp-content/uploads/2020/04/COVID-BCGchecklistcrise.pdf",
+      "page": 4,
+      "what was measured": "Page [1920, 1080] pt, used at 1 px/pt. Four numbered groups (I to IV) under green heading bars, sub-groups A and B, each item an action led by an empty box glyph. Box glyph advance 10.7 px, item text 19.0 px, glyph-to-text gap 10.2 px; 4 to 6 items per group. Item text is below the 20 px read-deck floor. Measured box-to-text=0.56, gap-to-text=0.54."
+    },
+    {
+      "title": "BCG, Rapid Crisis Response for State and Local Governments, \"Checklist of Top-Priority Actions for Addressing Critical Challenges\"",
+      "url": "https://boston-consulting-group-brightspot.s3.amazonaws.com/img-src/Public-sector_checklist_0409_tcm9-243542.pdf",
+      "page": 4,
+      "what was measured": "Page [2480, 1395] pt fitted at 0.774 px/pt. Tabs for three areas (2 Society current), four themed columns, each with two or three actions led by a box glyph. Box glyph advance 13.7 px, item text 23.2 px, gap 11.1 px. Measured box-to-text=0.59, gap-to-text=0.48."
+    },
+    {
+      "title": "World Health Organization, Surgical Safety Checklist (revised 1/2009)",
+      "url": "https://cdn.who.int/media/docs/default-source/patient-safety/9789241598590-eng-checklist.pdf",
+      "page": 1,
+      "what was measured": "Page [841.9, 595.3] pt fitted at 1.814 px/pt (to height). Three columns, one per pause point (Before induction of anaesthesia, Before skin incision, Before patient leaves operating room), each with who must be present; questions and confirmations with drawn tick boxes beside each answer, including \"Not applicable\". Tick box 14.5 px square, answer and item text 20.0 px, box-to-text gap 15.9 px; 7, 7 and 5 checks per column. Medical field reference. Measured box-to-text=0.73, gap-to-text=0.80."
+    }
+  ],
+  "rules": [
+    {
+      "id": "checklist-mark-each",
+      "rule": "Does every item have its own tick box or status at the start of its line, all aligned in one column?",
+      "source": {
+        "id": "GOVTASK",
+        "section": "How it works: each task has a status"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "checklist-groups",
+      "rule": "When there are many items, are they grouped under short headings that name the stage or theme?",
+      "source": {
+        "id": "GOVTASKPAT",
+        "section": "Grouping tasks into steps, each under a heading such as \"Check before you start\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "checklist-group-size",
+      "rule": "Does each group hold at most seven items?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: lists of two to seven items (list length per block, D11)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "checklist-item-wording",
+      "rule": "Is each item an action starting with a verb, or each a question, worded the same way within the block?",
+      "source": {
+        "id": "GOVTASKPAT",
+        "section": "Name tasks to describe the activity, starting with a verb"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "checklist-few-states",
+      "rule": "If items show progress, does the block use the fewest states that work (done and not done, adding in progress or cannot start only if needed), each named in words or shape and not by colour alone?",
+      "source": {
+        "id": "GOVTASKPAT",
+        "section": "Statuses: start with the fewest; adjectives, sentence case"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "checklist-remaining-stand-out",
+      "rule": "In a progress checklist, do the items still to do stand out more than the finished ones?",
+      "source": {
+        "id": "GOVTASK",
+        "section": "Statuses: completed in plain text so incomplete tasks stand out more"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "checklist-not-applicable",
+      "rule": "Where an item may not apply, is \"Not applicable\" offered as its own answer rather than left unticked?",
+      "source": {
+        "id": "REF-WHO-SSC-2009",
+        "section": "Sign in and Time out columns, \"Not applicable\" boxes. Observed in 1 of 3 references."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 624 px, half the 4:3 body like the other list blocks. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Keep the boxes and the item size; no group heading is needed."
+    },
+    {
+      "case": "Twenty-five items",
+      "expected": "Group them under headings of at most seven items, in columns as WHO does by pause point; past about twenty items, split by stage across slides. Refuse a group of more than seven."
+    },
+    {
+      "case": "A long item",
+      "expected": "Wrap the text and keep the box aligned with its first line; split an item that is really two checks."
+    },
+    {
+      "case": "Mixed done and open items",
+      "expected": "Show the done state by a filled tick and the word or shape, not colour alone, and keep open items the more prominent."
+    },
+    {
+      "case": "An item that does not apply",
+      "expected": "Offer \"Not applicable\" as an answer or drop the item; never leave an empty box that reads as not done."
+    }
+  ],
+  "measures": [
+    {
+      "id": "checklist-box-to-text",
+      "what": "Tick box size over item text size",
+      "how": "Divide the tick box width (or the box glyph advance) by the font size of the item text.",
+      "min": 0.56,
+      "max": 0.73,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed in 3 references (0.56, 0.59, 0.73); the two BCG boxes are font glyphs, measured by their advance width."
+    },
+    {
+      "id": "checklist-gap-to-text",
+      "what": "Gap between box and item text over item text size",
+      "how": "Take the clear distance from the right edge of the box to the start of the item text. Divide by the item font size.",
+      "min": 0.47,
+      "max": 0.8,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed in 3 references (0.54, 0.48, 0.795)."
+    }
+  ]
+}

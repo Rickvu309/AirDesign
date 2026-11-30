@@ -1,0 +1,576 @@
+{
+  "block": "checklist",
+  "definition": "sha256:65763000c7bfc6589df7b9f4917b24c95877932dada1701b813312807b330e19",
+  "checklist": "sha256:82b395984718eaebb28cedc75071b3bb3d7ecbf1a59adbca0f64728fb32d26ca",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "All seven tasks start with square markers on the same left edge across both stages."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Before opening and Opening week are short, bold headings that divide the tasks by stage."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "Before opening contains four tasks and Opening week contains three."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Sign, Agree, Train, Fit out, Staff, Check and Book all open imperative action lines."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "A tick, an empty square and a dash distinguish done, outstanding and the explicitly inapplicable TV booking."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Train the store managers and the other open tasks use darker ink than the blue-grey completed rows."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "Book the regional TV spots has a dash in its box and the words Not applicable immediately below it."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The indented Not applicable text is directly beneath the TV booking row it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The TV booking status is written out as Not applicable, with no competing label for that status on the slide."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The stage and task text reads left to right and the slide has no chart labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The long morning stock-cover line is a task in the checklist, with no chart categories present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The squares to the left of the tasks are status markers and there are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slide uses sans-serif task text and contains no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "TV appears in the ordinary task text and there is no technical figure with abbreviated labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark open-task text and blue-grey Not applicable label are distinct against the near-white canvas."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Before opening and Opening week head task groups and there is no statistical exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Both bold lines name rollout stages, with no data chart or finding-led headline on the slide."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The two stage headings are each two words and neither heads an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The two stage names sit immediately above their tasks, with no ONS chart title to assess."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Opening week names a checklist stage, and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows two retail task groups and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The headings refer to opening stages and there is no financial reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both bold stage headings are near-black on the near-white slide."
+      }
+    },
+    "consulting": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "A square starts each of the seven action rows, with the boxes vertically aligned from Sign through Book."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "The tasks are divided by a wide gap and the bold headings Before opening and Opening week name the two stages."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "The first heading has four boxes below it and the second has three."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Every row is a command, from Sign the two staffing agencies to Book the regional TV spots."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "The slide uses ticks for two finished tasks, empty squares for the open tasks and a dash for the row called Not applicable."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "The unchecked rows are dark navy, while the two ticked rows at the top are grey."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "The grey Book row carries a dashed square and an explicit Not applicable label below the task."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Not applicable is aligned with the start of Book the regional TV spots and sits directly below that line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The status below the TV task uses the full words Not applicable, with no different term for it in the checklist."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All the text runs horizontally and the only marks next to it are checklist boxes."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Check stock cover each morning is a checklist action and there are no chart category names to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The task lines sit beside small status squares and no horizontal bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The two headings and task rows are sans serif, and the slide has no government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only visible abbreviation is TV in a task about booking spots, with no technical figure on the slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy open tasks and medium-dark grey completed and inapplicable text all sit on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Before opening and Opening week label two lists of actions, with no statistical chart shown."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The bold text names two phases of opening stores, and the slide contains no chart finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Before opening and Opening week are two-word list headings and there is no ONS headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide starts with Before opening over task rows and has no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Opening week groups three tasks rather than serving as a subtitle to a statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visible content is stage headings and checkbox rows, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide lists staffing, stock and opening actions and has no IBCS exhibit title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large bold navy stage headings have strong contrast on pure white."
+      }
+    },
+    "editorial": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Seven boxes form a single column flush with the left edge of the section headings, one per action."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Before opening groups preparation tasks and Opening week groups the on-the-ground opening tasks."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "The preparation group runs from Sign through Fit out for four items, and the opening group runs from Staff through Book for three."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "All items use the imperative form, including Fit out the first ten stores and Check stock cover each morning."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Ticks and empty squares cover the regular progress states, and a dash with a written status covers the exception."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "The open Train, Fit out, Staff and Check lines are near-black and the ticked lines are muted brown."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "Not applicable is written in bold under the TV spots action, which also carries a dash."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold status sits under Book the regional TV spots at the action text indent and above no other task."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Not applicable is spelled out for the dashed item and the slide uses no alternate wording for that status."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text is all set horizontally in two lists and there is no chart."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full task phrases appear beside boxes and no chart categories appear on the cream slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only horizontal stroke beside task text is the dash inside the TV row's square, with no data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The text has sans-serif letterforms and belongs to a retail checklist with no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "TV is used in the booking action and there is no technical figure or fitted figure label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black task text and the brown status text are legible against the light cream background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Two bold stage headings organize the list, with no statistical chart that would require a title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Before opening and Opening week are timing labels above actions, with no general-audience chart on the slide."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold lines are short stage labels on a checklist and there is no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS title in the slide's pair of stage headings and seven tasks."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Below each heading are action rows instead of a chart subtitle giving statistical context."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There are no system components, connectors or other C4 diagram elements on this checklist."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The visible headings concern store-opening stages, with no financial measure or IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Opening week and Before opening both use deep charcoal bold lettering against cream."
+      }
+    },
+    "midnight": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "From Sign at the top to Book at the bottom, each task begins with its own square in the same vertical column."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "White bold headings split the navy slide into Before opening and Opening week."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "There are four squares between the headings and three below Opening week."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "The rows consistently start with commands, such as Agree the opening range and Staff every till at peak hours."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "The two completed tasks have ticks, four open tasks have blank squares and the TV row has a dash plus a written status."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "The empty-box tasks are bright white while the ticked staffing-agency and opening-range tasks are dimmer blue-grey."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "The TV spots row explicitly says Not applicable below the task and shows a dash in its square."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The smaller blue-grey status is tucked under the TV booking text at the same left indent."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The dashed TV row has its status written out as Not applicable, the only wording used for that status."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The white and blue-grey text runs left to right throughout this checkbox list, with no chart labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest task lines extend freely across the navy background and the slide shows no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Only checkbox outlines, ticks and a dash appear next to the rows, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The bright and muted lettering is sans serif and there is no UK government chart on the navy slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "TV occurs within the regional booking task and the slide has no technical figure labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Even the softer blue-grey Not applicable text stands out clearly against the dark navy background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The two bright headings are followed by checkboxes rather than a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Before opening and Opening week identify when to act and there is no chart finding to summarize."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Only brief stage headings appear above the task groups, with no ONS-style exhibit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The navy slide contains two phase headings and no statistical title in the ONS style."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text under Opening week begins with a staffing task, and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows text and boxes on navy with no C4 components or relationships."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There are headings about when stores open and no IBCS exhibit identifying a financial measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both stage headings use almost white bold text against dark navy."
+      }
+    },
+    "neutral": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "The outlined boxes sit one per task at a common left margin, from the top checked row to the last dashed row."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Before opening covers preparation and Opening week introduces the next group after a clear gap."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "There are four action lines above the Opening week heading and three action lines below it."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Every task starts with an action verb, including Train for the managers, Staff for the tills and Book for the TV spots."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Checked and empty boxes convey the two progress states, and the one inapplicable item has a dashed box and written status."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "The four unchecked tasks appear in nearly black text and the two checked ones in slate grey."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "Beneath Book the regional TV spots, the slide spells out Not applicable and differentiates that row with a dash."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The small Not applicable line shares the indent of Book the regional TV spots immediately above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The bottom status label spells out Not applicable in ordinary words and no competing label appears elsewhere."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every visible text line is horizontal, and the slide has no plotted exhibit with labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Train the store managers and the surrounding lines are checklist actions, with no chart categories present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The shapes in the left margin mark task status and no bars extend behind or beside the text."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The headings and actions are set in sans serif and there is no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The TV initialism sits in a retail action line and the white slide contains no technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The lightest essential text, including Not applicable, is a dark slate grey against the near-white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The two visible headings label task groups and the slide contains no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headings mark a before-opening stage and an opening-week stage, with no chart displaying a finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Each heading is a short phase name and the slide has no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The top line is the section heading Before opening, with no ONS statistical headline present."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The stage headings lead directly into checklists and no statistical subtitle is visible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "All visible shapes are task markers and there is no C4 diagram to title."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The content concerns setup and operations for opening stores, with no IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both bold stage labels use almost black text against the white canvas."
+      }
+    },
+    "technical": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Every action has an outlined status square starting at the same left coordinate in both groups."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Before opening and Opening week divide the tasks into two named stages with extra vertical space between them."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "Before opening ends at Fit out after four rows, and Opening week ends at Book after three."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "All seven lines begin with verbs in the same command form, including Sign, Fit out and Check."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "The visible states are ticked for done, blank for open and dashed with a written exception for TV booking."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "The unchecked training, fit-out, tills and stock actions are darker navy than the checked Sign and Agree lines."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "The last row pairs a boxed dash with the bold words Not applicable beneath the regional TV task."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Not applicable sits at the same text indent directly under Book the regional TV spots, clearly relating to that task."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The last row says Not applicable in full and no other wording is used to describe its dashed status."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All writing is horizontal on the pale blue-grey slide, with no chart labels present."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Check stock cover each morning is a single readable action line and there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The left column holds only the seven square status marks, with no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The task and status lettering is sans serif and no UK government chart is visible."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Despite the slide's technical styling, TV appears in a plain task line and there is no technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The foreground is deep navy for the open tasks and dark slate blue for the completed tasks and status on pale blue-grey."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The only bold headings introduce groups of checklist rows and there is no statistical chart on the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two headings say when to do the tasks and no exhibit presents a statistical finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide has two compact stage names and no ONS chart headline to shorten."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first heading is Before opening in a checklist and there is no ONS-style title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Opening week is followed by Staff every till at peak hours, with no subtitle for a statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide contains a retail opening checklist and no architecture diagram with a scope or type to name."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Neither stage heading introduces a financial report, and no financial exhibit appears on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold deep navy headings have strong contrast against the pale blue-grey background."
+      }
+    }
+  }
+}
