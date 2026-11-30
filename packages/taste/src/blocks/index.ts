@@ -23,6 +23,7 @@ import { causeAndEffect } from "./cause-and-effect.js"
 import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
+import { compositionBar } from "./composition-bar.js"
 import { driverEquation } from "./driver-equation.js"
 import { flowchart } from "./flowchart.js"
 import { issueTree } from "./issue-tree.js"
@@ -31,6 +32,7 @@ import { kpi } from "./kpi.js"
 import { line } from "./line.js"
 import { type Need, needs } from "./needs.js"
 import { optionsTable } from "./options-table.js"
+import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
 import { roadmap } from "./roadmap.js"
@@ -50,6 +52,7 @@ const definitions = [
   column,
   columnWithLine,
   comparison,
+  compositionBar,
   driverEquation,
   flowchart,
   issueTree,
@@ -57,6 +60,7 @@ const definitions = [
   kpi,
   line,
   optionsTable,
+  pie,
   planTable,
   processFlow,
   roadmap,

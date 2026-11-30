@@ -6,6 +6,7 @@ import { causeAndEffect } from "./cause-and-effect.js"
 import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
+import { compositionBar } from "./composition-bar.js"
 import { driverEquation } from "./driver-equation.js"
 import { flowchart } from "./flowchart.js"
 import { issueTree } from "./issue-tree.js"
@@ -13,6 +14,7 @@ import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
 import { line } from "./line.js"
 import { optionsTable } from "./options-table.js"
+import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
 import { roadmap } from "./roadmap.js"
@@ -37,6 +39,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   column,
   "column-with-line": columnWithLine,
   comparison,
+  "composition-bar": compositionBar,
   "driver-equation": driverEquation,
   flowchart,
   "issue-tree": issueTree,
@@ -44,6 +47,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   kpi,
   line,
   "options-table": optionsTable,
+  pie,
   "plan-table": planTable,
   "process-flow": processFlow,
   roadmap,

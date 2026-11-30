@@ -1,0 +1,166 @@
+{
+  "name": "composition bar",
+  "kind": "block",
+  "layout": "plot",
+  "job": "One bar split into the parts of a whole. Use it to show a single breakdown without a full chart.",
+  "references": [
+    {
+      "title": "McKinsey Global Institute, A future that works: AI, automation, employment, and productivity, 2017",
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/170622-slides-manyika.pdf",
+      "page": 14,
+      "what was measured": "Fitted proportionally at 2.04 px/pt (page [940.9, 529.2] pt). One 100% bar “Time spent in all US occupations, %” split into seven activity segments (7, 14, 16, 12, 17, 16, 18) in a fixed activity order, names below, values 29.2 px inside. Bar [245.6, 564.0, 1580.1, 660.3], 1334.5 × 96.4 px. Thickness 3.30 value sizes, length 69.5% of slide width."
+    },
+    {
+      "title": "Accenture for thinktv, The Moneyball Moment for Marketing in Canada, 2019",
+      "url": "https://thinktv.ca/wp-content/uploads/2019/03/Accenture-Presentation-Feb-25.pdf",
+      "page": 5,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). One bar of media spend split into nine segments under three bracketed groups (TV 42%, digital 40%, other 18%), values 22.1 px inside, names 24 px below. Bar [120.0, 804.0, 1837.4, 914.9], 1717.4 × 110.9 px. Thickness 5.02 value sizes, length 89.4% of slide width. Nine segments, grouped to three named groups."
+    },
+    {
+      "title": "IACPM and McKinsey, Gen AI in Credit Portfolio Management webinar, 2025",
+      "url": "https://iacpm.org/wp-content/uploads/2025/03/IACPM-McKinsey-Gen-AI-Webinar-2025.pdf",
+      "page": 2,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). One bar “Expectation of CROs from NA in Oct 2023” split 20, 40, 20, 20 in time order, names above, values 28.1 px inside. Bar [84.8, 840.0, 1777.4, 913.7], 1692.6 × 73.7 px. Thickness 2.62 value sizes, length 88.2% of slide width."
+    },
+    {
+      "title": "Accenture, 2021 P&C Underwriting Survey",
+      "url": "https://riskandinsurance.com/wp-content/uploads/2021/12/TI-Accenture_PC_Underwriter_Survey-_vf.pdf",
+      "page": 7,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Respondents’ profile: one bar “Average account premium (USD)” split 26%, 24%, 29%, 21% in size-band order, values 24 px inside, names in a key below in the same order. Bar [595.7, 289.7, 1182.0, 421.2], 586.3 × 131.5 px. Thickness 5.48 value sizes, length 30.5% of slide width."
+    },
+    {
+      "title": "KPMG, GenAI Survey – 2024 key insights",
+      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2024/kpmg-genai-survey-august-2024.pdf",
+      "page": 12,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). One bar “Anticipated impact of AI regulations” split 2%, 60%, 39% (low, medium, high), values 24 px, the 2% value outside its sliver, names in a key below. Bar [100.8, 397.7, 895.4, 454.8], 794.6 × 57.1 px. Thickness 2.38 value sizes, length 41.4% of slide width."
+    }
+  ],
+  "rules": [
+    {
+      "id": "comp-one-total",
+      "rule": "Is every segment a distinct part of one total, never a rate or an answer that can fall in more than one part?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Data type"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comp-full-bar",
+      "rule": "Does the bar stand for the whole total, with each segment’s length equal to its share and no part left out?",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Types of stacked bar charts / 100% stacked bar chart"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comp-part-count",
+      "rule": "Does the bar have at most four segments (five only when the parts form an ordered scale), or are more parts grouped under at most four named groups?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Limit to four categories within the stack (decision D12)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comp-order",
+      "rule": "Are the segments in their natural order (time, size band, scale) or, with no natural order, from most to least important with “Other” last?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Ordering and First and last categories within the stack"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comp-direct-names",
+      "rule": "Is each segment named at the segment itself, with a key used only when names cannot fit and then in the same order as the segments?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Legends"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comp-values",
+      "rule": "Is every segment’s value printed inside it, or beside it when the segment is too thin?",
+      "source": {
+        "id": "REF-MCK-MGI-AUTOMATION-2017",
+        "section": "PDF p. 14, a value inside every segment. Observed in 5 of 5 references."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "comp-single",
+      "rule": "Does the block show one breakdown? Two or more totals compared side by side go to a stacked bar or stacked column block.",
+      "source": {
+        "id": "ONS-STACK-BAR",
+        "section": "Showing a single breakdown"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "comp-neighbours",
+      "rule": "Can each segment be told from its neighbours by at least 3:1 contrast or a visible gap, without relying on colour alone to match names?",
+      "source": {
+        "id": "WCAG",
+        "section": "Understanding 1.4.11 Non-text Contrast"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum box of 560 × 200 px: the shortest reference bar is 586 px long (30.5% of slide width) at 2.38 or more value sizes thick, with names above or below. Below it, refuse and name the minimum; a narrow box takes a pie or a share box."
+    },
+    {
+      "case": "Two parts",
+      "expected": "Draw both segments with both values. If one share against the rest is the point, use the share box."
+    },
+    {
+      "case": "Seven or more parts",
+      "expected": "Group them under at most four named groups (as Accenture’s media split does) or combine the smallest into “Other”, placed last. With no honest grouping, refuse and send the data to a bar block."
+    },
+    {
+      "case": "Long part names",
+      "expected": "Put names above or below their segments, wrapped on word boundaries; move to a key in segment order only when names still collide."
+    },
+    {
+      "case": "A segment under 3%",
+      "expected": "Keep a visible sliver and print its value outside the bar, as the KPMG 2% does."
+    },
+    {
+      "case": "A missing part",
+      "expected": "Show it as a named “Not stated” segment so the bar still reaches 100%; never shorten the bar."
+    },
+    {
+      "case": "Shares that round to 99% or 101%",
+      "expected": "Draw from unrounded data so the bar ends at 100%, and add a rounding note."
+    },
+    {
+      "case": "A rate, a growth figure or multi-answer shares",
+      "expected": "Refuse the composition bar; the parts do not make one whole. Use a bar or column block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "comp-thickness",
+      "what": "Bar thickness relative to its value labels",
+      "how": "Divide the bar height by the font size of the segment value labels.",
+      "min": 2.37,
+      "max": 5.48,
+      "unit": "value sizes",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five horizontal exhibits (McKinsey twice, Accenture twice, KPMG)."
+    },
+    {
+      "id": "comp-length",
+      "what": "Bar length as a share of slide width",
+      "how": "Divide the width of the union of segment layers by 1920. Multiply by 100.",
+      "min": 30.5,
+      "max": 89.5,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five exhibits; the two shortest bars sit in multi-panel slides, the three longest span the body."
+    }
+  ]
+}

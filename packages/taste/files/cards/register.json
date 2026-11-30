@@ -2483,5 +2483,26 @@
     "url": "https://www.measureevaluation.org/resources/training/capacity-building-resources/basic-me-concepts-portuguese/problem_tree.pdf",
     "tier": 3,
     "read": "full"
+  },
+  {
+    "id": "ONS-PIE",
+    "title": "ONS data visualisation service manual, Parts of a whole: Pie and doughnut charts",
+    "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/pie-and-doughnut-charts",
+    "tier": 1,
+    "read": "full"
+  },
+  {
+    "id": "REF-BCG-EPCA-2023",
+    "title": "BCG, Business ecosystems in chemicals, EPCA 57th Annual Meeting, 2023",
+    "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+    "tier": 2,
+    "read": "summary"
+  },
+  {
+    "id": "REF-MCK-MGI-AUTOMATION-2017",
+    "title": "McKinsey Global Institute, A future that works: AI, automation, employment, and productivity, 2017",
+    "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/170622-slides-manyika.pdf",
+    "tier": 2,
+    "read": "summary"
   }
 ]

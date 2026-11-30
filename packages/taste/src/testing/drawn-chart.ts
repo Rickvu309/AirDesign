@@ -30,6 +30,10 @@ export function drawn(name: string, props: object, style = "consulting") {
     plot: (): Box => boxes.get(plot)!,
     text: (layer: string) => doom.propOf(node(layer)!, "text")!,
     fill: (layer: string) => doom.propOf(node(layer)!, "fills")?.[0],
+    path: (layer: string) => {
+      const geometry = doom.propOf(node(layer)!, "geometry")
+      return geometry?.kind === "path" ? geometry.d : ""
+    },
     opacity: (layer: string) => doom.propOf(node(layer)!, "opacity"),
     problems: () => doom.layoutProblems(grown.doom, [slide], estimate, problemRules),
     node: (layer: string) => node(layer) as (doom.Node & { readonly stroke?: unknown }) | undefined,

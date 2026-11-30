@@ -1,0 +1,768 @@
+{
+  "block": "composition-bar",
+  "definition": "sha256:f15a7af8a31933aee9b8539a3416804a3d9e051d53e3e7edaa33b45e7d228e6c",
+  "checklist": "sha256:c3166d98d7564a8db2b12280e75ce71622bcd3f85049670b89e97ba4cfcc42c3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "comp-one-total": {
+        "answer": "yes",
+        "evidence": "Four distinct tasks split one total of 1.2M staff hours."
+      },
+      "comp-full-bar": {
+        "answer": "yes",
+        "evidence": "34, 27, 21 and 18 sum to 100 and segment widths look proportional across the full bar."
+      },
+      "comp-part-count": {
+        "answer": "yes",
+        "evidence": "The bar has four segments."
+      },
+      "comp-order": {
+        "answer": "yes",
+        "evidence": "Segments fall from 34% to 21% with Other last."
+      },
+      "comp-direct-names": {
+        "answer": "yes",
+        "evidence": "Each name is centred directly under its segment; no key."
+      },
+      "comp-values": {
+        "answer": "yes",
+        "evidence": "All four percentages are printed inside the segments."
+      },
+      "comp-single": {
+        "answer": "yes",
+        "evidence": "Only one bar is shown."
+      },
+      "comp-neighbours": {
+        "answer": "yes",
+        "evidence": "White gaps separate the segments and names sit by position."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No outside value labels; all are inside."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark appears."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are present."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit percentages and a scaled 1.2M."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 34% on blue and dark figures on the greys are clearly legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Checkout, Stocking shelves, Helping customers and Other each align with one segment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Checkout and staff hours match between headline and chart."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are level."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name, Helping customers, is shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Names are below the bar, not beside bars, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Humanist sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Category names are unabbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black category names on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title sits above the bar."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "A third of hours matches the 34% Checkout segment."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Checkout leads the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives store staff hours by task, 2026 and the 1.2M base."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Store staff, hours as % of 1.2M and 2026 are identified."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white exceed 4.5:1."
+      }
+    },
+    "consulting": {
+      "comp-one-total": {
+        "answer": "yes",
+        "evidence": "Hours are split into non-overlapping tasks of one 1.2M total."
+      },
+      "comp-full-bar": {
+        "answer": "yes",
+        "evidence": "The four shares total 100% and fill the bar end to end in proportion."
+      },
+      "comp-part-count": {
+        "answer": "yes",
+        "evidence": "Four parts: one blue, three grey."
+      },
+      "comp-order": {
+        "answer": "yes",
+        "evidence": "Largest to smallest, Other at the right end."
+      },
+      "comp-direct-names": {
+        "answer": "yes",
+        "evidence": "Names are placed beneath their own segments."
+      },
+      "comp-values": {
+        "answer": "yes",
+        "evidence": "34%, 27%, 21% and 18% are inside the bar."
+      },
+      "comp-single": {
+        "answer": "yes",
+        "evidence": "A single breakdown for 2026."
+      },
+      "comp-neighbours": {
+        "answer": "yes",
+        "evidence": "Thin white dividers are visible between all neighbours."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Values are internal, so the outside placement rule is unused."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No column chart here."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Nothing shows a variance."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Not a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values use at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on bright blue is above 4.5:1 and dark text on greys is higher."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Centred labels make the segment for each name unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline and label both say Checkout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No name needed cutting."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No side-placed bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only M for million, a standard unit mark."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black names on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Large navy headline at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states Checkout's third, the biggest segment."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "First word names Checkout."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Measure, task breakdown and year are in the subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram to title."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names store staff hours, %, base 1.2M and 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey subtitle on white is above 4.5:1."
+      }
+    },
+    "editorial": {
+      "comp-one-total": {
+        "answer": "yes",
+        "evidence": "Checkout, stocking, helping and other are parts of the same hours total."
+      },
+      "comp-full-bar": {
+        "answer": "yes",
+        "evidence": "Bar spans the content width with 34/27/21/18 widths."
+      },
+      "comp-part-count": {
+        "answer": "yes",
+        "evidence": "Four segments in rust and warm greys."
+      },
+      "comp-order": {
+        "answer": "yes",
+        "evidence": "Descending shares ending with Other."
+      },
+      "comp-direct-names": {
+        "answer": "yes",
+        "evidence": "Each segment has its name directly below it."
+      },
+      "comp-values": {
+        "answer": "yes",
+        "evidence": "Every segment holds its percentage."
+      },
+      "comp-single": {
+        "answer": "yes",
+        "evidence": "One stacked strip only."
+      },
+      "comp-neighbours": {
+        "answer": "yes",
+        "evidence": "Cream gaps divide the segments."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No exterior value labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns to label."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance values."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Nothing negative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Rounded whole percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust and near-black on warm greys read above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names are centred on their segments with wide spacing."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Everyday task words match the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is level."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Helping customers fits on one line unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels under the bar, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Names are in a sans face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Words are written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names on cream background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title is present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 34% segment confirms the third in the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Checkout comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Store staff hours by task, 2026 is stated."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Inapplicable outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit of hours, 1.2M base, store staff and 2026 are visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey subtitle on cream remains above 4.5:1."
+      }
+    },
+    "midnight": {
+      "comp-one-total": {
+        "answer": "yes",
+        "evidence": "One pool of 1.2M hours is divided by task."
+      },
+      "comp-full-bar": {
+        "answer": "yes",
+        "evidence": "Segments add to 100% and fill the whole bar proportionally."
+      },
+      "comp-part-count": {
+        "answer": "yes",
+        "evidence": "Light blue plus three slate segments make four."
+      },
+      "comp-order": {
+        "answer": "yes",
+        "evidence": "34, 27, 21, then Other 18 last."
+      },
+      "comp-direct-names": {
+        "answer": "yes",
+        "evidence": "White names sit under the matching segments."
+      },
+      "comp-values": {
+        "answer": "yes",
+        "evidence": "A percentage is centred in each segment."
+      },
+      "comp-single": {
+        "answer": "yes",
+        "evidence": "Single bar on navy."
+      },
+      "comp-neighbours": {
+        "answer": "yes",
+        "evidence": "Dark navy gaps show between the similar slate segments."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are inside the bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns exist."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No difference marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No points on a line."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No minus values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Short figures only."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark 34% on light blue is strong and white figures on slate greys are about 4.5:1 or better."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Label centres line up with segment centres."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Checkout is the same word in headline and label."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short and whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Not a beside-the-bar label layout."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names on navy are very clear."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White headline above the bar."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Checkout as a third is visible in the blue segment."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Checkout."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle covers hours, task split and 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Rule concerns C4 only."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Store staff hours in % of 1.2M for 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue subtitle on navy is above 4.5:1."
+      }
+    },
+    "neutral": {
+      "comp-one-total": {
+        "answer": "yes",
+        "evidence": "Each segment is a separate task within one hours total."
+      },
+      "comp-full-bar": {
+        "answer": "yes",
+        "evidence": "No part is missing: shares reach 100% across the bar."
+      },
+      "comp-part-count": {
+        "answer": "yes",
+        "evidence": "Four segments only."
+      },
+      "comp-order": {
+        "answer": "yes",
+        "evidence": "Sorted by size with Other at the end."
+      },
+      "comp-direct-names": {
+        "answer": "yes",
+        "evidence": "Names appear under their segments, not in a legend."
+      },
+      "comp-values": {
+        "answer": "yes",
+        "evidence": "Values 34, 27, 21 and 18% are printed inside."
+      },
+      "comp-single": {
+        "answer": "yes",
+        "evidence": "One breakdown."
+      },
+      "comp-neighbours": {
+        "answer": "yes",
+        "evidence": "White separators mark the boundaries between greys."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Nothing is labelled outside the bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No column marks."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance shown."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Only positive percentages."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Numbers are rounded and scaled."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue and black on light greys are legible above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Positioning ties each name to one segment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain task names agree with header wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No angled labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing is truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category names are beneath, so no right edge applies."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Inter-like sans."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No coined short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white names."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title in bold black."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title's finding equals the leading 34% share."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words, within limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject Checkout is first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Measure and 2026 period given in the subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not an architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reader sees store staff, hours, % of 1.2M and 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Grey subtitle on white passes 4.5:1."
+      }
+    },
+    "technical": {
+      "comp-one-total": {
+        "answer": "yes",
+        "evidence": "Tasks partition the 1.2M hours named in the subtitle."
+      },
+      "comp-full-bar": {
+        "answer": "yes",
+        "evidence": "The full-width bar carries 100% with widths matching the printed shares."
+      },
+      "comp-part-count": {
+        "answer": "yes",
+        "evidence": "Dark blue and three greys, four in total."
+      },
+      "comp-order": {
+        "answer": "yes",
+        "evidence": "Shares decrease left to right and Other closes."
+      },
+      "comp-direct-names": {
+        "answer": "yes",
+        "evidence": "A name sits right under each segment."
+      },
+      "comp-values": {
+        "answer": "yes",
+        "evidence": "All segments show their value."
+      },
+      "comp-single": {
+        "answer": "yes",
+        "evidence": "Just one composition bar."
+      },
+      "comp-neighbours": {
+        "answer": "yes",
+        "evidence": "Pale gaps separate adjacent fills."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Labels are interior, rule not triggered."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Chart has no columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark to judge."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line to label."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "There are no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Percentages have two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue and navy on greys are readable above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every name is centred below the segment it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Checkout is used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Level text only."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Full category names are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Rule for side labels; these are below."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Technical sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Names are not abbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy names on off-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title shown."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Chart shows Checkout at 34%, as the title claims."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Checkout opens the sentence."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle states hours by task for 2026 with the total."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 content."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Store staff hours, percent unit and 2026 period are stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Slate subtitle on off-white is above 4.5:1."
+      }
+    }
+  }
+}

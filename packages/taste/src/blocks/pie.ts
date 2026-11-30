@@ -1,0 +1,172 @@
+import { BlockPropertyError, blockRules, choice, focusIn, rows, text } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import { shades } from "../parts/segment.js"
+import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./definition.js"
+import { type Part, partOrder, wholeOf } from "./whole.js"
+
+const rules = blockRules({ most: 5, hole: 0.42, centre: 0.3, dominant: 1.25, spread: 2, spacing: 0.36, edge: 0.18 })
+const half = 1 / 2
+const turn = Math.PI * 2
+const unit = { kind: "linear", min: -1, max: 1 } as const
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
+const disc = { x: 0, y: 0, w: "{sizing.pie}", h: "{sizing.pie}", rotation: 0, flipH: false, flipV: false } as const
+
+type Placed = Part & { readonly at: number; readonly middle: number }
+
+function settled(wanted: readonly number[]): readonly number[] {
+  const top = 1 - rules.edge
+  const low = rules.edge - 1
+  const placed: number[] = []
+  for (const y of wanted) placed.push(Math.min(y, placed.at(-1) === undefined ? top : placed.at(-1)! - rules.spacing))
+  for (let at = placed.length - 1; at >= 0; at -= 1)
+    placed[at] = Math.max(placed[at]!, at === placed.length - 1 ? low : placed[at + 1]! + rules.spacing)
+  return placed
+}
+
+function heightsOf(side: readonly Placed[]): ReadonlyMap<number, number> {
+  const fromTop = side.toSorted((a, b) => Math.cos(b.middle * turn) - Math.cos(a.middle * turn))
+  const ys = settled(fromTop.map(({ middle }) => Math.cos(middle * turn)))
+  return new Map(fromTop.map(({ at }, i) => [at, ys[i]!]))
+}
+
+function similar(parts: readonly Part[]): boolean {
+  const sizes = parts.map(({ share }) => share).toSorted((a, b) => b - a)
+  return sizes[0]! < sizes[1]! * rules.dominant && sizes[0]! < sizes.at(-1)! * rules.spread
+}
+
+export const pie = defineBlock({
+  name: "pie",
+  need: "prove",
+  purpose: "Show the parts of one total.",
+  guidance:
+    'Give two to five parts as shares in percent that add up to 100, with one part clearly larger than the rest. Combine the smallest parts as Other and name an unknown share "Not stated". Parts of similar size, rates and answers that can fall in more than one part go to a bar block. The donut centre names the whole.',
+  layout: "plot",
+  minimum: blockRules({ w: 720, h: 560 }),
+  props: {
+    title: text("Cloud is now over half of revenue", titleMeaning),
+    subtitle: text("Share of group revenue by product line, 2026, %", subtitleMeaning),
+    parts: rows([
+      ["Cloud", 54],
+      ["Licences", 21],
+      ["Services", 15],
+      ["Support", 10],
+    ]),
+    focus: text("Cloud", 'text matching the part the title is about, drawn in the accent, or "" for none'),
+    order: partOrder,
+    variant: choice(["donut", "pie"], "donut"),
+    whole: text("**$240M**\nrevenue", 'text in the donut\'s centre naming the whole, such as its total, or ""'),
+  },
+  variants: ["donut", "pie"],
+  build: ({ title, subtitle, parts: given, focus, order, variant, whole: centre }, kit) => {
+    focusIn(
+      "pie",
+      focus,
+      given.map(([name]) => name),
+    )
+    const { parts, note } = wholeOf("pie", given, {
+      most: rules.most,
+      order,
+      other: "combine the smallest parts as Other, placed last",
+    })
+    if (similar(parts))
+      throw new BlockPropertyError("parts", "pie: the parts are of similar size; compare them in a bar block")
+    const hole = variant === "donut" ? rules.hole : 0
+    const placed = parts.map((part, at) => ({ ...part, at, middle: (part.from + part.to) * half }))
+    const right = placed.filter(({ middle }) => middle <= half)
+    const left = placed.filter(({ middle }) => middle > half)
+    const heights = new Map([...heightsOf(right), ...heightsOf(left)])
+    const unlit = placed.filter(({ name }) => name !== focus)
+    const named = (side: readonly Placed[], beside: "left" | "right"): LayoutFrame => ({
+      type: "frame",
+      name: beside === "right" ? "Right names" : "Left names",
+      props: {
+        box: { ...point, h: "{sizing.pie}" },
+        sizing: { w: "fill", h: "fixed" },
+        layout: { mode: "plot", x: { kind: "linear", min: 0, max: 1 }, y: unit, padding: flat },
+      },
+      children: side.map(({ name, printed, at }) =>
+        kit.part(
+          "label",
+          {
+            name: `Name ${String(at + 1)}`,
+            text: name === focus ? `**${printed} ${name}**` : `**${printed}** ${name}`,
+            size: "caption",
+            side: beside,
+          },
+          { plot: { x: [0, 1], y: heights.get(at)! } },
+        ),
+      ),
+    })
+    const disk: LayoutFrame = {
+      type: "frame",
+      name: "Pie",
+      props: {
+        box: disc,
+        sizing: { w: "fixed", h: "fixed" },
+        layout: { mode: "plot", x: unit, y: unit, padding: flat },
+      },
+      children: [
+        ...placed.map(({ name, from, to, at }) =>
+          kit.part("slice", {
+            name: `Slice ${String(at + 1)}`,
+            from,
+            to,
+            hole,
+            emphasis: name === focus ? "emphasised" : "default",
+            shade: shades[unlit.findIndex((each) => each.at === at)] ?? "darkest",
+          }),
+        ),
+        ...placed.map(({ middle, at }): Child => ({
+          type: "frame",
+          name: `Anchor ${String(at + 1)}`,
+          props: {
+            box: point,
+            sizing: { w: "fixed", h: "fixed" },
+            plot: { x: Math.sin(middle * turn), y: Math.cos(middle * turn) },
+          },
+          children: [],
+        })),
+        ...(hole === 0 || centre === ""
+          ? []
+          : [
+              kit.part(
+                "label",
+                { name: "Whole", text: centre, size: "caption", align: "center" },
+                { plot: { x: [-rules.centre, rules.centre], y: 0 } },
+              ),
+            ]),
+      ],
+    }
+    return chartFrame(
+      "Pie chart",
+      "{layout.region.pie.w}",
+      { title, subtitle },
+      {
+        type: "frame",
+        name: "Plot",
+        props: {
+          sizing: { w: "fill", h: "fill" },
+          layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-center" },
+        },
+        children: [
+          named(left, "left"),
+          disk,
+          named(right, "right"),
+          ...placed.map(({ middle, at }) =>
+            kit.part("leader-line", {
+              name: `Leader ${String(at + 1)}`,
+              from: `Anchor ${String(at + 1)}`,
+              to: `Name ${String(at + 1)}`,
+              fromSite: "c",
+              toSite: middle <= half ? "l" : "r",
+            }),
+          ),
+        ],
+      },
+      kit,
+      note,
+    )
+  },
+})

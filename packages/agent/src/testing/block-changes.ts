@@ -76,6 +76,27 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     ],
     focus: "Buy",
   },
+  pie: {
+    parts: [
+      ["Online", 62],
+      ["Stores", 30],
+      ["Other", 8],
+    ],
+    focus: "Online",
+    variant: "pie",
+    title: "",
+  },
+  "composition-bar": {
+    parts: [
+      ["Under 25", 12],
+      ["25 to 44", 41],
+      ["45 to 64", 33],
+      ["65 and over", 14],
+    ],
+    focus: "",
+    order: "given",
+    scale: "ordered",
+  },
   "share-box": { share: 0.6, label: "Online: **60%**, $1.2B", whole: "Total sales: $2B" },
   "two-by-two": {
     yAxis: "Impact",
