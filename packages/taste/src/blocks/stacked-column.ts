@@ -1,7 +1,7 @@
 import { BlockPropertyError, blockRules, names, series, text, keysOf } from "../block-props.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const half = 1 / 2
 const rules = blockRules({ labelledShare: 0.07 })

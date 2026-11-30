@@ -1,8 +1,8 @@
 import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
+import type { Kit } from "../parts/define-part.js"
 import { answers } from "../parts/tick-box.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 type Check = Item<"group" | "check" | "state">
 

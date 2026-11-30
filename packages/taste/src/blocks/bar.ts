@@ -11,7 +11,7 @@ import {
   titleMeaning,
   valueScale,
 } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 export const bar = defineBlock({
   name: "bar",

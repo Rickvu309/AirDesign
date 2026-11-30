@@ -13,7 +13,7 @@ import {
   titleMeaning,
   valueTicks,
 } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 export const line = defineBlock({
   name: "line",

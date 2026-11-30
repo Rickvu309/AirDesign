@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text, whole } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
 export const markerNumber = definePart({

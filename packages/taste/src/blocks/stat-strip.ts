@@ -1,6 +1,6 @@
 import { BlockPropertyError, blockRules, type Item, items, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 type Figure = Item<"figure" | "label", "source" | "icon">
 

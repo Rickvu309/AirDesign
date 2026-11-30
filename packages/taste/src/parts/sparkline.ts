@@ -1,5 +1,5 @@
 import { emphasis, emphases, points, reference, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 const up = (down: number) => 1 - down
 

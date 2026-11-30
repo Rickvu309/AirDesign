@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 const sites = choice(["t", "r", "b", "l", "c"], "c")
 const layerNamed = (name: string) => name as never

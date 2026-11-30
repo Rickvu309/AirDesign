@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { directions, lineEnds, lineLayer } from "./line-layer.js"
 
 export const arrow = definePart({

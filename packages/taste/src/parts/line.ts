@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, points, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 const pathOf = (track: readonly (readonly [number, number] | null)[]) =>
   track

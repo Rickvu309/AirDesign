@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { aligns, textLayer } from "./text-layer.js"
 
 export const tones = ["quiet", "light"] as const

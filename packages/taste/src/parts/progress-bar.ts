@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, fraction, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 export const progressBar = definePart({
   name: "progress-bar",

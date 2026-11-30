@@ -1,7 +1,7 @@
 import { blockRules, choice, type Emphasis, focusIn, type Row, keysOf } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
-import type { Kit } from "../parts/definition.js"
+import type { Kit } from "../parts/define-part.js"
 
 export const order = (fallback: "ranked" | "given") => choice(["ranked", "given"], fallback)
 export const titleMeaning = 'text in bold stating the finding, or "" if the slide title already does'

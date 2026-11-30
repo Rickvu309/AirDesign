@@ -1,6 +1,6 @@
 import { BlockPropertyError, blockRules, names, text } from "../block-props.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock } from "./define-block.js"
 
 const sideRules = blockRules({ most: 6 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const

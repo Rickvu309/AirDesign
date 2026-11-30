@@ -10,7 +10,7 @@ import {
 } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import { reached } from "../parts/milestone.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({ year: 12, quarter: 3, sideReach: 4, percent: 100, leastColumn: 0.01 })
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]

@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, filled, picture, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
 export const avatarSizes = ["small", "medium", "large"] as const

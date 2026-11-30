@@ -2,8 +2,8 @@ import type { Resolved } from "@airdesign/doom"
 
 import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock, type Laid } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock, type Laid } from "./define-block.js"
 
 type Step = Item<"step" | "owner" | "date" | "party">
 

@@ -1,7 +1,7 @@
 import { BlockPropertyError, blockRules, type Entry, filled, picture, records, text, keysOf } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock } from "./define-block.js"
 
 export const contactRules = blockRules({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
 

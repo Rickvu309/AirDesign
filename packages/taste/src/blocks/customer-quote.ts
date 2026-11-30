@@ -1,6 +1,6 @@
 import { aspect, BlockPropertyError, blockRules, filled, picture, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 export const quoteRules = blockRules({ mostWords: 43 })
 

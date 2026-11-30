@@ -2,7 +2,7 @@ import { BlockPropertyError, blockRules, choice, focusIn, rows, text, keysOf } f
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 
 const rules = blockRules({ most: 5, hole: 0.42, centre: 0.3, dominant: 1.25, spread: 2, spacing: 0.36, edge: 0.18 })

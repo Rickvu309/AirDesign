@@ -1,5 +1,5 @@
 import { BlockPropertyError, blockRules, items, names } from "../block-props.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 import { pairedFrame } from "./table.js"
 
 export const doAndDont = defineBlock({

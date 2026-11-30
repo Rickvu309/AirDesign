@@ -3,7 +3,7 @@ import { type Resolved, propOf } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, choice, picture, spots, text } from "../block-props.js"
 import { joinLastWords } from "../last-words.js"
 import { devices } from "../parts/device-frame.js"
-import { defineBlock, type Laid } from "./definition.js"
+import { defineBlock, type Laid } from "./define-block.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const

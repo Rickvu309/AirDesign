@@ -1,8 +1,8 @@
 import { BlockPropertyError, blockRules, focusIn, type Goal, goals, text, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
+import type { Kit } from "../parts/define-part.js"
 import { digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({ most: 7, nameShare: 46, trackShare: 20, wordsShare: 18 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const

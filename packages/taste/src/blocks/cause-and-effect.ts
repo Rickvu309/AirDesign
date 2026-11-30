@@ -1,6 +1,6 @@
 import { BlockPropertyError, blockRules, type Item, items, keysOf, text } from "../block-props.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({ causes: 5, listed: 9 })
 

@@ -1,6 +1,6 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 const at = (w: `{${string}}` | 0, h: `{${string}}` | 0) => ({
   x: 0,

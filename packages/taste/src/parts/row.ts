@@ -1,5 +1,5 @@
 import { emphasis, emphases, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 
 export const row = definePart({
   name: "row",

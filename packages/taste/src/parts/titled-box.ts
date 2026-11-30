@@ -1,5 +1,5 @@
 import { choice, emphasis, emphases, filled, text } from "../block-props.js"
-import { definePart } from "./definition.js"
+import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const

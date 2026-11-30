@@ -1,7 +1,7 @@
 import { BlockPropertyError, blockRules, type Stage, stages, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
-import { defineBlock } from "./definition.js"
+import type { Kit } from "../parts/define-part.js"
+import { defineBlock } from "./define-block.js"
 
 const rules = blockRules({ fewest: 3, most: 6, neck: 0.4, names: 1, funnel: 2, notes: 1.5, cone: 1, words: 1.4 })
 

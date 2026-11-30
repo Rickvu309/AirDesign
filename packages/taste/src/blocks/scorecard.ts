@@ -1,9 +1,9 @@
 import { BlockPropertyError, blockRules, choice, filled, gridMost, list, text, type Values } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/definition.js"
+import type { Kit } from "../parts/define-part.js"
 import { ratingLevels } from "../parts/rating.js"
 import type { states } from "../parts/status-mark.js"
-import { defineBlock, type Minimum } from "./definition.js"
+import { defineBlock, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
 import { gridOf, none, readTable, ruledRows, stacked, underRule } from "./table.js"
 

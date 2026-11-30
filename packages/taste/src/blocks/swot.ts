@@ -1,6 +1,6 @@
 import { BlockPropertyError, blockRules, text } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const counts = blockRules({ points: 6 })

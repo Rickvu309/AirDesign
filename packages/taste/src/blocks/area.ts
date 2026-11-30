@@ -2,7 +2,7 @@ import { BlockPropertyError, blockRules, choice, focusIn, names, series, text, k
 import { niceTicks } from "../nice-ticks.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, noteMeaning, periodLabels, subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 const half = 1 / 2
 const rules = blockRules({ stacked: 4 })

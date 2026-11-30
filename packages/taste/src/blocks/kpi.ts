@@ -1,5 +1,5 @@
 import { blockRules, emphases, emphasis, text } from "../block-props.js"
-import { defineBlock } from "./definition.js"
+import { defineBlock } from "./define-block.js"
 
 export const kpi = defineBlock({
   name: "kpi",
