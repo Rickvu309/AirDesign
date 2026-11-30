@@ -10,6 +10,7 @@ export const placementRules: PlacementRules = {
     return {
       gap: number("gap.group"),
       margin: number("layout.margin.side"),
+      body: { y: number("layout.region.body.y"), h: number("layout.region.body.h") },
       cardRadius: number("radius.card"),
       iconSide: number("sizing.icon.large"),
       lineWeight: number("stroke.regular"),

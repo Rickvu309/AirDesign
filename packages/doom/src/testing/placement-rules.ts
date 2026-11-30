@@ -4,6 +4,7 @@ import type { Defaults, PlacementRules } from "../placement-rules.js"
 export const defaults: Defaults = {
   gap: 24,
   margin: 120,
+  body: { y: 280, h: 680 },
   cardRadius: 16,
   iconSide: 96,
   lineWeight: 3,
