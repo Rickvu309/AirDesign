@@ -35,6 +35,7 @@ import { list } from "./list.js"
 import { maturityLadder } from "./maturity-ladder.js"
 import { messageWithSupport } from "./message-with-support.js"
 import { milestones } from "./milestones.js"
+import { mythAndFact } from "./myth-and-fact.js"
 import { nextSteps } from "./next-steps.js"
 import { nowNextLater } from "./now-next-later.js"
 import { numberWithPicture } from "./number-with-picture.js"
@@ -78,6 +79,7 @@ import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
 import { varianceChart } from "./variance-chart.js"
 import { waterfall } from "./waterfall.js"
+import { weightedScoring } from "./weighted-scoring.js"
 
 export type MeasureOf = (
   layers: readonly Layer[],
@@ -121,6 +123,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "maturity-ladder": maturityLadder,
   "message-with-support": messageWithSupport,
   milestones,
+  "myth-and-fact": mythAndFact,
   "next-steps": nextSteps,
   "now-next-later": nowNextLater,
   "number-with-picture": numberWithPicture,
@@ -164,4 +167,5 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "two-by-two": twoByTwo,
   "variance-chart": varianceChart,
   waterfall,
+  "weighted-scoring": weightedScoring,
 }

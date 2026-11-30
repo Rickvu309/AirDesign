@@ -1,0 +1,157 @@
+{
+  "name": "weighted-scoring",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Score a shortlist of options on criteria that carry stated weights, and add each option's weighted scores into one total, so the reader sees how the choice was reached and which criteria decided it.",
+  "references": [
+    {
+      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
+      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "page": 17,
+      "what was measured": "Exhibit 10, Calculated Options Evaluation Scored. Ten criteria as rows with a Weight column summing to 100, four options as column groups each with a 1 to 5 Score and its weighted Total, and a totals row (341, 376, 249, 394); Exhibit 11 below ranks the options by total. Option 1 is the Status Quo; Life-Cycle Cost is weighted 15 as one of the criteria. Portrait page [612.0, 792.0] pt fitted at 1.3636 px/pt to 834.5 x 1080 px; the exhibit is a raster image at [100.2, 195.5, 738.4, 501.7] px, measured from its ink: table x 101.1 to 738.7, criteria column to 249.0 (23.2%), Weight column to 292.9 (6.9%); total and score digits share one height (total size 1.0 of the scores)."
+    },
+    {
+      "title": "Deloitte for the City of Red Deer, utility governance review council presentation (July 2024)",
+      "url": "https://reddeer.ca/media/reddeerca/whatx27s-happening/July-22-2024-Council-presentation.pdf",
+      "page": 32,
+      "what was measured": "\"Weighted Evaluation according to Council Principles for EU\". Four business models as rows, five criteria as columns rated with Harvey balls, and a Final Weighted Score column (5, 7.5, 6, 6.75). Weights appear only as column shading (dark green, light green, none), with no numbers; the ball key sits on slide 30, and no option is marked as chosen. Page [960.0, 540.0] pt fitted at 2.0 px/pt to 1920 x 1080 px. Table x 161 to 1712, y 271 to 796; option column to 398 (15.2% of the width); criterion columns 221 to 243 px; score column 1539 to 1712 (11.2%); rows 99 px apart; scores 36.0 px bold against 21.0 px row and header text (1.71)."
+    },
+    {
+      "title": "Omni-Means for the Shasta Regional Transportation Agency, Southern Region Transportation Planning Study and Traffic Impact Fee Program, Final Report, Chapter II: Matrix Evaluation",
+      "url": "https://srta.ca.gov/wp-content/uploads/2026/07/SR-Chpt-2-Matrix.pdf",
+      "page": 13,
+      "what was measured": "North/South Collector Facilities, Environmental Sensitivity matrix of the Alternative Selection Decision Matrix. Criteria as rows grouped under named headings (Biological Resources), an Importance Weighting column (1 to 5), four alternatives as columns, then a Total Unweighted Score row and a bold Weighted Score row on a yellow band (4.8, 5.0, ...). The chapter's criteria include Cost. Portrait page [612.0, 792.0] pt fitted at 1.3636 px/pt to 834.5 x 1080 px. Table x 124.9 to 709.7; weighting column 506 to 584; alternatives on centres 600, 632, 663, 694; rows 19.8 px apart; text 12.3 px; the Weighted Score band [124.9, 492.6, 709.7, 513.7], its figures bold at the same 12.3 px (1.0)."
+    },
+    {
+      "title": "St Albans City and District Council, Planning Policy Committee 17 May 2016, SLP Evidence Update: Development Sites and Strategy Options Evaluation (DSSOE), Appendix 3",
+      "url": "https://www.stalbans.gov.uk/sites/default/files/documents/publications/planning-building-control/hearing-statements/matter4/866541%20Appendix%203%20-%20Agenda%20item%2011%20for%20PPC%2017.5.16_tcm15-68459.pdf",
+      "page": 6,
+      "what was measured": "Three strategic sub-areas as rows, twelve criteria under three coloured theme bands (Economic, Social, Environmental), each criterion followed by its \"Weighting (10)\" or \"Weighting (5)\" column, and a Total/Rank column (potential maximum score 90) reading \"68 (Rank 2)\", \"70 (Rank 1)\", \"64 (Rank 3)\". Landscape page [841.9, 595.3] pt fitted at 1.8142 px/pt to 1527.4 x 1080 px. Table x about 120 to 1462; row text 20.0 px and totals 20.0 px (1.0); headers set vertically at 18.1 px."
+    },
+    {
+      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System project, final report (long version)",
+      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "page": 83,
+      "what was measured": "Printed slide 82, \"Variances in productivity of the HCCs in the Capital Region\". Fifteen clinics scored on three measures (visits, phone calls, house calls) as bar columns, an arrow labelled \"Applying weighting\", and a Total weighted effort column ranked high to low with the -37% spread marked; a Weights key (Visit 1, Phone call 0.3, House call 2) and footnote 1 state the weights. It ranks clinics rather than choosing an option, and is kept as the one reference that draws weighted totals as bars. Page [842.0, 595.0] pt, rotated 90, fitted at 1.8151 px/pt to 1528.3 x 1080 px. Bars 17.7 px on a 27.2 px pitch; values and totals both 18.2 px (1.0); Weights key at [113.8, 825.4]."
+    }
+  ],
+  "rules": [
+    {
+      "id": "ws-weights-shown",
+      "rule": "Is each criterion's weight printed as a number beside it, with the weights adding to 100% or to a stated total?",
+      "source": {
+        "id": "AF-MCDA",
+        "section": "The Value Model: weights \"are normalised so they are in the range 0 to 1 and give a combined total of 1.\" Observed: 4 of 5 references print the weights (Red Deer shows them only as shading); 2 of 5 state their total (Orange 100, St Albans 90)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ws-one-scale",
+      "rule": "Are all criterion scores on one scale whose ends are named on the block (for example 0 to 100, or 1 to 5), so a score means the same in every column?",
+      "source": {
+        "id": "AF-MCDA",
+        "section": "The Value Model: \"An interval scale with arbitrary limits is used. The scale will typically run from 0 to 100.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ws-total-per-option",
+      "rule": "Does every option end in one weighted total, placed after its criterion scores and set apart by position, weight or a band?",
+      "source": {
+        "id": "AF-MCDA",
+        "section": "The overall benefit of options: \"multiply the option’s component value by the corresponding global weight – this will give you the weighted benefit\" and \"total the weighted benefits across all criteria\". Observed in 5 of 5 references."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ws-order",
+      "rule": "Are the options ordered by weighted total, best first, or is each option's rank printed beside its total?",
+      "source": {
+        "id": "AF-T",
+        "section": "Layout / Ranking categories: \"If appropriate, consider ordering your categories according to the statistics in one of the columns.\" Observed in 3 of 5 references (Orange's ranking exhibit, St Albans' printed ranks, BCG Iceland's ranked totals)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ws-choice-explained",
+      "rule": "When the scoring supports a choice, is the chosen option marked, and if it is not the highest total, does the block say why?",
+      "source": {
+        "id": "HMT-GREENBOOK-2026",
+        "section": "Chapter 9, Presentation of results, 9.1: \"They should also explain why the preferred option has been recommended over other potential options.\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ws-cost-apart",
+      "rule": "Is cost kept out of the weighted criteria, and shown, if at all, beside the total rather than scored as one more criterion?",
+      "source": {
+        "id": "AF-MCDA",
+        "section": "The treatment of cost in MCDA: \"cost sub-objectives should never be treated within the MCDA criteria and weights. Instead, they should be assessed within a separate cost analysis.\" 2 of 5 references weight cost as a criterion (Orange Life-Cycle Cost 15 of 100; the Omni-Means matrix lists Cost among its criteria)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ws-criteria-grouped",
+      "rule": "With more than about seven criteria, are they grouped under a few named objectives?",
+      "source": {
+        "id": "AF-MCDA",
+        "section": "Putting MCDA into practice: \"how many objectives or criteria are expected? – if there are more than around seven, consider producing a hierarchy of objectives or criteria\". St Albans groups twelve criteria under three themes and Omni-Means groups its matrix; Orange lists ten flat."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "ws-baseline-scored",
+      "rule": "Is the current or do-nothing option scored with the others and named as such, so the reader sees what the change gains?",
+      "source": {
+        "id": "HMT-GREENBOOK-2026",
+        "section": "Chapter 5, Selecting a shortlist of options, 5.18: \"The BAU provides a benchmark against which proposals can be compared.\" Observed in 1 of 5 references (Orange Option 1 – Status Quo)."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare a minimum width of 1000 px. Sample: four options (Keep in-house, Outsource, Shared service, Hybrid model) scored 0 to 100 on four weighted criteria (Service quality 30%, Delivery risk 25%, Time to launch 20%, Staff impact 25%) with a weighted total and its bar; cells and values caption 24 px Inter, headers label 24 px semibold. Option column: 'Outsource' 118.4 px + 32 px padding = 150.4; criterion columns: longest header words 'Service' 89.1, 'Delivery' 97.5, 'launch' 79.4, 'impact' 80.4, each + 32 = 474.4; total column: a 160 px bar track + 8 px gap + '100' 40.0 + 32 = 240; five 16 px gaps 80; sum 944.8 + 48 px slack = 992.8, rounded up to 1000. Height at 1000: three-line criterion headers (two lines of name and the weight) 113 px, three two-line option rows at 81 px and one at 48 px (291 px), the scale and weights note 64 px: 468 of the 680 px body. Below 1000 the total's bar track falls under 160 px or a header word breaks; refuse and name the minimum."
+    },
+    {
+      "case": "Two options",
+      "expected": "Show both with their criterion scores and totals only when the weights decide between them; otherwise set the two side by side in the comparison block's versus variant."
+    },
+    {
+      "case": "The most options",
+      "expected": "Score at most about five, the Green Book's shortlist (5.17: \"A shortlist should generally include around five options.\"); the references carry three or four. Screen a longer list first and keep it in a backup table with the same criteria and weights."
+    },
+    {
+      "case": "Many criteria",
+      "expected": "Above about seven, group criteria under a few named objectives with a weight per group, as St Albans groups twelve under three themes; above twelve, move the sub-criteria to a backup slide and show group scores."
+    },
+    {
+      "case": "Long option or criterion names",
+      "expected": "Wrap on word boundaries in the option column or the header and let the row or header band grow; keep the weight on its own line under the criterion name."
+    },
+    {
+      "case": "A missing score",
+      "expected": "Write 'Not scored' in the cell, never count it as zero, and mark that option's total as incomplete, or hold the totals until every option is scored on every criterion."
+    },
+    {
+      "case": "Totals within a few points",
+      "expected": "Say whether the ranking holds under other weights (AF-MCDA, Uncertainty and risk: \"Your review should concentrate most closely on the effect the analysis has had on the option rankings.\") and do not describe one total as a multiple of another: scores sit on an interval scale, where \"only the differences in column heights are relevant, not their ratios\"."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Options set against criteria with no weights or totals go to the options table; many items rated with Harvey balls or lights go to the scorecard; a public-spending shortlist with costs and benefits in money goes to the cost benefit block (AF-MCDA: \"It is government policy that MCDA can only be used for long list appraisal for decisions that involve public expenditure.\")."
+    }
+  ],
+  "measures": [
+    {
+      "id": "ws-total-size",
+      "what": "Size of the weighted totals against the scores they sum",
+      "how": "Take the font size of the total figures. Divide by the font size of the criterion score figures in the same rows, or of the row labels where the scores are drawn as marks.",
+      "min": 1.0,
+      "max": 1.72,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed min-max in 5 references: 1.0 in four (Orange from its raster ink, Omni-Means and St Albans in bold or plain at the body size, BCG Iceland) and 1.71 in Deloitte Red Deer, whose totals are the only figures in a row of Harvey balls; max rounded up. Experts set totals apart by position and weight more than by size."
+    }
+  ]
+}
