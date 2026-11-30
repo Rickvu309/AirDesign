@@ -153,7 +153,7 @@ type Space = 0 | `{${string}}`
 type Padding = { readonly t: Space; readonly r: Space; readonly b: Space; readonly l: Space }
 
 const gridOf =
-  (shares: readonly number[], gap: "{space.350}" | 0, padding: (kind: Parameters<Grid>[0]) => Padding): Grid =>
+  (shares: readonly number[], gap: Space, padding: (kind: Parameters<Grid>[0]) => Padding): Grid =>
   (kind) => ({
     sizing: { w: "fill", h: "hug" },
     layout: { mode: "grid", columns: shares.map((fr) => ({ fr })), rows: ["hug"], gap, padding: padding(kind) },
@@ -290,7 +290,43 @@ function optionsFrame(block: string, root: string, { rows, widths, focus }: Tabl
   }
 }
 
-function fitTable(block: string, advice: string, tree: TreeNode, theme: Theme, variables: Variables) {
+export function pairedFrame(
+  kit: Kit,
+  {
+    root,
+    sides,
+    headings,
+    pairs,
+  }: {
+    readonly root: string
+    readonly sides: readonly [string, string]
+    readonly headings: readonly [string, string]
+    readonly pairs: readonly (readonly [string, string])[]
+  },
+): LayoutFrame {
+  const grid = gridOf([1, 1], "{space.600}", (kind) => ({
+    t: kind === "head" ? 0 : "{space.250}",
+    r: 0,
+    b: "{space.250}",
+    l: 0,
+  }))
+  return {
+    type: "frame",
+    name: root,
+    props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
+    children: ruledRows(kit, {
+      header: headings.map((words, at) =>
+        kit.part("header", { name: sides[at], text: words, size: "small" }, { sizing: { w: "fill", h: "fill" } }),
+      ),
+      body: pairs.map((pair) => pair.map((words, at) => kit.part("cell", { name: sides[at], text: words }))),
+      rowNames: pairs.map((_, at) => `Pair ${String(at + 1)}`),
+      total: false,
+      grid,
+    }),
+  }
+}
+
+export function fitTable(block: string, advice: string, tree: TreeNode, theme: Theme, variables: Variables) {
   const h = Number(variables["layout.region.body.h"])
   const table = laidOut(tree, theme, h)
   if (table !== undefined && table.box.h > h)

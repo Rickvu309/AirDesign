@@ -1,0 +1,62 @@
+import { BlockPropertyError, blockRules, items, names } from "../block-props.js"
+import { defineBlock } from "./definition.js"
+import { fitTable, pairedFrame } from "./table.js"
+
+export const doAndDont = defineBlock({
+  name: "do-and-dont",
+  need: "compare",
+  purpose: "Give guidance by contrast.",
+  guidance:
+    "One to five pairs, each a do and the don't about the same thing, do on the left. Make each don't say what is wrong with it, so the reader sees the fault and its fix together. Above five pairs, split the guidance across slides by theme. Points about what is true rather than what to do go to pros and cons.",
+  layout: "grid",
+  minimum: blockRules({ w: 624 }),
+  props: {
+    headings: names(["Do", "Don’t"], { min: 2, max: 2 }),
+    pairs: items(
+      ["do", "dont"],
+      [
+        {
+          do: "State the finding in the title: “Churn fell 4 points after the new onboarding”",
+          dont: "Title the slide with its topic: “Churn update” leaves the reader to find the point",
+        },
+        {
+          do: "Round to what the decision needs: $4.2M",
+          dont: "Print every digit: $4,213,587.62 hides the size behind its precision",
+        },
+        {
+          do: "Start bars at zero so their lengths compare",
+          dont: "Cut the axis to stretch a gap: a 3% change looks like 30%",
+        },
+        {
+          do: "Name the source and its date under each chart",
+          dont: "Leave numbers unsourced: the board cannot check them",
+        },
+      ],
+      { min: 1, max: 5 },
+    ),
+  },
+  variants: [],
+  build: ({ headings, pairs }, kit) => {
+    const half = pairs.findIndex(({ do: right, dont: wrong }) => right.trim() === "" || wrong.trim() === "")
+    if (half >= 0)
+      throw new BlockPropertyError(
+        "pairs",
+        `do-and-dont: pair ${String(half + 1)} has only one half. Write both the do and the don't about the same thing; a point with no fix belongs in a warning.`,
+      )
+    const [doHeading = "", dontHeading = ""] = headings
+    return pairedFrame(kit, {
+      root: "Do and don't",
+      sides: ["Do", "Don’t"],
+      headings: [doHeading, dontHeading],
+      pairs: pairs.map(({ do: right, dont: wrong }) => [right.trim(), wrong.trim()] as const),
+    })
+  },
+  fit: (tree, theme, variables) =>
+    fitTable(
+      "do-and-dont",
+      "Keep the pairs that matter on this slide and move the rest to a second do and don't.",
+      tree,
+      theme,
+      variables,
+    ),
+})

@@ -24,6 +24,7 @@ import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
 import { compositionBar } from "./composition-bar.js"
+import { doAndDont } from "./do-and-dont.js"
 import { driverEquation } from "./driver-equation.js"
 import { flowchart } from "./flowchart.js"
 import { issueTree } from "./issue-tree.js"
@@ -35,6 +36,7 @@ import { optionsTable } from "./options-table.js"
 import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
 import { processFlow } from "./process-flow.js"
+import { prosAndCons } from "./pros-and-cons.js"
 import { roadmap } from "./roadmap.js"
 import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
@@ -53,6 +55,7 @@ const definitions = [
   columnWithLine,
   comparison,
   compositionBar,
+  doAndDont,
   driverEquation,
   flowchart,
   issueTree,
@@ -63,6 +66,7 @@ const definitions = [
   pie,
   planTable,
   processFlow,
+  prosAndCons,
   roadmap,
   shareBox,
   stackedColumn,
