@@ -28,14 +28,14 @@ export const agenda = defineBlock({
       [
         { topic: "Nordic pilot results", time: "20 min", lead: "Ana", purpose: "Information" },
         { topic: "Benelux launch and store plan", time: "25 min", lead: "Jonas", purpose: "Information" },
-        { topic: "The Germany decision", time: "30 min", lead: "Lea", purpose: "Decision" },
-        { topic: "Germany hiring in 2028", time: "15 min", lead: "Jonas", purpose: "Discussion" },
+        { topic: "Germany entry decision", time: "30 min", lead: "Lea", purpose: "Decision" },
+        { topic: "Germany hiring plan", time: "15 min", lead: "Jonas", purpose: "Discussion" },
       ],
       { min: 2, max: 7 },
       [...slots],
-      `. ${grouping}`,
+      grouping,
     ),
-    focus: text("The Germany decision", 'the topic the next section covers, or "" to leave every item plain'),
+    focus: text("Germany entry decision", 'the topic the next section covers, or "" to leave every item plain'),
   },
   variants: [],
   build: ({ items: topics, focus }, kit) => {

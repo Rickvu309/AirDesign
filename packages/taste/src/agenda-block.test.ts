@@ -55,14 +55,14 @@ const board = {
   items: [
     { topic: "Nordic pilot results", time: "20 min", lead: "Ana", purpose: "Information" },
     { topic: "Benelux launch and store plan", time: "25 min", lead: "Jonas", purpose: "Information" },
-    { topic: "The Germany decision", time: "30 min", lead: "Lea", purpose: "Decision" },
-    { topic: "Germany hiring in 2028", time: "15 min", lead: "Jonas", purpose: "Discussion" },
+    { topic: "Germany entry decision", time: "30 min", lead: "Lea", purpose: "Decision" },
+    { topic: "Germany hiring plan", time: "15 min", lead: "Jonas", purpose: "Discussion" },
   ],
   focus: "",
 }
 
 const contents = {
-  items: ["Where we stand", "The Benelux launch", "The Germany decision"].map((topic) => ({ topic })),
+  items: ["Where we stand", "The Benelux launch", "Germany entry decision"].map((topic) => ({ topic })),
   focus: "",
 }
 
@@ -127,13 +127,13 @@ describe("the agenda block", () => {
   it("keeps the slot and prints To be confirmed when one item is missing a time, a lead or a purpose", () => {
     const map = drawn({
       ...board,
-      items: [board.items[0]!, { topic: "The Germany decision", time: "", lead: "Lea", purpose: "" }],
+      items: [board.items[0]!, { topic: "Germany entry decision", time: "", lead: "Lea", purpose: "" }],
     })
     expect(map.texts("Detail")[1]).toBe("To be confirmed · Lea · To be confirmed")
   })
 
   it("lights the item in focus, mutes the rest, and leaves every item plain with no focus", () => {
-    const lit = drawn({ ...board, focus: "The Germany decision" })
+    const lit = drawn({ ...board, focus: "Germany entry decision" })
     expect(lit.inks("Topic")).toEqual([{ var: "text2" }, { var: "text2" }, { var: "accent1" }, { var: "text2" }])
     expect(lit.fills("Number")[2]).toEqual({ var: "accent1" })
     expect(lit.fills("Number")[0]).not.toEqual(lit.fills("Number")[2])
@@ -149,7 +149,7 @@ describe("the agenda block", () => {
       ...drawn({ ...board, focus }).boxes("Number"),
     ]
     for (const focus of board.items.map(({ topic }) => topic))
-      expect(places(focus), focus).toEqual(places("The Germany decision"))
+      expect(places(focus), focus).toEqual(places("Germany entry decision"))
   })
 
   it("draws its default agenda and the narrowest agenda it allows with no problems", () => {
@@ -161,7 +161,7 @@ describe("the agenda block", () => {
   it.each([
     [{ items: [...board.items, ...board.items] }, "items", "Group the topics"],
     [{ items: [board.items[0]!] }, "items", "2 to 7"],
-    [{ focus: "Germany" }, "focus", "The Germany decision"],
+    [{ focus: "Germany" }, "focus", "Germany entry decision"],
   ])("refuses %j, naming %s", (change, field, said) => {
     expect(() => block("agenda", { ...board, ...change }, { theme, size })).toThrow(
       expect.objectContaining({ field, message: expect.stringContaining(said) }),
