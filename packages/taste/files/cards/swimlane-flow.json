@@ -1,0 +1,154 @@
+{
+  "name": "swimlane-flow",
+  "kind": "block",
+  "layout": "graph",
+  "job": "A process laid across lanes, one lane per owner, with each step in the lane of whoever does it and arrows that cross lanes at hand-offs. Use it when who does each step matters as much as the order; use a process flow when one owner does every step, and a flowchart when the branches matter more than the owners.",
+  "references": [
+    {
+      "title": "KPMG for the Township of South Glengarry, Service Delivery and Process Review: Final Report (2022)",
+      "url": "https://www.southglengarry.com/media/4lqdhje5/service-delivery-and-process-review-final-report.pdf",
+      "page": 96,
+      "what was measured": "Appendix process map \"Financial Management - Property Ownership Change\" (picture of the map on the slide). Page [720, 540] pt, fitted at 2 px/pt (1440 x 1080). Three horizontal lanes (Client 115 px, Finance 175 px, Building 523 px tall) spanning x=17 to 1422 (1405 px); lane names set vertically in a 60 px band at the left (4.3% of the lane width) behind a single rule; Start and End pills, step boxes about 85 x 65 px, one diamond decision with Yes and No exits, an off-page connector, orange marks for systems; step text about 10 px (a read document)."
+    },
+    {
+      "title": "KPMG for the Township of South Glengarry, Service Delivery and Process Review: Final Report (2022)",
+      "url": "https://www.southglengarry.com/media/4lqdhje5/service-delivery-and-process-review-final-report.pdf",
+      "page": 100,
+      "what was measured": "Appendix process map \"Planning Services - Minor Variance Applications\". Same template at 2 px/pt: two lanes (Applicant, Planning) with the names in the left band, the flow running left to right and down, decisions with labelled exits, and boxed challenge notes beside the steps they concern."
+    },
+    {
+      "title": "BCG for the William and Flora Hewlett Foundation, The Open Educational Resources Ecosystem (2013)",
+      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "page": 5,
+      "what was measured": "Printed slide 4, \"Given ultimate goal, in-classroom adoption is the key metric\": three lanes named Supply, Demand and Policy in filled label boxes at the left (154.9 px wide at x=79.6), with numbered chevron steps 84.0 px tall in each lane and a hand-off from supply to demand. Page [756, 540] pt at 2 px/pt. Lanes 212.5, 267.1 and 154.2 px tall; content runs to x=1497 (lane width 1417.4 px, label share 10.9%); lane names 31.9 px horizontal, step names 28.1 px, the focus step (Adoption) 36.0 px with a heavier outline."
+    }
+  ],
+  "rules": [
+    {
+      "id": "swim-lane-per-owner",
+      "rule": "Does each lane stand for one owner (a role, team, system or organisation), named once at the start of the lane?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "10.8 Lanes: \"Lanes are used to organize and categorize Activities within a Pool ... Lanes are often used for such things as internal roles (e.g., Manager, Associate), systems (e.g., an enterprise application), an internal department (e.g., shipping, finance)\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swim-lane-full-length",
+      "rule": "Does every lane run the full length of the flow, so all lanes share one start edge and one end edge?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "10.8 Lanes: a Lane \"will extend the entire length of the Process level, either vertically ... or horizontally\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swim-step-in-one-lane",
+      "rule": "Does every step sit wholly inside one lane, with no step drawn across a lane border?",
+      "source": {
+        "id": "REF-KPMG-SOUTH-GLENGARRY-2022",
+        "section": "Every step box sits inside one lane on both KPMG maps and in BCG's three lanes; BPMN 10.8 has Lanes \"categorize Activities\", one category each. Observed in 3 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "swim-names-in-a-band",
+      "rule": "Are the lane names set in one band at the start of the lanes (left for horizontal lanes, top for vertical ones), apart from the steps?",
+      "source": {
+        "id": "REF-BCG-OER-2013",
+        "section": "Lane names in a 154.9 px band at the left (BCG) and a 60 px band at the left (KPMG). BPMN 10.8 shows the name \"as a banner on the left side ... however, this is not a requirement\". Observed in 3 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "swim-one-direction",
+      "rule": "Does the flow read in one direction along the lanes (left to right for horizontal lanes), with each hand-off drawn as an arrow that crosses into the receiving lane?",
+      "source": {
+        "id": "BPMN-FULL",
+        "section": "7.6 and 10.8: Sequence Flows \"can cross the boundaries between Lanes of a Pool\"; one reading direction per diagram, as on the flowchart card"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swim-start-and-end",
+      "rule": "Does the flow have one visible start, and does every path reach a visible end?",
+      "source": {
+        "id": "FIPS24",
+        "section": "Terminal symbol: the beginning and end of a flowchart; both KPMG maps begin with Start and end with End"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swim-decision-exits",
+      "rule": "Is every decision's exit labelled with the answer it stands for?",
+      "source": {
+        "id": "FIPS24",
+        "section": "Decision symbol: exits labelled with the conditions; KPMG labels Yes and No"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "swim-marks-explained",
+      "rule": "If some steps are marked (a pain point, a system, the focus), does a key or a note beside them say what the mark means?",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and General / meaning of shapes and colours; KPMG ties each orange mark to a boxed challenge note"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1160 x 410 px",
+      "expected": "Fit three lanes with four steps along each, and refuse a smaller box naming the minimum. Derived: a step is 200 x 88 px (three lines of 24 px text with padding); four steps with three 48 px arrow gaps are 944 px; a 160 px name band and 24 px padding at each end make 1152 px. Each lane is 88 + 2 x 24 = 136 px, so three lanes are 408 px."
+    },
+    {
+      "case": "One lane",
+      "expected": "Use a process flow, or a flowchart if it branches. A single owner needs no lanes."
+    },
+    {
+      "case": "Seven or more lanes",
+      "expected": "Six is the cap. Merge owners who act together into one lane, or split the process into phases on separate slides."
+    },
+    {
+      "case": "More than six steps along a lane",
+      "expected": "Split the process at a hand-off into two slides, or move detail into a flowchart per lane."
+    },
+    {
+      "case": "Long step names",
+      "expected": "Wrap a step to three lines and widen every step by the same amount; never shrink one step's text."
+    },
+    {
+      "case": "A step whose owner is not known",
+      "expected": "Place it in a lane named \"Owner to be agreed\" rather than in a guessed lane."
+    },
+    {
+      "case": "Every step has the same owner",
+      "expected": "Use a process flow."
+    },
+    {
+      "case": "Who sees which step matters (front stage and back stage)",
+      "expected": "Keep the lanes and order them customer, front stage, back stage, support, as a service blueprint does (NNSB)."
+    }
+  ],
+  "measures": [
+    {
+      "id": "swim-lane-name-share",
+      "what": "Width of the lane name band against the lane",
+      "how": "Divide the width of the lane name band by the full lane width.",
+      "min": 4.2,
+      "max": 14.5,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed in the cited exhibits: 4.3% (KPMG, names set vertically) and 10.9% (BCG, names horizontal). Widened to 14.5% for AirDesign's 4:3 slides: the 176 px band that holds \"Procurement\" at the 24 px floor is 14.1% of a 1248 px lane; no source pins 11%."
+    },
+    {
+      "id": "swim-lane-count",
+      "what": "Number of lanes",
+      "how": "Count the lanes.",
+      "min": 2,
+      "max": 3,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in the cited exhibits: 3, 2 and 3."
+    }
+  ]
+}

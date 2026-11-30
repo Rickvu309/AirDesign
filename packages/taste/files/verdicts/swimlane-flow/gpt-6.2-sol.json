@@ -1,0 +1,408 @@
+{
+  "block": "swimlane-flow",
+  "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+  "checklist": "sha256:66f5b8cd24bdd5648b3b051c1bdc94bc94dcda8070830ca90d93220a4a1f0836",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "swim-lane-per-owner": {
+        "answer": "yes",
+        "evidence": "The three left labels name Customer, Store team and Finance once each."
+      },
+      "swim-lane-full-length": {
+        "answer": "yes",
+        "evidence": "All three lanes align at the left edge of the pale blue-gray band and the far-right ends of the dividers."
+      },
+      "swim-step-in-one-lane": {
+        "answer": "yes",
+        "evidence": "Returns and Sees sit above the first divider, Checks and Logs sit between dividers, and Refunds sits in the bottom lane."
+      },
+      "swim-names-in-a-band": {
+        "answer": "yes",
+        "evidence": "A shaded column holds all three owner names immediately to the left of the steps."
+      },
+      "swim-one-direction": {
+        "answer": "yes",
+        "evidence": "The arrows advance to the right, crossing into Store team, Finance and then back into Customer."
+      },
+      "swim-start-and-end": {
+        "answer": "yes",
+        "evidence": "The upper lane shows one Start oval feeding a single chain that reaches the End oval."
+      },
+      "swim-decision-exits": {
+        "answer": "yes",
+        "evidence": "Checks the item connects directly to Logs the return as part of a single unbranched path."
+      },
+      "swim-marks-explained": {
+        "answer": "yes",
+        "evidence": "The action rectangles share one fill and the endpoint ovals identify themselves as Start and End."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The diagram shows a return process, and every action rectangle and endpoint oval contains a label."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The graphic shows roles handing off a return, with process steps as its nodes."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The rectangles describe actions in a return workflow, such as checking the item."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes show return actions owned by Customer, Store team or Finance."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The visible shapes are action rectangles and Start and End ovals in a process diagram."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The refund workflow is a straight chain of actions with no split or merge gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The nodes belong to a return process and share a pale blue-gray fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate lettering on the pale blue-gray lane headers, steps and endpoints measures 13.02:1."
+      }
+    },
+    "consulting": {
+      "swim-lane-per-owner": {
+        "answer": "yes",
+        "evidence": "Customer, Store team and Finance each have a single label at the left of their own row."
+      },
+      "swim-lane-full-length": {
+        "answer": "yes",
+        "evidence": "The lane dividers run from the common left edge through the full width to the right of End."
+      },
+      "swim-step-in-one-lane": {
+        "answer": "yes",
+        "evidence": "Checks and Logs fit entirely in Store team, Refunds fits in Finance and both customer actions fit in Customer."
+      },
+      "swim-names-in-a-band": {
+        "answer": "yes",
+        "evidence": "A dedicated gray column contains the three names, with Start and the action boxes to its right."
+      },
+      "swim-one-direction": {
+        "answer": "yes",
+        "evidence": "Each destination is farther right, with elbow arrows crossing lane boundaries at the three changes of owner."
+      },
+      "swim-start-and-end": {
+        "answer": "yes",
+        "evidence": "The Start and End ovals bracket the single arrow chain in the top lane."
+      },
+      "swim-decision-exits": {
+        "answer": "yes",
+        "evidence": "Every action has one outgoing arrow and none of the steps splits into alternatives."
+      },
+      "swim-marks-explained": {
+        "answer": "yes",
+        "evidence": "Every action uses the same gray rectangle, and the two ovals carry explicit endpoint labels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The workflow labels each action, including Logs the return, and labels both endpoints."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes are verbs in a customer return process across three owners."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The visible nodes are return actions such as Refunds the card."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The rectangles describe work in lane rows such as Store team and Finance."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The rectangles denote activities and the two ovals are labelled as process endpoints."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The path from Returns the item to Sees the refund contains no split or merge."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The action rectangles use the same gray fill within the owner lanes of the refund process."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on the light gray lane headers and node fills measure 15.24:1."
+      }
+    },
+    "editorial": {
+      "swim-lane-per-owner": {
+        "answer": "yes",
+        "evidence": "The left edge identifies the three lanes individually as Customer, Store team and Finance."
+      },
+      "swim-lane-full-length": {
+        "answer": "yes",
+        "evidence": "The three horizontal lanes share the left edge of the cream label strip and the right edge beyond End."
+      },
+      "swim-step-in-one-lane": {
+        "answer": "yes",
+        "evidence": "Even the taller wrapped rectangles sit entirely between their lane boundaries."
+      },
+      "swim-names-in-a-band": {
+        "answer": "yes",
+        "evidence": "All owner names are grouped in the tan band, left of the Start oval and the action area."
+      },
+      "swim-one-direction": {
+        "answer": "yes",
+        "evidence": "The brown arrows progress rightward through the lanes, including the upward crossing from Refunds to Sees."
+      },
+      "swim-start-and-end": {
+        "answer": "yes",
+        "evidence": "One top-left Start oval leads through the refund steps to the top-right End oval."
+      },
+      "swim-decision-exits": {
+        "answer": "yes",
+        "evidence": "The process follows a single route and the Checks box has only the arrow to Logs."
+      },
+      "swim-marks-explained": {
+        "answer": "yes",
+        "evidence": "The five tan action rectangles are styled alike and the distinct endpoint shapes say Start and End."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each oval and rectangle is labelled, including the wrapped label Sees the refund."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The nodes comprise a labelled return process from Start through End."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The nodes describe actions such as returning the item and logging the return."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The labelled shapes depict actions by the three lane owners."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The diagram pairs tan process rectangles with labelled Start and End ovals."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No route branches or rejoins between the two endpoint ovals."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All activity boxes in the return process have the same tan fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black lettering on tan lane headers, steps and endpoints measures 13.44:1."
+      }
+    },
+    "midnight": {
+      "swim-lane-per-owner": {
+        "answer": "yes",
+        "evidence": "The dark left column labels one Customer lane, one Store team lane and one Finance lane."
+      },
+      "swim-lane-full-length": {
+        "answer": "yes",
+        "evidence": "The row dividers begin at the same left boundary and extend to the same right boundary past End."
+      },
+      "swim-step-in-one-lane": {
+        "answer": "yes",
+        "evidence": "The dark boxes for Returns, Checks, Logs, Refunds and Sees each stay inside their own lane."
+      },
+      "swim-names-in-a-band": {
+        "answer": "yes",
+        "evidence": "A lighter navy strip at the start holds the three owner labels apart from the flow nodes."
+      },
+      "swim-one-direction": {
+        "answer": "yes",
+        "evidence": "Pale arrows always enter a node farther right and cross into the destination lane at each handoff."
+      },
+      "swim-start-and-end": {
+        "answer": "yes",
+        "evidence": "There is one Start oval at the upper left and its only path ends in the upper-right End oval."
+      },
+      "swim-decision-exits": {
+        "answer": "yes",
+        "evidence": "Each step has a single continuation, with no alternative exit at Checks or elsewhere."
+      },
+      "swim-marks-explained": {
+        "answer": "yes",
+        "evidence": "The action cards all use the same navy treatment and the distinct end shapes are labelled."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each shape in the return path has white text identifying the action or endpoint."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The graphic shows action nodes in a three-owner swimlane process."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each activity node gives a process action such as Refunds the card."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The node labels name return activities, such as checking the item, within owner lanes."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The navy diagram uses rectangles for the process actions and labelled ovals for the endpoints."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The connectors make one continuous path with no fork or join gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The return process uses the same navy fill on all five action nodes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The off-white lane, action and endpoint labels measure 14.34:1 against their navy fill."
+      }
+    },
+    "neutral": {
+      "swim-lane-per-owner": {
+        "answer": "yes",
+        "evidence": "The labels Customer, Store team and Finance appear once apiece at the start of three separate lanes."
+      },
+      "swim-lane-full-length": {
+        "answer": "yes",
+        "evidence": "The lanes share aligned left starts and continue to the same right edge, including the empty area under End."
+      },
+      "swim-step-in-one-lane": {
+        "answer": "yes",
+        "evidence": "All five pale gray action boxes clear the horizontal lane boundaries."
+      },
+      "swim-names-in-a-band": {
+        "answer": "yes",
+        "evidence": "A single pale gray band stacks the owner labels to the left of the flow."
+      },
+      "swim-one-direction": {
+        "answer": "yes",
+        "evidence": "The gray arrowheads point to the right, with the elbow connectors completing all three lane changes."
+      },
+      "swim-start-and-end": {
+        "answer": "yes",
+        "evidence": "The sole route begins at Start and reaches End after Sees the refund."
+      },
+      "swim-decision-exits": {
+        "answer": "yes",
+        "evidence": "Checks, Logs and each other activity have just one outgoing connection."
+      },
+      "swim-marks-explained": {
+        "answer": "yes",
+        "evidence": "There is no highlighted action among the matching gray rectangles, and the ovals carry endpoint labels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The workflow prints a visible name in every rectangle and oval."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The shapes are stages of a return flow across three named owners."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The rectangles state the return steps, including Logs the return and Refunds the card."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The workflow assigns activities to owner lanes such as Store team."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The shapes are process rectangles plus clearly named Start and End ovals."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The arrows connect one action to the next without a gateway or branching path."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every step in the return process has the same pale gray box fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The dark lane, action and endpoint labels on their pale gray fills measure 16.00:1."
+      }
+    },
+    "technical": {
+      "swim-lane-per-owner": {
+        "answer": "yes",
+        "evidence": "Each of the three rows begins with one owner name, Customer, Store team or Finance."
+      },
+      "swim-lane-full-length": {
+        "answer": "yes",
+        "evidence": "The lane rules span the same width from the left label band to the far right."
+      },
+      "swim-step-in-one-lane": {
+        "answer": "yes",
+        "evidence": "Checks and Logs clear both middle-row dividers, and the other activities fit entirely in their respective rows."
+      },
+      "swim-names-in-a-band": {
+        "answer": "yes",
+        "evidence": "The three names occupy one blue-gray column at the left, before any process shape."
+      },
+      "swim-one-direction": {
+        "answer": "yes",
+        "evidence": "Dark blue elbow arrows enter each receiving lane while the path progresses from left to right."
+      },
+      "swim-start-and-end": {
+        "answer": "yes",
+        "evidence": "The Start oval has a single outgoing route that terminates at the End oval."
+      },
+      "swim-decision-exits": {
+        "answer": "yes",
+        "evidence": "Every connected action continues along one route with no decision exits."
+      },
+      "swim-marks-explained": {
+        "answer": "yes",
+        "evidence": "The actions use uniform blue-gray rectangles while the ovals explicitly identify the two endpoints."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every shape contains a name, from Start through Refunds the card to End."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The process nodes show return actions across Customer, Store team and Finance."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The activity labels state what happens at each return step, such as Checks the item."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes identify workflow activities in owner lanes."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The shapes mark actions and named start and end events in a return diagram."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No connector forks or merges between Returns the item and Sees the refund."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The refund workflow uses a uniform blue-gray fill across its action boxes."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the pale blue-gray lane headers, steps and endpoint fills measures 14.79:1."
+      }
+    }
+  }
+}

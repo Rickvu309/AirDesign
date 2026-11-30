@@ -1,0 +1,384 @@
+{
+  "block": "concentric-circles",
+  "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+  "checklist": "sha256:6d008fba26425db5a732fca22b14b1724bfc1812d9e6a76dd19883f2e3afceb8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "conc-each-inside-next": {
+        "answer": "yes",
+        "evidence": "Small fleets circle sits inside Fleet leasing, which sits inside UK van market; all three are bottom-tangent but none crosses its outer ring."
+      },
+      "conc-order-core-out": {
+        "answer": "yes",
+        "evidence": "Core is Small fleets, then Fleet leasing, then UK van market outermost, values grow 0.9, 3.1, 9.6 outward."
+      },
+      "conc-every-ring-named": {
+        "answer": "yes",
+        "evidence": "Each ring carries its bold name inside its own band: UK van market, Fleet leasing, Small fleets."
+      },
+      "conc-values-printed": {
+        "answer": "yes",
+        "evidence": "GBP 9.6bn, 3.1bn and 0.9bn printed under each name, and a caption under the figure reads Circles not to scale."
+      },
+      "conc-ring-count": {
+        "answer": "yes",
+        "evidence": "Three rings are drawn, within the 2 to 5 range."
+      },
+      "conc-focus-set-apart": {
+        "answer": "yes",
+        "evidence": "Core ring has a thicker darker blue outline, the deepest fill, and the words Our focus, so it is set apart by more than colour."
+      },
+      "conc-influence-stated": {
+        "answer": "yes",
+        "evidence": "Rings are nested market subsets (market, leasing, small fleets), not influencing levels, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits inside the band of the ring it names, at the top of that band, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain terms (UK van market, Fleet leasing, Small fleets, Our focus) and there is no separate exhibit text to disagree with."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text and the caption run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest name, UK van market, is short and fits on one line, so nothing needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars in this block, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a humanist sans serif (Source Sans style)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard UK and bn appear; no new abbreviation was invented to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale to mid blue fills and slate grey caption on white all read clearly, roughly 5.5:1 or higher."
+      }
+    },
+    "consulting": {
+      "conc-each-inside-next": {
+        "answer": "yes",
+        "evidence": "Small fleets sits inside Fleet leasing inside UK van market; the circles meet at one point at the bottom but none pokes outside its outer ring."
+      },
+      "conc-order-core-out": {
+        "answer": "yes",
+        "evidence": "Reading outward the names run Small fleets, Fleet leasing, UK van market with values 0.9, 3.1, 9.6 rising in step."
+      },
+      "conc-every-ring-named": {
+        "answer": "yes",
+        "evidence": "Every ring has its bold name set inside its own band in dark text."
+      },
+      "conc-values-printed": {
+        "answer": "yes",
+        "evidence": "Each ring prints its GBP value (9.6bn, 3.1bn, 0.9bn) and the caption Circles not to scale is below."
+      },
+      "conc-ring-count": {
+        "answer": "yes",
+        "evidence": "Three rings, within 2 to 5."
+      },
+      "conc-focus-set-apart": {
+        "answer": "yes",
+        "evidence": "Core ring has a heavier bright blue outline, the strongest fill, and the label Our focus, not colour alone."
+      },
+      "conc-influence-stated": {
+        "answer": "yes",
+        "evidence": "The rings are subsets of one market, not levels that influence each other, so no influence note is needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits in the top of the band of the ring it labels, so it is clear which ring it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus); no separate exhibit text to conflict."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; each label is two or three words on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars shown, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the common UK and bn appear; nothing invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the pale periwinkle and mid blue fills and grey caption on white are all comfortably above 4.5:1."
+      }
+    },
+    "editorial": {
+      "conc-each-inside-next": {
+        "answer": "yes",
+        "evidence": "Small fleets sits within Fleet leasing within UK van market on the cream page; they touch only at the bottom point and none crosses out."
+      },
+      "conc-order-core-out": {
+        "answer": "yes",
+        "evidence": "Small fleets at the core, Fleet leasing around it, UK van market outermost, with values 0.9, 3.1, 9.6 in that order."
+      },
+      "conc-every-ring-named": {
+        "answer": "yes",
+        "evidence": "Each terracotta ring has its bold name inside its own band."
+      },
+      "conc-values-printed": {
+        "answer": "yes",
+        "evidence": "Values GBP 9.6bn, 3.1bn and 0.9bn are printed on the rings and the caption says Circles not to scale."
+      },
+      "conc-ring-count": {
+        "answer": "yes",
+        "evidence": "Three rings, within 2 to 5."
+      },
+      "conc-focus-set-apart": {
+        "answer": "yes",
+        "evidence": "Core ring has a thicker rust outline, the deepest tint, and the extra line Our focus, so more than colour marks it."
+      },
+      "conc-influence-stated": {
+        "answer": "yes",
+        "evidence": "Rings are nested market subsets, not influencing levels, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit at the top of each ring's own band, so each label clearly names its ring."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording throughout (UK van market, Fleet leasing, Small fleets, Our focus); no other exhibit text to disagree."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label and caption text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All names are short, none needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars in this block, so it does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif grotesque."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard UK and bn; no made-up abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal text on the light to mid terracotta fills and grey-brown caption on cream stay above 4.5:1 by eye."
+      }
+    },
+    "midnight": {
+      "conc-each-inside-next": {
+        "answer": "yes",
+        "evidence": "Small fleets is inside Fleet leasing which is inside UK van market on the navy page; the circles meet at the bottom but none crosses out."
+      },
+      "conc-order-core-out": {
+        "answer": "yes",
+        "evidence": "Names and values run Small fleets 0.9, Fleet leasing 3.1, UK van market 9.6 from the core outward."
+      },
+      "conc-every-ring-named": {
+        "answer": "yes",
+        "evidence": "All three rings have a bold white name inside their own band."
+      },
+      "conc-values-printed": {
+        "answer": "yes",
+        "evidence": "Each ring prints its value (GBP 9.6bn, 3.1bn, 0.9bn) and a caption reads Circles not to scale."
+      },
+      "conc-ring-count": {
+        "answer": "yes",
+        "evidence": "Three rings, within 2 to 5."
+      },
+      "conc-focus-set-apart": {
+        "answer": "yes",
+        "evidence": "Core ring has a thicker bright blue outline, the lightest fill, and the label Our focus, not colour alone."
+      },
+      "conc-influence-stated": {
+        "answer": "yes",
+        "evidence": "Rings are nested subsets of the market, not levels that influence each other, so no note is needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is placed in the top of the band of the ring it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus) and no other exhibit text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including the caption, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names; every label is a short phrase on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the common UK and bn appear; no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy and mid slate blue fills is high contrast, and the light grey caption on near-black navy is also clearly legible."
+      }
+    },
+    "neutral": {
+      "conc-each-inside-next": {
+        "answer": "yes",
+        "evidence": "Small fleets lies inside Fleet leasing inside UK van market; they are bottom-tangent with no ring crossing out of the next."
+      },
+      "conc-order-core-out": {
+        "answer": "yes",
+        "evidence": "Core is Small fleets 0.9bn, then Fleet leasing 3.1bn, then UK van market 9.6bn outermost, named in that order."
+      },
+      "conc-every-ring-named": {
+        "answer": "yes",
+        "evidence": "Each blue ring has its bold name inside its own band."
+      },
+      "conc-values-printed": {
+        "answer": "yes",
+        "evidence": "GBP values 9.6bn, 3.1bn, 0.9bn appear on the rings and the caption states Circles not to scale."
+      },
+      "conc-ring-count": {
+        "answer": "yes",
+        "evidence": "Three rings, within 2 to 5."
+      },
+      "conc-focus-set-apart": {
+        "answer": "yes",
+        "evidence": "Core ring has a thicker darker blue outline, the deepest fill, and Our focus written in it, so it is not colour alone."
+      },
+      "conc-influence-stated": {
+        "answer": "yes",
+        "evidence": "Rings are subset market layers rather than influencing levels, so the rule does not apply."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits in the top of its own ring's band, making the named ring clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording (UK van market, Fleet leasing, Small fleets, Our focus), no separate exhibit text to disagree."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and the caption run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All category names are short, none truncated or needing it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars in this block, so it does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a clean sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard UK and bn appear; nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the pale to mid periwinkle fills and mid grey caption on white are above 4.5:1 by eye."
+      }
+    },
+    "technical": {
+      "conc-each-inside-next": {
+        "answer": "yes",
+        "evidence": "Small fleets sits inside Fleet leasing inside UK van market on the off-white page; touching only at the bottom point, none crosses out."
+      },
+      "conc-order-core-out": {
+        "answer": "yes",
+        "evidence": "From the core outward: Small fleets 0.9bn, Fleet leasing 3.1bn, UK van market 9.6bn, named in that order."
+      },
+      "conc-every-ring-named": {
+        "answer": "yes",
+        "evidence": "Every ring has its bold name inside its own band."
+      },
+      "conc-values-printed": {
+        "answer": "yes",
+        "evidence": "Values GBP 9.6bn, 3.1bn and 0.9bn printed on the rings plus the caption Circles not to scale."
+      },
+      "conc-ring-count": {
+        "answer": "yes",
+        "evidence": "Three rings, within 2 to 5."
+      },
+      "conc-focus-set-apart": {
+        "answer": "yes",
+        "evidence": "Core ring has a heavier navy outline, the darkest steel-blue fill, and the label Our focus, so not colour alone."
+      },
+      "conc-influence-stated": {
+        "answer": "yes",
+        "evidence": "Rings are nested market subsets, not levels that influence each other, so no note is required."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits at the top of its own ring's band, so the ring it names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms only (UK van market, Fleet leasing, Small fleets, Our focus) with no other exhibit text to differ from."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label and caption text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names; each label is a short phrase that fits its band."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars shown, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a geometric sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the standard UK and bn; no abbreviation was invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black text on the pale to mid steel blue fills and slate caption on near-white read well above 4.5:1 by eye."
+      }
+    }
+  }
+}

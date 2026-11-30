@@ -1,0 +1,384 @@
+{
+  "block": "framework",
+  "definition": "sha256:28b869352b106bba7b1038ce25b144f48c4101bb3737eb35668c5ead662c2068",
+  "checklist": "sha256:f68c00c0139346fba413fccdc95b1c69d94a232581c6abfac8111d17a527d9c7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The blue lead line reads 'PESTLE: what drives UK heat pump demand to 2028', so the model is named."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six boxes headed Political, Economic, Social, Technological, Legal, Environmental cover all six PESTLE letters."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Top row reads Political, Economic, Social and bottom row Technological, Legal, Environmental, the P-E-S-T-L-E order."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Each of the six headers appears once with its own bordered box, and no finding is repeated in a second box."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Bullets are specific to UK heat pumps, such as 'A £7,500 grant covers each install until 2028' and 'Installers are booked eight weeks ahead'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "PESTLE has no element spanning the others, and all six boxes are equal peers in a 3 by 2 grid."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Every box holds exactly two short one-line findings under its header, so the boxes read across evenly."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items are all short subject-verb statements, e.g. 'Owners worry about noise and space' and 'Most homes keep their radiators'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The items are not a sequence or ranking, so plain bullets without numbers are right."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "All items use small round bullet dots, appropriate for unordered factors."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The blue slide line and each box header (Political, Economic and so on) introduce the bullets beneath them."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single short line such as 'Grid carbon falls each year', never more than one sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma or 'and'; lines end on the last word like '2035' or 'permission'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Every bullet uses the identical small dot, with no varying icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey text on white and bold dark headers on pale grey strips are high contrast, and the mid-blue lead line on white is well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The bright blue lead line 'PESTLE: what drives UK heat pump demand to 2028' names the framework."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "All six headers are present: Political, Economic, Social, Technological, Legal, Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right then down gives Political, Economic, Social, Technological, Legal, Environmental, the model's own order."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Six separate bordered cards, one per letter, with no duplicate header or repeated finding."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Content is about this subject, e.g. 'Installs cost £10k-£14k before the grant' and 'Most installs need no planning permission', not generic definitions."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "No PESTLE element spans the rest, so six equal peer boxes is correct."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Each card carries two one-line findings of the same kind, aligned across the row."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Both bullets in each card are short declarative clauses, e.g. 'Grid carbon falls each year' and 'One install saves 2 tonnes of CO2 a year'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are neither sequential nor ranked, so no numbering is needed or shown."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullet dots are used for every entry."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The blue title line and bold card headers lead into each bullet pair."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet fits on one line and is one sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions after any bullet."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All twelve bullets share the same small dot marker."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white and on light grey header strips is strongly contrasting, and the saturated blue lead line on white is around 6:1."
+      }
+    },
+    "editorial": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The rust-coloured line above the grid reads 'PESTLE: what drives UK heat pump demand to 2028'."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six cards titled Political, Economic, Social, Technological, Legal and Environmental, none missing or merged."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Grid order is Political, Economic, Social across the top and Technological, Legal, Environmental below, matching P-E-S-T-L-E."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Each factor has exactly one beige-headed card and no finding appears twice."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Bullets state findings for UK heat pumps, e.g. 'Sales of new gas boilers end in 2035' and 'Running costs match gas at 2026 prices'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "PESTLE has no foundation or enabler element, and all six boxes are peers in the grid."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Every card has two one-line finding bullets, so the grid scans consistently."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets share a clause structure, e.g. 'New homes must use low-carbon heat' and 'Most installs need no planning permission'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The bullets are not ordered or ranked, so there is no numbering to expect."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Standard round bullets mark all entries."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The rust title and each bold card header introduce their bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single line and a single sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Only one bullet dot style is used throughout."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream and on beige headers is high contrast, and the bold rust lead line on cream is about 5:1, above the AA bar."
+      }
+    },
+    "midnight": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The light-blue line on the navy slide reads 'PESTLE: what drives UK heat pump demand to 2028'."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "All six element headers are shown: Political, Economic, Social, Technological, Legal, Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Cards run Political, Economic, Social then Technological, Legal, Environmental, in PESTLE order."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "One rounded card per element, six in total, with no repeated content."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Findings are specific, such as 'A £7,500 grant covers each install until 2028' and 'Most homes keep their radiators'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "No PESTLE element spans the others, so six equal cards without a band is right."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Each card holds two bullet findings; only the Political first bullet wraps to a second line, but the content type is the same."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Both bullets per card are subject-verb statements, e.g. 'Installers are booked eight weeks ahead' and 'Owners worry about noise and space'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The items are not sequential or ranked, so unnumbered bullets are correct."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "All items carry round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The blue slide title and the white card headers introduce each bullet pair."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is one sentence, though 'A £7,500 grant covers each install until 2028' wraps onto two lines."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Every bullet uses the same dot marker."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white text on dark navy cards and a light periwinkle title on near-black navy are well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The blue lead line says 'PESTLE: what drives UK heat pump demand to 2028', naming the model."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six rounded cards headed Political, Economic, Social, Technological, Legal, Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Reading order across then down is P, E, S, T, L, E, not re-sorted."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Each element has one card and no content is drawn in two boxes."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Bullets give subject findings like 'New units heat water to 70°C' and 'One install saves 2 tonnes of CO2 a year'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "No element in PESTLE spans the rest; all six are peers in a 3 by 2 grid."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "All cards hold two single-line findings in the same bullet format."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items use parallel short clauses, e.g. 'Installs cost £10k-£14k before the grant' and 'Running costs match gas at 2026 prices'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The entries are not a sequence or ranking, so no numbers are required."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Unordered entries are marked with round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The blue title line and each bold header sit above and introduce the bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single short sentence on one line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "None of the bullets end with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All bullets use the same small dot, with no changing icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white and on light grey headers, plus a medium blue lead line on white at roughly 6:1, all pass AA."
+      }
+    },
+    "technical": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The dark blue heading 'PESTLE: what drives UK heat pump demand to 2028' names the framework."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Cards for Political, Economic, Social, Technological, Legal and Environmental are all present."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Top row Political, Economic, Social and bottom row Technological, Legal, Environmental follow the PESTLE sequence."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Six cards, one header each, and no finding is duplicated across cards."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Content is about UK heat pump demand, e.g. 'Sales of new gas boilers end in 2035' and 'Grid carbon falls each year', not definitions of the letters."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "PESTLE has no element that spans the others, so equal peer boxes are correct."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Each card has two bullet findings of the same kind; the Political first bullet wraps to two lines but keeps the same structure."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are parallel short clauses, e.g. 'Most homes keep their radiators' and 'New homes must use low-carbon heat'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are neither ordered nor ranked, so absence of numbering is right."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every entry uses a round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The slide title and the bold card headers introduce the bullets below them."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is one sentence, even where 'A £7,500 grant covers each install until 2028' wraps."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All bullets share one identical dot marker."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on near-white and on pale blue-grey headers, and a deep blue lead line on off-white, comfortably exceed 4.5:1."
+      }
+    }
+  }
+}
