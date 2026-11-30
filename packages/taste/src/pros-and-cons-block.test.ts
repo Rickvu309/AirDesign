@@ -1,19 +1,18 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, blocks, formats, style, variablesOf } from "./index.js"
+import { block, formats, style, variablesOf } from "./index.js"
 
 const estimate = doom.measureWith({})
-const forms = blocks().find(({ name }) => name === "pros-and-cons")!.forms
 
-function drawn(props: object, w?: number) {
+function drawn(props: object) {
   const { theme } = style("consulting")!
   const { size } = formats[0]!
   const variables = variablesOf(theme, size)
-  const tree = block("pros-and-cons", props, { theme, size, room: w === undefined ? {} : { w } })
+  const tree = block("pros-and-cons", props, { theme, size })
   const box = (tree.props as { box: doom.Box }).box
   const at = { x: Number(variables["layout.margin.side"]), y: Number(variables["layout.region.body.y"]) }
-  const placed = { ...tree, props: { ...(tree.props as object), box: { ...box, ...at, w: w ?? box.w } } }
+  const placed = { ...tree, props: { ...(tree.props as object), box: { ...box, ...at } } }
   const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [placed] }] })
   const [root] = doom.resolveSlide(fold, slides[0]!, estimate)
   const all = (node: doom.Resolved): doom.Resolved[] => [node, ...node.children.flatMap(all)]
@@ -44,15 +43,6 @@ describe("pros and cons", () => {
     expect(textOf("For title").chars).toBe("Advantages")
     expect(textOf("Against title").chars).toBe("Disadvantages")
     expect(textOf("For points").chars.split("\n")).toHaveLength(4)
-  })
-
-  it("stacks the for side above the against side in a box narrower than two sides need", () => {
-    expect(forms.map(({ form }) => form)).toEqual(["side by side", "stacked"])
-    const { layer } = drawn({}, forms[1]!.minimum.w)
-    const pros = layer("For")!.box
-    const cons = layer("Against")!.box
-    expect(pros.x).toBe(cons.x)
-    expect(pros.y + pros.h).toBeLessThan(cons.y)
   })
 
   it("names the subject once above both sides, or leaves it to the slide title", () => {

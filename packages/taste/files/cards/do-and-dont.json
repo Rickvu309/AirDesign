@@ -102,8 +102,8 @@
   ],
   "range": [
     {
-      "case": "Smallest box, 624 x 400 px",
-      "expected": "Keep the two sides side by side at about 300 px each with one divider between them. Drop the pictures and keep the paired words before letting a picture shrink below its own legibility."
+      "case": "Smallest box, 912 px wide",
+      "expected": "Keep the two sides side by side with one divider between them. Declare a minimum width of 912 px: at 624 px the sample's four pairs wrap to 845 to 925 px, past the slide's 680 px body, and they fit from 912 px in every style. Drop the pictures and keep the paired words before letting a picture shrink below its own legibility; refuse pairs that run past the body in the box they are placed in."
     },
     {
       "case": "Two items, one do and one don't",

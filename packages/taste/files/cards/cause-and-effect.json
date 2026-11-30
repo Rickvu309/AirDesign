@@ -108,8 +108,8 @@
   ],
   "range": [
     {
-      "case": "Smallest box, 1024 x 576 px",
-      "expected": "The narrowest diagram measured spans 1003.1 px (NHS England, printed slide 4), so below 1024 px the causes and the effect cannot both carry readable text on one line. Refuse a narrower box and name the minimum."
+      "case": "Smallest box, 1040 x 576 px",
+      "expected": "The narrowest diagram measured spans 1003.1 px (NHS England, printed slide 4), so below 1024 px the causes and the effect cannot both carry readable text on one line. At 1024 px the sample runs 719 px tall in midnight, past the slide's 680 px body, so declare 1040 px, where every style fits. Refuse a narrower box and name the minimum."
     },
     {
       "case": "Two causes",

@@ -33,7 +33,7 @@ const pointsIn = (property: string, written: string): readonly string[] => {
 function fitBody(tree: TreeNode, theme: Theme, variables: Variables, room: Room) {
   const h = Number(variables["layout.region.body.h"])
   const props = tree.props as Props
-  const drawn = laidOut({ ...tree, props: { ...props, box: { ...props.box, w: room.w ?? props.box.w } } }, theme, h)
+  const drawn = laidOut(tree, theme, h, room)
   if (drawn === undefined || drawn.box.h <= h) return
   const origin = props.origin as { props: Readonly<Record<string, string>> }
   const pointsOf = (property: string) => pointsIn(property, origin.props[property]!).length

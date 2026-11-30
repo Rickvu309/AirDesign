@@ -3,7 +3,7 @@ import { BlockPropertyError, blockRules, gridMost, list, share, text, type Value
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/definition.js"
 import type { states } from "../parts/status-mark.js"
-import { defineBlock, type Minimum } from "./definition.js"
+import { defineBlock, type Minimum, type Room } from "./definition.js"
 import { laidOut } from "./laid-out.js"
 import type { Need } from "./needs.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
@@ -333,9 +333,16 @@ export function pairedFrame(
   }
 }
 
-export function fitTable(block: string, advice: string, tree: TreeNode, theme: Theme, variables: Variables) {
+export function fitTable(
+  block: string,
+  advice: string,
+  tree: TreeNode,
+  theme: Theme,
+  variables: Variables,
+  room: Room,
+) {
   const h = Number(variables["layout.region.body.h"])
-  const table = laidOut(tree, theme, h)
+  const table = laidOut(tree, theme, h, room)
   if (table !== undefined && table.box.h > h)
     throw new BlockPropertyError(
       "rows",
@@ -362,13 +369,14 @@ export function tableBlock(definition: {
     props: tableProps(definition.rows),
     variants: [],
     build: (props, kit) => tableFrame(definition.name, definition.root, props, kit),
-    fit: (tree, theme, variables) =>
+    fit: (tree, theme, variables, room) =>
       fitTable(
         definition.name,
         "Keep the rows the title needs and total the rest in one row, or split the rows across slides.",
         tree,
         theme,
         variables,
+        room,
       ),
   })
 }
@@ -397,13 +405,14 @@ export function optionsBlock(definition: {
     ),
     variants: [],
     build: (props, kit) => optionsFrame(definition.name, definition.root, props, kit),
-    fit: (tree, theme, variables) =>
+    fit: (tree, theme, variables, room) =>
       fitTable(
         definition.name,
         "Keep the criteria that decide on this slide, and move the rest to a second table with the options in the same order.",
         tree,
         theme,
         variables,
+        room,
       ),
   })
 }

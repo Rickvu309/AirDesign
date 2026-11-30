@@ -44,9 +44,12 @@ const twoColumns = {
 describe("the now next later block", () => {
   for (const format of formats)
     for (const { id } of styles)
-      it(`draws in ${id} / ${format.name} with no problems at its own width and at its minimum`, () => {
-        expect(drawn({}, id, format).problems).toEqual([])
-        expect(drawn({}, id, format, least).problems).toEqual([])
+      it(`draws in ${id} / ${format.name} inside the slide's body with no problems at its own width and at its minimum`, () => {
+        const body = Number(variablesOf(style(id)!.theme, format.size)["layout.region.body.h"])
+        for (const { root, problems } of [drawn({}, id, format), drawn({}, id, format, least)]) {
+          expect(problems).toEqual([])
+          expect(root.box.h).toBeLessThanOrEqual(body)
+        }
       })
 
   it("gives each horizon a column of one width, its name as the heading, and its items in one numbered order", () => {
@@ -56,9 +59,10 @@ describe("the now next later block", () => {
     expect(titles).toEqual(["Now", "Next", "Later"])
     expect(new Set(columns.map(({ box }) => Math.round(box.w))).size).toBe(1)
     const items = columns.flatMap((column) => priorities(column))
-    expect(items.map(nameOf)).toEqual(Array.from({ length: 9 }, (_, at) => `Item ${String(at + 1)}`))
+    expect(items.map(nameOf)).toEqual(Array.from({ length: 6 }, (_, at) => `Item ${String(at + 1)}`))
+    expect(columns.map((column) => priorities(column).length)).toEqual([3, 2, 1])
     const numbers = items.map((item) => doom.propOf(stored(item.children[0]!), "text")?.paras[0]?.startAt)
-    expect(numbers).toEqual([undefined, 2, 3, 4, 5, 6, 7, 8, 9])
+    expect(numbers).toEqual([undefined, 2, 3, 4, 5, 6])
     const outcomes = items.map((item) => textOf(item.children[0]!))
     expect(outcomes.filter((outcome) => !/ \S+$/.test(outcome))).toEqual([])
     const gaps = columns.slice(1).map((column, at) => column.box.x - (columns[at]!.box.x + columns[at]!.box.w))
@@ -71,17 +75,7 @@ describe("the now next later block", () => {
     const tags = columns.flatMap((column) =>
       priorities(column).map((item) => item.children[1]!.children.map((tag) => textOf(tag))),
     )
-    expect(tags).toEqual([
-      ["Stores"],
-      ["Commercial"],
-      ["People"],
-      ["Supply chain"],
-      ["Commercial"],
-      ["Digital"],
-      ["Supply chain"],
-      ["Stores"],
-      ["Supply chain"],
-    ])
+    expect(tags).toEqual([["Stores"], ["Commercial"], ["People"], ["Commercial"], ["Digital"], ["Stores"]])
     const committed = drawn({
       ...twoColumns,
       items: [
@@ -106,6 +100,29 @@ describe("the now next later block", () => {
     const last = empty.priorities(empty.columns[2]!)
     expect(last.map(empty.nameOf)).toEqual(["Empty"])
     expect(empty.textOf(last[0]!)).toBe("Nothing planned\u00a0yet")
+  })
+
+  it("refuses items that run past the slide's body in the box it is placed in, though they fit the full width", () => {
+    const long = "Benelux shoppers reached online with next-day delivery"
+    const full = {
+      items: ["Now", "Next", "Later"].flatMap((horizon) =>
+        Array.from({ length: 3 }, (_, at) => ({
+          horizon,
+          outcome: `${long} ${String(at)}`,
+          team: "Digital",
+          date: "",
+        })),
+      ),
+    }
+    expect(drawn(full).problems).toEqual([])
+    let crowded: (Error & { field?: string }) | undefined
+    try {
+      drawn(full, "consulting", formats[0]!, least)
+    } catch (error) {
+      crowded = error as Error & { field?: string }
+    }
+    expect(crowded?.field).toBe("items")
+    expect(crowded?.message).toContain("a slide's body holds")
   })
 
   it("refuses a horizon named for a date, an item with no team, six items in a horizon, and a mostly dated plan", () => {

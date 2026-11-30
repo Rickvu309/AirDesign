@@ -120,8 +120,8 @@
   ],
   "range": [
     {
-      "case": "Smallest box, 624 px wide",
-      "expected": "Keep the two sides side by side, with one heading band height across both, down to 880 px; below that, stack them, for above against, down to 624 px. Refuse a narrower box and name the minimum."
+      "case": "Smallest box, 880 px wide",
+      "expected": "Keep the two sides side by side, with one heading band height across both, down to 880 px, and refuse a narrower box, naming the minimum. Stacking for above against does not fit: at 624 px the sample's seven points stack to 778 to 852 px, past the slide's 680 px body, and in consulting the stack runs past it at every width below 880 px."
     },
     {
       "case": "Two items, one on each side",

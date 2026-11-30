@@ -42,7 +42,7 @@ describe("a block's size", () => {
       describe(`${style} / ${format}`, () => {
         const by = agent(size)
         it.each([...blocks()])(
-          "draws $name without problems at its minimum, default and one-and-a-half size",
+          "draws $name without problems inside the slide's body at its minimum, default and one-and-a-half size",
           async ({ name: block, minimum }) => {
             const created = await by.execute(`createDeck(${JSON.stringify({ format, style })})`)
             expect(created.ok, JSON.stringify(created.fields)).toBe(true)
@@ -53,19 +53,20 @@ describe("a block's size", () => {
               const at = { x: v["layout.margin.side"], y: 0 }
               const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at })
               const { w, h } = get({ target: own }).box
-              const large = { ...at, w: Math.min(w * 1.5, v["layout.region.body.w"]), h: h * 1.5 }
+              const large = { ...at, w: Math.min(w * 1.5, v["layout.region.body.w"]), h: Math.min(h * 1.5, v["layout.region.body.h"]) }
               remove({ target: own })
               ;[{ ...at, ...${JSON.stringify(minimum)} }, { ...at, w, h }, large].map((box) => {
                 const placed = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box })
-                const { problems } = get({ target: placed })
+                const { problems, box: drawn } = get({ target: placed })
                 remove({ target: placed })
-                return problems
+                return { problems, pastTheBody: Math.max(0, Math.ceil(drawn.h - v["layout.region.body.h"])) }
               })
             `,
               deck,
             )
             expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-            expect(answer.fields.result, `${block} in ${style}`).toEqual([[], [], []])
+            const fits = { problems: [], pastTheBody: 0 }
+            expect(answer.fields.result, `${block} in ${style}`).toEqual([fits, fits, fits])
           },
         )
       })

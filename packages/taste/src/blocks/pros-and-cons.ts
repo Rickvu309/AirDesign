@@ -37,8 +37,7 @@ export const prosAndCons = defineBlock({
   guidance:
     'One subject, its points for on the left and against on the right, one point per line, at most six a side. Name the subject once: in subject, or in the slide title with subject set to "". Keep the headings a matched pair such as Advantages and Disadvantages. A side with no points reads None identified. Several options scored on shared criteria go to the options table; advice on what to do goes to do and don\'t.',
   layout: "grid",
-  minimum: { "side by side": blockRules({ w: 880 }), stacked: blockRules({ w: 624 }) },
-  forms: ["side by side", "stacked"],
+  minimum: blockRules({ w: 880 }),
   props: {
     subject: text(
       "Moving every service to one cloud provider",
@@ -55,7 +54,7 @@ export const prosAndCons = defineBlock({
     ),
   },
   variants: [],
-  build: ({ subject, headings, pros, cons }, kit, form) => {
+  build: ({ subject, headings, pros, cons }, kit) => {
     const sides = { pros: pointsOf(pros), cons: pointsOf(cons) }
     if (sides.pros.length === 0 && sides.cons.length === 0)
       throw new BlockPropertyError("pros", "pros-and-cons: give at least one point, for or against.")
@@ -84,7 +83,7 @@ export const prosAndCons = defineBlock({
             sizing: { w: "fill", h: "hug" },
             layout: {
               mode: "grid",
-              columns: form === "stacked" ? [{ fr: 1 }] : [{ fr: 1 }, { fr: 1 }],
+              columns: [{ fr: 1 }, { fr: 1 }],
               rows: ["hug"],
               gap: "{space.400}",
               padding: none,
