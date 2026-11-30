@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 
+const grayscaleAntialiasing = { willChange: "transform" } as const
+
 function skippedOf(event: Event): boolean {
   return "skipped" in event && event.skipped === true
 }
@@ -72,6 +74,7 @@ export function Filmstrip(props: {
       data-slide-card
       data-slide-thumb
       style={{
+        ...grayscaleAntialiasing,
         contentVisibility: "auto",
         containIntrinsicSize: `auto ${props.width}px auto ${props.height}px`,
         width: props.width,
