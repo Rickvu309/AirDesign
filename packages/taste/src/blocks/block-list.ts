@@ -8,6 +8,7 @@ import { checklist } from "./checklist.js"
 import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
+import { competitorGrid } from "./competitor-grid.js"
 import { compositionBar } from "./composition-bar.js"
 import { contact } from "./contact.js"
 import { customerQuote } from "./customer-quote.js"
@@ -17,6 +18,7 @@ import { decisionsNeeded } from "./decisions-needed.js"
 import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
+import { featureMatrix } from "./feature-matrix.js"
 import { findingsAndImplications } from "./findings-and-implications.js"
 import { flowchart } from "./flowchart.js"
 import { funnel } from "./funnel.js"
@@ -57,6 +59,7 @@ import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
 import { questionsAndAnswers } from "./questions-and-answers.js"
 import { rankedList } from "./ranked-list.js"
+import { rankingTable } from "./ranking-table.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
 import { scatter } from "./scatter.js"
@@ -75,9 +78,9 @@ import { takeaways } from "./takeaways.js"
 import { targetAgainstActual } from "./target-against-actual.js"
 import { textColumns } from "./text-columns.js"
 import { theAsk } from "./the-ask.js"
-import { thirtySixtyNinety } from "./thirty-sixty-ninety.js"
 import { themes } from "./themes.js"
 import { thenAndNow } from "./then-and-now.js"
+import { thirtySixtyNinety } from "./thirty-sixty-ninety.js"
 import { tiers } from "./tiers.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
@@ -96,6 +99,7 @@ export const definitions = [
   column,
   columnWithLine,
   comparison,
+  competitorGrid,
   compositionBar,
   contact,
   customerQuote,
@@ -105,6 +109,7 @@ export const definitions = [
   doAndDont,
   dotPlot,
   driverEquation,
+  featureMatrix,
   findingsAndImplications,
   flowchart,
   funnel,
@@ -145,6 +150,7 @@ export const definitions = [
   pyramid,
   questionsAndAnswers,
   rankedList,
+  rankingTable,
   recommendation,
   roadmap,
   scatter,
@@ -163,9 +169,9 @@ export const definitions = [
   targetAgainstActual,
   textColumns,
   theAsk,
-  thirtySixtyNinety,
   themes,
   thenAndNow,
+  thirtySixtyNinety,
   tiers,
   timeline,
   twoByTwo,

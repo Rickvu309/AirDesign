@@ -1,0 +1,138 @@
+import { BlockPropertyError, blockRules, filled, items, keysOf } from "../block-props.js"
+import type { Child } from "../block-tree.js"
+import { defineBlock } from "./define-block.js"
+import { gridOf, ruledRows, shared, stacked, underRule } from "./table.js"
+
+const rules = blockRules({ fewest: 3, most: 12, nameShare: 3, valueShare: 1, changeShare: 1.2 })
+const band = "{space.150}"
+const gutter = "{space.200}"
+const columns = ["Rank", "Name", "Value", "Change"] as const
+const rankBox = { x: 0, y: 0, w: "{sizing.rank}", h: 0, rotation: 0, flipH: false, flipV: false } as const
+const moved = /^([+\-−])?\s*(\d+)$/u
+const fresh = /^new$/iu
+const marks = { up: "▲", down: "▼", flat: "▶" } as const
+const figure = /-?\d[\d,]*(?:\.\d+)?/u
+
+const amountOf = (value: string) => {
+  const found = figure.exec(value.replace("−", "-"))?.[0]
+  return found === undefined ? undefined : Number(found.replaceAll(",", ""))
+}
+
+function ranksOf(values: readonly (number | undefined)[]): readonly number[] {
+  return values.map((value, at) => {
+    const first = values.findIndex((other) => other !== undefined && other === value)
+    return (first >= 0 && first < at ? first : at) + 1
+  })
+}
+
+function ordered(values: readonly (number | undefined)[]): boolean {
+  const known = values.filter((value) => value !== undefined)
+  return (
+    known.every((value, at) => at === 0 || value <= known[at - 1]!) ||
+    known.every((value, at) => at === 0 || value >= known[at - 1]!)
+  )
+}
+
+export const rankingTable = defineBlock({
+  name: "ranking-table",
+  need: "compare",
+  purpose: "Show a league table and who moved.",
+  guidance:
+    "Items in rank order, first place first, each with the value its rank rests on and its change in places since the previous edition: +3 for up three, −2 for down two, 0 for no change, new for an item not ranked before. Name the measure with its unit in measure and the edition the change counts from in change. Equal values share a rank and skip the next (3, 3, 5). A missing value reads as a dash and keeps its row. With no earlier edition use the ranked list; for ranks over three or more periods use the bump chart.",
+  layout: "grid",
+  minimum: blockRules({ w: 720 }),
+  props: {
+    name: filled("Store", "the heading of the names column"),
+    measure: filled("Net sales 2025, £M", "the measure the rank rests on, with its unit"),
+    change: filled("Places since 2024", "the heading of the change column, naming the edition it counts from"),
+    items: items(
+      ["name", "value", "change"],
+      [
+        { name: "Leeds Briggate", value: "48.2", change: "+2" },
+        { name: "Manchester Arndale", value: "45.9", change: "0" },
+        { name: "Birmingham Bullring", value: "41.3", change: "−2" },
+        { name: "Glasgow Buchanan", value: "38.7", change: "+1" },
+        { name: "Bristol Cabot", value: "36.0", change: "new" },
+        { name: "Liverpool One", value: "33.4", change: "−2" },
+        { name: "Cardiff Queen Street", value: "29.8", change: "0" },
+        { name: "Edinburgh Princes", value: "27.1", change: "+1" },
+      ],
+      { min: rules.fewest, max: rules.most },
+    ),
+  },
+  variants: [],
+  build: ({ name, measure, change: since, items: ranked }, kit) => {
+    const block = "ranking-table"
+    const values = ranked.map(({ value }) => amountOf(value))
+    if (!ordered(values))
+      throw new BlockPropertyError(
+        "items",
+        `${block}: list the items in rank order by ${measure}, first place first, so the values run one way.`,
+      )
+    const odd = ranked.find(({ change }) => !moved.test(change.trim()) && !fresh.test(change.trim()))
+    if (odd !== undefined)
+      throw new BlockPropertyError(
+        "items",
+        `${block}: ${JSON.stringify(odd.name)} gives the change ${JSON.stringify(odd.change)}. Write places moved as +3, −2 or 0, or new for an item not ranked before.`,
+      )
+    const ranks = ranksOf(values)
+    const keys = keysOf(
+      ranked.map(({ name: item }) => item),
+      (at) => `Row ${String(at + 1)}`,
+      ["Header"],
+    )
+    const aligns = { Rank: "left", Name: "left", Value: "right", Change: "left" } as const
+    const holder = (column: (typeof columns)[number], kind: "head" | "body", children: readonly Child[]): Child => ({
+      type: "frame",
+      name: column,
+      props: {
+        cell: { row: 0, col: columns.indexOf(column) },
+        ...(column === "Rank"
+          ? { box: rankBox, sizing: { w: "fixed", h: "fill" } }
+          : { sizing: { w: "fill", h: "fill" } }),
+        layout: {
+          mode: "row",
+          gap: 0,
+          padding: { t: kind === "head" ? gutter : band, r: gutter, b: band, l: column === "Change" ? gutter : 0 },
+          align: `${kind === "head" ? "bottom" : "top"}-${aligns[column]}`,
+        },
+      },
+      children,
+    })
+    const heading = (column: (typeof columns)[number], said: string) =>
+      holder(column, "head", [
+        kit.part("label", { name: "Name", text: said, size: "small", align: aligns[column], emphasis: "muted" }),
+      ])
+    const changeOf = (said: string): Child => {
+      const words = said.trim()
+      if (fresh.test(words)) return kit.part("cell", { name: "Moved", text: "New", weight: "bold" })
+      const [, sign = "", places = "0"] = moved.exec(words) ?? []
+      const mark = places === "0" ? marks.flat : sign === "+" ? marks.up : marks.down
+      return kit.part("cell", { name: "Moved", text: `${mark} ${places}` })
+    }
+    const row = ({ name: item, value, change }: (typeof ranked)[number], at: number): readonly Child[] => [
+      holder("Rank", "body", [kit.part("cell", { name: "Rank", text: String(ranks[at]), weight: "bold" })]),
+      holder("Name", "body", [kit.part("cell", { name: "Name", text: item })]),
+      holder("Value", "body", [kit.part("cell", { name: "Value", text: value, align: "end" })]),
+      holder("Change", "body", [changeOf(change)]),
+    ]
+    const grid = gridOf(["hug", ...shared([rules.nameShare, rules.valueShare, rules.changeShare])], 0, underRule)
+    return {
+      type: "frame",
+      name: "Ranking table",
+      props: {
+        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        layout: stacked,
+      },
+      children: ruledRows(kit, {
+        header: [heading("Rank", "Rank"), heading("Name", name), heading("Value", measure), heading("Change", since)],
+        body: ranked.map(row),
+        rowNames: keys.map((key) => `Item: ${key}`),
+        total: false,
+        grid,
+      }),
+    }
+  },
+  advice: "Show a stated top ten and give the field's size in the measure, such as Top 10 of 48 stores.",
+})

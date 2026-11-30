@@ -9,6 +9,7 @@ import { checklist } from "./checklist.js"
 import { column } from "./column.js"
 import { columnWithLine } from "./column-with-line.js"
 import { comparison } from "./comparison.js"
+import { competitorGrid } from "./competitor-grid.js"
 import { compositionBar } from "./composition-bar.js"
 import { contact } from "./contact.js"
 import { customerQuote } from "./customer-quote.js"
@@ -19,6 +20,7 @@ import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
 import { driverEquation } from "./driver-equation.js"
 import { goalTree } from "./goal-tree.js"
+import { featureMatrix } from "./feature-matrix.js"
 import { heroPicture } from "./hero-picture.js"
 import { findingsAndImplications } from "./findings-and-implications.js"
 import { flowchart } from "./flowchart.js"
@@ -58,6 +60,7 @@ import { progressBars } from "./progress-bars.js"
 import { prosAndCons } from "./pros-and-cons.js"
 import { pyramid } from "./pyramid.js"
 import { rankedList } from "./ranked-list.js"
+import { rankingTable } from "./ranking-table.js"
 import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
 import { scatter } from "./scatter.js"
@@ -102,6 +105,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   column,
   "column-with-line": columnWithLine,
   comparison,
+  "competitor-grid": competitorGrid,
   "composition-bar": compositionBar,
   contact,
   "customer-quote": customerQuote,
@@ -112,6 +116,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "dot-plot": dotPlot,
   "driver-equation": driverEquation,
   "goal-tree": goalTree,
+  "feature-matrix": featureMatrix,
   "hero-picture": heroPicture,
   "findings-and-implications": findingsAndImplications,
   flowchart,
@@ -151,6 +156,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "pros-and-cons": prosAndCons,
   pyramid,
   "ranked-list": rankedList,
+  "ranking-table": rankingTable,
   recommendation,
   roadmap,
   scatter,

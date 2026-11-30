@@ -1,0 +1,576 @@
+{
+  "block": "ranking-table",
+  "definition": "sha256:43de92829828f4e00d4b5c4bbff05530e39bb53904c9045af5d3267ad81e889d",
+  "checklist": "sha256:5240d159886c025b0cdbd042f5fdc032d97a1a2f60a7db8dee30d4aa9526e112",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "Rank starts at 1 and net sales descend from 48.2 for Leeds to 27.1 for Edinburgh."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "Every row begins with a bold integer in its own Rank column."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Sales are printed in each of the eight rows below “Net sales 2025, £M.”"
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Up and down triangles show direction, 0 shows no move, and New identifies Bristol."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "The change column explicitly says “Places since 2024.”"
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Manchester and Cardiff both show a sideways triangle and 0."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol Cabot shows “New” in the change column."
+      },
+      "rt-uncertainty": {
+        "answer": "yes",
+        "evidence": "The sales header names 2025 net sales in millions of pounds without indicating an estimate."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Store, sales and change data line up beneath their corresponding headers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Rank,” “Store” and “Net sales” directly describe what their columns contain."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headers and the store names read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "“Cardiff Queen Street” fits completely on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The ranking values are printed numbers, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category names are set in sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The sales heading uses the conventional monetary unit £M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate headers stand out against the white field."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The net sales figures share a right edge, and the mixed change column starts with directional symbols."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All store names start at the same left edge beneath Store."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Every net sales value has one decimal place, including 36.0."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The table shows no decimal values below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Each rank row is populated and follows the previous row with a thin rule."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Bristol is marked New and no table values are left missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark ranks, names, numbers and change markers contrast strongly with white."
+      }
+    },
+    "consulting": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "The stores appear in ranks 1 through 8, with sales declining down the entire column."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "Eight bold rank numbers sit in a dedicated column before the store names."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Every store has a printed value in the sales column headed with £M."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "The monochrome up and down triangles and explicit zero distinguish all change directions."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "“Places since 2024” gives the year used as the comparison base."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "The 0 next to a right-pointing triangle marks Manchester and Cardiff as unchanged."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "The Bristol Cabot row has a bold “New” where place changes otherwise appear."
+      },
+      "rt-uncertainty": {
+        "answer": "yes",
+        "evidence": "The metric is labelled net sales for 2025, with no estimate stated."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Rank and Store label the left columns, and the two right headings sit above their respective numbers and marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Places since 2024” describes the adjacent display of place movements."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All four headings sit on a horizontal baseline."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Manchester Arndale and Cardiff Queen Street appear in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The table uses no bars, so there are no horizontal-bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Store names display sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "£M is standard shorthand for the sales unit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The headings are dark slate against an unshaded white background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The sales column is right-aligned, and no government demonstration context is visible."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The Store column aligns every name at its left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The sales figures consistently display one digit after the decimal."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal reading is smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin light rules separate each adjacent pair of populated rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All eight stores have a sales figure and an explicit change entry or New."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black store names and figures have strong contrast against white."
+      }
+    },
+    "editorial": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "The rows progress from rank 1 at 48.2 to rank 8 at 27.1 in descending sales order."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "Each line opens with a number in the isolated Rank column."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Every entry has its numerical net sales value under the header giving £M."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Dark triangles point up, down or sideways, and the sideways ones are accompanied by 0."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "The heading names 2024 as the reference year for places."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Manchester Arndale and Cardiff Queen Street each carry a sideways triangle and zero."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "A bold New occupies Bristol Cabot's change cell."
+      },
+      "rt-uncertainty": {
+        "answer": "yes",
+        "evidence": "Net sales is shown as a reported monetary value, with no estimate identified."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "“Net sales 2025, £M” sits directly over the sales figures and “Places since 2024” over the changes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The words “Rank” and “Store” match the numbers and store names beneath them."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The row labels and headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Cardiff Queen Street fits fully within the Store column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars alongside the store names."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category names have sans serif strokes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only sales shorthand is the customary £M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark warm-gray headings remain clear on the cream background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The sales numbers have a common right edge, and the exhibit shows no UK government demonstration context."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Each name begins at one left edge under the Store header."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Sales values use one decimal place, including the trailing zero in 36.0."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The values contain no decimals smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The large horizontal gap falls inside the layout between occupied columns, and there are no empty rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All change entries contain a marked value or New, and the sales column has no gaps."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black ranks, store names and figures contrast with the pale cream."
+      }
+    },
+    "midnight": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "Leeds appears first at 48.2 and Edinburgh last at 27.1, with the intervening sales in descending order."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "The first column contains a separate bold rank number for all eight stores."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "The £M header applies to a printed 2025 sales value on every row."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "The arrows and zeros distinguish up, down and unchanged without hue, and the new row is labeled."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "The right header explicitly reads “Places since 2024.”"
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "The change entries for Manchester and Cardiff each display a right-pointing triangle and a 0."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol Cabot has a white bold “New” in its change cell."
+      },
+      "rt-uncertainty": {
+        "answer": "yes",
+        "evidence": "The column identifies net sales for a named year and does not identify the values as estimates."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The columns label distinct stacks of rank numbers, names, sales and changes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headings describe the visible data directly, including places changed since the named year."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names, figures and headers read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest store names have room to appear in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Ranks and sales are displayed as text, with no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The store names and headings have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "£M is conventional financial notation in the sales header."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light slate headings have clear contrast against the deep navy field."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The sales digits end on a shared right edge, and the image contains no government demonstration label."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The store names all align on their left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The net sales cells uniformly use one decimal place."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No number is printed as a decimal below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin lines separate adjacent ranks with no blank table rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Sales are present for every store, and Bristol's new status is explicitly printed."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White ranks and values contrast strongly with the navy background."
+      }
+    },
+    "neutral": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "Sales decrease from 48.2 to 27.1 as the rank numbers increase from 1 to 8."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "A bold rank number opens each store row in its own column."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "The sales column has one amount per store and specifies £M in its heading."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "The triangle directions and printed zero distinguish moves and unchanged rows in monochrome."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "The change heading names the base year as 2024."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Manchester and Cardiff have an explicit sideways mark and zero."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol's change entry is “New,” with no place number beside it."
+      },
+      "rt-uncertainty": {
+        "answer": "yes",
+        "evidence": "Net sales 2025 is named as the ranking measure without any estimate indicator."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Rank and Store labels sit over their own columns, and the measure and movement headings do the same."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The visible column language uses direct terms such as Store and Net sales."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text headings and store names follow horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Cardiff Queen Street appears fully spelled out in the row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear beside the category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The store labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The heading uses the established £M notation for sales measured in millions of pounds."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray headers are readable against the almost-white field."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The printed sales values align at their right edges, with no government demonstration context shown."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The store names begin on the same left alignment."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Each net sales amount displays tenths."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal entry is below one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The eight ranks follow each other with rules and padding and no inserted blank row."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "There are no empty sales or change cells, and Bristol has the explicit New marker."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark body lettering and arrows stand out clearly from the pale background."
+      }
+    },
+    "technical": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "The eight stores are numbered from 1 to 8 as 2025 net sales fall from 48.2 to 27.1."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "The bold rank numbers occupy a dedicated first column."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "All eight rows show a net sales figure under the header ending in £M."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "▲, ▼ and the sideways triangle with zero are distinguishable shapes in the same dark colour."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "“Places since 2024” identifies the previous year used for comparison."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Ranks 2 and 7 display the sideways triangle with a 0."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "The Bristol Cabot change cell contains the word “New.”"
+      },
+      "rt-uncertainty": {
+        "answer": "yes",
+        "evidence": "The table ranks by 2025 net sales with no indication that the amounts are estimates."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The store names sit below Store and the movement symbols sit under the change heading."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The exhibits use direct headings such as Rank and Places since 2024."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All visible labels read on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longer store names, including Manchester Arndale and Cardiff Queen Street, fit in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The sales measure is displayed numerically and no horizontal bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The store labels and headers use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The sales heading uses standard £M notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep slate headings are clearly visible on the light blue-gray field."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The sales numbers share a right edge, and no government demonstration framing appears."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Every store name starts at the same left position."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Values from 48.2 through 27.1 all have one decimal place."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "None of the decimal values is smaller than one."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Horizontal rules separate the eight occupied rows without extra blank rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every store has a sales amount and either a directional entry or the explicit New text."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy figures, names and marks have strong contrast on the pale background."
+      }
+    }
+  }
+}
