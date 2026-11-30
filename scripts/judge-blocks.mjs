@@ -78,7 +78,7 @@ You check slide images against yes-or-no rules. This folder holds:
 
 - \`images/\`, each a 1920 by 1080 slide that shows one block in one style, named \`<block>-<style>.png\`;
 - \`images.json\`, which names the block each image shows.
-
+${sheets.some(({ companion }) => companion !== undefined) ? `\nSome slides also show content above the block, such as a chart above a callout box, because the block qualifies it. Judge only the block \`images.json\` names, and use the content above only for rules about where the block sits.\n` : ""}
 Read only this file, \`images.json\` and the images.
 
 View every image yourself and write every answer and its evidence yourself: no script may produce answers or templated evidence.
@@ -123,9 +123,10 @@ async function render(folder, names) {
       const env = {
         ...process.env,
         JUDGE_SHOTS: JSON.stringify({
-          blocks: sheets.map(({ block, props }) => ({
+          blocks: sheets.map(({ block, props, companion }) => ({
             block,
             props,
+            companion,
             whole: taste.blocks().find(({ name }) => name === block)?.fills === "slide",
           })),
           format,

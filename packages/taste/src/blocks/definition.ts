@@ -1,0 +1,58 @@
+import { BlockPropertyError, blockRules, filled, text } from "../block-props.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({ words: 42 })
+const sentence = /^["'“‘«]?\p{Lu}[\s\S]*[.!]["'”’»]?$/u
+
+const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
+
+export const definition = defineBlock({
+  name: "definition",
+  need: "state",
+  purpose: "Introduce a word the deck relies on.",
+  guidance:
+    'Give the term, its parts spelled out when it is an acronym, and its meaning in one or two plain sentences of about forty words or fewer that say what kind of thing it is and what sets it apart, without repeating the term. Quote a borrowed meaning word for word and name its source; leave source "" for your own working definition, which the block marks as one. For many terms use a glossary.',
+  layout: "sequence",
+  minimum: blockRules({ w: 624 }),
+  props: {
+    term: filled("NRR", "the term"),
+    spelled: text("Net revenue retention", 'the acronym\'s parts spelled out, or ""'),
+    meaning: filled(
+      "It measures how much of last year’s recurring revenue the same customers still pay a year later, after upgrades, downgrades and cancellations. Above 100%, the base grows with no new customers.",
+      "one or two complete sentences",
+    ),
+    source: text(
+      "",
+      'the outside body, standard or author the meaning is quoted from, or "" for your own working definition',
+    ),
+  },
+  variants: [],
+  build: ({ term, spelled, meaning, source }, kit) => {
+    const said = meaning.trim()
+    if (!sentence.test(said))
+      throw new BlockPropertyError(
+        "meaning",
+        "definition: write the meaning as one or two complete sentences, starting with a capital and ending with a full stop.",
+      )
+    if (wordsIn(said) > rules.words)
+      throw new BlockPropertyError(
+        "meaning",
+        "definition: cut the meaning to about forty words: what kind of thing it is and what sets it apart. Move examples to the speaker notes or the next slide.",
+      )
+    return {
+      type: "frame",
+      name: "Definition",
+      props: {
+        box: { x: 0, y: 0, w: "{layout.region.reading.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        layout: { mode: "column", gap: "{space.200}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+      },
+      children: [
+        kit.part("definition", { name: "Defined", term, spelled, meaning: said, source }),
+        ...(source.trim() === ""
+          ? [kit.part("label", { name: "Working", text: "Our working definition", size: "caption", emphasis: "muted" })]
+          : []),
+      ],
+    }
+  },
+})

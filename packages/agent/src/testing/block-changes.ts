@@ -418,6 +418,18 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     resolutionLabel: "What we propose",
     resolution: "Open delivery hubs in 12 cities\nClose the 5 weakest stores",
   },
+  question: { lead: "Part 2", question: "Why do customers leave in the first month?", followUp: "" },
+  "callout-box": {
+    label: "Note",
+    note: "Figures for 2026 are estimates\nRivals' figures come from their annual reports",
+    icon: "info",
+  },
+  definition: {
+    term: "Churn",
+    spelled: "",
+    meaning: "The share of customers who stop paying in a month.",
+    source: "Finance glossary, 2026",
+  },
   "the-ask": {
     figure: "",
     ask: "Approve closing the Leeds plant by June",
