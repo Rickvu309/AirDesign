@@ -1,0 +1,552 @@
+{
+  "block": "message-with-support",
+  "definition": "sha256:24fd776801c124363cd539861844fbea493bce4cf9ced156c06eba85d3472c0a",
+  "checklist": "sha256:af7262c6c5c0071b833b0b03f587eb9a728201e385d77e5a861405d7889bb35a",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "message-support-claim": {
+        "answer": "yes",
+        "evidence": "One sentence recommends Benelux for the next 40 stores, backed by higher pilot spend per visit, comparable costs and one-day depot coverage."
+      },
+      "message-support-relevant": {
+        "answer": "yes",
+        "evidence": "Each card supplies one factor in the expansion decision: shopper spending, rents and wages, or delivery reach."
+      },
+      "message-support-equal": {
+        "answer": "yes",
+        "evidence": "The three pale blue-gray panels share a top and bottom edge, appear equally wide and each contain a bold heading followed by two lines of text."
+      },
+      "message-support-ordered": {
+        "answer": "yes",
+        "evidence": "The row moves from demand on the left to costs in the middle and supply readiness on the right."
+      },
+      "message-support-icons-all": {
+        "answer": "yes",
+        "evidence": "All three cards use headings and sentences without icons."
+      },
+      "message-support-message-first": {
+        "answer": "yes",
+        "evidence": "The Benelux sentence is above the pale cards and larger than the bold card headings."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit consists of three text cards with a visible headline and has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline recommends Benelux, with its rationale shown as prose rather than plotted findings."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible headline has 11 words and sits above prose cards rather than an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Benelux and immediately names it the right market."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical chart subtitle between the headline and the card row."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows expansion rationale in cards, with no C4 architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The middle card mentions costs in prose, and there is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is near-black navy on white, with dark card headings and blue-gray copy against pale fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading is inside the panel with its evidence, such as Ready supply directly above the Hamburg depot sentence."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Similar costs is a plain summary of the rent and wage comparison in the same card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headline, card headings and body lines are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The three card headings each fit on one line, and there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The shaded rectangles contain paragraphs and do not encode values as bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The card headings are sans serif, and there are no UK government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The cards spell out the places and business terms and use only the ordinary percent sign."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The card headings are very dark and the explanatory lines are dark blue-gray on pale blue-gray."
+      }
+    },
+    "consulting": {
+      "message-support-claim": {
+        "answer": "yes",
+        "evidence": "The single sentence selects Benelux for the next 40 stores, and the row substantiates the choice with demand, cost and supply evidence."
+      },
+      "message-support-relevant": {
+        "answer": "yes",
+        "evidence": "The 18% spending uplift, costs within 5% and one-day delivery are all pertinent to opening stores."
+      },
+      "message-support-equal": {
+        "answer": "yes",
+        "evidence": "Three equally sized gray rectangles align across the row, each with one bold heading and one two-line explanation below it."
+      },
+      "message-support-ordered": {
+        "answer": "yes",
+        "evidence": "Strong demand makes the case for the market first, followed by Similar costs and Ready supply as operating considerations."
+      },
+      "message-support-icons-all": {
+        "answer": "yes",
+        "evidence": "The gray cards contain readable text only, with no icons in their headings or body."
+      },
+      "message-support-message-first": {
+        "answer": "yes",
+        "evidence": "The large serif conclusion sits above the entire row of smaller bold headings."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A clear serif slide title is visible above the cards, and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The main takeaway is stated above three written examples, with no finding-led chart on the slide."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The 11-word Benelux recommendation is a heading over prose cards, with no ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first word names Benelux, and the phrase immediately following it conveys the recommendation."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The headline is followed directly by the three evidence cards, with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three gray boxes are business arguments with no system boundaries or architecture relationships."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The only cost figure is part of a sentence inside the center card, with no IBCS title or exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif title stands against white, and the headings and darker gray copy stand against the light-gray tiles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Strong demand sits directly over the shop-spending result inside the left tile, and each other heading is grouped the same way."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Ready supply uses ordinary words for the depot delivery capability described below it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The sans serif card text and the serif headline read on level baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The cards use short two-word headings, with no chart category names to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide presents equally sized text tiles without horizontal data bars or adjacent categories."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The card headings are sans serif and belong to prose tiles rather than a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The visible card text uses full words for the depot, market and cost measures, with no invented shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black labels and darker gray explanations stand out on the light-gray card interiors."
+      }
+    },
+    "editorial": {
+      "message-support-claim": {
+        "answer": "yes",
+        "evidence": "One sentence makes the Benelux expansion recommendation, and the cards substantiate it with evidence about shoppers, expenses and depot access."
+      },
+      "message-support-relevant": {
+        "answer": "yes",
+        "evidence": "The Antwerp pilot shows spending, the Nordic comparison benchmarks costs, and Hamburg coverage addresses delivery."
+      },
+      "message-support-equal": {
+        "answer": "yes",
+        "evidence": "The square-corner beige panels have matching widths and heights, each with a bold heading above two lines of copy."
+      },
+      "message-support-ordered": {
+        "answer": "yes",
+        "evidence": "The row leads with market demand, then checks operating costs and ends with supply feasibility."
+      },
+      "message-support-icons-all": {
+        "answer": "yes",
+        "evidence": "The contents of every beige panel are fully expressed in words, with no icon beside any heading."
+      },
+      "message-support-message-first": {
+        "answer": "yes",
+        "evidence": "The prominent serif Benelux line appears above the beige panels and is larger than their sans serif headings."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide has one visible heading over the text panels and contains no statistical plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The sentence above the panels states a market recommendation, and the findings appear in prose."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline fits in 11 words, and the slide contains no ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Benelux and the market recommendation come before the scope of the next 40 stores."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The percentages occur in the panel sentences, and there is no subtitle for a statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three panels describe expansion considerations and show no C4 elements or connections."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Rents and wages appear in one prose panel rather than an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is very dark against off-white, and the beige panels carry near-black headings and dark brown-gray body text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Similar costs heading sits inside the same beige rectangle as the rent and wage comparison it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The three headings use plain terms that correspond to what the paragraphs discuss: shoppers, costs and supply."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headings and both lines of each panel's copy are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The headings are short and fully visible, and the panels contain no plotted categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The three beige panels hold text and there are no horizontal bars to label."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The panels have sans serif headings and no government chart categories."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The panel copy gives the place names and cost terms in full, with conventional percent notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The beige fills sit behind near-black headings and dark brown-gray explanations."
+      }
+    },
+    "midnight": {
+      "message-support-claim": {
+        "answer": "yes",
+        "evidence": "The one-line recommendation names Benelux for the next 40 stores, supported by higher spend per visit, similar costs and one-day supply."
+      },
+      "message-support-relevant": {
+        "answer": "yes",
+        "evidence": "The cards contain three directly relevant expansion facts: a shopper-spend comparison, a local cost comparison and the depot's delivery reach."
+      },
+      "message-support-equal": {
+        "answer": "yes",
+        "evidence": "The three rounded navy cards share dimensions and align their bold headings and two-line bodies in the same positions."
+      },
+      "message-support-ordered": {
+        "answer": "yes",
+        "evidence": "The evidence progresses from shopper demand at left to cost feasibility in the middle and delivery at right."
+      },
+      "message-support-icons-all": {
+        "answer": "yes",
+        "evidence": "Each navy card can be understood from its heading and copy alone, and none shows an icon."
+      },
+      "message-support-message-first": {
+        "answer": "yes",
+        "evidence": "The white recommendation starts above the cards and is larger than Strong demand, Similar costs and Ready supply."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The white Benelux headline is clearly visible above three prose cards, with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide gives the conclusion as large white text and presents the evidence in sentences without a plotted exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline is 11 words, and there is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with Benelux and the statement that it is the right market."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no chart subtitle in the space between the headline and the navy cards."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The row describes business considerations with no C4 diagram or architecture elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The cost comparison appears as a single sentence in the center card, with no IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline and card headings are near-white against dark navy, and the light blue-gray body copy is clearly lighter than the card fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Ready supply is grouped with the one-day depot sentence in the right-hand navy card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Similar costs labels the comparison of rents and wages using the same everyday business vocabulary as the copy."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All three white headings and their light blue-gray explanations read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The card headings fit on one line, and there are no chart category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rounded navy shapes are cards with text rather than bars with category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The card headings are sans serif, and the slide has no UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels spell out demand, costs and supply, and the supporting copy adds no shortened technical term."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white heading letters and light blue-gray body letters stand out from the dark blue card surfaces."
+      }
+    },
+    "neutral": {
+      "message-support-claim": {
+        "answer": "yes",
+        "evidence": "The headline is a single recommendation for the next 40 stores, backed by evidence on spending, operating costs and depot service."
+      },
+      "message-support-relevant": {
+        "answer": "yes",
+        "evidence": "Spending per visit, rent and wage parity, and one-day reach each bear on the choice of Benelux."
+      },
+      "message-support-equal": {
+        "answer": "yes",
+        "evidence": "The equally wide rounded cards align top and bottom and each put a bold heading over a two-line statement."
+      },
+      "message-support-ordered": {
+        "answer": "yes",
+        "evidence": "The case starts with the customer opportunity and moves through operating cost to logistics."
+      },
+      "message-support-icons-all": {
+        "answer": "yes",
+        "evidence": "Each of the three rounded tiles consists of a heading and an explanation, without an icon."
+      },
+      "message-support-message-first": {
+        "answer": "yes",
+        "evidence": "The larger Benelux sentence sits on the white canvas above the row of smaller card headings."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide has an identifiable title above written evidence and contains no chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the expansion decision and the exhibit consists of written evidence cards."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible title contains 11 words, and no ONS chart is shown."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The market name and recommendation appear at the front of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The light-gray tiles begin directly below the headline, without a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three rounded panels describe demand, costs and supply with no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The cost statement sits in a business rationale card and is the only cost exhibit content."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline sits on white, while dark headings and dark gray copy sit on pale gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits in the same rounded card as the text it names, including Strong demand above the Antwerp spending comparison."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The demand, cost and supply labels are plain summaries of the three paragraphs directly beneath them."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The title, labels and body text all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All three two-word labels fit cleanly inside their cards, and there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rounded rectangles are containers for text and there are no bar category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The visible card titles are sans serif, and no government chart categories appear."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The prose spells out Antwerp, Hamburg and the Nordics and uses only conventional symbols for percentages."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark card headings and gray explanatory lines are distinct from the very light gray card fills."
+      }
+    },
+    "technical": {
+      "message-support-claim": {
+        "answer": "yes",
+        "evidence": "One sentence chooses Benelux for the next 40 stores and the three cards give reasons based on shopper spend, costs and delivery."
+      },
+      "message-support-relevant": {
+        "answer": "yes",
+        "evidence": "The numeric comparisons address demand and operating costs, while the one-day depot reach addresses supply feasibility."
+      },
+      "message-support-equal": {
+        "answer": "yes",
+        "evidence": "The three light blue cards are the same size, with a bold heading and a two-line explanation in each."
+      },
+      "message-support-ordered": {
+        "answer": "yes",
+        "evidence": "Demand comes first, cost comparison second and the ability to supply stores third."
+      },
+      "message-support-icons-all": {
+        "answer": "yes",
+        "evidence": "The compact blue cards show text alone, and every heading can be read without a graphic."
+      },
+      "message-support-message-first": {
+        "answer": "yes",
+        "evidence": "The bold Benelux sentence sits above the card row and is clearly larger than its headings."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A visible title heads the slide, with the figures 18% and 5% embedded in prose and no statistical chart present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the market decision above written supports, with no general-audience finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title runs to 11 words and heads three cards without an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with Benelux and its suitability before mentioning the number of stores."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle appears, and the market and comparisons are named in the text cards."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three cards describe retail expansion and show no components, boundaries or arrows for a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The rent and wage comparison is written in the Similar costs card, with no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy headline sits on a very pale blue-gray canvas, with dark headings and blue-gray body copy on pale cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is contained in the matching card, such as Similar costs with the Nordic rent and wage comparison."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use everyday words for the measures and capabilities described in their paragraphs."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The compact card headings and copy are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The fully spelled-out two-word headings fit the cards, and there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The three wide shapes contain prose, and the slide has no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The support headings use sans serif type, with no UK government chart on the slide."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The card text spells out the geographic and operating terms and uses standard percentage notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black navy headings and darker blue-gray copy have clear contrast against the pale blue-gray cards."
+      }
+    }
+  }
+}

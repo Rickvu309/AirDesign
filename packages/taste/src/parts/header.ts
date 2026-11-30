@@ -1,4 +1,4 @@
-import { choice, emphasis, emphases, text } from "../block-props.js"
+import { choice, emphasis, emphases, level, text } from "../block-props.js"
 import { definePart } from "./definition.js"
 import { textLayer } from "./text-layer.js"
 
@@ -12,6 +12,7 @@ export const header = definePart({
     emphasis,
     size: choice(["minor", "smaller", "small", "regular", "large"], "regular"),
     lastWords: choice(["apart", "together"], "apart"),
+    lines: level(0, 16),
   },
   variants: emphases,
   settings: {
@@ -23,6 +24,10 @@ export const header = definePart({
       large: { style: "display" },
     },
   },
-  build: ({ size, lastWords, ...words }, { sizes }) =>
-    textLayer(words, { ...sizes[size], lastWordsTogether: lastWords === "together" }),
+  build: ({ size, lastWords, lines, ...words }, { sizes }) =>
+    textLayer(words, {
+      ...sizes[size],
+      lastWordsTogether: lastWords === "together",
+      ...(lines === 0 ? {} : { lines }),
+    }),
 })

@@ -32,6 +32,16 @@ describe("the agent words each problem Doom measures", () => {
       "t:6: its words need 60 px of height and its box holds 30, so they spill out; make the box at least 60 tall or cut words.",
     ],
     [
+      "words past the one line they keep",
+      { code: "overflow", node: id, need: 60, room: 30, lines: 1 },
+      "t:6: its words run past the 1 line they keep; cut words.",
+    ],
+    [
+      "words past the two lines they keep",
+      { code: "overflow", node: id, need: 90, room: 60, lines: 2 },
+      "t:6: its words run past the 2 lines they keep; cut words.",
+    ],
+    [
       "a frame too short for the words it holds",
       { code: "overflow", node: figures, need: 449, room: 420 },
       `Figures (${figures}): the words it holds need 449 px of height and it has 420, so they spill out; give it 29 px more height or cut words.`,

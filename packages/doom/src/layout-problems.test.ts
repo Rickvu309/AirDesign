@@ -85,6 +85,14 @@ describe("layout problems: what a slide paints wrong, measured with the deck's f
     expect(found([label("title", "aaaa bbbb cccc dddd", { box: spot(100, 100, 200, 30) })]).problems).toEqual([])
   })
 
+  it("names words drawn in full past their paragraph's most lines, by the height of the lines it may take", () => {
+    const { ids, problems } = found([
+      label("title", "aaaa bbbb cccc dddd", { box: spot(100, 100, 200, 30) }, { paras: [{ maxLines: 1 }] }),
+      label("note", "aaaa", { box: spot(100, 300, 200, 30) }, { paras: [{ minLines: 2, maxLines: 2 }] }),
+    ])
+    expect(problems).toEqual([{ code: "overflow", node: ids.title, need: 60, room: 30, lines: 1 }])
+  })
+
   it("names words that run into a layer painted over them, where they meet", () => {
     const { ids, problems } = found([
       label("title", "aaaa bbbb cccc dddd", { box: spot(100, 100, 200, 60) }),

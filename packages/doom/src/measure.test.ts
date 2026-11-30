@@ -73,6 +73,15 @@ describe("measureWith", () => {
     expect(result.h).toBe(3 * lineHeight)
   })
 
+  it("keeps room for a paragraph's fewest lines, at its line height, and lets a longer paragraph take its own", () => {
+    const short = measure(words("one\ntwo", { paras: [{ minLines: 3 }, {}] }), plain, null)
+    expect(short.lines.map(({ y }) => y)).toEqual([0, 3 * lineHeight])
+    expect(short.h).toBe(4 * lineHeight)
+    const long = measure(words("aaaa bbbb cccc", { paras: [{ minLines: 2 }] }), plain, 80)
+    expect(long.lines).toHaveLength(3)
+    expect(long.h).toBe(3 * lineHeight)
+  })
+
   it("measures a bold span with the bold face and sizes the line by its largest run", () => {
     const widths: FontWidths = { "Inter|bold": { ascent: 0.9, descent: 0.2, advances: { b: 1 } } }
     const text = words("ab", { spans: [{ end: 1 }, { end: 2, bold: true, size: 40 }] })

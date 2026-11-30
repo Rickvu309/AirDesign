@@ -10,15 +10,17 @@ const themeOf = (id: string) => styles.find((style) => style.id === id)!.theme
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object, look = "neutral") {
+function drawn(props: object, look = "neutral", room?: { readonly w: number }) {
   const theme = themeOf(look)
-  const grown = doom.doomFromTree({
-    theme,
-    size,
-    slides: [{ children: [block("message-with-support", props, { theme, size })] }],
-  })
+  const placed = block("message-with-support", props, { theme, size, ...(room === undefined ? {} : { room }) })
+  const roomed =
+    room === undefined
+      ? placed
+      : { ...placed, props: { ...(placed.props as doom.Props), box: { ...(placed.props as doom.Props).box, ...room } } }
+  const grown = doom.doomFromTree({ theme, size, slides: [{ children: [roomed] }] })
   const boxes = new Map<string, Box>()
   const sizes = new Map<string, number>()
+  const lines = new Map<string, number>()
   const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }, path: string) => {
     for (const node of resolved) {
       const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
@@ -26,6 +28,7 @@ function drawn(props: object, look = "neutral") {
       boxes.set(name, box)
       const run = node.text?.lines.flatMap((line) => line.runs).find((each) => each.text.trim() !== "")
       if (run !== undefined) sizes.set(name, run.size)
+      if (node.text !== null) lines.set(name, node.text.lines.length)
       walk(node.children, box, `${name}/`)
     }
   }
@@ -33,9 +36,10 @@ function drawn(props: object, look = "neutral") {
   const named = (pattern: RegExp) => [...boxes].filter(([name]) => pattern.test(name)).map(([, box]) => box)
   return {
     supports: named(/^Message with support\/Supports\/Support: [^/]+$/),
-    headings: named(/^Message with support\/Supports\/Heading: [^/]+$/),
-    bodies: named(/^Message with support\/Supports\/Body: [^/]+$/),
+    headings: named(/^Message with support\/Supports\/Support: [^/]+\/(Header\/)?Heading$/),
+    bodies: named(/^Message with support\/Supports\/Support: [^/]+\/Body$/),
     icons: named(/\/Icon$/),
+    lines: (pattern: RegExp) => [...lines].filter(([name]) => pattern.test(name)).map(([, count]) => count),
     size: (name: string) => sizes.get(name),
     problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
   }
@@ -49,20 +53,35 @@ const supports = [
 const withIcons = (...names: readonly string[]) =>
   supports.map((support, at) => ({ ...support, icon: names[at] ?? "" }))
 
+const headingLines = /\/Support: [^/]+\/Heading$/
+
 describe("message with support", () => {
-  it("draws each support as one card of equal size, its heading band as tall as the tallest, so the bodies start level", () => {
-    const drawing = drawn({ supports })
-    expect(new Set(drawing.supports.map(({ w, h }) => `${String(w)}x${String(h)}`)).size).toBe(1)
-    expect(new Set(drawing.headings.map(({ h }) => h)).size).toBe(1)
-    expect(new Set(drawing.bodies.map(({ y }) => y)).size).toBe(1)
-    drawing.supports.forEach((card, at) => {
-      const body = drawing.bodies[at]!
-      expect(body.y).toBeGreaterThan(drawing.headings[at]!.y)
-      expect(body.y + body.h).toBeLessThanOrEqual(card.y + card.h)
-      expect(drawing.headings[at]!.y).toBe(card.y)
-    })
-    expect(drawing.problems()).toEqual([])
-  })
+  it.each([
+    ["one line, as the sample's headings take", {}, undefined, [1, 1, 1]],
+    ["two lines, where one heading wraps", { supports }, 1200, [1, 2, 1]],
+    [
+      "three lines, where a heading of three words wraps to three",
+      { supports: [...supports, { heading: "Loyal staff", body: "Nine in ten managers move with us", icon: "" }] },
+      1200,
+      [1, 3, 1, 1],
+    ],
+  ] as const)(
+    "holds each support's heading and body in one card, every heading band %s, so the bodies start level",
+    (_, props, width, wrapped) => {
+      const drawing = drawn(props, "neutral", width === undefined ? undefined : { w: width })
+      expect(drawing.lines(headingLines)).toEqual(wrapped)
+      expect(new Set(drawing.supports.map(({ w, h }) => `${String(w)}x${String(h)}`)).size).toBe(1)
+      expect(new Set(drawing.headings.map(({ h }) => h)).size).toBe(1)
+      expect(new Set(drawing.bodies.map(({ y }) => y)).size).toBe(1)
+      drawing.supports.forEach((card, at) => {
+        const [heading, body] = [drawing.headings[at]!, drawing.bodies[at]!]
+        expect(heading.y).toBeGreaterThan(card.y)
+        expect(body.y).toBeGreaterThan(heading.y + heading.h)
+        expect(body.y + body.h).toBeLessThan(card.y + card.h)
+      })
+      expect(drawing.problems()).toEqual([])
+    },
+  )
 
   it.each([2, 3, 4])("draws %i supports in equal columns", (count) => {
     const drawing = drawn({
@@ -79,9 +98,9 @@ describe("message with support", () => {
   it("sets the message larger than every support heading, and each body at its heading's size", () => {
     for (const { id } of styles) {
       const drawing = drawn({}, id)
-      const heading = drawing.size("Message with support/Supports/Heading: Strong demand/Heading")!
+      const heading = drawing.size("Message with support/Supports/Support: Strong demand/Heading")!
       expect(drawing.size("Message with support/Message")!, id).toBeGreaterThan(heading)
-      expect(drawing.size("Message with support/Supports/Body: Strong demand/Body")!, id).toBe(heading)
+      expect(drawing.size("Message with support/Supports/Support: Strong demand/Body")!, id).toBe(heading)
     }
   })
 
