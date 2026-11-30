@@ -21,6 +21,7 @@ import { bar } from "./bar.js"
 import { column } from "./column.js"
 import { comparison } from "./comparison.js"
 import { driverEquation } from "./driver-equation.js"
+import { flowchart } from "./flowchart.js"
 import { issueTree } from "./issue-tree.js"
 import { keyboardShortcuts } from "./keyboard-shortcuts.js"
 import { kpi } from "./kpi.js"
@@ -44,6 +45,7 @@ const definitions = [
   column,
   comparison,
   driverEquation,
+  flowchart,
   issueTree,
   keyboardShortcuts,
   kpi,
