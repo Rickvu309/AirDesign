@@ -19,7 +19,7 @@ export const missingFaceRequest: LayoutRequest = { family: fallbackFont, weight:
 
 export function servedLayout(
   engine: FontLayoutEngine,
-  { text, runs, width, emergency, twoLines }: Paragraph,
+  { text, runs, width, emergency, twoLines, pretty }: Paragraph,
   locale: string,
   get: (request: LayoutRequest) => LayoutFace | null | undefined,
 ): (NonNullable<ReturnType<FontLayoutEngine["flow"]>> & { readonly pending?: true }) | undefined {
@@ -70,6 +70,7 @@ export function servedLayout(
     width,
     emergency,
     twoLines,
+    ...(pretty === undefined ? {} : { pretty }),
     missingFace,
   })
   return result === undefined || !waiting ? result : { ...result, pending: true }

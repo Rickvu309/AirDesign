@@ -16,7 +16,7 @@ function firstAfter(offsets: readonly number[], target: number): number {
 }
 
 export function flowWith(layout: FontLayout, directionOf: (text: string) => "ltr" | "rtl"): FontLayoutEngine["flow"] {
-  return ({ paragraph, width, emergency, twoLines, missingFace }) => {
+  return ({ paragraph, width, emergency, twoLines, pretty = false, missingFace }) => {
     const { text } = paragraph
     const direction = paragraph.direction === "auto" ? directionOf(text) : paragraph.direction
     const atSource = (offset: number) => paragraph.sourceOffsetByTextOffset[offset] ?? offset
@@ -81,6 +81,7 @@ export function flowWith(layout: FontLayout, directionOf: (text: string) => "ltr
     }
 
     const lines: ShapedLine[] = []
+    const starts: number[] = []
     let start = 0
     let next = 0
     let grapheme = 1
@@ -91,6 +92,7 @@ export function flowWith(layout: FontLayout, directionOf: (text: string) => "ltr
         const last = firstAfter(graphemes, emergencyEnd) - 1
         const short = fit(start, graphemes, grapheme, last)
         if (short === undefined) return undefined
+        starts.push(start)
         start = graphemes[short.at]!
         lines.push(short.line)
         if (start === emergencyEnd) next++
@@ -103,10 +105,23 @@ export function flowWith(layout: FontLayout, directionOf: (text: string) => "ltr
         emergencyEnd = end
         continue
       }
+      starts.push(start)
       lines.push(best.line)
       start = end
       next = best.at + 1
     }
+    if (pretty) keepLastWordCompany()
     return { direction, lines, ...(twoLineWidth === undefined ? {} : { twoLineWidth }) }
+
+    function keepLastWordCompany() {
+      const [before, last] = starts.slice(-2)
+      if (before === undefined || last === undefined || emergencyEnd > before) return
+      if (ends.some((end) => end > last && end < text.length) || text[last - 1] === "\n") return
+      const earlier = ends.filter((end) => end > before && end < last).at(-1)
+      if (earlier === undefined) return
+      const [above, below] = [shape(before, earlier), shape(earlier, text.length)]
+      if (above === undefined || below === undefined || below.advance > width) return
+      lines.splice(-2, 2, above, below)
+    }
   }
 }

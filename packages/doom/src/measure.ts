@@ -1,5 +1,5 @@
 import { graphemes } from "./graphemes.js"
-import { type FontWidths, type Glyph, fontFace, isCjk, spansOf, wordBoundary } from "./line-breaks.js"
+import { type FontWidths, type Glyph, type LineSpan, fontFace, isCjk, spansOf, wordBoundary } from "./line-breaks.js"
 import { paintedFace } from "./painted-face.js"
 import { listNumbers } from "./list-numbers.js"
 import { resolveColor } from "./color.js"
@@ -58,6 +58,7 @@ export type MeasureLayout = (
   paragraph: MeasureParagraph & {
     readonly emergency: boolean
     readonly twoLines: boolean
+    readonly pretty?: boolean
   },
 ) => ShapedParagraph | undefined
 
@@ -154,6 +155,20 @@ const trimmedWidth = (glyphs: readonly Glyph[], from: number, to: number): numbe
     tail = glyph.char === space ? tail + glyph.width : 0
   }
   return width - tail - (glyphs[from]?.join ?? 0)
+}
+
+const wordStarts = (glyphs: readonly Glyph[], from: number, to: number): readonly number[] =>
+  Array.from({ length: Math.max(0, to - from) }, (_, at) => from + at).filter(
+    (at) => at > 0 && glyphs[at - 1]!.char === space && glyphs[at]!.char !== space,
+  )
+
+function keepLastWordCompany(spans: readonly LineSpan[], glyphs: readonly Glyph[], room: number): readonly LineSpan[] {
+  const [before, last] = spans.slice(-2)
+  if (before === undefined || last === undefined || before.forced) return spans
+  if (wordStarts(glyphs, last.start + 1, last.end).length > 0) return spans
+  const earlier = wordStarts(glyphs, before.start + 1, last.start).at(-1)
+  if (earlier === undefined || trimmedWidth(glyphs, earlier, last.end) > room) return spans
+  return [...spans.slice(0, -2), { ...before, end: earlier }, { ...last, start: earlier }]
 }
 
 function twoLineWidth(glyphs: readonly Glyph[]): number {
@@ -292,6 +307,7 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
               ...(text.language === undefined || text.language === "und" ? {} : { locale: text.language }),
               twoLines: mayFit,
               emergency: !words,
+              ...(para?.wrap === "pretty" ? { pretty: true } : {}),
             })
       const glyphs: Glyph[] = []
       let previous: { readonly look: CasedLook; readonly char: string } | undefined
@@ -367,7 +383,8 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
               twoLines: false,
             })
       const labelFace = labelLayout?.lines[0]?.faces[0]?.face
-      const spans = shaped?.lines ?? spansOf(glyphs, room, room, words)
+      const greedy = (): readonly LineSpan[] => spansOf(glyphs, room, room, words)
+      const spans = shaped?.lines ?? (para?.wrap === "pretty" ? keepLastWordCompany(greedy(), glyphs, room) : greedy())
       for (const [spanIndex, span] of spans.entries()) {
         const runs = "advance" in span && paragraph !== undefined ? shapedRuns(paragraph, span, looks, chars) : []
         for (let at = span.start; !("advance" in span) && at < span.end; at += 1) {

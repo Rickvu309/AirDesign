@@ -207,6 +207,43 @@ test("flows served text around URLs, spaces and discretionary hyphens", async ()
   expect(flow("a🫠b", Infinity)?.lines[0]?.display).toBe("a?\u2060b")
 })
 
+test("moves a word down so a pretty paragraph's last line never holds one word alone", async () => {
+  const layout = await loadFontLayout()
+  const face = await layout.prepareFace({
+    revision: fontRevision,
+    key: "geist",
+    axes: {},
+    read: () => readFile(new URL("../../../apps/api/fonts/Geist[wght].ttf", import.meta.url)),
+  })
+  const text = "Sent to your bank account on the first working day of every month"
+  const flow = (width: number, pretty: boolean) =>
+    layout.flow({
+      paragraph: {
+        text,
+        locale: "und",
+        direction: "auto",
+        sourceOffsetByTextOffset: [],
+        runs: [{ range: { start: 0, end: text.length }, size: 44, tracking: 0, faces: [face] }],
+      },
+      width,
+      emergency: true,
+      twoLines: false,
+      pretty,
+      missingFace: face,
+    })!
+  const lastWords = (width: number, pretty: boolean) => {
+    const { range } = flow(width, pretty).lines.at(-1)!
+    return text.slice(range.start, range.end).trim().split(" ").length
+  }
+  const lone = Array.from({ length: 120 }, (_, at) => 300 + at * 10).filter((width) => lastWords(width, false) === 1)
+  expect(lone.length).toBeGreaterThan(0)
+  for (const width of lone) {
+    expect(lastWords(width, true), `${String(width)} px`).toBe(2)
+    for (const line of flow(width, true).lines) expect(line.advance).toBeLessThanOrEqual(width)
+    expect(flow(width, true).lines).toHaveLength(flow(width, false).lines.length)
+  }
+})
+
 test("keeps pinned faces above the soft budget and admits more only after a pin is released", async () => {
   await loadFontLayout()
   const bytes = await readFile(narrow)
