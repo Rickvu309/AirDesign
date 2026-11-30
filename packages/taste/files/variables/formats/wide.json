@@ -12,6 +12,7 @@
   "layout.region.statement.w": 1440,
   "layout.region.matrix.w": 760,
   "layout.region.pie.w": 960,
+  "layout.region.figurePicture.h": 560,
   "layout.region.kpi.w": 480,
   "layout.region.callout.w": 720,
   "layout.region.checklist.w": 1120,
