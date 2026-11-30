@@ -1,0 +1,768 @@
+{
+  "block": "value-chain",
+  "definition": "sha256:236c9b8dc087993d1561486b085a7e547061f5764ba3234e597e8740a888b476",
+  "checklist": "sha256:47ae3d268c4a1b0019c20ca93531fd7d2add04cde14a8b66c6cb0e5ac7a4d264",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Growing, Exporting, Roasting, Retailing run left to right from bean source to the cafe and shop that serve the end customer."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four chevrons are shown, within 3 to 10."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "All four light-blue chevrons sit at the same height (y about 380-450) and each notch abuts the next."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Each stage has its percent line and two numbered steps directly below it, left-aligned and inside the chevron width."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "'Across every stage: fair-trade certification and bean tracing' is one full-width grey band above the chain, not a chevron."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Each stage carries a share label: 10%, 6%, 24% and 60% of the price."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Growing, Exporting, Roasting, Retailing are all -ing verb forms naming stages of the coffee chain."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each percent label sits directly under its own chevron, so it is clear which stage it belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Stage names and step text use the same plain words (beans, roast, cup)."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Stage names are single short words; no long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on this slide, rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used; the only symbol is the % sign."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light blue and white text on deep blue Retailing chevron are well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "This is a value-chain diagram of chevrons and text, not a statistical chart with axes or data marks, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The percent labels sit on a process diagram, not a finding-led statistical chart, so a finding headline is not required."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline exists, so the 15-word limit is not exceeded."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No headline to judge; rule does not apply to an ONS-style title here."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit title, rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The band text is dark on pale grey, high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Steps are all subject plus verb phrases: 'Smallholders pick...', 'Mills hull...', 'Cafes brew...'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Steps in each stage are numbered 1. and 2. to show the order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The steps are sequential and numbered, so bullets are not required."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by a bold lead-in such as '10% of the price'."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is a single short sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No item ends in a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons are used in the lists."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate item text on white is high contrast."
+      }
+    },
+    "consulting": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Growing, Exporting, Roasting, Retailing read left to right from farm to retail sale."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages are drawn."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Four chevrons share one baseline (y about 387-458) and abut each other."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Each stage's percent and two steps sit under its chevron within its width."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Fair-trade certification and bean tracing is a full-width grey band across the top, not a stage."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Labels 10%, 6%, 24%, 60% of the price sit under each stage."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four names are -ing verbs of the same chain."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each share label is placed directly beneath the chevron it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Stage names and detail text use the same plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are one short word each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on strong blue Retailing and navy on light periwinkle chevrons both read clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A chevron process chain with a support band is a diagram, not a statistical chart, so the chart-title rule cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart; the shares are labels on stages of a diagram, so no finding headline is expected."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style title to judge; not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Band text is near-black on light grey."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items follow subject plus verb plus object, e.g. 'Roasters blend and roast the beans'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are numbered 1. and 2. within each stage."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Items are sequential and numbered, so no bullet is expected."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A bold share line such as '6% of the price' leads each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is one short sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons are used."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white is high contrast."
+      }
+    },
+    "editorial": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Growing to Retailing runs left to right, ending with cafes and shops selling to households."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Four terracotta chevrons sit in one row at the same height and abut."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Details sit under each chevron; the wrapped Roasting item still stays inside its own column."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "The fair-trade and tracing note is one wide beige band above all four stages."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Each stage shows its share of the price: 10%, 6%, 24%, 60%."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Growing, Exporting, Roasting, Retailing share the -ing form."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Share labels are directly under their chevrons."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain words used for stages and steps."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust Retailing chevron and dark brown on pale terracotta both pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The image is a process diagram with no plotted data, not a statistical chart, so the title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a general-audience finding-led chart, only a labelled chain of stages, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline, nothing over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable, no ONS-style title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light beige band."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every item is a subject-verb-object sentence."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. and 2. in every column, including the wrapped Roasting item."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Sequence matters and numbers are used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list opens under a bold '... of the price' line."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is one sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream background."
+      }
+    },
+    "midnight": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Left to right from Growing to Retailing, ending with households."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Four chevrons align at one height and abut one another."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Details sit under each stage and wrap within the column (Growing and Roasting wrap but stay in place)."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "The fair-trade and tracing note is a full-width dark band above the row."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Shares 10%, 6%, 24%, 60% of the price appear under the stages."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four names are -ing forms."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits directly under its stage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words are consistent between names and details."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif text throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on mid navy chevrons and dark navy on bright blue Retailing chevron are legible; white text on near-black background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Chevron chain with text, no axes or data marks: a diagram rather than a statistical chart, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart, so a finding headline does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline, nothing over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable; no ONS-style title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White band text on dark navy is high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are subject-verb phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. and 2. per stage."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Ordered steps are numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold share lines introduce each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "One sentence per item."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on near-black background."
+      }
+    },
+    "neutral": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Growing, Exporting, Roasting, Retailing run left to right to the consumer."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "All chevrons share one row and touch the next."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Details are under each chevron within its width; Roasting item wraps inside its column."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Cross-cutting fair-trade note is a single wide band above, not a stage."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Each stage is labelled with its share of the price."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Four -ing verb names."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit directly beneath their stage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain wording across names and details."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on royal blue Retailing and near-black on pale lavender chevrons are high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The value chain is a stage diagram, not a statistical chart, so a chart title is not required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart is drawn, only stages and text, so a finding-led headline rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black band text on pale grey."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items share subject-verb-object form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. and 2."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Ordered items use numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold '... of the price' line leads each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "One sentence each."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "technical": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Growing to Retailing runs left to right, ending at households."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Four chevrons share one height and abut."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Details sit under their own chevron and wrap inside the column."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "One light band across the top carries the fair-trade and tracing note."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "10%, 6%, 24% and 60% of the price label each stage."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four names end in -ing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each share label is under the chevron it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain terms in names and details."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue Retailing and dark text on pale steel blue chevrons pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A chevron value chain, not a statistical chart with data marks, so the title rule cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart, so the headline rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale band."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items are parallel subject-verb phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. and 2. in each stage."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Sequential items are numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold share line introduces each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "One sentence per item."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on off-white."
+      }
+    }
+  }
+}

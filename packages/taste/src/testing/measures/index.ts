@@ -34,6 +34,7 @@ import { funnel } from "./funnel.js"
 import { gantt } from "./gantt.js"
 import { gauge } from "./gauge.js"
 import { histogram } from "./histogram.js"
+import { historyTimeline } from "./history-timeline.js"
 import { howItWorks } from "./how-it-works.js"
 import { hypothesis } from "./hypothesis.js"
 import { issueTree } from "./issue-tree.js"
@@ -84,6 +85,7 @@ import { shareBox } from "./share-box.js"
 import { slope } from "./slope.js"
 import { sparklineTable } from "./sparkline-table.js"
 import { stackedColumn } from "./stacked-column.js"
+import { stageGate } from "./stage-gate.js"
 import { statement } from "./statement.js"
 import { statStrip } from "./stat-strip.js"
 import { swot } from "./swot.js"
@@ -100,6 +102,7 @@ import { tiers } from "./tiers.js"
 import { thirtySixtyNinety } from "./thirty-sixty-ninety.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
+import { valueChain } from "./value-chain.js"
 import { varianceChart } from "./variance-chart.js"
 import { venn } from "./venn.js"
 import { waterfall } from "./waterfall.js"
@@ -146,6 +149,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   gantt,
   gauge,
   histogram,
+  "history-timeline": historyTimeline,
   "how-it-works": howItWorks,
   hypothesis,
   "issue-tree": issueTree,
@@ -196,6 +200,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   slope,
   "sparkline-table": sparklineTable,
   "stacked-column": stackedColumn,
+  "stage-gate": stageGate,
   statement,
   "stat-strip": statStrip,
   swot,
@@ -212,6 +217,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "30-60-90": thirtySixtyNinety,
   timeline,
   "two-by-two": twoByTwo,
+  "value-chain": valueChain,
   "variance-chart": varianceChart,
   venn,
   waterfall,

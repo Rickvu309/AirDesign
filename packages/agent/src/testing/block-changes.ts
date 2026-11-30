@@ -499,4 +499,33 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     sets: [{ name: "Need it" }, { name: "Do it well" }, { name: "Rivals weak" }],
     zones: [{ in: "Need it + Do it well + Rivals weak", says: "Sweet spot" }],
   },
+  "value-chain": {
+    stages: [
+      { name: "Mining", detail: "Dig the ore", value: "8% of the price" },
+      { name: "Smelting", detail: "", value: "" },
+      { name: "Selling", detail: "Ship the metal\nInvoice buyers", value: "70% of the price" },
+    ],
+    support: "",
+    focus: "Smelting",
+  },
+  "stage-gate": {
+    stages: [
+      { name: "Plan", activities: "Agree the scope" },
+      { name: "Build", activities: "" },
+      { name: "Run", activities: "Serve the first users" },
+    ],
+    gates: [
+      { name: "Funding approval", criteria: "" },
+      { name: "Launch approval", criteria: "Go when the safety review passes" },
+    ],
+    current: "Run",
+  },
+  "history-timeline": {
+    events: [
+      { date: "1990s", event: "Firm founded", change: "Ten staff in one office" },
+      { date: "2008-Q2", event: "Shares listed", change: "Capital raised for growth" },
+      { date: "2019-03", event: "Rival bought", change: "Market share doubles" },
+    ],
+    today: "2026-11",
+  },
 }

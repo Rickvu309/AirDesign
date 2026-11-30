@@ -1,0 +1,576 @@
+{
+  "block": "history-timeline",
+  "definition": "sha256:8e932bef6abd6df01fbfa1faae848fe944576c075e495b827468d2473d2c6517",
+  "checklist": "sha256:d958876c7fcd28c41d29ead1db86c6325bda2f06490c89de422e8020ed34e02a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "Events run 2012 to 2023 and the line ends at 2026 marked Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "2012, 2015, 2018, 2020, 2023, 2026 run left to right on one line."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Each event has its year printed next to its dot."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Each event has a result line such as 'Online share reaches 6%'."
+      },
+      "history-spacing-honest": {
+        "answer": "yes",
+        "evidence": "Dots are about 120 px per year apart (2018 to 2020 is the shorter gap), so spacing follows elapsed time."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The line ends at 2026 with the bold label 'Today'."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "All markers are identical dark dots, so no key is needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each title and year sits next to its own dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording in titles and results."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short; the longest is 'Home delivery starts in 20 cities'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only '$4M' is shortened, a standard form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold titles and slate-grey results on white pass 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A dated event timeline with dots on a line, not a statistical chart with a plotted measure, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart; events are listed in time order, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "consulting": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "Events 2012 to 2023 and a closing 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Years rise left to right along one line."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Each dot has its year beside it."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Each event has a result such as 'Members reach 1.2 million'."
+      },
+      "history-spacing-honest": {
+        "answer": "yes",
+        "evidence": "Gaps scale with years; 2018 to 2020 is visibly shorter than the three-year gaps."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The end of the line is labelled bold 'Today' at 2026."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "Markers are all the same navy dot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit directly above or below their own dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'$4M' is a standard unit shortening, not invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy titles and mid-grey results on white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "An event timeline, not a statistical chart (no axis scale or data series), so the title rule cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart, so a finding headline is not expected."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "editorial": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "All events are 2012 to 2023; line ends at 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Left to right, earliest first."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Every dot has a year label."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Each event has a gain line, e.g. 'Store count reaches 40'."
+      },
+      "history-spacing-honest": {
+        "answer": "yes",
+        "evidence": "Dots are placed in proportion to years, 2018 to 2020 a shorter gap."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "Line ends at 2026 with 'Today' in bold."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "All markers are identical dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are adjacent to their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'$4M' is a standard shortening."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black titles and brown-grey results on cream pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Dots on a line with dated captions form a timeline, not a statistical chart, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart of data to carry a finding; it is a history timeline, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream."
+      }
+    },
+    "midnight": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "Events 2012 to 2023, line ends at 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Years rise left to right."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Each white dot has its year printed beside it."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Each event has a result line like 'Online share reaches 31%'."
+      },
+      "history-spacing-honest": {
+        "answer": "yes",
+        "evidence": "Spacing tracks elapsed years, with a shorter 2018 to 2020 gap."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "The line ends with bold 'Today' at 2026."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "All markers are identical white dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit next to their own dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'$4M' is standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White titles and light blue-grey results on near-black pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A dated event line on a dark slide, not a statistical chart, so the chart-title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a general-audience finding-led chart, only an event timeline, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black."
+      }
+    },
+    "neutral": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "Events 2012 to 2023, ending at 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Earliest first, left to right on one line."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Each event dot has its year adjacent."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Each event has a gain line, e.g. 'Yearly sales reach $4M'."
+      },
+      "history-spacing-honest": {
+        "answer": "yes",
+        "evidence": "Even 120 px per year spacing, shorter 2018 to 2020 gap."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "Line ends at 2026 with bold 'Today'."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "All markers are the same dark dot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit next to their dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'$4M' is standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black titles and grey results on white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The image is a history timeline with no plotted measure, not a statistical chart, so a chart title is not required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No data series or finding is plotted, so the finding-headline rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "technical": {
+      "history-past-only": {
+        "answer": "yes",
+        "evidence": "Events 2012 to 2023, line ends at 2026 Today."
+      },
+      "history-date-order": {
+        "answer": "yes",
+        "evidence": "Years ascend left to right."
+      },
+      "history-dated": {
+        "answer": "yes",
+        "evidence": "Each dot has its year printed next to it."
+      },
+      "history-says-what-changed": {
+        "answer": "yes",
+        "evidence": "Each event has a result line such as 'Members reach 1.2 million'."
+      },
+      "history-spacing-honest": {
+        "answer": "yes",
+        "evidence": "Dots spaced in proportion to years."
+      },
+      "history-present-marked": {
+        "answer": "yes",
+        "evidence": "Bold 'Today' label closes the line at 2026."
+      },
+      "history-marker-key": {
+        "answer": "yes",
+        "evidence": "All markers are identical dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are adjacent to their own dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'$4M' is standard."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy titles and slate results on near-white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A timeline of dated events, not a statistical chart, so the chart-title rule cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart; it lists events by year, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white."
+      }
+    }
+  }
+}

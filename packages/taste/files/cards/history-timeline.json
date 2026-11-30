@@ -1,0 +1,141 @@
+{
+  "name": "history-timeline",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Past events on one line of dates, ending at today, each saying what changed. Use it to explain how we got here; use a timeline for a mix of past and planned events, milestones for planned key dates, and a roadmap for work over time.",
+  "references": [
+    {
+      "title": "Intuit, Investor Day 2023",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 7,
+      "what was measured": "Printed slide 7, \"History of self-disruption and reimagination\": five eras on one band of dates (1980s, 1990s, 2000s, 2010s, 2019-2023), each era named above its date (Era of DOS ... Era of artificial intelligence) and its employees, customers and revenue printed below; the present era is a dark panel with its name at 36.0 px and three columns of what changed. Page [960, 540] pt at 2 px/pt. Era names 24.0 px; era columns start at x=70.8, 205.0, 389.8, 583.9 and 810.6 (pitch 134 to 227 px, widening toward today; each period is labelled, so the scale is stated)."
+    },
+    {
+      "title": "TKH Group, Capital Markets Day 2025",
+      "url": "https://storage.tkhgroup.com/cms/assets/Presentations_TKH_Capital_Markets_Day_2025_092510d3ab.pdf",
+      "page": 49,
+      "what was measured": "Slide 49, \"Building blocks: leading market position\", left panel \"Acquisition history\": six acquisition years (2012, 2018, 2019, 2022, 2023, 2024) on one row with each company's logo and what it added listed beneath. Page [960, 540] pt at 2 px/pt. Year labels 28.1 px at x=199.1, 366.4, 528.2, 690.0 (pitch 162 to 167 px, even although the gaps run 6, 1, 3, 1 and 1 years, with no note that the row is not to scale); item text 17.0 px."
+    },
+    {
+      "title": "Deloitte, Digital Transformation (New Jersey Innovation Day, 2018)",
+      "url": "https://static.carahsoft.com/concrete/files/1415/4152/8827/New_Jersey_Innovation_Day_Deloitte_Presentation.pdf",
+      "page": 21,
+      "what was measured": "Slide 21, \"Transformation Timeline of Events\": eleven past events of a state programme on one band from Summer 2017 to Spring 2018, season headers above with coloured period bars, events tied to the band by leader lines, five events retold beneath with icons. Page [960, 540] pt at 2 px/pt. Band x=82.8 to 1755.4 (1672.6 px, 87% of the slide width), 205.4 px tall; season labels 24.0 px, event labels 16.1 px, retold events 22.1 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "history-past-only",
+      "rule": "Are all events in the past, with the line ending at today or at the present period?",
+      "source": {
+        "id": "REF-INTUIT-INVESTOR-DAY-2023",
+        "section": "Intuit ends at 2019-2023 (the present era), TKH at 2024, Deloitte at Spring 2018 (the time of the talk). Observed in 3 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "history-date-order",
+      "rule": "Are the events in date order along one line, earliest first, left to right?",
+      "source": {
+        "id": "REF-TKH-CMD-2025",
+        "section": "One row of dates, earliest at the left, in all three references; the timeline card's rule on main"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "history-dated",
+      "rule": "Can every event's date or period be read at the event?",
+      "source": {
+        "id": "REF-DELOITTE-NJDELOITTE",
+        "section": "Season and year headers over every event (Deloitte), a year over every acquisition (TKH), a decade under every era (Intuit). Observed in 3 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "history-says-what-changed",
+      "rule": "Does each event say what changed or was gained, not only name the event?",
+      "source": {
+        "id": "REF-TKH-CMD-2025",
+        "section": "TKH lists what each acquisition added (\"3D cameras\", \"Vision software\"); Intuit prints employees, customers and revenue per era; Deloitte retells five events by their result (\"After contract award, State Roadmap created\"). Observed in 3 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "history-spacing-honest",
+      "rule": "Are events placed in proportion to elapsed time, or are the periods labelled as unequal, or does the block say it is not to scale?",
+      "source": {
+        "id": "SW-17",
+        "section": "Timeline slides: proportional spacing by default; decision D15 allows even spacing only with a visible \"not to scale\" note. TKH spaces 6-year and 1-year gaps evenly with no note"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "history-present-marked",
+      "rule": "Is the present period or the latest event set apart, so the reader sees where the history arrives?",
+      "source": {
+        "id": "REF-INTUIT-INVESTOR-DAY-2023",
+        "section": "Intuit's present era is a dark panel with a 36.0 px name against 24.0 px for the others; Deloitte and TKH leave it plain. Observed in 1 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "history-marker-key",
+      "rule": "If events differ in marker shape or colour, does a key say what each difference means?",
+      "source": {
+        "id": "C4C",
+        "section": "Elements and General / meaning of shapes and colours; as on the timeline card"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1120 x 320 px",
+      "expected": "Fit five events, each a date and a two-line description, and refuse a smaller box naming the minimum. Derived as the timeline block's measured minimum of 1120 px (decision log, 2026-11-29): five descriptions 200 px wide at 24 px with 24 px gaps fill 1096 px plus margins. Height: a 28 px date line, the 4 px axis with 16 px gaps, and two or three 24 px description lines (87 px) above and below alternately make about 300 px."
+    },
+    {
+      "case": "Two events",
+      "expected": "Use a before and after, or a statement that names the change."
+    },
+    {
+      "case": "More than twelve events",
+      "expected": "Keep the twelve that explain the present and drop the rest, or group them into eras as Intuit does."
+    },
+    {
+      "case": "Long event descriptions",
+      "expected": "Wrap to three lines and alternate events above and below the line; never shrink one description."
+    },
+    {
+      "case": "An event whose exact date is not known",
+      "expected": "Show the period it falls in (\"Spring 2018\", \"2010s\") rather than a guessed day."
+    },
+    {
+      "case": "Planned events after today",
+      "expected": "Use a timeline (past and planned) or milestones (planned)."
+    },
+    {
+      "case": "Events with durations that overlap",
+      "expected": "Use a roadmap."
+    }
+  ],
+  "measures": [
+    {
+      "id": "history-events-per-line",
+      "what": "Events on the line",
+      "how": "Count the dated events on the line.",
+      "min": 5,
+      "max": 11,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in the cited exhibits: 5 (Intuit), 6 (TKH), 11 (Deloitte)."
+    },
+    {
+      "id": "history-date-size",
+      "what": "Date label size",
+      "how": "Take the most common date or period label size after fitting the slide to 1920 x 1080.",
+      "min": 24.0,
+      "max": 28.5,
+      "unit": "px",
+      "basis": "Measured, no published source. Observed min-max: 24.0 px (Intuit, Deloitte) to 28.1 px (TKH), max rounded up."
+    }
+  ]
+}

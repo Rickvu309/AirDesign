@@ -43,7 +43,7 @@ const rowOf = (name: string, children: readonly Child[]): LayoutFrame => ({
   children,
 })
 
-const stateOf = (at: number, now: number) => (now < 0 ? "" : at < now ? "Done" : at === now ? "Now" : "Later")
+export const stateOf = (at: number, now: number) => (now < 0 ? "" : at < now ? "Done" : at === now ? "Now" : "Later")
 
 const standing = (dates: string, dated: boolean, state: string) =>
   [state, dated ? (dates.trim() === "" ? toBeConfirmed : dates) : ""].filter((each) => each !== "").join(" · ")

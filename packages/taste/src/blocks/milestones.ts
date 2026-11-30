@@ -8,20 +8,16 @@ import {
   text,
   keysOf,
 } from "../block-props.js"
-import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import type { LayoutFrame } from "../block-tree.js"
 import { reached } from "../parts/milestone.js"
 import { defineBlock } from "./define-block.js"
+import { insetOf, monthOrQuarter, roomGrid, roomsOf } from "./time-rooms.js"
 
-const rules = blockRules({ year: 12, quarter: 3, sideReach: 4, percent: 100, leastColumn: 0.01 })
-const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-const monthPattern = /^(\d{4})-(0[1-9]|1[0-2])$/
-const quarterPattern = /^(\d{4})-Q([1-4])$/
+const rules = blockRules({ sideReach: 4 })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const unknownDate = "Date to be confirmed"
 
 type Milestone = Item<"date" | "label" | "state">
-type Span = { readonly from: number; readonly to: number }
-type Cell = (span: Span) => NonNullable<LayoutProps["cell"]>
 type Mark = {
   readonly key: string
   readonly point: number
@@ -29,23 +25,14 @@ type Mark = {
   readonly label: string
   readonly state: (typeof reached)[number]
 }
-type Room = { readonly room: Span; readonly align: "left" | "center" | "right" }
 
 const named = (words: string) => JSON.stringify(words)
 
 function dateOf(date: string, label: string): { readonly at: number; readonly words: string } | undefined {
   const given = date.trim()
   if (given === "") return undefined
-  const month = monthPattern.exec(given)
-  if (month !== null) {
-    const index = Number(month[2]) - 1
-    return { at: Number(month[1]) * rules.year + index, words: `${monthNames[index]!} ${month[1]!}` }
-  }
-  const quarter = quarterPattern.exec(given)
-  if (quarter !== null) {
-    const middle = (Number(quarter[2]) - 1) * rules.quarter + 1
-    return { at: Number(quarter[1]) * rules.year + middle, words: `Q${quarter[2]!} ${quarter[1]!}` }
-  }
+  const dated = monthOrQuarter(given)
+  if (dated !== undefined) return dated
   throw new BlockPropertyError(
     "milestones",
     `milestones: ${named(label)} is dated ${named(date)}; give a month such as 2027-03, a quarter such as 2027-Q3, or "" while the date is still to be confirmed`,
@@ -107,61 +94,8 @@ function marksOf(milestones: readonly Milestone[]): readonly Mark[] {
   }))
 }
 
-function roomsOf(marks: readonly Mark[], span: number): readonly Room[] {
-  return marks.map((mark, index) => {
-    const before = marks[index - 1]
-    const after = marks[index + 1]
-    const left = before === undefined ? mark.point : (mark.point - before.point) / 2
-    const right = after === undefined ? span - mark.point : (after.point - mark.point) / 2
-    if (left === 0) return { room: { from: mark.point, to: mark.point + right }, align: "left" }
-    if (right === 0) return { room: { from: mark.point - left, to: mark.point }, align: "right" }
-    const reach = Math.min(left, right)
-    return { room: { from: mark.point - reach, to: mark.point + reach }, align: "center" }
-  })
-}
-
-function roomGrid(
-  name: string,
-  rooms: readonly Room[],
-  span: number,
-  fill: (cell: Cell) => readonly Child[],
-): LayoutFrame {
-  const edges = [...new Set([0, span, ...rooms.flatMap(({ room }) => [room.from, room.to])])].toSorted((a, b) => a - b)
-  const cell: Cell = ({ from, to }) => ({
-    row: 0,
-    col: edges.indexOf(from),
-    colSpan: edges.indexOf(to) - edges.indexOf(from),
-  })
-  return {
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: edges
-          .slice(1)
-          .map((edge, at) => ({ fr: Math.max(rules.leastColumn, ((edge - edges[at]!) / span) * rules.percent) })),
-        rows: ["hug"],
-        gap: 0,
-        padding: none,
-      },
-    },
-    children: fill(cell),
-  }
-}
-
 const lightOf = (focus: string, label: string): Emphasis =>
   focus === "" ? "default" : label === focus ? "emphasised" : "muted"
-
-const gutter = "{space.150}" as const
-
-const insetOf = ({ align }: Room) => ({
-  t: 0,
-  r: align === "right" ? 0 : gutter,
-  b: 0,
-  l: align === "left" ? 0 : gutter,
-})
 
 export const milestones = defineBlock({
   name: "milestones",
