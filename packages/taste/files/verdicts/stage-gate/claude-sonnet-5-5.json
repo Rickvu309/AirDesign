@@ -1,0 +1,768 @@
+{
+  "block": "stage-gate",
+  "definition": "sha256:6d1757935ffba8fde34b77bba548503438aac9bee2e6ad990835317cce0def64",
+  "checklist": "sha256:573a612c82ebc4b2538de902173c4cf50c62c312ae4304fc267758d110b8b73d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Diamonds sit between Plan/Design, Design/Build and Build/Operate: three gates for four stages."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Plan, Design, Build, Operate run left to right with Gates 1 to 3 between them."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Each gate has a 'Go when ...' line, e.g. 'Go when the business case returns $1.50 per $1 spent'."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Gates are diamonds named Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Gates 2 and 3 are tagged 'Go / no-go' and Gate 1 is 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design is the saturated dark blue chevron labelled Now; Gate 1 is a filled diamond marked 'Passed'; Plan is 'Done'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gate titles sit above their diamonds and stage status words sit under their chevrons."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms like Go / no-go, Done, Now, Later are used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white, white on deep blue Design; grey Gate tags are still above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A stage-gate process diagram with no plotted statistics, not a statistical chart, so the title rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Stages, gates and criteria carry no statistical finding, so a finding-led headline rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Gate titles are dark on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items start with imperative verbs: Define, Screen, Estimate."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 3. in each stage."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Ordered steps use numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Done, Now, Later introduce each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is a short single sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons in the lists."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "consulting": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Three diamonds sit between the four chevrons."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Plan to Operate left to right with Gates 1 to 3 in sequence."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Every gate has a 'Go when ...' criterion."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Gates are diamonds with decision names such as Contract award."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Gate 2 and Gate 3 read 'Go / no-go'; Gate 1 reads 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design is the bright blue chevron marked Now; Gate 1 is filled and tagged Passed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gate labels sit above their diamonds, status words under their stages."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on strong blue Design, dark on light chevrons, grey tags legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Chevrons and decision diamonds form a process diagram, not a statistical chart, so the rule cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart; the slide plans stages and gates, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy gate titles on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items are parallel imperative phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 3."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Sequence shown by numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Done, Now, Later lead each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "One short sentence per item."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "editorial": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Three diamonds between the four stage chevrons."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Plan, Design, Build, Operate and Gates 1 to 3 run left to right."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Each gate has a 'Go when ...' line with its test."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Diamond marks with decision names Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Gates 2 and 3 are labelled 'Go / no-go'; Gate 1 is 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design is the rust chevron marked Now; Gate 1 diamond is filled and says Passed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gate names are centred over their diamonds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust, dark on pale terracotta and cream; brown-grey tags readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The image is a stage-gate flow diagram, not a statistical chart, so a chart title does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No data finding is shown; it is a process diagram, so the finding-headline rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black gate titles on cream."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Imperative verb openings in every item."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 3."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Ordered steps are numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Done, Now, Later introduce lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Single short sentence each."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream."
+      }
+    },
+    "midnight": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Three white diamonds between the four chevrons."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Plan to Operate left to right with Gates 1 to 3 in order."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "All three gates have a 'Go when ...' criterion."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Gates are diamonds, named for decisions."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Gates 2 and 3 say 'Go / no-go', Gate 1 says 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design is the bright blue chevron marked Now; Gate 1 is a filled diamond with 'Passed'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gate titles are above their diamonds; status words under their stages."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy; dark on bright blue Design; muted grey-blue tags on near-black remain above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Process diagram of stages and gates with no axes or data marks, not a statistical chart, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart, so the headline rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White gate titles on near-black."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Imperative verb phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 3."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Ordered steps numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Done, Now, Later lead each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "One short sentence each."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on near-black."
+      }
+    },
+    "neutral": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Three diamonds between four chevrons."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Plan, Design, Build, Operate left to right with numbered gates."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Each gate has a 'Go when ...' criterion."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Diamond marks named Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "'Go / no-go' on Gates 2 and 3, 'Passed' on Gate 1."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design is the strong blue chevron labelled Now, Gate 1 is filled and 'Passed'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit next to the element they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue Design, dark text elsewhere, grey tags readable on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A stage-gate diagram, not a statistical chart, so the chart-title rule cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No plotted statistics or finding, so the finding-headline rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gate titles on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Imperative openings throughout."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 3."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Ordered steps numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Done, Now, Later introduce each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "One short sentence per item."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "technical": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Three diamonds sit between the four stage chevrons."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Stages and gates read left to right in sequence."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Each gate carries a 'Go when ...' pass condition."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Diamonds distinct from the chevrons, each named for its decision."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Gates 2 and 3 show 'Go / no-go' and Gate 1 shows 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design is the dark blue chevron marked Now; Gate 1 is a filled diamond marked Passed; Plan marked Done."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is adjacent to its own gate or stage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue Design, dark text on pale chevrons, slate tags on near-white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Chevron and diamond process diagram, not a statistical chart, so a chart title is not required."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led statistical chart; no data is plotted, so the rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline over 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not applicable."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy gate titles on near-white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items open with imperative verbs."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 3."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Ordered steps numbered."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Done, Now, Later introduce lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "One short sentence each."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on off-white."
+      }
+    }
+  }
+}

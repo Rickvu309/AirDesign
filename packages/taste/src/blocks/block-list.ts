@@ -36,6 +36,7 @@ import { gauge } from "./gauge.js"
 import { goalTree } from "./goal-tree.js"
 import { heroPicture } from "./hero-picture.js"
 import { histogram } from "./histogram.js"
+import { historyTimeline } from "./history-timeline.js"
 import { howItWorks } from "./how-it-works.js"
 import { hypothesis } from "./hypothesis.js"
 import { issueTree } from "./issue-tree.js"
@@ -87,6 +88,7 @@ import { sparklineTable } from "./sparkline-table.js"
 import { slope } from "./slope.js"
 import { spectrum } from "./spectrum.js"
 import { stackedColumn } from "./stacked-column.js"
+import { stageGate } from "./stage-gate.js"
 import { statStrip } from "./stat-strip.js"
 import { statement } from "./statement.js"
 import { swot } from "./swot.js"
@@ -103,6 +105,7 @@ import { thirtySixtyNinety } from "./thirty-sixty-ninety.js"
 import { tiers } from "./tiers.js"
 import { timeline } from "./timeline.js"
 import { twoByTwo } from "./two-by-two.js"
+import { valueChain } from "./value-chain.js"
 import { varianceChart } from "./variance-chart.js"
 import { venn } from "./venn.js"
 import { waterfall } from "./waterfall.js"
@@ -152,6 +155,7 @@ export const definitions = [
   goalTree,
   heroPicture,
   histogram,
+  historyTimeline,
   howItWorks,
   hypothesis,
   issueTree,
@@ -203,6 +207,7 @@ export const definitions = [
   slope,
   spectrum,
   stackedColumn,
+  stageGate,
   statement,
   statStrip,
   swot,
@@ -219,6 +224,7 @@ export const definitions = [
   tiers,
   timeline,
   twoByTwo,
+  valueChain,
   venn,
   varianceChart,
   waterfall,

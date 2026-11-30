@@ -1,0 +1,141 @@
+{
+  "name": "stage-gate",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Stages in order with a decision point between each pair: the gate a project must pass, with what it must show to pass. Use it to show a process with approvals; use phases when there are no decisions between stages, a flowchart when the decisions send work down different paths, and decisions needed when the point is the decisions themselves.",
+  "references": [
+    {
+      "title": "Deloitte for the UK Accelerated Access Review, UK Mapping (2015)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "page": 47,
+      "what was measured": "Printed slide 47, \"Development: Detailed Pathway\": stations on one line from Basic research to Developed product, with two diamonds labelled \"Go / No Go decision\" between stages, the stations repeated on a lower track, and a time arrow (6 months - 20 years) under all. Page [720, 540] pt at 2 px/pt. Seven stage stations and two gate diamonds; diamonds larger than the stage circles; labels 11.5 px (a read deck)."
+    },
+    {
+      "title": "KPMG for the City of Toronto, TTC Capital Program Delivery Review (2017)",
+      "url": "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-98219.pdf",
+      "page": 64,
+      "what was measured": "Figure 11, \"Stage Gating Map for Capital Program\": four stage groups in chevrons (Initiation & Development, Design & Preparation, Procurement & Construction, Closeout) over seven named gates (Concept Screen, Study, Budget Approval, Control Budget, Tender, Hand-Over Approval, Project Closeout); the text says \"All of the gates are tied to go-no-go approval decisions\". Page [612, 792] pt, fitted at 1.3636 px/pt; the figure is a picture about 540 px wide."
+    },
+    {
+      "title": "BCG, Growth Gateway Masterclass: Fundraising in Africa (2025)",
+      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "page": 10,
+      "what was measured": "Slide 9, \"Strategic milestones | Determine your key milestones for each stage and the funding needed to achieve them\": five funding stages (Seed, Series A, Series B, Series C/D/E, Growth / Pre-IPO) on a rising arrow, each with its activities and the \"strategic milestone required for securing the next raise\", grouped under Startup, Growth and Maturity phases. Page [960, 540] pt at 2 px/pt. Stage circles 117.7 px; stage names 28.1 px; row headers 24.0 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "sg-gate-between-stages",
+      "rule": "Is there a gate between each pair of stages, so no stage starts before the decision that opens it?",
+      "source": {
+        "id": "IPA-GATE-REVIEW",
+        "section": "The Gate Review Process: the process \"looks to examine programmes and projects at key decision points in their lifecycle to provide assurance that they can progress successfully to the next stage\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sg-stages-in-order",
+      "rule": "Do the stages and gates run in one direction in time order, numbered or named in sequence?",
+      "source": {
+        "id": "IPA-GATE-REVIEW",
+        "section": "Gate 0 Review workbook: projects go \"through the Gate 1-5 life-cycle\", gates numbered 0 to 5"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sg-gate-criteria",
+      "rule": "Does each gate say what must be shown to pass it?",
+      "source": {
+        "id": "IPA-GATE-REVIEW",
+        "section": "Purpose of the Gate 0 Review: the review confirms outcomes, stakeholder support, risks, resources and \"that plans for the work to be done through to the next stage are realistic\"; BCG lists the milestone required for each next raise"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sg-gate-drawn-apart",
+      "rule": "Is each gate drawn as a decision mark distinct from the stages (a diamond or gate symbol) and named for the decision it takes?",
+      "source": {
+        "id": "REF-DELOITTE-AAR-UK",
+        "section": "Diamonds labelled \"Go / No Go decision\" between circle stations (Deloitte); named gates under the stage chevrons (KPMG); BCG writes milestones as a row, not marks. Observed in 2 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "sg-go-or-stop",
+      "rule": "Does the block show or say what happens at a gate that is not passed (stop, rework or hold), for example by naming each gate go or no-go?",
+      "source": {
+        "id": "REF-KPMG-TTC-2017",
+        "section": "\"All of the gates are tied to go-no-go approval decisions\" (KPMG); \"Go / No Go\" on every Deloitte gate. Observed in 2 of 3 references"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "sg-stage-count",
+      "rule": "Does the block show at least 3 and at most 10 stages?",
+      "source": {
+        "id": "USPL",
+        "section": "Usability guidance / Be thoughtful about the number of steps: \"A process list should include between three and ten steps\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sg-current-marked",
+      "rule": "If the block reports where a project stands, is the current stage or next gate the most prominent, with passed gates marked as passed in words or a tick?",
+      "source": {
+        "id": "USSI",
+        "section": "Step indicator: the current step is highlighted, completed steps are marked complete, as on the phases card"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 930 x 300 px",
+      "expected": "Fit three stages and two gates, each stage a name and four lines of activity, and refuse a smaller box naming the minimum. Derived: a stage chevron is 240 px wide (a two-line 28 px name); a 56 px gate diamond with 24 px gaps either side takes 104 px; 3 x 240 + 2 x 104 = 928 px. Height: a 96 px chevron, a 24 px gate label row, and four 24 px activity lines (116 px) with gaps, about 300 px."
+    },
+    {
+      "case": "Two stages",
+      "expected": "Use decisions needed, or a recommendation with the one decision it asks for."
+    },
+    {
+      "case": "More than ten stages",
+      "expected": "Group stages under the gate that closes each group, as KPMG groups seven gates under four stage groups."
+    },
+    {
+      "case": "Long stage or gate names",
+      "expected": "Wrap to two lines at one size for every stage; name the gate by its decision in a few words (\"Budget approval\")."
+    },
+    {
+      "case": "A gate whose criteria are not set",
+      "expected": "Name the gate and write \"Criteria to be agreed\" under it."
+    },
+    {
+      "case": "No decisions between the stages",
+      "expected": "Use phases."
+    },
+    {
+      "case": "A decision sends work down different paths",
+      "expected": "Use a flowchart."
+    }
+  ],
+  "measures": [
+    {
+      "id": "sg-gate-count",
+      "what": "Gates",
+      "how": "Count the gate marks or named gates.",
+      "min": 2,
+      "max": 7,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in the cited exhibits: 2 (Deloitte), 7 (KPMG), 4 milestones between BCG's five stages."
+    },
+    {
+      "id": "sg-stage-count",
+      "what": "Stages",
+      "how": "Count the stages (chevrons, stations or stage columns), not the gates.",
+      "min": 4,
+      "max": 7,
+      "unit": "count",
+      "basis": "Measured, no published source. Observed in the cited exhibits: 7 stations (Deloitte), 4 stage groups (KPMG), 5 stages (BCG)."
+    }
+  ]
+}
