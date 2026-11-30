@@ -20,6 +20,7 @@ import { architecture } from "./architecture.js"
 import { agenda } from "./agenda.js"
 import { area } from "./area.js"
 import { bar } from "./bar.js"
+import { beforeAndAfter } from "./before-and-after.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { column } from "./column.js"
 import { checklist } from "./checklist.js"
@@ -66,6 +67,7 @@ const definitions = [
   architecture,
   area,
   bar,
+  beforeAndAfter,
   causeAndEffect,
   checklist,
   column,
