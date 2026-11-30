@@ -1,5 +1,14 @@
 import { graphemes } from "./graphemes.js"
-import { type FontWidths, type Glyph, type LineSpan, fontFace, isCjk, spansOf, wordBoundary } from "./line-breaks.js"
+import {
+  type FontWidths,
+  type Glyph,
+  type LineSpan,
+  fitSlack,
+  fontFace,
+  isCjk,
+  spansOf,
+  wordBoundary,
+} from "./line-breaks.js"
 import { paintedFace } from "./painted-face.js"
 import { listNumbers } from "./list-numbers.js"
 import { resolveColor } from "./color.js"
@@ -297,7 +306,7 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
         chars.length > 0 &&
         (layout !== undefined ||
           (probe !== undefined && chars.length <= 512 && chars.at(-1)!.end - paragraphStart <= 512))
-          ? paragraphOf(shown, chars, looks, room)
+          ? paragraphOf(shown, chars, looks, room + fitSlack(words))
           : undefined
       const shaped =
         paragraph === undefined
