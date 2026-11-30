@@ -94,7 +94,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 624 px, half the 4:3 body like the other list blocks; five items at the smallest measured size and pitch need about 250 px of height. Below the minimum, refuse and name it. For a strip across the top of a slide, use the section tracker part instead."
+      "expected": "Declare a minimum width of 624 px, half the 4:3 body like the other list blocks; five items at the smallest measured size and pitch need about 250 px of height. Below the minimum, refuse and name it."
     },
     {
       "case": "Two items",
@@ -152,7 +152,7 @@
       "min": 1.0,
       "max": 1.5,
       "unit": "em",
-      "basis": "Measured, no published source. None of the five references carries a time, lead or purpose beside the topic, so there is no observed distance to copy: all five print section names alone with the rest of the slide empty, and MITHR-AGENDA names the parts (Item, Desired Outcome, Time, Who) without geometry. The bound comes from this card's own agenda-item-pitch instead: the detail must sit nearer its own name than the next name does, so the maximum stays under the smallest pitch observed in the references, 1.57 em."
+      "basis": "Not measured: none of the five references carries a time, lead or purpose beside the topic (all five print section names alone), and MITHR-AGENDA names the parts (Item, Desired Outcome, Time, Who) without geometry. The bounds are derived instead. The minimum, 1.0 em, keeps the detail below its topic's first line. The maximum, 1.5 em, keeps it nearer its own topic than the next topic is: under the smallest pitch the references show, 1.57 em (agenda-item-pitch)."
     }
   ]
 }
