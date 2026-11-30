@@ -1,7 +1,7 @@
 {
   "block": "funnel",
   "definition": "sha256:6cd6eade122b906502c3fd55d91ef42591c6c84ee3193a447704225dd17a9361",
-  "checklist": "sha256:e8c1522a28e9f7adf4dc513b340c3968e40c558237866288aeeeff50b9dfbd09",
+  "checklist": "sha256:027ae6e1466efe2c85ef89e3a241783b6978b8ead077ec52668ce5d8292e11f0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -11,565 +11,565 @@
     "clinical": {
       "funnel-subset-order": {
         "answer": "yes",
-        "evidence": "Reading down: Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214, widest at top, each a subset of the one above."
+        "evidence": "Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214 run top to bottom, widest first, each a subset of the one above."
       },
       "funnel-count-each-stage": {
         "answer": "yes",
-        "evidence": "All four blue tiers carry a bold white count: 12,400, 3,720, 890 and 214."
+        "evidence": "Each of the four tiers shows its own count in white: 12,400, 3,720, 890, 214."
       },
       "funnel-loss-stated": {
         "answer": "yes",
-        "evidence": "−8,680, −2,830 and −676, each with a reason, sit to the right level with the three white gaps, and match the differences between counts."
+        "evidence": "Right of each step is a loss with count and reason: -8,680 No fit with the target segment, -2,830 No budget this year, -676 No agreement on price or timing; the counts reconcile."
       },
       "funnel-colour-key": {
         "answer": "yes",
-        "evidence": "All four tiers are the same solid blue, so there is no colour difference that needs a key."
+        "evidence": "All four tiers share one blue fill, so no colour difference needs a key."
       },
       "funnel-width-is-shape": {
         "answer": "yes",
-        "evidence": "Tier top widths step down evenly to a straight last neck, and 214 is drawn far wider than its share of 12,400; the printed counts give size."
+        "evidence": "Tiers narrow by the same step each time (about 690, 550, 415, 275 px), not in proportion to 12,400 versus 214; values are read from the labels."
       },
       "funnel-three-stages": {
         "answer": "yes",
-        "evidence": "Four stages are drawn, from Leads to Deals won."
+        "evidence": "Four stages are shown."
       },
       "funnel-equal-depth": {
         "answer": "yes",
-        "evidence": "The four tiers look the same height, separated by thin white gaps, including the bottom rectangle."
+        "evidence": "All four tiers are the same height, about 165 px."
       },
       "funnel-neck-keeps-its-label": {
         "answer": "yes",
-        "evidence": "'Deals won' and '214' at the neck are set at the same size as the labels and counts above."
+        "evidence": "The last tier, Deals won 214, uses the same bold value size and the same label size as the top tier."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each stage name sits at the vertical middle of its own tier, and each loss block sits beside one step."
+        "evidence": "Each stage name sits left, right-aligned on the same row as its tier."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Plain sales words (Leads, Qualified leads, Proposals sent, Deals won) with no competing term elsewhere on the slide."
+        "evidence": "Plain terms such as Leads, Qualified leads, Proposals sent, Deals won; the loss reasons use everyday wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Stage names, counts and loss notes all run horizontally."
+        "evidence": "All labels and values are set horizontally."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "The longest stage name, 'Qualified leads', is short and shown in full."
+        "evidence": "No category name is long; the longest, 'Qualified leads', is shown in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The four left-side stage names end flush at one right edge, about x=489."
+        "evidence": "Stage labels are right-aligned and share one right edge at about x=490, beside their tiers."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Nothing marks this as a UK government chart, and the labels are sans serif in any case."
+        "evidence": "Labels are set in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Every label is written in full words; no abbreviation appears."
+        "evidence": "No abbreviations are used; every label is spelled out."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names and slate-grey loss notes read clearly on white, and bold white counts read clearly on the deep blue."
+        "evidence": "Near-black stage names on white and mid-grey loss reasons on white are both above 4.5:1."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "There are no horizontal IBCS bars with outside labels; counts sit inside funnel tiers."
+        "evidence": "Stage values sit inside the tiers, not as outside labels on horizontal bars, so the rule does not apply."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "The slide has no vertical IBCS columns, so the rule does not apply."
+        "evidence": "There are no vertical columns; the rule does not apply."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "No IBCS variance mark is drawn; the losses are plain text beside the funnel."
+        "evidence": "No variance marks are drawn; losses are plain text beside the funnel, so the rule does not apply."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "There is no line chart on the slide."
+        "evidence": "There is no line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "All three losses use a leading minus sign: −8,680, −2,830, −676."
+        "evidence": "All three negatives use a leading minus sign: -8,680, -2,830, -676."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "This is a funnel with no IBCS notation, so the IBCS scaling rule does not apply to its exact counts."
+        "evidence": "Every value carries at most three significant digits (12,400, 3,720, 890, 214, 8,680, 2,830, 676) and they reconcile exactly."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White counts on blue and the grey loss figures on white are both plainly legible."
+        "evidence": "Bold white values on the saturated blue tiers are about 6:1, above 4.5:1."
       }
     },
     "consulting": {
       "funnel-subset-order": {
         "answer": "yes",
-        "evidence": "The bright blue funnel runs from Leads at the wide top through Qualified leads and Proposals sent to Deals won, with counts falling at every step."
+        "evidence": "Four tiers read Leads, Qualified leads, Proposals sent, Deals won, each narrower than the last."
       },
       "funnel-count-each-stage": {
         "answer": "yes",
-        "evidence": "Each tier has its own value centred inside: 12,400, 3,720, 890, 214."
+        "evidence": "Every tier shows its own number: 12,400, 3,720, 890, 214."
       },
       "funnel-loss-stated": {
         "answer": "yes",
-        "evidence": "Three grey notes at the step boundaries give the number lost and why, from 'No fit with the target segment' to 'No agreement on price or timing'."
+        "evidence": "Beside each step is the drop and its cause: -8,680 No fit with the target segment, -2,830 No budget this year, -676 No agreement on price or timing."
       },
       "funnel-colour-key": {
         "answer": "yes",
-        "evidence": "One bright blue fills every tier, so no key is called for."
+        "evidence": "All tiers use the same bright blue; no colour difference to explain."
       },
       "funnel-width-is-shape": {
         "answer": "yes",
-        "evidence": "The sides slant at one constant angle over three tiers and end in a straight neck, unrelated to the sharp fall in counts, which are printed."
+        "evidence": "Widths step down evenly from the top tier to the neck regardless of the values, which are read from the labels."
       },
       "funnel-three-stages": {
         "answer": "yes",
-        "evidence": "I count four tiers."
+        "evidence": "Four stages shown."
       },
       "funnel-equal-depth": {
         "answer": "yes",
-        "evidence": "Each of the four tiers occupies a matching vertical band; the narrow bottom one is not squeezed."
+        "evidence": "All four tiers have the same height."
       },
       "funnel-neck-keeps-its-label": {
         "answer": "yes",
-        "evidence": "The bottom '214' and 'Deals won' keep the type size used for the wider stages."
+        "evidence": "The 214 neck value and Deals won label match the size of those above."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names in the left column line up one-to-one with the middle of each tier."
+        "evidence": "Each stage name sits on the same row as its tier."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Stage names are everyday terms and the loss reasons are plain sentences with no renaming of a stage."
+        "evidence": "Labels use plain business words; no jargon."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No text on the slide is rotated or slanted."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No category name is long enough to need shortening; all four fit on one line."
+        "evidence": "No long category names; all are short and shown in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "'Leads', 'Qualified leads', 'Proposals sent' and 'Deals won' are right-aligned on a shared edge."
+        "evidence": "The stage labels are right-aligned to one common edge at about x=490."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not presented as a UK government chart, and the face shown is a sans serif."
+        "evidence": "Labels are in a sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No shortened or invented forms appear in names or notes."
+        "evidence": "No abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy names and mid-grey notes stand out on white, and the bold white counts are crisp on bright blue."
+        "evidence": "Near-black stage names and mid-grey loss text on white are above 4.5:1."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "No horizontal bar chart is present, so outside-bar placement does not arise."
+        "evidence": "Stage values are inside the tiers, not outside labels on horizontal bars, so the rule does not apply."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "No columns are drawn, only funnel tiers."
+        "evidence": "No vertical columns exist; the rule does not apply."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "The slide shows no variance bar or pin that would need a directional label."
+        "evidence": "No variance mark; losses are text beside the funnel, so the rule does not apply."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "No line series exists to label."
+        "evidence": "No line chart is present."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "The three negative figures share the same leading minus style in grey."
+        "evidence": "All negatives carry a leading minus sign: -8,680, -2,830, -676."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "No IBCS chart is shown; the funnel's stage counts fall outside this rule."
+        "evidence": "Values have at most three significant digits and the exact counts reconcile (12,400 - 3,720 = 8,680)."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Counts in white on blue and loss figures in grey on white can be read at a glance."
+        "evidence": "White bold numbers on the vivid blue tiers are about 5.7:1, above 4.5:1."
       }
     },
     "editorial": {
       "funnel-subset-order": {
         "answer": "yes",
-        "evidence": "The rust funnel goes widest to narrowest in sales order: 12,400 leads, 3,720 qualified, 890 proposals, 214 won."
+        "evidence": "Leads, Qualified leads, Proposals sent, Deals won run top down, each tier narrower than the one before."
       },
       "funnel-count-each-stage": {
         "answer": "yes",
-        "evidence": "A cream count appears in every one of the four rust tiers."
+        "evidence": "Each rust-coloured tier has its count: 12,400, 3,720, 890, 214."
       },
       "funnel-loss-stated": {
         "answer": "yes",
-        "evidence": "To the right of each boundary a minus figure and its cause appear, for example −2,830 'No budget this year' between tiers two and three."
+        "evidence": "Each step has a loss and reason at right: -8,680 No fit with the target segment, -2,830 No budget this year, -676 No agreement on price or timing."
       },
       "funnel-colour-key": {
         "answer": "yes",
-        "evidence": "The tiers share a single rust fill, leaving no colour meaning to explain."
+        "evidence": "One rust fill on every tier, so there is no colour difference that needs a key."
       },
       "funnel-width-is-shape": {
         "answer": "yes",
-        "evidence": "The taper is regular down to a square neck while the counts drop much faster, so size comes from the numbers and not the widths."
+        "evidence": "Tiers narrow by an even step, not in proportion to the counts; sizes are read from the labels."
       },
       "funnel-three-stages": {
         "answer": "yes",
-        "evidence": "Four rust stages are visible."
+        "evidence": "Four stages are drawn."
       },
       "funnel-equal-depth": {
         "answer": "yes",
-        "evidence": "The bands between the cream separators are visually equal in height."
+        "evidence": "All four tiers have the same depth."
       },
       "funnel-neck-keeps-its-label": {
         "answer": "yes",
-        "evidence": "The neck shows 'Deals won' and '214' at full size, matching the rows above."
+        "evidence": "The neck shows 214 and Deals won at the same size as the other tiers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name is on the same horizontal line as the count in its tier, so the pairing is unambiguous."
+        "evidence": "Stage names sit at the left on the same row as their tier."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Names such as 'Proposals sent' and 'Deals won' are plain and nothing else on the slide calls them differently."
+        "evidence": "Plain words are used for stages and loss reasons."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All dark names, counts and warm-grey notes are set level."
+        "evidence": "All labels are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "Short two-word names at most, none truncated."
+        "evidence": "No long category names; each stage name is short and complete."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The left labels start at different points but all finish at the same right edge near the funnel."
+        "evidence": "Stage labels are right-aligned on one shared edge near x=490."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "No sign of a UK government chart, and the category type is sans serif."
+        "evidence": "Labels are in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The slide contains no abbreviations."
+        "evidence": "There are no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names and brown-grey notes are distinct on the cream ground, and cream counts are strong on dark rust."
+        "evidence": "Near-black stage names and brown-grey loss text on cream are above 4.5:1."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "The exhibit has no horizontal IBCS bars, so this cannot apply."
+        "evidence": "Stage values are inside the tiers, not outside labels on horizontal bars, so the rule does not apply."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "No IBCS columns appear on the cream slide."
+        "evidence": "No vertical columns; the rule does not apply."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "Losses are written as text only; there is no variance mark."
+        "evidence": "No variance mark; the loss lines are plain text, so the rule does not apply."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "Nothing on the slide is a line chart."
+        "evidence": "No line chart is shown."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "−8,680, −2,830 and −676 are all written with a minus in front, never parentheses."
+        "evidence": "All three negatives have a leading minus: -8,680, -2,830, -676."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "The rule is for IBCS charts and this editorial funnel is not one."
+        "evidence": "Every number has at most three significant digits and reconciles exactly."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Both the cream-on-rust counts and the brown-grey minus figures on cream are easy to read."
+        "evidence": "White bold values on the rust tiers are about 5.7:1, above 4.5:1."
       }
     },
     "midnight": {
       "funnel-subset-order": {
         "answer": "yes",
-        "evidence": "On the navy slide the light blue tiers run Leads, Qualified leads, Proposals sent, Deals won from widest to narrowest with falling counts."
+        "evidence": "Four tiers run Leads to Deals won, widest first, each a subset of the previous."
       },
       "funnel-count-each-stage": {
         "answer": "yes",
-        "evidence": "Dark counts 12,400, 3,720, 890 and 214 sit in the four tiers."
+        "evidence": "Each light-blue tier carries a count: 12,400, 3,720, 890, 214."
       },
       "funnel-loss-stated": {
         "answer": "yes",
-        "evidence": "Each of the three dark gaps has a grey note beside it on the right with the drop and its reason."
+        "evidence": "A loss and its reason sit beside each step: -8,680 No fit with the target segment, -2,830 No budget this year, -676 No agreement on price or timing."
       },
       "funnel-colour-key": {
         "answer": "yes",
-        "evidence": "Every tier is the same light blue, so no fill difference exists."
+        "evidence": "All tiers have the same light blue fill, so no key is needed."
       },
       "funnel-width-is-shape": {
         "answer": "yes",
-        "evidence": "Evenly slanted sides finish in a straight neck; the 214 neck is far too wide to be proportional, so the labels carry the sizes."
+        "evidence": "Widths narrow in equal steps, not in proportion to the values; counts are read from the labels."
       },
       "funnel-three-stages": {
         "answer": "yes",
-        "evidence": "The funnel has four stages."
+        "evidence": "Four stages are shown."
       },
       "funnel-equal-depth": {
         "answer": "yes",
-        "evidence": "All four light blue bands have the same apparent height."
+        "evidence": "All tiers have the same height."
       },
       "funnel-neck-keeps-its-label": {
         "answer": "yes",
-        "evidence": "The narrowest tier's '214' is as large as '12,400', and 'Deals won' matches the other names."
+        "evidence": "The 214 value and Deals won label match the type size of the upper tiers."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White names on the left are centred on their tiers, one per tier."
+        "evidence": "White stage names at left line up with their tier rows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Stage names are common sales language with no second wording for any stage."
+        "evidence": "Plain language is used for all stage names and loss reasons."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every white, dark and grey string reads left to right on a level baseline."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "'Qualified leads' and 'Proposals sent' are the longest and need no shortening."
+        "evidence": "No category is long; all appear in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The white stage names form a flush right column ending left of the funnel."
+        "evidence": "Stage labels share a right edge at about x=490."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "Not a UK government chart as far as anything shows; the type is sans serif."
+        "evidence": "Labels are set in a sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only whole words are used."
+        "evidence": "No abbreviations are used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White names and light slate notes show well on dark navy, and navy counts show well on light blue."
+        "evidence": "White stage names and light grey-blue loss text on dark navy are well above 4.5:1."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "No IBCS bar chart is on this slide."
+        "evidence": "Stage values are inside the tiers, not outside labels on horizontal bars, so the rule does not apply."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "There are no columns whose labels could be above or below."
+        "evidence": "There are no vertical columns."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "No variance graphic accompanies the grey loss figures."
+        "evidence": "No variance mark; losses are plain text, so the rule does not apply."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "No line plot is present."
+        "evidence": "No line chart appears."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "Each of the three grey losses begins with a minus sign."
+        "evidence": "Negatives are all written with a leading minus: -8,680, -2,830, -676."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Nothing identifies an IBCS chart, so rounding to three digits is not required of these counts."
+        "evidence": "All values have at most three significant digits and tie out exactly."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Navy counts on light blue are very clear and the slate minus figures remain legible on navy."
+        "evidence": "Dark bold values on the light blue tiers are far above 4.5:1."
       }
     },
     "neutral": {
       "funnel-subset-order": {
         "answer": "yes",
-        "evidence": "Four medium blue tiers narrow downward in pipeline order, from 12,400 leads to 214 deals won."
+        "evidence": "Leads, Qualified leads, Proposals sent, Deals won are ordered top to bottom with each tier narrower."
       },
       "funnel-count-each-stage": {
         "answer": "yes",
-        "evidence": "No tier is blank: each has a white count centred in it."
+        "evidence": "Every tier shows a count: 12,400, 3,720, 890, 214."
       },
       "funnel-loss-stated": {
         "answer": "yes",
-        "evidence": "Right of the funnel, level with each break, are −8,680 (segment fit), −2,830 (no budget) and −676 (price or timing)."
+        "evidence": "Each step has its drop and cause at right: -8,680 No fit with the target segment, -2,830 No budget this year, -676 No agreement on price or timing."
       },
       "funnel-colour-key": {
         "answer": "yes",
-        "evidence": "A uniform blue is used throughout, so there is nothing for a key to decode."
+        "evidence": "One blue fill across all tiers, so there is nothing to key."
       },
       "funnel-width-is-shape": {
         "answer": "yes",
-        "evidence": "Width falls by the same visible step per tier down to a straight neck, not in line with the counts printed inside."
+        "evidence": "Tiers narrow at a steady step, not by value ratio; the numbers are read from the labels."
       },
       "funnel-three-stages": {
         "answer": "yes",
-        "evidence": "Four stages appear, above the minimum of three."
+        "evidence": "Four stages are shown."
       },
       "funnel-equal-depth": {
         "answer": "yes",
-        "evidence": "The tiers between the white rules are equally tall."
+        "evidence": "All four tiers have the same height."
       },
       "funnel-neck-keeps-its-label": {
         "answer": "yes",
-        "evidence": "The last tier keeps same-size '214' inside and 'Deals won' beside it."
+        "evidence": "The neck tier keeps 214 and Deals won at the same size as the others."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every black name aligns with a single tier's count, making the target obvious."
+        "evidence": "Each stage name sits on the same row as its tier."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Wording is plain and each stage is named only once."
+        "evidence": "Stage names and loss reasons use plain everyday terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels and notes are horizontal."
+        "evidence": "All labels are horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "There is no very long category; each name is one or two words."
+        "evidence": "No long category names; each label is short and unabridged."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The four names share a right edge at roughly the same x position as 'Qualified leads' ends."
+        "evidence": "Stage labels are right-aligned to a common edge near x=490."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "The rule has no UK government chart to apply to, and the font is sans serif."
+        "evidence": "Labels use a sans serif typeface."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No label has been cut into an abbreviation to fit."
+        "evidence": "No abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black names and grey notes are clear on white, and white counts contrast firmly with the blue."
+        "evidence": "Near-black stage names and grey loss text on white are above 4.5:1."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "No horizontal bars with exterior values exist here."
+        "evidence": "Stage values sit inside the tiers, not outside horizontal bars, so the rule does not apply."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "The slide is a funnel, with no vertical columns."
+        "evidence": "No vertical columns; the rule does not apply."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "There are no variance marks, only written drop figures."
+        "evidence": "No variance mark; losses are plain text beside the funnel."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "No line chart appears, so selective point labelling is moot."
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "The drops are formatted alike, minus sign first and comma separators where needed."
+        "evidence": "All negatives carry a leading minus: -8,680, -2,830, -676."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "This is not an IBCS chart, so its exact stage counts are not subject to the rule."
+        "evidence": "Every value has at most three significant digits and reconciles."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White-on-blue counts and grey-on-white losses are both readable without effort."
+        "evidence": "White bold values on the medium blue tiers are about 5.9:1, above 4.5:1."
       }
     },
     "technical": {
       "funnel-subset-order": {
         "answer": "yes",
-        "evidence": "The dark blue funnel orders Leads, Qualified leads, Proposals sent and Deals won from top to bottom, each count smaller than the last."
+        "evidence": "Four tiers from Leads down to Deals won, widest first, each fewer than the one above."
       },
       "funnel-count-each-stage": {
         "answer": "yes",
-        "evidence": "White figures 12,400, 3,720, 890 and 214 mark all four stages."
+        "evidence": "Each tier shows its own count: 12,400, 3,720, 890, 214."
       },
       "funnel-loss-stated": {
         "answer": "yes",
-        "evidence": "Slate notes straddling each step on the right state how many fell out and the reason."
+        "evidence": "Beside each step the loss and reason appear: -8,680 No fit with the target segment, -2,830 No budget this year, -676 No agreement on price or timing."
       },
       "funnel-colour-key": {
         "answer": "yes",
-        "evidence": "No stage is coloured differently from another; all are one dark blue."
+        "evidence": "All tiers have the same dark blue fill, so no key is needed."
       },
       "funnel-width-is-shape": {
         "answer": "yes",
-        "evidence": "The outline tapers at a fixed slope into a straight neck regardless of the values, which are read from the printed numbers."
+        "evidence": "Tiers narrow by an even step rather than in proportion to the counts; values are read from the labels."
       },
       "funnel-three-stages": {
         "answer": "yes",
-        "evidence": "Four distinct tiers are separated by pale gaps."
+        "evidence": "Four stages are shown."
       },
       "funnel-equal-depth": {
         "answer": "yes",
-        "evidence": "The bottom rectangle is as deep as each of the three trapezoids above it."
+        "evidence": "All tiers have the same height."
       },
       "funnel-neck-keeps-its-label": {
         "answer": "yes",
-        "evidence": "'214' and 'Deals won' are not shrunk relative to the other stage text."
+        "evidence": "The neck tier 214 and its Deals won label are the same size as the top tier's."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Left-hand names correspond row by row to the tiers, with no label floating between two."
+        "evidence": "Stage names line up on the same row as their tiers."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The four names are plain business words and no alternative term is used for them."
+        "evidence": "Stage names and loss reasons are plain words."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "None of the text is angled."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "All category names fit comfortably in the left margin without cuts."
+        "evidence": "No long categories; every name is shown in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Stage names are ragged on the left and even on the right, ending together before the funnel."
+        "evidence": "Stage labels are right-aligned on a shared edge near x=490."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "No UK government context is visible, and the typeface is sans serif."
+        "evidence": "Labels are set in a sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviation appears anywhere."
+        "evidence": "No abbreviations are used."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and slate notes are distinct on the very pale ground, and white counts are strong on dark blue."
+        "evidence": "Near-black stage names and slate loss text on off-white are above 4.5:1."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "No IBCS horizontal bars are drawn, so the rule cannot apply."
+        "evidence": "Stage values are inside the tiers, not outside labels on horizontal bars, so the rule does not apply."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "No IBCS columns are drawn."
+        "evidence": "No vertical columns appear."
       },
       "value-label-variance": {
         "answer": "yes",
-        "evidence": "The loss notes are not attached to any variance mark."
+        "evidence": "No variance mark; losses are plain text, so the rule does not apply."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "The slide contains no line graph."
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
         "answer": "yes",
-        "evidence": "All losses carry a short leading minus in the same style."
+        "evidence": "All three negatives use a leading minus: -8,680, -2,830, -676."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "The funnel shows no IBCS notation, so the three-digit scaling rule does not apply."
+        "evidence": "Values have at most three significant digits and the counts tie out."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The counts and the slate loss figures are all clearly legible against their backgrounds."
+        "evidence": "White bold values on the deep blue tiers are well above 4.5:1."
       }
     }
   }
