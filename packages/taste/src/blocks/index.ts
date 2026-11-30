@@ -44,8 +44,10 @@ import { optionsTable } from "./options-table.js"
 import { phases } from "./phases.js"
 import { pie } from "./pie.js"
 import { planTable } from "./plan-table.js"
+import { problemAndSolution } from "./problem-and-solution.js"
 import { processFlow } from "./process-flow.js"
 import { prosAndCons } from "./pros-and-cons.js"
+import { recommendation } from "./recommendation.js"
 import { roadmap } from "./roadmap.js"
 import { shareBox } from "./share-box.js"
 import { stackedColumn } from "./stacked-column.js"
@@ -86,8 +88,10 @@ const definitions = [
   phases,
   pie,
   planTable,
+  problemAndSolution,
   processFlow,
   prosAndCons,
+  recommendation,
   roadmap,
   shareBox,
   stackedColumn,

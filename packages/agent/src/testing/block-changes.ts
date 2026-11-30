@@ -68,6 +68,20 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     suffix: "%",
   },
   statement: { kicker: "", statement: "Close the Leeds plant by June", support: "Saves $3.1M a year" },
+  recommendation: {
+    statement: "Close the Leeds plant by June 2027",
+    status: "Decision needed by 14 March",
+    reasons: ["Saves $3.1M a year", "Moves 140 jobs to Hull with no layoffs"],
+  },
+  "problem-and-solution": {
+    problem: "What we found",
+    solution: "What we recommend",
+    pairs: [
+      { problem: "Returns take 21 days to refund", solution: "Refund on scan at the depot" },
+      { problem: "Stock counts drift by 4% a month", solution: "Count one aisle a day\nLock bins after the count" },
+    ],
+    connector: "none",
+  },
   comparison: {
     options: [
       { heading: "Lease", points: "No capital outlay\nHigher cost after year four" },
