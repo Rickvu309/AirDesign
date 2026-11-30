@@ -3,9 +3,11 @@ import { architecture } from "./architecture.js"
 import { area } from "./area.js"
 import { assumptions } from "./assumptions.js"
 import { bar } from "./bar.js"
-import { butterfly } from "./butterfly.js"
 import { beforeAndAfter } from "./before-and-after.js"
+import { benchmarkTable } from "./benchmark-table.js"
 import { bubble } from "./bubble.js"
+import { budgetTable } from "./budget-table.js"
+import { butterfly } from "./butterfly.js"
 import { calloutBox } from "./callout-box.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { checklist } from "./checklist.js"
@@ -34,6 +36,7 @@ import { funnel } from "./funnel.js"
 import { gantt } from "./gantt.js"
 import { gauge } from "./gauge.js"
 import { goalTree } from "./goal-tree.js"
+import { goalsAndMeasures } from "./goals-and-measures.js"
 import { heroPicture } from "./hero-picture.js"
 import { histogram } from "./histogram.js"
 import { historyTimeline } from "./history-timeline.js"
@@ -57,6 +60,7 @@ import { nowNextLater } from "./now-next-later.js"
 import { numberWithPicture } from "./number-with-picture.js"
 import { optionsTable } from "./options-table.js"
 import { orgChart } from "./org-chart.js"
+import { ownersTable } from "./owners-table.js"
 import { phases } from "./phases.js"
 import { pictureAndText } from "./picture-and-text.js"
 import { pictureGrid } from "./picture-grid.js"
@@ -77,6 +81,7 @@ import { questionsAndAnswers } from "./questions-and-answers.js"
 import { rankedList } from "./ranked-list.js"
 import { rankingTable } from "./ranking-table.js"
 import { recommendation } from "./recommendation.js"
+import { riskRegister } from "./risk-register.js"
 import { roadmap } from "./roadmap.js"
 import { scatter } from "./scatter.js"
 import { scenarioComparison } from "./scenario-comparison.js"
@@ -84,15 +89,15 @@ import { scorecard } from "./scorecard.js"
 import { screenshot } from "./screenshot.js"
 import { shareBox } from "./share-box.js"
 import { situationComplicationResolution } from "./situation-complication-resolution.js"
-import { sparklineTable } from "./sparkline-table.js"
 import { slope } from "./slope.js"
+import { sparklineTable } from "./sparkline-table.js"
 import { spectrum } from "./spectrum.js"
 import { stackedColumn } from "./stacked-column.js"
 import { stageGate } from "./stage-gate.js"
 import { statStrip } from "./stat-strip.js"
 import { statement } from "./statement.js"
-import { swot } from "./swot.js"
 import { swimlaneFlow } from "./swimlane-flow.js"
+import { swot } from "./swot.js"
 import { table } from "./table.js"
 import { takeaways } from "./takeaways.js"
 import { targetAgainstActual } from "./target-against-actual.js"
@@ -111,10 +116,6 @@ import { venn } from "./venn.js"
 import { waterfall } from "./waterfall.js"
 import { weightedScoring } from "./weighted-scoring.js"
 import { workstreams } from "./workstreams.js"
-import { budgetTable } from "./budget-table.js"
-import { goalsAndMeasures } from "./goals-and-measures.js"
-import { ownersTable } from "./owners-table.js"
-import { riskRegister } from "./risk-register.js"
 
 export const definitions = [
   agenda,
@@ -122,9 +123,11 @@ export const definitions = [
   area,
   assumptions,
   bar,
-  butterfly,
   beforeAndAfter,
+  benchmarkTable,
   bubble,
+  budgetTable,
+  butterfly,
   calloutBox,
   causeAndEffect,
   checklist,
@@ -152,6 +155,7 @@ export const definitions = [
   funnel,
   gantt,
   gauge,
+  goalsAndMeasures,
   goalTree,
   heroPicture,
   histogram,
@@ -176,6 +180,7 @@ export const definitions = [
   numberWithPicture,
   optionsTable,
   orgChart,
+  ownersTable,
   phases,
   pictureAndText,
   pictureGrid,
@@ -196,6 +201,7 @@ export const definitions = [
   rankedList,
   rankingTable,
   recommendation,
+  riskRegister,
   roadmap,
   scatter,
   scenarioComparison,
@@ -203,15 +209,15 @@ export const definitions = [
   screenshot,
   shareBox,
   situationComplicationResolution,
-  sparklineTable,
   slope,
+  sparklineTable,
   spectrum,
   stackedColumn,
   stageGate,
   statement,
   statStrip,
-  swot,
   swimlaneFlow,
+  swot,
   table,
   takeaways,
   targetAgainstActual,
@@ -225,13 +231,9 @@ export const definitions = [
   timeline,
   twoByTwo,
   valueChain,
-  venn,
   varianceChart,
+  venn,
   waterfall,
   weightedScoring,
   workstreams,
-  budgetTable,
-  goalsAndMeasures,
-  ownersTable,
-  riskRegister,
 ]
