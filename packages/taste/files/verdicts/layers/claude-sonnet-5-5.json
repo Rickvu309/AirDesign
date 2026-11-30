@@ -1,0 +1,624 @@
+{
+  "block": "layers",
+  "definition": "sha256:cc061cd212e14258d3e59ae64c3132ab965e4a41b04272cca8ed01955daae802",
+  "checklist": "sha256:e94c746f260c862e0dc808f7115a104b2bb82a7593d04aef4530a7cd55b98e44",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "Four pale grey-green bands split by white gaps, with no connector, arrow or box crossing from one into another."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Channels, Products, Data and Infrastructure each appear on exactly one band."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "One equal-width column runs Channels, Products, Data, Infrastructure from top to bottom, each band named at its left."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "Top row is all customer touchpoints, then banking products, then data holdings and models, then platform services."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Every band stops at three short named items and one caption; nothing is broken down further inside the white boxes."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "Captions say Products serves every channel, Data gives every product one view, and Infrastructure runs and secures what is above."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "The white subdivisions such as Ledger and Identity all sit within their parent band's tinted rectangle."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "Infrastructure, with cloud hosting, identity and monitoring, is the lowest band."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "All four dark bold names are left-aligned at one size and visibly bigger than the box labels and grey captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All twelve white boxes carry a centred bold label, from Mobile app to Monitoring."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram: it is a plain four-level stack with no C4 elements or relationships, so the rule cannot apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes are drawn, only named items in layers, so the rule cannot apply."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component appears in the stack, so there is no technology to identify."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All boxes are identical borderless white rectangles, so shape or border carries no meaning needing a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "This is not BPMN and shows no gateway."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Every box is the same white; colour encodes no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold box labels on white measure about 14:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit is a layer diagram with no data plotted, so the statistical-chart title rule cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led data chart is shown, only a layer stack, so there is no headline to test."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart or headline appears on this slide, so the word limit cannot apply."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart title on the slide for word order to matter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle is present; the slide holds only named bands."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so no diagram type and scope title is required by this rule."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit title or financial measure is shown, so the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark band names measure about 13:1 and the slate captions about 5.7:1 on the pale bands."
+      }
+    },
+    "consulting": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "The light grey bands meet only their neighbours across thin white gaps; nothing is drawn spanning two of them."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Four grey bands carry four different level names, none repeated."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "A single vertical column goes from customer-facing Channels down to Infrastructure, with a navy name on each band."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "Apps and tablets, payments and lending, records and ledger, and hosting and monitoring are each kept to their own band."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Bands contain only top-level item names plus a one-line caption, with no nested detail."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "The three lower captions begin Serves every channel, Gives every product, and Runs and secures the data and products above."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "Each trio of white boxes is enclosed by its grey band and none forms an extra band."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "The Infrastructure band closes the stack at the bottom."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "Large navy names line up on the left at the same size, clearly bigger than the white-box labels and grey captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each white rectangle shows a navy name such as Web banking or Risk models."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The slide is a layered capability view, not C4, so node type labelling cannot apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The boxes are layer contents rather than C4 nodes, so this rule has nothing to judge."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 containers or components are present among the named boxes."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "One rectangle style is used throughout, with no meaning attached to size or border."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN flow or diamond decision point exists on the slide."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All twelve boxes are uniformly white, with no colour coding."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy box labels on white measure about 17:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is on the slide, only a layer stack, so a chart title is not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "With no data exhibit or headline shown, the main-finding rule cannot apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No chart headline exists to count against 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title is present on this diagram slide, so front-loading cannot be judged and does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide shows no statistical subtitle or measure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The picture is not a C4 diagram, so the C4 title rule is not triggered."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No reporting unit, measure or period is in play because there is no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy names measure about 15:1 and the mid-grey captions about 5.1:1 on the light grey bands."
+      }
+    },
+    "editorial": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "Beige bands are separated by cream gaps and no line or element bridges past any of them."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Each of the four level names is printed on only one beige band."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "The beige bands form one column ordered Channels over Products over Data over Infrastructure, all named."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "Items match their band name: three channels, three products, three data assets, three platform services."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Content stays at item-name level in every band, with no inner flows or sub-parts."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "Under Products, Data and Infrastructure a caption states what that level provides to the levels above."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "The cream item boxes are inset inside the beige band they subdivide."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "Cloud hosting and identity sit in the bottom Infrastructure band."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "The four bold names share one left edge and size, larger than the 'Ledger'-sized labels and the brown captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "No box is blank; all twelve cream tiles have a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "This editorial layer stack is not C4, so explicit node types are not applicable."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "There are no C4 nodes whose responsibility would need explaining."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Nothing is drawn as a C4 container or component, so technology tags do not apply."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Tiles share one flat rectangular shape and size, carrying no coded meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No gateway or BPMN notation is visible."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "All tiles use the same cream fill, so no colour meaning can be inconsistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black tile labels on cream measure about 15:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The beige stack is not a statistical chart, so this title requirement cannot apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No data finding is plotted and no headline is drawn."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no headline text above the stack to be too long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title appears in the empty upper area, and none is a statistical title to order."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used and no statistics are charted."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 notation is used, so type-and-scope titling does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide carries no financial figures or exhibit title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold names measure about 13:1 and the brown captions about 5.2:1 against beige."
+      }
+    },
+    "midnight": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "The slate bands are divided by dark gaps, with no link or shape reaching across them."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Four slate bands, four distinct white names, no duplicates."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "The dark stack is a single column from Channels at top to Infrastructure at bottom, each band named in white."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "Customer access points, product lines, data stores and models, and operating services are each grouped separately."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Only three item names and one caption per band; finer detail is absent from the stack."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "Grey captions on the lower three bands say what each serves, gives or runs for what sits above."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "The darker inset boxes all lie within their slate band."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "Infrastructure is the last band, beneath Data."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "White names stack down the left at one size, noticeably larger than the box labels and grey captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each dark inset box reads a white name, for example Branch tablets and Monitoring."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not C4: the dark boxes are layer items without relationships, so the type rule cannot apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 node exists here, leaving no responsibility statement to require."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The slide has no C4 containers or components needing a technology label."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Boxes are uniform borderless rectangles, so no key is needed."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No process flow or gateway diamond is drawn."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "One dark navy fill is used for every box, encoding no node category."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White box labels on dark navy measure about 17:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A non-statistical layer diagram fills the slide, so the chart-title rule is not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Nothing quantitative is charted that a headline would summarise."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No headline is rendered, and there is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title exists on the dark background above the stack."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart or subtitle can be seen."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The stack is not a C4 diagram, so a C4 scope title cannot be demanded."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No money, units or scenarios appear, so no IBCS title applies."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White names measure about 14:1 and the grey-blue captions about 6.3:1 on the slate bands."
+      }
+    },
+    "neutral": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "Very pale bands touch nothing but their neighbouring white gaps; no connectors are present."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "Channels, Products, Data and Infrastructure occupy one band apiece."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "Bands stack in one column in rank order with a black name on each."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "No band mixes roles: touchpoints, products, data and infrastructure services stay in separate rows."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Each row shows one tier of named items and a short caption, nothing deeper."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "Products, Data and Infrastructure captions each name the channel, product or data-and-products they support above."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "White item boxes are contained within the pale band of their level."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "The supporting Infrastructure row is at the base."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "Names align at the far left in one large bold size, above the size of box labels and captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Twelve of twelve white boxes are labelled in black."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The neutral stack uses no C4 notation, so node types are not applicable."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "These are layer entries, not C4 nodes, so the responsibility rule is out of scope."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No C4 container or component is depicted in any row."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape and size never vary between boxes, so nothing needs a key."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The slide contains no BPMN symbols."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Boxes are all plain white, with no colour semantics."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white measure about 17.6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is drawn, so a missing heading does not breach this rule."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide plots no values and states no headline to compare with an exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No title text is present whose word count could exceed the limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "There is no statistical headline whose first words could be assessed."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical measure accompanies this diagram."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "It is a generic layer stack, so the C4 title rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No financial exhibit is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black names measure about 16:1 and the grey captions about 5.4:1 on the pale bands."
+      }
+    },
+    "technical": {
+      "layers-adjacent-only": {
+        "answer": "yes",
+        "evidence": "The blue-grey bands are cleanly separated and no element extends beyond its own band."
+      },
+      "layers-one-band-per-level": {
+        "answer": "yes",
+        "evidence": "There are four bands for four levels, each named once."
+      },
+      "layers-ordered-stack": {
+        "answer": "yes",
+        "evidence": "One column reads Channels, Products, Data, Infrastructure downward with each name inside its band."
+      },
+      "layers-one-kind-per-band": {
+        "answer": "yes",
+        "evidence": "Each row's three items share the role its name gives, with products and platform services never mixed."
+      },
+      "layers-one-abstraction": {
+        "answer": "yes",
+        "evidence": "Rows hold only named items and a caption, with no internal architecture drawn."
+      },
+      "layers-serves-above": {
+        "answer": "yes",
+        "evidence": "Slate captions on the three lower rows state the service each provides upward."
+      },
+      "layers-sublayer-inside": {
+        "answer": "yes",
+        "evidence": "The near-white item tiles are placed inside their band's tinted area."
+      },
+      "layers-foundation-at-the-bottom": {
+        "answer": "yes",
+        "evidence": "Infrastructure, the layer that runs and secures the rest, is drawn lowest."
+      },
+      "layers-names-in-one-place": {
+        "answer": "yes",
+        "evidence": "All names sit left at one bold size that is larger than the tile text and captions."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every tile has a visible dark name, including Identity and Ledger."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Despite the technical style this is not C4, so no node type is required."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "No C4 nodes with relationships are drawn, so the rule cannot apply to these tiles."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The tiles are not presented as C4 containers or components, so technology labels are not applicable."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Identical faint rectangles carry no shape or border code."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "No BPMN gateway appears among the tiles."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "A single near-white tile fill is used across all four rows."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy tile labels on near-white measure about 16:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The exhibit is not statistical, so no chart title is called for by this rule."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no chart data or headline, only the layer stack."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The top of the slide is empty and no ONS-style headline is under test."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title is shown whose key information could be buried."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Neither statistics nor a subtitle appear on the slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present, so its type-and-scope title rule is inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS-style financial content is displayed."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy names measure about 14.8:1 and the slate captions about 6.7:1 on the tinted bands."
+      }
+    }
+  }
+}
