@@ -5,6 +5,7 @@ import type { Theme } from "./theme.js"
 export type Defaults = {
   readonly gap: Px
   readonly margin: Px
+  readonly body: { readonly y: Px; readonly h: Px }
   readonly cardRadius: Px
   readonly iconSide: Px
   readonly lineWeight: Px

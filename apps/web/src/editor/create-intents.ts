@@ -117,7 +117,7 @@ function onTop(view: doom.Doom, inside: Size, size: Size, anchor: Box | undefine
 }
 
 function openArea(view: doom.Doom, parent: doom.NodeId, inside: Size, least: Size, anchor: Box | undefined): Box {
-  const content = doom.contentAreaOf(view, parent, placementRules)
+  const content = doom.contentAreaOf(view, parent, placementRules, "margins")
   if (content !== undefined && fits(content, least)) return content
   return onTop(view, inside, least, anchor)
 }

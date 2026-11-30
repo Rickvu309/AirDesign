@@ -1,5 +1,5 @@
-import { largestFreeBox } from "./box-placement.js"
-import { type Draft, type Natural, Stop, draftOf, stop } from "./intent-draft.js"
+import { type Box, insideMargins, largestFreeBox } from "./box-placement.js"
+import { type Draft, Stop, draftOf, stop } from "./intent-draft.js"
 import type { NodeId } from "./ids.js"
 import type { Px } from "./paint.js"
 import type { LayoutBox } from "./resolved.js"
@@ -11,6 +11,7 @@ import { solveLayout } from "./solve-layout.js"
 import type { Theme } from "./theme.js"
 
 export type Area = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }
+export type Region = "margins" | "body"
 
 const estimate = measureWith({})
 
@@ -32,9 +33,6 @@ export function sizeOf(draft: Draft, parent: Node): { readonly w: Px; readonly h
   return { w: box.w, h: box.h }
 }
 
-export const fitScale = (natural: Natural, room: Pick<Area, "w" | "h">): number =>
-  Math.min(room.w / natural.width, room.h / natural.height)
-
 function heldBy(child: Node, laid: ReadonlyMap<NodeId, LayoutBox>): LayoutBox {
   const drawn = boxOf(child, laid)
   if (propOf(child, "role") !== "title") return drawn
@@ -43,11 +41,21 @@ function heldBy(child: Node, laid: ReadonlyMap<NodeId, LayoutBox>): LayoutBox {
   return { ...room, y: top, h: Math.max(drawn.y + drawn.h, room.y + room.h) - top }
 }
 
-export function freeArea(draft: Draft, parent: Node, natural?: Natural): Area | undefined {
+function usableOf(draft: Draft, parent: Node, region: Region): Box {
+  const { w, h } = sizeOf(draft, parent)
+  if (parent.type !== "slide") return insideMargins({ width: w, height: h }, draft.placement)
+  const { margin, body } = defaultsOf(draft)
+  const edge = Math.round(h * draft.placement.edgeShare)
+  const across = { x: margin, cx: w - 2 * margin }
+  return region === "margins" ? { ...across, y: edge, cy: h - 2 * edge } : { ...across, y: body.y, cy: body.h }
+}
+
+function freeArea(draft: Draft, parent: Node, region: Region): Area | undefined {
   const { w, h } = sizeOf(draft, parent)
   if (w <= 0 || h <= 0) return undefined
   if (isLaidOut(parent)) return { x: 0, y: 0, w, h }
   const rules = draft.placement
+  const usable = usableOf(draft, parent, region)
   const clear = defaultsOf(draft).gap
   const children = childrenOf(draft.doom, parent.id).filter((child) => propOf(child, "hidden") !== true)
   const laid = draft.reading.boxes ?? solveLayout(draft.doom, parent.id, draft.reading.measure ?? estimate)
@@ -62,12 +70,7 @@ export function freeArea(draft: Draft, parent: Node, natural?: Natural): Area | 
         const y = Math.floor(box.y - clear)
         return { x, y, cx: Math.ceil(box.x + box.w + clear) - x, cy: Math.ceil(box.y + box.h + clear) - y }
       })
-    const best = largestFreeBox(
-      { width: w, height: h },
-      taken,
-      rules,
-      natural === undefined ? undefined : ({ cx, cy }) => fitScale(natural, { w: cx, h: cy }),
-    )
+    const best = largestFreeBox({ width: w, height: h }, usable, taken, rules)
     if (best === undefined || best.cx < w * rules.smallestFreeShare.w || best.cy < h * rules.smallestFreeShare.h)
       return undefined
     return { x: best.x, y: best.y, w: best.cx, h: best.cy }
@@ -84,32 +87,23 @@ export function alignedWithTitle(draft: Draft, slide: Node, area: Area): Area {
   return right > left && box.x >= area.x ? { ...area, x: left, w: right - left } : area
 }
 
-export function areaFor(draft: Draft, parent: Node, box: Area | undefined): Area {
+export function areaFor(draft: Draft, parent: Node, box: Area | undefined, region: Region = "body"): Area {
   if (box !== undefined) return box
-  const free = freeArea(draft, parent) ?? stop("limit", parent.id, "box")
+  const free = freeArea(draft, parent, region) ?? stop("limit", parent.id, "box")
   return parent.type === "slide" ? alignedWithTitle(draft, parent, free) : free
 }
 
-export const bottomLimitOf = (height: Px, rules: PlacementRules): Px => height - Math.round(height * rules.edgeShare)
-
-export function contentAreaOf(doom: Doom, parent: NodeId, rules: PlacementRules): Area | undefined {
+export function contentAreaOf(
+  doom: Doom,
+  parent: NodeId,
+  rules: PlacementRules,
+  region: Region = "body",
+): Area | undefined {
   const node = doom.nodes.get(parent)
   if (node === undefined) return undefined
   const draft = draftOf(doom, () => parent, rules)
   try {
-    const area = areaFor(draft, node, undefined)
-    if (node.type !== "slide") return area
-    const { w, h } = slideSize(draft)
-    const side = defaultsOf(draft).margin
-    const edge = Math.round(h * rules.edgeShare)
-    const left = Math.max(area.x, side)
-    const top = Math.max(area.y, edge)
-    return {
-      x: left,
-      y: top,
-      w: Math.min(area.x + area.w, w - side) - left,
-      h: Math.min(area.y + area.h, h - edge) - top,
-    }
+    return areaFor(draft, node, undefined, region)
   } catch (thrown) {
     if (thrown instanceof Stop) return undefined
     throw thrown

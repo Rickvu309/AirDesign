@@ -119,19 +119,18 @@ function addWords(
     })
     return
   }
-  const area =
-    kind === "text" && intent.box === undefined ? areaFor(draft, parent, undefined) : areaFor(draft, parent, intent.box)
+  const titled =
+    kind === "text" &&
+    made !== undefined &&
+    titleStyles.has(made.style) &&
+    !descendantsOf(draft.doom, slide.id).some((node) => propOf(node, "role") === "title")
+  const area = areaFor(draft, parent, intent.box, titled ? "margins" : "body")
   const hugs = !labelled && made !== undefined
   const wordsHigh = (w: number) => Math.max(1, Math.round(textHeight(made!, themeOf(draft), w)))
   const high = !hugs ? area.h : intent.box === undefined ? Math.min(area.h, wordsHigh(area.w)) : wordsHigh(intent.box.w)
   const held = intent.box !== undefined && (intent.alignV ?? "top") !== "top" && high <= intent.box.h
   const grows = hugs && !held
   const filled = labelled && intent.fill === undefined && intent.stroke === undefined
-  const titled =
-    kind === "text" &&
-    made !== undefined &&
-    titleStyles.has(made.style) &&
-    !descendantsOf(draft.doom, slide.id).some((node) => propOf(node, "role") === "title")
   create(draft, "shape", parent.id, {
     ...surfaced(draft, intent, {}, kind === "path" ? "center" : "inside"),
     ...(kind === "shape" && intent.radius === undefined ? { radius: defaultsOf(draft).cardRadius } : {}),

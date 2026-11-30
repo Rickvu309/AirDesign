@@ -104,6 +104,6 @@ describe("the content area of a slide", () => {
     expect(area).toMatchObject({ x: 120, w: 1680 })
     expect(area.y).toBeGreaterThan(200)
     expect(area.y + area.h).toBeLessThanOrEqual(1000)
-    expect(contentAreaOf(doom, slide, placement)).toEqual({ x: 120, y: 80, w: 1680, h: 920 })
+    expect(contentAreaOf(doom, slide, placement)).toEqual({ x: 120, y: 280, w: 1680, h: 680 })
   })
 })

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest"
 import type { Intent } from "./intent-read.js"
-import { build, lastChild, started } from "./testing/agent-fixtures.js"
+import { build, lastChild, minter, started, titledSlide } from "./testing/agent-fixtures.js"
+import type { Doom } from "./doom.js"
+import type { NodeId } from "./ids.js"
 import { propOf } from "./doom-walk.js"
 import { type TreeNode, doomFromTree } from "./doom-tree.js"
 import { contentAreaOf } from "./intent-place.js"
@@ -53,5 +55,49 @@ describe("the free area of a slide", () => {
     expect(contentAreaOf(long.doom, long.slides[0]!, placement)?.y).toBeGreaterThanOrEqual(
       drawn.y + drawn.h + defaults.gap,
     )
+  })
+})
+
+describe("a layer placed with no box", () => {
+  const body = { left: 120, top: 280, right: 1800, bottom: 960 }
+  const untitled = () => {
+    const grown = doomFromTree({ theme: testTheme, size: { w: 1920, h: 1080 }, slides: [{ children: [] }] })
+    return { doom: started(grown.doom), on: grown.slides[0]! }
+  }
+  const placed = (doom: Doom, on: NodeId, change: Record<string, unknown>, client: string) => {
+    const next = build(doom, { op: "insert", parent: on, ...change } as Intent, minter(client))
+    return { doom: next, box: propOf(lastChild(next, on), "box")! }
+  }
+  const expectInBody = (box: { x: number; y: number; w: number; h: number }) => {
+    expect(box.x).toBeGreaterThanOrEqual(body.left)
+    expect(box.y).toBeGreaterThanOrEqual(body.top)
+    expect(box.x + box.w).toBeLessThanOrEqual(body.right)
+    expect(box.y + box.h).toBeLessThanOrEqual(body.bottom)
+  }
+
+  it.each([
+    ["without a title", untitled],
+    ["with a title", () => titledSlide()],
+  ])("lands inside the side margin and the body region on a slide %s, and a second text below the first", (_, made) => {
+    const { doom, on } = made()
+    const first = placed(doom, on, { kind: "text", text: "Next steps for the team" }, "a")
+    expectInBody(first.box)
+    const second = placed(first.doom, on, { kind: "text", text: "Owners and dates follow" }, "b")
+    expectInBody(second.box)
+    expect(second.box.y).toBeGreaterThanOrEqual(first.box.y + first.box.h)
+  })
+
+  it.each([{ kind: "shape" }, { kind: "frame" }, { kind: "line" }, { kind: "icon", icon: "star" }])(
+    "lands a $kind inside the side margin and the body region",
+    (change) => {
+      const { doom, on } = untitled()
+      expectInBody(placed(doom, on, change, "a").box)
+    },
+  )
+
+  it("lands a title on a slide without one at the side margin and the top edge, above the body", () => {
+    const { doom, on } = untitled()
+    const { box } = placed(doom, on, { kind: "text", text: "Revenue grew", textStyle: "title" }, "a")
+    expect([box.x, box.y, box.w]).toEqual([body.left, 80, body.right - body.left])
   })
 })

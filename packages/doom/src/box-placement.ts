@@ -1,6 +1,6 @@
 import type { PlacementRules } from "./placement-rules.js"
 
-type Box = { readonly x: number; readonly y: number; readonly cx: number; readonly cy: number }
+export type Box = { readonly x: number; readonly y: number; readonly cx: number; readonly cy: number }
 
 export type PlacementArea = { readonly width: number; readonly height: number }
 type Clearance = Pick<PlacementRules, "freeMarginShare" | "strokeReachShare">
@@ -51,23 +51,22 @@ function present(area: PlacementArea, taken: readonly Box[], rules: Clearance): 
   return taken.filter((box) => box.cx > 0 || box.cy > 0).map((box) => reaching(box, reach))
 }
 
-function clearAreas(area: PlacementArea, taken: readonly Box[], rules: Clearance): readonly Box[] {
+export function insideMargins(area: PlacementArea, rules: Clearance): Box {
   const marginX = Math.round(area.width * rules.freeMarginShare)
   const marginY = Math.round(area.height * rules.freeMarginShare)
-  const usable = { x: marginX, y: marginY, cx: area.width - 2 * marginX, cy: area.height - 2 * marginY }
-  return freeAreas(usable, present(area, taken, rules))
+  return { x: marginX, y: marginY, cx: area.width - 2 * marginX, cy: area.height - 2 * marginY }
 }
 
 export function largestFreeBox(
   area: PlacementArea,
+  usable: Box,
   taken: readonly Box[],
   rules: Clearance,
-  score: (box: Box) => number = ({ cx, cy }) => cx * cy,
 ): Box | undefined {
   let best: Box | undefined
   let high = -Infinity
-  for (const box of clearAreas(area, taken, rules)) {
-    const next = score(box)
+  for (const box of freeAreas(usable, present(area, taken, rules))) {
+    const next = box.cx * box.cy
     if (
       next > high ||
       (next === high && best !== undefined && (box.y < best.y || (box.y === best.y && box.x < best.x)))

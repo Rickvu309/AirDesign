@@ -38,10 +38,18 @@ describe("placement follows the defaults of the deck it edits", () => {
     expect(propOf(made(built(given({ strokeWeight: 3 }), small)), "stroke")!.weight).toBe(3)
   })
 
-  it("keeps a slide's content inside the defaults' side margin", () => {
+  it("keeps a slide's content inside the defaults' side margin and body region", () => {
     const deck = agentDeck()
     expect(contentAreaOf(deck, slide, placement)).toMatchObject({ x: 120, w: 1680 })
     expect(contentAreaOf(deck, slide, given({ margin: 240 }))).toMatchObject({ x: 240, w: 1440 })
+    const empty = doomFromTree({ theme: testTheme, slides: [{ children: [] }] })
+    const on = empty.slides[0]!
+    expect(contentAreaOf(empty.doom, on, given({ body: { y: 300, h: 500 } }))).toEqual({
+      x: 120,
+      y: 300,
+      w: 1680,
+      h: 500,
+    })
   })
 
   it("rounds a new shape's corners by the defaults' card radius unless the change gives one", () => {
