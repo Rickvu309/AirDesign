@@ -1,0 +1,134 @@
+{
+  "name": "risk-matrix",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Plot identified risks in a likelihood-by-impact matrix to support triage.",
+  "references": [
+    {
+      "title": "UK Cabinet Office, National Risk Register 2023",
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1175834/2023_NATIONAL_RISK_REGISTER_NRR.pdf",
+      "page": 15,
+      "what was measured": "National Risk Register main 5 × 5 likelihood–impact matrix. Measure grid, axis names and categories. Risk IDs are in cells, with a key beside the grid. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=242–1006, y=76–907 px. Median selectable text size inside the envelope is 14.5 px after fitting."
+    },
+    {
+      "title": "UK Cabinet Office, National Risk Register 2023",
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1175834/2023_NATIONAL_RISK_REGISTER_NRR.pdf",
+      "page": 32,
+      "what was measured": "International terrorist attack, scenario figure. Measure grid, axes and plotted position. Same publication and matrix grammar as the main matrix. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=975–1617, y=270–875 px. Median selectable text size inside the envelope is 12.5 px after fitting."
+    },
+    {
+      "title": "Gaza et al., The NASA Radiation Hardness Assurance (RHA) Process Standard",
+      "url": "https://ntrs.nasa.gov/api/citations/20240011066/downloads/2024-09-RHA-Standard-RADECSrev1.pdf?attachment=true",
+      "page": 14,
+      "what was measured": "NASA risk scorecard inset, color-banded 5 × 5 matrix with numbered risk markers. Measure the matrix with its axes, excluding surrounding scorecard. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=1382–1728, y=281–540 px."
+    },
+    {
+      "title": "City of London, Hampstead Heath committee papers October 2024",
+      "url": "https://democracy.cityoflondon.gov.uk/documents/g23881/Public%20reports%20pack%2022nd-Oct-2024%2016.00%20Hampstead%20Heath%20Highgate%20Wood%20and%20Queens%20Park%20Committee.pdf?T=10",
+      "page": 71,
+      "what was measured": "City of London 4 × 4 risk scoring matrix and its axis bands. Methodology analogue, with score bands rather than plotted named risks. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=1002–1477, y=216–594 px. Median selectable text size inside the envelope is 14.9 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "risk-matrix-01",
+      "rule": "Is each risk placed in exactly one cell, by one likelihood score and one impact score?",
+      "source": {
+        "id": "W3-CS-RISK-METHOD",
+        "section": "Risk matrix, p. 14 (\"The likelihood and impact of risks are plotted onto a matrix, enabling users to compare risks\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "risk-matrix-02",
+      "rule": "Does each axis say which end is lowest and which highest (likelihood left to right, impact bottom to top)?",
+      "source": {
+        "id": "W3-CS-RISK-METHOD",
+        "section": "Risk matrix, p. 14 (\"A score of 1 corresponds to the lowest impact, and a score of 5 corresponds to the highest impact\"; likelihood the same, left to right)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "risk-matrix-03",
+      "rule": "If the matrix assigns priority zones, is their meaning keyed?",
+      "source": {
+        "id": "W3-CS-RISK-NASA2",
+        "section": "AirDesign convention informed by the NASA scorecard on slide 14"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "risk-matrix-04",
+      "rule": "Does the slide state the period the likelihood covers (for example, at least once in five years)?",
+      "source": {
+        "id": "W3-CS-RISK-METHOD",
+        "section": "Risk matrix, p. 14 (\"likelihood of each risk occurring at least once in the assessment period (2 years for malicious risks, 5 years for non-malicious risks)\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "risk-matrix-05",
+      "rule": "When risks share a cell, can the reader identify them individually without reading overlapping labels?",
+      "source": {
+        "id": "W3-CS-RISK-NATIONAL",
+        "section": "AirDesign convention informed by risk identifiers and key on pp. 14–15"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1176 × 480 px (estimate)",
+      "expected": "Width at 24 px Geist labels: a 37 px rotated axis name, a 161 px row-label column (“Catastrophic” 145 px), five 120 px columns so a cell holds three IDs (“R1 R2 R3” 100 px) and wrapped column names (“Almost / certain”, 80 px a line), a 32 px gap, then a 340 px key (“12 Regional service disruption” 333 px). Height: two-line column names 66 px, axis name 37 px, five 72 px rows; the 12-line key is 384 px. Not rendered. The card’s 928 px could not hold a key beside 70 px cells. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Place the two risks in their rated cells, using two IDs if the cell is shared."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "12 named risks in a 5 × 5 grid with a key. If four or more share a cell, switch to a keyed cell list or use a linked risk register."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Use brief IDs in cells and show names in a list beside the grid."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "List an incompletely rated risk outside the matrix as unassessed. Do not assign a middle cell."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Refuse unknown scales or thresholds when zones are requested. Use a risk register for many risks, owners or mitigations."
+    }
+  ],
+  "measures": [
+    {
+      "id": "risk-matrix-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Divide the matrix width by its height, including the cells and both labelled axes. Exclude the risk and priority key, as in the reference annotations.",
+      "min": 0.91,
+      "max": 1.34,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. The UK report uses nonlinear bands and the NASA example uses an operational color band. The block admits field-specific axes and named priority zones without prescribing either format."
+    },
+    {
+      "id": "risk-matrix-band-count",
+      "what": "Rated bands on each matrix axis",
+      "how": "Count the labelled likelihood columns and impact rows. A 4 × 4 matrix contributes 4 on each axis.",
+      "min": 4.0,
+      "max": 5.0,
+      "unit": "count",
+      "basis": "Measured, no published source. Values are 5 for both UK National Risk Register exhibits and the NASA scorecard, and 4 for City of London. Use the governing scale where it differs."
+    },
+    {
+      "id": "risk-matrix-cell-height-share",
+      "what": "Share of the matrix height occupied by the field of cells",
+      "how": "Divide the total cell field height by the height of the matrix with its axis names and labels. Exclude the risk key.",
+      "min": 0.8,
+      "max": 0.95,
+      "unit": "ratio",
+      "basis": "UK National Risk Register 2023, p. 15: at a 1263 × 893 px raster, cells span y=73–747 and the matrix with axes spans y=73–822, or 0.90. The range allows for printed impact labels and an explicit likelihood window."
+    }
+  ]
+}
