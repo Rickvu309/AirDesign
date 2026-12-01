@@ -1,0 +1,6 @@
+{
+  "part.boundary.gap": "{gap.group}",
+  "part.boundary.inset": "{space.150}",
+  "part.boundary.title": "{space.2000}",
+  "part.boundary.weight": "{stroke.thin}"
+}

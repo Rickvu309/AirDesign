@@ -1,0 +1,7 @@
+{
+  "part.rating.size.regular": "{space.500}",
+  "part.rating.size.small": "{space.300}",
+  "part.rating.weight": "{stroke.thin}",
+  "part.rating.ink": "{color.emphasis}",
+  "part.rating.faded": "{opacity.300}"
+}

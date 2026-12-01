@@ -1,0 +1,8 @@
+{
+  "part.titled-box.radius": "{radius.card}",
+  "part.titled-box.weight": "{stroke.thin}",
+  "part.titled-box.outline": "{color.rule}",
+  "part.titled-box.inset": "{inset.card}",
+  "part.titled-box.strip": "{space.150}",
+  "part.titled-box.gap": "{gap.related}"
+}

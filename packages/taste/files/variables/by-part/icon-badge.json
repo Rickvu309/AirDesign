@@ -1,0 +1,11 @@
+{
+  "part.icon-badge.size.small": "{sizing.icon.small}",
+  "part.icon-badge.size.medium": "{sizing.icon.medium}",
+  "part.icon-badge.size.large": "{sizing.icon.large}",
+  "part.icon-badge.inset.small": "{space.150}",
+  "part.icon-badge.inset.medium": "{space.200}",
+  "part.icon-badge.inset.large": "{space.300}",
+  "part.icon-badge.weight": "{stroke.icon}",
+  "part.icon-badge.radius.circle": "{radius.full}",
+  "part.icon-badge.radius.square": "{radius.card}"
+}

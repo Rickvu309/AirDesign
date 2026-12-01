@@ -1,0 +1,5 @@
+{
+  "part.time-axis.height": "{sizing.marker.small}",
+  "part.time-axis.weight": "{sizing.rule}",
+  "part.time-axis.faded": "{opacity.200}"
+}

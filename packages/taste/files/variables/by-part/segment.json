@@ -1,0 +1,17 @@
+{
+  "part.segment.shade.darkest": "{opacity.400}",
+  "part.segment.shade.dark": "{opacity.300}",
+  "part.segment.shade.light": "{opacity.200}",
+  "part.segment.shade.lightest": "{opacity.100}",
+  "part.segment.gap": "{stroke.thin}",
+  "part.segment.sequential.1": "{color.ramp.sequential.1}",
+  "part.segment.sequential.2": "{color.ramp.sequential.2}",
+  "part.segment.sequential.3": "{color.ramp.sequential.3}",
+  "part.segment.sequential.4": "{color.ramp.sequential.4}",
+  "part.segment.sequential.5": "{color.ramp.sequential.5}",
+  "part.segment.diverging.1": "{color.ramp.diverging.1}",
+  "part.segment.diverging.2": "{color.ramp.diverging.2}",
+  "part.segment.diverging.3": "{color.ramp.diverging.3}",
+  "part.segment.diverging.4": "{color.ramp.diverging.4}",
+  "part.segment.diverging.5": "{color.ramp.diverging.5}"
+}

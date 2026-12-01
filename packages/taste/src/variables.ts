@@ -1,19 +1,43 @@
 import { resolveVariables, type Theme, themeVariables, type VariableLayer, type Variables } from "@airdesign/doom"
 
+import compare from "../files/variables/by-need/compare.json" with { type: "json" }
+import explain from "../files/variables/by-need/explain.json" with { type: "json" }
+import plan from "../files/variables/by-need/plan.json" with { type: "json" }
+import prove from "../files/variables/by-need/prove.json" with { type: "json" }
+import show from "../files/variables/by-need/show.json" with { type: "json" }
+import state from "../files/variables/by-need/state.json" with { type: "json" }
 import core from "../files/variables/core.json" with { type: "json" }
 import renamed from "../files/variables/renamed.json" with { type: "json" }
 import standard from "../files/variables/formats/standard.json" with { type: "json" }
 import wide from "../files/variables/formats/wide.json" with { type: "json" }
+import type { Need } from "./blocks/needs.js"
+import { partVariablesByName } from "./part-variables.js"
 import { style, styleMadeFrom, styleOf } from "./styles.js"
 
 type Size = { readonly w: number; readonly h: number }
 
 export type Format = { readonly name: string; readonly size: Size; readonly variables: VariableLayer }
 
-const format = (name: string, variables: typeof wide): Format => ({
+type FormatName = "wide" | "standard"
+type BlockVariables = Readonly<Record<"base" | FormatName, VariableLayer>>
+
+export const blockVariablesByNeed = { compare, explain, plan, prove, show, state } satisfies Record<
+  Need,
+  BlockVariables
+>
+const blockVariables = Object.values(blockVariablesByNeed)
+
+export const baseVariables: VariableLayer = Object.assign(
+  {},
+  core,
+  ...Object.values(partVariablesByName),
+  ...blockVariables.map(({ base }) => base),
+)
+
+const format = (name: FormatName, variables: typeof wide): Format => ({
   name,
   size: { w: variables["layout.slide.w"], h: variables["layout.slide.h"] },
-  variables,
+  variables: Object.assign({}, variables, ...blockVariables.map((layers) => layers[name])),
 })
 
 export const formats: readonly Format[] = [format("wide", wide), format("standard", standard)]
@@ -28,7 +52,7 @@ export function variableLayersOf(theme: Theme, size: Size): readonly VariableLay
   const found = styleBehind(theme)
   const variant = found?.style.variants.find(({ name }) => name === found.variant)
   return [
-    core,
+    baseVariables,
     formatOf(size).variables,
     (found?.style ?? fallback).variables,
     variant?.variables ?? {},

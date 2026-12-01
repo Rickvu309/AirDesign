@@ -1,0 +1,8 @@
+{
+  "part.legend.gap": "{space.400}",
+  "part.legend.group": "{stroke.thin}",
+  "part.legend.line": "{stroke.regular}",
+  "part.legend.near": "{space.100}",
+  "part.legend.path": "{stroke.regular}",
+  "part.legend.swatch": "{space.600}"
+}

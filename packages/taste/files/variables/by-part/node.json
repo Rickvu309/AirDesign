@@ -1,0 +1,10 @@
+{
+  "part.node.border.dashed": "{stroke.regular}",
+  "part.node.border.decision": "{stroke.thin}",
+  "part.node.border.end": "{stroke.heavy}",
+  "part.node.border.start": "{stroke.thin}",
+  "part.node.done": "{opacity.400}",
+  "part.node.inset": "{inset.text}",
+  "part.node.inset.detail": "{space.150}",
+  "part.node.weight": "{stroke.regular}"
+}

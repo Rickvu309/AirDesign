@@ -1,12 +1,13 @@
 import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from "@airdesign/doom"
+import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import { checkLayout, isPart, type TemplateNode } from "./block-tree.js"
 import { block, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
+import { partVariablesByName } from "./part-variables.js"
 import { kitFor, parts } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
-
-import core from "../files/variables/core.json" with { type: "json" }
+import { baseVariables } from "./variables.js"
 
 const wide = formats[0]!.size
 const standard = formats[1]!.size
@@ -209,6 +210,7 @@ describe("part settings", () => {
     const words = "text" in props ? { text: "Sample words" } : {}
     return {
       part: name,
+      settings: Object.keys(partVariablesByName[name] ?? {}),
       names: [
         ...new Set([{}, ...choices(props)].flatMap((choice) => namedBy(kit.part(name, { ...words, ...choice })))),
       ],
@@ -219,13 +221,25 @@ describe("part settings", () => {
     expect(named.flatMap(({ part, names }) => names.filter((name) => !name.startsWith(`part.${part}.`)))).toEqual([])
   })
 
+  it("registers every part variable file under the name of its part", () => {
+    const folder = new URL("../files/variables/by-part/", import.meta.url)
+    expect(readdirSync(folder).toSorted()).toEqual(
+      Object.keys(partVariablesByName)
+        .map((name) => `${name}.json`)
+        .toSorted(),
+    )
+  })
+
   it("defines every part setting a part draws with in every style and format, and no other", () => {
-    const drawn = named.flatMap(({ names }) => names).sort()
+    for (const { part, names, settings } of named) {
+      expect(settings.toSorted(), part).toEqual(names.toSorted())
+    }
+    const drawn = named.flatMap(({ names }) => names)
     expect(
-      Object.keys(core)
+      Object.keys(baseVariables)
         .filter((name) => name.startsWith("part."))
         .sort(),
-    ).toEqual(drawn)
+    ).toEqual(drawn.toSorted())
     for (const { id, theme } of styles)
       for (const { name: format, size } of formats) {
         const variables = variablesOf(theme, size)

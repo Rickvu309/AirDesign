@@ -1,0 +1,6 @@
+{
+  "part.point.size": "{sizing.dot}",
+  "part.point.ring": "{stroke.regular}",
+  "part.point.edge": "{stroke.thin}",
+  "part.point.muted": "{color.series.muted}"
+}

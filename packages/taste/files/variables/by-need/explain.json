@@ -1,0 +1,23 @@
+{
+  "base": {
+    "sizing.decision": 128,
+    "sizing.hub": 456,
+    "sizing.hub.item": 228,
+    "sizing.node": 440,
+    "sizing.post": 216,
+    "sizing.ring.1": 540,
+    "sizing.ring.2": 390,
+    "sizing.ring.3": 270,
+    "sizing.ring.4": 150,
+    "sizing.status": 170,
+    "sizing.step": 136,
+    "sizing.venn.h": 574,
+    "sizing.venn.w": 600
+  },
+  "wide": {
+    "layout.region.cycle.w": 960
+  },
+  "standard": {
+    "layout.region.cycle.w": 960
+  }
+}

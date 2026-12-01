@@ -1,0 +1,5 @@
+{
+  "part.reference-line.weight": "{sizing.rule}",
+  "part.reference-line.faded.default": "{opacity.400}",
+  "part.reference-line.faded.muted": "{opacity.200}"
+}

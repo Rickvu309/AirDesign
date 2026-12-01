@@ -1,0 +1,6 @@
+{
+  "part.quote.weight": "{stroke.heavy}",
+  "part.quote.inset": "{space.400}",
+  "part.quote.gap": "{space.200}",
+  "part.quote.rule": "{color.rule}"
+}
