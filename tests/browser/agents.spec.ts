@@ -30,7 +30,7 @@ async function mockHome(page: Page, email = "person@example.com") {
   )
 }
 
-const [claude, , gemini, other] = connectChoices
+const [claude, chatgpt, gemini, other] = connectChoices
 const claudeApp = claude.ways[0].open
 const geminiApp = gemini.ways[0].open
 const codeKind = claude.ways[1].id
@@ -162,8 +162,16 @@ test("the connect dialog gives an app the address and a coding agent a prompt, t
 
   await dialog.getByRole("button", { name: settingsCopy.claudeCode, exact: true }).click()
   await expect(dialog.getByText(waitingOf(settingsCopy.claudeCode), { exact: true })).toBeVisible()
+  await expect(dialog.getByRole("button", { name: connectAgentCopy.copyPrompt, exact: true })).toHaveText("")
   await dialog.getByRole("button", { name: connectAgentCopy.copyPrompt, exact: true }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPromptOf(mcpAddress))
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPromptOf(claude.ways[1].id, mcpAddress))
+  await expect(dialog.getByRole("button", { name: productCopy.done, exact: true })).toHaveText("")
+
+  await dialog.getByRole("button", { name: chatgpt.name, exact: true }).click()
+  await dialog.getByRole("button", { name: chatgpt.ways[1].tab, exact: true }).click()
+  await expect(dialog.getByText(waitingOf(chatgpt.ways[1].name), { exact: true })).toBeVisible()
+  await dialog.getByRole("button", { name: connectAgentCopy.copyPrompt, exact: true }).click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPromptOf(chatgpt.ways[1].id, mcpAddress))
 
   await dialog.getByRole("button", { name: gemini.name, exact: true }).click()
   await expect(dialog.getByRole("button", { name: gemini.ways[0].tab, exact: true })).toHaveAttribute(
@@ -174,6 +182,8 @@ test("the connect dialog gives an app the address and a coding agent a prompt, t
   await expect(dialog.getByRole("link", { name: geminiApp.label })).toHaveAttribute("href", geminiApp.href)
   await dialog.getByRole("button", { name: gemini.ways[1].tab, exact: true }).click()
   await expect(dialog.getByText(waitingOf(gemini.ways[1].name), { exact: true })).toBeVisible()
+  await dialog.getByRole("button", { name: connectAgentCopy.copyPrompt, exact: true }).click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPromptOf(gemini.ways[1].id, mcpAddress))
 
   await dialog.getByRole("button", { name: other.name, exact: true }).click()
   await expect(dialog.getByText(mcpAddress, { exact: true })).toBeVisible()

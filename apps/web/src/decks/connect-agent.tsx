@@ -73,8 +73,8 @@ function Copied({ text, label, prompt = false }: { text: string; label: string; 
     <>
       <div
         className={cn(
-          "mt-2 flex gap-2 rounded-lg bg-muted",
-          prompt ? "flex-col p-3" : "min-h-10 items-center py-1 pr-1 pl-3",
+          "mt-2 flex gap-2 rounded-lg bg-muted py-1 pr-1 pl-3",
+          prompt ? "items-start" : "min-h-10 items-center",
         )}
       >
         <span
@@ -82,7 +82,7 @@ function Copied({ text, label, prompt = false }: { text: string; label: string; 
           className={cn(
             "min-w-0 flex-1 text-foreground",
             dense,
-            prompt ? "[overflow-wrap:anywhere]" : "font-mono [overflow-wrap:break-word]",
+            prompt ? "py-1.5 [overflow-wrap:anywhere]" : "font-mono [overflow-wrap:break-word]",
           )}
         >
           {prompt
@@ -94,33 +94,21 @@ function Copied({ text, label, prompt = false }: { text: string; label: string; 
                 </Fragment>
               ))}
         </span>
-        {prompt ? (
-          <Button
-            type="button"
-            variant="signature"
-            disabled={text === ""}
-            className="self-end"
-            onClick={() => void copy()}
-          >
-            {name}
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            disabled={text === ""}
-            aria-label={name}
-            title={name}
-            className={quietIcon}
-            onClick={() => void copy()}
-          >
-            <span className="grid">
-              <CopyIcon aria-hidden className={cn(swap, status === "copied" ? iconHidden : iconShown)} />
-              <CheckIcon aria-hidden className={cn(swap, status === "copied" ? iconShown : iconHidden)} />
-            </span>
-          </Button>
-        )}
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          disabled={text === ""}
+          aria-label={name}
+          title={name}
+          className={quietIcon}
+          onClick={() => void copy()}
+        >
+          <span className="grid">
+            <CopyIcon aria-hidden className={cn(swap, status === "copied" ? iconHidden : iconShown)} />
+            <CheckIcon aria-hidden className={cn(swap, status === "copied" ? iconShown : iconHidden)} />
+          </span>
+        </Button>
       </div>
       <p role="status" className={cn(dense, "text-muted-foreground", status === "failed" && "mt-2")}>
         {status === "failed" ? connectAgentCopy.copyManually : ""}
@@ -151,7 +139,7 @@ function Steps({ way, address }: { way: ConnectWay; address: string }) {
         <Step index={1} title={promptStepOf(way.name)}>
           <Copied
             key={way.id}
-            text={address === "" ? "" : setupPromptOf(address)}
+            text={address === "" ? "" : setupPromptOf(way.id, address)}
             label={connectAgentCopy.copyPrompt}
             prompt
           />
