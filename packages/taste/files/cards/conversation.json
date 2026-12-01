@@ -1,0 +1,125 @@
+{
+  "name": "conversation",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Show a brief, ordered exchange that illustrates what participants said and how the response followed.",
+  "references": [
+    {
+      "title": "Training Multi-Modal LLMs through Dialogue Planning for HRI",
+      "url": "https://aclanthology.org/2025.findings-acl.837.pdf",
+      "page": 14,
+      "what was measured": "Figure 4a. Measure the left dialogue alone. Ordered turn bubbles with different speaker icons. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=632–952, y=421–821 px. Median selectable text size inside the envelope is 9.0 px after fitting."
+    },
+    {
+      "title": "Training Multi-Modal LLMs through Dialogue Planning for HRI",
+      "url": "https://aclanthology.org/2025.findings-acl.837.pdf",
+      "page": 15,
+      "what was measured": "Figure 5a. Measure the left dialogue alone. Same publication with a different user scenario. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=632–952, y=162–540 px. Median selectable text size inside the envelope is 9.0 px after fitting."
+    },
+    {
+      "title": "Cheng et al., PAL: Persona-Augmented Emotional Support Conversation Generation",
+      "url": "https://aclanthology.org/2023.findings-acl.34.pdf",
+      "page": 1,
+      "what was measured": "Figure 1. Example dialogue from the ESConv dataset, measured as one exchange with bubbles, speaker icons and context line. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=983–1296, y=216–529 px. Median selectable text size inside the envelope is 11.5 px after fitting."
+    },
+    {
+      "title": "Cheng et al., PAL: Persona-Augmented Emotional Support Conversation Generation",
+      "url": "https://aclanthology.org/2023.findings-acl.34.pdf",
+      "page": 17,
+      "what was measured": "Figure 8a. Interactive example, left exchange. Measure its speaker and message boxes, excluding comparison exchange and rating table. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=655–952, y=43–475 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "conversation-speaker-each-turn",
+      "rule": "Does every turn carry its speaker’s name or role, so the exchange can be followed without relying on bubble colour or side?",
+      "source": {
+        "id": "W3R-SHOW-JEFFERSON",
+        "section": "1.A.3 and 1.C (a speaker designation begins each line of talk; speakers are given pseudonyms)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "conversation-order",
+      "rule": "Do the turns read in the order they were said, top to bottom, including consecutive turns from one participant?",
+      "source": {
+        "id": "W3-CS-CONVERSATION-ACL2",
+        "section": "Convention informed by the ordered exchange in Fig. 8"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "conversation-focus",
+      "rule": "When the slide makes a point about particular turns, are those turns marked (an arrow, box or shading) and the rest left plain?",
+      "source": {
+        "id": "W3R-SHOW-JEFFERSON",
+        "section": "1.D (\"Right-facing arrows … beside speaker names indicate lines of analytic focus\"; \"Some authors also use boxes or shading\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "conversation-editor-marks",
+      "rule": "Is anything that is not the participants’ words (an omitted stretch, a described action, a redaction) set apart, for example in double parentheses, so it cannot be read as talk?",
+      "source": {
+        "id": "W3R-SHOW-JEFFERSON",
+        "section": "4.A (\"Double parentheses are used to mark the transcriber's description of events\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "conversation-provenance",
+      "rule": "Is the exchange labelled as an actual excerpt or an illustration when provenance matters?",
+      "source": {
+        "id": "W3-CS-CONVERSATION-ACL2",
+        "section": "Convention informed by the example and its caption"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 856 × 400 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Regional support coordinator” 370 px, “Customer operations lead” 329 px, “Can we update the delivery location” 457 px. Use a 28 px message line width plus speaker and padding allowance. At minimum height two message turns can wrap independently in 400 px. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two turns in chronological order, with the speaker apparent on the first turn for each participant."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Two participants and up to 6 one-line turns, or 4 turns of two lines. At 28 px with a 38 px pitch, a two-line turn with its 24 px speaker label and padding is about 130 px, so five such turns (about 710 px) overrun the 680 px body. Longer exchanges go to a transcript or across two slides."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap participant names and keep their tag attached to their turn. Use an unambiguous role label if needed."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Use Speaker unknown or a redaction marker where appropriate. Never invent bridge dialogue."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use a transcript or two slides for a longer exchange. Use swimlanes for a process spanning multiple roles and decisions."
+    }
+  ],
+  "measures": [
+    {
+      "id": "conversation-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 0.68,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Four dialogue excerpts from two research papers. They do not establish a house style or a general turn cap."
+    },
+    {
+      "id": "conversation-message-lines",
+      "what": "Number of lines of spoken text in each turn",
+      "how": "Count the displayed lines in each message bubble, excluding speaker names and transcriber notes.",
+      "min": 1,
+      "max": 3,
+      "unit": "lines",
+      "basis": "Measured from Cheng et al., PAL, p. 1, Fig. 1. Its five speech bubbles run to 1, 2, 3, 3 and 3 lines. The AirDesign turn budget is two lines to fit slide text sizes."
+    }
+  ]
+}

@@ -22,6 +22,7 @@ export type TextLayer = Layer & {
   readonly sizes: readonly number[]
   readonly chars: string
   readonly lines: number
+  readonly right: number
 }
 
 const estimate = doom.measureWith({})
@@ -45,7 +46,21 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
       const words =
         fontSize === undefined || node.text === undefined || node.text === null
           ? {}
-          : { fontSize, sizes, chars: doom.propOf(stored, "text")?.chars ?? "", lines: node.text.lines.length }
+          : {
+              fontSize,
+              sizes,
+              chars: doom.propOf(stored, "text")?.chars ?? "",
+              lines: node.text.lines.length,
+              right:
+                box.x +
+                Math.max(
+                  ...node.text.lines.map(({ x, w, ink, align }) => {
+                    const free = Math.max(0, w - ink)
+                    const shift = align === "center" ? free / 2 : align === "right" ? free : 0
+                    return x + shift + (align === "justify" ? w : ink)
+                  }),
+                ),
+            }
       const stroke = node.stroke === null ? {} : { stroke: node.stroke.weight }
       const geometry = node.geometry
       const shape = geometry === null ? {} : { shape: geometry.kind === "preset" ? geometry.name : geometry.kind }

@@ -1,0 +1,528 @@
+{
+  "block": "conversation",
+  "definition": "sha256:81b80af27e660394205671e8a84915742a686946b1dcb8ab0f85976371901706",
+  "checklist": "sha256:fcb99ae85ffab405008be7ff064a0182ba031e5dce910617ec95ede0ef9b56c7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each of the four boxes opens with a bold 'Driver' or 'Dispatch' name."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Driver asks, Dispatch answers twice, Driver replies, stacked top to bottom in a sensible order."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the first Dispatch turn has a blue outline; the other three boxes are plain grey."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The action '((Checks the slot board))' is in double parentheses in smaller grey text, apart from the speech."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Illustrative dispatch call' labels the exchange as an illustration."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Bay changes come by phone' sits above the exchange."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; the title states what the call shows, bay changes arrive by phone."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Bay changes' opens the title, the key subject first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Illustrative dispatch call' is not a statistical subtitle; no chart measure needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark slate title on white, strong contrast; the slate subtitle is also above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names 'Driver' and 'Dispatch' clearly identify who each box belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Speaker names Driver and Dispatch match the words used in the talk and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Speaker names are single short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Speaker labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations shown."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black names on pale grey boxes; the grey action note is still above 4.5:1."
+      }
+    },
+    "consulting": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Every grey box begins with a bold 'Driver' or 'Dispatch' label."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Boxes run top to bottom as Driver, Dispatch, Dispatch, Driver in conversational order."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "The first Dispatch box alone has a bright blue border; the rest are unmarked."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "'((Checks the slot board))' is in double parentheses, in smaller grey type."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "'Illustrative dispatch call' under the title says the call is an illustration."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Bay changes come by phone' above the exchange."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title is a short statement of the point the call illustrates."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Subject 'Bay changes' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle is just 'Illustrative dispatch call'; no statistical chart requires measure or period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on white and mid-grey subtitle both exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Driver' and 'Dispatch' labels name the speaker of each box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain role words used throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are single short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Speaker labels are in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black labels on light grey; the grey action note is above 4.5:1."
+      }
+    },
+    "editorial": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each beige box starts with a bold 'Driver' or 'Dispatch' name."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Turns descend in the order Driver, Dispatch, Dispatch, Driver."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the first Dispatch turn carries a rust-orange outline; other turns are plain."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "'((Checks the slot board))' is wrapped in double parentheses and set smaller in muted brown."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "'Illustrative dispatch call' subtitle labels it as an illustration."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Bay changes come by phone' heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the point of the call; no chart to contradict it."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Bay changes' is the first thing in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle is not a statistical one; no chart measure applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream, brown-grey subtitle also above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names tell the reader who speaks in each box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Role words Driver and Dispatch are plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Speaker labels are single short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Speaker labels are in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black on beige boxes; the brown action note is above 4.5:1."
+      }
+    },
+    "midnight": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Every rounded dark box opens with a bold white 'Driver' or 'Dispatch' label."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Boxes read Driver, Dispatch, Dispatch, Driver from top to bottom."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the first Dispatch box has a light-blue outline; the other boxes have none."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "'((Checks the slot board))' appears in double parentheses in smaller grey text."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "Grey subtitle 'Illustrative dispatch call' marks it as illustrative."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Bay changes come by phone' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the point of the exchange; no chart to conflict."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject 'Bay changes' leads."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle is not a statistical one."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on dark navy; grey-blue subtitle still above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Driver' and 'Dispatch' name each box's speaker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role names reused consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are single short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold labels on dark navy boxes; the grey action note is lighter than mid grey, above 4.5:1."
+      }
+    },
+    "neutral": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each pale rounded box starts with a bold 'Driver' or 'Dispatch'."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Turns run Driver, Dispatch, Dispatch, Driver top to bottom."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "The first Dispatch box alone has a blue outline; other boxes stay plain."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The stage direction is in double parentheses '((Checks the slot board))' in smaller grey type."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "'Illustrative dispatch call' is shown under the title."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Bay changes come by phone' above the boxes."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the takeaway; not a data chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Bay changes', the main subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle is not statistical; no chart measure applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white; grey subtitle above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Speaker names clearly identify each turn."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role words Driver and Dispatch used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are single short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black labels on light grey-blue boxes; grey action note above 4.5:1."
+      }
+    },
+    "technical": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "All four boxes begin with a bold 'Driver' or 'Dispatch' label."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Order is Driver, Dispatch, Dispatch, Driver, top to bottom."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the first Dispatch turn has a dark-blue outline; the rest are plain."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "'((Checks the slot board))' sits in double parentheses in slate type, apart from speech."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "'Illustrative dispatch call' in slate under the title."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Bay changes come by phone' at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the call shows; not a data chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Bay changes' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle is not statistical."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white; slate subtitle above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names 'Driver' and 'Dispatch' identify each speaker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain role words used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are single short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Geometric sans serif for labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark labels on pale blue-grey boxes; slate action note above 4.5:1."
+      }
+    }
+  }
+}

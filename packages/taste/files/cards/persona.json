@@ -1,0 +1,124 @@
+{
+  "name": "persona",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show the goals, context and frustrations of one representative user so a team can make a design decision.",
+  "references": [
+    {
+      "title": "Nielsen Norman Group, Personas Make Users Memorable, figure 1",
+      "url": "https://s3.amazonaws.com/media.nngroup.com/media/editor/2015/01/19/examplepersona.png",
+      "what was measured": "NN/g, Rosa Cho / Company Investigator. Measure full profile including portrait, quote and role, goals, frustrations and tasks. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=0–1920, y=103–977 px."
+    },
+    {
+      "title": "NetZeroCities, Design of Non-Mission City Portal UX and Customer Journey",
+      "url": "https://netzerocities.eu/wp-content/uploads/2025/09/SGA2-NZC-D1.5-Design-of-Non-Mission-City-Portal-UX-and-Customer-Journey.pdf",
+      "page": 55,
+      "what was measured": "Figure 27, NetZeroCities persona Ingrid Naslund. Measure the single persona panel, excluding the caption and the second profile. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=815–1105, y=130–486 px. Median selectable text size inside the envelope is 12.8 px after fitting."
+    },
+    {
+      "title": "NetZeroCities, Design of Non-Mission City Portal UX and Customer Journey",
+      "url": "https://netzerocities.eu/wp-content/uploads/2025/09/SGA2-NZC-D1.5-Design-of-Non-Mission-City-Portal-UX-and-Customer-Journey.pdf",
+      "page": 57,
+      "what was measured": "Figure 30, NetZeroCities persona Eliza Sisak. Measure the single persona panel, excluding the caption. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=815–1113, y=151–518 px. Median selectable text size inside the envelope is 12.8 px after fitting."
+    },
+    {
+      "title": "Kenya and e-Governance Academy, Handbook for Citizen-Centred Digital Services",
+      "url": "https://estdev.ee/sites/default/files/2025-02/handbook_for_citizen-centred_services_kenya-1.pdf",
+      "page": 49,
+      "what was measured": "Figure 5, birth registration parent profile. Measure persona panel including the portrait and context, needs and journey columns. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=632–1273, y=151–929 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "persona-01",
+      "rule": "Does the block describe one typical or target user as a single fictional person, with a name and a photo, portrait or role line?",
+      "source": {
+        "id": "FIELD-personas-make-users-memorable",
+        "section": "Definition of a Persona (\"a fictional, yet realistic, description of a typical or target user\") and The Creation Phase (\"Name, age, gender, and a photo\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "persona-02",
+      "rule": "Does the profile say how this person comes to use the product or service: by choice or because their job requires it?",
+      "source": {
+        "id": "FIELD-personas-make-users-memorable",
+        "section": "Creating Personas / The Creation Phase (\"Context for how they would interact with your product: Through choice or required by their job?\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "persona-03",
+      "rule": "Are the goals and concerns concrete enough to distinguish this user’s needs?",
+      "source": {
+        "id": "FIELD-personas-make-users-memorable",
+        "section": "Creating Personas / The Creation Phase (\"Goals and concerns when they perform relevant tasks: speed, accuracy, thoroughness, or any other needs\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "persona-04",
+      "rule": "Is every detail on the profile one that would affect a design decision, with no decorative biography?",
+      "source": {
+        "id": "FIELD-personas-make-users-memorable",
+        "section": "Creating Personas / The Creation Phase (\"if it would not affect the final design or help make any decision easier, remove it\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "persona-05",
+      "rule": "Are any visibly illustrative or provisional persona details labelled accordingly?",
+      "source": {
+        "id": "FIELD-personas-make-users-memorable",
+        "section": "Convention. The article says personas \"must be based on user research\" (The Research Phase) but sets no label for unvalidated personas."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 904 × 400 px (estimate)",
+      "expected": "Estimate 904 × 400 px for a stacked profile: name, role, two goals and two frustrations, one line each. Widths in 28 px shipped Geist: role “Occasional service coordinator” 394 px, “Unclear ownership at handoff” 376 px, so a 394 px text column beside a 260 px portrait column plus padding gives 904 px. Height at 28 px body with 1.38 line height (38 px pitch): name 50, role 38, two 29 px list labels, four items at 38, two 16 px group gaps and 48 px padding come to about 390 px. The draft’s 295 px fitted only goals and frustrations side by side, which needs 1048 px. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "For two goals or frustrations, keep them attached to one named persona. Use side-by-side persona blocks for two archetypes."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "One persona, up to three goals and three frustrations, and one short context line or quote: about 490 px tall at 38 px pitch, inside the 680 px body. More needs go to a second slide or a research findings block."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap the name and role, then shorten secondary context to keep needs visible."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Omit an unavailable image and use the role as the visual lead. Label an unvalidated persona Tentative."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Split by archetype. Use a research findings slide for evidence across several archetypes."
+    }
+  ],
+  "measures": [
+    {
+      "id": "persona-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 0.81,
+      "max": 2.2,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Two profiles are from the same programme. Published profiles are denser than the proposed slide-size version."
+    },
+    {
+      "id": "persona-portrait-share",
+      "what": "Share of the profile width occupied by its portrait",
+      "how": "Divide the portrait width by the visible profile width and multiply by 100.",
+      "min": 15,
+      "max": 23,
+      "unit": "%",
+      "basis": "Measured, no published range. NN/g Rosa Cho figure: portrait about 137 px wide in the 720 px exhibit (19%). Four percentage points on either side allow the portrait and role line to share the introduction."
+    }
+  ]
+}

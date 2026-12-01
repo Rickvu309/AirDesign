@@ -1,0 +1,125 @@
+{
+  "name": "summary-box",
+  "kind": "block",
+  "layout": "grid",
+  "job": "State the situation, main finding and requested next action together in a stand-alone opening box.",
+  "references": [
+    {
+      "title": "Bain, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 16,
+      "what was measured": "Procurement Opportunity Summary. Measure the key findings, adjacent recommendation panel and savings conclusion. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=275–1617, y=205–961 px. Median selectable text size inside the envelope is 28.4 px after fitting."
+    },
+    {
+      "title": "Bain, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 20,
+      "what was measured": "Student services Opportunity Summary. Measure findings, recommendations and concluding saving estimate. Same report as p. 16. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=275–1617, y=205–972 px. Median selectable text size inside the envelope is 28.4 px after fitting."
+    },
+    {
+      "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction Report",
+      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "page": 24,
+      "what was measured": "HR Key Findings and Opportunity Summary. Measure the context and grouped findings and opportunities, excluding the report footer. Full-slide analogue with more detail than a standard box. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=269–1651, y=76–1037 px. Median selectable text size inside the envelope is 18.0 px after fitting."
+    },
+    {
+      "title": "WHO and UNDP, Prevention and control of noncommunicable diseases in the Philippines",
+      "url": "https://www.who.int/docs/default-source/wpro---documents/countries/philippines/reports/prevention-and-control-of-noncommunicable-diseases-in-the-philippines---the-case-for-investment.pdf",
+      "page": 8,
+      "what was measured": "Key findings and messages. Measure heading and its six-point group. Nearby editorial practice without a decision ask in the box. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=632–1296, y=119–475 px. Median selectable text size inside the envelope is 14.1 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "summary-box-01",
+      "rule": "Can the box be read on its own, with just enough context to understand the finding?",
+      "source": {
+        "id": "W3-CS-SUMMARY-ECA",
+        "section": "Principles (\"it should contain just enough information to stand-alone\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "summary-box-02",
+      "rule": "Does the box put its weight on the main finding and the recommended action, with background kept to the minimum needed to read them?",
+      "source": {
+        "id": "W3-CS-SUMMARY-ECA",
+        "section": "Instructions (\"The emphasis must be on the main conclusions of the audit and an outline of the recommendations\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "summary-box-03",
+      "rule": "Is the box free of detailed drafting, footnotes and references to other parts of the deck?",
+      "source": {
+        "id": "W3-CS-SUMMARY-ECA",
+        "section": "What to avoid in the executive summary (not \"reproduce detailed drafting of the report text\"; not \"have headings, footnotes or references to the main report\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "summary-box-04",
+      "rule": "When points are listed, does the box hold five or fewer, each about 20 words or fewer?",
+      "source": {
+        "id": "USSB",
+        "section": "When to use / When to consider something else (\"Use five bullet points or less\"; more than five bullets or bullets longer than 20 words go elsewhere)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "summary-box-05",
+      "rule": "If a decision is sought, can the reader tell what action or decision is being asked for?",
+      "source": {
+        "id": "W3-CS-SUMMARY-ECA",
+        "section": "Convention. ECA asks for \"an outline of the recommendations\" but sets no form for a decision ask."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 920 × 380 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Delivery is taking longer during the summer peak.” 633 px, “Late approvals account for the largest share of the backlog.” 761 px, “Approve a two-week pilot with a single approval owner.” 704 px. Reserve 150 px for treatment, padding and spacing. 380 px covers heading and three statements if each wraps to two lines or adds visible labels. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "If there are two items, combine the situation and finding in one short statement and make the ask separate."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Aim for situation, finding, ask. At most five short points in one box before opening more supporting slides."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap whole sentences and prefer one short point per list entry. Preserve the finding and ask when trimming detail."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "If there is no decision to make, identify the next action or state that the summary is for information. Mark unknown findings as pending."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use an executive summary slide with evidence or a short sequence when there are several independent asks or conclusions."
+    }
+  ],
+  "measures": [
+    {
+      "id": "summary-box-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 1.43,
+      "max": 1.87,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Consulting exhibits are full-slide summaries. WHO supports a compact findings group. No sample jointly calibrates the exact three-part situation/finding/ask box."
+    },
+    {
+      "id": "summary-box-point-lines",
+      "what": "Displayed lines in each summary point",
+      "how": "Count the displayed lines of text in each bullet, excluding the heading.",
+      "min": 1,
+      "max": 3,
+      "unit": "lines",
+      "basis": "Measured from the WHO and UNDP Philippines report p. 8: the six key findings take 2, 2, 2, 2, 3 and 2 lines. The USWDS default example includes one-line bullets."
+    }
+  ]
+}
