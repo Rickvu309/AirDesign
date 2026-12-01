@@ -193,6 +193,16 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     note: "South: 2025 survey not yet run",
     title: "",
   },
+  "small-multiples": {
+    periods: ["2022", "2023", "2024", "2025"],
+    series: [
+      ["North", [12, 14, null, 18]],
+      ["South", [20, 22, 23, 25]],
+      ["East", [15, 15, 16, 19]],
+      ["West", [9, 11, 13, 14]],
+    ],
+    note: "North: no survey in 2024",
+  },
   "sparkline-table": {
     periods: ["Jul", "Aug", "Sep", "Oct"],
     measures: [

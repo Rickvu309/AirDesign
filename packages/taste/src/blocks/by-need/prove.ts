@@ -21,6 +21,7 @@ import { rankedList } from "../ranked-list.js"
 import { scatter } from "../scatter.js"
 import { shareBox } from "../share-box.js"
 import { slope } from "../slope.js"
+import { smallMultiples } from "../small-multiples.js"
 import { sparklineTable } from "../sparkline-table.js"
 import { stackedColumn } from "../stacked-column.js"
 import { statStrip } from "../stat-strip.js"
@@ -54,6 +55,7 @@ export const prove = [
   scatter,
   shareBox,
   slope,
+  smallMultiples,
   sparklineTable,
   stackedColumn,
   statStrip,
