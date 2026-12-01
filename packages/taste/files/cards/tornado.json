@@ -1,0 +1,110 @@
+{
+  "name": "tornado",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Show which one-at-a-time input changes have the largest effect on one modeled result.",
+  "references": [
+    {
+      "title": "UK National Screening Committee, Cost-effectiveness of LDCT screening for lung cancer, interim external review",
+      "url": "https://view-health-screening-recommendations.service.gov.uk/document/2729a951-ad3b-473f-8285-3b9e30786612/download",
+      "what was measured": "Fig. 6, one-way lung screening sensitivity, incremental net monetary benefit. Measured spans 73 / 110 px on the proportional page render or source image. Share 66.4%.",
+      "page": 56
+    },
+    {
+      "title": "Aquarius Population Health for UK NSC, Cost-effectiveness of screening for syphilis in pregnancy",
+      "url": "https://view-health-screening-recommendations.service.gov.uk/document/8fb4e473-aa1f-46ae-ae53-31a4e12e019b/download",
+      "what was measured": "Fig. 3, one-way antenatal screening sensitivity, total costs. Measured spans 150 / 176 px on the proportional page render or source image. Share 85.2%.",
+      "page": 39
+    },
+    {
+      "title": "Environment Agency, Quantifying the benefits of flood and coastal erosion risk management",
+      "url": "https://assets.publishing.service.gov.uk/media/603502bbd3bf7f2650bf3336/Quantifying_the_benefits_of_flood_and_coastal_erosion_risk_management__report.pdf",
+      "what was measured": "Fig. 6.7, model sensitivity by node, As Now and Better case endpoints. Measured spans 144 / 214 px on the proportional page render or source image. Share 67.3%.",
+      "page": 48
+    }
+  ],
+  "rules": [
+    {
+      "id": "tornado-one-at-time",
+      "rule": "Is each bar the effect on one output of varying a single input, with the other inputs kept at their assumed values?",
+      "source": {
+        "id": "UTK-ANALYSTS",
+        "section": "Chapter 6 / Tornado diagrams (“They show the effect on the output of varying each variable at a time … keeping other input variables at their assumed values.”); the Analysis Function MCDA guide agrees"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tornado-scenarios",
+      "rule": "Can the reader tell which end of each bar comes from an increase in the input and which from a decrease, without assuming that a low input gives a low output?",
+      "source": {
+        "id": "UTK-ANALYSTS",
+        "section": "Chapter 6 / Tornado diagrams, example caption (“Yellow bars represent an increase in the parameter, blue bar represent a decrease in the parameter.”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "tornado-baseline",
+      "rule": "Is the base case visible on the common outcome scale?",
+      "source": {
+        "id": "W3-PROVE-TOR1",
+        "section": "Measured, no published source. Fig. 6 shows change relative to base. Aquarius fig. 3 gives the baseline explicitly."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "tornado-order",
+      "rule": "Do rows descend by the span of their tested outcome endpoints?",
+      "source": {
+        "id": "W3-PROVE-TOR1",
+        "section": "Measured, no published source. Fig. 6 caption and ordering, descending incremental net monetary benefit impact range."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "tornado-no-confidence",
+      "rule": "Does the chart present the bars as sensitivity to tested inputs, not as the result's confidence or probability range?",
+      "source": {
+        "id": "UTK-ANALYSTS",
+        "section": "Chapter 6 / Tornado diagrams (“They are not used to show the outputs of the analysis”; “only one parameter is changed at a time”). The MCDA guide sets deterministic one-at-a-time analysis apart from probabilistic analysis."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1120 × 410 px. Allow 350 px for 28 px assumption names, 650 px for the outcome scale and 120 px for endpoint spacing. The example label “Matching contributions” measures 305 px at 28 px in the wider of Inter and Geist before wrapping. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Two assumptions share a baseline and outcome scale. Keep both endpoint scenarios labelled."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to eight assumptions at roughly 56 px per row, or ten only if each fits on one line with room for the key and unit."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap an assumption name over two lines and state the tested values in a common key or compact endpoint labels."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Show an incomplete row as unavailable and exclude it from the impact ranking. If the base case is missing, ask for it before drawing."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse jointly varied scenarios or incomparable outcome units. Use scenario comparison for joint assumptions. A same-side result is allowed and stays on its true side of the base."
+    }
+  ],
+  "measures": [
+    {
+      "id": "tornado-geometry",
+      "what": "Longest tested outcome span as a share of the displayed plot",
+      "how": "Measure the difference between the highest and lowest endpoint in the widest row. Divide by the full visible horizontal value axis length.",
+      "min": 66,
+      "max": 86,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed bounds rounded outward to whole percentages. Ratios are unchanged when the entire page or figure is fitted proportionally inside 1920 × 1080. Pixel spans are approximate. Three reports across two government bodies. Input changes can move the output in the same direction and some published exhibits show an offset rather than forcing a mirrored bar. The data’s sensitivity determines the span, so use the range descriptively."
+    }
+  ]
+}

@@ -20,10 +20,12 @@ import { kpi } from "../kpi.js"
 import { kpiDashboard } from "../kpi-dashboard.js"
 import { kpiWithTrend } from "../kpi-with-trend.js"
 import { line } from "../line.js"
+import { mekko } from "../mekko.js"
 import { numberWithPicture } from "../number-with-picture.js"
 import { pareto } from "../pareto.js"
 import { pie } from "../pie.js"
 import { progressBars } from "../progress-bars.js"
+import { rangeChart } from "../range-chart.js"
 import { rankedList } from "../ranked-list.js"
 import { scatter } from "../scatter.js"
 import { shareBox } from "../share-box.js"
@@ -34,6 +36,7 @@ import { stackedColumn } from "../stacked-column.js"
 import { statStrip } from "../stat-strip.js"
 import { table } from "../table.js"
 import { targetAgainstActual } from "../target-against-actual.js"
+import { tornado } from "../tornado.js"
 import { treemap } from "../treemap.js"
 import { varianceChart } from "../variance-chart.js"
 import { waffle } from "../waffle.js"
@@ -62,10 +65,12 @@ export const prove = {
   "kpi-dashboard": kpiDashboard,
   "kpi-with-trend": kpiWithTrend,
   line,
+  mekko,
   "number-with-picture": numberWithPicture,
   pareto,
   pie,
   "progress-bars": progressBars,
+  "range-chart": rangeChart,
   "ranked-list": rankedList,
   scatter,
   "share-box": shareBox,
@@ -76,6 +81,7 @@ export const prove = {
   "stat-strip": statStrip,
   table,
   "target-against-actual": targetAgainstActual,
+  tornado,
   treemap,
   "variance-chart": varianceChart,
   waffle,

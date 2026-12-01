@@ -1,0 +1,116 @@
+{
+  "name": "mekko",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Show both the relative size of groups and how each group splits into the same components.",
+  "references": [
+    {
+      "title": "Mekko Graphics, global market data and analysis spend using Burton-Taylor Research",
+      "url": "https://www.mekkographics.com/wp-content/uploads/2013/03/Picture1.jpg",
+      "what was measured": "Global market data and analysis spend, Americas, EMEA and Asia. Widest stack is the Americas. Measured spans 157 / 357 px on the proportional page render or source image. Share 44.0%."
+    },
+    {
+      "title": "Mekko Graphics, IT and collaboration spending by customer size",
+      "url": "https://www.mekkographics.com/wp-content/uploads/2012/08/bp21-e1346961184124.png",
+      "what was measured": "IT spend by customer size and solution type. Widest stack is Large. Measured spans 201 / 340 px on the proportional page render or source image. Share 59.1%."
+    },
+    {
+      "title": "Mekko Graphics, IT and collaboration spending by customer size",
+      "url": "https://www.mekkographics.com/wp-content/uploads/2012/08/bd23-e1346961745956.png",
+      "what was measured": "Collaboration spend by region and customer size. Widest stack is West. Measured spans 113 / 359 px on the proportional page render or source image. Share 31.5%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "mekko-width",
+      "rule": "Are the column widths set by one named total per group, with those totals printed or stated so the reader knows what width means?",
+      "source": {
+        "id": "W3R-FRIENDLY-MOSAIC",
+        "section": "Construction: \"dividing a unit square in proportion to the marginal totals of one variable\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mekko-shares",
+      "rule": "Does every column fill the same full height, divided in proportion to its components’ shares of that group?",
+      "source": {
+        "id": "W3R-FRIENDLY-MOSAIC",
+        "section": "Construction: \"subdivided in proportion to the relative (conditional) frequencies of the second variable\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mekko-area",
+      "rule": "Are widths and shares in one unit, so each tile’s area stands for its amount and no tile is sized by anything else?",
+      "source": {
+        "id": "W3R-FRIENDLY-MOSAIC",
+        "section": "Construction: \"tiles whose size is proportional to the cell frequency\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mekko-order",
+      "rule": "Do recurring components keep one stack order in every column, matching the order of the key or carrying direct names?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Ordering (\"ordering the categories within the stack from most to least important\") and Legends (\"the order and orientation of the legend matches the order and orientation of the data\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mekko-count",
+      "rule": "Are there at most four recurring components, or five when they have a natural order?",
+      "source": {
+        "id": "AF-C",
+        "section": "Stacked bar charts / Limit to four categories within the stack (\"Aim for a maximum of four categories within each stack\"), applied with D12"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "mekko-simple",
+      "rule": "Is the data simple enough to read as one size-and-share picture, with any further split moved to its own chart?",
+      "source": {
+        "id": "W3R-FT-VV-README",
+        "section": "Part-to-whole and Magnitude / Proportional stacked bar (\"A good way of showing the size and proportion of data at the same time – as long as the data are not too complicated\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1120 × 460 px. Reserve 128 px for the scale and edges, 220 px for the component key and 772 px for the stacks. At 28 px allow about 170 px for a two-line group name or its external label. The example label “Collaboration” measures 177 px at 28 px in the wider of Inter and Geist before wrapping. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two positive-width groups on one 100% composition scale. Two qualifying components per group are sufficient."
+    },
+    {
+      "case": "Most items",
+      "expected": "Support six groups and four components if all names or external labels fit. Allow a fifth component for an ordered scale."
+    },
+    {
+      "case": "Long names",
+      "expected": "Put names below their columns on two lines or use a short visible name and a keyed expansion."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Mark the estimate incomplete. Draw no inferred width or slice for an unknown total or component."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse signed parts and unknown totals that prevent a complete composition. Use a grouped bar for nonadditive inputs or a fixed-width stacked column for shares alone."
+    }
+  ],
+  "measures": [
+    {
+      "id": "mekko-geometry",
+      "what": "Dominant stack width share",
+      "how": "Divide the widest column box by the span from the first stack’s left edge to the last stack’s right edge, excluding labels.",
+      "min": 31,
+      "max": 60,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed bounds rounded outward to whole percentages. Ratios are unchanged when the entire page or figure is fitted proportionally inside 1920 × 1080. Pixel spans are approximate. Three market exhibits on two chart-author pages. The methodological source treats mosaic plots more broadly than this 100% stack variant."
+    }
+  ]
+}

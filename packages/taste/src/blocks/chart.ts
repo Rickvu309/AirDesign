@@ -131,7 +131,7 @@ export type KeyEntry = {
   readonly words: string
   readonly name: string
   readonly swatch: Readonly<Record<string, unknown>>
-  readonly mark?: "segment" | "heat-cell"
+  readonly mark?: "segment" | "heat-cell" | "bar"
 }
 
 export function swatchKey(entries: readonly KeyEntry[], kit: Kit): LayoutFrame {

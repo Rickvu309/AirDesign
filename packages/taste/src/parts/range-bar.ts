@@ -5,7 +5,13 @@ export const rangeBar = definePart({
   name: "range-bar",
   group: "mark",
   tier: "simple",
-  props: { name: text("Bar"), end: choice(["firm", "open"], "firm"), emphasis },
+  props: {
+    name: text("Bar"),
+    edges: choice(["inset", "flush"], "inset"),
+    fill: choice(["tint", "solid"], "tint"),
+    end: choice(["firm", "open"], "firm"),
+    emphasis,
+  },
   variants: emphases,
   settings: {
     gap: "{part.range-bar.gap}",
@@ -18,12 +24,17 @@ export const rangeBar = definePart({
     behind: "background",
     fade: blockRules({ from: 0.5 }).from,
   },
-  build: ({ name, end, emphasis }, { gap, radius, tints, behind, fade }) => ({
+  build: ({ name, end, edges, fill, emphasis }, { gap, radius, tints, behind, fade }) => ({
     type: "frame",
     name,
     props: {
       sizing: { w: "fill", h: "fill" },
-      layout: { mode: "row", gap: 0, padding: { t: gap, r: gap, b: gap, l: 0 }, align: "top-left" },
+      layout: {
+        mode: "row",
+        gap: 0,
+        padding: { t: gap, r: edges === "flush" ? 0 : gap, b: gap, l: 0 },
+        align: "top-left",
+      },
     },
     children: [
       {
@@ -35,7 +46,11 @@ export const rangeBar = definePart({
           radius,
           fills: [
             end === "firm"
-              ? { kind: "solid", color: { var: tints[emphasis].color }, opacity: tints[emphasis].opacity }
+              ? {
+                  kind: "solid",
+                  color: { var: tints[emphasis].color },
+                  ...(fill === "tint" ? { opacity: tints[emphasis].opacity } : {}),
+                }
               : {
                   kind: "gradient",
                   shape: "linear",
@@ -45,7 +60,7 @@ export const rangeBar = definePart({
                     { at: fade, color: { var: tints[emphasis].color } },
                     { at: 1, color: { var: behind } },
                   ],
-                  opacity: tints[emphasis].opacity,
+                  ...(fill === "tint" ? { opacity: tints[emphasis].opacity } : {}),
                 },
           ],
         },

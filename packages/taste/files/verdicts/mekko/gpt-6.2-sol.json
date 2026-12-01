@@ -1,0 +1,720 @@
+{
+  "block": "mekko",
+  "definition": "sha256:8630f67b9b560d9d6efabffe584b694443a39ea7f8d42b8effecfb8edd1df571",
+  "checklist": "sha256:b32d64af15061179b8f8a919f4ad97584e50e92f821c997b86b98b02d8531dfa",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "East 480, West 320 and Central 200 are printed under columns spanning 48%, 32% and 20% of the plot."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "All columns rise from 0% to 100%, with East visibly split into one half, three tenths and one fifth."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Regional online sales in $M determine widths and each category's share of those sales determines its height."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "The navy, medium-blue and pale-blue tiers follow the Home goods, Apparel and Electronics key from top to bottom in all three columns."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "The key shows exactly three categories, each recurring across the regions."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "The three regional totals and three category shares fit in one plot with a single tier of subdivision."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names sit below their columns, category names have matching swatches and percentages sit inside the corresponding tiles."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend reads Home goods, the same category named in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The key, both percentage scales and region names are set left to right without rotation."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Home goods, Apparel and Electronics all fit in the key in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "East, West and Central label vertical columns from below."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The United States retail chart uses sans serif lettering for its region and category names."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The names East, West, Central, Home goods, Apparel and Electronics are spelled out, with $M given as the unit in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark region names and legend text, and darker blue-gray percentage ticks, sit on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The sales shares are inside tiles of vertical stacks."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The shares sit inside their tiles and the bottom numbers identify regional totals beneath the category names."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The plot labels sales composition and totals without variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The plot consists of stacked rectangles with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All printed shares and sales totals are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The regional totals are 480, 320 and 200 in millions, and the shares are whole percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The closest pair is dark text on the medium-blue Apparel tiles, measured at 4.54:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold line above the subtitle begins The East leads online sales."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "East is the widest column at 480, and the Home goods tile occupies 50% of that column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the East leading online sales before giving its category mix."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies Harbor Home online sales by region and category, United States, fiscal 2026, and $M."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a regional sales chart with a category key and percentage scales."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and subtitle identify Harbor Home's online sales in $M for fiscal 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy title and blue-gray subtitle have strong contrast on white."
+      }
+    },
+    "consulting": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "The widest, middle-width and narrowest columns are labeled 480, 320 and 200 respectively, with boundaries near 48% and 80%."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Each stack reaches the common 100% top, and the West's three bands are visibly proportional to 40%, 35% and 25%."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "For example, East's half-height Home goods block covers about 24% of the plot, consistent with half of 480 out of 1,000 total sales."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Dark indigo Home goods appears above blue Apparel and pale Electronics in every column, matching the key."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Only Home goods, Apparel and Electronics repeat across regions."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "The chart shows one set of category shares inside each sales total with no additional split."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Central and 200 are centered under the rightmost column, and the three percentages are centered in its color-coded categories."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Home goods retains the headline's wording in the key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The top scale, left scale, bottom labels and in-tile numbers all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The three short category names fit beside their swatches."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart labels regions beneath vertical stacks rather than beside horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The region and category type is sans serif, and the subtitle gives United States coverage."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Both regional and product labels use full words and the financial unit appears in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark key and region lettering and the gray axis ticks are legible on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Share values are printed in tiles, and there are no horizontal value bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The percentages are interior labels and 480, 320 and 200 identify column widths beside the region names below."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "All labels give totals or shares of sales, and no change marks are drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The chart has filled stacks and percentage scales with no line plot."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The smallest sales total is 200 and the smallest tile share is 20%, so no negative values appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Sales totals use three digits in millions and tile shares use whole percentages."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages sit on deep indigo and dark percentages sit on the two lighter blue fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold East leads headline anchors the upper left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The East column is wider than West and Central and its top category reads 50%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding from The East to home goods spans ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline says The East leads online sales first, followed by the 50% category finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Harbor Home online sales, United States and fiscal 2026 appear together in the subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Sales by region and category is the subject of a chart, with no software architecture diagram present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies Harbor Home, the online sales measure, $M and fiscal 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and dark gray contextual line are both set on white."
+      }
+    },
+    "editorial": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "The widths step down in the proportions printed beneath the stacks as East 480, West 320 and Central 200."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "All three stacks meet the same top and bottom, with Central's bands taking 30%, 45% and 25% of the height."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "The clay-toned tiles combine each region's total online sales width and each category's fraction of that same measure."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Dark brown, clay and pale pink appear in the same top-to-bottom sequence as Home goods, Apparel and Electronics in the key."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "The legend and the three stacked bands identify only three recurring components."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "A single colored category breakdown per region accounts for the entire rectangle."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The brown swatches identify categories, the printed percentages are inside individual rectangles and the totals sit below the corresponding region names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and key both name the leading category Home goods."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The brown key labels, region names and tick labels have horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Electronics is the longest product label and fits without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The region names are centered below variable-width vertical stacks."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The chart is labeled United States and uses sans serif category names."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Home goods, Apparel and Electronics appear as full names and $M is introduced in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category and region names are near-black, and the tick labels are dark brown-gray against the cream field."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The percentages sit within stacked rectangles and no horizontal IBCS bars are drawn."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The in-tile shares describe composition, and the values below East, West and Central are their width totals."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a sales mix without a labeled difference mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The rectangle plot has no point labels on a line."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The regional amounts and category shares are all above zero."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Sales totals are shown in $M as three-digit integers, and category shares are two-digit whole percents."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals contrast with the dark brown top row and dark numerals contrast with the two lighter rows."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent first line states that the East leads online sales."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The largest region is East at 480 and its Home goods segment is marked 50%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold finding is ten words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The leading region and measure are stated before the detail about home goods."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the sales measure and breakdown, the United States and fiscal 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visual is a sales exhibit with stacks and a percentage scale."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading area names Harbor Home, online sales in $M and fiscal 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The cream background contrasts with the very dark headline and darker brown-gray subtitle."
+      }
+    },
+    "midnight": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "The labels East 480, West 320 and Central 200 sit under progressively narrower columns whose widths match those proportions."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "All three stacks fill the 0% to 100% vertical scale, with East's light-blue 50% tile taking half its height."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Tiles combine widths proportional to online sales totals with heights proportional to category shares of the same sales."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Light blue Home goods, medium blue Apparel and deep blue Electronics match the left-to-right key in top-to-bottom order throughout."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "There are three swatches and three recurring bands."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "Color separates exactly one category split across the three regional totals."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each region name and amount are centered beneath its column, and each tile contains its own percentage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Home goods is the same phrase on the light-blue swatch and in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Legend, region, scale and tile labels all lie horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All three named categories fit comfortably in the key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The bottom labels identify vertical columns, with no horizontal-bar category labels beside them."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The United States chart uses sans serif letters in the key and region labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The dark-blue key says Electronics in full, as do the other categories, and the currency scale is stated in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White legend and region names and lighter blue-gray ticks stand out against the near-black canvas."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The percentages are in vertical stack tiles, with no exterior horizontal-bar values."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Percentages are interior and the bottom group totals account for horizontal width."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "There is no variance mark or change label in the regional sales mix."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The plot has three stacks and no line series or point values."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All shares and sales amounts printed in the plot are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The biggest total appears as 480 in $M and no share uses decimal places."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals sit on the light-blue tiles and white numerals on the two darker blues."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bright bold headline sits above the muted subtitle and key."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The widest column is East and its Home goods tile is labeled 50%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single headline line contains ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts by naming the leading region and then adds what makes up half of its sales."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies online sales by region and category, United States and fiscal 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The subject is a regional sales distribution displayed on percentage axes."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle names Harbor Home online sales with $M and fiscal 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both the near-white headline and the lighter gray-blue subtitle contrast with the near-black background."
+      }
+    },
+    "neutral": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "The chart gives 480, 320 and 200 below the three columns and their widths correspond to 48%, 32% and 20% of the plot."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "The common top and base are at 100% and 0%, and the 25% Electronics bands in West and Central have equal heights."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "The bands show product shares of the online sales totals already encoded as regional widths."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Home goods, Apparel and Electronics appear from top to bottom, matching the navy-to-pale key."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "The chart repeats three categories across the whole rectangle."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "One horizontal division by region and one vertical breakdown by product describe the whole plot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Three centered label pairs identify the columns, and each percentage sits within its own colored region-category tile."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend's Home goods matches the wording of the finding."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The numbers and names are upright and read horizontally, including those at left."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category name is too long for its full label in the key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart uses columns with region names underneath."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The words East, West, Central and the key categories are sans serif in this US exhibit."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The category and region names appear in full, with $M identified in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black category and region names and dark gray scale labels appear on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "There are no outside labels for horizontal bars, only stack shares and regional amounts."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The percentages are inside the columns and the amounts below the names describe widths."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The plot encodes levels and category shares without variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line series or point labels appear in the rectangle plot."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Values within and beneath the chart are nonnegative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The amounts top out at 480 in millions, and shares are reported without decimals."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark tile has white numbers and the lighter periwinkle and pale-blue tiles have dark numbers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold sentence about East leading is visually distinct above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "East has the largest amount and its top tile is equal to half of its own stack."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words make up the finding line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first clause gives the sales lead and the second adds the Home goods detail."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives US coverage, fiscal 2026 and online sales by region and category."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The plot shows company sales composition with no C4 architecture elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Harbor Home's sales measure, fiscal year and unit appear together directly under the headline."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline and secondary text are dark against the white slide."
+      }
+    },
+    "technical": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "The three column widths match the printed regional totals of 480, 320 and 200 on the common 0% to 100% width scale."
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "The columns share a full height and the West bands read 40%, 35% and 25%, matching their respective fractions."
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "The only encodings are regional shares of Harbor Home sales in width and category shares of regional sales in height."
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Navy Home goods stays above slate-blue Apparel, which stays above gray-blue Electronics in all regions, as ordered in the key."
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Each stack uses the same three category colors from the legend."
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "Each region has three tiles and the slide shows no further subdivision."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The West label and 320 sit under the middle column, whose centered numbers and swatches identify the three category shares."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Home goods is written the same way in the title finding and the key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Key, ticks, tile numbers and region names all have level baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The product names are short enough to appear intact in the key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no category labels alongside horizontal bars in this stack plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The United States exhibit sets the region and category labels in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key uses ordinary category names and the only financial shorthand, $M, is printed in the subtitle as the unit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy legends and region names and darker blue-gray tick labels sit on a pale background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The chart labels interior tile percentages and does not use horizontal value bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The group totals below the plot denote widths and the tile values are placed inside the stacks."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The values give composition and totals without labeled change marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only rectangles carry data in this plot."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All printed numeric labels are zero or positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The plotted sales totals use $M and at most three digits, while the percentages are whole numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white labels on navy and dark labels on the two lighter fills are visually distinct."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent bold opening line identifies the East sales finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "East's 480 tops West's 320 and Central's 200, and its Home goods share is shown as 50%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading contains ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The East leads online sales is the first clause, with category detail following it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names Harbor Home online sales by region and category, United States, fiscal 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a statistical exhibit about US online sales and has no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The second line gives the company, sales measure, $M and reporting year."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and dark slate subtitle are on very pale blue-white."
+      }
+    }
+  }
+}

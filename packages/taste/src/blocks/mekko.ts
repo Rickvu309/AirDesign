@@ -1,0 +1,199 @@
+import { BlockPropertyError, blockRules, choice, keysOf, names, series, text } from "../block-props.js"
+import type { LayoutFrame } from "../block-tree.js"
+import { isStrong, rampFill, rampSteps } from "../ramps.js"
+import {
+  chartFrame,
+  digitsOf,
+  shown,
+  subtitleMeaning,
+  suffixMeaning,
+  swatchKey,
+  titleMeaning,
+  valueLabels,
+} from "./chart.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({
+  fewest: 2,
+  groups: 6,
+  parts: 4,
+  ordered: 5,
+  percent: 100,
+  tickCount: 4,
+  labelWidth: 0.14,
+  labelHeight: 0.12,
+})
+const minimum = blockRules({ w: 1224, h: 460 })
+const half = 1 / 2
+const fractions = Array.from({ length: rules.tickCount + 1 }, (_, at) => at / rules.tickCount)
+const ticks = {
+  low: 0,
+  high: 1,
+  at: fractions,
+  printed: fractions.map((value) => `${String(value * rules.percent)}%`),
+} as const
+const advice = "Combine small groups or components as Other, or use stacked columns when only the shares matter."
+
+export const mekko = defineBlock({
+  name: "mekko",
+  need: "prove",
+  purpose: "Show the relative size of groups and how each group splits into the same additive components.",
+  guidance:
+    "Supply complete, nonnegative amounts in one unit. The width is the group total's share of the grand total and the height is the component's share of its group. Give components in the order they should appear from top to bottom. Use at most six groups, four components for categories or five for an ordered scale. Use a grouped bar for nonadditive inputs.",
+  layout: "plot",
+  minimum,
+  props: {
+    title: text("The East leads online sales, with half from home goods", titleMeaning),
+    subtitle: text("Harbor Home online sales by region and category, United States, fiscal 2026, $M", subtitleMeaning),
+    groups: series(
+      [
+        ["East", [240, 144, 96]],
+        ["West", [128, 112, 80]],
+        ["Central", [60, 90, 50]],
+      ],
+      { min: rules.fewest, max: 64 },
+      "2 to 6 [group, amounts] rows; one amount per component, all in the same unit",
+    ),
+    components: names(["Home goods", "Apparel", "Electronics"], { min: rules.fewest, max: 64 }),
+    scale: choice(["categories", "ordered"], "categories"),
+    suffix: text("", suffixMeaning),
+  },
+  variants: [],
+  advice,
+  build: ({ title, subtitle, groups, components, scale, suffix }, kit) => {
+    if (groups.length > rules.groups) throw new BlockPropertyError("groups", `mekko: use at most six groups. ${advice}`)
+    const most = scale === "ordered" ? rules.ordered : rules.parts
+    if (components.length > most)
+      throw new BlockPropertyError(
+        "components",
+        `mekko: use at most ${String(most)} components for this scale. ${advice}`,
+      )
+    const ordered = groups.map(([name, values]) => {
+      if (values.length !== components.length || values.some((value) => value === null))
+        throw new BlockPropertyError(
+          "groups",
+          `mekko: ${name} has an incomplete composition. Supply an amount for each component before drawing the chart.`,
+        )
+      if (values.some((value) => value !== null && value < 0))
+        throw new BlockPropertyError(
+          "groups",
+          "mekko: amounts must be nonnegative and additive. Use a grouped bar for signed or nonadditive inputs.",
+        )
+      const amounts = values.map((value) => value ?? 0)
+      const total = amounts.reduce((sum, value) => sum + value, 0)
+      if (total === 0 || !Number.isFinite(total))
+        throw new BlockPropertyError(
+          "groups",
+          `mekko: ${name} must have a finite, positive total. Omit groups with a zero total or use a bar chart.`,
+        )
+      return { name, amounts, total }
+    })
+    const total = ordered.reduce((sum, group) => sum + group.total, 0)
+    if (!Number.isFinite(total))
+      throw new BlockPropertyError("groups", "mekko: use a larger reporting unit so the grand total is finite.")
+    const digits = digitsOf(ordered.flatMap(({ amounts }) => amounts))
+    const groupsKeys = keysOf(groups.map(([name]) => name))
+    const partKeys = keysOf(components)
+    const lastStep = rampSteps.length - 1
+    const colors = components.map((_, at) =>
+      rampFill("sequential", rampSteps[lastStep - Math.round((at * lastStep) / (components.length - 1))]!),
+    )
+    const key = swatchKey(
+      components.map((words, at) => ({
+        words,
+        key: partKeys[at]!,
+        name: `Component: ${partKeys[at]!}`,
+        swatch: { ramp: colors[at]! },
+      })),
+      kit,
+    )
+    let left = 0
+    const plot = {
+      type: "frame",
+      name: "Plot",
+      props: {
+        sizing: { w: "fill", h: "fill" },
+        layout: {
+          mode: "plot",
+          x: { kind: "linear", min: ticks.low, max: ticks.high },
+          y: { kind: "linear", min: ticks.low, max: ticks.high },
+          padding: { l: 0, r: 0, t: 0, b: 0 },
+        },
+      },
+      children: [
+        ...ordered.flatMap(({ name, amounts, total: group }, i) => {
+          const from = left
+          left = i === ordered.length - 1 ? 1 : from + group / total
+          const x = [from, left] as const
+          const groupKey = groupsKeys[i]!
+          let top = 1
+          return [
+            ...amounts.flatMap((value, j) => {
+              const high = top
+              const share = value / group
+              top = j === amounts.length - 1 ? 0 : high - share
+              if (value === 0) return []
+              const part = `${partKeys[j]!} in ${groupKey}`
+              const ramp = colors[j]!
+              return [
+                kit.part("segment", { name: `Segment: ${part}`, ramp, on: "segment" }, { plot: { x, y: [top, high] } }),
+                ...(share < rules.labelHeight || left - from < rules.labelWidth
+                  ? []
+                  : [
+                      kit.part(
+                        "value-label",
+                        {
+                          name: `Share: ${part}`,
+                          text: `${String(Math.round(share * rules.percent))}%`,
+                          side: "inside",
+                          on: isStrong(ramp) ? "accent" : "page",
+                        },
+                        { plot: { x: (from + left) * half, y: (top + high) * half } },
+                      ),
+                    ]),
+              ]
+            }),
+            kit.part(
+              "label",
+              {
+                name: `Group: ${groupKey}`,
+                text: `**${name}**\n${shown(group, digits, suffix)}`,
+                size: "caption",
+                side: "below",
+              },
+              { plot: { x, y: 0 } },
+            ),
+            ...(i === 0
+              ? []
+              : [
+                  kit.part(
+                    "reference-line",
+                    { name: `Boundary: ${groupKey}`, orientation: "vertical", emphasis: "muted" },
+                    { plot: { x: from } },
+                  ),
+                ]),
+          ]
+        }),
+        ...valueLabels(ticks, kit),
+        ...ticks.at.map((tick, i) =>
+          kit.part(
+            "label",
+            {
+              name: `Across tick ${String(i + 1)}`,
+              text: ticks.printed[i],
+              size: "caption",
+              emphasis: "muted",
+              side: "above",
+              fit: "hug",
+            },
+            { plot: { x: tick, y: 1 } },
+          ),
+        ),
+      ],
+    } satisfies LayoutFrame
+    const frame = chartFrame("Mekko", "{layout.region.stack.w}", { title, subtitle }, plot, kit, "", key)
+    const box = frame.props?.box
+    if (typeof box !== "object") throw new Error("mekko: the chart frame needs a box")
+    return { ...frame, props: { ...frame.props, box: { ...box, h: "{sizing.mekko.h}" } } }
+  },
+})

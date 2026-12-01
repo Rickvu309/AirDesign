@@ -1,0 +1,696 @@
+{
+  "block": "range-chart",
+  "definition": "sha256:c63108742c9065010ba1c2f6def39a076aff52abb42ae1fd387d744afe3f2268",
+  "checklist": "sha256:af860172f035584c7cedaec1848985de49bf5fa40805aef77fabdec10f67eb8d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "All four bars share one $ per share axis 30 to 70"
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Each method has its own row and one bar from low to high"
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "Vertical line labelled Current share price: 46 spans all rows"
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Standalone group holds two methods, Takeover group holds two, with a gap between"
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "2026 peer multiple, 2027 cash flow, Software deals, Buyout, 20% return distinguish by year, basis and return"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Low value left of bar and high value right of bar, outside"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Method names beside bars, group names at far left, benchmark named at its line"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Peer multiple and share price wording match subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Method labels share right edge near x 591"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white, group labels grey-slate readable"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Takeover bars lie above the 46 line, matching title"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Takeover methods value the shares"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has company, $ per share, date"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Brightline Software, $ per share, 28 November 2026"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white"
+      }
+    },
+    "consulting": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "One axis 30 to 70 in $ per share"
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "One bar per row, low to high"
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "Current share price: 46 line across all rows"
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Standalone and Takeover groups labelled and spaced"
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Names carry year and basis"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Low left and high right outside bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Method, group and benchmark labels clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Method labels share right edge"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white, grey group labels readable, blue benchmark label readable"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Takeover bars sit above 46"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Company, unit and date in subtitle"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Brightline Software, $ per share, date"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white"
+      }
+    },
+    "editorial": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "One $ per share axis"
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "One bar per method"
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "Rust line labelled Current share price: 46 across all rows"
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Standalone and Takeover groups apart"
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Names carry year and basis"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Low left, high right of bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on cream"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Method labels share right edge"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, group labels grey-brown readable"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Takeover bars above 46"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Company, unit, date"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Brightline Software, $ per share, date"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey-brown subtitle on cream"
+      }
+    },
+    "midnight": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "One axis in $ per share"
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "One bar per method"
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "Blue line Current share price: 46 across rows"
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Standalone and Takeover groups apart"
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Names carry year and basis"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Low left, high right outside bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numbers on near-black"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Method labels share right edge"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey-blue labels on near-black"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Takeover bars above 46"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Company, unit, date"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Brightline Software, $ per share, date"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on near-black"
+      }
+    },
+    "neutral": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "One axis in $ per share"
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "One bar per method"
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "Blue line Current share price: 46 across rows"
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Standalone and Takeover groups apart"
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Names carry year and basis"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Low left, high right outside bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Method labels share right edge"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Takeover bars above 46"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Company, unit, date"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Brightline Software, $ per share, date"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey subtitle on white"
+      }
+    },
+    "technical": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "One axis in $ per share"
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "One bar per method"
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "Navy line Current share price: 46 across rows"
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Standalone and Takeover groups apart"
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Names carry year and basis"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Low left, high right outside bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit values"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on off-white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Method labels share right edge"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on off-white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Takeover bars above 46"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Company, unit, date; subtitle wraps to two lines"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Brightline Software, $ per share, date"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on off-white"
+      }
+    }
+  }
+}

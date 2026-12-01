@@ -1,0 +1,696 @@
+{
+  "block": "range-chart",
+  "definition": "sha256:c63108742c9065010ba1c2f6def39a076aff52abb42ae1fd387d744afe3f2268",
+  "checklist": "sha256:af860172f035584c7cedaec1848985de49bf5fa40805aef77fabdec10f67eb8d",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "All four ranges use the single 30 to 70 scale, with $ per share given in the subtitle."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "There is one bar per method, with distinct endpoint pairs 37–50, 43–55, 52–65 and 54–66."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "Current share price: 46 labels a single blue reference line spanning the four rows."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "Standalone labels the top two rows, and Takeover starts a separate group at the third row."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "The row names distinguish 2026 listed peer valuation, 2027 cash flow, software deals and a buyout with a 20% return."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The labels 37 and 50 on the first row specify both ends of one interval on a shared scale."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The valuation intervals are horizontal and no vertical value columns appear."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Numbers identify low and high valuations and a share-price benchmark, with no labeled variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The vertical price reference carries one label and there is no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All interval endpoints and the comparison price are positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Intervals and the comparison price use two-digit whole dollars per share."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark endpoint numerals stand out against white and the blue price reference label measures 6.38:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The method names line up with their respective intervals and the Current share price text is centered on its own line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The slide repeats current share price in the headline and benchmark, and uses peer multiple in both the row and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The group, row, endpoint and benchmark labels all read left to right on horizontal lines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "2026 peer multiple and Buyout, 20% return fit as short, distinguishing labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four method names share the same right edge, separate from the left-hand basis headings."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The method names and basis headings use sans serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out price/earnings and defines peer multiple, and the method names introduce no acronyms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark method names and blue-gray group headings and scale labels all sit on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold line at top states the takeover value finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two Takeover lows are 52 and 54, to the right of the current share price at 46."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with the takeover methods and their higher share valuation before the subtitle gives exhibit details."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies Brightline Software as scope, dollars per share as measure and 28 November 2026 as the date."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The graphic uses four financial intervals and a price benchmark as a valuation chart."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading area names Brightline Software, the share valuation unit and the valuation date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline and blue-gray subtitle contrast distinctly on white."
+      }
+    },
+    "consulting": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "A single bottom axis with ticks at 30, 40, 50, 60 and 70 serves all bars in the subtitle's dollars per share."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Each of the four method rows has one blue bar ending at its labeled low and high, such as 43 and 55 for 2027 cash flow."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "The blue vertical rule is labeled Current share price: 46 and extends through the rows to the axis."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "2026 peer multiple and 2027 cash flow are headed Standalone, while Software deals and Buyout sit under Takeover."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "The two standalone rows name their year and method, and the takeover row names distinguish software transactions from a 20% return buyout."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The printed amounts flank both ends of floating valuation intervals, identifying the low and high estimates."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Every data bar is horizontal, with no columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Amounts label valuation endpoints and the standalone price reference, without a separate change mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The line serves as a single fixed price reference and the method data are horizontal intervals."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The visible valuation range and all its labels are positive, including the comparison at 46."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Endpoints such as 52 and 65 are shown as whole dollar amounts per share."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark endpoint numbers read against white, while the blue benchmark annotation is 5.69:1 against the canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Both endpoints on each row sit next to their own bar and the blue line caption is aligned directly above the reference."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Current share price is phrased identically in the title and above the line, and the subtitle explains the peer multiple row using the same term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Group and row names, scale values and the benchmark text all appear unrotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The row names fit in a single column and retain details such as 20% return."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Text for all four methods aligns flush right at the same point left of the scale."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The financial chart uses sans serif row labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The method labels use full terms and the subtitle gives the meaning of peer multiple without an acronym."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black method names and darker gray basis labels and axes sit on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold headline explicitly describes the takeaway from the takeover valuations."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Both blue Takeover intervals start to the right of 46, supporting the stated finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold finding consists of ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Takeover methods opens the finding and the higher valuation is stated in the same headline before the context line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the company, the dollars-per-share measure and the date 28 November 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide displays an equity valuation chart with numerical intervals."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Brightline Software, $ per share and the date are explicitly given in the heading area."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Nearly black title text and gray subtitle text sit against white."
+      }
+    },
+    "editorial": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "Each rust-colored range maps onto the same 30 to 70 dollars-per-share axis."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Four method labels align with four unbroken low-to-high bars, including the Buyout bar labeled 54 and 66."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "A single rust line at 46 crosses the plotting height and is named Current share price."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "The left margin identifies the upper two rows as Standalone and the lower two as Takeover."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "Peer valuation specifies 2026 and listed peers, cash flow specifies 2027, and the last two methods distinguish deals from a 20% return buyout."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Outside numerals such as 52 and 65 label the two limits of the Software deals range."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart uses horizontal ranges and a vertical price reference, with no vertical data columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The amounts give absolute endpoints and a comparison price without a labeled distance between them."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is only a constant reference line and no plotted line with point values."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The four intervals and the share price are entirely positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The share price and all low and high estimates use two digits with no decimals."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark figures stand out on cream, and the rust benchmark text measures 5.31:1 against cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The group headings sit to the left of their starting rows, and each pair of figures flanks the applicable rust bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Takeover and current share price repeat the headline terms, and peer multiple repeats the subtitle term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels from Standalone through the bottom scale are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Even the Buyout, 20% return label fits in full beside its bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four method labels line up at the same right boundary."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Group and method labels are set in sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The row labels spell out cash flow and peer multiple, and the subtitle expands the latter to price/earnings of listed peers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark row labels and brown-gray group and tick labels contrast against cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The top line is a large bold title about takeover valuations."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Software deals and Buyout both lie entirely above the line marked 46, as stated."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has ten words from Takeover through price."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first line starts with the relevant methods and makes the comparison to the current share price immediately."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives Brightline Software, dollars per share and the 28 November 2026 date."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The chart depicts share-price ranges by method, with no C4 diagram elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading and subtitle together identify the company, valuation in $ per share and valuation date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black-brown title lettering and darker gray-brown subtitle text are legible on the cream slide."
+      }
+    },
+    "midnight": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "Four blue ranges share the single bottom scale, whose dollar-per-share unit appears in the subtitle."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "Each method has one blue bar, and the outside labels show its two bounds, such as 52 to 65 for Software deals."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "Current share price: 46 sits above a single light-blue vertical rule spanning the methods."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "The muted Standalone and Takeover headings mark the first and third rows respectively."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "The named methods distinguish a 2026 peer multiple, 2027 cash flow, software deals and a buyout at 20% return."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The white values denote both ends of floating intervals, with independent high and low amounts."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The data marks are horizontal interval bars, with no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Each numerical label gives an absolute estimate or the absolute reference value of 46."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The single blue line marks the current price rather than connecting point values."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every bar endpoint and reference value is above zero."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The chart values are whole numbers from 30 to 70, with no lengthy amounts."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The number labels are white on dark navy and the light-blue price annotation measures 6.68:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The reference text sits directly atop its blue line and each row label shares a centerline with its interval."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The benchmark repeats current share price from the title, and the subtitle explains the row's peer multiple."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All four method names, ticks and the price caption are level."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The methods fit as concise phrases, keeping details such as 2026 and 20% return."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four bright method labels end along a common right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The categories appear in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle defines peer multiple and the chart's method labels are written without acronyms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White method names and muted light gray-blue group names and ticks all contrast with the navy canvas."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The near-white headline is distinct above the gray-blue subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Both blue Takeover intervals begin to the right of the bright 46 marker."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There are ten words in the bold headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the takeover methods and states what they show before any contextual details."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Brightline Software, $ per share and 28 November 2026 are given in the subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image is a share valuation chart with four interval bars and a numerical scale."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the reporting company, the price unit and the exact valuation date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title lettering and light blue-gray supporting text stand out on dark navy."
+      }
+    },
+    "neutral": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "The methods all use the same 30–70 axis and the subtitle gives their shared outcome in $ per share."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "A distinct interval is plotted on each method row, with the bars running between the four printed low-high pairs."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "The blue reference line is marked Current share price: 46 and runs from above the first row to below the fourth."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "The top two rows are marked Standalone, with a new Takeover heading next to the third row."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "The labels provide a year and method for the standalone approaches and distinguish software deals from a buyout at a specified return."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The left and right values mark low and high estimates of the same interval rather than signed bar lengths."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are four horizontal bars and no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The chart shows endpoints and a named price line, with no labeled variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The price benchmark is a fixed vertical reference with no point series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All plotted amounts are positive, including the overall low of 37."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The shown limits and price reference are whole dollars per share with two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on white and the blue price reference text, measured at 5.90:1, are legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The names align with their own intervals and the 46 caption sits directly above the vertical reference."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The benchmark uses the headline's current share price phrasing and the subtitle uses the same peer multiple term as the first method."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The axis, grouping and method labels all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest method name fits on one line with its numerical modifier intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four method names end at the same point before the chart scale."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels for groups and individual methods are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle describes the peer multiple in full words and the labels do not coin an abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black method text and gray basis names and ticks contrast against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold sentence above the subtitle serves as the identifiable chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The Takeover intervals start at 52 and 54, both beyond the benchmark at 46."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words make up the headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The subject of the finding, Takeover methods, starts the headline, which gives the price comparison before the subtitle."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies Brightline Software shares, dollars per share and the as-of date."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a four-method valuation chart on a numeric axis."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading area provides the reporting entity, the per-share valuation unit and 28 November 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and gray subtitle are set against a white canvas."
+      }
+    },
+    "technical": {
+      "range-chart-same-outcome": {
+        "answer": "yes",
+        "evidence": "All four method bars are located on one scale from 30 to 70 in dollars per share, as specified in the subtitle."
+      },
+      "range-chart-intervals": {
+        "answer": "yes",
+        "evidence": "One dark blue interval per row joins the labeled bounds, from 37–50 for the first method to 54–66 for the last."
+      },
+      "range-chart-benchmark": {
+        "answer": "yes",
+        "evidence": "A single rule at 46 runs through the method rows and is captioned Current share price: 46."
+      },
+      "range-chart-basis-groups": {
+        "answer": "yes",
+        "evidence": "A distinct left column labels the upper pair Standalone and the lower pair Takeover."
+      },
+      "range-chart-method-names": {
+        "answer": "yes",
+        "evidence": "The two year-qualified labels name peer multiple and cash flow, and Software deals and Buyout, 20% return state separate bases."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The four floating bars are labeled at the low and high ends, such as 43 and 55 beside 2027 cash flow."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart's ranges are horizontal, with no outside column values."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Displayed numbers give absolute endpoints and the current share price rather than a change mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The only plotted line is the fixed current-price reference at 46."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative figures appear among the limits, comparison value or scale ticks."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The visible share-price figures are displayed as two-digit whole values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The pale slide contrasts with the dark numbers and the blue price reference text measures 7.46:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The line label centers on the vertical rule, and the method names and endpoint pairs align with their own rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Current share price is used both above the line and in the headline, and the subtitle uses the method's peer multiple wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All chart labels, including the benchmark and the lower axis, are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The method labels retain identifying details in compact one-line names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The last letters of peer multiple, cash flow, Software deals and Buyout, 20% return align to the same right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The chart categories are set in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The chart uses full method names, and the wrapped subtitle defines peer multiple as price/earnings of listed peers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy method labels and slate group headings and ticks are distinct on the pale blue-white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The single bold line above the two-line subtitle identifies the valuation finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Both takeover methods have their full blue intervals to the right of the horizontal-scale position for 46."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is ten words long, separate from the wrapped subtitle."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Takeover methods and their higher valuation lead the exhibit, with company and date in the following subtitle."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names Brightline Software as scope, dollars per share and the date 28 November 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image contains a share valuation chart with no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the reporting company, financial measure in $ per share and the valuation date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark slate subtitle sit on a very light blue-gray background."
+      }
+    }
+  }
+}

@@ -202,6 +202,15 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     title: "",
     suffix: "%",
   },
+  "range-chart": {
+    standalone: [
+      ["FY27 peer P/E", [34, 49]],
+      ["FY28 cash flow", [40, null]],
+    ],
+    takeover: [["Recent logistics deals", [50, 63]]],
+    benchmark: 47,
+    title: "",
+  },
   "ranked-list": {
     rows: [
       ["Dublin", 31],
@@ -288,6 +297,15 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     focus: "",
     order: "given",
     suffix: "%",
+  },
+  tornado: {
+    assumptions: [
+      ["Net sales", [90, 110, 30, 70]],
+      ["Unit cost", [80, 120, 72, 28]],
+      ["Renewal rate", [95, 105, null, 56]],
+    ],
+    baseline: 50,
+    title: "",
   },
   treemap: {
     rows: [
