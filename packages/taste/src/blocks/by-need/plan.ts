@@ -1,6 +1,7 @@
 import { thirtySixtyNinety } from "../thirty-sixty-ninety.js"
 import { agenda } from "../agenda.js"
 import { budgetTable } from "../budget-table.js"
+import { calendar } from "../calendar.js"
 import { checklist } from "../checklist.js"
 import { criticalPath } from "../critical-path.js"
 import { decisionsNeeded } from "../decisions-needed.js"
@@ -14,6 +15,7 @@ import { ownersTable } from "../owners-table.js"
 import { phases } from "../phases.js"
 import { planTable } from "../plan-table.js"
 import { progressTracker } from "../progress-tracker.js"
+import { resourcePlan } from "../resource-plan.js"
 import { riskRegister } from "../risk-register.js"
 import { roadmap } from "../roadmap.js"
 import { timeline } from "../timeline.js"
@@ -23,6 +25,7 @@ export const plan = [
   thirtySixtyNinety,
   agenda,
   budgetTable,
+  calendar,
   checklist,
   criticalPath,
   decisionsNeeded,
@@ -36,6 +39,7 @@ export const plan = [
   phases,
   planTable,
   progressTracker,
+  resourcePlan,
   riskRegister,
   roadmap,
   timeline,

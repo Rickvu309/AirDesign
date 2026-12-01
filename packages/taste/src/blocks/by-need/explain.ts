@@ -16,6 +16,7 @@ import { historyTimeline } from "../history-timeline.js"
 import { howItWorks } from "../how-it-works.js"
 import { hubAndSpoke } from "../hub-and-spoke.js"
 import { issueTree } from "../issue-tree.js"
+import { journeyMap } from "../journey-map.js"
 import { keyboardShortcuts } from "../keyboard-shortcuts.js"
 import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
@@ -50,6 +51,7 @@ export const explain = [
   howItWorks,
   hubAndSpoke,
   issueTree,
+  journeyMap,
   keyboardShortcuts,
   layers,
   logicModel,

@@ -7,14 +7,19 @@ const datePattern = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
 export type Day = { readonly at: number; readonly words: string }
 export type Dated = { readonly start: Day; readonly end: Day }
 
-export function dayOf(field: string, date: string, what: string): Dated {
+export function dateOf(block: string, field: string, date: string, what: string) {
   const found = datePattern.exec(date.trim())
   const [year, month, day] = found === null ? [] : found.slice(1).map(Number)
   if (year === undefined || month === undefined || day === undefined || day > daysIn(year, month - 1))
     throw new BlockPropertyError(
       field,
-      `gantt: ${JSON.stringify(what)} is dated ${JSON.stringify(date)}; give a day such as 2027-03-15`,
+      `${block}: ${JSON.stringify(what)} is dated ${JSON.stringify(date)}; give a day such as 2027-03-15`,
     )
+  return { year, month, day }
+}
+
+export function dayOf(field: string, date: string, what: string): Dated {
+  const { year, month, day } = dateOf("gantt", field, date, what)
   const index = year * rules.year + month - 1
   const days = daysIn(year, month - 1)
   const words = `${String(day)} ${monthNames[month - 1]!}`

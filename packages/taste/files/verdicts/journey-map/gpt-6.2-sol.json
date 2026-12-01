@@ -1,0 +1,528 @@
+{
+  "block": "journey-map",
+  "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
+  "checklist": "sha256:596793e45c4222a893e23bea93bb1e20d89825a9f1f95a8e293ea47a66214d27",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "The subtitle above the stages names a small-business owner applying for a grant."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "The columns lead from Find grants through Qualify, Get files and Apply online to See award."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "In Get files, finding tax records and scanning the lease sit above the owner’s question about which files are needed and the corresponding feeling point."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "The low blue point is under Get files, directly above the explanation that the file list is unclear."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Add a sales example sits with the unclear threshold under Qualify, and Name the files sits with the unclear file list under Get files."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "Apply online says Not yet researched and the blue line stops before that phase, leaving the award dot separate."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Actions and Thoughts label distinct rows and Better and Worse label the top and bottom of the feeling lane."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline’s file list also appears in the Get files low-point explanation."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The stage, lane and Better and Worse labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The phase labels are concise and fit in full across the five columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Feeling is drawn with dots and a line, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The phase headings and lane names use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The stage and lane labels are written out in ordinary words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray used for lane labels has 6.37:1 contrast on white and the phase labels are darker."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The map cells carry text and the feeling lane uses dots, so there are no numeric columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Searches city site, Checks dates and There’s time to apply all start at the left of Find grants."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers are printed in the stage cells or on the feeling scale."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The map contains no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Horizontal rules separate named lanes and the five stage columns sit directly beside one another."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The unknown appears as a gap in the plotted feeling, with Not yet researched in the Why cell."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The muted Not yet researched explanation measures 6.37:1 on white and ordinary cell text is darker."
+      }
+    },
+    "consulting": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Small-business owner applying for a grant is visible just below the title and before the first stage."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Finding grants, checking qualification, gathering files, applying online and seeing the award form a chronological sequence."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "The Qualify column groups the owner reading the rules, checking sales, wondering whether the shop qualifies and feeling less positive."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Under Get files the lowest blue dot lines up with Low point · File list is unclear in the Why lane."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "The Improve row pairs Add a sales example with the unclear threshold and Name the files with the unclear file list."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "Apply online has neither a blue dot nor a connecting segment and is labeled Not yet researched."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each stage heading anchors a column and Better and Worse identify the feeling scale’s endpoints."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "File list in the headline matches File list is unclear in the Why lane."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The scale labels and all row and stage headings have horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All five category names fit on a single line without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The visual uses a line and dots for feeling and has no bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Find grants, Qualify and the other headings are set in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Actions, Thoughts and the stage names are spelled out without technical abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray label color measures 5.83:1 on white and the dark stage headings have stronger contrast."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No data cells show numeric values, including the plotted Feeling lane."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The two actions and the thought in Apply online share the same left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The journey includes categorical wording but no printed number values."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal fractions appear in any cell."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Faint rules and spacing distinguish the named lanes without an extra spacer row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The only unknown is the Apply online plot point, and its adjacent explanatory cell says Not yet researched."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The gray Not yet researched cell text has 5.83:1 contrast and the other cells use dark navy ink on white."
+      }
+    },
+    "editorial": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the small-business owner and the grant application scenario before the stage row."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Find grants and Qualify precede preparing files, submitting online and seeing the award."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "The owner finds tax records, scans the lease and wonders which files are required in the same column as the lowest feeling dot."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "The rust line bottoms out at Get files and the Why cell directly below says the file list is unclear."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "The sales example is under the unclear threshold and naming the files is under the unclear file list."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "Apply online is tagged Not yet researched and the award dot is isolated across the empty feeling span."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Stage headings label their columns and the Better and Worse labels bracket the feeling plot vertically."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same file list wording appears in the title and the low-point explanation."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The row labels, stage names and scale captions are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short stage names such as Apply online and See award are fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rust-colored marks are points and line segments, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The visible category and lane letterforms are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headings and scale captions use full plain-language words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The muted brown label color measures 5.98:1 on the warm background and the stage headings are darker."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No stage column contains numeric text to align."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Both lines of the Get files thought start at the same left edge as the actions above."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Feeling is shown qualitatively and there are no numeric cells."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The exhibit contains no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The increased Thoughts row height houses wrapped copy, and the remaining lanes and columns are spaced without blank spacer bands."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The missing experience is indicated in the plot and the Why cell explicitly reads Not yet researched."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Muted text in the research-status cell measures 5.98:1 on the warm surface and normal cell text is darker."
+      }
+    },
+    "midnight": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "The line above the stages says Small-business owner applying for a grant."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "The phase order runs from looking for grants and qualifying to obtaining files, applying and receiving an award."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "See award contains the owner opening the email, reading the award, thinking about ordering stock and reaching a high feeling point."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Get files has the bottom blue dot and the aligned Why entry calls out the unclear file list."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Add a sales example is in the same column as the unclear threshold and Name the files is in the same column as the low point."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "The line stops at Get files and skips the Not yet researched Apply online column before the isolated See award dot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each pale phase heading identifies the stage under it, and Better and Worse mark the poles of Feeling."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The text below the lowest dot repeats the headline’s file list wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The labels at left and across the top all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The short phase labels fit in full in the dark grid."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Feeling is a point-and-line display without bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The phase, row and scale labels have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No phase or lane label relies on an acronym."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The muted blue-gray label color measures 7.35:1 against navy and the lighter stage headings stand out further."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The map cells contain words and the plotted points have no printed numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The two actions in See award align to the same left edge as the thought and reason in that column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No comparable numeric values appear in the journey cells."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals are visible in the exhibit."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin lines and spacing separate the populated lanes without a blank spacer row or column."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The unknown feeling is a plot gap and the associated Why cell contains an explicit research-status phrase."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Not yet researched measures 7.35:1 on navy and the other cell copy is near-white."
+      }
+    },
+    "neutral": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "The subtitle sets up one actor, a small-business owner, and one scenario, applying for a grant."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "The columns progress from Find grants to Qualify, Get files, Apply online and See award."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "The owner’s actions and thoughts about the needed files appear under Get files, aligned with that stage’s feeling point."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "The lowest dot sits above Low point · File list is unclear in the Get files column."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "The two suggestions are placed under the stages with the unclear eligibility threshold and unclear file list respectively."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "The map says Not yet researched for Apply online and leaves that phase free of both points and connecting line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The lane names identify rows of actions, thoughts, feeling, reasons and improvements, and the two scale labels identify direction."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title says file list and the Get files explanation uses that same term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Phase, lane and scale labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The five complete stage names fit their columns on one line each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The blue feeling trace is composed of points and segments, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category headings and lane titles appear in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All stages and lane names are written out in everyday language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray label color measures 5.96:1 on white and the phase headings use darker text."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The columns contain text and feeling marks, with no printed numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Both lines of the Get files thought and the preceding actions start at the same left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The Better to Worse scale is qualitative and no cell prints a number."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The slide shows no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Every ruled lane has a purpose and there is no empty spacer column between stages."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Apply online shows a missing point in the plot and a written explanation in the Why cell."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The gray Not yet researched text has 5.96:1 contrast on white and the main cell text is darker."
+      }
+    },
+    "technical": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Small-business owner applying for a grant appears above the phases, specifying who and what."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "The headings begin with grant discovery, progress through eligibility, files and submission, and end with See award."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Qualify aligns the business owner’s review of last year’s sales and question about the shop with that stage’s middle feeling point."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "The plot’s lowest point aligns with Get files and the reason immediately below names the unclear file list."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Add a sales example aligns with the threshold problem and Name the files aligns with the file-list problem."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "The Apply online stage is marked Not yet researched, and the point under See award is disconnected across that gap."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Better and Worse label the endpoints of the Feeling lane and each phase name labels the column below."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "File list is the same plain phrase in the heading and in the explanation of the low point."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The phase headings, row names and scale captions run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Every phase label is concise and appears without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only chart uses dots and segments for feeling, with no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The stage and lane headings use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All phase and row labels are spelled out with no technical abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The muted slate label color measures 7.22:1 on the light background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The phase columns have no cells containing numerical values."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "In Find grants, both actions and the thought begin at the column’s left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The feeling dots have no numerical labels and the stage cells are text."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No fractional decimal values are present."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rules divide the named lanes and all five adjacent columns are actual stages."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "The evidence gap is shown in the feeling plot, with a populated Why cell reading Not yet researched."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The muted Why cell at Apply online measures 7.22:1 on the light background and other cell text is darker."
+      }
+    }
+  }
+}

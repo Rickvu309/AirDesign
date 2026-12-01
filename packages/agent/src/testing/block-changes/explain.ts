@@ -89,6 +89,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
       },
     ],
   },
+  "journey-map": { scenario: "applying for a storefront grant" },
   "logic-model": { impact: [], assumptions: "", outcomes: [] },
   "maturity-ladder": {
     levels: [

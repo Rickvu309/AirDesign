@@ -10,7 +10,7 @@ export const cell = definePart({
     name: text("Cell"),
     text: text(""),
     emphasis,
-    role: choice(["head", "body"], "body"),
+    role: choice(["head", "body", "compact"], "body"),
     align: choice(["start", "end"], "start"),
     weight: choice(["regular", "bold"], "regular"),
   },
@@ -18,10 +18,11 @@ export const cell = definePart({
   settings: {
     head: { style: "label", color: { var: "text2" }, alignV: "bottom" },
     body: { style: "body2", alignV: "top" },
+    compact: { style: "caption", alignV: "top" },
     missing: "—",
   },
   build: ({ name, text, emphasis, role, align, weight }, settings) => {
-    const body = role === "body"
+    const body = role !== "head"
     return textLayer(
       {
         name,
