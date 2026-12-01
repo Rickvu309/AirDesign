@@ -129,7 +129,7 @@
     "color.series.9": "#6d4bc4",
     "color.series.10": "#3c7a3e",
     "radius.card": "{radius.small}",
-    "font.mono": "JetBrains Mono",
+    "font.mono": "Source Code Pro",
     "part.tick-box.size": "{space.300}",
     "part.tick-box.glyph": "{space.200}",
     "part.big-number.medium": "{size.64}"

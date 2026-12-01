@@ -2,6 +2,8 @@
   "base": {
     "layout.region.annotatedPicture.h": 560,
     "layout.region.annotatedPicture.w": 1240,
+    "layout.region.codeBlock.h": 336,
+    "layout.region.codeBlock.w": 1000,
     "layout.region.conversation.h": 400,
     "layout.region.conversation.w": 856,
     "layout.region.documentExcerpt.h": 680,
@@ -13,7 +15,8 @@
     "layout.region.storyboard.trioGap": 72,
     "layout.region.storyboard.w": 1200,
     "layout.region.transcript.w": 500,
-    "layout.region.turn.w": 392
+    "layout.region.turn.w": 392,
+    "sizing.codeBlock.notes": 328
   },
   "wide": {
     "layout.region.cardPicture.h": 240,

@@ -1,0 +1,139 @@
+{
+  "name": "code-block",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Show a short code excerpt with its relevant lines in focus and explain what the reader should notice.",
+  "references": [
+    {
+      "title": "Smith and Rixner, Surviving Peripheral Failures in Embedded Systems (USENIX ATC 2015)",
+      "url": "https://www.usenix.org/sites/default/files/conference/protected-files/atc15_slides_smith.pdf",
+      "page": 12,
+      "what was measured": "Avi code-example slide. Measure numbered code lines and labelled pointer, excluding slide header and footer. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=326–1637, y=281–929 px. Median selectable text size inside the envelope is 36.0 px after fitting."
+    },
+    {
+      "title": "Smith and Rixner, Surviving Peripheral Failures in Embedded Systems (USENIX ATC 2015)",
+      "url": "https://www.usenix.org/sites/default/files/conference/protected-files/atc15_slides_smith.pdf",
+      "page": 14,
+      "what was measured": "Avi rollback example. Same listing as p. 12 with two labelled pointers and accompanying annotations. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=312–1637, y=281–1048 px. Median selectable text size inside the envelope is 36.0 px after fitting."
+    },
+    {
+      "title": "Smith and Rixner, Surviving Peripheral Failures in Embedded Systems (USENIX ATC 2015)",
+      "url": "https://www.usenix.org/sites/default/files/conference/protected-files/atc15_slides_smith.pdf",
+      "page": 15,
+      "what was measured": "Avi recovery example. Numbered snippet and a short labelled pointer, chosen as a separate instructional moment in the same talk. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=326–1637, y=281–929 px. Median selectable text size inside the envelope is 36.0 px after fitting."
+    },
+    {
+      "title": "Smith and Rixner, Surviving Peripheral Failures in Embedded Systems (USENIX ATC 2015)",
+      "url": "https://www.usenix.org/sites/default/files/conference/protected-files/atc15_slides_smith.pdf",
+      "page": 16,
+      "what was measured": "Avi recovery example, changed callout and marked line. Same instructional series. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=298–1637, y=281–929 px. Median selectable text size inside the envelope is 36.0 px after fitting."
+    },
+    {
+      "title": "Google developer documentation style guide, Code samples",
+      "url": "https://developers.google.com/style/code-samples",
+      "what was measured": "Basic guidelines set a maximum of 80 characters per code line and allow earlier wraps for readability."
+    }
+  ],
+  "rules": [
+    {
+      "id": "code-block-01",
+      "rule": "Does the excerpt visibly preserve meaningful code indentation?",
+      "source": {
+        "id": "W3-CS-CODE",
+        "section": "Basic guidelines (\"using two spaces for each indentation level\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "code-block-02",
+      "rule": "Where the excerpt skips code, is the gap marked with a comment in the language’s own syntax rather than a bare ellipsis?",
+      "source": {
+        "id": "W3-CS-CODE",
+        "section": "Basic guidelines (\"Indicate omitted code by using a comment in the syntax of the language of your code sample.\" \"Don't use three dots or the ellipsis character\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "code-block-03",
+      "rule": "Is the code preceded by a sentence that says what to look for in it?",
+      "source": {
+        "id": "W3-CS-CODE",
+        "section": "Introductory statements (\"In most cases, precede a code sample with an introductory sentence or paragraph.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "code-block-04",
+      "rule": "Can the reader match each explanation to the exact line or group it discusses?",
+      "source": {
+        "id": "W3-CS-CODE",
+        "section": "Convention. The guide has no rule on matching notes to lines."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "code-block-05",
+      "rule": "Does the focused section contain the code needed to understand the point?",
+      "source": {
+        "id": "W3-CS-CODE",
+        "section": "Convention. The guide has no rule on what the excerpt must contain."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "code-block-line-length",
+      "rule": "Does every code line stay within 80 characters, wrapped at a point the language allows rather than running off or soft-wrapping mid-token?",
+      "source": {
+        "id": "W3-CS-CODE",
+        "section": "Basic guidelines (\"Wrap lines at 80 characters.\" \"consider wrapping at a smaller number of characters for readability\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1000 × 336 px (estimate)",
+      "expected": "Measured example text advances in 24 px DejaVu Sans Mono: “Load the validated configuration” 462 px, “Only retain successful responses” 462 px, “Return the results in input order” 477 px. Allow 56 mono characters at 24 px plus 156 px for line numbers, pointer and padding. Height is for six code rows and a short note. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two lines when they express the whole idea. Attach one note to the relevant line or group."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "12 visible lines and two short notes at 24 px mono in a full-height block."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Reformat long valid code at language-appropriate points. Preserve semantics and avoid visual wrapping that appears to start a new statement."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "If the line a claim depends on is unavailable, mark the excerpt partial and withhold the claim or use pseudocode labelled as such."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Split a longer snippet at a logical boundary or move the full listing to an appendix. Never shrink code to fit."
+    }
+  ],
+  "measures": [
+    {
+      "id": "code-block-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 1.72,
+      "max": 2.07,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. All examples come from the same technical talk and reuse one listing at different explanation steps."
+    },
+    {
+      "id": "code-block-longest-line",
+      "what": "Character count of the longest visible code line",
+      "how": "Count characters, including leading spaces, in each displayed code line. Report the longest count, leaving out line numbers and annotations.",
+      "min": 1,
+      "max": 80,
+      "unit": "characters",
+      "basis": "Google developer documentation style guide, Code samples, Basic guidelines: wrap at 80 characters or earlier. The minimum of one represents a nonempty excerpt."
+    }
+  ]
+}

@@ -1,10 +1,16 @@
 {
   "base": {
+    "layout.region.disclaimer.h": 320,
+    "layout.region.disclaimer.w": 960,
     "layout.region.glossary.h": 380,
     "layout.region.glossary.w": 1216,
+    "layout.region.references.h": 240,
+    "layout.region.references.w": 920,
     "layout.region.summary.h": 380,
     "layout.region.summary.w": 920,
-    "layout.region.summaryContent.w": 644
+    "layout.region.summaryContent.w": 644,
+    "sizing.references.column": 640,
+    "sizing.references.indent": 48
   },
   "wide": {
     "layout.region.reading.w": 1040

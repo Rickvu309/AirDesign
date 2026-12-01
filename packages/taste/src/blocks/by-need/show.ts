@@ -1,6 +1,7 @@
 import { annotatedPicture } from "../annotated-picture.js"
 import { cardGrid } from "../card-grid.js"
 import { caseCard } from "../case-card.js"
+import { codeBlock } from "../code-block.js"
 import { contact } from "../contact.js"
 import { conversation } from "../conversation.js"
 import { customerQuote } from "../customer-quote.js"
@@ -25,6 +26,7 @@ export const show = [
   annotatedPicture,
   cardGrid,
   caseCard,
+  codeBlock,
   contact,
   conversation,
   customerQuote,

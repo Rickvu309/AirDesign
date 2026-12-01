@@ -69,11 +69,12 @@ describe("a raw size and font over the protocol", () => {
     }
     const landed = await call("execute", {
       deck,
-      script: scriptOf([{ op: "update", target: `${slides[0]!}.title`, font: "JetBrains Mono" }]),
+      script: `const mono = variables({})["font.mono"]; update({ target: ${JSON.stringify(`${slides[0]!}.title`)}, font: mono }); mono`,
     })
     expect(landed.ok).toBe(true)
     expect(landed.fields.problems ?? []).toEqual([])
-    expect(String((await readOf(call, deck)).fields.layers)).toContain('font="JetBrains Mono"')
+    expect(landed.fields.result).toEqual(expect.any(String))
+    expect(String((await readOf(call, deck)).fields.layers)).toContain(`font="${String(landed.fields.result)}"`)
   })
 
   it("sets a weight the panel names, and reads the family and that weight", async () => {

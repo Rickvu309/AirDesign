@@ -17,6 +17,7 @@ export const state: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     meaning: "The share of customers who stop paying in a month.",
     source: "Finance glossary, 2026",
   },
+  disclaimer: { notices: [{ heading: "Freight estimates", text: "The operating-cost estimates exclude freight." }] },
   "findings-and-implications": {
     found: "What the survey found",
     means: "What we should do",
@@ -86,6 +87,7 @@ export const state: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     status: "Decision needed by 14 March",
     reasons: ["Saves $3.1M a year", "Moves 140 jobs to Hull with no layoffs"],
   },
+  references: { startAt: 3, entries: ["Hoare CAR. Quicksort.\nComput J. 1962;5(1):10-6."] },
   "situation-complication-resolution": {
     situationLabel: "Where we are",
     situation: "We sell through 40 stores.",

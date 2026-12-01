@@ -1,0 +1,384 @@
+{
+  "block": "disclaimer",
+  "definition": "sha256:da6521eaff59c018d30b969bb4968ea83623d3f75cef767816dbe3323145ee4a",
+  "checklist": "sha256:5e35372c3baab146ea1ae8fff9f11f77e37c8fb3a89a70d865f9dd2048c8127c",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "The first paragraph calls the 2027 estimates forward-looking and says permit delays, missed vendor milestones, or a lack of trained staff could materially change results."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "The bold headings identify a forward-looking statements notice and a scope notice for operating-cost estimates."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The first notice specifies 2027 warehouse openings and capacity estimates, and the second lists included and excluded costs for the proposed warehouses."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The first notice ends by naming the Risk Factors appendix to this presentation."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Each notice starts below its own blue rule with a bold heading and a separate paragraph."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "The qualifications and the descriptions of what they cover use the same full-size dark body text on white."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "The factors that can change results follow the description of the projections in the same paragraph, with no separate exhibit claim on the slide."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide contains two prose notices without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Forward-looking statements and Scope of operating-cost estimates head prose sections without a finding-led exhibit."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The only headings belong to the two notices, and there is no ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The sections below the two blue rules are prose, with no ONS-style chart title to assess."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text below each heading is a notice paragraph, with no statistical exhibit or subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide has two text sections and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The operating-cost section defines inclusions and exclusions in prose, with no IBCS exhibit visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headings and body text stand out clearly against the white slide."
+      }
+    },
+    "consulting": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "The upper notice labels the projections as forward-looking and names delayed permits, missed automation delivery milestones, and unavailable trained staff as causes of material differences."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "Forward-looking statements and Scope of operating-cost estimates tell the reader what each notice covers at a glance."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The upper notice identifies the year and warehouse projections, and the lower one spells out utilities, staffing, and maintenance alongside the three excluded cost types."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The last sentence in the upper notice directs the reader to the presentation's Risk Factors appendix."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "A second bright-blue rule and a separate bold heading give the cost-scope paragraph its own section."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Both notices use large dark text on white, with the explanatory sentences the same size as the sentences describing the estimates."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "The risk qualification sits immediately after the sentence identifying the 2027 estimates, and the cost exclusions follow the included costs directly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Only disclaimer copy appears beneath the two headings, so no statistical chart needs a title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The slide presents legal and cost-scope prose without a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart among the two blue-ruled sections."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The two bold headings label notices and there is no ONS chart headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Neither of the two paragraphs appears with a statistical chart or its subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide contains paragraphs and horizontal dividers, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The cost-scope paragraph refers to the capital budget, but the budget exhibit is absent from this slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headings and dark paragraph text remain clearly legible on the white background."
+      }
+    },
+    "editorial": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "The upper paragraph explicitly calls the estimates forward-looking and describes permit delays, vendor delivery failures, and staffing shortages as reasons actual results may differ materially."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "The first bold heading names forward-looking statements, and the second names the scope of operating-cost estimates."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The first notice names the 2027 warehouse openings and capacity estimates, and the second confines its scope to operating costs for the proposed warehouses."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The text points specifically to the Risk Factors appendix of the presentation for additional factors."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "The cost notice starts under a separate rust-colored rule and heading below the forward-looking notice."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "The caution and exclusions use the same regular body size as the statements they qualify, in dark type against cream."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "The caution immediately follows the statement about 2027 estimates, and the lower notice keeps the operating cost inclusions and exclusions together."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Only the two notice headings and paragraphs are visible on the cream slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rust rules introduce notices, with no chart or plotted finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart headline on the slide."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Both headings describe notices, and neither belongs to an ONS statistical chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide mentions estimates in prose and has no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No diagram appears alongside the two notice sections."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The reference to a capital budget occurs within the disclaimer and there is no IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The essential type is near-black against a light cream background."
+      }
+    },
+    "midnight": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "The text identifies the warehouse estimates as forward-looking and expressly ties material differences to permit delays, missed automation deliveries, or unavailable trained staff."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "The bright bold headings explicitly name the forward-looking and operating-cost scope notices."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The first paragraph gives the year 2027 and the affected projections, while the second describes what the operating-cost estimates include and exclude."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The final sentence in the top section names the Risk Factors appendix to this presentation."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Each distinct notice has a bold white heading directly under its own light-blue divider."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "The caution and exclusions are the same full-size white prose as the estimates they identify, with strong contrast on navy."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "The actual-results caution follows the description of the projections in one text block, and the operating-cost limits are in their own matching block."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The navy slide displays only prose notices, so there is no statistical chart to title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There are no plotted results for either white heading to summarize."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide shows two disclaimer headings and no ONS-style chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The light-blue rules cap prose sections, with no ONS-style chart title present."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text immediately below each heading is disclaimer copy and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The two notice sections contain no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The lower text section points to the capital budget without displaying an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headings and body text are near-white against deep navy."
+      }
+    },
+    "neutral": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "The warehouse projections are identified as forward-looking, and delayed permits, missed vendor milestones, and a shortage of trained staff are listed as factors that can materially change results."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "The two headings clearly name forward-looking statements and the scope of operating-cost estimates."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The notices specify the 2027 warehouse opening and capacity projections and distinguish operating expenses from construction, land, and financing."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The top section identifies the Risk Factors appendix to this presentation by name."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "A blue horizontal rule and a bold heading introduce each separate notice paragraph."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "The qualifications render in the same dark body size as the descriptions of the estimates, against white."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "The 2027 projections and their risk factors are consecutive sentences, as are the inclusions and exclusions in the operating-cost paragraph."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The white slide contains just two notice sections, with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No exhibit is shown under either notice heading."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Both headings are for disclaimers and there is no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The slide presents a forward-looking notice and a cost-scope notice, with no ONS-style chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The cost and projection text appears as prose and no chart subtitle is visible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There are no drawn system components or C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The operating-cost heading labels a notice with no table or financial exhibit attached."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black type stands out on white in both the bold headings and the regular paragraphs."
+      }
+    },
+    "technical": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "The opening sentences identify the 2027 estimates as forward-looking and state that permits, automation deliveries, and staff availability can make actual results differ materially."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "Forward-looking statements and Scope of operating-cost estimates distinctly identify the two notices."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The year and types of projections are stated above, and the cost categories included and excluded for the proposed warehouses are stated below."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "The reference for additional factors names the Risk Factors appendix and says it is part of this presentation."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Two bold headings and separate dark-blue rules make the boundary between the notices visible."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Both notices use dark full-size body lettering throughout, including the risk factors and exclusions, on a pale background."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "The risk language appears in the same paragraph as the projections, and the cost exclusions immediately follow the covered categories."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The blue-ruled sections are entirely textual and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "There is no data exhibit to support a finding-led headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The slide has disclaimer headings and no headline for an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The two sections discuss notice scope in prose, without an ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The year appears in the disclaimer paragraph and there is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Only two headed paragraphs are visible, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The lower section describes the scope of estimates without displaying an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text stands out clearly against the pale blue-gray slide."
+      }
+    }
+  }
+}

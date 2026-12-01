@@ -129,7 +129,7 @@
     "color.series.9": "#3f7f6a",
     "color.series.10": "#76702a",
     "radius.card": "{radius.none}",
-    "font.mono": "JetBrains Mono",
+    "font.mono": "Source Code Pro",
     "color.rule": "text+80",
     "color.series.muted": "text+70",
     "color.ramp.sequential.1": "accent1+66",
