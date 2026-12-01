@@ -19,7 +19,7 @@ import { airaFontIssue, airaFontRequest, airaCopy, airaLimitBodyOn } from "@/cop
 import { productCopy, usageResetsOn } from "@/copy/product-copy"
 import { usageCopy } from "@/copy/usage-copy"
 import { surfaceShadow } from "@/components/ui/shadows"
-import { EditorIcon, SparkIcon } from "@/components/ui/editor-icons"
+import { EditorIcon } from "@/components/ui/editor-icons"
 import type { AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
 import { replyPieces, type ReplyPiece } from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
@@ -90,7 +90,6 @@ function StepReason({ text, className }: { readonly text: string; readonly class
 }
 
 function StepsRow({ row }: { row: Extract<ReplyPiece, { kind: "steps" }> }) {
-  if (row.reasons.length === 0) return <StepsLine row={row} />
   return (
     <div className="flex flex-col">
       <StepsLine row={row} />
@@ -110,7 +109,10 @@ function StepsLine({ row }: { row: Extract<ReplyPiece, { kind: "steps" }> }) {
     )
   }
   return (
-    <ChainOfThought data-tool-state={row.state}>
+    <ChainOfThought
+      className="motion-safe:starting:opacity-0 motion-safe:[transition:opacity_var(--ease-micro)]"
+      data-tool-state={row.state}
+    >
       <ChainOfThoughtHeader status={statusOf[row.state]}>{row.title}</ChainOfThoughtHeader>
       <ChainOfThoughtContent>
         {row.lines.map((line) => (
@@ -126,14 +128,6 @@ function StepsLine({ row }: { row: Extract<ReplyPiece, { kind: "steps" }> }) {
 function PieceView({ piece }: { piece: ReplyPiece }) {
   if (piece.kind === "steps") return <StepsRow row={piece} />
   return <MessageResponse>{piece.text}</MessageResponse>
-}
-
-function Working() {
-  return (
-    <span className="flex h-6 items-center text-primary motion-safe:animate-pulse" data-aira-working aria-hidden="true">
-      <SparkIcon size={14} />
-    </span>
-  )
 }
 
 function UndoLink({ onUndo }: { onUndo: (() => void) | undefined }) {
@@ -397,7 +391,6 @@ function endingOf(
       </div>
     )
   }
-  if (exchange.end === "working" && !running(exchange.steps)) return <Working />
   return null
 }
 
@@ -435,11 +428,6 @@ export function refusedLast(steps: readonly AiraStep[]): boolean {
 
 export function retryable(exchange: AiraExchange): boolean {
   return exchange.end === "failed" || (exchange.end === "done" && refusedLast(exchange.steps))
-}
-
-function running(steps: readonly AiraStep[]): boolean {
-  const last = replyPieces(steps).at(-1)
-  return last?.kind === "steps" && last.state === "working"
 }
 
 export function ExchangeView({

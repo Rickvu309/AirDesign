@@ -8,28 +8,22 @@ export type StepStatus = "running" | "error" | "stopped"
 const lineClass =
   "flex min-h-6 max-w-full min-w-0 items-center gap-1.5 text-[length:var(--type-dense)] text-muted-foreground"
 
-const stepMark: Readonly<Record<"done" | StepStatus, "progress" | "check" | "x">> = {
-  done: "check",
-  error: "x",
-  stopped: "x",
-  running: "progress",
-}
-
 function StepMark({ status }: { status: StepStatus | undefined }) {
-  const mark = stepMark[status ?? "done"]
-  if (mark === "progress") {
-    return (
-      <span data-step-mark={mark} className="flex size-3 shrink-0 text-primary motion-safe:animate-spin">
-        <svg viewBox="0 0 12 12" width={12} height={12} fill="none" aria-hidden="true">
+  const running = status === "running"
+  const settled = status === "error" || status === "stopped" ? "x" : "check"
+  const fade = "col-start-1 row-start-1 motion-safe:[transition:opacity_var(--ease-micro)]"
+
+  return (
+    <span data-step-mark={running ? "progress" : settled} className="grid size-3 shrink-0" aria-hidden="true">
+      <span className={cn(fade, "text-primary", running ? "motion-safe:animate-spin" : "opacity-0")}>
+        <svg viewBox="0 0 12 12" width={12} height={12} fill="none">
           <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
           <path d="M10.5 6A4.5 4.5 0 0 0 6 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </span>
-    )
-  }
-  return (
-    <span data-step-mark={mark} className="flex size-3 shrink-0">
-      <EditorIcon name={mark} size={12} />
+      <span className={cn(fade, "flex", running && "opacity-0")}>
+        <EditorIcon name={settled} size={12} />
+      </span>
     </span>
   )
 }
