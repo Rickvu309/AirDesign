@@ -33,20 +33,32 @@ export function connectedOf(agent: string): string {
   return `${agent} is connected`
 }
 
-export function setupPromptOf(address: string): string {
-  return `Add AirDesign as an MCP server named airdesign at ${address} over HTTP, for all my projects. Then tell me how to sign in.`
+export type PromptAgent = "claude-code" | "codex" | "antigravity"
+
+export function setupPromptOf(agent: PromptAgent, address: string): string {
+  switch (agent) {
+    case "claude-code":
+      return `Set up the AirDesign MCP server for all projects now: run \`claude mcp add --transport http --scope user airdesign ${address}\` (if it exists, run \`claude mcp remove airdesign\` first; without the CLI, set \`mcpServers.airdesign\` in \`~/.claude.json\` to \`type: "http"\` and that URL). It uses browser OAuth with no API key or headers. Then tell me to sign in with \`/mcp\` or \`claude mcp login airdesign\` in a terminal.`
+    case "codex":
+      return `Set up the AirDesign MCP server for all projects now: run \`codex mcp add airdesign --url ${address}\` (if it exists, run \`codex mcp remove airdesign\` first; without the CLI, set \`[mcp_servers.airdesign]\` with \`url\` in \`~/.codex/config.toml\`). It uses browser OAuth with no API key or token, so run \`codex mcp login airdesign\` to open sign-in. If no browser opens, share the link or tell me to run it in a terminal.`
+    case "antigravity":
+      return `Set up the AirDesign MCP server for all projects now: run \`agy mcp add --type http airdesign ${address}\` (without the CLI, set \`mcpServers.airdesign\` in \`~/.gemini/config/mcp_config.json\` with \`url\` set to that address). It uses browser OAuth with no API key or headers. Then tell me to open MCP Servers (or \`/mcp\`) and authenticate \`airdesign\`.`
+  }
 }
 
 type AddressWay = {
   kind: "address"
+  id: string
   add: string
   open?: { label: string; href: string }
 }
 
-type PromptWay = { kind: "prompt" }
+type PromptWay = {
+  kind: "prompt"
+  id: PromptAgent
+}
 
 export type ConnectWay = (AddressWay | PromptWay) & {
-  id: string
   tab: string
   name: string
 }

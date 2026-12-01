@@ -34,6 +34,27 @@ it("opens an app's own page over https", () => {
   ])
 })
 
-it("writes the server's address into the prompt an agent is given", () => {
-  expect(setupPromptOf("https://studio.airdesign.app/mcp")).toContain(" at https://studio.airdesign.app/mcp over HTTP")
+it("gives each coding agent a one-shot setup prompt with its command, config fallback, browser OAuth note, and sign-in step", () => {
+  const address = "https://studio.airdesign.app/mcp"
+
+  const claudeCode = setupPromptOf("claude-code", address)
+  expect(claudeCode).toContain(`claude mcp add --transport http --scope user airdesign ${address}`)
+  expect(claudeCode).toContain("claude mcp remove airdesign")
+  expect(claudeCode).toContain("~/.claude.json")
+  expect(claudeCode).toContain("OAuth")
+  expect(claudeCode).toContain("/mcp")
+  expect(claudeCode).toContain("claude mcp login airdesign")
+
+  const codex = setupPromptOf("codex", address)
+  expect(codex).toContain(`codex mcp add airdesign --url ${address}`)
+  expect(codex).toContain("codex mcp remove airdesign")
+  expect(codex).toContain("~/.codex/config.toml")
+  expect(codex).toContain("OAuth")
+  expect(codex).toContain("codex mcp login airdesign")
+
+  const antigravity = setupPromptOf("antigravity", address)
+  expect(antigravity).toContain(`agy mcp add --type http airdesign ${address}`)
+  expect(antigravity).toContain("~/.gemini/config/mcp_config.json")
+  expect(antigravity).toContain("OAuth")
+  expect(antigravity).toContain("/mcp")
 })
