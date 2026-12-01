@@ -1,0 +1,136 @@
+{
+  "name": "bump chart",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Lines that show each item's rank in each of three or more periods, rank 1 at the top. Use it to show how an order changed over time when the rank matters more than the values.",
+  "references": [
+    {
+      "title": "IHME, The Global Burden of Disease: Generating Evidence, Guiding Policy (2013)",
+      "url": "https://www.healthdata.org/sites/default/files/files/policy_report/2013/GBD_GeneratingEvidence/IHME_GBD_GeneratingEvidence_FullReport.pdf",
+      "page": 10,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 1.667 px/pt (page [864, 648] pt, a two-page spread; printed page 16). Figure 4, global DALY ranks of the top 25 causes, 1990 and 2010: two rank columns, rank 1 at the top, each cause named in a box at both ends with its rank number, joined by a line; solid lines for a rise, dashed for a fall, coloured by cause group with a key. Causes that enter or leave the top 25 sit in rows below the list with their outside rank (29, 33; 32, 56). 25 rows on a 13.6 px pitch with 8.9 px names: pitch 1.53 × the name size. Two periods only: a slope, the closest rank-change chart found."
+    },
+    {
+      "title": "BOND (Mary Meeker), Internet Trends 2019",
+      "url": "https://www.bondcap.com/report/pdf/Internet_Trends_2019.pdf",
+      "page": 13,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [720, 540] pt). “Global Internet Market Capitalization Leaders”: 30 companies ranked by market value, rank 1 at the top, the rank number in its own left column, USA and China rows set in colour. A ranking table for one date, not a chart: measured for rank-row pitch only, 25.0 px for 19.9 px text, 1.26 × the text size."
+    },
+    {
+      "title": "BOND, Trends: Artificial Intelligence (May 2025)",
+      "url": "https://www.bondcap.com/report/pdf/Trends_Artificial_Intelligence.pdf",
+      "page": 278,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [720, 540] pt). Global technology companies ranked by market capitalisation in 2025 (this page) and 1995 (page 279), 30 rows each, rank 1 at the top. A pair of ranking tables, not a chart: measured for rank-row pitch only, 23.95 px for 19.0 px text, 1.26 × the text size."
+    }
+  ],
+  "rules": [
+    {
+      "id": "bump-rank-claim",
+      "rule": "Does the title claim something about order across three or more periods (who rose, who fell, who holds first place), not about the size of values, which a line chart shows?",
+      "source": {
+        "id": "CDC-COVE-BUMP",
+        "section": "Best Practices (“relative positions of different entities across multiple time periods … rather than focusing on values”); also DW-BUMP, What is a bump chart and when should you use it?"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bump-rank-rows",
+      "rule": "Is the vertical position each item's rank, with rank 1 at the top and every rank on an evenly spaced row, never a value scale?",
+      "source": {
+        "id": "DW-BUMP",
+        "section": "How to create a bump chart (reverse the vertical axis so rank 1 is at the top); a tool step with no reason given. Observed in 3 of 3 references."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "bump-names-both-ends",
+      "rule": "Is each item named at both ends of its line, in the first period's order on the left and the last period's order on the right, with no legend for the items?",
+      "source": {
+        "id": "TUF-SLOPEGRAPH",
+        "section": "Main post (“Bumps charts can also be considered slopegraphs”; on his 1987 bumps chart, “it would be better to include at the right a shuffled list of nouns”); also DW-BUMP, line labels next to the lines"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bump-focus",
+      "rule": "Are only the items the title names in strong colour, with every other line in one light grey?",
+      "source": {
+        "id": "DW-BUMP",
+        "section": "How to create a bump chart (all lines neutral grey, a few selected lines in strong colour); also FT, Ranking (“Don't be afraid to highlight the points of interest”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bump-many-items",
+      "rule": "With many items, are the lines grouped by colour or the chart cut to the ranks the message needs, rather than every line in a colour of its own?",
+      "source": {
+        "id": "FT",
+        "section": "Ranking > Bump (poster: “For large datasets, consider grouping lines using colour.”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bump-lines-clear-of-text",
+      "rule": "Do the lines stop short of the names and rank numbers at each end, never running through text?",
+      "source": {
+        "id": "TUF-SLOPEGRAPH",
+        "section": "Contest brief (“thin gray lines that don't crash into words/numbers”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "bump-entries-exits",
+      "rule": "When an item enters or leaves the ranked list between periods, is it shown on a row below the list with its outside rank written, rather than its line starting or ending without explanation?",
+      "source": {
+        "id": "REF-IHME-GBD-2013",
+        "section": "PDF p. 10, Figure 4: causes entering or leaving the top 25 sit below the list with ranks 29, 33, 32 and 56. Observed in 1 of 3 references; the other two are tables for one date."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box, 960 × 320 px",
+      "expected": "Declare 960 × 320 px for 8 items over 5 periods. Width: a name column at each end for 18 characters at 20 px (18 × 0.55 × 20 = 198 px, plus 48 px for real fonts, 246 px), a rank-number column at each end (“10” is 2 × 11 = 22 px, plus 8 px, 30 px), and four gaps of 96 px between the five period columns, so a period label such as “2024” (44 px) never touches its neighbour and a one-rank step still slopes visibly: 246 + 30 + 384 + 30 + 246 = 936 px, rounded up to 960 px. Height: a 36 px row of period labels and 8 rank rows at 32 px (the measured pitch of 1.25 to 1.55 × the 20 px name size, rounded up): 292 px, rounded up to 320 px. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Two periods",
+      "expected": "Refuse: two periods are a slope. Use the slope block."
+    },
+    {
+      "case": "Two items",
+      "expected": "Refuse: two items only swap places. State the change in the title, or use the slope or line block."
+    },
+    {
+      "case": "The most items",
+      "expected": "Up to 20 ranks (20 × 32 px fits the slide body), with at most four in colour and the rest light grey. With more, cut to the top ranks the message needs and show entries and exits below the cut."
+    },
+    {
+      "case": "Long item names",
+      "expected": "Widen both name columns to at most a third of the box between them; past that, wrap a name onto a second line only when the row pitch holds two lines, else give the box more height. Never shorten a name."
+    },
+    {
+      "case": "A missing period for an item",
+      "expected": "Break that item's line at the period and draw no marker there; if the item was ranked outside the list, place it below the list with its rank written."
+    },
+    {
+      "case": "Two items tied",
+      "expected": "Give both the shared rank written with “=” (for example “=3”), on adjacent rows in a stated order; the next item takes rank 5, not 4."
+    },
+    {
+      "case": "The values themselves matter, or there is one period",
+      "expected": "Refuse: values over time go to the line block; a ranking at one date goes to the ranked list block."
+    }
+  ],
+  "measures": [
+    {
+      "id": "bump-row-pitch",
+      "what": "Rank-row pitch as a multiple of the item-name size",
+      "how": "Read the distance between the tops of neighbouring rank rows (name text boxes or markers) at 1920 × 1080, take the median, and divide by the item-name font size.",
+      "min": 1.25,
+      "max": 1.55,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed 1.26, 1.26 and 1.53 in the three exhibits, min rounded down and max rounded up. Thin: no real slide with a rank chart over three or more periods was found in the corpus of about 1,600 decks or by direct download; one exhibit is a two-period rank chart and two are ranking tables measured for row pitch only."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { area } from "../area.js"
 import { bar } from "../bar.js"
 import { bubble } from "../bubble.js"
+import { bumpChart } from "../bump-chart.js"
 import { butterfly } from "../butterfly.js"
 import { column } from "../column.js"
 import { columnWithLine } from "../column-with-line.js"
@@ -33,6 +34,7 @@ export const prove = {
   area,
   bar,
   bubble,
+  "bump-chart": bumpChart,
   butterfly,
   column,
   "column-with-line": columnWithLine,
