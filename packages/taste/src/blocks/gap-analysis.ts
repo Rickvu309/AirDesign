@@ -1,8 +1,11 @@
+import { resolveVariables } from "@airdesign/doom"
+
 import { BlockPropertyError, blockRules, choice, keysOf, text } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { targetRows } from "../target-rows-property.js"
+import { baseVariables } from "../variables.js"
 import {
   acrossLabels,
   chartFrame,
@@ -18,14 +21,17 @@ import { defineBlock } from "./define-block.js"
 const rules = blockRules({
   most: 6,
   minWidth: 960,
-  minHeight: 344,
-  extraRow: 82,
-  current: 0.18,
-  target: 0.82,
-  thickness: 0.11,
+  minHeight: 400,
+  extraRow: 70,
+  thickness: 0.1,
   gap: 0.5,
   gapThickness: 0.025,
+  leftLabelRoom: 0.3,
+  valueOutset: 0.04,
 })
+const sectionGap = Number(resolveVariables([baseVariables]).variables["gap.group"])
+const currentTrack = rules.thickness + sectionGap / (2 * rules.extraRow)
+const targetTrack = 1 - currentTrack
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const missing = "x"
 const series = ["Current", "Target"] as const
@@ -81,6 +87,7 @@ export const gapAnalysis = defineBlock({
         "Give nonnegative values in one unit, or use a variance chart for signed values.",
       )
     const ticks = niceTicks(available)
+    const startsAtZero = rows.some(([, current, target]) => current === 0 && target !== null && target > 0)
     const digits = digitsOf(values)
     const printed = (n: number) => shown(n, digits, suffix)
     const position = rows.length
@@ -104,7 +111,7 @@ export const gapAnalysis = defineBlock({
         kit.part(
           "value-label",
           { name: `${kind} value: ${key}`, text: value === null ? missing : printed(value) },
-          { plot: { x: value ?? 0, y } },
+          { plot: { x: value ?? 0, y: y + (kind === "Current" ? rules.valueOutset : -rules.valueOutset) } },
         ),
       ]
       return [
@@ -112,12 +119,12 @@ export const gapAnalysis = defineBlock({
           "label",
           { name: `Outcome: ${key}`, text: name, size: "caption", side: "left", align: "right" },
           {
-            plot: { x: "start", y: row - rules.current },
+            plot: { x: "start", y: row - rules.gap },
             sizing: { w: "hug", h: "hug", maxW: "{layout.region.gapAnalysis.name.w}" },
           },
         ),
-        ...barAndValue("Current", current, row - rules.current),
-        ...barAndValue("Target", target, row - rules.target),
+        ...barAndValue("Current", current, row - currentTrack),
+        ...barAndValue("Target", target, row - targetTrack),
         ...(current === null || target === null || gap === 0
           ? []
           : [
@@ -188,7 +195,7 @@ export const gapAnalysis = defineBlock({
               sizing: { w: "fill", h: "fill" },
               layout: {
                 mode: "plot",
-                x: { kind: "linear", min: 0, max: ticks.high },
+                x: { kind: "linear", min: startsAtZero ? -ticks.high * rules.leftLabelRoom : 0, max: ticks.high },
                 y: { kind: "linear", min: 0, max: position },
                 padding: flat,
               },
