@@ -196,6 +196,13 @@ same(
   [true, true, true, true],
 )
 same(
+  "the quality cards test hashes drawings Doom lays out, which the fit slack of PR 2038 changed",
+  ["packages/doom/src/measure.ts", "packages/doom/src/line-breaks.ts"].map((file) =>
+    readersOf(real, file).includes("packages/taste/src/quality-cards.test.ts"),
+  ),
+  [true, true],
+)
+same(
   "the feature map test reads the journeys suite, whose names PR 1666 broke",
   readersOf(real, "tests/journeys/journeys.spec.ts").includes(
     ".agents/skills/verify-airdesign/features/features.test.mjs",
