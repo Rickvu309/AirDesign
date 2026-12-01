@@ -7,8 +7,10 @@ import { doAndDont } from "../do-and-dont.js"
 import { featureMatrix } from "../feature-matrix.js"
 import { gapAnalysis } from "../gap-analysis.js"
 import { headToHead } from "../head-to-head.js"
+import { maturityAssessment } from "../maturity-assessment.js"
 import { mythAndFact } from "../myth-and-fact.js"
 import { optionsTable } from "../options-table.js"
+import { peerStrip } from "../peer-strip.js"
 import { positioningMap } from "../positioning-map.js"
 import { priorityBuckets } from "../priority-buckets.js"
 import { prosAndCons } from "../pros-and-cons.js"
@@ -20,6 +22,7 @@ import { spectrum } from "../spectrum.js"
 import { testResult } from "../test-result.js"
 import { thenAndNow } from "../then-and-now.js"
 import { tiers } from "../tiers.js"
+import { tradeOffScale } from "../trade-off-scale.js"
 import { twoByTwo } from "../two-by-two.js"
 import { vendorShortlist } from "../vendor-shortlist.js"
 import { weightedScoring } from "../weighted-scoring.js"
@@ -34,8 +37,10 @@ export const compare = {
   "feature-matrix": featureMatrix,
   "gap-analysis": gapAnalysis,
   "head-to-head": headToHead,
+  "maturity-assessment": maturityAssessment,
   "myth-and-fact": mythAndFact,
   "options-table": optionsTable,
+  "peer-strip": peerStrip,
   "positioning-map": positioningMap,
   "priority-buckets": priorityBuckets,
   "pros-and-cons": prosAndCons,
@@ -47,6 +52,7 @@ export const compare = {
   "test-result": testResult,
   "then-and-now": thenAndNow,
   tiers,
+  "trade-off-scale": tradeOffScale,
   "two-by-two": twoByTwo,
   "vendor-shortlist": vendorShortlist,
   "weighted-scoring": weightedScoring,
