@@ -12,12 +12,14 @@ const outward = {
   ],
 } as const
 
+const nearestFromSurface = { sequential: 1.15, diverging: 1.5 } as const
+
 const rampPairs = (prefix: string) =>
   ramps.flatMap((ramp) => {
     const step = (n: number) => `${prefix}.${ramp}.${String(n)}`
     const sides: readonly (readonly number[])[] = outward[ramp]
     return [
-      [step(sides[0]![0]!), "color.surface.default", 1.15] as const,
+      [step(sides[0]![0]!), "color.surface.default", nearestFromSurface[ramp]] as const,
       ...sides.flatMap((side) => side.slice(1).map((n, k) => [step(n), step(side[k]!), 1.3] as const)),
       ...rampSteps.map(
         (n) => [strongSteps[ramp].includes(n) ? "color.text.onEmphasis" : "color.text.default", step(n), 4.5] as const,

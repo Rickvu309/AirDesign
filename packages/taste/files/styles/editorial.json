@@ -133,8 +133,9 @@
     "color.rule": "text+80",
     "color.series.muted": "text+70",
     "color.ramp.diverging.1": "accent1-25",
-    "color.ramp.diverging.2": "accent1+55",
-    "color.ramp.diverging.4": "accent5+55",
+    "color.ramp.diverging.2": "accent1+45",
+    "color.ramp.diverging.3": "text+75",
+    "color.ramp.diverging.4": "accent5+45",
     "color.ramp.diverging.5": "accent5-25"
   },
   "variants": {
@@ -146,8 +147,8 @@
       },
       "variables": {
         "color.ramp.diverging.1": "accent5-25",
-        "color.ramp.diverging.2": "accent5+55",
-        "color.ramp.diverging.4": "accent1+55",
+        "color.ramp.diverging.2": "accent5+45",
+        "color.ramp.diverging.4": "accent1+45",
         "color.ramp.diverging.5": "accent1-25"
       }
     }
