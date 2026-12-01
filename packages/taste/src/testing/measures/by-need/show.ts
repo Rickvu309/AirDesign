@@ -1,9 +1,11 @@
+import { annotatedPicture } from "../annotated-picture.js"
 import { cardGrid } from "../card-grid.js"
 import { caseCard } from "../case-card.js"
 import { contact } from "../contact.js"
 import { conversation } from "../conversation.js"
 import { customerQuote } from "../customer-quote.js"
 import { deviceShowcase } from "../device-showcase.js"
+import { documentExcerpt } from "../document-excerpt.js"
 import { heroPicture } from "../hero-picture.js"
 import { iconGrid } from "../icon-grid.js"
 import { logoWall } from "../logo-wall.js"
@@ -15,16 +17,19 @@ import { pressMentions } from "../press-mentions.js"
 import { profile } from "../profile.js"
 import { quoteWall } from "../quote-wall.js"
 import { screenshot } from "../screenshot.js"
+import { storyboard } from "../storyboard.js"
 import { teamGrid } from "../team-grid.js"
 import { video } from "../video.js"
 
 export const show = {
+  "annotated-picture": annotatedPicture,
   "card-grid": cardGrid,
   "case-card": caseCard,
   contact,
   conversation,
   "customer-quote": customerQuote,
   "device-showcase": deviceShowcase,
+  "document-excerpt": documentExcerpt,
   "hero-picture": heroPicture,
   "icon-grid": iconGrid,
   "logo-wall": logoWall,
@@ -36,6 +41,7 @@ export const show = {
   profile,
   "quote-wall": quoteWall,
   screenshot,
+  storyboard: storyboard,
   "team-grid": teamGrid,
   video,
 }

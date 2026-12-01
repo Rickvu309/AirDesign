@@ -1,0 +1,336 @@
+{
+  "block": "annotated-picture",
+  "definition": "sha256:571a63b308d42a7f6ddf5fe4c6c4b5ec17a4fa061e6ca29d00e8de2ad11430af",
+  "checklist": "sha256:24391aee335eb1c40339bbbff77a091e1c1a6ff0258f3094967babe1e66647b9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "Callouts read 'Mast camera', 'Middle wheel', 'Atsah sample tube': two or three word phrases, no sentences."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "Markers 1, 2 and 3 on the photo are repeated as a numbered list beside the picture with the names."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The only longer text is the headline and credit line, both on the right of the photo, none inside it."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "Leader 1 reaches the mast camera head, leader 2 touches the middle wheel, leader 3 ends on the thin sample tube at lower left."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The photo is a tight square on the rover; the small round markers sit on empty ground or body, not over the named camera, wheel or tube."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; the slide does carry a bold headline 'Perseverance is beside the Atsah sample tube'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; the headline is a plain statement of what the picture shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the headline is only seven words anyway."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the headline opens with the subject, Perseverance."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical chart and no subtitle, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram on this slide, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit on this slide, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and labels on white, and the slate-grey credit line on white is still clearly above 4.5:1; white digits sit on dark discs."
+      }
+    },
+    "consulting": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "Labels are the short phrases 'Mast camera', 'Middle wheel', 'Atsah sample tube'."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "The numbers 1 to 3 on the photo match the numbered legend to its right."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "Headline and credit line sit outside the photo on the right; the photo holds only markers and leaders."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "Leader 1 ends at the mast camera, leader 2 at the wheel edge, leader 3 at the thin sample tube."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The picture is cropped to the rover and its ground; markers are small and placed beside the features rather than over them."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart here; a clear bold headline is present anyway."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; the headline states what the photo shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the headline leads with 'Perseverance'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle on this slide, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram shown, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit shown, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black text on white; the mid-grey credit line on white looks about 5:1 or better; white numerals on navy discs."
+      }
+    },
+    "editorial": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "The three labels are two to three word noun phrases, no full sentences."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "Numbered discs 1 to 3 on the photo are listed with their names in the text column beside it."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The headline and source credit are to the right of the photo, not inside it."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "Leaders run to the mast camera, the middle wheel and the thin sample tube at lower left."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The photo is cropped around the rover; the markers do not sit on top of the camera, wheel or tube they name."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart; a bold headline is present regardless."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart; the headline describes the photo accurately."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headline starts with the subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on cream; the brown-grey credit line on cream remains readable and above 4.5:1; white digits on black discs."
+      }
+    },
+    "midnight": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "Labels 'Mast camera', 'Middle wheel', 'Atsah sample tube' are brief phrases."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "White discs numbered 1 to 3 on the photo are matched by the numbered list on the right."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "All text longer than a label, the headline and credit, is in the column outside the photo."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "Leader 1 ends on the camera head, 2 on the wheel, 3 on the thin tube at left."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The photo is cropped to the rover; the white discs sit on ground or body and leave the named parts visible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart; a white bold headline is present anyway."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart; the headline says what the picture shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headline opens with 'Perseverance'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy is very high contrast; the light blue-grey credit line on navy is still well above 4.5:1; dark digits on white discs."
+      }
+    },
+    "neutral": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "Callout text is only 'Mast camera', 'Middle wheel' and 'Atsah sample tube'."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "The numbers on the photo reappear in the numbered list beside it with their meanings."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The headline and credit line are on the right of the picture, not on it."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "Each leader ends at its feature: camera head, wheel edge, thin sample tube."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The photo is cropped to the rover and the markers do not hide the camera, wheel or tube."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart; a bold headline is present anyway."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart; the headline matches the picture."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headline starts with the subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white; the mid-grey credit line on white is about 5:1 or better; white digits on black discs."
+      }
+    },
+    "technical": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "Labels are short noun phrases: 'Mast camera', 'Middle wheel', 'Atsah sample tube'."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "Discs 1 to 3 on the photo are explained by the numbered legend to the right."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "Headline and credit line sit outside the photo; the photo carries only markers and leaders."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "Leader 1 reaches the camera, 2 the wheel, 3 the thin sample tube at lower left."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The picture is cropped to the rover; the markers sit beside the named parts and do not cover them."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart; a bold headline is present anyway."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart; the headline describes what the picture shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headline leads with 'Perseverance'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white; the slate credit line on near-white is above 4.5:1; white digits on navy discs."
+      }
+    }
+  }
+}

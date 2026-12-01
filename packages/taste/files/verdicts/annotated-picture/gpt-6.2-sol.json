@@ -1,0 +1,336 @@
+{
+  "block": "annotated-picture",
+  "definition": "sha256:571a63b308d42a7f6ddf5fe4c6c4b5ec17a4fa061e6ca29d00e8de2ad11430af",
+  "checklist": "sha256:24391aee335eb1c40339bbbff77a091e1c1a6ff0258f3094967babe1e66647b9",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "The three callouts read ‘Mast camera,’ ‘Middle wheel,’ and ‘Atsah sample tube.’"
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "Three numbered rows to the right match photo markers 1, 2, and 3 in order."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The sentence about Perseverance and the Three Forks credit appear beside the photo."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "Leader 1 ends at the camera housing, 2 at the near middle tire, and 3 at the tube tip on the ground."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The crop holds the mast, wheel, and tube in view, and the marker circles sit away from those features."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide shows a titled rover photograph with a numbered key."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes the rover beside the tube in the photograph."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The eight-word headline sits beside an annotated photograph."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The photo caption headline opens with ‘Perseverance is beside.’"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The line under the key gives the photo location and credit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The numbered leaders identify physical features in a Mars photo."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title identifies a rover and a sample tube."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline and labels are dark on white, and the numerals are white inside dark circles."
+      }
+    },
+    "consulting": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "Each of the three navy-numbered entries is a short object name."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "The text beside 1, 2, and 3 names the mast camera, middle wheel, and Atsah sample tube respectively."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The bold two-line explanation is in the white text area to the right of the photo."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "The leader strokes meet the right edge of the camera housing, the left edge of the middle tire, and the dark end of the tube."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The close rover crop preserves the sample tube in the lower left and leaves the camera and tire visible beside their markers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold caption accompanies a photograph with three object labels."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The caption states the spatial relationship visible between the rover and sample tube."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The two-line photo headline runs from ‘Perseverance’ to ‘sample tube’ in eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the rover’s name and immediately gives its position."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The muted line at the bottom is a location and photo credit for the Mars scene."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "All three labels refer to objects visible in a rover photograph."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit headline describes an observed scene at Three Forks."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy text stands against white, and white badge numbers stand against deep navy."
+      }
+    },
+    "editorial": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "‘Mast camera,’ ‘Middle wheel,’ and ‘Atsah sample tube’ are all noun phrases."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "The cream panel repeats the photo’s three marker numbers alongside their names."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The sentence-length headline sits in the cream area and the photo contains only numbered markers and leaders."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "The top leader reaches the camera casing, the rightward leader reaches the wheel tread, and the bottom leader reaches the tube end."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The rover fills the crop from mast to chassis, with the tube retained at bottom left and all three named features unobscured."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The cream slide frames a rover image and its bold descriptive caption."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names the visual relationship between the rover and the labeled tube."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words form the headline above the photo key."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "‘Perseverance is beside’ opens the caption and introduces the scene immediately."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The only supporting line outside the key names Three Forks and credits the photograph."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The annotated subject is a Mars rover and the objects in its immediate vicinity."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The caption identifies the rover and tube shown in the photo."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and labels sit on pale cream, with white numbers on near-black circles."
+      }
+    },
+    "midnight": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "Each white label beside the photo is two or three words long."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "The white circles marked 1 through 3 recur as a labeled key on the navy panel."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The full sentence about the rover and the location and credit line sit on navy beside the picture."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "The three lines from the white circles end at the camera housing, middle tire, and ground tube respectively."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The crop keeps the rover and the small tube together, with the white discs offset from the named details."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide pairs a Mars photograph with a bold white caption and a feature key."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The caption states that Perseverance sits beside the tube marked 3."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The photograph has an eight-word caption as its headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words identify Perseverance and describe its position."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The muted blue-gray line supplies the photograph’s location and credit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The leaders point to rover hardware and a tube on the surface of Mars."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The headline describes the rover’s location relative to a sample tube."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and label text contrasts with deep navy, and the badge numerals are dark on white."
+      }
+    },
+    "neutral": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "The key contains three compact feature names, beginning with ‘Mast camera.’"
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "The right-hand key pairs every photo numeral with a feature label."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The title explaining the scene and the photo credit sit in the white margin to the right."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "The left ends of leaders 1 and 3 touch the camera and tube, and the right end of leader 2 reaches the tire."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The framing concentrates on the rover and keeps the marked tube visible at lower left, clear of its numbered circle."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline labels a photograph with three feature pointers."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes the placement of the tube beside the rover in the photo."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The photo headline uses eight words across two lines."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The caption puts Perseverance and its position at the start."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The supporting text is a feature key followed by the Three Forks photography credit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The numbered key describes physical objects within the image."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The headline subjects are Perseverance and the Atsah sample tube."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Nearly black text sits on white, and the small white digits sit inside nearly black circles."
+      }
+    },
+    "technical": {
+      "annotated-picture-01": {
+        "answer": "yes",
+        "evidence": "The three callouts name the mast camera, middle wheel, and Atsah sample tube in brief phrases."
+      },
+      "annotated-picture-02": {
+        "answer": "yes",
+        "evidence": "The adjacent text key explicitly maps 1 to the camera, 2 to the wheel, and 3 to the tube."
+      },
+      "annotated-picture-03": {
+        "answer": "yes",
+        "evidence": "The explanatory headline and NASA/JPL-Caltech/MSSS credit are outside the picture on the pale panel."
+      },
+      "annotated-picture-04": {
+        "answer": "yes",
+        "evidence": "The upper line meets the mast camera casing, the center-right line meets the tire, and the lower line meets the sample tube."
+      },
+      "annotated-picture-05": {
+        "answer": "yes",
+        "evidence": "The crop retains all three referenced features, and their label text stays off the picture."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide is a titled photograph of Perseverance with three annotated features."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes the relation between the two subjects visible in the photograph."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold title of the photograph is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts by naming the rover and saying where it is."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The final line identifies Three Forks and the photo source."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The labels identify pictured hardware and the sample tube on the ground."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title names the rover and the nearby sample tube in the photograph."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and label text contrasts with pale blue-gray, while the numbered discs use white digits on navy."
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "name": "storyboard",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show one scenario in a sequence of frames so the reader can see how the user's situation changes.",
+  "references": [
+    {
+      "title": "Nielsen Norman Group, Storyboards Help Visualize UX Ideas, figure 1",
+      "url": "https://media.nngroup.com/media/editor/2018/06/20/basic-storyboard.png",
+      "what was measured": "NN/g office-supplies story, three illustrated frames plus captions, scenario and actor. Measure the frame-and-caption group with its scenario heading. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=213–1707, y=76–983 px."
+    },
+    {
+      "title": "Nielsen Norman Group, Storyboards Help Visualize UX Ideas, figure 3",
+      "url": "https://media.nngroup.com/media/editor/2018/06/20/post-it-storyboard.png",
+      "what was measured": "NN/g sticky-note restaurant pickup sequence, seven scene notes plus one revision note. Measure the scene group, including captions on the notes. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=205–1731, y=86–983 px."
+    },
+    {
+      "title": "Haesen et al., Draw Me a Storyboard",
+      "url": "https://research.edm.uhasselt.be/~mhaesen/HCI2010.pdf",
+      "page": 7,
+      "what was measured": "Haesen et al. sample storyboard representations. Measure the two rows of storyboard panels with visual context, comparing different fidelities. Treat as a measurement of panels with one scenario fragment. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=632–1296, y=54–421 px. Median selectable text size inside the envelope is 11.5 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "storyboard-01",
+      "rule": "Is there one scenario with the actor and situation apparent at the start?",
+      "source": {
+        "id": "W3-CS-STORY",
+        "section": "Components of a Storyboard / 1. Scenario"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "storyboard-02",
+      "rule": "Do the images follow the main events in chronological order?",
+      "source": {
+        "id": "W3-CS-STORY",
+        "section": "What Is a Storyboard? (\"chronologically maps the story's main events\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "storyboard-03",
+      "rule": "Does each frame show one step of the scenario, in sequence?",
+      "source": {
+        "id": "W3-CS-STORY",
+        "section": "Components of a Storyboard / 2. Visuals (\"Each step in the scenario is represented visually in a sequence.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "storyboard-04",
+      "rule": "Is each caption concise, no more than about two short points?",
+      "source": {
+        "id": "W3-CS-STORY",
+        "section": "Components of a Storyboard / 3. Captions (\"captions are concise and don't typically exceed two bullet points\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "storyboard-05",
+      "rule": "If the frames wrap to a new row, is the intended route visible through sequence numbers?",
+      "source": {
+        "id": "W3-CS-STORY",
+        "section": "Convention. The article has no rule on wrapping frames."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "storyboard-one-path",
+      "rule": "Does the storyboard follow one path through the scenario, with a second path given its own storyboard?",
+      "source": {
+        "id": "W3-CS-STORY",
+        "section": "Process / 3. Define the basics (\"maintain a 1-to-1 rule — one storyboard per one path that the user takes\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1200 × 318 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “The applicant checks the status” 406 px, “A request for more information appears” 501 px, “The applicant submits the missing information” 588 px. Use two frames at least 400 px wide with a 24 px gap and keep 100 px or more for frame padding across the block. Long captions can use two lines at 28 px. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two ordered frames with a visible change between them. Add a third only if there is another event to explain."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "6 frames in at most two rows with a readable caption beneath each. Keep room for the viewport or action in the image."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Keep scene captions concise and wrap beneath their own image. Use a common actor name consistently."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "If a frame is awaiting artwork, use a labelled sketch or placeholder that preserves the step. Never silently reorder the sequence."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Split into consecutive storyboard blocks or use a journey map to explain broader stages or branches."
+    }
+  ],
+  "measures": [
+    {
+      "id": "storyboard-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 1.64,
+      "max": 1.81,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Two NN/g examples are educational demonstrations and the HCI example compares representations. No numbered six-frame production storyboard was measured."
+    },
+    {
+      "id": "storyboard-panel-count",
+      "what": "Framed images or scene notes in the selected examples",
+      "how": "Count the drawn frames in the selected region. Count content-bearing storyboard notes, excluding headings and the overlapping revision note.",
+      "min": 3.0,
+      "max": 7.0,
+      "unit": "count",
+      "basis": "Measured, no published source. The third reference includes two fidelities of similar scenes, so its six panels are a layout analogue, not six chronological steps."
+    },
+    {
+      "id": "storyboard-panel-gap-share",
+      "what": "Gutter between images in the same row relative to one image width",
+      "how": "Measure the gap from one frame’s right edge to the next frame’s left edge and divide by the first frame’s width.",
+      "min": 0.19,
+      "max": 0.21,
+      "unit": "ratio",
+      "basis": "Measured, no published source. In the 680 px wide rendering of the NN/g office-supplies storyboard, image frames are approximately 184 px wide with 35 and 38 px between them."
+    }
+  ]
+}

@@ -2,7 +2,28 @@ import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { samplePictures } from "./sample-pictures.js"
 
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "annotated-picture": {
+    picture: samplePictures["perseverance-three-forks.jpg"],
+    aspect: 1440 / 1354,
+    title: "Perseverance is beside the Atsah sample tube",
+    notes: [
+      { text: "Mast camera", x: 592 / 1440, y: 138.5 / 1354 },
+      { text: "Middle wheel", x: 1160 / 1440, y: 907.5 / 1354 },
+      { text: "Atsah sample tube", x: 279 / 1440, y: 1259.5 / 1354 },
+    ],
+    caption: "Three Forks · NASA/JPL-Caltech/MSSS",
+  },
   "calendar-heat-map": pairedCalendarSample,
+  "document-excerpt": { picture: samplePictures["constitution-senate-manual-p569.png"] },
+  storyboard: {
+    title: "A port crew moves a container from ship to gate",
+    scenes: [
+      { picture: samplePictures["ship-to-shore-crane.jpg"], caption: "The quay crane lifts the container ashore" },
+      { picture: samplePictures["straddle-carrier.jpg"], caption: "A carrier moves it to the yard" },
+      { picture: samplePictures["reach-stacker.jpg"], caption: "A stacker lifts it into storage" },
+      { picture: samplePictures["zeebrugge-container-tractor.jpg"], caption: "A tractor takes it to the gate" },
+    ],
+  },
   "card-grid": {
     cards: [
       {

@@ -1,0 +1,336 @@
+{
+  "block": "document-excerpt",
+  "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
+  "checklist": "sha256:298e6772e35607776a6d5d21b417b0872569fce316314e8e5767f93f58c51dc9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two blue outline boxes on the page image mark the Section 1 text and the twenty five Years phrase."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue leader lines run from each box on the page to the matching quotation panel on the right, so the enlarged words trace back."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The whole page is shown, from the Constitution heading to the page number 569, so the boxes are visibly placed in the page."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The grey line under the headline reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The document words sit in tinted panels with quotation marks; the bold headline and grey source line are plainly the author's own and separate."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart, but the slide has a clear bold title: Article I establishes Congress and sets eligibility."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states what the marked passages show, that Article I creates Congress and sets eligibility."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with Article I, the key information, then what it does."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle is a source citation, not a statistical subtitle, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and quote text on white or pale grey panels, and a slate source line, all read clearly."
+      }
+    },
+    "consulting": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two bright blue rectangles outline the Section 1 sentence and the twenty five Years phrase on the page."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue connector lines join each outlined passage to its enlarged quotation panel, so the link is traceable."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The full page from the running head to the folio 569 is visible, so the position of the passages is clear."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The subtitle names U.S. Constitution, Senate Manual p. 569; Article I and the page number 569 also show in the image."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "Quotes sit in grey panels with quotation marks, while the navy headline and the grey source line are visibly the author's frame."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a chart; the slide has a clear bold navy title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says Article I establishes Congress and sets eligibility, which the two quoted passages show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the title is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Article I, the key subject, comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle is a document citation, not a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title, dark quote text on light grey panels and a mid-grey source line on white are all clearly legible."
+      }
+    },
+    "editorial": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two rust-red outline boxes mark the Section 1 text and the twenty five Years phrase on the white page."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Rust-red leader lines run from each box to its quotation panel, so each enlarged quote traces to its passage."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The entire white page, with heading, Article I and folio 569, sits on the cream slide, showing where the boxes fall."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The brown-grey line reads U.S. Constitution, Senate Manual p. 569, matching the 569 at the page foot."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "Document words are in beige panels with quotation marks; the bold headline and source line are separate author text."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a chart; the slide has a clear bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the point the marked passages support: Article I establishes Congress and sets eligibility."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Article I."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle is a source citation, not a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and quotes on beige panels read clearly; the brown-grey source line on cream is above the 4.5:1 level by eye."
+      }
+    },
+    "midnight": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two light-blue outline boxes mark the Section 1 text and the twenty five Years phrase on the white page; thin but visible."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Light-blue leader lines connect each box to its enlarged quote panel on the dark slide."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The full white page, heading through folio 569, is shown against the dark background."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The source line reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "Quotes are in dark blue panels with quotation marks; the white headline and the grey-blue source line are set apart as the author's words."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a chart, but the slide has a clear bold white title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says Article I establishes Congress and sets eligibility, which the two highlighted passages show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Article I, the key subject, opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle is a citation, not a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and quote text on dark navy are high contrast; the grey-blue source line on navy is comfortably legible."
+      }
+    },
+    "neutral": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two blue outline boxes mark the Section 1 sentence and the twenty five Years phrase on the page."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue connector lines run from each box to its quote panel, making the enlargement traceable."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The whole page from running head to folio 569 is shown, so the passages' positions are visible."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "Grey line under the headline gives U.S. Constitution, Senate Manual p. 569; the page itself shows Article I and 569."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "Quoted words are in pale grey panels with quotation marks; the bold headline and source line are visibly separate author text."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a chart; the slide has a clear bold black title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states what the passages show: Article I establishes Congress and sets eligibility."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Article I leads the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle is a source citation, not a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and quote text on white or pale grey and a mid-grey source line read clearly."
+      }
+    },
+    "technical": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two blue outline boxes mark the Section 1 text and the twenty five Years phrase on the page."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue leader lines lead from each box to its quote panel, and the second panel wraps the same phrase, so the link is traceable."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The full page, heading to folio 569, is visible on the pale slide, showing where each marked passage sits."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The slate source line reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "Quotes sit in pale blue-grey panels with quotation marks; the bold navy headline and source line are separate author text."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Not a chart; the slide has a clear bold navy title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title says Article I establishes Congress and sets eligibility, which the two highlighted passages show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Article I."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle is a citation, not a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and quote text on pale panels and a slate source line on off-white are clearly legible."
+      }
+    }
+  }
+}

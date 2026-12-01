@@ -178,5 +178,23 @@
     "source": "Generated for the fictional warehouse dispatcher persona",
     "author": "OpenAI ImageGen",
     "licence": "AirDesign sample fixture"
+  },
+  {
+    "file": "constitution-senate-manual-p569.png",
+    "source": "https://www.govinfo.gov/content/pkg/SMAN-118/pdf/SMAN-118-pg569.pdf",
+    "author": "U.S. Government Publishing Office, Senate Manual, 118th Congress, p. 569 (trimmed margins)",
+    "licence": "Public domain (US Government work)"
+  },
+  {
+    "file": "perseverance-three-forks.jpg",
+    "source": "https://www.jpl.nasa.gov/images/pia25681-perseverances-three-forks-sample-depot-selfie/",
+    "author": "NASA/JPL-Caltech/MSSS, PIA25681 original JPEG (cropped and resized)",
+    "licence": "NASA imagery, publicly available with credit"
+  },
+  {
+    "file": "zeebrugge-container-tractor.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_in_Zeebrugge_terminal_tractor_with_semi-trailer.jpg",
+    "author": "Spielvogel / Wikimedia Commons (resized)",
+    "licence": "Creative Commons Attribution-ShareAlike 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/"
   }
 ]
