@@ -20,7 +20,7 @@ const partNode = Symbol("part")
 
 export type PartNode = TemplateNode & { readonly [partNode]: true }
 
-const layoutFields = ["box", "sizing", "layout", "cell", "plot", "graph", "absolute"] as const
+const layoutFields = ["box", "sizing", "layout", "cell", "plot", "graph", "absolute", "clip"] as const
 const placing: ReadonlySet<string> = new Set(layoutFields)
 
 export type LayoutProps = Pick<TemplateProps, (typeof layoutFields)[number]>

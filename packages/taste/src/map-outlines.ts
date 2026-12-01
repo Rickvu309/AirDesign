@@ -55,9 +55,9 @@ function clipEdge(ring: readonly Point[], axis: keyof Point, edge: number, direc
   return clipped
 }
 
-function clipRing(ring: readonly Point[]): Point[] {
-  const x = clipEdge(clipEdge(ring, "x", -bleed, 1), "x", width + bleed, -1)
-  return clipEdge(clipEdge(x, "y", -bleed, 1), "y", height + bleed, -1)
+function clipRing(ring: readonly Point[], margin = bleed): Point[] {
+  const x = clipEdge(clipEdge(ring, "x", -margin, 1), "x", width + margin, -1)
+  return clipEdge(clipEdge(x, "y", -margin, 1), "y", height + margin, -1)
 }
 
 function area(ring: readonly Point[]) {
@@ -99,6 +99,36 @@ function packRegion(rings: readonly (readonly Point[])[], viewport: MapBounds, n
     })
     .join("")
   return outline === "" ? [] : [{ name, code, bounds, outline }]
+}
+
+export function clipMapRegions(regions: readonly MapRegion[], viewport: MapBounds): readonly MapRegion[] {
+  const sx = width / (viewport.east - viewport.west)
+  const sy = height / (viewport.north - viewport.south)
+  return regions.flatMap((region) => {
+    const { west, south, east, north } = region.bounds
+    if (west >= viewport.east || east <= viewport.west || south >= viewport.north || north <= viewport.south) return []
+    if (west >= viewport.west && east <= viewport.east && south >= viewport.south && north <= viewport.north)
+      return [region]
+    const rings = region.outline
+      .split("Z")
+      .filter(Boolean)
+      .map((path) => {
+        const coords = path.slice(1).replaceAll("L", " ").trim().split(/ +/).map(Number)
+        const points: Point[] = []
+        for (let index = 0; index < coords.length; index += 2) {
+          const x = west + coords[index]! * (east - west)
+          const y = north - coords[index + 1]! * (north - south)
+          points.push({ x: (x - viewport.west) * sx, y: (viewport.north - y) * sy })
+        }
+        return clipRing(points, 0)
+      })
+    return packRegion(
+      rings.filter((ring) => area(ring) > 0),
+      viewport,
+      region.name,
+      region.code,
+    )
+  })
 }
 
 function detailedCountries(viewport: MapBounds): readonly MapRegion[] {

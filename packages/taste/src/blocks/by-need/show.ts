@@ -9,6 +9,7 @@ import { deviceShowcase } from "../device-showcase.js"
 import { documentExcerpt } from "../document-excerpt.js"
 import { heroPicture } from "../hero-picture.js"
 import { iconGrid } from "../icon-grid.js"
+import { locationMap } from "../location-map.js"
 import { logoWall } from "../logo-wall.js"
 import { persona } from "../persona.js"
 import { pictureAndText } from "../picture-and-text.js"
@@ -34,6 +35,7 @@ export const show = [
   documentExcerpt,
   heroPicture,
   iconGrid,
+  locationMap,
   logoWall,
   persona,
   pictureAndText,

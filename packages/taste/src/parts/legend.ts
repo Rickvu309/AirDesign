@@ -1,4 +1,4 @@
-import { BlockPropertyError, emphasis, emphases, items, text } from "../block-props.js"
+import { BlockPropertyError, blockRules, choice, emphasis, emphases, items, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { lightNode } from "./node.js"
@@ -14,6 +14,7 @@ type Look = {
 }
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const limits = blockRules({ swatches: 6, keys: 12 })
 const isMark = (mark: string): mark is Mark => legendMarks.some((each) => each === mark)
 
 function swatchOf(mark: Mark, name: string, look: Look): readonly TemplateNode[] {
@@ -88,8 +89,10 @@ export const legend = definePart({
         { mark: "path", words: "Path" },
         { mark: "group", words: "Group" },
       ],
-      { min: 1, max: 6 },
+      { min: 1, max: limits.keys },
+      ["key"],
     ),
+    flow: choice(["row", "column"], "row"),
     emphasis,
   },
   variants: emphases,
@@ -101,34 +104,45 @@ export const legend = definePart({
     path: "{part.legend.path}",
     group: "{part.legend.group}",
   },
-  build: ({ name, entries }, { gap, near, ...look }) => ({
-    type: "frame",
-    name,
-    props: { layout: { mode: "row", gap, padding: flat, align: "center-left", wrap: true } },
-    children: entries.map(({ mark, words }) => {
-      if (!isMark(mark))
-        throw new BlockPropertyError("entries", `legend: mark must be one of ${legendMarks.join(", ")}, not ${mark}`)
-      const said = textLayer({ name: `${name}: ${words}`, text: words, emphasis: "default" }, { style: "caption" })
-      const text = said.props?.text
-      return {
-        type: "frame",
-        name: `${name}: ${words} entry`,
-        props: {
-          sizing: { w: "hug", h: "hug" },
-          layout: { mode: "row", gap: near, padding: flat, align: "center-left" },
-        },
-        children: [
-          ...swatchOf(mark, `${name}: ${words} swatch`, look),
-          {
-            ...said,
-            props: {
-              ...said.props,
-              sizing: { w: "hug", h: "hug" },
-              ...(typeof text === "object" ? { text: { ...text, resize: "widthAndHeight" } } : {}),
-            },
+  build: ({ name, entries, flow }, { gap, near, ...look }) => {
+    if (flow === "row" && entries.length > limits.swatches)
+      throw new BlockPropertyError("entries", `legend: use at most ${String(limits.swatches)} entries in a row.`)
+    return {
+      type: "frame",
+      name,
+      props: {
+        layout:
+          flow === "row"
+            ? { mode: "row", gap, padding: flat, align: "center-left", wrap: true }
+            : { mode: "column", gap: 0, padding: flat, align: "top-left" },
+      },
+      children: entries.map(({ mark, words, key }) => {
+        if (flow === "column" && mark === "key" && key !== undefined)
+          return textLayer({ name: `${name}: ${key}`, text: words, emphasis: "default" }, { style: "caption" })
+        if (!isMark(mark))
+          throw new BlockPropertyError("entries", `legend: mark must be one of ${legendMarks.join(", ")}, not ${mark}`)
+        const said = textLayer({ name: `${name}: ${words}`, text: words, emphasis: "default" }, { style: "caption" })
+        const text = said.props?.text
+        return {
+          type: "frame",
+          name: `${name}: ${words} entry`,
+          props: {
+            sizing: { w: "hug", h: "hug" },
+            layout: { mode: "row", gap: near, padding: flat, align: "center-left" },
           },
-        ],
-      }
-    }),
-  }),
+          children: [
+            ...swatchOf(mark, `${name}: ${words} swatch`, look),
+            {
+              ...said,
+              props: {
+                ...said.props,
+                sizing: { w: "hug", h: "hug" },
+                ...(typeof text === "object" ? { text: { ...text, resize: "widthAndHeight" } } : {}),
+              },
+            },
+          ],
+        }
+      }),
+    }
+  },
 })
