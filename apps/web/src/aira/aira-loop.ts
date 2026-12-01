@@ -99,7 +99,7 @@ export type AiraEvent =
 
 export type AskOptions = {
   readonly signal: AbortSignal
-  readonly show: (chat: AiraChat) => void
+  readonly show: (chat: AiraChat, event?: AiraEvent) => void
   readonly added?: () => string | undefined
   readonly fetch?: typeof fetch
   readonly mint?: () => string
@@ -430,7 +430,7 @@ async function converse(
   let chat = start
   function update(event: AiraEvent) {
     chat = airaStep(chat, event)
-    options.show(chat)
+    options.show(chat, event)
   }
   update(first)
   const before = await options.after

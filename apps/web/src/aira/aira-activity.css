@@ -1,0 +1,48 @@
+.aira-activity-dots > span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aira-activity-phase {
+    animation: aira-phase var(--ease-grid) both;
+  }
+
+  .aira-activity-dots > span {
+    animation: aira-dot 1.4s ease-in-out infinite both;
+  }
+
+  [data-aira-activity="writing"] .aira-activity-dots > span {
+    animation-duration: 900ms;
+  }
+
+  .aira-activity-dots > span:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .aira-activity-dots > span:nth-child(3) {
+    animation-delay: 240ms;
+  }
+}
+
+@keyframes aira-phase {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes aira-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}

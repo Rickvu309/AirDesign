@@ -10,7 +10,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
-import { AiraActivity } from "@/aira/aira-activity"
+import { airaActivityAfter, airaActivityCopy, type Activity } from "@/aira/aira-activity"
 import { AiraComposer } from "@/aira/aira-composer"
 import { Asked, ExchangeView, UsagePop, retryable } from "@/aira/aira-reply"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
@@ -29,6 +29,7 @@ export type AiraStart = {
   readonly usage?: () => Promise<UsageLoad>
 }
 
+const longWaitMs = 10_000
 const headControl = "outline-hidden active:translate-y-0"
 
 export function AiraPanel({
@@ -63,6 +64,8 @@ export function AiraPanel({
   const [queued, setQueued] = useState<readonly string[]>([])
   const [undoing, setUndoing] = useState(false)
   const [settling, setSettling] = useState(false)
+  const [slow, setSlow] = useState(false)
+  const [activity, setActivity] = useState<Activity>()
   const latest = useRef(chat)
   const waiting = useRef<string[]>([])
   const stopper = useRef<AbortController | null>(null)
@@ -146,10 +149,19 @@ export function AiraPanel({
     const controller = new AbortController()
     stopper.current = controller
     setSettling(true)
+    setSlow(false)
+    const timer = setTimeout(() => {
+      if (stopper.current === controller && !controller.signal.aborted) setSlow(true)
+    }, longWaitMs)
     const asking = start(latest.current, {
       signal: controller.signal,
-      show: (next) => {
-        if (stopper.current === controller) shown(next)
+      show: (next, event) => {
+        if (stopper.current !== controller) return
+        shown(next)
+        if (event !== undefined) {
+          const steps = next.exchanges.at(-1)?.steps ?? []
+          setActivity((previous) => airaActivityAfter(previous, event, steps))
+        }
       },
       added: takeQueued,
       after: finishing.current,
@@ -157,7 +169,7 @@ export function AiraPanel({
       ...(pendingFonts === undefined ? {} : { pendingFonts }),
     })
     finishing.current = asking
-    const done = await asking
+    const done = await asking.finally(() => clearTimeout(timer))
     if (done.exchanges.at(-1)?.end === "stopped") refreshUsage()
     if (stopper.current !== controller) return
     stopper.current = null
@@ -225,6 +237,7 @@ export function AiraPanel({
   }
 
   function newChat() {
+    setActivity(undefined)
     waiting.current = []
     setQueued([])
     history.start()
@@ -240,6 +253,7 @@ export function AiraPanel({
     if (busy) return
     const picked = history.pick(id)
     if (picked === undefined) return
+    setActivity(undefined)
     waiting.current = []
     setQueued([])
     setDraft("")
@@ -315,6 +329,8 @@ export function AiraPanel({
                   key={index}
                   exchange={settledByRuns(exchange, undoneRun)}
                   resets={usage?.resets}
+                  phase={index === chat.exchanges.length - 1 ? activity : undefined}
+                  slow={slow && index === chat.exchanges.length - 1}
                   onNewChat={busy ? undefined : newChatFromCard}
                   onUndo={busy ? undefined : () => void undo(index)}
                   onRetry={
@@ -336,8 +352,10 @@ export function AiraPanel({
           <ConversationScrollButton label={airaCopy.latest} shown={away} onClick={toLatest} />
         </div>
       )}
-      <div role="status" className="shrink-0">
-        {working && <AiraActivity key={chat.exchanges.length} steps={last.steps} />}
+      <div role="status" className="sr-only">
+        {activity === undefined
+          ? ""
+          : `${productCopy.agentName}. ${airaActivityCopy[activity]}${working && slow ? `. ${airaCopy.slow}` : ""}`}
       </div>
       <AiraComposer
         draft={draft}
