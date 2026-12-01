@@ -335,7 +335,9 @@ describe("POST /aira/turn refuses before it reserves or calls the model", () => 
       account.email,
       JSON.stringify(events),
     ])
-    await refusedWith(account, turn(account), 429, "rate")
+    const limited = turn(account)
+    await refusedWith(account, limited, 429, "rate")
+    expect((await limited).headers["retry-after"]).toBe("300")
     expect(await ledgerOf(account.email)).toBeUndefined()
   })
 

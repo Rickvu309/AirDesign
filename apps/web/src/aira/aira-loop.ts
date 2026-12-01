@@ -10,9 +10,11 @@ import {
   type ToolCall,
 } from "@airdesign/catalog"
 import { cappedScreenshots, readFontIssue, stringList, toolAnswer, type FontIssue } from "@/aira/aira-answers"
-import { airaLine, bodyLines, sendTool, weekUsage, type WeekUsage } from "@/aira/aira-wire"
+import { sendTool, type WeekUsage } from "@/aira/aira-wire"
 import type { UndoStays } from "@airdesign/catalog"
 import { fieldsOf } from "@/lib/fields-of"
+import { takeTurn } from "@/aira/aira-turn"
+import { turnContext } from "@/aira/aira-context"
 import { calledSteps } from "@/aira/aira-called-steps"
 
 export type ToolState = "working" | "done" | "refused" | "stopped"
@@ -49,6 +51,7 @@ export type AiraExchange = {
   readonly steps: readonly AiraStep[]
   readonly end: AiraEnd
   readonly runs: readonly string[]
+  readonly waitingForTurn?: true
   readonly undoRefused?: true
   readonly undoFailed?: true | "size"
   readonly kept?: readonly string[]
@@ -60,6 +63,7 @@ export type AiraExchange = {
 export type AiraChat = {
   readonly deck: string
   readonly history: readonly ModelMessage[]
+  readonly requestAt?: number
   readonly answers: readonly ToolAnswer[]
   readonly exchanges: readonly AiraExchange[]
   readonly usage: WeekUsage | null
@@ -68,12 +72,14 @@ export type AiraChat = {
 export type AiraEvent =
   | { readonly type: "ask"; readonly text: string }
   | { readonly type: "retry" }
+  | { readonly type: "wait-for-turn"; readonly waiting: boolean }
   | { readonly type: "add"; readonly text: string }
   | { readonly type: "text"; readonly text: string }
   | { readonly type: "tool"; readonly id: string; readonly name: string }
   | {
       readonly type: "replied"
-      readonly sent: ModelMessage
+      readonly messages: readonly ModelMessage[]
+      readonly requestAt: number
       readonly content: readonly ReplyBlock[]
       readonly usage: WeekUsage
     }
@@ -108,10 +114,6 @@ export type AskOptions = {
   readonly opened?: Promise<unknown>
   readonly pendingFonts?: () => readonly string[]
 }
-
-type Turned =
-  | { readonly kind: "replied"; readonly content: readonly ReplyBlock[]; readonly usage: WeekUsage }
-  | { readonly kind: "ended"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
 
 type Called = {
   readonly answer: ToolAnswer
@@ -186,9 +188,17 @@ function ended(steps: readonly AiraStep[]): readonly AiraStep[] {
 export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
   switch (event.type) {
     case "ask":
-      return { ...chat, exchanges: [...chat.exchanges, { asked: event.text, steps: [], end: "working", runs: [] }] }
+      return {
+        ...chat,
+        requestAt: chat.history.length,
+        exchanges: [...chat.exchanges, { asked: event.text, steps: [], end: "working", runs: [] }],
+      }
     case "retry":
       return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "retry" }], end: "working" }))
+    case "wait-for-turn":
+      return changeLast(chat, ({ waitingForTurn: _, ...last }) =>
+        event.waiting ? { ...last, waitingForTurn: true } : last,
+      )
     case "add":
       return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "added", text: event.text }] }))
     case "text":
@@ -201,7 +211,8 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
     case "replied": {
       const next: AiraChat = {
         ...chat,
-        history: [...chat.history, sentWithoutScreenshots(event.sent), { role: "assistant", content: event.content }],
+        requestAt: event.requestAt,
+        history: [...event.messages.map(sentWithoutScreenshots), { role: "assistant", content: event.content }],
         answers: [],
         usage: event.usage,
       }
@@ -253,48 +264,6 @@ function userMessage(given: readonly ToolAnswer[], text: string | undefined): Mo
   return { role: "user", content: text === undefined ? answers : [...answers, { type: "text", text }] }
 }
 
-async function refusedTurn(response: Response): Promise<Turned> {
-  const body = fieldsOf(await response.json().catch(() => undefined))
-  const usage = weekUsage(body?.usage)
-  if (response.status === 402) return { kind: "ended", end: "out-of-usage", usage }
-  if (response.status === 401) return { kind: "ended", end: "signed-out", usage }
-  if (response.status === 403 && body?.refusal === "country") return { kind: "ended", end: "country", usage }
-  if (response.status === 403 && body?.refusal === "off") return { kind: "ended", end: "off", usage }
-  if (response.status === 400) return { kind: "ended", end: "malformed", usage }
-  return { kind: "ended", end: "failed", usage }
-}
-
-async function takeTurn(
-  send: typeof fetch,
-  ask: string,
-  deck: string,
-  messages: readonly ModelMessage[],
-  signal: AbortSignal,
-  update: (event: AiraEvent) => void,
-): Promise<Turned> {
-  const cut: Turned = { kind: "ended", end: "failed" }
-  try {
-    const response = await send(airaRoutes.turn.path, {
-      method: airaRoutes.turn.method,
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ deck, messages, ask }),
-      signal,
-    })
-    if (response.status !== 200 || response.body === null) return await refusedTurn(response)
-    for await (const text of bodyLines(response.body)) {
-      const line = airaLine(text)
-      if (line === undefined) continue
-      if (line.type === "text") update({ type: "text", text: line.text })
-      else if (line.type === "tool") update({ type: "tool", id: line.id, name: line.name })
-      else if (line.ok) return { kind: "replied", content: line.content, usage: line.usage }
-      else return { kind: "ended", end: "failed", usage: line.usage }
-    }
-  } catch {
-    return signal.aborted ? { kind: "ended", end: "stopped" } : cut
-  }
-  return signal.aborted ? { kind: "ended", end: "stopped" } : cut
-}
-
 function interruptedAnswer(call: ToolCall): ToolAnswer {
   return toolAnswer(
     call.id,
@@ -310,6 +279,19 @@ function untilStopped(work: Promise<unknown>, signal: AbortSignal): Promise<void
   return new Promise((resolve) => {
     void work.then(() => resolve())
     signal.addEventListener("abort", () => resolve(), { once: true })
+  })
+}
+
+function waitForTurn(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.resolve()
+  return new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timer)
+      signal.removeEventListener("abort", finish)
+      resolve()
+    }
+    const timer = setTimeout(finish, ms)
+    signal.addEventListener("abort", finish, { once: true })
   })
 }
 
@@ -445,13 +427,26 @@ async function converse(
   let stopped: Promise<unknown> = Promise.resolve()
   let cut: { readonly once: string; readonly id: string } | undefined
   for (;;) {
-    const turned = await takeTurn(send, ask, chat.deck, [...chat.history, sent], signal, update)
+    const context = turnContext(chat.history, sent, chat.requestAt ?? 0)
+    if (context === undefined) {
+      update({ type: "end", end: "malformed" })
+      break
+    }
+    const turned = await takeTurn(send, ask, chat.deck, context.messages, signal, update)
+    if (turned.kind === "wait") {
+      update({ type: "wait-for-turn", waiting: true })
+      await waitForTurn(turned.ms, signal)
+      update({ type: "wait-for-turn", waiting: false })
+      if (!signal.aborted) continue
+      update({ type: "end", end: "stopped" })
+      break
+    }
     if (turned.kind === "ended") {
       if (turned.end === "stopped") stopped = stopAsk(send, ask)
       update({ type: "end", end: turned.end, usage: turned.usage })
       break
     }
-    update({ type: "replied", sent, content: turned.content, usage: turned.usage })
+    update({ type: "replied", ...context, content: turned.content, usage: turned.usage })
     const calls = turned.content.filter((block) => block.type === "tool_use")
     if (calls.length === 0) {
       update({ type: "end", end: "done" })

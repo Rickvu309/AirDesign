@@ -1,6 +1,8 @@
 import { createHmac } from "node:crypto"
 
 import {
+  airaBodyCap,
+  airaWordBytes,
   airaScreenshotBytes,
   airaScreenshotCap,
   airaTools,
@@ -37,14 +39,13 @@ export const airaEfforts = ["low", "medium", "high", "xhigh", "max"] as const
 export type AiraEffort = (typeof airaEfforts)[number]
 export const airaEffort: AiraEffort = "low"
 export const airaMaxTokens = 8192
-export const airaBodyCap = 262_144
 export const airaTurnCap = airaBodyCap + airaScreenshotBytes + airaScreenshotCap * 128
 export const staleTurn = 900_000
 
 const framing = 64
 
 const airaRole =
-  'You are Aira, the AI agent inside AirDesign. The person watches the deck change as you edit it. Answer plainly and briefly. Say when a fact should be checked. Give each execute call a summary, the few words the person sees for that step, such as "Add the pricing slide".'
+  'You are Aira, the AI agent inside AirDesign. The person watches the deck change as you edit it. Answer plainly and briefly. Say when a fact should be checked. For long tasks, work in batches and check the current deck before repeating an edit. The deck records the work already done, even if older tool results are omitted. Give each execute call a summary, the few words the person sees for that step, such as "Add the pricing slide".'
 
 export function airaSystem(deck: string): string {
   return `${airaRole} The deck for this conversation is ${deck}.\n\n${instructions}`
@@ -102,7 +103,7 @@ export type AiraHost = {
   readonly closing: Closing
 }
 
-export type AiraAnswer = { readonly status: number; readonly body: unknown }
+export type AiraAnswer = { readonly status: number; readonly body: unknown; readonly retryAfter?: number }
 
 export type AiraLine =
   | AiraEvent
@@ -130,7 +131,7 @@ type Asked = {
 type Reserved =
   | { readonly ok: true; readonly ledger: Stored }
   | { readonly ok: false; readonly refusal: "open" | "allowance"; readonly ledger: Stored }
-  | { readonly ok: false; readonly refusal: "rate"; readonly text: string }
+  | { readonly ok: false; readonly refusal: "rate"; readonly text: string; readonly retryAfter: number }
 
 const noUsage = { search: 0, searchOn: false, usOnly: false } as const
 
@@ -138,14 +139,9 @@ export function accountId(secret: string, account: string): string {
   return createHmac("sha256", secret).update(account).digest("hex")
 }
 
-function wordBytes(messages: readonly ModelMessage[]): number {
-  const screenshots = screenshotsIn(messages)
-  return bytesOf(JSON.stringify(messages)) - screenshots.reduce((total, { source }) => total + source.data.length, 0)
-}
-
 function inputCeiling(system: string, messages: readonly ModelMessage[]): number {
   const screenshots = screenshotsIn(messages).length * screenshotTokenCeiling
-  return bytesOf(system) + bytesOf(JSON.stringify(airaTools)) + wordBytes(messages) + screenshots + framing
+  return bytesOf(system) + bytesOf(JSON.stringify(airaTools)) + airaWordBytes(messages) + screenshots + framing
 }
 
 function refuse(status: number, refusal: string, extra: Record<string, unknown> = {}): AiraAnswer {
@@ -196,7 +192,14 @@ function unseenCounts(input: number, started: Reported | null): Counts {
 async function reserveTurn(db: Sql, account: string, id: string, input: number, now: number): Promise<Reserved> {
   return withAddress(db, account, async (client) => {
     const admission = admit(await lockedLog(client, account), "turn", now)
-    if (!admission.ok) return { ok: false, refusal: "rate", text: admission.text }
+    if (!admission.ok) {
+      return {
+        ok: false,
+        refusal: "rate",
+        text: admission.text,
+        retryAfter: Math.ceil((admission.resetsAt - now) / 1_000),
+      }
+    }
     const stored = await readLedger(client, account, now)
     let ledger = turnOver(await dropStale(client, account, stored, now), now)
     const command = {
@@ -327,7 +330,7 @@ export async function airaTurn(
   if (!airaOffered(country)) return refuse(403, "country")
   const parsed = readTurn(raw)
   if (!parsed.ok) return refuse(400, "body")
-  if (wordBytes(parsed.messages) > airaBodyCap) return refuse(413, "size")
+  if (airaWordBytes(parsed.messages) > airaBodyCap) return refuse(413, "size")
   const followed = await host.closing.follow(account, parsed.ask, left)
   let answer: AiraAnswer | AiraStream | undefined
   try {
@@ -360,7 +363,9 @@ async function admitted(
     await host.closing.closed(account, followed)
     reserved = await reserveTurn(host.db, account, id, input, host.now())
   }
-  if (!reserved.ok && reserved.refusal === "rate") return refuse(429, "rate", { text: reserved.text })
+  if (!reserved.ok && reserved.refusal === "rate") {
+    return { ...refuse(429, "rate", { text: reserved.text }), retryAfter: reserved.retryAfter }
+  }
   if (!reserved.ok)
     return refuse(reserved.refusal === "open" ? 409 : 402, reserved.refusal, {
       usage: weekUsage(reserved.ledger),

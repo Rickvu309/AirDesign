@@ -1,12 +1,15 @@
 import { readFontIssue, stringList } from "@/aira/aira-answers"
 import { bytesOf } from "@airdesign/doom"
 import {
+  airaBodyCap,
+  airaMessageCap,
   readTurn,
   sentWithoutScreenshots,
   withoutScreenshots,
   type ModelMessage,
   type ToolAnswer,
 } from "@airdesign/catalog"
+import { turnContext } from "@/aira/aira-context"
 import { fieldsOf } from "@/lib/fields-of"
 import { stepSummary } from "@/aira/aira-called-steps"
 import {
@@ -27,6 +30,7 @@ export type SavedChat = {
   readonly started: number
   readonly updated: number
   readonly history: readonly ModelMessage[]
+  readonly requestAt?: number
   readonly answers: readonly ToolAnswer[]
   readonly exchanges: readonly AiraExchange[]
 }
@@ -70,26 +74,49 @@ export function chatTitle(asked: string): string {
 }
 
 function withoutResults(message: ModelMessage): ModelMessage {
-  if (message.role !== "user" || !Array.isArray(message.content)) return message
+  if (message.role !== "user" || typeof message.content === "string") return message
   return {
     ...message,
     content: message.content.map((block) => (block.type === "tool_result" ? { ...block, content: leftOut } : block)),
   }
 }
 
+function fitModel(chat: SavedChat, cap: number): SavedChat | undefined {
+  const probe: ModelMessage = { role: "user", content: chat.answers.length === 0 ? "probe" : chat.answers }
+  const context = turnContext(chat.history, probe, chat.requestAt ?? 0, cap)
+  if (context === undefined) return undefined
+  return {
+    ...chat,
+    history: context.messages.slice(0, -1),
+    answers: toolAnswers(context.messages.at(-1)),
+    ...(chat.requestAt === undefined ? {} : { requestAt: context.requestAt }),
+  }
+}
+
 function fitted(chat: SavedChat): SavedChat {
-  if (sizeOf(chat) <= chatBytes) return chat
+  if (sizeOf(chat) <= chatBytes) {
+    if (chat.history.length < airaMessageCap) return chat
+    return fitModel(chat, airaBodyCap) ?? withoutModel(chat)
+  }
   let history = [...chat.history]
   for (const [index, message] of history.entries()) {
     history[index] = withoutResults(message)
-    if (sizeOf({ ...chat, history }) <= chatBytes) return { ...chat, history }
+    const next = { ...chat, history }
+    if (sizeOf(next) <= chatBytes) return fitted(next)
   }
-  history = []
-  let exchanges = [...chat.exchanges]
-  while (exchanges.length > 1 && sizeOf({ ...chat, history, answers: [], exchanges }) > chatBytes) {
+  const cap = chatBytes - sizeOf({ ...chat, history: [], answers: [] })
+  const compact = cap > 0 ? fitModel({ ...chat, history }, cap) : undefined
+  if (compact !== undefined) return compact
+  const visible = withoutModel(chat)
+  let exchanges = [...visible.exchanges]
+  while (exchanges.length > 1 && sizeOf({ ...visible, exchanges }) > chatBytes) {
     exchanges = exchanges.slice(1)
   }
-  return { ...chat, history, answers: [], exchanges }
+  return { ...visible, exchanges }
+}
+
+function withoutModel({ requestAt: _, ...chat }: SavedChat): SavedChat {
+  return { ...chat, history: [], answers: [] }
 }
 
 export function savedChat(
@@ -105,7 +132,8 @@ export function savedChat(
     started: at.started,
     updated: at.updated,
     history: chat.history.map(sentWithoutScreenshots),
-    answers: chat.answers.map(withoutScreenshots),
+    ...(chat.requestAt === undefined ? {} : { requestAt: chat.requestAt }),
+    answers: [...chat.answers, ...openCalls(chat)].map(withoutScreenshots),
     exchanges: chat.exchanges,
   })
 }
@@ -125,6 +153,7 @@ export function restoredChat(saved: SavedChat): AiraChat {
   const chat: AiraChat = {
     ...airaChat(saved.deck),
     history: saved.history,
+    ...(saved.requestAt === undefined ? {} : { requestAt: saved.requestAt }),
     answers: saved.answers,
     exchanges: saved.exchanges,
   }
@@ -230,11 +259,12 @@ function readModel(
   }
   const read = readTurn({ deck, messages: [...history, probe] })
   if (!read.ok) return none
-  const last = read.messages.at(-1)
-  const kept = Array.isArray(last?.content)
-    ? last.content.flatMap((block) => (block.type === "tool_result" ? [block] : []))
-    : []
-  return { history: read.messages.slice(0, -1), answers: kept }
+  return { history: read.messages.slice(0, -1), answers: toolAnswers(read.messages.at(-1)) }
+}
+
+function toolAnswers(message: ModelMessage | undefined): readonly ToolAnswer[] {
+  if (message?.role !== "user" || typeof message.content === "string") return []
+  return message.content.filter((block) => block.type === "tool_result")
 }
 
 export function readSavedChat(raw: unknown, deck: string): SavedChat | undefined {
@@ -246,6 +276,15 @@ export function readSavedChat(raw: unknown, deck: string): SavedChat | undefined
   }
   const exchanges = chat.exchanges.map(readExchange)
   if (exchanges.length === 0 || exchanges.some((exchange) => exchange === undefined)) return undefined
+  const model = readModel(deck, chat.history, chat.answers)
+  const requestAt = chat.requestAt
+  const hasRequest =
+    model.history.length > 0 &&
+    typeof requestAt === "number" &&
+    Number.isInteger(requestAt) &&
+    requestAt >= 0 &&
+    requestAt % 2 === 0 &&
+    requestAt <= model.history.length
   return {
     id: chat.id,
     deck,
@@ -253,7 +292,8 @@ export function readSavedChat(raw: unknown, deck: string): SavedChat | undefined
     asked: chat.asked,
     started: chat.started,
     updated: chat.updated,
-    ...readModel(deck, chat.history, chat.answers),
+    ...model,
+    ...(hasRequest ? { requestAt } : {}),
     exchanges: exchanges as AiraExchange[],
   }
 }

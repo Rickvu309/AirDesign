@@ -79,6 +79,40 @@ test("Aira adds a results grid through the MCP address, the canvas paints them a
   expect(await page.evaluate(() => document.body.dataset.sameLoad)).toBe("yes")
 })
 
+test("Aira resumes the same request after the turn limit resets", async ({ page, context, stack }) => {
+  const { airaRoutes } = await import("../../packages/catalog/src/index.ts")
+  const opened = await openEditor(page, context, stack)
+  const side = page.locator("[data-editor-panel]")
+  const canvas = page.locator("[data-slide-box]")
+  stack.aira(
+    { name: "add-results-grid.sse", fill: { deck: opened.deck, slide: opened.slide } },
+    { name: "added-results-grid.sse" },
+  )
+  let turns = 0
+  await page.route(
+    (url) => url.pathname === airaRoutes.turn.path,
+    (route) => {
+      turns += 1
+      return turns === 2
+        ? route.fulfill({ status: 429, headers: { "retry-after": "30" }, json: { ok: false, refusal: "rate" } })
+        : route.fallback()
+    },
+  )
+  await page.clock.install()
+  await ask(page, asked)
+  await expect(side.getByText(airaCopy.waitingForTurn)).toBeVisible()
+  await expect(side.getByRole("button", { name: "Stop" })).toBeVisible()
+  await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(1)
+  await page.clock.fastForward(30_000)
+  await expect(side.getByText("The slide now shows revenue, customers and churn.")).toBeVisible()
+  await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
+  await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(1)
+  expect(turns).toBe(3)
+  await expect
+    .poll(async () => [...(await saved(stack, opened)).runs.values()].map((run) => run.phase))
+    .toEqual(["stopped"])
+})
+
 test("Stop ends Aira's turn before its edit lands and the deck stays as it was", async ({ page, context, stack }) => {
   const opened = await openEditor(page, context, stack)
   const base = (await saved(stack, opened)).rev

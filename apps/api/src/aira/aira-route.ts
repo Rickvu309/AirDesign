@@ -82,7 +82,10 @@ export function airaRouteList<Visit extends AiraVisit>(http: AiraHttp<Visit>): r
           signal,
         )
         if ("lines" in answer) await streamLines(res, answer.lines)
-        else http.sendJson(res, answer.status, answer.body)
+        else {
+          if (answer.retryAfter !== undefined) res.setHeader("retry-after", answer.retryAfter)
+          http.sendJson(res, answer.status, answer.body)
+        }
       },
     },
     {

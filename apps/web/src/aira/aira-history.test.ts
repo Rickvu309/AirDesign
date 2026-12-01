@@ -78,6 +78,67 @@ describe("a saved chat", () => {
     expect(readSavedChat(JSON.parse(JSON.stringify(kept)), deck)).toEqual(kept)
   })
 
+  it("reopens a completed long chat with the original request and its closing reply", () => {
+    const chat = doneChat()
+    const history: ModelMessage[] = [{ role: "user", content: asked }]
+    for (let index = 0; index < 99; index += 1) {
+      const id = `call_${String(index)}`
+      history.push(
+        { role: "assistant", content: [{ type: "tool_use", id, name: edit, input: { deck } }] },
+        { role: "user", content: [{ type: "tool_result", tool_use_id: id, content: "Edited." }] },
+      )
+    }
+    const closing: ModelMessage = {
+      role: "assistant",
+      content: [{ type: "text", text: "Every label now uses the same units." }],
+    }
+    const restored = readSavedChat(saved({ ...chat, history: [...history, closing] }), deck)
+    expect(restored?.history[0]).toEqual(history[0])
+    expect(restored?.history.at(-1)).toEqual(closing)
+    expect(restored?.exchanges[0]?.runs).toEqual(["run1"])
+  })
+
+  it("keeps recent model context when the model and visible chat together exceed storage", () => {
+    const text = "Aira inspected another section. ".repeat(120)
+    const chat = doneChat()
+    const first = chat.exchanges[0]!
+    const message = { type: "text", text } as const
+    const history: ModelMessage[] = [{ role: "user", content: asked }]
+    const steps: AiraExchange["steps"] = Array.from({ length: 36 }, () => ({ kind: "text", text }))
+    for (let index = 0; index < 36; index += 1) {
+      const id = `read_${String(index)}`
+      history.push(
+        { role: "assistant", content: [message, { type: "tool_use", id, name: edit, input: { deck } }] },
+        { role: "user", content: [{ type: "tool_result", tool_use_id: id, content: "Read." }] },
+      )
+    }
+    const closing: ModelMessage = { role: "assistant", content: [{ type: "text", text: "Finished reviewing." }] }
+    const kept = saved({ ...chat, history: [...history, closing], exchanges: [{ ...first, steps }] })
+    const restored = readSavedChat(kept, deck)
+    expect(sizeOf(kept)).toBeLessThanOrEqual(chatBytes)
+    expect(restored?.history[0]).toEqual(history[0])
+    expect(restored?.history.at(-1)).toEqual(closing)
+    expect(restored?.exchanges[0]?.steps).toEqual(steps)
+  })
+
+  it("reopens the request when a pending tool result also has to fit storage", () => {
+    const chat = doneChat()
+    const first = chat.exchanges[0]!
+    const steps: AiraExchange["steps"] = [{ kind: "text", text: "Read another section. ".repeat(7_200) }]
+    const kept = saved({
+      ...chat,
+      history: chat.history.slice(0, 2),
+      answers: [{ type: "tool_result", tool_use_id: "t1", content: "x".repeat(120_000) }],
+      exchanges: [{ ...first, steps, end: "failed" }],
+    })
+    const restored = readSavedChat(kept, deck)
+    expect(sizeOf(kept)).toBeLessThanOrEqual(chatBytes)
+    expect(restored?.history).toEqual(chat.history.slice(0, 2))
+    expect(restored?.answers).toEqual([
+      { type: "tool_result", tool_use_id: "t1", content: expect.stringContaining("too large") },
+    ])
+  })
+
   it("keeps a failed Undo and its remaining runs when the saved chat is restored", () => {
     const chat = doneChat()
     const exchange: AiraExchange = { ...chat.exchanges[0]!, undoFailed: true, runs: ["remaining"] }
