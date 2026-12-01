@@ -18,6 +18,15 @@ export async function bakeMeasure(
   frame: doom.NodeId,
   stopped: () => boolean,
 ): Promise<doom.Measure | "fonts"> {
+  return loadMeasure(fonts, fold, (measure) => doom.bakeLayout(fold, frame, measure), stopped)
+}
+
+export async function loadMeasure(
+  fonts: Pick<FontSource, "family" | "file">,
+  fold: doom.Doom,
+  layout: (measure: doom.Measure) => void,
+  stopped: () => boolean,
+): Promise<doom.Measure | "fonts"> {
   const engine = await loadFontLayout()
   const { language } = doom.deckOf(fold)
   const locale = language === undefined || language === "und" ? hanLanguage(doom.deckTexts(fold)) : language
@@ -44,7 +53,7 @@ export async function bakeMeasure(
   try {
     while (!stopped()) {
       pending = false
-      doom.bakeLayout(fold, frame, measure)
+      layout(measure)
       if (!pending) return measure
       if (queued.size === 0) break
       const requests = [...queued]

@@ -1,0 +1,107 @@
+import * as doom from "@airdesign/doom"
+import { resolveFont } from "@airdesign/fonts"
+import { block, blocks, formats, problemRules, styles, type Need } from "@airdesign/taste"
+import { loadMeasure } from "./bake-measure.js"
+import { FontSource } from "./font-source.js"
+
+const local = new FontSource(undefined)
+const offlineFonts: Pick<FontSource, "family" | "file"> = {
+  family: (name) =>
+    resolveFont(name)?.folder === "local"
+      ? local.family(name)
+      : Promise.resolve({ ok: false, refusal: "unknown", family: name }),
+  file: (name, file) => local.file(name, file),
+}
+
+type PaintedText = {
+  readonly id: doom.NodeId
+  readonly chars: string
+  readonly lines: readonly doom.ResolvedLine[]
+}
+
+type Finding = {
+  readonly block: string
+  readonly style: string
+  readonly format: string
+  readonly width: number
+  readonly text: string
+  readonly size: "minimum" | "default"
+}
+
+function propsOf(tree: doom.TreeNode) {
+  if (tree.props === undefined || typeof tree.props === "function") throw new Error("A block must have resolved props")
+  return tree.props
+}
+
+function paintedTexts(nodes: readonly doom.Resolved[], fold: doom.Doom): readonly PaintedText[] {
+  const found: PaintedText[] = []
+  const visit = (node: doom.Resolved) => {
+    const id = doom.readNodeId(node.id)
+    if (id === undefined) throw new Error(`Invalid node id ${node.id}`)
+    const text = doom.propOf(fold.nodes.get(id), "text")
+    if (text !== undefined && node.text !== null) found.push({ id, chars: text.chars, lines: node.text.lines })
+    node.children.forEach(visit)
+  }
+  nodes.forEach(visit)
+  return found
+}
+
+function shown(lines: readonly doom.ResolvedLine[], chars: string): string {
+  return lines.map(({ start, end }) => chars.slice(start, end).trimEnd()).join(" / ")
+}
+
+function message({ block, style, format, width, size, text }: Finding): string {
+  return `${block} / ${style} / ${format} / ${String(width)} px (${size}): ${text}`
+}
+
+async function findingsAt(
+  name: string,
+  theme: doom.Theme,
+  style: string,
+  format: (typeof formats)[number],
+  width: number | undefined,
+): Promise<readonly Finding[]> {
+  const room = width === undefined ? {} : { w: width }
+  const tree = block(name, {}, { theme, size: format.size, room })
+  const props = propsOf(tree)
+  const box = props.box
+  if (box === undefined) throw new Error(`${name} has no box`)
+  const placed = width === undefined ? tree : { ...tree, props: { ...props, box: { ...box, x: 0, y: 0, w: width } } }
+  const grown = doom.doomFromTree({ theme, size: format.size, slides: [{ children: [placed] }] })
+  const [slide] = grown.slides
+  if (slide === undefined) throw new Error("The sweep needs a slide")
+  const actualWidth = width ?? box.w
+  const size = width === undefined ? "default" : "minimum"
+  const finding = { block: name, style, format: format.name, width: actualWidth, size } as const
+  const fail = (text: string) => new Error(message({ ...finding, text }))
+  const measure = await loadMeasure(
+    offlineFonts,
+    grown.doom,
+    (measure) => doom.resolveSlide(grown.doom, slide, (...args) => measure(...args)),
+    () => false,
+  )
+  if (measure === "fonts") throw fail("failed to load offline fonts")
+  const painted = doom.resolveSlide(grown.doom, slide, measure)
+  if (painted[0]?.box.w !== actualWidth) throw fail("the block resolved at " + String(painted[0]?.box.w) + " px")
+  const texts = paintedTexts(painted, grown.doom)
+  const pending = texts.find(({ lines }) => lines.some((line) => line.pending))
+  if (pending !== undefined) throw fail("font still pending for " + pending.chars)
+  const byId = new Map(texts.map((text) => [text.id, text]))
+  return doom.layoutProblems(grown.doom, grown.slides, measure, problemRules).flatMap((problem) => {
+    const text = byId.get(problem.node)
+    if (text === undefined || (problem.code !== "broken-word" && problem.code !== "lone-word")) return []
+    const words = problem.code === "broken-word" ? `breaks ${problem.word}` : `leaves ${shown(text.lines, text.chars)}`
+    return [{ ...finding, text: words }]
+  })
+}
+
+export async function sweep(need: Need): Promise<readonly string[]> {
+  const findings: Finding[] = []
+  for (const { name, minimum } of blocks().filter((entry) => entry.need === need))
+    for (const { id: style, theme } of styles)
+      for (const format of formats) {
+        findings.push(...(await findingsAt(name, theme, style, format, minimum.w)))
+        findings.push(...(await findingsAt(name, theme, style, format, undefined)))
+      }
+  return findings.map(message)
+}
