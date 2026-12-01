@@ -1,0 +1,41 @@
+import { thirtySixtyNinety } from "../thirty-sixty-ninety.js"
+import { agenda } from "../agenda.js"
+import { budgetTable } from "../budget-table.js"
+import { checklist } from "../checklist.js"
+import { decisionsNeeded } from "../decisions-needed.js"
+import { gantt } from "../gantt.js"
+import { goalsAndMeasures } from "../goals-and-measures.js"
+import { kanban } from "../kanban.js"
+import { milestones } from "../milestones.js"
+import { nextSteps } from "../next-steps.js"
+import { nowNextLater } from "../now-next-later.js"
+import { ownersTable } from "../owners-table.js"
+import { phases } from "../phases.js"
+import { planTable } from "../plan-table.js"
+import { progressTracker } from "../progress-tracker.js"
+import { riskRegister } from "../risk-register.js"
+import { roadmap } from "../roadmap.js"
+import { timeline } from "../timeline.js"
+import { workstreams } from "../workstreams.js"
+
+export const plan = [
+  thirtySixtyNinety,
+  agenda,
+  budgetTable,
+  checklist,
+  decisionsNeeded,
+  gantt,
+  goalsAndMeasures,
+  kanban,
+  milestones,
+  nextSteps,
+  nowNextLater,
+  ownersTable,
+  phases,
+  planTable,
+  progressTracker,
+  riskRegister,
+  roadmap,
+  timeline,
+  workstreams,
+]

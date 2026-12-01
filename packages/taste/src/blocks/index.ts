@@ -193,7 +193,7 @@ function spellingDistance(from: string, to: string): number {
 function closestBlocks(name: string): readonly string[] {
   const ranked = definitions
     .map((each) => ({ name: each.name, distance: spellingDistance(name, each.name) }))
-    .sort((left, right) => left.distance - right.distance)
+    .sort((left, right) => left.distance - right.distance || (left.name < right.name ? -1 : 1))
   const best = ranked[0]!.distance
   return ranked
     .slice(0, 2)

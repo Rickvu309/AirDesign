@@ -1,0 +1,63 @@
+import { area } from "../area.js"
+import { bar } from "../bar.js"
+import { bubble } from "../bubble.js"
+import { butterfly } from "../butterfly.js"
+import { column } from "../column.js"
+import { columnWithLine } from "../column-with-line.js"
+import { compositionBar } from "../composition-bar.js"
+import { divergingBar } from "../diverging-bar.js"
+import { dotPlot } from "../dot-plot.js"
+import { gauge } from "../gauge.js"
+import { histogram } from "../histogram.js"
+import { kpi } from "../kpi.js"
+import { kpiDashboard } from "../kpi-dashboard.js"
+import { kpiWithTrend } from "../kpi-with-trend.js"
+import { line } from "../line.js"
+import { numberWithPicture } from "../number-with-picture.js"
+import { pie } from "../pie.js"
+import { progressBars } from "../progress-bars.js"
+import { rankedList } from "../ranked-list.js"
+import { scatter } from "../scatter.js"
+import { shareBox } from "../share-box.js"
+import { slope } from "../slope.js"
+import { sparklineTable } from "../sparkline-table.js"
+import { stackedColumn } from "../stacked-column.js"
+import { statStrip } from "../stat-strip.js"
+import { table } from "../table.js"
+import { targetAgainstActual } from "../target-against-actual.js"
+import { treemap } from "../treemap.js"
+import { varianceChart } from "../variance-chart.js"
+import { waterfall } from "../waterfall.js"
+
+export const prove = {
+  area,
+  bar,
+  bubble,
+  butterfly,
+  column,
+  "column-with-line": columnWithLine,
+  "composition-bar": compositionBar,
+  "diverging-bar": divergingBar,
+  "dot-plot": dotPlot,
+  gauge,
+  histogram,
+  kpi,
+  "kpi-dashboard": kpiDashboard,
+  "kpi-with-trend": kpiWithTrend,
+  line,
+  "number-with-picture": numberWithPicture,
+  pie,
+  "progress-bars": progressBars,
+  "ranked-list": rankedList,
+  scatter,
+  "share-box": shareBox,
+  slope,
+  "sparkline-table": sparklineTable,
+  "stacked-column": stackedColumn,
+  "stat-strip": statStrip,
+  table,
+  "target-against-actual": targetAgainstActual,
+  treemap,
+  "variance-chart": varianceChart,
+  waterfall,
+}

@@ -1,0 +1,41 @@
+import { beforeAndAfter } from "../before-and-after.js"
+import { benchmarkTable } from "../benchmark-table.js"
+import { comparison } from "../comparison.js"
+import { competitorGrid } from "../competitor-grid.js"
+import { costBenefit } from "../cost-benefit.js"
+import { doAndDont } from "../do-and-dont.js"
+import { featureMatrix } from "../feature-matrix.js"
+import { mythAndFact } from "../myth-and-fact.js"
+import { optionsTable } from "../options-table.js"
+import { priorityBuckets } from "../priority-buckets.js"
+import { prosAndCons } from "../pros-and-cons.js"
+import { rankingTable } from "../ranking-table.js"
+import { scenarioComparison } from "../scenario-comparison.js"
+import { scorecard } from "../scorecard.js"
+import { spectrum } from "../spectrum.js"
+import { thenAndNow } from "../then-and-now.js"
+import { tiers } from "../tiers.js"
+import { twoByTwo } from "../two-by-two.js"
+import { weightedScoring } from "../weighted-scoring.js"
+
+export const compare = {
+  "before-and-after": beforeAndAfter,
+  "benchmark-table": benchmarkTable,
+  comparison,
+  "competitor-grid": competitorGrid,
+  "cost-benefit": costBenefit,
+  "do-and-dont": doAndDont,
+  "feature-matrix": featureMatrix,
+  "myth-and-fact": mythAndFact,
+  "options-table": optionsTable,
+  "priority-buckets": priorityBuckets,
+  "pros-and-cons": prosAndCons,
+  "ranking-table": rankingTable,
+  "scenario-comparison": scenarioComparison,
+  scorecard,
+  spectrum,
+  "then-and-now": thenAndNow,
+  tiers,
+  "two-by-two": twoByTwo,
+  "weighted-scoring": weightedScoring,
+}
