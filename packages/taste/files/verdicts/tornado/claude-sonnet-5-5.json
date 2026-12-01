@@ -1,0 +1,696 @@
+{
+  "block": "tornado",
+  "definition": "sha256:1b976f2b57660d719783e5247be8b54bb91c50af422b2f3c59c01ab2dfc28110",
+  "checklist": "sha256:18a35be6497bd8dceaf55115ae2f619a2db34e5cfd2396767fc94f3124493655",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'One input at a time, % of base case'; each row varies one input (Passenger demand 85%/115%)."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Legend marks blue as Lower input and green as Higher input, and Construction cost shows green on the left, so direction is explicit."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "Vertical line labelled 'Base case: 50' sits at 50 on the 0 to 100 axis."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Spans shrink downward: Passenger demand widest, then Construction cost, Ticket price, Maintenance cost narrowest."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "Title and subtitle frame bars as one-input-at-a-time sensitivity; no confidence or probability wording."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Labels such as 85% and 115% sit just beyond the outer end of each bar, left end left and right end right; no negative values."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns in the chart, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks present."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values shown; all labels are positive percentages."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are short whole percentages and axis numbers are 0 to 100, at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey labels and blue base case text on white are well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold row names Passenger demand, Construction cost, Ticket price, Maintenance cost sit beside their bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row labels use plain input names and legend/subtitle use 'input' and 'base case' consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and value labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short and unabbreviated; none needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels are right-aligned and end at the same x position next to the bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations in labels; only 'NPV' is spelled out as net present value."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold labels on white background have high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Passenger demand moves net present value the most' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding and the widest top bar is Passenger demand."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject, Passenger demand."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the Northline rail extension, net present value ($M) and 2027 to 2056."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives subject, measure with unit ($M) and period 2027 to 2056."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and mid-dark slate subtitle on white pass 4.5:1."
+      }
+    },
+    "consulting": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'One input at a time'; each row is a single input tested at 85/115 or 90/110."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Light blue legend is Lower input and navy is Higher input; Construction cost has navy on the left, so direction is clear."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "Blue vertical line labelled 'Base case: 50' at 50 on the axis."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Bars narrow from Passenger demand down to Maintenance cost."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "Framed as one-input-at-a-time sensitivity; nothing mentions confidence or probability."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Value labels sit outside each bar end on the matching side; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns shown."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks present."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages and axis 0 to 100 only."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black value labels on white; bright blue base case text is about 5:1 on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold input names sit left of their rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row names and legend use plain terms consistent with the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; none truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels share a right edge just left of the bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used in labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold labels on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Passenger demand moves net present value the most, matching the longest bar."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject Passenger demand comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives project, measure with unit and years."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives subject, net present value ($M) and 2027 to 2056."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white are above 4.5:1."
+      }
+    },
+    "editorial": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "Subtitle states 'One input at a time'; one input per row."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Rust is Lower input and green is Higher input per legend; Construction cost flips sides, so low does not assume low output."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "Rust vertical line labelled 'Base case: 50' on the axis."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Row widths decrease from Passenger demand to Maintenance cost."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "Sensitivity framing only; no confidence wording."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Labels placed outside bar ends on matching sides; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages; axis to 100."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream background; rust base case label about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold row names beside each bar pair."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain input names consistent with the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short; none needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels right-aligned to the same edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title names the main finding, matching the widest bar."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Passenger demand."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the project, net present value ($M) and 2027 to 2056."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, measure with $M and period are in the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and warm grey subtitle on cream pass 4.5:1."
+      }
+    },
+    "midnight": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'One input at a time'; each row a single input."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Legend: periwinkle is Lower input, teal is Higher input; Construction cost has teal on the left."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "Vertical line labelled 'Base case: 50' at 50 on the axis."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Bars narrow from Passenger demand to Maintenance cost."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "Sensitivity framing only."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "White labels sit just outside each bar end on the matching side; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages and axis to 100."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and light blue base case text on dark navy have high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold white input names beside rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms match the subtitle and legend."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names, none truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels share a right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold labels on near-black navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding visible as the longest bar."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Passenger demand."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives project, measure with unit and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle has subject, net present value ($M) and 2027 to 2056."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on dark navy exceed 4.5:1."
+      }
+    },
+    "neutral": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'One input at a time'; one input per row."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Blue is Lower input, teal is Higher input; colours swap sides for cost rows."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "Blue line labelled 'Base case: 50' at 50 on the axis."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Spans descend from Passenger demand to Maintenance cost."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "Sensitivity framing; no confidence wording."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Labels sit outside bar ends on matching sides; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages; axis to 100."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white; blue base case text well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold names beside each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms consistent with subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels share a right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Passenger demand moves value most, matching the top bar."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has project, measure with unit and years."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, $M measure and 2027 to 2056 shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white pass."
+      }
+    },
+    "technical": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'One input at a time'; one input per row."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Legend blue Lower input and green Higher input; Construction cost has green on the left."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "Blue vertical line labelled 'Base case: 50' at 50 on the axis."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Bars narrow from Passenger demand to Maintenance cost."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "Sensitivity framing only."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Labels outside bar ends on matching sides; no negatives."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages; axis to 100."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on very light blue-white; blue base case text above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold names beside each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms match subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Category labels share a right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on near-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding visible in the longest top bar."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Passenger demand."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives project, measure with unit and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, $M measure and period present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and slate subtitle on near-white pass."
+      }
+    }
+  }
+}

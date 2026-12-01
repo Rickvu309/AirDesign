@@ -1,0 +1,696 @@
+{
+  "block": "tornado",
+  "definition": "sha256:1b976f2b57660d719783e5247be8b54bb91c50af422b2f3c59c01ab2dfc28110",
+  "checklist": "sha256:18a35be6497bd8dceaf55115ae2f619a2db34e5cfd2396767fc94f3124493655",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "The subtitle says “One input at a time,” and each named input has its own row on the net present value scale."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "The blue lower-input and green higher-input keys identify both ends, including the green 110% construction-cost case on the left."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "The blue vertical line labeled “Base case: 50” intersects the shared scale halfway between 40 and 60."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Passenger demand spans the most, construction cost the next most, ticket price less, and maintenance cost the least."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "The legend identifies lower and higher input settings, and the endpoint percentages are expressed relative to the base case."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The exterior percentages identify input scenarios, so 85% on the left of passenger demand describes the tested input rather than a positive bar value."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The four input rows use horizontal bars only."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The percentages identify tested input levels, and the image displays no separately labeled IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The vertical line is the base-case reference, and there is no line series with point labels."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The printed tick and endpoint values are all nonnegative."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Outcome ticks run from 0 to 100, and endpoint percentages such as 115% use at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The endpoints are dark on white, the scale numerals measure 6.37:1, and the blue base-case value measures 6.38:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each input name sits alongside its bar, the percentages sit next to their endpoints, and the base-case label sits above its line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "“Passenger demand” appears verbatim in the headline and row label, and “base case” appears in both the subtitle and line annotation."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The row names, endpoint values, legend and outcome ticks all read left to right without rotation."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Even “Maintenance cost” fits as a complete name on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The ends of all four input names align at a shared right edge just before the plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category names visibly use sans serif letters, including the capital P in “Passenger demand.”"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The legend and rows spell out their terms, and the subtitle spells out net present value before the conventional unit $M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The labels use dark type on white, with the blue base-case annotation at 6.38:1 and muted axis labels at 6.37:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline appears above the explanatory subtitle and legend."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names passenger demand as the strongest influence, and passenger demand has the widest outcome span."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "“Passenger demand moves net present value the most” is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with “Passenger demand” and immediately states its effect on net present value."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives net present value in $M, the Northline rail extension as the project scope, and 2027 to 2056."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image is a sensitivity chart with numeric outcomes and contains no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The headline and subtitle identify the Northline rail extension, net present value in $M, and the 2027 to 2056 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold title is very dark on white, and the lighter subtitle still measures 6.37:1."
+      }
+    },
+    "consulting": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "The caption specifies “One input at a time,” and the chart gives each of the four inputs a separate bar for the same financial outcome."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "The bright-blue key means lower input and the navy key higher input, so the navy 115% maintenance-cost setting is identifiable on the left."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "The bright-blue reference at 50 is named above the bars and reaches the 0–100 axis."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "The top bar is the longest, followed by successively shorter construction-cost, ticket-price and maintenance-cost bars."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "The percentage labels are tied to higher and lower inputs by the legend and the subtitle's one-input-at-a-time wording."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The 110% outside the left construction-cost endpoint names an input setting relative to base, so the signed bar-value placement rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are horizontal scenario ranges and a vertical reference line, with no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The labels at the ends report percentages of the base input and do not give a numerical variance."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The only vertical line marks the base case and there are no plotted line-chart points."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The chart shows unsigned input percentages and scale ticks from zero upward."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The endpoint settings and axis ticks are integers of at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark endpoint percentages are clear on white, with axis numerals at 5.83:1 and the bright-blue base-case value at 5.69:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The input names line up with the four rows, and each exterior percentage sits by the colored segment it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The first row repeats the headline’s “Passenger demand,” and the line annotation uses the subtitle’s “base case.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both legend terms, the category names and the chart’s numerical labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "“Construction cost” and “Maintenance cost” fit in full without wrapping or truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "“Ticket price” begins farther right than “Passenger demand” and ends at the same right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The bold input names use a sans serif typeface throughout the four rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The plotted inputs and scenarios are written out, with $M appearing only as the conventional monetary unit next to the spelled-out measure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category and legend type are near black on white, and the bright-blue reference label and gray ticks both exceed 5.6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large, bold sentence above the subtitle serves as the chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Passenger demand has the widest bar, supporting the headline that it moves net present value the most."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding title is eight words from “Passenger” through “most.”"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts the influential input and what it moves before the project details in the subtitle."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the Northline rail extension project scope, the net present value measure in $M and the 2027 to 2056 period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a financial sensitivity plot and contains no C4 architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle names the Northline rail extension, specifies net present value ($M) and gives the period 2027 to 2056."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title uses near-black type on white, and the gray subtitle measures 5.83:1 against white."
+      }
+    },
+    "editorial": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "The subtitle explicitly says “One input at a time,” and the rows each vary a different named input against the common net present value axis."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Rust denotes lower input and green denotes higher input, with green on the left for costs and on the right for passenger demand and ticket price."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "The rust reference labeled “Base case: 50” reaches the shared scale between the 40 and 60 ticks."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "The endpoints contract inward from the passenger-demand row through construction cost, ticket price and maintenance cost."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "The legend says “Lower input” and “Higher input,” and the endpoint percentages describe the cases tested."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The left-hand 115% for maintenance cost identifies the higher input scenario and is not a signed outcome label for the bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The displayed bars are horizontal, with no vertical columns carrying exterior values."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The labels beside the bar ends report tested settings such as 90% and 110%, with no labeled variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The rust line is a reference at 50 and carries no series of data points."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The visible numbers, including all endpoint percentages and outcome ticks, are zero or positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The scale uses whole numbers through 100, and the largest displayed input percentage is 115%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black endpoint values sit on cream, the tick numerals measure 5.98:1, and the rust base-case number measures 5.31:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row name aligns vertically with its bar, and the scenario numbers sit immediately outside the corresponding colored ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title and first row both say “Passenger demand,” and the subtitle and annotation both call the reference the “base case.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The row labels, bar-end numbers and legend use horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The relatively wide “Passenger demand” and “Construction cost” labels remain intact on single lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All four names end on the same vertical boundary despite their different lengths."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The rounded letterforms of the category names lack serifs."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Names and scenario keys are written in full, and the only abbreviated unit in the subtitle is the conventional $M."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The row and legend text are dark against cream, with the lighter ticks at 5.98:1 and rust reference annotation at 5.31:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold finding at the top of the chart block is visually distinct from the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies passenger demand as having the largest effect, matching the longest rust-and-green range."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The displayed headline contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "“Passenger demand” leads the headline, followed directly by the size of its effect on net present value."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The first subtitle sentence identifies the project scope as the Northline rail extension and gives net present value ($M) for 2027 to 2056."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The figure is composed of scenario bars and an outcome axis, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header identifies the Northline rail extension as the subject and specifies net present value in $M over 2027 to 2056."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline is prominent against the cream field and the subtitle measures 5.98:1."
+      }
+    },
+    "midnight": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "The subtitle states “One input at a time,” and each input gets its own two-scenario bar on the single net present value scale."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Light blue means lower input and teal means higher input, making the teal 110% construction-cost case on the left unambiguous."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "The blue line labeled “Base case: 50” meets the outcome axis midway between 40 and 60."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "The width decreases from passenger demand to construction cost to ticket price to maintenance cost."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "The colored spans join lower and higher tested input settings, identified as percentages of the base case in the subtitle."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The 85% to the right of maintenance cost identifies a lower input setting, so the exterior figures are scenario labels rather than signed bar values."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All four plotted rows are horizontal bars, and the vertical blue stroke is a reference."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The endpoints carry scenario percentages and the figure does not show a separate labeled IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The blue reference line has one base-case annotation and no point series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "There are no negative quantities printed on the scale or beside the endpoints."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Both the 0–100 scale and the 85%–115% scenario labels are displayed as whole numbers with no more than three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White endpoint labels stand out on navy, with the tick color at 7.35:1 and the blue base-case number at 6.68:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The white category names sit beside their own rows, and the blue “Base case” label is directly above the blue reference."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and top row both use “Passenger demand,” and the subplot annotation repeats the subtitle’s term “base case.”"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The white category labels and gray scale ticks are upright and read horizontally like the legend."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All input names fit in full, including the longer “Maintenance cost” on the bottom row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rightmost letters of the four white row labels line up before the bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The white input names use sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The four categories and both legend entries read as full words, and $M accompanies the full term “net present value.”"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels sit on navy, the gray axis text measures 7.35:1 and the blue annotation measures 6.68:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent bold white title sits at the top of the chart block."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The longest light-blue and teal bar is passenger demand, the same input the headline names as most influential."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with the dominant input, passenger demand, and then names the financial outcome it moves."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives net present value in $M, the Northline rail extension as project coverage and the dates 2027 to 2056."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a sensitivity plot for a rail project, with no C4 diagram to title."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header gives the project, measure, unit and period in “Northline rail extension, net present value ($M), 2027 to 2056.”"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white headline has strong contrast on navy, and the gray-blue subtitle measures 7.35:1."
+      }
+    },
+    "neutral": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "The subtitle describes one input at a time, and the bars isolate passenger demand, construction cost, ticket price and maintenance cost on a common outcome scale."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "The blue and teal legend identifies the direction of each tested input, including lower construction cost at the right-hand 90% endpoint."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "The blue “Base case: 50” marker crosses all rows and ends on the scale halfway between 40 and 60."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Reading down the chart, each horizontal outcome range is shorter than the one above it."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "The two colors denote lower and higher inputs and their labeled percentages give the settings used for the sensitivity test."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The exterior figures describe input levels, for example 90% at the left of ticket price, and are not signed outcome values."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The chart has no vertical bars with exterior labels."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The plotted marks are ranges for tested settings, with percentages at their ends and no labeled variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is a vertical base-case reference and no line chart with individual data labels."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The axis starts at 0 and no negative numbers appear in any of the scenario or reference labels."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The labels use integers such as 50, 100 and 115%, all with at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Endpoint percentages are dark on white, while the axis values measure 5.96:1 and the blue base-case value measures 5.90:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each category is centered vertically on its bar, and endpoint numbers are separated from the input names and adjacent to the relevant ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The wording “Passenger demand” matches between the title and the first category, and “base case” matches between the subtitle and reference label."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text at left, at the bar ends and on the outcome scale is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The chart has room to spell out all four categories, with no ellipses or shortened labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All four row labels are flush right along the same edge, including the shorter “Ticket price.”"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category names use sans serif type, like the surrounding labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "There is no custom shortened category or scenario name, and the subtitle gives the conventional currency unit alongside the full measure name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category and legend text use dark lettering on white, with axis text at 5.96:1 and the blue annotation at 5.90:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold statement above the subtitle and legend names the chart’s finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The first bar spans the widest range and supports the headline’s finding about passenger demand."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening words identify passenger demand, and the rest of the line gives its effect on the measure."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the Northline rail extension project, net present value ($M) and the period 2027 to 2056."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a tornado chart, with no C4 components or relationships."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading area names the rail extension being reported on, gives the monetary measure in $M and specifies the years."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline stands out on white and the gray subtitle measures 5.96:1."
+      }
+    },
+    "technical": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "“One input at a time” appears in the subtitle, and each row maps one input’s tested settings to net present value."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "The dark blue legend swatch identifies lower input and the teal swatch higher input, so the teal 115% left endpoint for maintenance cost is clear."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "“Base case: 50” labels a vertical blue line at the midpoint of the common 0–100 outcome axis."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "The top passenger-demand range is widest, then the remaining ranges step down through construction cost, ticket price and maintenance cost."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "The legend and subtitle describe lower and higher input tests, with values printed as percentages of the base input."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The left-side 110% label for construction cost refers to the higher input scenario, with no exterior signed outcome labels shown."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are four horizontal rows and no labeled vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The visible percentages are tested input levels and there is no mark with a separately labeled IBCS variance amount."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The line marks the common base case, and no line chart or data-point labels are present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The displayed scale and the input percentages contain no values below zero."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The outcome tick labels stop at the three-digit 100, and percentage endpoints likewise use at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The endpoint numbers are dark against the blue-tinted background, with 7.22:1 for the ticks and 7.46:1 for the base-case value."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Input labels share their bars’ horizontal centerlines, and each percentage is placed at the outer end of its corresponding segment."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The top row repeats “Passenger demand” from the headline, and “Base case” on the reference line uses the same term as the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The category names and small numbers are horizontal, as are both legend entries."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four full category names are short enough to sit on one line apiece without abbreviation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The row label right edges line up to the left of the plot from passenger demand through maintenance cost."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The input names have sans serif letterforms across all rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The technical slide spells out categories, scenario names and net present value, using only standard unit notation such as $M and %."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark category and legend labels stand out on pale blue, and even the muted axis label color measures 7.22:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart starts with a prominent bold headline set above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline’s claim about passenger demand matches the visibly widest span in the top row."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding is expressed in an eight-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with passenger demand, the input with the greatest outcome span."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the net present value measure in $M, names the project as the Northline rail extension and provides 2027 to 2056."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title belongs to a financial sensitivity chart and there is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title area identifies the Northline rail extension and states net present value ($M) for 2027 to 2056."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title contrasts with the pale blue background, and the subtitle measures 7.22:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "name": "range-chart",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Compare low-to-high estimates of the same outcome across methods against a named reference value.",
+  "references": [
+    {
+      "title": "Amdocs equity research, Football Field Valuation",
+      "url": "https://static1.squarespace.com/static/64f8fe223c50b9022d31cd12/t/65c14686fcb8e41c180d1008/1707165321364/DOX%2BDeck.vF.pdf",
+      "what was measured": "Amdocs five-method football field, longest is Price/NTM Revenue Multiple. The range marks are vertical. Measured spans 18 / 112 px on the proportional page render or source image. Share 16.1%.",
+      "page": 38
+    },
+    {
+      "title": "The Owl Fund, Ulta Beauty initiating coverage report (2023)",
+      "url": "https://static1.squarespace.com/static/5f29e5ccd2ba707422494826/t/65677daa954638732663399a/1726769310916/Ulta%2BBeauty%2C%2BInc.%2B%28ULTA%29%2BInitiating%2BCoverage%2BReport%2B%2816-Oct-2023%29.pdf",
+      "what was measured": "Exhibit III, Base Case Football Field. Longest range among the twelve displayed valuation and market references. Measured spans 33 / 116 px on the proportional page render or source image. Share 28.4%.",
+      "page": 19
+    },
+    {
+      "title": "The Owl Fund, PJT Partners initiating coverage report (2023)",
+      "url": "https://static1.squarespace.com/static/5f29e5ccd2ba707422494826/t/641dfda44707df18c30a593f/1679687077131/PJT%2BPartners%2BInc.%2B%28PJT%29_Initiating%2BCoverage%2BReport%2B%2815-Mar-2023%29.pdf",
+      "page": 19,
+      "what was measured": "Exhibit II, PJT Partners Football Field, including a 52-week price interval. Measured spans 20 / 103 px on the proportional page render or source image. Share 19.4%."
+    },
+    {
+      "title": "Binghamton Investment Fund, CBRE Group research pitch",
+      "url": "https://static1.squarespace.com/static/57f414e0b8a79bc04e0a2729/t/69f8cfa9e483c505bf9d4eb3/1777913769775/CBRE%2BPitch%2BFinal.pdf",
+      "page": 20,
+      "what was measured": "Appendix I, Football Field/Valuation. The labelled table gives the corresponding low, mid and high estimates. Measured spans 48 / 112 px on the proportional page render or source image. Share 42.9%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "range-chart-same-outcome",
+      "rule": "Do all ranges sit on one value axis in one unit, so every method estimates the same outcome?",
+      "source": {
+        "id": "W3-PROVE-RANGE4",
+        "section": "The Football Field (seven methods read against one share-price scale and one current-price line); the article does not state units, so the one-unit test is an AirDesign convention"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "range-chart-intervals",
+      "rule": "Does each method occupy its own row with one bar from its low to its high?",
+      "source": {
+        "id": "W3R-FT-VV-README",
+        "section": "Distribution / Dot plot (\"A simple way of showing the change or range (min/max) of data across multiple categories\"); Financial Edge, The Football Field, one horizontal bar per method"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "range-chart-benchmark",
+      "rule": "Is the comparison value named and drawn as one line across all methods?",
+      "source": {
+        "id": "W3-PROVE-RANGE4",
+        "section": "Use the 52-week high-low share price as a reference point (\"The vertical share price line in red, which shows the current share price\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "range-chart-basis-groups",
+      "rule": "When some ranges carry a premium or a different basis (takeover against standalone), are those methods grouped apart from the others?",
+      "source": {
+        "id": "W3-PROVE-RANGE4",
+        "section": "Standalone vs takeover (\"show the standalone valuations and the takeover valuations separately\", because an acquirer \"will have to pay a control premium\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "range-chart-method-names",
+      "rule": "Does each method name state what distinguishes it from its neighbours (the multiple, the year, the peer set)?",
+      "source": {
+        "id": "W3-PROVE-RANGE4",
+        "section": "The Football Field and Narrow vs wide (methods named \"EV/EBITDA CY2\", \"P/E CY2\"; the article tells P/E CY1 from CY2 by name)"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1080 × 360 px for four methods. Reserve 320 px for two-line method names at 28 px (“Precedent transactions” measures 306 px on one line in Geist, the widest shipped font, so it wraps to two), 640 px for the common plot and 120 px for ticks and endpoint values; four rows at a 72 px pitch plus axis and reference label fill 360 px. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show both methods even when the estimates overlap. Name the common reference value."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to eight method rows at a 72 px pitch, since a two-line 28 px method name needs 70 px: 576 px of rows plus axis and the reference label inside the 680 px body. Past eight, keep the methods the decision rests on and move the rest to a table."
+    },
+    {
+      "case": "Long names",
+      "expected": "Use a left gutter with two lines per method. Keep the assumptions that distinguish variants visible."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Keep the method label and mark the row unavailable. A missing endpoint cannot produce a bar."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse mixed outcomes or units, reversed bounds and truncated labels. Convert to one unit, supply the bounds or split methods across exhibits."
+    }
+  ],
+  "measures": [
+    {
+      "id": "range-chart-geometry",
+      "what": "Longest range as share of the plot",
+      "how": "Divide the span of the longest interval, measured along the value axis, by the complete displayed value axis span.",
+      "min": 16,
+      "max": 43,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed bounds rounded outward to whole percentages. Ratios are unchanged when the entire page or figure is fitted proportionally inside 1920 × 1080. Pixel spans are approximate. Four public investment research exhibits, all student-managed. Some show benchmarks in adjacent tables or as a comparison row. Use the range descriptively and respect the true coordinates of both endpoints."
+    }
+  ]
+}

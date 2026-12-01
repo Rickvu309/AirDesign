@@ -1,0 +1,720 @@
+{
+  "block": "mekko",
+  "definition": "sha256:8630f67b9b560d9d6efabffe584b694443a39ea7f8d42b8effecfb8edd1df571",
+  "checklist": "sha256:b32d64af15061179b8f8a919f4ad97584e50e92f821c997b86b98b02d8531dfa",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "East 480, West 320, Central 200 printed under the region names, column widths 48/32/20 percent of the row, subtitle says $M"
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "All three columns run 0 to 100 percent and split 50/30/20, 40/35/25, 30/45/25"
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Width is sales in $M and height is share of that region, so each tile is an amount; nothing else sizes tiles"
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Home goods top, Apparel middle, Electronics bottom in every column, same as legend order"
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Three components in legend"
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "One size-and-share picture with 3 regions and 3 categories, no extra split"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names sit under their columns, legend names categories, percent labels sit in their tiles"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels Home goods, Apparel, Electronics, region match the subtitle words region and category"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; all short"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars with side labels, rule does not apply"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a sans serif face"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only $M in subtitle, no invented abbreviation"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; white on dark blue and dark text on mid and light blue tiles read clearly"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars, does not apply"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No IBCS columns, does not apply"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values shown"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are 2-digit percents and 3-digit totals"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Tile percent labels contrast well with their fills"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title The East leads online sales, with half from home goods"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states East leads and half is home goods, visible as East 50 percent and widest column"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 10 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with The East leads online sales"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure online sales, United States, fiscal 2026, $M"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names Harbor Home, online sales, $M, fiscal 2026"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white"
+      }
+    },
+    "consulting": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "Totals 480, 320, 200 printed under region names and widths follow them"
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "All columns fill 0 to 100 percent with shares 50/30/20, 40/35/25, 30/45/25"
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Width in $M, height in share, tile area is the amount"
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Dark blue Home goods top, Apparel middle, light Electronics bottom in all columns, matches legend"
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Three components"
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "Single size-and-share view of 3 regions and 3 categories"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region labels under columns and legend names categories"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same region and category words as the subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, not applicable"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only $M, no invented abbreviation"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy, dark text on periwinkle and pale blue tiles, all readable"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No IBCS columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "At most three digits shown"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Tile labels have clear contrast on each blue"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "East leads with half from home goods matches the 50 percent tile and widest column"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with The East leads online sales"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, United States, fiscal 2026, $M"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Harbor Home online sales in $M for fiscal 2026"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white"
+      }
+    },
+    "editorial": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "480, 320, 200 printed under East, West, Central; widths match"
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Every column is full height split 50/30/20, 40/35/25, 30/45/25"
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Width is $M, height is share, so tile area is amount"
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Brown Home goods, terracotta Apparel, pale Electronics in the same order in each column and legend"
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Three components"
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "One simple size-and-share chart"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names under columns, categories in legend"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Words match subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No side-labelled bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only $M"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark brown, dark text on terracotta and blush tiles, dark on cream"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No IBCS columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Short numbers only"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Tile labels readable on each brown tone"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above chart"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states East leads, half home goods, visible in the chart"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point East leads comes first"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measure, United States, fiscal 2026, $M"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Harbor Home, online sales, $M, fiscal 2026 stated"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey-brown subtitle on cream"
+      }
+    },
+    "midnight": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "Totals 480, 320, 200 printed under region names, widths proportional"
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Each column fills 0 to 100 percent with its own splits"
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Width $M by height share, area is amount"
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Light Home goods top, mid-blue Apparel, dark Electronics bottom in every column, same as legend"
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Three components"
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "One simple chart, no sub-split"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names under columns and legend for categories"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same terms as subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No side-labelled bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only $M"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light text on near-black; dark text on pale blue tiles; white on mid and dark blue tiles"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No IBCS columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Short numbers"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Percent labels clear on every tile"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title on dark background"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states East leads with half from home goods, shown in chart"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with The East leads"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, US, fiscal 2026, $M"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Harbor Home online sales, $M, fiscal 2026"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on near-black"
+      }
+    },
+    "neutral": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "480, 320, 200 printed under region names, widths follow them"
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "All columns fill the same full height with proportional splits"
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Width $M and height share, tile area equals amount"
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Navy, mid-blue, pale blue in same order in each column and legend"
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Three components"
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "One simple size-and-share picture"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names and legend are clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Matches subtitle words"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No side-labelled bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only $M"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy, dark on mid and pale blue, dark on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No IBCS columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Short numbers"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Tile labels readable"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title present"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "East leads, half home goods, matches chart"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with The East leads"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, US, fiscal 2026, $M"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Company, measure, unit and period all stated"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey subtitle on white"
+      }
+    },
+    "technical": {
+      "mekko-width": {
+        "answer": "yes",
+        "evidence": "480, 320, 200 printed under region names; widths proportional"
+      },
+      "mekko-shares": {
+        "answer": "yes",
+        "evidence": "Every column is full height, split by share"
+      },
+      "mekko-area": {
+        "answer": "yes",
+        "evidence": "Width $M, height share, area is amount"
+      },
+      "mekko-order": {
+        "answer": "yes",
+        "evidence": "Dark navy, slate blue, pale blue stack order is the same in all columns and legend"
+      },
+      "mekko-count": {
+        "answer": "yes",
+        "evidence": "Three components"
+      },
+      "mekko-simple": {
+        "answer": "yes",
+        "evidence": "One simple chart"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region and category names clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same terms as subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No side-labelled bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only $M"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy, dark on slate and pale tiles, dark on off-white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No IBCS bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No IBCS columns"
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark"
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Short numbers"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Tile labels readable"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title present"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "East leads with half home goods is visible in chart"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "10 words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Measure, US, fiscal 2026, $M in subtitle"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Harbor Home online sales $M fiscal 2026"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on off-white"
+      }
+    }
+  }
+}
