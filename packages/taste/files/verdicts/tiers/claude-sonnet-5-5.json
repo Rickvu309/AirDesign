@@ -1,17 +1,17 @@
 {
   "block": "tiers",
-  "definition": "sha256:67a42ddc15986175aed8e4208041ab988a1479cc06c900cefd78b39155cf7a11",
+  "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
   "checklist": "sha256:545527a66d3441e64a3e71a2f5938ad357daf8353b140a58fab2c3f632523d91",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "answers": {
     "clinical": {
       "tiers-levels-of-one-offer": {
         "answer": "yes",
-        "evidence": "Starter, Team and Enterprise are three levels of one offer; Team and Enterprise each open with 'Everything in <lower tier>, plus'."
+        "evidence": "Team opens with 'Everything in Starter, plus' and Enterprise with 'Everything in Team, plus', so the three are nested levels of one offer."
       },
       "tiers-at-most-five": {
         "answer": "yes",
@@ -19,837 +19,27 @@
       },
       "tiers-price-order": {
         "answer": "yes",
-        "evidence": "Prices read $0, $8, $16 left to right, cheapest to dearest with nothing out of order."
+        "evidence": "Left to right the prices are $0, $8, $16, cheapest to dearest."
       },
       "tiers-same-price-unit": {
         "answer": "yes",
-        "evidence": "Every price is followed by the same line, 'per user a month, billed yearly'."
+        "evidence": "Every card reads 'per user a month, billed yearly' under its price."
       },
       "tiers-differences-visible": {
         "answer": "yes",
-        "evidence": "Team reads 'Everything in Starter, plus' and Enterprise 'Everything in Team, plus', each followed by only its three added features."
+        "evidence": "Team and Enterprise each carry a bold 'Everything in <previous>, plus' line followed by only their added features."
       },
       "tiers-who-it-is-for": {
         "answer": "yes",
-        "evidence": "One grey line under each name: 'Small teams trying it out', 'Growing teams that work across projects', 'Companies with security and audit needs'."
+        "evidence": "Each tier name has a one-line audience under it, such as 'Small teams trying it out' and 'Companies with security and audit needs'."
       },
       "tiers-price-row": {
         "answer": "yes",
-        "evidence": "$0, $8 and $16 are set at the same height in the three cards, so they read across as one row."
+        "evidence": "$0, $8 and $16 and their unit lines sit at the same height across the three cards."
       },
       "tiers-one-recommended": {
         "answer": "yes",
-        "evidence": "Only the Team card carries the blue outline and the 'Recommended' tag; Starter and Enterprise have neither."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The tag is the single word 'Recommended', 11 characters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "'Recommended' sits on one line inside its blue rectangle."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Recommended' is a descriptive status word, not a bare verb or number."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter of 'Recommended' is capitalised; not all caps."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word 'Recommended' carries the meaning; the card would still read as the pick without the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag's left edge lines up with the 'Team' title and the text below it at the same inset."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "The tag appears once, so there is no second fill to differ from it."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White 'Recommended' on the blue (0,94,184) fill measured about 6.4:1, above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a pricing card block, not a statistical chart; the rule cannot apply and the tier names head each card."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, so the rule cannot apply to this pricing block."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; no headline is set on this block, so the rule cannot apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart title; the rule cannot apply, and each card title opens with the tier name."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart or subtitle is drawn, so the rule cannot apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The block is not a C4 diagram; the rule cannot apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; prices still carry unit and period under each figure."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Tier names are dark (33,43,50) on the pale grey card, about 13:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each tier name sits directly above its own description, price and feature list, so the target is clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Starter', 'Team' and 'Enterprise' are reused as is in 'Everything in Starter' and 'Everything in Team'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text on the cards runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name appears; the longest label, 'Companies with security and audit needs', fits one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars in this block, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Names, prices and features are all in a humanist sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is invented; 'Single sign-on' is written out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey-blue (76,98,114) descriptor text on the (240,244,245) card measured about 5.8:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Every bullet is a short noun phrase: 'Boards and lists', 'Timeline view', 'Single sign-on', 'Phone support around the clock'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The features are not a sequence or ranking, and none is numbered."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Each feature list uses small round bullets, with no numbers."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "'Includes' and 'Everything in <tier>, plus' introduce each list in bold."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a fragment of a few words, far under one sentence."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or 'and'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Every item uses the same small dot bullet; no icon changes."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Bullet text (33,43,50) on the (240,244,245) card measured about 13:1."
-      }
-    },
-    "consulting": {
-      "tiers-levels-of-one-offer": {
-        "answer": "yes",
-        "evidence": "The three cards stack up one product: Team and Enterprise each say 'Everything in' the tier below, plus extras."
-      },
-      "tiers-at-most-five": {
-        "answer": "yes",
-        "evidence": "Only three tier cards are shown across the slide."
-      },
-      "tiers-price-order": {
-        "answer": "yes",
-        "evidence": "$0, then $8, then $16 from left to right; one direction."
-      },
-      "tiers-same-price-unit": {
-        "answer": "yes",
-        "evidence": "Each figure carries 'per user a month, billed yearly' beneath it."
-      },
-      "tiers-differences-visible": {
-        "answer": "yes",
-        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' lead the lists, leaving only added features to read."
-      },
-      "tiers-who-it-is-for": {
-        "answer": "yes",
-        "evidence": "A single grey line below each tier name says who it fits, for example 'Companies with security and audit needs'."
-      },
-      "tiers-price-row": {
-        "answer": "yes",
-        "evidence": "The three serif prices share one baseline across the cards."
-      },
-      "tiers-one-recommended": {
-        "answer": "yes",
-        "evidence": "Only Team has the bright blue frame and the 'Recommended' tag."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One word, 'Recommended', well under 20 characters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The tag text is on a single line in a compact blue box."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Recommended' is a descriptive word, not a placeholder or code."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Capital R only, then lower case."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The status is spelled out in the tag text itself, not carried by the blue alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag starts at the same left inset as the title and the rows beneath."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one tag exists, so its fill cannot vary."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on the bright blue (34,81,255) tag measured about 5.7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart here; the pricing cards are each headed by a tier name, so the rule cannot apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led statistical chart; the rule cannot apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline is drawn on this block."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title to judge; the card titles are single words that lead with the tier name."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no chart subtitle, so the rule cannot apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule cannot apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; each price still names its unit and billing period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Tier names in dark navy (5,28,44) on the (240,240,240) card measured about 15:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names Starter, Team and Enterprise head the stack that holds their own price and features."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The same tier names recur in the 'Everything in ...' lines, no synonyms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No rotated or vertical text anywhere."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name; every label fits on one line without cutting."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The block has no horizontal bars, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Tier names and descriptors are sans serif; only the dollar figures use a serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing is abbreviated; 'Single sign-on' and 'Audit log' are plain words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey descriptor text (101,101,101) on (240,240,240) measured about 5.1:1, above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All bullets are noun phrases of two to five words, such as 'Guest access' and 'Audit log'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The items are features with no order that matters, and none carries a number."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Plain bullets mark every feature."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Bold 'Includes' or 'Everything in ..., plus' sits above each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "No bullet runs past a short phrase."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet has a trailing semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "One dot bullet is used for every line; icons never change."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy bullet text on the light grey card measured about 15:1."
-      }
-    },
-    "editorial": {
-      "tiers-levels-of-one-offer": {
-        "answer": "yes",
-        "evidence": "On the cream slide the three cards form one ladder; each upper tier opens 'Everything in <tier below>, plus'."
-      },
-      "tiers-at-most-five": {
-        "answer": "yes",
-        "evidence": "Three cards only."
-      },
-      "tiers-price-order": {
-        "answer": "yes",
-        "evidence": "$0, $8, $16 rise steadily left to right."
-      },
-      "tiers-same-price-unit": {
-        "answer": "yes",
-        "evidence": "'per user a month, billed yearly' repeats under all three prices."
-      },
-      "tiers-differences-visible": {
-        "answer": "yes",
-        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' make each step's additions plain."
-      },
-      "tiers-who-it-is-for": {
-        "answer": "yes",
-        "evidence": "Each name is followed by a one-line audience, e.g. 'Growing teams that work across projects'."
-      },
-      "tiers-price-row": {
-        "answer": "yes",
-        "evidence": "The serif $0, $8 and $16 sit at the same height, forming one row."
-      },
-      "tiers-one-recommended": {
-        "answer": "yes",
-        "evidence": "Just the middle card has the rust outline and the rust 'Recommended' tag."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "'Recommended' is one word."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The tag label does not wrap and fits one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Recommended' is a descriptive status wording."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is upper case."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word itself tells the status; the rust fill is only emphasis."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag's left edge matches the left edge of the 'Team' title and its list."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "A single tag appears, in one rust colour."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Off-white on rust (167,77,38) measured about 5.3:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is shown; the rule cannot apply and each card has a name."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The block is not a finding-led chart; the rule cannot apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline exists here."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title; card names open with the key word, the tier name."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is drawn, so the rule cannot apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the unit and period are printed under each price anyway."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Tier names in near-black (35,31,28) on beige (239,232,221) measured about 13.4:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each tier name heads the group of price and features it belongs to."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Tier names are reused unchanged in 'Everything in Starter' and 'Everything in Team'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label reads horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long enough to need shortening; all sit on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Tier names and descriptors use a sans face; only the price figures are serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations at all; terms are spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey descriptor text (107,93,82) on beige measured about 5.2:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Every bullet is a noun phrase, like 'Mobile apps' and 'Email support on working days'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The features have no inherent order, and no numbers are used."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Filled round bullets mark each line."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Bold lead-ins 'Includes' and 'Everything in ..., plus' open the lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Bullets are short fragments, none a full sentence."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends with a semicolon, comma or and."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "All bullets are identical dots."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bullet text on beige measured about 13.4:1."
-      }
-    },
-    "midnight": {
-      "tiers-levels-of-one-offer": {
-        "answer": "yes",
-        "evidence": "On the dark slide the cards still read as one ladder, with 'Everything in Starter, plus' and 'Everything in Team, plus'."
-      },
-      "tiers-at-most-five": {
-        "answer": "yes",
-        "evidence": "Three tier cards."
-      },
-      "tiers-price-order": {
-        "answer": "yes",
-        "evidence": "White prices climb $0, $8, $16 from left to right."
-      },
-      "tiers-same-price-unit": {
-        "answer": "yes",
-        "evidence": "All three prices share the line 'per user a month, billed yearly'."
-      },
-      "tiers-differences-visible": {
-        "answer": "yes",
-        "evidence": "The 'Everything in <tier>, plus' lead-ins show each step's additions without cross-reading."
-      },
-      "tiers-who-it-is-for": {
-        "answer": "yes",
-        "evidence": "Grey one-line descriptors sit under each name, for example 'Small teams trying it out'."
-      },
-      "tiers-price-row": {
-        "answer": "yes",
-        "evidence": "$0, $8 and $16 are on one horizontal line across the cards."
-      },
-      "tiers-one-recommended": {
-        "answer": "yes",
-        "evidence": "Only Team has the light blue outline and the pill tag 'Recommended'."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "'Recommended' is a single word."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The pill holds the word on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Recommended' is descriptive status wording."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Capital R followed by lower case."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The pill text spells out the status, so no colour is needed to read it."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The pill is flush left with the 'Team' title and bullet text column."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "There is only one tag, in light blue."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy (14,22,38) text on the light blue (107,155,255) pill measured about 6.7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart, so the rule cannot apply; each card carries a bold name."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is drawn, so the rule cannot apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline on the block."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title; the card titles lead with the tier name."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the price unit is still shown under each figure."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white (244,246,250) names on navy (26,36,56) measured about 14:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each name heads the block of price and features beneath it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Starter' and 'Team' reappear verbatim in the 'Everything in' lines."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text sits horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; every label fits one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No bars in the block, so the rule cannot apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Everything, prices included, is set in a clean sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviation; 'Single sign-on' is written out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Muted grey-blue (154,166,186) on navy (26,36,56) measured about 6.3:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Bullets are all noun phrases such as 'Timeline view' and 'Audit log'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Features are unordered and not numbered."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "White round bullets mark each line."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Bold 'Includes' and 'Everything in ..., plus' headings introduce each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet is a short phrase."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The same dot marker is used on all lines."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white bullet text on navy measured about 14:1."
-      }
-    },
-    "neutral": {
-      "tiers-levels-of-one-offer": {
-        "answer": "yes",
-        "evidence": "Three cards of the same offer; upper tiers say 'Everything in Starter, plus' and 'Everything in Team, plus'."
-      },
-      "tiers-at-most-five": {
-        "answer": "yes",
-        "evidence": "Only three tiers sit across the slide."
-      },
-      "tiers-price-order": {
-        "answer": "yes",
-        "evidence": "$0 then $8 then $16, cheapest on the left."
-      },
-      "tiers-same-price-unit": {
-        "answer": "yes",
-        "evidence": "The unit line 'per user a month, billed yearly' is identical under each price."
-      },
-      "tiers-differences-visible": {
-        "answer": "yes",
-        "evidence": "The 'Everything in ..., plus' lines mark exactly what each step adds."
-      },
-      "tiers-who-it-is-for": {
-        "answer": "yes",
-        "evidence": "A grey one-liner under each name names the audience, such as 'Companies with security and audit needs'."
-      },
-      "tiers-price-row": {
-        "answer": "yes",
-        "evidence": "The bold prices share one row across all three cards."
-      },
-      "tiers-one-recommended": {
-        "answer": "yes",
-        "evidence": "Only Team has the blue border and the rounded 'Recommended' pill."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One word, 11 characters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The pill label stays on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Recommended' is descriptive status wording."
-      },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capital."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The status is spelled in words; the fill adds emphasis only."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The pill's left edge lines up with 'Team' and the text below it."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "One tag, one blue fill."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on blue (47,91,211) measured about 5.9:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; the rule cannot apply, and the tier names label the cards."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is drawn."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline is on the block."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title; each card title is the tier name alone."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; unit and period are given beneath each price."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black (22,25,29) names on light grey (242,244,247) measured about 16:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each name is the heading of its own card, so the target is unambiguous."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Names repeat verbatim in the lead-in lines."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; all labels fit on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no bars in this block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels and prices are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing abbreviated; words are written in full."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey descriptor (95,100,107) on (242,244,247) measured about 5.4:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All bullets are short noun phrases, e.g. 'Boards and lists' and 'Guest access'."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Features need no order, and none is numbered."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Round bullets are used throughout."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "'Includes' and 'Everything in <tier>, plus' open each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "No bullet exceeds a short phrase."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends in a semicolon, comma or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Only one bullet shape appears."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bullet text on the pale card measured about 16:1."
-      }
-    },
-    "technical": {
-      "tiers-levels-of-one-offer": {
-        "answer": "yes",
-        "evidence": "Three cards climb one ladder: Team and Enterprise start with 'Everything in <tier below>, plus'."
-      },
-      "tiers-at-most-five": {
-        "answer": "yes",
-        "evidence": "Three tiers are displayed."
-      },
-      "tiers-price-order": {
-        "answer": "yes",
-        "evidence": "$0, $8, $16 read left to right in rising order."
-      },
-      "tiers-same-price-unit": {
-        "answer": "yes",
-        "evidence": "'per user a month, billed yearly' sits under each of the three prices."
-      },
-      "tiers-differences-visible": {
-        "answer": "yes",
-        "evidence": "The lead-ins 'Everything in Starter, plus' and 'Everything in Team, plus' show what each tier adds."
-      },
-      "tiers-who-it-is-for": {
-        "answer": "yes",
-        "evidence": "One slate-blue line under each name says who the tier is for."
-      },
-      "tiers-price-row": {
-        "answer": "yes",
-        "evidence": "The heavy sans prices align on one row across the three cards."
-      },
-      "tiers-one-recommended": {
-        "answer": "yes",
-        "evidence": "Only the Team card is outlined and tagged 'Recommended'."
+        "evidence": "Only the Team card has the blue 'Recommended' tag and the blue outline."
       },
       "tag-short": {
         "answer": "yes",
@@ -857,71 +47,71 @@
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "The label stays on one line."
+        "evidence": "'Recommended' renders on one line in the tag."
       },
       "tag-status-phrase": {
         "answer": "yes",
-        "evidence": "'Recommended' is a descriptive status word."
+        "evidence": "'Recommended' is a descriptive status adjective."
       },
       "tag-sentence-case": {
         "answer": "yes",
-        "evidence": "Capital R and lower case after it."
+        "evidence": "The label is 'Recommended' with only the first letter capitalised."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "The tag text names the status itself, so it reads without its colour."
+        "evidence": "The word 'Recommended' carries the meaning without relying on the blue fill."
       },
       "tag-align-with-peers": {
         "answer": "yes",
-        "evidence": "The tag's left edge matches the title and list text edge below."
+        "evidence": "The tag is left-aligned with the tier name and text below it at the same left edge."
       },
       "tag-consistent-colour": {
         "answer": "yes",
-        "evidence": "A single dark-blue tag appears."
+        "evidence": "Only one tag is present, so there is nothing that differs in fill."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "Near-white on dark blue (36,79,159) measured about 7.5:1."
+        "evidence": "White text on a deep blue fill is well above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "This is not a statistical chart, so the rule cannot apply; tier names head each card."
+        "evidence": "This is a tier block with no statistical chart, so the rule does not apply."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "No finding-led chart exists in the block."
+        "evidence": "No finding-led chart is shown, so the rule does not apply."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "No ONS-style headline is drawn."
+        "evidence": "No ONS-style chart headline is shown, so the rule does not apply."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "No chart title; card titles lead with the tier name."
+        "evidence": "No chart title is shown, so the rule does not apply."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "No statistical subtitle is present."
+        "evidence": "No statistical chart subtitle is shown, so the rule does not apply."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The block is not a C4 diagram."
+        "evidence": "No C4 diagram is shown, so the rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Not an IBCS exhibit; each price carries its unit and period anyway."
+        "evidence": "No IBCS exhibit title is shown, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy (21,30,50) names on (238,242,248) measured about 14.8:1."
+        "evidence": "Tier names are near-black on a pale grey card and the muted subtitles are dark slate on the same card, both clearly above the thresholds."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each tier name heads the price and features it owns."
+        "evidence": "No chart labels are shown; the tier names clearly name their cards."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Starter' and 'Team' appear unchanged in the 'Everything in' lines."
+        "evidence": "No chart labels are shown; the wording is plain throughout."
       },
       "label-horizontal": {
         "answer": "yes",
@@ -929,55 +119,865 @@
       },
       "label-long-category": {
         "answer": "yes",
-        "evidence": "No long category name; everything fits on one line."
+        "evidence": "No long category names appear; every label fits on one line."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "No horizontal bars appear in this block."
+        "evidence": "No horizontal bars appear, so the rule does not apply."
       },
       "label-sans-serif": {
         "answer": "yes",
-        "evidence": "All text, including the prices, is sans serif."
+        "evidence": "Not a UK government chart, and the text is set in a sans serif anyway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviation is coined; 'Single sign-on' is spelled out."
+        "evidence": "No abbreviations appear in the labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate descriptor (70,85,110) on pale blue-grey measured about 6.7:1."
+        "evidence": "The gray 'per user a month' lines are dark enough on the pale card to pass 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets are noun phrases, e.g. 'Community support', 'Audit log', 'Timeline view'."
+        "evidence": "Items in each list are short noun phrases such as 'Boards and lists', 'Timeline view', 'Audit log'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "The features have no order and carry no numbers."
+        "evidence": "The features are not a sequence or ranking, so no numbering is needed."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Small round bullets mark the features."
+        "evidence": "Features are shown with bullet dots."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list opens under bold 'Includes' or 'Everything in ..., plus'."
+        "evidence": "Each list is introduced by 'Includes' or 'Everything in <tier>, plus'."
       },
       "list-item-one-sentence": {
         "answer": "yes",
-        "evidence": "No bullet is longer than a short phrase."
+        "evidence": "Each bullet is a short phrase, well under one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No semicolons, commas or conjunctions trail the bullets."
+        "evidence": "No bullet ends in a semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "yes",
-        "evidence": "The same tiny dot is used on every item."
+        "evidence": "Every bullet uses the same dot, so no icon change implies meaning."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bullet text on the pale card measured about 14.8:1."
+        "evidence": "Dark text on a pale grey card gives high contrast."
+      }
+    },
+    "consulting": {
+      "tiers-levels-of-one-offer": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' make the tiers nested levels of one product."
+      },
+      "tiers-at-most-five": {
+        "answer": "yes",
+        "evidence": "Three cards: Starter, Team, Enterprise."
+      },
+      "tiers-price-order": {
+        "answer": "yes",
+        "evidence": "$0, $8, $16 rise from left to right."
+      },
+      "tiers-same-price-unit": {
+        "answer": "yes",
+        "evidence": "All three prices are followed by 'per user a month, billed yearly'."
+      },
+      "tiers-differences-visible": {
+        "answer": "yes",
+        "evidence": "The 'Everything in <tier>, plus' headings show each tier's additions, with only new features listed."
+      },
+      "tiers-who-it-is-for": {
+        "answer": "yes",
+        "evidence": "Under each name sits a one-line audience, for example 'Growing teams that work across projects'."
+      },
+      "tiers-price-row": {
+        "answer": "yes",
+        "evidence": "The serif prices $0, $8, $16 align on one row, as do the unit lines."
+      },
+      "tiers-one-recommended": {
+        "answer": "yes",
+        "evidence": "Only Team has the 'Recommended' tag and the blue border."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word, 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The tag text sits on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is a descriptive adjective."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word itself says the status, independent of the bright blue fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag shares its left edge with 'Team' and the text below."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "A single tag only, so there is no inconsistency."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on saturated royal blue is roughly 5.5:1 or better."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart is shown, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline is shown."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title is shown."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle is shown."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy names on light grey cards, and mid-grey subtitles that still look above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; tier names clearly identify their cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so it does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels and names are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey 'per user a month' text on the light grey card is around 5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets are short noun phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The features have no required order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Unordered features use bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list opens with 'Includes' or 'Everything in <tier>, plus'."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a short fragment."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation or conjunctions on bullets."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All bullets are identical dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bullet text on light grey is high contrast."
+      }
+    },
+    "editorial": {
+      "tiers-levels-of-one-offer": {
+        "answer": "yes",
+        "evidence": "Team's 'Everything in Starter, plus' and Enterprise's 'Everything in Team, plus' show a ladder of one offer."
+      },
+      "tiers-at-most-five": {
+        "answer": "yes",
+        "evidence": "Three cards."
+      },
+      "tiers-price-order": {
+        "answer": "yes",
+        "evidence": "$0, $8, $16 ascend left to right."
+      },
+      "tiers-same-price-unit": {
+        "answer": "yes",
+        "evidence": "Each card says 'per user a month, billed yearly'."
+      },
+      "tiers-differences-visible": {
+        "answer": "yes",
+        "evidence": "The 'Everything in ..., plus' headings isolate what each tier adds."
+      },
+      "tiers-who-it-is-for": {
+        "answer": "yes",
+        "evidence": "A one-line audience sits under each name, e.g. 'Companies with security and audit needs'."
+      },
+      "tiers-price-row": {
+        "answer": "yes",
+        "evidence": "The three serif prices and their unit lines are level across the cards."
+      },
+      "tiers-one-recommended": {
+        "answer": "yes",
+        "evidence": "Only Team carries the rust 'Recommended' tag and outline."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag is the one word 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "It renders on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the initial R is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The text conveys the status without the rust fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag lines up with the left edge of the tier name and text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one tag appears."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark rust brown is around 6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart present, so not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title present."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names on a beige card; the brown-grey subtitles read about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; the card titles name each tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording throughout."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars shown."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Taupe unit lines on the beige card look to pass 4.5:1, though close."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are noun phrases such as 'Guest access' and 'Audit log'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Features are not ranked or sequential."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets are used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Includes' and 'Everything in ..., plus' introduce the lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Bullets are short fragments."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Same dot bullet everywhere."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on beige is high contrast."
+      }
+    },
+    "midnight": {
+      "tiers-levels-of-one-offer": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' make each tier a superset of the one before."
+      },
+      "tiers-at-most-five": {
+        "answer": "yes",
+        "evidence": "Three cards."
+      },
+      "tiers-price-order": {
+        "answer": "yes",
+        "evidence": "$0, $8, $16 rise left to right."
+      },
+      "tiers-same-price-unit": {
+        "answer": "yes",
+        "evidence": "All say 'per user a month, billed yearly'."
+      },
+      "tiers-differences-visible": {
+        "answer": "yes",
+        "evidence": "The 'Everything in ..., plus' headings show only the added features."
+      },
+      "tiers-who-it-is-for": {
+        "answer": "yes",
+        "evidence": "Each name has a one-line audience under it, e.g. 'Small teams trying it out'."
+      },
+      "tiers-price-row": {
+        "answer": "yes",
+        "evidence": "The three prices and unit lines share one row across the dark cards."
+      },
+      "tiers-one-recommended": {
+        "answer": "yes",
+        "evidence": "Only Team has the blue pill tag and outline."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word, 'Recommended'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Renders on one line inside the pill."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is a descriptive adjective."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is upper case."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word carries the meaning on its own."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The pill's left edge matches the tier name and text below."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "One tag only."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on a light blue pill is around 6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart, so not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White names on dark navy and light grey-blue subtitles, both clearly above thresholds."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; tier names clearly identify their cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Muted grey-blue unit lines on dark navy are about 6:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets are noun phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "No sequence or ranking among features."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Bullet dots are used."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list has 'Includes' or 'Everything in ..., plus' above it."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Short fragments only."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Identical dot bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy."
+      }
+    },
+    "neutral": {
+      "tiers-levels-of-one-offer": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' make a ladder of one offer."
+      },
+      "tiers-at-most-five": {
+        "answer": "yes",
+        "evidence": "Three cards."
+      },
+      "tiers-price-order": {
+        "answer": "yes",
+        "evidence": "$0, $8, $16 ascend left to right."
+      },
+      "tiers-same-price-unit": {
+        "answer": "yes",
+        "evidence": "Every price has 'per user a month, billed yearly'."
+      },
+      "tiers-differences-visible": {
+        "answer": "yes",
+        "evidence": "The 'Everything in ..., plus' headings mark what each tier adds."
+      },
+      "tiers-who-it-is-for": {
+        "answer": "yes",
+        "evidence": "One-line audience under each name, e.g. 'Growing teams that work across projects'."
+      },
+      "tiers-price-row": {
+        "answer": "yes",
+        "evidence": "$0, $8 and $16 are on one horizontal row."
+      },
+      "tiers-one-recommended": {
+        "answer": "yes",
+        "evidence": "Only Team has the blue 'Recommended' pill and outline."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is descriptive status wording."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word conveys the meaning without the colour."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The pill aligns left with the name and text below."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Only one tag."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on medium-dark blue is above 5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart, so not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and grey subtitles on very pale grey; the grey is around 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; names identify cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey unit lines on pale grey look about 5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are noun phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "No ordering among features."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Includes' or 'Everything in ..., plus' leads each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Short fragments."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Same dot on every item."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on pale grey."
+      }
+    },
+    "technical": {
+      "tiers-levels-of-one-offer": {
+        "answer": "yes",
+        "evidence": "'Everything in Starter, plus' and 'Everything in Team, plus' show nested levels of one offer."
+      },
+      "tiers-at-most-five": {
+        "answer": "yes",
+        "evidence": "Three cards."
+      },
+      "tiers-price-order": {
+        "answer": "yes",
+        "evidence": "$0, $8, $16 ascend left to right."
+      },
+      "tiers-same-price-unit": {
+        "answer": "yes",
+        "evidence": "All prices followed by 'per user a month, billed yearly'."
+      },
+      "tiers-differences-visible": {
+        "answer": "yes",
+        "evidence": "The 'Everything in ..., plus' headings isolate what each tier adds."
+      },
+      "tiers-who-it-is-for": {
+        "answer": "yes",
+        "evidence": "Each name has a one-line audience such as 'Small teams trying it out'."
+      },
+      "tiers-price-row": {
+        "answer": "yes",
+        "evidence": "The three prices sit level across the cards."
+      },
+      "tiers-one-recommended": {
+        "answer": "yes",
+        "evidence": "Only Team has the navy 'Recommended' tag and border."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "One word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "One line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is a descriptive adjective."
+      },
+      "tag-sentence-case": {
+        "answer": "yes",
+        "evidence": "Only the first letter is capitalised."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word carries the status independent of fill."
+      },
+      "tag-align-with-peers": {
+        "answer": "yes",
+        "evidence": "The tag's left edge matches the tier name and text."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "One tag only."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy-blue is well above 7:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart, so not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS-style headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No chart title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy names and slate subtitles on a pale blue-grey card."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; names identify cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate unit lines on pale card are above 6:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are noun phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "No ordering among features."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "'Includes' or 'Everything in ..., plus' above each list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Short fragments."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Same dot throughout."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on pale card."
       }
     }
   }

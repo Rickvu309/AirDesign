@@ -62,9 +62,8 @@ describe("a block's size", () => {
               const large = { ...at, w: Math.min(w * 1.5, room.w), h: Math.min(h * 1.5, room.h) }
               remove({ target: own })
               ;[{ ...at, ...${JSON.stringify(minimum)} }, { ...at, w, h }, large].map((box) => {
-                const placed = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box })
+                const placed = insert({ kind: "block", block: "${block}", parent: insert({ kind: "slide" }), box })
                 const { problems, box: drawn } = get({ target: placed })
-                remove({ target: placed })
                 return { problems, pastTheBody: Math.max(0, Math.ceil(drawn.h - room.h)) }
               })
             `,
@@ -77,6 +76,7 @@ describe("a block's size", () => {
               problems: ignoringEmptyPictures(size.problems),
             }))
             expect(drawn, `${block} in ${style}`).toEqual([fits, fits, fits])
+            expect(ignoringEmptyPictures(answer.fields.problems ?? []), `${block} in ${style}`).toEqual([])
           },
         )
       })
