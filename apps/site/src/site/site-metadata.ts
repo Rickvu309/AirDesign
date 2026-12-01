@@ -1,0 +1,148 @@
+import { signInPaths, signOutPaths } from "@airdesign/catalog"
+
+export const siteOrigin = "https://airdesign.app"
+export const siteName = "AirDesign"
+
+export const socialCard = {
+  path: "/og-image.png",
+  url: `${siteOrigin}/og-image.png`,
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "AirDesign: Clarity is the edge. Free deck design for you, Aira, Claude, and Codex.",
+} as const
+
+const organizationLogo = `${siteOrigin}/apple-touch-icon.png`
+
+export type SiteRoute = "/" | "/sign-in" | "/sign-in/check" | "/sign-in/expired" | "/privacy" | "/terms"
+
+export type PageMetadata = {
+  readonly route: SiteRoute
+  readonly indexable: boolean
+  readonly title: string
+  readonly description: string
+  readonly shareTitle?: string
+  readonly shareDescription?: string
+}
+
+export const pageMetadata: Record<SiteRoute, PageMetadata> = {
+  "/": {
+    route: "/",
+    indexable: true,
+    title: "AirDesign · Free AI deck design with Aira, Claude and Codex",
+    description:
+      "Create clear decks fast with Aira, Claude, or Codex over MCP. Free unlimited decks, browser slide editing, and PDF export.",
+    shareTitle: "AirDesign · Free AI deck design",
+    shareDescription:
+      "So clear the CEO puts the phone down. Build decks with Aira, Claude, or Codex and export to PDF for free.",
+  },
+  "/sign-in": {
+    route: "/sign-in",
+    indexable: true,
+    title: "Sign in · AirDesign",
+    description:
+      "Sign in or create your free AirDesign account with your email to build decks with Aira, Claude, or Codex.",
+    shareTitle: "Sign in · AirDesign",
+    shareDescription: "Sign in or create your free AirDesign account with your email.",
+  },
+  "/sign-in/check": {
+    route: "/sign-in/check",
+    indexable: false,
+    title: "Check your email · AirDesign",
+    description: "Enter the 6-digit code or open the sign-in link sent to your email.",
+  },
+  "/sign-in/expired": {
+    route: "/sign-in/expired",
+    indexable: false,
+    title: "This sign-in link no longer works · AirDesign",
+    description: "Request a new sign-in link to access your AirDesign account.",
+  },
+  "/privacy": {
+    route: "/privacy",
+    indexable: true,
+    title: "Privacy Policy · AirDesign",
+    description: "How AirDesign handles your email, decks, uploaded files, and Aira turns.",
+  },
+  "/terms": {
+    route: "/terms",
+    indexable: true,
+    title: "Terms of Service · AirDesign",
+    description: "Terms of Service for using AirDesign, Aira, and connected MCP agents.",
+  },
+}
+
+const allRoutes = Object.keys(pageMetadata) as SiteRoute[]
+
+export function canonicalUrlFor(route: SiteRoute): string {
+  return route === "/" ? `${siteOrigin}/` : `${siteOrigin}${route}/`
+}
+
+export function indexableRoutes(): SiteRoute[] {
+  return allRoutes.filter((route) => pageMetadata[route].indexable)
+}
+
+export function renderRobotsTxt(): string {
+  const disallowed = [...signInPaths, ...signOutPaths, "/version"]
+  return [
+    "User-agent: *",
+    "Allow: /",
+    ...disallowed.map((path) => `Disallow: ${path}`),
+    "",
+    `Sitemap: ${siteOrigin}/sitemap.xml`,
+    "",
+  ].join("\n")
+}
+
+export function renderSitemapXml(): string {
+  const entries = indexableRoutes()
+    .map((route) => `  <url>\n    <loc>${canonicalUrlFor(route)}</loc>\n  </url>`)
+    .join("\n")
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    entries,
+    "</urlset>",
+    "",
+  ].join("\n")
+}
+
+export function structuredDataFor(route: SiteRoute): Record<string, unknown> | null {
+  if (route !== "/") return null
+  const home = pageMetadata["/"]
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteOrigin}/#organization`,
+        name: siteName,
+        url: `${siteOrigin}/`,
+        logo: organizationLogo,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteOrigin}/#website`,
+        name: siteName,
+        url: `${siteOrigin}/`,
+        description: home.description,
+        publisher: { "@id": `${siteOrigin}/#organization` },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteOrigin}/#app`,
+        name: siteName,
+        url: `${siteOrigin}/`,
+        applicationCategory: "DesignApplication",
+        operatingSystem: "Web",
+        description: home.description,
+        image: socialCard.url,
+        publisher: { "@id": `${siteOrigin}/#organization` },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+    ],
+  }
+}

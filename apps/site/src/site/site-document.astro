@@ -1,15 +1,28 @@
 ---
 import tokens from "@airdesign/theme/tokens.css?raw";
+import {
+  canonicalUrlFor,
+  pageMetadata,
+  siteName,
+  socialCard,
+  structuredDataFor,
+  type SiteRoute,
+} from "./site-metadata";
 import "./site-theme.css";
 
 interface Props {
-  title: string;
-  description?: string;
+  route: SiteRoute;
   top?: "background" | "canvas";
 }
 
-const { title, description, top = "background" } = Astro.props;
+const { route, top = "background" } = Astro.props;
 const topColor = new RegExp(`--${top}:\\s*(#[0-9a-fA-F]{6})`).exec(tokens)?.[1] ?? "";
+const metadata = pageMetadata[route];
+const canonicalUrl = canonicalUrlFor(route);
+const shareTitle = metadata.shareTitle ?? metadata.title;
+const shareDescription = metadata.shareDescription ?? metadata.description;
+const structuredData = structuredDataFor(route);
+const serializedStructuredData = structuredData ? JSON.stringify(structuredData).replaceAll("<", "\\u003c") : null;
 ---
 
 <!doctype html>
@@ -20,11 +33,31 @@ const topColor = new RegExp(`--${top}:\\s*(#[0-9a-fA-F]{6})`).exec(tokens)?.[1] 
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content={topColor} />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content={topColor} />
-    {description && <meta name="description" content={description} />}
+    <title>{metadata.title}</title>
+    <meta name="description" content={metadata.description} />
+    {!metadata.indexable && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
+    <meta property="og:image" content={socialCard.url} />
+    <meta property="og:image:secure_url" content={socialCard.url} />
+    <meta property="og:image:type" content={socialCard.type} />
+    <meta property="og:image:width" content={String(socialCard.width)} />
+    <meta property="og:image:height" content={String(socialCard.height)} />
+    <meta property="og:image:alt" content={socialCard.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={shareDescription} />
+    <meta name="twitter:image" content={socialCard.url} />
+    <meta name="twitter:image:alt" content={socialCard.alt} />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon-art.svg" />
-    <title>{title}</title>
+    {serializedStructuredData && <script type="application/ld+json" set:html={serializedStructuredData} />}
   </head>
   <body>
     <slot />

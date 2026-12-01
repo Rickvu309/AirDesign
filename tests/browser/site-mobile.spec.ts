@@ -52,6 +52,64 @@ test("every built page keeps zoom on, reaches under the notch, answers the keybo
   expect(findings).toEqual([])
 })
 
+test("every built page ships canonical, Open Graph, Twitter Card, crawl rules, and social card assets", async ({
+  request,
+}) => {
+  const built = pagesIn(site.dist)
+  const expectedCanonical = (path: string) =>
+    path === "/" ? "https://airdesign.app/" : `https://airdesign.app${path}/`
+
+  for (const { path, html } of built) {
+    const canonical = expectedCanonical(path)
+    expect(html, `${path} canonical`).toContain(`<link rel="canonical" href="${canonical}">`)
+    expect(html, `${path} description`).toMatch(/<meta name="description" content="[^"]{30,}">/)
+    expect(html, `${path} og:url`).toContain(`<meta property="og:url" content="${canonical}">`)
+    expect(html, `${path} og:type`).toContain('<meta property="og:type" content="website">')
+    expect(html, `${path} og:site_name`).toContain('<meta property="og:site_name" content="AirDesign">')
+    expect(html, `${path} og:image`).toContain(
+      '<meta property="og:image" content="https://airdesign.app/og-image.png">',
+    )
+    expect(html, `${path} og:image:width`).toContain('<meta property="og:image:width" content="1200">')
+    expect(html, `${path} og:image:height`).toContain('<meta property="og:image:height" content="630">')
+    expect(html, `${path} twitter:card`).toContain('<meta name="twitter:card" content="summary_large_image">')
+    expect(html, `${path} twitter:image`).toContain(
+      '<meta name="twitter:image" content="https://airdesign.app/og-image.png">',
+    )
+
+    const shouldHide = path === "/sign-in/check" || path === "/sign-in/expired"
+    if (shouldHide) {
+      expect(html, `${path} robots`).toContain('<meta name="robots" content="noindex, nofollow">')
+    } else {
+      expect(html, `${path} robots`).not.toContain("noindex")
+    }
+  }
+
+  const homeHtml = built.find((page) => page.path === "/")?.html ?? ""
+  const jsonLdMatch = homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  expect(jsonLdMatch).not.toBeNull()
+  const jsonLd = JSON.parse(jsonLdMatch?.[1] ?? "{}") as { "@graph"?: { "@type"?: string }[] }
+  expect(jsonLd["@graph"]?.map((node) => node["@type"])).toEqual(["Organization", "WebSite", "SoftwareApplication"])
+
+  const robotsResponse = await request.get(`${site.origin}/robots.txt`)
+  expect(robotsResponse.status()).toBe(200)
+  expect(await robotsResponse.text()).toContain("Sitemap: https://airdesign.app/sitemap.xml")
+
+  const sitemapResponse = await request.get(`${site.origin}/sitemap.xml`)
+  expect(sitemapResponse.status()).toBe(200)
+  const sitemapText = await sitemapResponse.text()
+  expect(sitemapText).toContain("<loc>https://airdesign.app/</loc>")
+  expect(sitemapText).toContain("<loc>https://airdesign.app/privacy/</loc>")
+  expect(sitemapText).not.toContain("/sign-in/check")
+
+  const cardResponse = await request.get(`${site.origin}/og-image.png`)
+  expect(cardResponse.status()).toBe(200)
+  const cardBytes = await cardResponse.body()
+  expect(cardBytes.subarray(0, 8)).toEqual(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
+  expect(cardBytes.readUInt32BE(16)).toBe(1200)
+  expect(cardBytes.readUInt32BE(20)).toBe(630)
+  expect(cardBytes.length).toBeLessThanOrEqual(300_000)
+})
+
 test("the page pads its edges with all four safe-area insets", () => {
   const css = stylesOf(site.dist, pagesIn(site.dist).find((page) => page.path === "/")?.html ?? "")
   for (const side of ["top", "right", "bottom", "left"]) expect(css).toContain(`safe-area-inset-${side}`)

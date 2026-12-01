@@ -4,10 +4,11 @@ import SiteDocument from "../site/site-document.astro";
 import { legalFacts } from "./legal-facts";
 
 interface Props {
+  route: "/privacy" | "/terms";
   title: string;
 }
 
-const { title } = Astro.props;
+const { route, title } = Astro.props;
 const links = [
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
@@ -15,7 +16,7 @@ const links = [
 ];
 ---
 
-<SiteDocument title={`${title} · AirDesign`}>
+<SiteDocument route={route}>
   <div class="flex min-h-dvh flex-col bg-background">
     <header class="page-column flex h-16 items-center">
       <a class="touch-target pressable justify-start gap-2.5" href="/">
