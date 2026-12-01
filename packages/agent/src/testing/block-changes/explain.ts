@@ -1,4 +1,9 @@
 export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "business-model-canvas": {
+    heading: "Campus operators pay for on-site bike servicing",
+    customers: "Campus operators",
+    revenue: "",
+  },
   "causal-loop": { topic: "What sustains demand?" },
   "concentric-circles": {
     rings: [{ name: "Health system" }, { name: "Trust" }, { name: "Hospital" }, { name: "Ward" }],
@@ -37,6 +42,15 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
       { name: "Routing", causes: "" },
     ],
     note: "",
+  },
+  "five-forces": {
+    heading: "Rail is the strongest pressure on short UK routes",
+    buyersRating: "weak",
+    buyers: "Limited fare choice",
+    substitutesRating: "strong",
+    substitutes: "Fast city-centre trains",
+    strongest: "substitutes",
+    suppliers: "",
   },
   framework: {
     model: "Digital strategy: three pillars and their enablers",

@@ -1,5 +1,7 @@
 {
   "part.panel.inset": "{inset.text}",
+  "part.panel.inset.compact": "{space.100}",
+  "part.panel.gap.compact": "{space.100}",
   "part.panel.gap": "{gap.related}",
   "part.panel.radius": "{radius.card}",
   "part.panel.weight": "{stroke.thin}"

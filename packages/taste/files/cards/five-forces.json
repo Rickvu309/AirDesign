@@ -1,0 +1,137 @@
+{
+  "name": "five-forces",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Explain what puts pressure on industry profitability, with rivalry at the center and four surrounding forces. Use it for one defined industry. A competitor grid compares individual firms.",
+  "references": [
+    {
+      "title": "Michael E. Porter, The Five Competitive Forces That Shape Strategy, Harvard Business Review, January 2008",
+      "url": "https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy",
+      "page": 5,
+      "what was measured": "Original HBR figure, The Five Forces That Shape Industry Competition. Five named force marks, four inward pressure arrows; center rivalry mark contains circular arrows, which are excluded from the pressure-arrow count."
+    },
+    {
+      "title": "OpenStax, Principles of Management, §8.4 A Firm’s Micro Environment: Porter’s Five Forces",
+      "url": "https://openstax.org/books/principles-management/pages/8-4-a-firms-micro-environment-porters-five-forces",
+      "page": null,
+      "what was measured": "Exhibit 8.6, 1074 × 1073 raster. Five circular force marks (central rivalry), four double-headed sustaining connections. Count each shaft once. Outward heads are absent from Porter’s original."
+    },
+    {
+      "title": "Athousaki, Sustainability in the Commercial Air Transport System, Coventry University, Figure 2-2 (adapted from IATA 2011)",
+      "url": "https://pure.coventry.ac.uk/ws/portalfiles/portal/82511398/Athousaki2020PhD.pdf",
+      "page": 57,
+      "what was measured": "Printed p. 39, Figure 2-2, airline industry. Five named force marks, four bold inward arrows, qualitative ratings beside the five forces. PDF raster placed in a 411.6 × 331.8 pt panel. Faint circular guides excluded."
+    }
+  ],
+  "rules": [
+    {
+      "id": "five-forces-five",
+      "rule": "Are industry rivalry, threat of new entrants, threat of substitutes, supplier power and buyer power each present once?",
+      "source": {
+        "id": "W3-EP-PORTER-FIVE-FORCES",
+        "section": "The Five Forces That Shape Industry Competition"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "five-forces-scope",
+      "rule": "Does the title or scope note identify the industry and geographic or product boundaries where they materially change the analysis?",
+      "source": {
+        "id": "W3-EP-PORTER-FIVE-FORCES",
+        "section": "Defining the Relevant Industry (\"The boundaries of an industry consist of two primary dimensions\": the scope of products or services and geographic scope)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "five-forces-pressure",
+      "rule": "Do four surrounding pressures converge on rivalry among existing competitors in the center?",
+      "source": {
+        "id": "W3-EP-PORTER-FIVE-FORCES",
+        "section": "Figure \"The Five Forces That Shape Industry Competition\" (printed p. 4): rivalry among existing competitors in the centre, four arrows pointing in from new entrants, suppliers, buyers and substitutes"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "five-forces-substitutes",
+      "rule": "Where substitutes are named, do they meet the same underlying need in a different way from the products of the defined industry?",
+      "source": {
+        "id": "W3-EP-PORTER-FIVE-FORCES",
+        "section": "The threat of substitutes (\"A substitute performs the same or a similar function as an industry's product by a different means\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "five-forces-drivers",
+      "rule": "When forces are rated or singled out, does each rating say strong or weak with the driver behind it, so the strongest force or forces stand out?",
+      "source": {
+        "id": "W3-EP-PORTER-FIVE-FORCES",
+        "section": "Typical Steps in Industry Analysis (\"Assess the underlying drivers of each competitive force to determine which forces are strong and which are weak and why\") and Forces That Shape Competition (\"The strongest competitive force or forces determine the profitability of an industry\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "five-forces-evidence-limit",
+      "rule": "Does each force carry at most two short evidence points, with a visibly identified gap for a force still to be assessed?",
+      "source": {
+        "id": "W3-EP-PORTER-FIVE-FORCES",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1157 × 666 px (estimate)",
+      "expected": "Declare 1157 × 666 px for five forces with a name and one one-line evidence point each. Three 319 px columns hold the names in two lines at 28 px bold (“Bargaining power” 245 px, “of suppliers” 167 px in Geist) with two 76 px link corridors and 48 px outer room. Three 156 px tiers (two-line name, one 24 px evidence line, padding) and two 75 px corridors leave 48 px for the scope line. Text-fit estimate in Geist, the widest shipped font, not yet rendered. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two assessed forces",
+      "expected": "Retain all five force positions and mark the three unassessed ones. If the point is just a comparison between two pressures, use comparison."
+    },
+    {
+      "case": "Five forces with two evidence points each (the most)",
+      "expected": "Two evidence points per force need wider nodes: five 460 px nodes keep “Bargaining power of suppliers” (417 px at 28 px bold) on one line and each 24 px point on one line, so the block needs about 1580 × 580 px (estimate), which only the 16:9 body holds. On 4:3 keep one point per force and move the rest to a supporting slide. Lead with the strongest force."
+    },
+    {
+      "case": "Long industry or force evidence",
+      "expected": "Wrap the boundary statement above the graph and keep the canonical force names. Shorten evidence into comparable phrases."
+    },
+    {
+      "case": "Missing force assessment",
+      "expected": "Label the force “Not assessed”. Reserve “low” for a supported low-pressure assessment."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse a single diagram for several industries or more than two points per force. Split by industry or show a one-force evidence slide."
+    }
+  ],
+  "measures": [
+    {
+      "id": "five-forces-force-count",
+      "what": "Drawn force positions",
+      "how": "Count unique force nodes, including the central rivalry node.",
+      "min": 5,
+      "max": 5,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 5, 5, 5. Canonical semantic measure."
+    },
+    {
+      "id": "five-forces-pressure-links",
+      "what": "Direct pressure shafts",
+      "how": "Count individual shafts joining a perimeter force to center. Exclude central circular rivalry arrows.",
+      "min": 4,
+      "max": 4,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 4, 4, 4. Arrow directions follow Porter for this block; OpenStax’s exhibit draws double heads."
+    },
+    {
+      "id": "five-forces-axis-offset",
+      "what": "Largest cross-axis offset from the rivalry center",
+      "how": "Read each force box center. Measure the horizontal offset of the top and bottom force centers from rivalry and the vertical offset of the left and right force centers from rivalry. Report the largest absolute offset.",
+      "min": 0,
+      "max": 1,
+      "unit": "px",
+      "basis": "Porter’s original figure arranges the four pressures on the two axes through rivalry. Allow one pixel for rounding of layout coordinates."
+    }
+  ]
+}

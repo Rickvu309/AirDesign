@@ -1,0 +1,552 @@
+{
+  "block": "five-forces",
+  "definition": "sha256:f99f818c5dfb232845453cd4ef7add1d5733e8a082a8278f9fb6aa97f02155a8",
+  "checklist": "sha256:dccdf4ec2972502baa0ddf4503b83ece3d886b4ef4a32495ef9bd65a257d6344",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "Rivalry, new entrants, substitutes, supplier power and buyer power each appear as one box."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Scheduled passenger airlines · UK domestic routes', naming industry and geography."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Four boxes sit around Industry rivalry with arrows pointing into the centre box."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "Substitutes box names direct rail routes, which meet the same travel need differently from flights."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Each box says Strong or Weak with a driver; Buyer power is outlined and labelled 'Strong (highest)'."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "Each force carries a single short evidence point; none is left unassessed."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Buyers have the upper hand on short UK flights' sits top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states buyers dominate, matching the highlighted Buyer power box."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key finding, 'Buyers have the upper hand'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives sector and UK coverage; the diagram has no numeric measure or period to state."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and mid-grey subtitle on white read clearly above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold label names its own force and sits inside that box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same plain terms as the title and notes, for example 'Buyer power' and 'Buyers'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long; the longest, 'Threat of new entrants', fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars in this block."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey-blue boxes has strong contrast."
+      }
+    },
+    "consulting": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "All five forces appear once: centre rivalry plus entrants, substitutes, suppliers and buyers."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Scheduled passenger airlines · UK domestic routes' sets industry and geography."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Arrows from the four outer boxes point into the central Industry rivalry box."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "'Few direct rail routes' names rail, which serves the same travel need differently."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Every rating is Strong or Weak with a driver; Buyer power is outlined in blue and marked highest."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "One short evidence point per force, no gaps."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Clear bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says buyers have the upper hand, which the highlighted box shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key finding comes first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names sector and UK coverage; no numeric measure to state."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so it does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so it does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white are above AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label names its box's force."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms match between title, labels and notes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels; all fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars shown."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on light grey boxes is high contrast."
+      }
+    },
+    "editorial": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "Five boxes, one for each force, with rivalry in the centre."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle gives scheduled passenger airlines and UK domestic routes."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Four arrows converge on the central rivalry box."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "Rail routes are named as the substitute for the same journey need."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Strong/Weak plus a driver in each box; Buyer power has a rust outline and 'Strong (highest)'."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "Each force has one short evidence point."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title on cream background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states buyers dominate, consistent with the outlined Buyer power box."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Buyers have the upper hand'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives sector and UK scope; no measure or period applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and mid-brown-grey subtitle on cream are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold label names the force in its box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms are consistent with the title and notes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short enough to sit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige boxes reads clearly."
+      }
+    },
+    "midnight": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "All five forces appear exactly once on the dark slide."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle names scheduled passenger airlines and UK domestic routes."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Arrows from the four outer boxes point into the centre rivalry box."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "Direct rail routes are named as the alternative for the same travel need."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Each box gives Strong or Weak and a driver; Buyer power has a blue outline and 'highest'."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "One short point per force."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title on navy background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the highlighted Buyer power finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Finding comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives sector and UK scope; nothing numeric to state."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on dark navy exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label clearly names its force."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms are consistent across title and boxes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy boxes is high contrast."
+      }
+    },
+    "neutral": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "Centre rivalry plus four surrounding forces, each shown once."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle states scheduled passenger airlines and UK domestic routes."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Four arrows lead into the central Industry rivalry box."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "Rail is the named substitute and meets the same journey need."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Strong/Weak with drivers throughout; Buyer power outlined blue and marked highest."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "Each force has a single short evidence point."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says buyers hold the upper hand, visible in the highlighted box."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with the key claim about buyers."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives sector and UK coverage; no numeric measure shown."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey subtitle on white meet AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit inside the box they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same plain terms in title and boxes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All labels short and on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey boxes is high contrast."
+      }
+    },
+    "technical": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "All five forces present once, rivalry in the centre."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle gives scheduled passenger airlines and UK domestic routes."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Arrows from the four surrounding boxes point at the central rivalry box."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "Direct rail routes named as the substitute for the same travel need."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Each box rates Strong or Weak with a driver; Buyer power is outlined and labelled highest."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "One short evidence point per force."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline gives the finding that matches the highlighted Buyer power box."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names sector and UK scope; no measure or period applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label names its box's force."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms are consistent and plain."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale blue-grey boxes is high contrast."
+      }
+    }
+  }
+}

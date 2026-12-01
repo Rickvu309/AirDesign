@@ -1,0 +1,552 @@
+{
+  "block": "five-forces",
+  "definition": "sha256:f99f818c5dfb232845453cd4ef7add1d5733e8a082a8278f9fb6aa97f02155a8",
+  "checklist": "sha256:dccdf4ec2972502baa0ddf4503b83ece3d886b4ef4a32495ef9bd65a257d6344",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "Five cards each name a distinct force: Industry rivalry, Threat of new entrants, Threat of substitutes, Supplier power and Buyer power."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "The scope line reads ‘Scheduled passenger airlines · UK domestic routes’ and the headline specifies short UK flights."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Four arrows point inward to Industry rivalry from entrants above, substitutes below, suppliers left and buyers right."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "The substitutes card cites direct rail routes, which serve the domestic passenger travel need by train."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Every card pairs Strong or Weak with a reason, and Buyer power is outlined and marked ‘Strong (highest)’ for low switching costs."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "Each of the five assessed forces has one short driver, from ‘Scarce airport slots’ to ‘Few direct rail routes’."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold headline ‘Buyers have the upper hand on short UK flights’ sits above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says buyers have the upper hand, matching the blue-outlined Buyer power card marked ‘Strong (highest)’."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with ‘Buyers have the upper hand’ and follows with the route scope."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the airline segment and geography for a qualitative diagram of force ratings."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The five force cards and inward arrows form an industry analysis, with no C4 architecture view shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and scope introduce a competitive-forces diagram with qualitative ratings and no financial measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled contrast against the white background is 14.4:1 for the headline and 6.4:1 for the scope line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Supplier power labels the left card, and the same in-card placement ties the other four headings to their own ratings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline’s ‘Buyers’ matches the ‘Buyer power’ label on the highlighted card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All five force headings and rating lines read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest headings, including ‘Threat of new entrants’, fit in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The layout uses labeled cards connected by arrows and shows no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The force headings use sans serif letterforms throughout the diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The five force names are written out and the geographic abbreviation ‘UK’ appears in both the headline and scope."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headings and rating text sample at 13.0:1 against the light blue-gray card fill."
+      }
+    },
+    "consulting": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "Industry rivalry is named once in the middle, with one card each for new entrants, substitutes, supplier power and buyer power."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle sets the industry and geography as scheduled passenger airlines on UK domestic routes."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "The gray arrowheads above, below, left and right all point toward the Industry rivalry card."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "The bottom card names rail routes as a substitute for getting passengers across the domestic routes covered by the slide."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "All five cards give a strength and a driver, and the blue outline and bold ‘Strong (highest)’ emphasize buyer power from low switching costs."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "Each assessed card has a single brief explanation, including ‘Overlapping routes’ for rivalry."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The largest bold text above the scope line is ‘Buyers have the upper hand on short UK flights’."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The upper-hand headline expresses the same finding as the highest rating in the buyer card."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline fits the limit at nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts buyer advantage before ‘on short UK flights’."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the segment and geographic coverage for the qualitative ratings, which are displayed without a statistical series."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The diagram consists of competitive forces and their drivers, with no C4 system or container view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide presents competitive pressures as Strong or Weak, with no financial measure or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline samples at 17.4:1 and the gray scope line at 5.8:1 against the slide background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold force label sits inside its own gray card directly above the rating it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The highlighted label ‘Buyer power’ names the same buyers described in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label and driver is set on a horizontal baseline, including those on the vertical branches."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both ‘Threat of new entrants’ and ‘Threat of substitutes’ are visible in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The five rectangles contain force text and the gaps contain arrows, with no horizontal bar series."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The bold gray-card labels are set in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels spell out terms such as ‘Threat of substitutes’ and introduce no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The force names and their rating lines sample at 15.2:1 against the gray cards."
+      }
+    },
+    "editorial": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "The five cream cards show one each of Supplier power, Threat of new entrants, Industry rivalry, Buyer power and Threat of substitutes."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "The scope line specifies ‘Scheduled passenger airlines · UK domestic routes’ beneath the headline about short UK flights."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "The brown-gray arrows on each side of the center point into Industry rivalry, including the upward arrow from substitutes."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "‘Few direct rail routes’ identifies a different mode for the same passenger trips."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Strong or Weak precedes a driver in every card, and the rust outline and bold ‘Strong (highest)’ distinguish Buyer power, driven by low switching costs."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "There is one short driver per force, such as ‘Two aircraft makers’ for the assessed supplier card."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent line above the scope reads ‘Buyers have the upper hand on short UK flights’."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline’s buyer advantage matches the highlighted card’s ‘Strong (highest)’ rating."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "‘Buyers have the upper hand’ precedes the geographic and product context."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the segment and geography for the qualitative force analysis."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows competitive pressures on industry rivalry and contains no C4 architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit uses qualitative force ratings and drivers, with no financial unit or period on display."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the warm off-white canvas, sampled headline contrast is 15.4:1 and subtitle contrast is 6.0:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each cream rectangle contains its own bold force name directly above its evidence."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Buyer power card and the headline both use ‘buyer’ for the same group."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text on every card is horizontal, including the top and bottom cards."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full label ‘Threat of new entrants’ fits on one line, as do the other four."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels appear within cards, and no horizontal data bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The cream-card headings use sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Phrases such as ‘Threat of new entrants’ and ‘Two aircraft makers’ appear in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark force labels and rating text sample at 13.4:1 on the cream fill."
+      }
+    },
+    "midnight": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "There is one labeled card per force, with entrants above rivalry, substitutes below it, suppliers left and buyers right."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "The muted blue-gray scope line identifies scheduled passenger airlines on UK domestic routes."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Four pale arrows point toward the central Industry rivalry card from all four surrounding cards."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "The bottom card cites direct rail routes as another way passengers can make the trip."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "The ratings range from Weak for scarce airport slots or few direct rail routes to Strong with a driver on each remaining card, with Buyer power bolded as highest."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "All five forces are assessed, each with one concise driver such as ‘Low switching costs’."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bright bold headline about buyers on short UK flights is clearly placed above the force cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives buyers the upper hand and the blue-outlined Buyer power card confirms the highest rating."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline uses nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words state buyer advantage before the title gives the route context."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the industry and geographic boundaries for the qualitative ratings."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The view shows five competitive forces rather than C4 software architecture."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The visible ratings are qualitative force strengths, with no financial measure on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against the dark canvas, sampled contrast is 16.7:1 for the bright headline and 7.4:1 for the muted subtitle."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each light force heading is inside the corresponding rounded card above its own rating."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The ‘Buyer power’ label applies the same buyer term as ‘Buyers have the upper hand’."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All the light force labels and rating lines read left to right on horizontal lines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The top card shows ‘Threat of new entrants’ in full without wrapping or truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The text is contained in force cards, with no labels beside horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Each force heading is rendered in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All five label headings use full words and ‘UK’ is shared by the headline and scope line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light card labels and rating text sample at 14.3:1 against their dark blue fill."
+      }
+    },
+    "neutral": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "Industry rivalry, Threat of new entrants, Threat of substitutes, Supplier power and Buyer power each label a single card."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "Scheduled passenger airlines and UK domestic routes are named explicitly in the scope line."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "Arrowheads between the rounded cards point down, up, right and left into Industry rivalry."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "The substitutes evidence points to direct rail routes for the same domestic passenger travel need."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "Each force pairs its rating with a driver, and buyer power stands out through the blue border and ‘Strong (highest)’ next to low switching costs."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "Every card is rated and has just one short reason, including ‘Scarce airport slots’ for new entrants."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline about buyers on short UK flights appears above the scope and cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the main finding shown by the highlighted Buyer power card and its highest rating."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with buyer advantage and ends with short UK flights."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The scope line gives segment and geography for a diagram with qualitative judgments."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows competitive pressures around industry rivalry and has no C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The five ratings describe competitive pressure, with no financial reporting measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline samples at 17.6:1 and the gray subtitle at 6.0:1 against the white canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The rounded boundaries group each force label with its rating, including the highlighted buyer card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The term ‘Buyer’ in the card agrees with ‘Buyers’ in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All five force headings and the evidence beneath them use horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Even the longest force names fit in full with room to spare inside the cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The figure has five labeled cards and four directional arrows, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The force labels on the pale cards use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The force names and drivers introduce no shortened terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark force headings and rating lines sample at 16.0:1 against the light gray fill."
+      }
+    },
+    "technical": {
+      "five-forces-five": {
+        "answer": "yes",
+        "evidence": "The diagram shows one Industry rivalry card and one each for the entrant, substitute, supplier and buyer forces."
+      },
+      "five-forces-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle names scheduled passenger airlines and narrows the analysis to UK domestic routes."
+      },
+      "five-forces-pressure": {
+        "answer": "yes",
+        "evidence": "The four slate arrowheads point inward to the card labeled ‘Industry rivalry’ at the center."
+      },
+      "five-forces-substitutes": {
+        "answer": "yes",
+        "evidence": "The substitute cited is direct rail, another way to carry passengers between destinations."
+      },
+      "five-forces-drivers": {
+        "answer": "yes",
+        "evidence": "All five forces have Strong or Weak ratings and reasons, with the outlined Buyer power card putting ‘Strong (highest)’ in bold before low switching costs."
+      },
+      "five-forces-evidence-limit": {
+        "answer": "yes",
+        "evidence": "Every force displays one short supporting reason, including ‘Overlapping routes’ in the center card."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold line at the top of the exhibit reads ‘Buyers have the upper hand on short UK flights’."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The buyer advantage in the headline agrees with the one force explicitly labeled highest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible headline comes to nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first phrase gives the buyer finding before mentioning short UK flights."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The visible scope line covers the product and geography for a qualitative rating diagram."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The central rivalry and four market pressures make this a competitive-forces exhibit with no C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide presents market pressures with Strong or Weak ratings and contains no financial quantities."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Sampled contrast on the pale canvas is 15.9:1 for the headline and 7.2:1 for the scope line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold label in each pale blue-gray card sits right above the rating and driver it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The highlighted ‘Buyer power’ heading and the main headline refer to buyers by the same term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The names and descriptions in all five cards sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longer ‘Threat of new entrants’ and ‘Threat of substitutes’ labels appear in full on one line each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram uses text inside cards, with no horizontal bar labels visible."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The force headings use clean sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headings and reasons spell out their terms, and ‘UK’ is already used in the headline and scope."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headings and rating lines sample at 14.8:1 against the pale blue-gray cards."
+      }
+    }
+  }
+}

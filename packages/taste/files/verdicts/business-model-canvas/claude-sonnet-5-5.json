@@ -1,0 +1,552 @@
+{
+  "block": "business-model-canvas",
+  "definition": "sha256:eeba55c40124096ffb2b308b7c0392d9ad815004b2e62cb385857f35a37d9cd1",
+  "checklist": "sha256:7856b917aba7444830bce81f3f4f70e09efc5d81f7ddd2c474c304d60df421bb",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine named areas once each: Value Propositions centre, Relationships/Channels/Segments right, Partners/Activities/Resources left, Cost and Revenue across the bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "'Repairs at work, Less downtime' sit beside segments 'Office employers, Campus operators'."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels (Direct sales, HR referrals) are separate from Relationships (Account manager, Service reminders)."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Resources (Mechanics, Vans), Activities (Repairs, Inspections) and Partners (Parts dealers, Bike shops) are separate cells."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams are separate bottom cells with different entries."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One bike-servicing model, each entry two or three words, no empty areas."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Employers pay for on-site bike servicing'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states who pays for what, matching the canvas."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Employers pay', the key point."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each cell heading names its cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Canvas terms are plain and the headline's 'Employers' matches 'Office employers'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest, 'Customer Relationships', fits unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'HR', a common abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey-blue cells."
+      }
+    },
+    "consulting": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine areas once each in the standard canvas arrangement with Value Propositions in the centre."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Value entries tie to Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels and Customer Relationships are separate cells with distinct entries."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Resources, Activities and Partners are distinct cells."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams are side by side and distinct."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One model, short entries, no area left empty."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the canvas."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the revenue logic shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cell headings name their cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms consistent with title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label shortened or overflowing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'HR'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light grey cells."
+      }
+    },
+    "editorial": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine areas present once; Value Propositions central with rust outline; costs and revenue at bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Value entries relate to the Office employers and Campus operators segments."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels and Relationships kept apart with different entries."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Resources, Activities and Partners are three distinct cells."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams are distinct bottom cells."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One model, entries of two to three words, nothing empty."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title on cream background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States who pays for what."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Employers pay'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black title on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name each cell."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms consistent with title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'HR'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on beige cells."
+      }
+    },
+    "midnight": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine canvas areas once each in standard positions."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Value entries match the named customer segments."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Relationships and Channels are separate and distinct."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Resources, Activities and Partners are separate cells."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure vs Revenue Streams clearly separate."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One model with short entries, none empty."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold headline on dark."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the paying customer and service."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on near-black navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cell headings are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms match title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'HR'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy cells."
+      }
+    },
+    "neutral": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine areas once each, centre value cell outlined, costs and revenue across the bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Value entries tie to Office employers and Campus operators."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels and Relationships separate."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Resources, Activities and Partners separate."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams separate."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One model, short entries, no blank areas."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the canvas."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States who pays for what."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Employers pay'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'HR'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey cells."
+      }
+    },
+    "technical": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine areas once each in canvas layout."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Value entries relate to the listed segments."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels and Relationships are separate cells."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Resources, Activities and Partners separate."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Cost Structure and Revenue Streams separate."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One model, short entries, nothing empty."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the canvas."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States who pays for what."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headings name cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'HR'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale blue-grey cells."
+      }
+    }
+  }
+}
