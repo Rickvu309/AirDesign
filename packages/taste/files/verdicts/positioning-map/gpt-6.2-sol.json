@@ -1,0 +1,528 @@
+{
+  "block": "positioning-map",
+  "definition": "sha256:7f2b5b937f8eeb037fc3c299006bf1f2b0adeee22e8b71b24a7a3b754f50375c",
+  "checklist": "sha256:fef24baf783716925cc05b15275c92363cb53b819bab6fdf03df3e9b0ec9fd6b",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "The axes give list price in pounds and tested range in kilometres, two buying criteria for e-bikes."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Each offering has a position on both numbered scales, with leader lines to the actual dots for 5 and 7."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "The blue Cedar point appears in the same UK step-through e-bike plot as the six other keyed offerings."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "The footer attributes the coordinates to illustrative list prices and range tests."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "The seven plotted locations are distinct and the key names all seven offerings."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The offerings key matches each plot number to a name, and the offset numbers have leader lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axis names List price and Tested range match the measures named in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Tested range is printed horizontally above the vertical scale, and the other chart labels are upright."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All seven offering names are short and fit in the key in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit uses points on a scatter plot and has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The offering names use sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use full measure names with standard symbols for pounds and kilometres."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate axis text and dark names stand out against white, and white digits stand out in the filled markers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold Cedar headline sits above the subtitle and plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cedar is farther left than the other dots above 80 km, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cedar costs least leads the headline before the 80 km qualification."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies price and tested range, UK step-through e-bikes, and Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a two-axis product plot with no software architecture scope."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit compares e-bike offerings by price and range, with no financial reporting unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark headline and slate subtitle are both set on white."
+      }
+    },
+    "consulting": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "The horizontal scale shows list price and the vertical scale shows tested riding range."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "The numbered points locate each bike on the two scales, and lines connect callouts 5 and 7 to their coordinates."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Cedar is marked as focal in a key that lists six other products from the same UK e-bike segment."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "The source line names illustrative prices and range tests as the basis for the plot."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "Each plotted location is separate, including the two small dots attached to offset callouts."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The numbered key links Cedar to 1 and the other six names to their visible plot numbers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "List price and tested range appear both in the subtitle and beside their respective scales."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both axis titles, all tick values and the offerings key read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Cedar through Rowan all fit on single lines in the offerings key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All offering marks are circles or dots on a scatter plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The offerings key uses sans-serif type for the category names."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axes spell out both measures and only use conventional unit notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Gray axes and navy names are readable on white, and white numerals are clear in the blue and navy circles."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold navy sentence above the chart is identifiable as its title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The highlighted Cedar point is the cheapest of the dots that clear 80 km."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The main title has 9 words before the subtitle."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first three words give the finding that Cedar costs least."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the two measures, UK coverage, and the quarter Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The plot is of e-bike products and shows no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The context is a product positioning plot and no financial statement is shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and darker gray subtitle stand out from the white background."
+      }
+    },
+    "editorial": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "The price in pounds and range tested in kilometres describe two factors a buyer can compare."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "The positions are readable against both scales, with visible dot endpoints for the displaced 5 and 7 labels."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Rust-colored Cedar shares the plot with six other named step-through e-bikes."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "The note below the map specifies illustrative list prices and range tests."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "The marked positions are separate and every number appears in the name key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbers in circles correspond to names in the right-hand list, with leaders where the circle is offset."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axes repeat the subtitle’s list price and tested range wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The range title, price title, ticks and key all run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The key has short product names such as Elm and Rowan, each shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The named offerings are point categories and there are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category text in the offerings key is visibly sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis labels use written-out measure names and the common symbols km and £."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm dark gray text is clear against cream, and pale digits are clear on the rust and dark circles."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold headline above the smaller contextual line serves as the chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rust point is left of every other plotted bike that reaches 80 km."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding headline is 9 words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts Cedar’s price advantage ahead of the range criterion."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives list price and tested range for UK step-through e-bikes in Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide plots bike products against two measures and has no C4 elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title concerns a product comparison and the plot has no IBCS reporting context."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and brown-gray subtitle contrast with the cream background."
+      }
+    },
+    "midnight": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "The map compares purchase price in pounds with tested range in kilometres."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Both scales are numbered, and the leader lines for 5 and 7 end at the dots to read against those scales."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Cedar is the blue focal point within the same product plot and key as its six competitors."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "The line under the horizontal axis cites illustrative list prices and range tests."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "The visible chart positions are distinct and the offerings list recovers every name."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Light and blue numbered circles map to identically numbered entries in the offerings list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "List price and tested range are used consistently in the axes and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The range axis title reads horizontally above the chart and all the remaining text labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each brief offering name fits in the key, including Cedar with its focal designation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are circles and leader lines but no horizontal bars in this plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The light category text in the key has sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Both measures are named in full and their units use ordinary symbols."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light axis and key text stands out against navy, and dark numerals stand out on the pale and blue markers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-white Cedar sentence sits above the subtitle as the chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Among points over 80 km, blue Cedar sits farthest left on the price scale."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There are 9 words in the Cedar headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title gives the lowest-cost finding before naming the 80 km threshold."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measures, the UK e-bike segment, and Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a product scatter plot with no C4 diagram content."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide compares e-bike products and shows no IBCS reporting unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-white headline and muted light subtitle are distinct against the navy background."
+      }
+    },
+    "neutral": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "The two scales are list price (£) and tested range (km), both pertinent to choosing an e-bike."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Each player occupies a readable price and range coordinate, with leader lines anchoring the offset labels to dots."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "The key designates Cedar as focal and places it alongside six alternatives in the UK step-through segment."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "The source caption names illustrative list prices and range tests."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "No two plotted positions share a dot, and all seven names are visible in the key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The plot numbers and the numbered offerings list identify the same seven products."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The terms List price and Tested range appear on the plot and in its context line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Axis titles, numeric labels and product names all appear horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No offering has an unusually long name, and the full names fit in the key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The scatter plot marks all seven offerings with points."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The names in the offerings list are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The map uses full product names and familiar unit symbols."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names and gray axes stand out on off-white, with white numerals distinct inside the dark or blue circles."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold Cedar headline appears above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The Cedar point has a lower price than the two other bikes above 80 km."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline fits the 15-word limit at 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Cedar costs least."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives both measures, UK coverage, and Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows market offerings on two scales and no C4 scope."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "List price is an attribute of the plotted products and there is no IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and gray subtitle read clearly against the near-white slide."
+      }
+    },
+    "technical": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "The labeled axes show what each bike costs and how far it travelled in testing."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Numeric scales locate both attributes for each offering, and the leaders from 5 and 7 terminate at the plotted dots."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "The blue 1 represents Cedar among six competitor points in the stated step-through e-bike market."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "The footer credits illustrative list prices and range tests for the plotted data."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "The seven coordinates are visibly separate, and the key names each corresponding offering."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbers 1 through 7 link positions to names, with lines tying 5 and 7 to the smaller dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle and axes call the measures list price and tested range."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The horizontal price label and the range label above the vertical axis both read left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The offerings key presents seven short names without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The marks are points on two quantitative axes and there are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The offering names are lettered in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The chart names both attributes in full and displays conventional units in parentheses."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and slate labels are clear against the pale background and white digits stand out on the markers."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold title is above a separate subtitle at the top of the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cedar is above 80 km and to the left of the other bikes with that range."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The Cedar headline uses 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Cedar’s cost advantage appears at the start of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "List price, tested range, the UK segment, and Q3 2026 all appear in the subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a market positioning plot and has no software-system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The chart describes competing e-bikes and has no financial reporting unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and slate subtitle contrast with the light blue-gray canvas."
+      }
+    }
+  }
+}

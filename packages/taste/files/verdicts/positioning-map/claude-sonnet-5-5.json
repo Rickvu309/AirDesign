@@ -1,0 +1,528 @@
+{
+  "block": "positioning-map",
+  "definition": "sha256:7f2b5b937f8eeb037fc3c299006bf1f2b0adeee22e8b71b24a7a3b754f50375c",
+  "checklist": "sha256:fef24baf783716925cc05b15275c92363cb53b819bab6fdf03df3e9b0ec9fd6b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "Axes are list price (£) and tested range (km), two attributes a buyer weighs when choosing an e-bike."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Each numbered bubble sits at one price on the x axis and one range on the y axis; 5 and 7 use a short leader to a small dot at the true point."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Cedar (1, blue, marked focal) is plotted with Alder, Birch, Elm, Hazel, Willow and Rowan, all UK step-through e-bikes on the same axes."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "Footer reads 'Source: Illustrative list prices and range tests', which says the positions come from list prices and range tests."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "No two players coincide; seven separate bubbles and every name is in the Offerings legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbered bubbles map one to one to the names in the Offerings legend, with Cedar marked focal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles 'List price (£)' and 'Tested range (km)' reuse the subtitle's 'List price and tested range'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Axis titles, tick numbers and legend names are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; the longest label is 'Cedar (focal)'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The map has no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a humanist sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only the unit 'km' and the £ sign appear; no abbreviation was invented to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-blue axis and source text is about 6.4:1 on white, and the bubble numbers are white on dark or blue discs."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cedar costs least among e-bikes that reach 80 km' sits at the top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding; the plot shows only Cedar, Hazel and Rowan at or above about 80 km, and Cedar is leftmost, so cheapest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title has 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with 'Cedar costs least', the key claim."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'List price and tested range, UK step-through e-bikes, Q3 2026' gives measures, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the title and subtitle still name the measures with units and the Q3 2026 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white, and the grey-blue subtitle is about 6.4:1."
+      }
+    },
+    "consulting": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "x axis is list price (£) and y axis is tested range (km), both things a buyer compares."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Every bubble has a price on x and a range on y; Hazel and Rowan are tied to exact dots by leader lines."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Focal Cedar in bright blue sits among six rival e-bikes in the same UK step-through market."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "Footer 'Source: Illustrative list prices and range tests' names list prices and range tests as the source."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "Seven bubbles at distinct positions; none overlap and all are named in the legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each numbered bubble is keyed to a name in the Offerings list, Cedar bold and marked focal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles 'List price (£)' and 'Tested range (km)' use the same words as the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including the y axis title, runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short (Alder, Birch, Elm); nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a clean sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'km' and £ units appear; no new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey text measures about 5.8:1 on white; bubble numbers are white on navy or bright blue (about 5.7:1)."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Large bold title 'Cedar costs least among e-bikes that reach 80 km' above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only Cedar, Hazel and Rowan reach about 80 km on the y axis, and Cedar is farthest left on price, which matches the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The claim 'Cedar costs least' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names list price, tested range, UK step-through e-bikes and Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; measures and the Q3 2026 period are still named in the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on white and a grey subtitle at about 5.8:1."
+      }
+    },
+    "editorial": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "Axes read 'List price (£)' and 'Tested range (km)', attributes that drive an e-bike purchase."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Each bubble is placed by one price and one range; 5 and 7 have leader lines to small dots marking the exact point."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Rust-coloured Cedar is drawn among six competing e-bikes in the same UK market."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "Footer says 'Source: Illustrative list prices and range tests'."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "All seven players have separate positions; none coincide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbers on the bubbles are keyed to names in the Offerings legend; Cedar is bold and marked focal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles repeat the subtitle's 'list price' and 'tested range'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names appear in the legend or on the axes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a clean sans serif on the cream background."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'km' and £; nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey text is about 6.0:1 on cream; the '1' on the rust disc is cream and about 5.3:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left reads 'Cedar costs least among e-bikes that reach 80 km'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The plot shows Cedar as the cheapest of the three bikes near or above 80 km, matching the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Cedar costs least' opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measures, UK step-through e-bikes and Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; measures with units and the period are still named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream and a warm grey subtitle at about 6.0:1."
+      }
+    },
+    "midnight": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "x is list price (£) and y is tested range (km), both buyer-facing attributes."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "White bubbles sit at a price on x and a range on y; Hazel and Rowan have leaders to small dots."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Blue focal Cedar is drawn with six competing UK step-through e-bikes on the same grid."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "Footer reads 'Source: Illustrative list prices and range tests'."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "No bubbles coincide; seven distinct positions, all named in the legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bubble numbers match the Offerings legend names; Cedar is bold and marked focal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles use the subtitle's wording 'list price' and 'tested range'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short; nothing is truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'km' and £ appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue text is about 7.4:1 on the dark navy; bubble numbers are dark on white or light blue discs."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Cedar costs least among e-bikes that reach 80 km' at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only Cedar, Hazel and Rowan reach about 80 km and Cedar is the leftmost, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with 'Cedar costs least'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measures, UK step-through e-bikes and Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; measures and period are still stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on navy and a grey-blue subtitle at about 7.4:1."
+      }
+    },
+    "neutral": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "Axes are list price (£) and tested range (km), attributes customers use to choose."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Each bubble has a price on x and a range on y; leaders on 5 and 7 point to exact dots."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Blue Cedar is plotted among six competitors in the same UK step-through market."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "Footer 'Source: Illustrative list prices and range tests' states the basis."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "No overlapping players; each of the seven has its own position and legend entry."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbers on bubbles are keyed to named entries in the Offerings legend, Cedar marked focal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles match the subtitle's 'List price and tested range'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names only."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Neutral grotesque sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'km' and £; nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey text is about 6.0:1 on white and bubble numbers are white on black or blue (about 5.9:1)."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Cedar costs least among e-bikes that reach 80 km'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cedar is the leftmost of the few bikes at or above about 80 km, supporting the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title starts with 'Cedar costs least'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the two measures, UK step-through e-bikes and Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; units and period are still named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white and grey subtitle at about 6.0:1."
+      }
+    },
+    "technical": {
+      "positioning-map-01": {
+        "answer": "yes",
+        "evidence": "x is list price (£), y is tested range (km), both attributes a buyer uses to compare bikes."
+      },
+      "positioning-map-02": {
+        "answer": "yes",
+        "evidence": "Every bubble is placed by one price and one range; 5 and 7 are tied to exact dots by leader lines."
+      },
+      "positioning-map-03": {
+        "answer": "yes",
+        "evidence": "Dark-blue Cedar is shown among six rival e-bikes in the same UK step-through market."
+      },
+      "positioning-map-04": {
+        "answer": "yes",
+        "evidence": "Footer reads 'Source: Illustrative list prices and range tests'."
+      },
+      "positioning-map-05": {
+        "answer": "yes",
+        "evidence": "Seven distinct positions, no coinciding players, all listed in the legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bubble numbers map to names in the Offerings list with Cedar bold and marked focal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles repeat the subtitle's terms 'list price' and 'tested range'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All axis and legend text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Geometric sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'km' and £; no new abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate text is about 7.2:1 on the pale background; bubble numbers are light on navy or blue (about 7.5:1)."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Cedar costs least among e-bikes that reach 80 km'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cedar is the cheapest of the bikes reaching about 80 km, as the title says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key claim 'Cedar costs least' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measures, UK step-through e-bikes and Q3 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; measures and period are still named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on a near-white background and slate subtitle at about 7.2:1."
+      }
+    }
+  }
+}

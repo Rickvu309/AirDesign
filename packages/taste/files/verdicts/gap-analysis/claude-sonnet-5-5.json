@@ -1,0 +1,696 @@
+{
+  "block": "gap-analysis",
+  "definition": "sha256:bb7b78b47f447705b4ae3042e0f0e461ac945aa200bcacfb997e4c34a7c3dd4f",
+  "checklist": "sha256:420d0bc78a287c16f0c633f13877fea0410772d89b2d2541af4de18c2d7420b7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "gap-analysis-01": {
+        "answer": "yes",
+        "evidence": "Each depot (Harbor, North, Central, East) has a blue Current bar and a grey Target bar stacked together, East's current shown as x."
+      },
+      "gap-analysis-02": {
+        "answer": "yes",
+        "evidence": "Harbor has a red bar from 25 to 39 labelled 'Shortfall · 14 min'; North has a green bar from 21 to 25 labelled 'Ahead · 4 min'; Central says 'Met · 0 min'."
+      },
+      "gap-analysis-03": {
+        "answer": "yes",
+        "evidence": "All bars start at the axis zero line and the 0 to 40 axis is shared; 25 min targets end at one common x."
+      },
+      "gap-analysis-04": {
+        "answer": "yes",
+        "evidence": "Harbor's above-target gap is red (bad, lower is better) and North's below-target gap is green (good), so colour follows good or bad, not sign."
+      },
+      "gap-analysis-05": {
+        "answer": "yes",
+        "evidence": "East current is an 'x' with 'Not comparable' and the legend says 'x = not available'; no zero bar is drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Depot names sit beside their bar groups and a Current/Target legend names the bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'wait time', subtitle 'dispatch wait' and the min units are consistent and plain."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Depot labels, values and ticks are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are one short word each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Harbor, North, Central and East all end at the same right edge before the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Category labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'min' is established in the subtitle and 'x' is explained in the legend line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white, grey-blue 'Not comparable' and ticks at about 6.4:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "'39 min', '21 min' and '25 min' sit to the right of their bar ends and no negative values exist."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Shortfall label sits right of the red mark that extends right; Ahead label sits left of the green mark that extends left."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are printed; gaps are written as magnitude with Ahead or Shortfall."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are two-digit whole numbers like 39 and 25."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value labels on white at about 14:1 and blue gap labels at about 6.4:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Harbor needs to cut wait time by 14 minutes' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The Harbor bar is 14 min over its target, which the title states."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Harbor needs to cut wait time' opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Median dispatch wait (min) by depot, April 2026 · Illustrative' gives measure, unit, breakdown and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the unit (depot), measure with unit (median dispatch wait, min), period (April 2026) and Current versus Target scenarios."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white and grey-blue subtitle at about 6.4:1."
+      }
+    },
+    "consulting": {
+      "gap-analysis-01": {
+        "answer": "yes",
+        "evidence": "Every depot shows a bright-blue Current bar above a grey Target bar; East's current is shown as x."
+      },
+      "gap-analysis-02": {
+        "answer": "yes",
+        "evidence": "Harbor has a red 'Shortfall · 14 min' bar, North a green 'Ahead · 4 min' bar and Central a 'Met · 0 min' label."
+      },
+      "gap-analysis-03": {
+        "answer": "yes",
+        "evidence": "Bars share a zero at the axis and a 0 to 40 scale; the three 25 min targets end together."
+      },
+      "gap-analysis-04": {
+        "answer": "yes",
+        "evidence": "Over-target Harbor is red and under-target North is dark green, colouring by good or bad when lower is better."
+      },
+      "gap-analysis-05": {
+        "answer": "yes",
+        "evidence": "East shows 'x' and 'Not comparable', and the legend line explains 'x = not available'; no zero is drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Depot names beside each pair and a Current/Target legend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'wait time' in the headline and 'dispatch wait' in the subtitle are plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "One-word depot names, nothing long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Depot labels end at the same right edge left of the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'min' is set in the subtitle and 'x' is explained in the legend."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white about 17:1; grey about 5.8:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Value labels 39, 21 and 25 min sit just right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Harbor's label is right of its rightward red mark; North's is left of its leftward green mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative numbers are shown."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit integers only."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value labels on white and blue gap labels at about 5.7:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Harbor needs to cut wait time by 14 minutes'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Harbor's 39 min against 25 min gives the 14 minute cut named in the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with the subject Harbor and the needed cut."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the median dispatch wait in min, by depot, April 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure with unit, depot breakdown and April 2026, with Current and Target in the legend."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on white and grey subtitle at about 5.8:1."
+      }
+    },
+    "editorial": {
+      "gap-analysis-01": {
+        "answer": "yes",
+        "evidence": "Rust Current and grey Target bars are paired for each depot, with East's current marked x."
+      },
+      "gap-analysis-02": {
+        "answer": "yes",
+        "evidence": "Crimson 'Shortfall · 14 min' bar for Harbor, dark green 'Ahead · 4 min' bar for North, 'Met · 0 min' for Central."
+      },
+      "gap-analysis-03": {
+        "answer": "yes",
+        "evidence": "All bars start at zero on the common 0 to 40 axis; the target bars end at the same x."
+      },
+      "gap-analysis-04": {
+        "answer": "yes",
+        "evidence": "Shortfall is crimson and ahead is dark green, so lower-is-better direction drives colour, not sign."
+      },
+      "gap-analysis-05": {
+        "answer": "yes",
+        "evidence": "East shows 'x' with 'Not comparable', and 'x = not available' in the legend line; no zero bar."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Depot names and a Current/Target legend identify what each label names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'wait time' and subtitle 'dispatch wait' are plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "One-word depot names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Depot labels share a right edge next to the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels on cream."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'min' and 'x' are established in the subtitle and legend line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels about 15:1 and warm grey about 6.0:1 on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Values 39, 21 and 25 min are placed right of the bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Shortfall label is right of its rightward mark; Ahead label is left of its leftward mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are printed."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Only two-digit whole numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark values on cream and rust gap labels at about 5.3:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Harbor needs to cut wait time by 14 minutes'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Harbor's 39 min versus its 25 min target is a 14 minute gap, as titled."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Harbor and what it must do."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the median dispatch wait in min by depot, April 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives unit of reporting (depot), measure with unit and April 2026; Current and Target are the scenarios."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream and warm grey subtitle at about 6.0:1."
+      }
+    },
+    "midnight": {
+      "gap-analysis-01": {
+        "answer": "yes",
+        "evidence": "Each depot pairs a periwinkle Current bar with a dark grey Target bar; East's current is x."
+      },
+      "gap-analysis-02": {
+        "answer": "yes",
+        "evidence": "Coral 'Shortfall · 14 min' bar on Harbor, mint 'Ahead · 4 min' bar on North and 'Met · 0 min' for Central."
+      },
+      "gap-analysis-03": {
+        "answer": "yes",
+        "evidence": "Bars start at the axis zero and share the 0 to 40 scale; 25 min bars end at one x."
+      },
+      "gap-analysis-04": {
+        "answer": "yes",
+        "evidence": "Over-target gap is coral red and under-target gap is mint green, colouring good versus bad rather than sign."
+      },
+      "gap-analysis-05": {
+        "answer": "yes",
+        "evidence": "East current is an 'x' with 'Not comparable' and the legend explains 'x = not available'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Depot names beside the bars and a Current/Target legend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'wait time' and 'dispatch wait' are plain, consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "One-word depot names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Depot labels share the same right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'min' and 'x' are defined in subtitle and legend line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white labels about 16.7:1 and grey-blue labels about 7.4:1 on dark navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Values 39, 21 and 25 min are to the right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Shortfall label is right of its mark; Ahead label is left of its mark, matching the change direction."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Only two-digit integers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White value labels on navy and periwinkle gap labels about 6.7:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Harbor needs to cut wait time by 14 minutes'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Harbor's red shortfall bar of 14 min matches the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Harbor and the needed cut."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives median dispatch wait in min by depot, April 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names the depot unit, measure with unit and April 2026; Current and Target in the legend."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on navy and grey-blue subtitle at about 7.4:1."
+      }
+    },
+    "neutral": {
+      "gap-analysis-01": {
+        "answer": "yes",
+        "evidence": "Blue Current and grey Target bars sit together for every depot; East current is x."
+      },
+      "gap-analysis-02": {
+        "answer": "yes",
+        "evidence": "Red 'Shortfall · 14 min' bar for Harbor, dark green 'Ahead · 4 min' bar for North, 'Met · 0 min' for Central."
+      },
+      "gap-analysis-03": {
+        "answer": "yes",
+        "evidence": "All bars begin at zero on one 0 to 40 axis and targets align at 25."
+      },
+      "gap-analysis-04": {
+        "answer": "yes",
+        "evidence": "Red for the bad overshoot and green for the good undershoot, not tied to plus or minus."
+      },
+      "gap-analysis-05": {
+        "answer": "yes",
+        "evidence": "East current is 'x' with 'Not comparable' and the legend line 'x = not available'; no zero bar."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Depot names beside their bars and a Current/Target legend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'wait time' and 'dispatch wait' are consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "One-word category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Depot labels end at a shared right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Neutral sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'min' and 'x' are explained in subtitle and legend line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels about 17.6:1, grey about 6.0:1 on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "39, 21 and 25 min labels sit right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Shortfall label is right of its rightward mark; Ahead label is left of its leftward mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Two-digit whole numbers only."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value labels on white and blue gap labels about 5.9:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Harbor needs to cut wait time by 14 minutes'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Harbor is 14 min above its 25 min target, as the title says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Begins with Harbor and the cut needed."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names median dispatch wait in min, by depot, April 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle gives reporting unit (depot), measure with unit and April 2026; Current versus Target scenarios in the legend."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white and grey subtitle at about 6.0:1."
+      }
+    },
+    "technical": {
+      "gap-analysis-01": {
+        "answer": "yes",
+        "evidence": "Navy Current and grey Target bars are paired per depot; East's current is x."
+      },
+      "gap-analysis-02": {
+        "answer": "yes",
+        "evidence": "Red 'Shortfall · 14 min' bar on Harbor, dark teal 'Ahead · 4 min' bar on North and 'Met · 0 min' on Central."
+      },
+      "gap-analysis-03": {
+        "answer": "yes",
+        "evidence": "All bars start at the zero axis line and share the 0 to 40 scale; target ends align at 25."
+      },
+      "gap-analysis-04": {
+        "answer": "yes",
+        "evidence": "Shortfall is red and ahead is dark green, colouring by good or bad with lower better."
+      },
+      "gap-analysis-05": {
+        "answer": "yes",
+        "evidence": "East current is 'x' with 'Not comparable', explained by 'x = not available'; nothing drawn as zero."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Depot names beside the bar pairs and a Current/Target legend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'wait time' and 'dispatch wait' are plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Depot names are one short word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Depot labels share the same right edge by the axis."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Geometric sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'min' and 'x' are explained in subtitle and legend line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels about 15.9:1 and slate about 7.2:1 on pale background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "39, 21 and 25 min labels are right of their bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Shortfall label is right of its rightward mark; Ahead label is left of its leftward mark."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Only two-digit integers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value labels on pale background and blue gap labels about 7.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Harbor needs to cut wait time by 14 minutes'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Harbor's 39 min against 25 min makes the 14 minute shortfall in the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Harbor and the required cut."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives median dispatch wait in min by depot, April 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle names depot, measure with unit (min) and April 2026; Current and Target scenarios are in the legend."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white and slate subtitle at about 7.2:1."
+      }
+    }
+  }
+}
