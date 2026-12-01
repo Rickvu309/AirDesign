@@ -82,6 +82,16 @@ describe("the agent words each problem Doom measures", () => {
       `Move Note rule (${rule}) so it no longer crosses t:6.`,
     ],
     [
+      "an arrowhead across its own label",
+      { code: "line-crosses-text", node: rule, with: rule },
+      `The arrowhead on Note rule (${rule}) crowds its own label. Move the label along the line or shorten it.`,
+    ],
+    [
+      "a branch bar crowds its own label",
+      { code: "line-crosses-text", node: rule, with: rule, part: "bar" },
+      `A segment of Note rule (${rule}) crowds its own label. Move the label along the line.`,
+    ],
+    [
       "a thin rule through words",
       { code: "rule-crosses-text", node: region, with: rule },
       `Region (${region}): the thin rule Note rule (${rule}) runs through its words; use fewer words or a wider box so they clear the rule.`,

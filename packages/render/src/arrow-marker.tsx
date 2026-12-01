@@ -1,15 +1,4 @@
-export type Arrowhead = "arrow" | "triangle" | "circle"
-
-const heads: Readonly<
-  Record<
-    Arrowhead,
-    { readonly length: number; readonly width: number; readonly stroke: number; readonly pastEnd: number }
-  >
-> = {
-  arrow: { length: 3.2, width: 6.4, stroke: 1, pastEnd: 0 },
-  triangle: { length: 3.7, width: 4.3, stroke: 0.6, pastEnd: 0 },
-  circle: { length: 4, width: 4, stroke: 0, pastEnd: 2 },
-}
+import { arrowhead, type Arrowhead } from "@airdesign/doom"
 
 export function ArrowMarker(props: {
   readonly id: string
@@ -18,30 +7,26 @@ export function ArrowMarker(props: {
   readonly weight: number
 }) {
   const { id, kind, color, weight } = props
-  const head = heads[kind]
-  const length = head.length * weight
-  const width = head.width * weight
-  const refX = kind === "triangle" ? length + (head.stroke * weight) / 2 : length - head.pastEnd * weight
-  const point = `M0 0L${String(length)} ${String(width / 2)}L0 ${String(width)}`
+  const head = arrowhead(kind, weight)
   return (
     <marker
       id={id}
-      markerWidth={length}
-      markerHeight={width}
-      refX={refX}
-      refY={width / 2}
+      markerWidth={head.length}
+      markerHeight={head.width}
+      refX={head.ref.x}
+      refY={head.ref.y}
       orient="auto-start-reverse"
       markerUnits="userSpaceOnUse"
       overflow="visible"
     >
-      {kind === "circle" ? (
-        <circle cx={length / 2} cy={width / 2} r={width / 2} fill={color} />
+      {head.kind === "circle" ? (
+        <circle cx={head.center.x} cy={head.center.y} r={head.radius} fill={color} />
       ) : (
         <path
-          d={kind === "triangle" ? `${point}Z` : point}
-          fill={kind === "triangle" ? color : "none"}
+          d={`M${head.points.map(({ x, y }) => `${String(x)} ${String(y)}`).join("L")}${head.kind === "triangle" ? "Z" : ""}`}
+          fill={head.kind === "triangle" ? color : "none"}
           stroke={color}
-          strokeWidth={head.stroke * weight}
+          strokeWidth={head.stroke}
           strokeLinecap="round"
           strokeLinejoin="round"
         />

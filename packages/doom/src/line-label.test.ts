@@ -51,6 +51,29 @@ const plateOn = (node: Resolved) => {
 }
 
 describe("a line's label", () => {
+  it("slides a label away from its own arrowhead", () => {
+    const result = drawn([pair[0]!, label("B", "B", { box: spot(280, 0, 200, 100) }, fixed), joined("Reads")])
+    expect(result.problems).toEqual([])
+    expect(plateOn(result.named("A to B")).x).toBeLessThan(208.5)
+  })
+
+  it.each([false, true])("slides a label clear of a neighbouring arrowhead with nested=%s", (nested) => {
+    const neighbour = joined(
+      "",
+      {
+        start: { x: 400, y: 120 },
+        end: { x: 400, y: 50 },
+      },
+      "Neighbour",
+    )
+    const obstacle: TreeNode = nested
+      ? { type: "frame", name: "Frame", props: { box: spot(0, 0, 800, 150) }, children: [neighbour] }
+      : neighbour
+    const result = drawn([...pair, joined("Reads"), obstacle])
+    expect(result.problems).toEqual([])
+    expect(plateOn(result.named("A to B")).x).not.toBe(368.5)
+  })
+
   it("sits halfway along the route on a plate that hugs its words", () => {
     const line = drawn([...pair, joined("Reads")]).named("A to B")
     const plate = plateOn(line)

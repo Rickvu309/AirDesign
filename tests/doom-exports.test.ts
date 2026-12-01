@@ -18,13 +18,13 @@ const exportedNames = (file: string) => {
 
 it("hands other packs only the Doom names they import", () => {
   expect(exportedNames("packages/doom/src/index.ts")).toEqual(
-    `Align9 Author Bake Bounds Box Clipboard Color ColorVar Copies Corners Direction Doom Edit Effect End Expectation Face FaceNeeds FontFace FontWidths
+    `Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies Corners Direction Doom Edit Effect End Expectation Face FaceNeeds FontFace FontWidths
     Geometry Grown Hex ImageCrop ImagePaint Intent IntentEdit IntentRefusal IntentSession IntentWrites LandBy
     Landed Landing LayerPositions Layout LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType Misbinding MissingGlyphs
     Node NodeId NodeKind NodeType OrderKey Paint Para PictureProblem PixelSize PlacedBox PlacementRules Point Pressed ProblemRules PropName Props Refusal Replaced
     Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Sides Site SlideContent
     SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeSlide UndoBy
-    Undoable Undoing Undone VariableLayer Variables Write WriteKey adjustDefaults applyEdit applyMatrix artMatrix bakeLayout bakeTextLayers
+    Undoable Undoing Undone VariableLayer Variables Write WriteKey adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers
     bindable boundValue boxMatrix bytesOf categoryOf charsByFace childrenOf colorVariable contentAreaOf contentMatrix copiedMove countsOf coverCrop cropSides deckName
     deckNameFollows deckOf deckTexts descendantsOf doomFaces doomFromTree duplicateWrites emptyDoom familyOf fitShift
     flows fontFace fontSamples freeLineEnds freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix
