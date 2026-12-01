@@ -1,0 +1,336 @@
+{
+  "block": "peer-strip",
+  "definition": "sha256:9a27f027f9c5f57ea84e0b9c223904a05e1e0296037b5351bfc94f0bc3f020ee",
+  "checklist": "sha256:f7ed0fd4c04c0192626421dd68ecae9c12e3808d0bcdbf41d6fc45abd405e5a1",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "North hub is named in blue above the large blue dot, with small gray dots for the other hubs."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "West hub, South hub and East hub each sit above or below their own dot with a printed value."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "The header On-time dispatch (%) · Q3 2026 applies to the full row of hub marks."
+      },
+      "peer-strip-04": {
+        "answer": "yes",
+        "evidence": "The four hub values are 81, 87, 90 and 96, so there are no ties to align."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "Service target · 92 appears below a vertical tick, distinct from the circular hub marks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each value label is centered over or under its corresponding dot or tick."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline and the blue mark both say North hub, and the metric line repeats on-time dispatch."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The values and hub names above and below the line are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The hub names are short and fully spelled out."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart uses dots and a benchmark tick on one track with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category labels, including West hub, have sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All hub and benchmark names use full words, and the subheading carries the conventional % and Q3 notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep blue and dark slate lettering stand out against the near-white background, including the smaller peer labels."
+      }
+    },
+    "consulting": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "The large vivid blue dot is labeled North hub · 96 and the remaining hubs have muted gray dots."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "West and East are named above their dots, with South named below the middle-left dot."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "One heading specifies Q3 2026 on-time dispatch in percent for every hub along the track."
+      },
+      "peer-strip-04": {
+        "answer": "yes",
+        "evidence": "Each hub has a different printed value, from West at 81 to North at 96."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "A thin upright line marked Service target · 92 sits between East and North."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The staggered text follows the horizontal positions of the four dots and the target tick."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "North hub appears verbatim in the headline and on the selected mark."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The two label rows read left to right, including the target under the track."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each hub name comprises a direction and the word hub, with enough room for the full name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "A shared line carries circular position markers and a vertical tick, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The dark gray West, South and East labels are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The marks use full names, and the heading uses ordinary quarter and percent notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The saturated blue focal label, medium-dark gray peer labels and dark target label are distinct against white."
+      }
+    },
+    "editorial": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "An enlarged rust-orange dot and matching North hub label stand out among three small gray dots."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "West hub · 81, South hub · 87 and East hub · 90 are each printed directly by a gray dot."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "The single metric header puts all four hubs on Q3 2026 on-time dispatch (%)."
+      },
+      "peer-strip-04": {
+        "answer": "yes",
+        "evidence": "West, South, East and North display distinct hub values of 81, 87, 90 and 96."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "Service target · 92 labels the small vertical stroke crossing the track to the right of East."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each rust or gray hub label is centered on its dot, and the black target label sits under its tick."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "North hub and on-time dispatch retain their headline wording in the mark label and metric header."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The warm gray peer labels and rust focal label all sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The short directional hub names fit with their numbers in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit has a thin track with dots and a perpendicular benchmark tick in place of bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The hub labels have plain sans-serif strokes, visible in labels such as East hub."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The plot spells out Service target and all four hub names, with standard % and Q3 in the heading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-gray peers, black benchmark text and deep rust North hub text all stand out against cream."
+      }
+    },
+    "midnight": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "North hub · 96 is printed in light blue above the largest dot, with muted slate marks for the peers."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "Every muted dot has its own readable West hub, South hub or East hub label."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "The white subtitle gives one measure, percent on-time dispatch, for Q3 2026 across the strip."
+      },
+      "peer-strip-04": {
+        "answer": "yes",
+        "evidence": "No two hub labels carry the same number on the navy slide."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "The white text Service target · 92 pairs with a vertical tick between the East and North circles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The line-up of text and marks makes each name traceable to its dot, with the benchmark directly under its tick."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The blue headline names North hub using the same words as the rightmost blue label."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "North hub, Service target and all peer labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The compact hub categories fit without clipping or abbreviation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The dark track locates dots and one tick and shows no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The light gray category text uses sans-serif forms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Hub names and the target are written out, while Q3 and % serve as standard period and unit notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pale slate, white and light blue text all read clearly against the dark navy canvas."
+      }
+    },
+    "neutral": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "The saturated blue dot and its North hub · 96 label distinguish the focal hub from the small neutral dots."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "The left, middle-left and middle-right gray dots are directly named West, South and East hub."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "On-time dispatch (%) · Q3 2026 is printed above the shared scale."
+      },
+      "peer-strip-04": {
+        "answer": "yes",
+        "evidence": "The four named hubs occupy four different values, with no duplicate number to position."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "The benchmark is a vertical gray tick explicitly named Service target · 92."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "South hub is centered below its gray dot, and the other names follow the same direct placement above or below their marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "North hub in the title matches the blue point label, and on-time dispatch matches the metric line."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All five names with values are written horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "West hub, South hub, East hub and North hub are concise and visibly complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Positions are shown with individual marks on one track, so there are no bar label boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The directional hub labels use unadorned sans-serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every named mark uses complete words, with only standard unit and quarter notation in the descriptor."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray peer labels and blue North label are visibly darker than their near-white background."
+      }
+    },
+    "technical": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "A large deep blue mark labeled North hub · 96 contrasts with three quiet blue-gray peer marks."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "The three smaller marks are accompanied by West hub · 81, South hub · 87 and East hub · 90."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "One line above the plot gives all marks the same on-time dispatch percentage and Q3 2026 reference period."
+      },
+      "peer-strip-04": {
+        "answer": "yes",
+        "evidence": "The displayed hub values increase from 81 to 87 to 90 to 96, so no ties occur."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "Service target · 92 is placed under a fine upright tick that differs in shape from the round markers."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names and numbers align directly to the centers of their position marks along the pale track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The exhibit title and the focal point use North hub, and the header uses the same on-time dispatch wording as the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All chart names and their values are horizontal on the blue-gray slide."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full directional hub labels fit in their allotted space."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The strip uses circles and a cross-track tick without horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category typography is sans serif, as seen in South hub · 87."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The hub and benchmark terms are fully spelled out. Q3 and % are conventional notation in the common heading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Deep blue, dark slate and navy text are legible on the pale blue-gray background."
+      }
+    }
+  }
+}

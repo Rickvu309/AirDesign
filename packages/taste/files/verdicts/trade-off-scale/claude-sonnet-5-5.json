@@ -1,0 +1,336 @@
+{
+  "block": "trade-off-scale",
+  "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+  "checklist": "sha256:4b97e2f9a0a84feb7c994e881cbe4a2de1dab590f642378afe024ad99635e1aa",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "trade-off-scale-01": {
+        "answer": "yes",
+        "evidence": "'Centralized' on the left and 'Decentralized' on the right are true opposites on one axis; moving toward one leaves the other."
+      },
+      "trade-off-scale-02": {
+        "answer": "yes",
+        "evidence": "Only the two ends carry words; the three in-between small dots are unlabelled and unnumbered."
+      },
+      "trade-off-scale-03": {
+        "answer": "yes",
+        "evidence": "One large blue dot at the second position stands out from the grey dots, and the blue headline 'Shared dispatch with local exceptions' names it."
+      },
+      "trade-off-scale-04": {
+        "answer": "yes",
+        "evidence": "Equally spaced dots with only end labels read as an ordering; no numbers or percentages claim a difference."
+      },
+      "trade-off-scale-05": {
+        "answer": "yes",
+        "evidence": "Text says 'One team sets the schedule' (favored) and 'Hubs give up control of routine routes' (given up)."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "End labels sit under the two ends of the track, so each clearly names that end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Caption talks about schedule and hubs; end labels use plain centralized/decentralized wording that fits the headline's 'shared dispatch'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both end labels and caption are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "End names are single words, not truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; scale is a single dotted track."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations at all."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold labels and dark caption on white have strong contrast; the blue headline is also dark enough."
+      }
+    },
+    "consulting": {
+      "trade-off-scale-01": {
+        "answer": "yes",
+        "evidence": "Left end 'Centralized' and right end 'Decentralized' are opposites on one line."
+      },
+      "trade-off-scale-02": {
+        "answer": "yes",
+        "evidence": "Only the two ends are worded; the three intermediate dots have no labels or numbers."
+      },
+      "trade-off-scale-03": {
+        "answer": "yes",
+        "evidence": "A single oversized bright blue dot marks the choice, and the blue headline 'Shared dispatch with local exceptions' names it."
+      },
+      "trade-off-scale-04": {
+        "answer": "yes",
+        "evidence": "Evenly spaced dots with just end words suggest an order and show no numeric scale."
+      },
+      "trade-off-scale-05": {
+        "answer": "yes",
+        "evidence": "Caption pairs 'One team sets the schedule' with 'Hubs give up control of routine routes', naming the cost."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "End labels sit below the track ends they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "End labels and caption use plain everyday wording consistent with the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "End labels are single short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels and caption on white, and a saturated blue headline, are all easily readable."
+      }
+    },
+    "editorial": {
+      "trade-off-scale-01": {
+        "answer": "yes",
+        "evidence": "'Centralized' and 'Decentralized' label the two ends, true opposites on one track."
+      },
+      "trade-off-scale-02": {
+        "answer": "yes",
+        "evidence": "Only the end points have words; the middle three dots are plain and unlabelled."
+      },
+      "trade-off-scale-03": {
+        "answer": "yes",
+        "evidence": "One large rust-coloured dot is singled out and the rust headline 'Shared dispatch with local exceptions' names the position."
+      },
+      "trade-off-scale-04": {
+        "answer": "yes",
+        "evidence": "Even dot spacing with no numbers or units reads as ordering only."
+      },
+      "trade-off-scale-05": {
+        "answer": "yes",
+        "evidence": "Caption states both the benefit 'One team sets the schedule' and the loss 'Hubs give up control of routine routes'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each end label sits under its end of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words centralized and decentralized with a caption in everyday language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels and caption are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Single-word ends; no truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream background and rust headline are well above readable contrast."
+      }
+    },
+    "midnight": {
+      "trade-off-scale-01": {
+        "answer": "yes",
+        "evidence": "'Centralized' left and 'Decentralized' right are opposites on one axis."
+      },
+      "trade-off-scale-02": {
+        "answer": "yes",
+        "evidence": "Only the ends are worded; the three middle dots are bare grey."
+      },
+      "trade-off-scale-03": {
+        "answer": "yes",
+        "evidence": "One large light-blue dot stands out on the dark track, with the blue headline naming 'Shared dispatch with local exceptions'."
+      },
+      "trade-off-scale-04": {
+        "answer": "yes",
+        "evidence": "Equal spacing and no numerals, so it reads as an order only."
+      },
+      "trade-off-scale-05": {
+        "answer": "yes",
+        "evidence": "White caption names both 'One team sets the schedule' and 'Hubs give up control of routine routes'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are below the track ends they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "End words and caption use plain, matching language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "End names are one word each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars in this exhibit."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels and caption on dark navy and light-blue headline have high contrast."
+      }
+    },
+    "neutral": {
+      "trade-off-scale-01": {
+        "answer": "yes",
+        "evidence": "'Centralized' and 'Decentralized' at the two ends are clear opposites on one line."
+      },
+      "trade-off-scale-02": {
+        "answer": "yes",
+        "evidence": "Only the ends are labelled in words; the inner dots carry no text."
+      },
+      "trade-off-scale-03": {
+        "answer": "yes",
+        "evidence": "A single large blue dot is selected, and the blue headline 'Shared dispatch with local exceptions' names it."
+      },
+      "trade-off-scale-04": {
+        "answer": "yes",
+        "evidence": "Evenly spaced dots and end words only; no numeric claim."
+      },
+      "trade-off-scale-05": {
+        "answer": "yes",
+        "evidence": "Caption gives 'One team sets the schedule' and also 'Hubs give up control of routine routes'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "End labels sit directly under the ends of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording across end labels and caption."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "End labels are short single words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white and a medium-dark blue headline are readable."
+      }
+    },
+    "technical": {
+      "trade-off-scale-01": {
+        "answer": "yes",
+        "evidence": "Left 'Centralized' and right 'Decentralized' are true opposites at the track ends."
+      },
+      "trade-off-scale-02": {
+        "answer": "yes",
+        "evidence": "Only the two ends have words; the three middle dots are blank."
+      },
+      "trade-off-scale-03": {
+        "answer": "yes",
+        "evidence": "One large dark-blue dot is singled out, and the blue headline 'Shared dispatch with local exceptions' names it."
+      },
+      "trade-off-scale-04": {
+        "answer": "yes",
+        "evidence": "Even dot spacing with no numbers; it reads as an ordering."
+      },
+      "trade-off-scale-05": {
+        "answer": "yes",
+        "evidence": "Caption names what is favored (one team sets the schedule) and what is given up (hubs' control of routine routes)."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each end label sits beneath its own end of the track."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent wording across labels, headline and caption."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "One-word end labels, not truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations in the figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on a near-white background and a dark blue headline are high contrast."
+      }
+    }
+  }
+}
