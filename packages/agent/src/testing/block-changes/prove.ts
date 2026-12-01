@@ -79,6 +79,19 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     order: "given",
     scale: "ordered",
   },
+  "control-chart": {
+    samples: [
+      ["W1", 10],
+      ["W2", 11],
+      ["W3", null],
+      ["W4", 17],
+      ["W5", 12],
+    ],
+    limits: [["W1", [8, 10, 12]]],
+    change: "",
+    note: "W3: clinic closed",
+    title: "",
+  },
   "diverging-bar": {
     rows: [
       ["Leeds", [5, 10, 20, 45, 20]],
@@ -101,6 +114,14 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     focus: "",
     suffix: "",
     note: "$250k to $1M: too few men in the sample",
+    title: "",
+  },
+  "fan-chart": {
+    central: "hide",
+    bands: [
+      ["30", [44, 44, 44, 44, 44, 44], [49, 51, 53, 55, 57, 59]],
+      ["90", [39, 37, 35, 33, 31, 29], [54, 58, 62, 66, 70, 74]],
+    ],
     title: "",
   },
   gauge: { value: 7.4, minimum: 0, maximum: 10, target: 8, targetName: "Standard", suffix: "", title: "" },
@@ -146,6 +167,17 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     focus: "Returns",
     marker: "",
     suffix: "k",
+  },
+  pareto: {
+    causes: [
+      ["Other", 10],
+      ["Wait", 15],
+      ["Handoff", 65],
+      ["Label", null],
+    ],
+    vital: 1,
+    note: "One site did not report label errors. Shares cover the 90 classified cases.",
+    title: "",
   },
   pie: {
     parts: [

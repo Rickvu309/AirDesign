@@ -6,8 +6,10 @@ import { butterfly } from "../butterfly.js"
 import { column } from "../column.js"
 import { columnWithLine } from "../column-with-line.js"
 import { compositionBar } from "../composition-bar.js"
+import { controlChart } from "../control-chart.js"
 import { divergingBar } from "../diverging-bar.js"
 import { dotPlot } from "../dot-plot.js"
+import { fanChart } from "../fan-chart.js"
 import { gauge } from "../gauge.js"
 import { heatMap } from "../heat-map.js"
 import { histogram } from "../histogram.js"
@@ -16,6 +18,7 @@ import { kpiDashboard } from "../kpi-dashboard.js"
 import { kpiWithTrend } from "../kpi-with-trend.js"
 import { line } from "../line.js"
 import { numberWithPicture } from "../number-with-picture.js"
+import { pareto } from "../pareto.js"
 import { pie } from "../pie.js"
 import { progressBars } from "../progress-bars.js"
 import { rankedList } from "../ranked-list.js"
@@ -42,8 +45,10 @@ export const prove = [
   column,
   columnWithLine,
   compositionBar,
+  controlChart,
   divergingBar,
   dotPlot,
+  fanChart,
   gauge,
   heatMap,
   histogram,
@@ -52,6 +57,7 @@ export const prove = [
   kpiWithTrend,
   line,
   numberWithPicture,
+  pareto,
   pie,
   progressBars,
   rankedList,

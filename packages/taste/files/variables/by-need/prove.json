@@ -1,7 +1,10 @@
 {
   "base": {
+    "sizing.controlGutter": 184,
+    "sizing.controlSignal": 28,
     "sizing.dotRow": "{space.800}",
     "sizing.dotRow.compact": "{space.500}",
+    "sizing.fanKey": 220,
     "sizing.gauge": 480,
     "sizing.gauge.h": 240,
     "sizing.gauge.small": 320,
