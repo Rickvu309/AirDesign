@@ -9,9 +9,17 @@ const themeOf = (id: string) => styles.find((style) => style.id === id)!.theme
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object, look = "neutral", { size } = formats[0]!) {
+function growAsk(props: object, look = "neutral", { size } = formats[0]!) {
   const theme = themeOf(look)
-  const grown = doom.doomFromTree({ theme, size, slides: [{ children: [block("the-ask", props, { theme, size })] }] })
+  return doom.doomFromTree({ theme, size, slides: [{ children: [block("the-ask", props, { theme, size })] }] })
+}
+
+function askProblems({ doom: deck, slides }: doom.Grown) {
+  return doom.layoutProblems(deck, slides, estimate, problemRules)
+}
+
+function drawn(props: object, look?: string) {
+  const grown = growAsk(props, look)
   const boxes = new Map<string, Box>()
   const sizes = new Map<string, number>()
   const walk = (resolved: readonly doom.Resolved[], at: { readonly x: number; readonly y: number }, path: string) => {
@@ -31,7 +39,7 @@ function drawn(props: object, look = "neutral", { size } = formats[0]!) {
     size: (name: string) => sizes.get(name),
     uses: [...boxes].filter(([name]) => /^The ask\/Uses\/Use: [^/]+$/.test(name)).map(([, box]) => box),
     tags: [...boxes.keys()].filter((name) => name.endsWith("/Amount")),
-    problems: () => doom.layoutProblems(grown.doom, [grown.slides[0]!], estimate, problemRules),
+    problems: () => askProblems(grown),
   }
 }
 
@@ -44,17 +52,15 @@ const uses = [
 ]
 
 describe("the ask", () => {
-  it("sets the figure largest, the ask under it, and each use smaller still beneath, in every style", () => {
-    for (const { id } of styles) {
-      const drawing = drawn({}, id)
-      expect(drawing.size(figure)!, id).toBeGreaterThan(drawing.size(ask)!)
-      expect(drawing.size(ask)!, id).toBeGreaterThan(
-        drawing.size("The ask/Uses/Use: Fit-out of 40 stores at $210K each/Pays for")!,
-      )
-      expect(drawing.box(ask).y, id).toBeGreaterThan(drawing.box(figure).y)
-      expect(drawing.box("The ask/Uses").y, id).toBeGreaterThan(drawing.box(ask).y + drawing.box(ask).h)
-      expect(drawing.problems(), id).toEqual([])
-    }
+  it.each(styles)("sets the figure largest, the ask under it, and each use smaller still beneath in $id", ({ id }) => {
+    const drawing = drawn({}, id)
+    expect(drawing.size(figure)!).toBeGreaterThan(drawing.size(ask)!)
+    expect(drawing.size(ask)!).toBeGreaterThan(
+      drawing.size("The ask/Uses/Use: Fit-out of 40 stores at $210K each/Pays for")!,
+    )
+    expect(drawing.box(ask).y).toBeGreaterThan(drawing.box(figure).y)
+    expect(drawing.box("The ask/Uses").y).toBeGreaterThan(drawing.box(ask).y + drawing.box(ask).h)
+    expect(drawing.problems()).toEqual([])
   })
 
   it.each([2, 3])("draws %i uses in equal columns, each with its amount", (count) => {
@@ -96,17 +102,18 @@ describe("the ask", () => {
     expect(drawing.problems()).toEqual([])
   })
 
-  it("never leaves the ask's last word alone or breaks a word, however its words fall, in every style and format", () => {
-    const words = "to open 40 stores in Belgium, the Netherlands and Luxembourg over the next 18 months".split(" ")
-    const asks = words.slice(3).map((_, at) => words.slice(0, at + 4).join(" "))
-    for (const { id } of styles)
-      for (const format of formats)
-        for (const decision of [false, true])
-          for (const each of asks) {
-            const { problems } = drawn({ ask: each, ...(decision ? { figure: "" } : {}) }, id, format)
-            expect(problems(), `${id} ${format.name} ${decision ? "decision" : "funding"}: ${each}`).toEqual([])
-          }
-  })
+  it.each(styles.flatMap(({ id }) => formats.map((format) => ({ id, format }))))(
+    "never leaves the ask's last word alone or breaks a word in $id on $format.name",
+    ({ id, format }) => {
+      const words = "to open 40 stores in Belgium, the Netherlands and Luxembourg over the next 18 months".split(" ")
+      const asks = words.slice(3).map((_, at) => words.slice(0, at + 4).join(" "))
+      for (const decision of [false, true])
+        for (const each of asks) {
+          const grown = growAsk({ ask: each, ...(decision ? { figure: "" } : {}) }, id, format)
+          expect(askProblems(grown), `${decision ? "decision" : "funding"}: ${each}`).toEqual([])
+        }
+    },
+  )
 
   const refused = (props: object) => () => block("the-ask", props, { theme: themeOf("neutral"), size })
 
