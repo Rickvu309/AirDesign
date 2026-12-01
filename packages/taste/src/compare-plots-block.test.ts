@@ -131,27 +131,33 @@ describe("gap analysis", () => {
     expect(labels.get("Gap: D")).toContain("Met")
   })
 
-  it("places each gap label beside the longer bar on its row", () => {
+  it("puts gap labels on the difference track, outside the endpoint in the direction of change", () => {
     const layers = layersOf("gap-analysis", theme, formats[0]!)
-    for (const [depot, series] of [
-      ["Harbor", "Current"],
-      ["North", "Target"],
-      ["Central", "Target"],
-      ["East", "Target"],
-    ]) {
-      const { box: amount } = layers.find(({ name }) => name === `${series} value: ${depot}`)!
-      const { box: label } = layers.find(({ name }) => name === `Gap: ${depot}`)!
-      expect(label.y + label.h / 2).toBeCloseTo(amount.y + amount.h / 2)
-      const distance = label.x - (amount.x + amount.w)
-      expect(distance).toBeGreaterThanOrEqual(-0.01)
-      expect(distance).toBeLessThan(36)
+    const box = (name: string) => layers.find((layer) => layer.name === name)!.box
+    const harbor = box("Difference: Harbor")
+    const north = box("Difference: North")
+    for (const [depot, mark] of [
+      ["Harbor", harbor],
+      ["North", north],
+    ] as const) {
+      const label = box(`Gap: ${depot}`)
+      expect(label.y + label.h / 2).toBeCloseTo(mark.y + mark.h / 2)
+    }
+    expect(box("Gap: Harbor").x).toBeCloseTo(harbor.x + harbor.w)
+    expect(box("Gap: North").x + box("Gap: North").w).toBeCloseTo(north.x)
+    for (const depot of ["Central", "East"]) {
+      const current = box(`Current value: ${depot}`)
+      const target = box(`Target value: ${depot}`)
+      const label = box(`Gap: ${depot}`)
+      expect(label.y + label.h / 2).toBeCloseTo((current.y + current.h / 2 + target.y + target.h / 2) / 2)
+      expect(label.x).toBeCloseTo(box(`Target bar: ${depot}`).x + box(`Target bar: ${depot}`).w)
     }
   })
 
   it("fits two paired outcomes at the smallest box and six in the slide body", () => {
     const rows = Array.from({ length: 6 }, (_, i) => [`Depot ${String(i + 1)}`, 25 + i, 40])
-    expect(() => placed("gap-analysis", { rows: rows.slice(0, 2) }, { w: 960, h: 270 })).not.toThrow()
-    expect(() => placed("gap-analysis", { rows }, { w: 960, h: 598 })).not.toThrow()
+    expect(() => placed("gap-analysis", { rows: rows.slice(0, 2) }, { w: 960, h: 344 })).not.toThrow()
+    expect(() => placed("gap-analysis", { rows }, { w: 960, h: 672 })).not.toThrow()
   })
 
   it("directs seven rows to the table block", () => {

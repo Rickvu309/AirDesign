@@ -18,10 +18,10 @@ import { defineBlock } from "./define-block.js"
 const rules = blockRules({
   most: 6,
   minWidth: 960,
-  minHeight: 270,
+  minHeight: 344,
   extraRow: 82,
-  current: 0.26,
-  target: 0.74,
+  current: 0.18,
+  target: 0.82,
   thickness: 0.11,
   gap: 0.5,
   gapThickness: 0.025,
@@ -90,60 +90,29 @@ export const gapAnalysis = defineBlock({
       const row = position - index
       const gap = current === null || target === null ? null : current - target
       const ahead = gap !== null && (better === "lower" ? gap < 0 : gap > 0)
-      const gapSeries = (current ?? 0) > (target ?? 0) ? "Current" : "Target"
-      const gapLabel = kit.part("label", {
-        name: `Gap: ${key}`,
-        text:
-          gap === null
-            ? "Not comparable"
-            : gap === 0
-              ? `Met · ${printed(0)}`
-              : `${ahead ? "Ahead" : "Shortfall"} · ${printed(Math.abs(gap))}`,
-        emphasis: gap === null ? "muted" : "emphasised",
-        size: "caption",
-        fit: "hug",
-      })
-      const barAndValue = (kind: (typeof series)[number], value: number | null, y: number): Child[] => {
-        const besideGap = kind === gapSeries
-        const amount = { name: `${kind} value: ${key}`, text: value === null ? missing : printed(value) }
-        return [
-          ...(value === null || value === 0
-            ? []
-            : [
-                kit.part(
-                  "bar",
-                  { name: `${kind} bar: ${key}`, emphasis: kind === "Target" ? "muted" : "default" },
-                  { plot: { x: [0, value], y: [y - rules.thickness, y + rules.thickness] } },
-                ),
-              ]),
-          besideGap
-            ? {
-                type: "frame",
-                name: `Value and gap: ${key}`,
-                props: {
-                  plot: { x: value ?? 0, y, align: "center-left" },
-                  sizing: { w: "hug", h: "hug" },
-                  layout: {
-                    mode: "row",
-                    gap: "{space.150}",
-                    padding: { ...flat, l: "{space.100}" },
-                    align: "center-left",
-                  },
-                },
-                children: [
-                  kit.part("value-label", { ...amount, side: "none" }, { sizing: { w: "hug", h: "hug" } }),
-                  gapLabel,
-                ],
-              }
-            : kit.part("value-label", amount, { plot: { x: value ?? 0, y } }),
-        ]
-      }
+      const endpoint = gap === null ? Math.max(current ?? 0, target ?? 0) : (current ?? 0)
+      const barAndValue = (kind: (typeof series)[number], value: number | null, y: number): Child[] => [
+        ...(value === null || value === 0
+          ? []
+          : [
+              kit.part(
+                "bar",
+                { name: `${kind} bar: ${key}`, emphasis: kind === "Target" ? "muted" : "default" },
+                { plot: { x: [0, value], y: [y - rules.thickness, y + rules.thickness] } },
+              ),
+            ]),
+        kit.part(
+          "value-label",
+          { name: `${kind} value: ${key}`, text: value === null ? missing : printed(value) },
+          { plot: { x: value ?? 0, y } },
+        ),
+      ]
       return [
         kit.part(
           "label",
           { name: `Outcome: ${key}`, text: name, size: "caption", side: "left", align: "right" },
           {
-            plot: { x: "start", y: row - rules.gap },
+            plot: { x: "start", y: row - rules.current },
             sizing: { w: "hug", h: "hug", maxW: "{layout.region.gapAnalysis.name.w}" },
           },
         ),
@@ -163,6 +132,23 @@ export const gapAnalysis = defineBlock({
                 },
               ),
             ]),
+        kit.part(
+          "label",
+          {
+            name: `Gap: ${key}`,
+            text:
+              gap === null
+                ? "Not comparable"
+                : gap === 0
+                  ? `Met · ${printed(0)}`
+                  : `${ahead ? "Ahead" : "Shortfall"} · ${printed(Math.abs(gap))}`,
+            emphasis: gap === null ? "muted" : "emphasised",
+            side: gap !== null && gap < 0 ? "left" : "right",
+            size: "caption",
+            fit: "hug",
+          },
+          { plot: { x: endpoint, y: row - rules.gap } },
+        ),
       ]
     })
     const frame = chartFrame(
