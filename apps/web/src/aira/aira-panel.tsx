@@ -10,6 +10,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
+import { AiraActivity } from "@/aira/aira-activity"
 import { AiraComposer } from "@/aira/aira-composer"
 import { Asked, ExchangeView, UsagePop, retryable } from "@/aira/aira-reply"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
@@ -335,6 +336,9 @@ export function AiraPanel({
           <ConversationScrollButton label={airaCopy.latest} shown={away} onClick={toLatest} />
         </div>
       )}
+      <div role="status" className="shrink-0">
+        {working && <AiraActivity key={chat.exchanges.length} steps={last.steps} />}
+      </div>
       <AiraComposer
         draft={draft}
         working={working}

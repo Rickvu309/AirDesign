@@ -106,6 +106,8 @@ export const airaCopy = {
   newChat: "New chat",
   welcome: "Tell Aira what to change in this deck.",
   addToRequest: "Add to your request",
+  waiting: "Waiting for Aira",
+  slow: "Still working. Select Stop to end this request.",
   latest: "Show latest message",
   failedTitle: "Unable to finish your request",
   stepsFailedTitle: "Unable to finish every step",

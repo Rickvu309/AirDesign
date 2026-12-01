@@ -91,13 +91,21 @@ test("Stop ends Aira's turn before its edit lands and the deck stays as it was",
     fill: { deck: opened.deck, base: String(base), slide: opened.slide },
     holdAfter: 3,
   })
+  await page.clock.install()
   const reached = stack.hold()
   await ask(page, asked)
   await reached
   await expect(side.getByText("I will add", { exact: true })).toBeVisible()
+  await expect(side.getByText(airaCopy.waiting, { exact: true })).toBeVisible()
+  const slow = side.getByText(airaCopy.slow, { exact: true })
+  await expect(slow).toHaveCount(0)
+  await page.clock.fastForward(10_000)
+  await expect(slow).toBeVisible()
   await side.getByRole("button", { name: "Stop" }).click()
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
   await expect(side.getByRole("textbox", { name: airaCopy.askAira })).toBeVisible()
+  await expect(slow).toHaveCount(0)
+  await expect(side.getByText(airaCopy.waiting, { exact: true })).toHaveCount(0)
   stack.release()
   await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(0)
   expect(requests).not.toContain("/mcp")

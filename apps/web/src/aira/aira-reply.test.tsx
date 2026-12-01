@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { readSavedChat, restoredChat, savedChat } from "@/aira/aira-history"
 import { airaChat, airaStep, type AiraEnd, type AiraExchange, type AiraStep, type ToolState } from "@/aira/aira-loop"
+import { AiraActivity } from "@/aira/aira-activity"
 import { ExchangeView } from "@/aira/aira-reply"
 import { stepLine } from "@/aira/aira-steps"
 import { airaCopy } from "@/copy/aira-copy"
@@ -58,8 +59,22 @@ describe("a step Aira takes", () => {
 
   it("moves nothing for a person who asked for reduced motion", () => {
     const markup = view(exchange([{ kind: "tool", id: "t1", name: "airdesign_execute", state: "working" }], "working"))
-    expect(markup).toMatch(/data-step-mark="progress"[^>]*class="[^"]*motion-safe:animate-spin/u)
-    expect(markup).not.toMatch(/data-step-mark="progress"[^>]*class="[^"]*(?<!motion-safe:)animate-spin/u)
+    expect(markup).toMatch(/data-step-mark="progress"[^>]*>[^<]*<span class="[^"]*motion-safe:animate-spin/u)
+    expect(markup).not.toMatch(/(?<!motion-safe:)animate-spin/u)
+  })
+})
+
+describe("a request waiting for Aira", () => {
+  it("shows a labeled wait before the reply and after a tool finishes", () => {
+    const finished: AiraStep = { kind: "tool", id: "t1", name: "airdesign_execute", state: "done" }
+    expect(renderToStaticMarkup(<AiraActivity steps={[]} />)).toContain(airaCopy.waiting)
+    expect(renderToStaticMarkup(<AiraActivity steps={[finished]} />)).toContain(airaCopy.waiting)
+  })
+
+  it("shows the current step instead of a second waiting label", () => {
+    const running: AiraStep = { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" }
+    const text: AiraStep = { kind: "text", text: "I will check the result." }
+    expect(renderToStaticMarkup(<AiraActivity steps={[running, text]} />)).not.toContain(airaCopy.waiting)
   })
 })
 
