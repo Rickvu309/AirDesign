@@ -10,7 +10,12 @@
     "sizing.criticalPath.node": 120,
     "sizing.percent": 72,
     "sizing.resourcePlan.bar": 8,
-    "sizing.resourcePlan.minimum.h": 628
+    "sizing.resourcePlan.minimum.h": 628,
+    "sizing.rolloutMap.h": 464,
+    "sizing.rolloutMap.inset": 16,
+    "sizing.rolloutMap.leaderGap": 14,
+    "sizing.rolloutMap.rail": 216,
+    "sizing.rolloutMap.w": 940
   },
   "wide": {
     "layout.region.checklist.w": 1120,

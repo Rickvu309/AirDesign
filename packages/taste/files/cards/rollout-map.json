@@ -1,0 +1,128 @@
+{
+  "name": "rollout-map",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Show where successive launch phases occur using real geographic areas and a key that maps dates or ordered phases to regions. Use a roadmap when the geographic boundaries do not shape the decision.",
+  "references": [
+    {
+      "title": "City of Dublin, Ohio, Fiber To Every Home Initiative Update, September 16, 2024",
+      "url": "https://dublinohiousa.gov/alpha/wp-content/uploads/2023/02/CC_FTEH-Update-091624.pdf",
+      "page": 14,
+      "what was measured": "Four release windows and a fifth TBD category in the Goal 1 / Next Steps map. The bordered map alone measures about 630 × 672 raster px on a 1920 × 1080 page render (33% of slide width), excluding soft shadow. The key sits inside the frame."
+    },
+    {
+      "title": "Presque Isle Electric & Gas Co-op, Fiber Construction Timeline, zone map and phase list",
+      "url": "https://piegconnect.com/about/fiber-construction-timeline/",
+      "page": null,
+      "what was measured": "Four proposed build phases in the adjacent phase list; map displays broad coloured coverage areas and seven named county areas plus an island label. Raster 525 × 499. The listed phase and service-area information is needed to interpret the graphic; it has no in-image dated key."
+    },
+    {
+      "title": "City of Culver City, Preliminary Fiber Network Design and Business Plan Framework, October 2013, proposed deployment strategy",
+      "url": "https://www.culvercity.gov/files/assets/public/v/1/documents/city-hall/culvercityfibernetworkdesi.pdf",
+      "page": 38,
+      "what was measured": "Figure 10, Fox Hills tract map, one phase shown as a geographic footprint. Phase number comes from the deployment heading and p. 37. Placed raster 961 × 1243 (460.8 × 596.8 PDF pt); map key identifies network features rather than comparing phases. Use only as a single-phase detail example."
+    }
+  ],
+  "rules": [
+    {
+      "id": "rollout-map-scope",
+      "rule": "Does the reader see where the rollout is happening and the period or release scope covered by the map?",
+      "source": {
+        "id": "W3-EP-GOVUK-MAP-DESIGN",
+        "section": "Anatomy / Titles and Subtitles"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rollout-map-phase-decoding",
+      "rule": "Can the reader identify a region and its rollout phase through labels, symbols, or patterns in addition to any fill colour?",
+      "source": {
+        "id": "W3-EP-GOVUK-MAP-DESIGN",
+        "section": "Anatomy / Labels and Legend; Map accessibility / Colour"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rollout-map-hierarchy",
+      "rule": "Are rollout areas visually prominent while the minimum navigation and geographic context stays readable behind them?",
+      "source": {
+        "id": "W3-EP-GOVUK-MAP-DESIGN",
+        "section": "Map considerations / Hierarchy and Remove extraneous features"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rollout-map-context",
+      "rule": "Does the map show a named geography and a source for the underlying rollout data, with an extent sufficient to interpret the affected regions?",
+      "source": {
+        "id": "W3-EP-GOVUK-MAP-DESIGN",
+        "section": "Anatomy / Source; Map considerations / Projections"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rollout-map-release-order",
+      "rule": "Are the phases coloured as one ordered sequence from first to last launch, with areas whose timing is not set in a neutral colour outside that sequence?",
+      "source": {
+        "id": "W3R-PLAN-ONS-CHOROPLETH",
+        "section": "Colour (\"use either a sequential palette (ranging from low to high values) or a diverging palette\"); launch phases are ordered values. Keeping unset areas off the sequence follows the heat map card's missing-value rule."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "rollout-map-phase-cap",
+      "rule": "Does the key hold at most five phases, listed in launch order?",
+      "source": {
+        "id": "W3R-PLAN-ONS-CHOROPLETH",
+        "section": "Number of colour bands (\"Typically, use a scale with five discrete colour bands for choropleth maps\"); the measured rollout maps show four phases"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1245 × 671 px",
+      "expected": "Measured across the six styles at 16:9 and 4:3 with the default and five-phase samples. The map and its label rails use 826 px, and the date key, 28 px gutter and footer set the minimum width and height. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two regions or phases",
+      "expected": "Put short stage and date labels directly on each, or use one compact two-entry key. GOV.UK: \"If only showing one or two features, label them directly on the map.\" When the shapes of so few areas do not matter to the decision, use a launch table: ONS advises against a map for \"only a few geographic areas\"."
+    },
+    {
+      "case": "Twelve labelled regions and five phases (the most)",
+      "expected": "Up to twelve directly labelled regions (a convention: twelve 24 px names of up to about 250 px fit the 830 × 590 map area) and five phases. Order the key by launch, place short region labels with their areas and key small regions outside the map. Distinguish a genuinely unknown region from the five planned phases."
+    },
+    {
+      "case": "Long region name",
+      "expected": "Use a familiar short name or a keyed leader to a readable label outside the feature."
+    },
+    {
+      "case": "Missing launch date or phase",
+      "expected": "Show an explicitly labelled “Date to confirm” area. A known phase can keep its phase number with no claimed date."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse when the geography does not fit legibly. Split by geography with a shared phase key, or use a launch table when location is only a label."
+    }
+  ],
+  "measures": [
+    {
+      "id": "rollout-map-phase-count",
+      "what": "Announced rollout phases shown",
+      "how": "Count distinct planned launch phases identified by the exhibit and its adjacent key or heading, omitting TBD areas.",
+      "min": 1,
+      "max": 4,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 4, 4, 1. Descriptive. One reference is a single-phase detail."
+    },
+    {
+      "id": "rollout-map-swatch-aspect",
+      "what": "Width relative to height of a phase swatch",
+      "how": "Divide each drawn key swatch width by its height.",
+      "min": 2,
+      "max": 2.8,
+      "unit": "ratio",
+      "basis": "Descriptive. On page 14 of the City of Dublin Fiber To Every Home Initiative Update, the discrete phase swatches measure approximately 24 × 10 px on a 1920 × 1080 raster, or 2.4:1. A range of 2:1 to 2.8:1 accounts for raster measurement and rounding."
+    }
+  ]
+}
