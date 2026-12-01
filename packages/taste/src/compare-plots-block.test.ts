@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "./index.js"
+import { layersOf } from "./testing/layers.js"
 
 const { size } = formats[0]!
 const { theme } = styles[0]!
@@ -128,6 +129,23 @@ describe("gap analysis", () => {
     expect(labels.get("Current value: C")).toBe("x")
     expect(labels.get("Gap: C")).toBe("Not comparable")
     expect(labels.get("Gap: D")).toContain("Met")
+  })
+
+  it("places each gap label beside the longer bar on its row", () => {
+    const layers = layersOf("gap-analysis", theme, formats[0]!)
+    for (const [depot, series] of [
+      ["Harbor", "Current"],
+      ["North", "Target"],
+      ["Central", "Target"],
+      ["East", "Target"],
+    ]) {
+      const { box: amount } = layers.find(({ name }) => name === `${series} value: ${depot}`)!
+      const { box: label } = layers.find(({ name }) => name === `Gap: ${depot}`)!
+      expect(label.y + label.h / 2).toBeCloseTo(amount.y + amount.h / 2)
+      const distance = label.x - (amount.x + amount.w)
+      expect(distance).toBeGreaterThanOrEqual(-0.01)
+      expect(distance).toBeLessThan(36)
+    }
   })
 
   it("fits two paired outcomes at the smallest box and six in the slide body", () => {
