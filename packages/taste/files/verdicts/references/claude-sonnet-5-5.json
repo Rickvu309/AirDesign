@@ -1,0 +1,336 @@
+{
+  "block": "references",
+  "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+  "checklist": "sha256:dfc0ceebdc12b5216617a0e13b41bc75a3bee16e7c13b2643046c2ec6d947a57",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "references-01": {
+        "answer": "yes",
+        "evidence": "Entries are numbered 1. to 7. in unbroken sequence."
+      },
+      "references-02": {
+        "answer": "yes",
+        "evidence": "No in-slide citations are shown alongside the list, so no mismatch can be seen."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "Each entry has authors (e.g. 'Knuth DE.'), title, journal abbreviation, year;volume(issue):pages."
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "All seven are journal articles in the same order: author, title, journal, year;vol(issue):pages."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Each entry starts with a grey number and the continuation line is indented under the text, with space between entries."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels on this slide; the 'References' heading clearly names the list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No chart exhibit labels present."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No figure labels; journal abbreviations are standard (Comput J, Commun ACM)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; the grey numbers are still clearly legible on white."
+      }
+    },
+    "consulting": {
+      "references-01": {
+        "answer": "yes",
+        "evidence": "Numbers run 1. through 7. in order."
+      },
+      "references-02": {
+        "answer": "yes",
+        "evidence": "No citations in the slide body to compare against."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "Every entry gives author, title, journal, year, volume, issue and pages."
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "All entries follow the same journal-article field order."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Grey numbers hang at the left, continuation lines are indented, and gaps separate entries."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; 'References' heading names the list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit labels to compare."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No figure labels; journal abbreviations are conventional."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text and mid-grey numbers on white are readable."
+      }
+    },
+    "editorial": {
+      "references-01": {
+        "answer": "yes",
+        "evidence": "Entries run 1. to 7. consecutively."
+      },
+      "references-02": {
+        "answer": "yes",
+        "evidence": "No on-slide citations shown to cross-check."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "Each entry names author, title, journal, year, volume(issue) and page range."
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "Seven journal references share one field order and punctuation."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Numbers hang left in grey and second lines are indented, with space between entries on the cream slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; heading 'References' is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit labels present."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No figure labels; abbreviations are standard journal titles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; the grey-brown numbers remain readable."
+      }
+    },
+    "midnight": {
+      "references-01": {
+        "answer": "yes",
+        "evidence": "Numbers 1. through 7. appear in unbroken order."
+      },
+      "references-02": {
+        "answer": "yes",
+        "evidence": "No citations elsewhere on the slide to compare."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "Each entry carries author, title, journal, year, volume(issue):pages."
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "All seven use the same journal-article format and order."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Grey-blue numbers hang left, continuation lines are indented, and entries are spaced apart."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; 'References' heading names the content."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit labels to compare."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No figure labels; abbreviations are standard journal names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text and light grey-blue numbers on dark navy are readable."
+      }
+    },
+    "neutral": {
+      "references-01": {
+        "answer": "yes",
+        "evidence": "Numbered 1. to 7. in sequence."
+      },
+      "references-02": {
+        "answer": "yes",
+        "evidence": "No in-slide citation numbers to compare."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "Author, title, journal, year, volume, issue and pages are present in each entry."
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "All entries share the same journal-article field order."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Grey numerals hang at left, second lines indented, gaps between entries."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; 'References' heading is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit labels present."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No figure labels; journal abbreviations are conventional."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text and mid-grey numbers on white are readable."
+      }
+    },
+    "technical": {
+      "references-01": {
+        "answer": "yes",
+        "evidence": "Entries run 1. to 7. consecutively."
+      },
+      "references-02": {
+        "answer": "yes",
+        "evidence": "No on-slide citations to cross-check."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "Each entry has author, title, journal, year;volume(issue):pages."
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "All seven journal references follow one field order."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Slate-blue numbers hang left, continuation lines indented, tight but distinct gaps between entries."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No chart labels; 'References' heading names the list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit labels to compare."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No figure labels; abbreviations are standard journal titles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and slate numbers on near-white are readable."
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
-import { BlockPropertyError, choice, emphasis, emphases, reference, text } from "../block-props.js"
+import { BlockPropertyError, choice, emphasis, emphases, list, reference, text, whole } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 
-import { codeExcerpt, codeLines } from "../code-property.js"
+import { codeExcerpt, codeLineLimit, codeLines } from "../code-property.js"
 
 const settings = {
   size: "{part.code-snippet.size}",
@@ -55,16 +55,18 @@ export const codeSnippet = definePart({
     code: codeExcerpt("if (stock > 0) {\n    reserve(item);\n}"),
     numbers: choice(["show", "hide"], "show"),
     highlight: reference(null, "a line number to highlight, starting at 1, or null for none"),
+    highlights: list(whole(1, codeLineLimit), [], codeLineLimit),
     emphasis,
   },
   variants: emphases,
   settings,
   build: (
-    { name, code, numbers, highlight, emphasis },
+    { name, code, numbers, highlight, highlights, emphasis },
     { height, inset, gap, ink, quiet, highlight: fill, onHighlight },
   ) => {
     const lines = codeLines(code)
-    if (highlight !== null && (!Number.isInteger(highlight) || highlight < 1 || highlight > lines.length))
+    const focusedLines = highlight === null ? highlights : [...highlights, highlight]
+    if (focusedLines.some((line) => !Number.isInteger(line) || line < 1 || line > lines.length))
       throw new BlockPropertyError("highlight", "code-snippet: highlight must be a line in the snippet")
     return {
       type: "frame",
@@ -76,7 +78,7 @@ export const codeSnippet = definePart({
       children: lines.map((line, index) => {
         const n = index + 1
         const label = `${name} line ${String(n)}`
-        const focused = n === highlight
+        const focused = focusedLines.includes(n)
         return {
           type: "frame",
           name: label,

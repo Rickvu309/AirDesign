@@ -132,5 +132,5 @@ it("uses one mono face in every style so existing code agrees with fresh placeme
   const faces = looks.map(
     (look) => drawnPart((kit) => kit.part("code-mark"), look).layer("Code mark").resolved.text?.lines[0]?.runs[0]?.font,
   )
-  expect(new Set(faces)).toEqual(new Set(["JetBrains Mono"]))
+  expect(new Set(faces)).toEqual(new Set(["Source Code Pro"]))
 })

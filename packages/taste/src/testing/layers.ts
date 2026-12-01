@@ -12,6 +12,7 @@ export type Layer = {
   readonly fontSize?: number
   readonly sizes?: readonly number[]
   readonly chars?: string
+  readonly lineTops?: readonly number[]
   readonly lines?: number
   readonly ends?: readonly [string, string]
   readonly dash?: string
@@ -24,6 +25,7 @@ export type TextLayer = Layer & {
   readonly fontSize: number
   readonly sizes: readonly number[]
   readonly chars: string
+  readonly lineTops: readonly number[]
   readonly lines: number
   readonly right: number
 }
@@ -63,6 +65,7 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
                     return x + shift + (align === "justify" ? w : ink)
                   }),
                 ),
+              lineTops: node.text.lines.map(({ y }) => y),
             }
       const stroke = node.stroke === null ? {} : { stroke: node.stroke.weight, dash: node.stroke.dash }
       const storedGeometry = doom.propOf(stored, "geometry")

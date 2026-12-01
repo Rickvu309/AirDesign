@@ -1,6 +1,7 @@
 import { assumptions } from "../assumptions.js"
 import { calloutBox } from "../callout-box.js"
 import { definition } from "../definition.js"
+import { disclaimer } from "../disclaimer.js"
 import { findingsAndImplications } from "../findings-and-implications.js"
 import { glossary } from "../glossary.js"
 import { hypothesis } from "../hypothesis.js"
@@ -11,6 +12,7 @@ import { problemAndSolution } from "../problem-and-solution.js"
 import { question } from "../question.js"
 import { questionsAndAnswers } from "../questions-and-answers.js"
 import { recommendation } from "../recommendation.js"
+import { references } from "../references.js"
 import { situationComplicationResolution } from "../situation-complication-resolution.js"
 import { statement } from "../statement.js"
 import { summaryBox } from "../summary-box.js"
@@ -23,6 +25,7 @@ export const state = [
   assumptions,
   calloutBox,
   definition,
+  disclaimer,
   findingsAndImplications,
   glossary,
   hypothesis,
@@ -33,6 +36,7 @@ export const state = [
   question,
   questionsAndAnswers,
   recommendation,
+  references,
   situationComplicationResolution,
   statement,
   summaryBox,

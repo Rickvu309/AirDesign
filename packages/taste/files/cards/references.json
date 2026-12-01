@@ -1,0 +1,119 @@
+{
+  "name": "references",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "List the numbered sources a deck cites so readers can find each work and map it back to its citation.",
+  "references": [
+    {
+      "title": "Haesen et al., Draw Me a Storyboard",
+      "url": "https://research.edm.uhasselt.be/~mhaesen/HCI2010.pdf",
+      "page": 8,
+      "what was measured": "Haesen et al., numbered References section in the right column. Measure the heading and reference entries, excluding acknowledgements. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=952–1281, y=367–961 px. Median selectable text size inside the envelope is 11.5 px after fitting."
+    },
+    {
+      "title": "Kohavi et al., Online Controlled Experiments at Large Scale",
+      "url": "https://chbrown.github.io/kdd-2013-usb/kdd/p1168.pdf",
+      "page": 9,
+      "what was measured": "Continuation of the same list across two columns. Measure visible citation entries only. Same paper as p. 8, with continuation across a page boundary. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=584–1336, y=32–896 px. Median selectable text size inside the envelope is 10.9 px after fitting."
+    },
+    {
+      "title": "Kohavi et al., Puzzling Outcomes in Controlled Experiments",
+      "url": "https://www.exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf",
+      "page": 9,
+      "what was measured": "Numbered References in Puzzling Outcomes. Measure the two columns and heading, excluding running page text. Numbered bibliography wraps onto continuation lines. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=593–1319, y=86–788 px. Median selectable text size inside the envelope is 12.3 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "references-01",
+      "rule": "Are entries in consecutive numeric order, and does the order follow first citation when the corresponding citations are visible?",
+      "source": {
+        "id": "W3-CS-ICMJE",
+        "section": "IV.A.3.g.i General Considerations (\"References should be numbered consecutively in the order in which they are first mentioned in the text.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "references-02",
+      "rule": "Does the visible reference number match the number used to refer to the work on the slide when shown together?",
+      "source": {
+        "id": "W3-CS-ICMJE",
+        "section": "IV.A.3.g.i General Considerations (\"Identify references in text, tables, and legends by Arabic numerals in parentheses.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "references-03",
+      "rule": "Can the reader identify each work from its author or issuing body, title, publication and an appropriate locator?",
+      "source": {
+        "id": "W3-CS-NLM",
+        "section": "Articles in Journals, item 1, and Electronic Material, item 38 (authors, title, journal, date, volume, pages; or site, publisher, date, cited date, URL)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "references-04",
+      "rule": "Is each reference formatted for its source type with the fields in a consistent order within that type?",
+      "source": {
+        "id": "W3-CS-NLM",
+        "section": "Reference Types"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "references-05",
+      "rule": "Can the start and continuation of each entry be distinguished from adjacent entries?",
+      "source": {
+        "id": "W3-CS-NLM",
+        "section": "Convention. NLM sets the fields, not the layout of continuation lines; the references use a hanging indent (Haesen, Kohavi 2013) or extra space between entries (Kohavi 2012)."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 920 × 240 px (estimate)",
+      "expected": "Estimate 920 × 240 px: a 29 px label, two entries of two 28 px lines at a 38 px pitch (152 px), one 8 px entry gap and 48 px padding. Widths in 28 px shipped Geist: “National Statistics Office. Annual service quality review.” 703 px, the URL “https://example.org/reports/service-quality-review” 653 px; a 56 px number gutter and padding give 920 px. The draft’s 230 px was 7 px short. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two entries in the same style and retain their citation numbers."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "7 entries of up to two lines, or 12 of one line, in a full-height block: 14 lines at 38 px plus gaps, label and padding is about 660 px of the 680 px body, so eight two-line entries overrun. Keep numbering continuous across continuation slides."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap titles and use a DOI or brief, human-readable locator when available. Keep locator text intact if printed."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Use the required style’s treatment for absent fields. If a work cannot be identified, flag it for confirmation without inventing details."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Split over numbered reference slides. Use a local source line for a single exhibit citation with no numbered deck bibliography."
+    }
+  ],
+  "measures": [
+    {
+      "id": "references-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 0.55,
+      "max": 1.04,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Three numbered bibliographies come from technical research, with two from a related series of A/B testing papers. Journal density is not a presentation layout requirement."
+    },
+    {
+      "id": "references-hanging-indent",
+      "what": "Hanging indent of continuation lines, in units of text size",
+      "how": "Where continuation lines start under the entry text rather than the number, take their left edge minus the number’s left edge, divided by the text size. Skip lists that separate entries by extra space instead.",
+      "min": 1.66,
+      "max": 1.81,
+      "unit": "em",
+      "basis": "Measured, no published source. PDF text boxes: Haesen et al. p. 8 1.66 em (19.1 px at 11.5 px), Kohavi et al. 2013 p. 9 1.81 em (19.7 px at 10.9 px). Kohavi et al. 2012 p. 9 uses no indent and a 0.39-line gap between entries instead."
+    }
+  ]
+}

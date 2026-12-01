@@ -129,7 +129,7 @@
     "color.series.9": "#8a1538",
     "color.series.10": "#5c7a1f",
     "radius.card": "{radius.small}",
-    "font.mono": "JetBrains Mono"
+    "font.mono": "Source Code Pro"
   },
   "variants": {
     "dense": {

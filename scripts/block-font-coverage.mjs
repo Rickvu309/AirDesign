@@ -25,8 +25,12 @@ const styles = new URL("../packages/taste/files/styles/", import.meta.url)
 const styleFiles = (await readdir(styles)).filter((file) => file.endsWith(".json"))
 const families = new Set()
 for (const file of styleFiles) {
-  const { fonts } = JSON.parse(await readFile(new URL(file, styles), "utf8"))
+  const { fonts, variables, variants } = JSON.parse(await readFile(new URL(file, styles), "utf8"))
   for (const font of Object.values(fonts)) families.add(familyOf(font))
+  for (const layer of [variables, ...Object.values(variants).map(({ variables }) => variables)]) {
+    const mono = layer?.["font.mono"]
+    if (typeof mono === "string") families.add(familyOf(mono))
+  }
 }
 const codePoints = []
 const indexByFile = new Map()

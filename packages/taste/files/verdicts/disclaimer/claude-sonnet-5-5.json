@@ -1,0 +1,384 @@
+{
+  "block": "disclaimer",
+  "definition": "sha256:da6521eaff59c018d30b969bb4968ea83623d3f75cef767816dbe3323145ee4a",
+  "checklist": "sha256:5e35372c3baab146ea1ae8fff9f11f77e37c8fb3a89a70d865f9dd2048c8127c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "Text calls the 2027 warehouse openings and capacity estimates forward-looking statements and says results may differ materially if permits are delayed, vendors miss milestones or staff are unavailable."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "Bold heading 'Forward-looking statements' tells the kind of notice; the second is headed 'Scope of operating-cost estimates'."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The scope notice states the estimates cover utilities, staffing and maintenance for the proposed warehouses and exclude construction, land and financing."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "It says 'See the Risk Factors appendix to this presentation', naming the part of the document."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Two notices each sit under their own blue rule and bold heading, separated from each other."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Body text is large (about 26 px at 1920 wide) in near-black on white; not fine print."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "The slide holds only the notices, no separate claim, so nothing is set apart from what it qualifies."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on this slide, so the rule does not apply."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart is shown; rule not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; headings are short anyway."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart title here; headings 'Forward-looking statements' and 'Scope of operating-cost estimates' lead with the key words."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle on the slide, so not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for headings and body gives very high contrast."
+      }
+    },
+    "consulting": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "The text labels 2027 warehouse openings and capacity estimates as forward-looking and lists permit delays, vendor milestones and trained staff as reasons results may differ materially."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "Bold heading 'Forward-looking statements' names the notice type."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "Second notice says what the operating-cost estimates cover and exclude (construction, land, financing) for the proposed warehouses."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "'See the Risk Factors appendix to this presentation for additional factors' names the part of the document."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Each notice has its own bright blue top rule and bold heading."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Large near-black body text on white, same size as normal slide text; not shrunk or tinted."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "Slide carries only the two notices; no claim sits apart from its notice."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on this slide; not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline needed; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are only 2-4 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart title; the headings open with their subject words."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit on the slide."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black text on white background, far above 4.5:1."
+      }
+    },
+    "editorial": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "Names the 2027 warehouse openings and capacity estimates as forward-looking and gives permits, automation vendors and staff as factors for material difference."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "Heading 'Forward-looking statements' in bold on the cream slide."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "The operating-cost notice says utilities, staffing and maintenance for the proposed warehouses are covered and construction, land and financing are excluded."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "Points to 'the Risk Factors appendix to this presentation'."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Two notices are separated by a rust-coloured rule, each with its own bold heading."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Large dark text on cream, same size as other slide text, no fine print."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "No separate claim on the slide; the notices stand together."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart here; not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a finding-led chart; not applicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart title; headings lead with key terms."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on a very light cream background; high contrast."
+      }
+    },
+    "midnight": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "White text calls 2027 warehouse openings and capacity estimates forward-looking and lists permits, vendors and staff as factors for materially different results."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "Bold white heading 'Forward-looking statements' names the notice."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "Scope notice lists what the operating-cost estimates cover and exclude for the proposed warehouses."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "Text says 'See the Risk Factors appendix to this presentation'."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Each notice has its own blue rule and bold heading on the navy slide."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Large white text on dark navy, as big as normal copy and clearly legible."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "Only notices appear; there is no distant claim they qualify."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on the slide; not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline needed here."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart title; headings begin with key words."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle on this slide."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White text on very dark navy, far above 4.5:1."
+      }
+    },
+    "neutral": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "Identifies 2027 warehouse openings and capacity estimates as forward-looking and names permit delays, vendor milestones and staff availability as reasons results may differ materially."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "Bold heading 'Forward-looking statements' tells the audience the notice type."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "Second notice states what the operating-cost estimates cover (utilities, staffing, maintenance) and exclude (construction, land, financing)."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "Refers to 'the Risk Factors appendix to this presentation', a named part."
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Two notices each under a blue rule and bold heading."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Large dark text on white; not small or grey."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "No standalone claim on the slide to be separated from."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart here; not applicable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart headline required."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are brief."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart title; headings lead with the subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white; strong contrast."
+      }
+    },
+    "technical": {
+      "disclaimer-01": {
+        "answer": "yes",
+        "evidence": "Forward-looking statements are identified (2027 openings, capacity estimates) with permits, automation vendors and trained staff given as material risk factors."
+      },
+      "disclaimer-02": {
+        "answer": "yes",
+        "evidence": "Bold heading 'Forward-looking statements' on the pale slide."
+      },
+      "disclaimer-03": {
+        "answer": "yes",
+        "evidence": "Scope notice spells out coverage and exclusions for the proposed warehouses and points to the capital budget for the rest."
+      },
+      "disclaimer-04": {
+        "answer": "yes",
+        "evidence": "'See the Risk Factors appendix to this presentation for additional factors.'"
+      },
+      "disclaimer-05": {
+        "answer": "yes",
+        "evidence": "Each notice is set off by a dark blue rule and its own bold heading."
+      },
+      "disclaimer-prominence": {
+        "answer": "yes",
+        "evidence": "Large dark body text on near-white; matches normal slide text size."
+      },
+      "disclaimer-proximity": {
+        "answer": "yes",
+        "evidence": "No separate claim on the slide; notices are self-contained."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "No statistical chart on this slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No finding-led chart present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; headings are short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart title; headings begin with key terms."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white; strong contrast."
+      }
+    }
+  }
+}

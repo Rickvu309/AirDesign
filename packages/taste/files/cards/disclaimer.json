@@ -1,0 +1,143 @@
+{
+  "name": "disclaimer",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Present a legal or cautionary notice with a clearly named scope.",
+  "references": [
+    {
+      "title": "Realty Income Q4 2025 Investor Presentation",
+      "url": "https://www.realtyincome.com/sites/realty-income/files/2026-02/q4-2025-investor-presentation.pdf",
+      "page": 2,
+      "what was measured": "Safe Harbor For Forward-Looking Statements. Measure heading and notice paragraphs, leaving out the footer and page number. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=115–1824, y=86–929 px. Median selectable text size inside the envelope is 22.1 px after fitting."
+    },
+    {
+      "title": "Agree Realty Q1 2026 Investor Presentation",
+      "url": "https://s206.q4cdn.com/455732330/files/doc_financials/2026/q1/V3/ADC-Investor-Presentation-Q1-2026.pdf",
+      "page": 40,
+      "what was measured": "Forward-Looking Statements. Measure the dedicated title and body of the notice, excluding deck footer. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=320–1600, y=86–1015 px. Median selectable text size inside the envelope is 19.4 px after fitting."
+    },
+    {
+      "title": "Global Fashion Group, Capital Markets Day 2023 presentation",
+      "url": "https://irpages2.eqs.com/download/companies/globalfashion/Presentations/GFG_2023CMD_presentation.pdf",
+      "page": 60,
+      "what was measured": "Disclaimer overlay on the capital markets deck’s closing image. Measure just the notice heading and overlaid text area. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=96–826, y=86–929 px. Median selectable text size inside the envelope is 18.2 px after fitting."
+    },
+    {
+      "title": "NVIDIA, Q3 FY27 Investor Presentation",
+      "url": "https://investor.nvidia.com/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf",
+      "page": 2,
+      "what was measured": "NVIDIA investor presentation disclosures. Measure the five notice text regions and exclude background and footer. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=58–1882, y=76–940 px. Median selectable text size inside the envelope is 17.4 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "disclaimer-01",
+      "rule": "If a U.S. notice relies on the meaningful-cautionary-statement route, does it identify the statements as forward-looking and describe important factors that could make actual results differ materially?",
+      "source": {
+        "id": "W3-CS-DISCLAIMER-LAW",
+        "section": "15 USC 78u-5(c)(1)(A)(i) (\"identified as a forward-looking statement, and is accompanied by meaningful cautionary statements identifying important factors that could cause actual results to differ materially\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "disclaimer-02",
+      "rule": "Can the audience tell from the heading what kind of notice applies?",
+      "source": {
+        "id": "W3-CS-REALTYINCOME-Q4-2025",
+        "section": "AirDesign convention informed by the safe-harbor slide on p. 2"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "disclaimer-03",
+      "rule": "Is the notice's scope clear, including the material or period affected when scope is limited?",
+      "source": {
+        "id": "W3-CS-REALTYINCOME-Q4-2025",
+        "section": "AirDesign convention informed by the safe-harbor slide on p. 2"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "disclaimer-04",
+      "rule": "If the notice points to another document for the risk factors, does it name that document or the part of it?",
+      "source": {
+        "id": "W3-CS-DISCLAIMER-LAW",
+        "section": "15 USC 78u-5(c)(2)(B)(ii), oral statements: the accompanying statement \"identifies the document, or portion thereof, that contains the additional information about those factors\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "disclaimer-05",
+      "rule": "Is each distinct notice set apart under its own heading or opening words, not buried in a paragraph about other matters?",
+      "source": {
+        "id": "W3R-SHOW-FTC-DOTCOM",
+        "section": "III.C.2 Prominence, \"Don't bury it\" (\"A disclosure that is buried in a long paragraph of unrelated text will not be effective.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "disclaimer-prominence",
+      "rule": "Is the notice text as large as the text it qualifies and in a colour that stands out from its background, not shrunk or tinted into fine print?",
+      "source": {
+        "id": "W3R-SHOW-FTC-DOTCOM",
+        "section": "III.C.2 Prominence (\"Disclosures that are at least as large as the claim to which they relate are more likely to be effective\"; \"Information in a color that blends in with the background of the ad is likely to be missed\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "disclaimer-proximity",
+      "rule": "When the notice qualifies one claim on the slide, does it sit next to that claim rather than apart from it?",
+      "source": {
+        "id": "W3R-SHOW-FTC-DOTCOM",
+        "section": "III.C.1 Proximity and Placement (\"A disclosure is more effective if it is placed near the claim it qualifies\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 960 × 320 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Statement regarding forward-looking information” 626 px, “The estimates in this presentation apply as of the date shown.” 787 px, “See the risk factors section of the annual report.” 616 px. Reserve 144 px for padding and notice separation. 320 px fits two short notices and their headings. The upper line count needs more height, up to the 680 px body. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Keep two distinct notices under separate headings. A short local caveat may sit with its claim if the governing language permits."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "One notice of up to 12 lines at 28 px, or two short notices and two headings in the same 680 px body."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap on word boundaries. If required language cannot fit, use a dedicated slide or a continuation with the same labelled scope."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Request the required notice text or its approved source when it is missing. Keep it visibly unresolved."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use dedicated notice pages for longer text, subject to the governing placement requirement. Do not truncate required wording."
+    }
+  ],
+  "measures": [
+    {
+      "id": "disclaimer-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 0.86,
+      "max": 2.12,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Investor disclosure pages vary widely in density. Approved notice wording and placement determine the split."
+    },
+    {
+      "id": "disclaimer-line-pitch",
+      "what": "Notice line pitch as a multiple of its text size",
+      "how": "Take the median distance between the tops of consecutive body lines of the notice, divided by the body text size.",
+      "min": 1.15,
+      "max": 1.46,
+      "unit": "ratio",
+      "basis": "Measured, no published source. PDF text boxes: Realty Income p. 2 1.15, Global Fashion Group p. 60 1.19, NVIDIA p. 2 1.28, Agree Realty p. 40 1.46. The references set body text at 17–22 px on a 1920 px slide, below our 24 px floor, so size is not a measure."
+    }
+  ]
+}
