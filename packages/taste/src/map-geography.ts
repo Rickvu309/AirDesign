@@ -1,10 +1,17 @@
 import uk from "../files/maps/uk.json" with { type: "json" }
 import world from "../files/maps/world.json" with { type: "json" }
 
+export type MapBounds = {
+  readonly west: number
+  readonly south: number
+  readonly east: number
+  readonly north: number
+}
+
 export type MapRegion = {
   readonly code: string
   readonly name: string
-  readonly bounds: { readonly west: number; readonly south: number; readonly east: number; readonly north: number }
+  readonly bounds: MapBounds
   readonly outline: string
 }
 
