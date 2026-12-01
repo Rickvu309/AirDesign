@@ -1,10 +1,16 @@
 {
   "base": {
+    "sizing.calendar.compactDay": 80,
+    "sizing.calendar.day": 96,
+    "sizing.calendar.minimum.h": 676,
+    "sizing.calendar.weekDay": 342,
     "sizing.criticalPath.finish": 164,
     "sizing.criticalPath.finishRow": 156,
     "sizing.criticalPath.h": 600,
     "sizing.criticalPath.node": 120,
-    "sizing.percent": 72
+    "sizing.percent": 72,
+    "sizing.resourcePlan.bar": 8,
+    "sizing.resourcePlan.minimum.h": 628
   },
   "wide": {
     "layout.region.checklist.w": 1120,

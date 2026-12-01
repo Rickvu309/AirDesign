@@ -1,0 +1,143 @@
+{
+  "name": "resource-plan",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show the people, hours, or cost a plan needs by period, with per-period totals and optional proportional bars for comparison. Use a Gantt when the reader needs activity dates, or a budget table to compare line-item spending against a budget.",
+  "references": [
+    {
+      "title": "Avenal Power Center, responses to California Energy Commission staff, construction staffing profile and gas pipeline staffing plan",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocContentId=46897&tn=46190",
+      "page": 5,
+      "what was measured": "Avenal gas pipeline staffing grid, 27 construction-month column headers, 13 craft rows. Body also has a craft subtotal, staff subtotal, gas pipeline total and a person-months column. Totals and alternative unit excluded from category count."
+    },
+    {
+      "title": "Avenal Power Center, responses to California Energy Commission staff, construction staffing profile and gas pipeline staffing plan",
+      "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocContentId=46897&tn=46190",
+      "page": 4,
+      "what was measured": "Avenal preliminary construction staffing bar profile, 27 month slots, two workload categories (on- and off-site personnel). Read paired with the next page; this shows the total expected workforce, including separate off-site staffing."
+    },
+    {
+      "title": "Yale Technology Oversight Committee, December 6, 2012, Project Staffing exhibit",
+      "url": "https://its.yale.edu/sites/default/files/TOC_MeetingMinutes12.6.12v2.pdf",
+      "page": 12,
+      "what was measured": "Printed presentation slide 4 at bottom of PDF page, Project Staffing. Four month columns from Nov to Feb and 15 labelled role rows across two sections (9 ITS/contract, 6 research administration), plus subtotal and grand-total rows."
+    },
+    {
+      "title": "US Government Accountability Office, Schedule Assessment Guide, Best Practice 3: Assigning Resources to All Activities",
+      "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=65",
+      "page": 69,
+      "what was measured": "Printed p. 55, Figure 24. Six monthly bar positions (August–January). Five resource categories in the legend, each a component of stacked construction labour cost. Count five unique series across the exhibit."
+    }
+  ],
+  "rules": [
+    {
+      "id": "resource-plan-periods",
+      "rule": "Does the exhibit make the planned requirement visible at the period level, with each period spanning a recognizable interval?",
+      "source": {
+        "id": "W3-EP-GAO-RESOURCE-LOADING",
+        "section": "Best Practice 3 / Resource Loading; Figure 24"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "resource-plan-units",
+      "rule": "Is the measure identified for each series, with hours, staff/FTE, and cost visibly distinguished wherever more than one measure appears?",
+      "source": {
+        "id": "W3R-PLAN-NASA-SMH",
+        "section": "5.5.12.1 Resource loading (\"Allocation of resources may be done in various units of measure, depending on the type of resources used\"; \"A resource-loaded schedule provides time-phased requirements for labor, material, and equipment\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "resource-plan-capacity",
+      "rule": "When capacity or funding is supplied, can the reader compare it with planned demand by period and identify any peaks that exceed it?",
+      "source": {
+        "id": "W3-EP-GAO-RESOURCE-LOADING",
+        "section": "Best Practice 3, Figure 24 (\"Resource peaks should be examined for feasibility regarding the available budget, availability of resources, and timeliness\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "resource-plan-totals",
+      "rule": "When allocations are intended to sum, are period totals identifiable and presented in the same unit and scope as the components?",
+      "source": {
+        "id": "W3-EP-GAO-RESOURCE-LOADING",
+        "section": "Best Practice 3 / Resource Loading, checking rollups against budget and contractual constraints"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "resource-plan-missing",
+      "rule": "Is a zero shown only for a period that truly needs none, with an unknown allocation marked by a symbol the slide explains?",
+      "source": {
+        "id": "AF-SYM",
+        "section": "Zero values (\"A zero or '0' should only be used when a data point is a true zero\"); [x] not available; Where to put shorthand (\"Whenever a table contains shorthand, you should mention it and explain what the shorthand means\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "resource-plan-limits",
+      "rule": "Can the resource requirement be read across no more than six periods and eight resource categories in one view?",
+      "source": {
+        "id": "W3-EP-AVENAL-RESOURCE",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 760 × 628 px",
+      "expected": "Eight resource categories and six periods, including a wrapped role, capacity and an incomplete total. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two categories",
+      "expected": "Keep their names and values at the normal pitch. Show the combined total when the categories add."
+    },
+    {
+      "case": "Eight categories × six periods (the most)",
+      "expected": "Show a labelled totals row below the allocation grid. Use shared-scale bars only if they help locate peaks or capacity conflicts."
+    },
+    {
+      "case": "Long role name",
+      "expected": "Wrap it to a second line in its own row. Preserve the exact period alignments."
+    },
+    {
+      "case": "Missing allocation or capacity",
+      "expected": "Mark missing allocations “TBD” and flag an incomplete total. If capacity is missing, leave it unspecified and make no claim of overload."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse and ask for fewer categories or periods. Split along dates or roll up categories with the same resource unit."
+    }
+  ],
+  "measures": [
+    {
+      "id": "resource-plan-periods",
+      "what": "Drawn period slots",
+      "how": "Count the comparable date columns or bar positions, excluding totals and notes.",
+      "min": 4,
+      "max": 27,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 27, 27, 4, 6. Descriptive. The 27-month references are detailed read documents. Six periods is the slide cap."
+    },
+    {
+      "id": "resource-plan-categories",
+      "what": "Individually identifiable resource categories",
+      "how": "Count role rows in a grid or unique labelled series in a chart, excluding totals and parent sections.",
+      "min": 2,
+      "max": 15,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 13, 2, 15, 5. Descriptive across grid and chart representations. The same Avenal filing includes both formats."
+    },
+    {
+      "id": "resource-plan-period-width-ratio",
+      "what": "Equal-width period cells",
+      "how": "Divide the narrowest laid-out width by the widest across period cells.",
+      "min": 0.98,
+      "max": 1,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Yale Project Staffing, PDF p. 12: four period columns at a common pitch."
+    }
+  ]
+}

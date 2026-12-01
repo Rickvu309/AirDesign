@@ -1,0 +1,528 @@
+{
+  "block": "journey-map",
+  "definition": "sha256:6fc94d90902df5a1ad692dc5a70c4296e9594364b9f29e2ca97230b35ffcb5da",
+  "checklist": "sha256:596793e45c4222a893e23bea93bb1e20d89825a9f1f95a8e293ea47a66214d27",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Subtitle names the small-business owner applying for a grant, above the stages."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Find grants, Qualify, Get files, Apply online, See award in chronological order."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Actions, thoughts, feeling and why sit under each phase from the owner's view."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Line falls to its lowest point at Get files, labelled Low point File list is unclear."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Improve items Add a sales example and Name the files sit under Threshold is unclear and the low point."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "Apply online has no dot, line breaks and why says Not yet researched."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane labels at left clearly name each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Lane names Better and Worse and Low point are plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey Not yet researched still readable."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text cells left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rules between lanes, no spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Missing evidence marked with Not yet researched text, no blank misleading value."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "consulting": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Subtitle states small-business owner applying for a grant."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Five phases in chronological order."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Lane content under each phase column."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Dip to Get files matched with Low point label."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Improve text sits under Qualify and Get files pain points."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "No dot at Apply online and Not yet researched shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane names clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on white; grey lane labels adequate."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned text."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Gap flagged in words."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white."
+      }
+    },
+    "editorial": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Actor and scenario given in the subtitle."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Phases run Find grants to See award."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Each lane's content sits under its phase."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Low point at Get files with reason given in Why lane."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Improvements beneath Qualify and Get files tie to stated pain."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "Apply online has no dot or line, Not yet researched."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; brownish grey lane labels adequate."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Missing evidence stated in words."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on cream."
+      }
+    },
+    "midnight": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Subtitle names the applicant and scenario."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Five phases in time order."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Lane content aligned under phases."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Low point at Get files with reason."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Improve items under matching pain points."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "No dot at Apply online, Not yet researched."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on navy; muted grey lane labels still legible."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Gap stated in words."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Light on dark navy."
+      }
+    },
+    "neutral": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Subtitle gives actor and scenario."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Chronological phases."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Lane content under the right phase."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Low point at Get files with reason."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Improvements sit under related pain points."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "No dot at Apply online, labelled Not yet researched."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear lane labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white; grey lane labels adequate."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Gap in words."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white."
+      }
+    },
+    "technical": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Subtitle names applicant and scenario; title is slightly small but visible."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Five phases in time order."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Lane content aligned under phases."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Low point at Get files with reason."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Improve items tie to Threshold and File list pain."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "No dot at Apply online, Not yet researched."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Lane labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on near-white; lane labels slate blue legible."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Gap in words."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on near-white."
+      }
+    }
+  }
+}

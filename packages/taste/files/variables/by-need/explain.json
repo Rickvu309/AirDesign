@@ -13,6 +13,8 @@
     "sizing.dependencyMap.width": 1080,
     "sizing.hub": 456,
     "sizing.hub.item": 228,
+    "sizing.journeyMap.feeling": 102,
+    "sizing.journeyMap.minimum.h": 668,
     "sizing.logicModel.column": 232,
     "sizing.logicModel.h": 560,
     "sizing.node": 440,

@@ -33,6 +33,8 @@ vi.mock("../blocks/table.js", async (original) => {
   const actual = await original<typeof import("../blocks/table.js")>()
   return {
     ...actual,
+    ruledHeading: (...[kit, ...args]: Parameters<typeof actual.ruledHeading>) =>
+      actual.ruledHeading(tableKit(kit), ...args),
     ruledRows: (...[kit, ...args]: Parameters<typeof actual.ruledRows>) => actual.ruledRows(tableKit(kit), ...args),
     ruledGrid: (...[kit, ...args]: Parameters<typeof actual.ruledGrid>) => actual.ruledGrid(tableKit(kit), ...args),
     pairedFrame: (...[kit, ...args]: Parameters<typeof actual.pairedFrame>) =>

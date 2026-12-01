@@ -1,0 +1,528 @@
+{
+  "block": "resource-plan",
+  "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+  "checklist": "sha256:9e1d0c747a0da6406c7a12e08c6efc97890f09fb1da02a3d42818d6fb06e5558",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "resource-plan-periods": {
+        "answer": "yes",
+        "evidence": "Four monthly columns Apr to Jul 2027 with demand per month."
+      },
+      "resource-plan-units": {
+        "answer": "yes",
+        "evidence": "Header says Resource staff hours; only one measure appears."
+      },
+      "resource-plan-capacity": {
+        "answer": "yes",
+        "evidence": "Capacity row beside Total demand; Jun 216 flagged with up arrow over capacity 192."
+      },
+      "resource-plan-totals": {
+        "answer": "yes",
+        "evidence": "Apr 64 and May 136 and Jun 216 equal the sums of the rows, same unit."
+      },
+      "resource-plan-missing": {
+        "answer": "yes",
+        "evidence": "Jul training shown as em dash explained in the note; zero in Apr training is a real value."
+      },
+      "resource-plan-limits": {
+        "answer": "yes",
+        "evidence": "Four periods and three categories."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels and month headers clearly name rows and columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title says staff hours and header says staff hours; capacity term matches note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short row names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; blue 216 and grey note readable."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numbers in each column share a right edge."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All whole numbers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows separated by rules, no empty spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Missing Jul values are em dashes."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Text on white clearly above 4.5:1."
+      }
+    },
+    "consulting": {
+      "resource-plan-periods": {
+        "answer": "yes",
+        "evidence": "Monthly columns Apr to Jul '27."
+      },
+      "resource-plan-units": {
+        "answer": "yes",
+        "evidence": "Staff hours stated in header and title; single measure."
+      },
+      "resource-plan-capacity": {
+        "answer": "yes",
+        "evidence": "Capacity row under demand; Jun 216 arrow-flagged versus 192."
+      },
+      "resource-plan-totals": {
+        "answer": "yes",
+        "evidence": "Totals 64, 136, 216 match components in staff hours."
+      },
+      "resource-plan-missing": {
+        "answer": "yes",
+        "evidence": "Em dash for unknown Jul, explained in footnote; 0 for Apr training is a real zero."
+      },
+      "resource-plan-limits": {
+        "answer": "yes",
+        "evidence": "Four periods, three categories."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clearly name rows and months."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Staff hours consistent between title and header."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black and bright blue on white are legible."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right edges align in each column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row names left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Integers only."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Missing values shown with em dash."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      }
+    },
+    "editorial": {
+      "resource-plan-periods": {
+        "answer": "yes",
+        "evidence": "Four monthly period columns."
+      },
+      "resource-plan-units": {
+        "answer": "yes",
+        "evidence": "Header names staff hours."
+      },
+      "resource-plan-capacity": {
+        "answer": "yes",
+        "evidence": "Capacity row compared with demand; Jun flagged with rust arrow."
+      },
+      "resource-plan-totals": {
+        "answer": "yes",
+        "evidence": "Column totals equal component sums in the same unit."
+      },
+      "resource-plan-missing": {
+        "answer": "yes",
+        "evidence": "Em dash for unknown Jul training, explained below the table; real 0 for Apr."
+      },
+      "resource-plan-limits": {
+        "answer": "yes",
+        "evidence": "Four periods, three categories."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row and column labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Staff hours term used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short row names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; rust 216 is bold and readable."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numbers right-aligned in columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Text rows left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All integers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Em dash used for missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream."
+      }
+    },
+    "midnight": {
+      "resource-plan-periods": {
+        "answer": "yes",
+        "evidence": "Apr to Jul '27 monthly columns."
+      },
+      "resource-plan-units": {
+        "answer": "yes",
+        "evidence": "Header says staff hours."
+      },
+      "resource-plan-capacity": {
+        "answer": "yes",
+        "evidence": "Capacity row lets reader compare; Jun 216 marked with arrow over 192."
+      },
+      "resource-plan-totals": {
+        "answer": "yes",
+        "evidence": "Totals 64, 136, 216 match components."
+      },
+      "resource-plan-missing": {
+        "answer": "yes",
+        "evidence": "Em dash for unknown, explained in note; Apr training 0 is a true zero."
+      },
+      "resource-plan-limits": {
+        "answer": "yes",
+        "evidence": "Four periods, three categories."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear row and month labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent staff hours wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on navy; light blue 216 and grey note readable."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right edges align per column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Integers only."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Em dashes for missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black navy."
+      }
+    },
+    "neutral": {
+      "resource-plan-periods": {
+        "answer": "yes",
+        "evidence": "Four monthly columns."
+      },
+      "resource-plan-units": {
+        "answer": "yes",
+        "evidence": "Staff hours named in header."
+      },
+      "resource-plan-capacity": {
+        "answer": "yes",
+        "evidence": "Capacity row under demand; Jun 216 flagged with arrow."
+      },
+      "resource-plan-totals": {
+        "answer": "yes",
+        "evidence": "Totals equal component sums."
+      },
+      "resource-plan-missing": {
+        "answer": "yes",
+        "evidence": "Em dash explained in note; zero only for Apr training."
+      },
+      "resource-plan-limits": {
+        "answer": "yes",
+        "evidence": "Four periods, three categories."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clearly name rows and months."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Staff hours used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only months abbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white, blue 216 readable."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right-aligned columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned text rows."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All integers."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Em dash for missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white."
+      }
+    },
+    "technical": {
+      "resource-plan-periods": {
+        "answer": "yes",
+        "evidence": "Apr to Jul '27 monthly columns."
+      },
+      "resource-plan-units": {
+        "answer": "yes",
+        "evidence": "Header and title say staff hours."
+      },
+      "resource-plan-capacity": {
+        "answer": "yes",
+        "evidence": "Capacity row compared to demand; Jun 216 arrow-flagged over 192."
+      },
+      "resource-plan-totals": {
+        "answer": "yes",
+        "evidence": "Totals match component sums in staff hours."
+      },
+      "resource-plan-missing": {
+        "answer": "yes",
+        "evidence": "Em dash explained in the footnote; real zero for Apr training."
+      },
+      "resource-plan-limits": {
+        "answer": "yes",
+        "evidence": "Four periods, three categories."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row and column labels clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent staff hours term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only month abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on near-white, blue 216 legible."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numbers share right edges."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned row names."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Integers only."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Em dash for missing."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white."
+      }
+    }
+  }
+}

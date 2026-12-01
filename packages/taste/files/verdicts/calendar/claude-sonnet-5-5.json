@@ -1,0 +1,360 @@
+{
+  "block": "calendar",
+  "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+  "checklist": "sha256:54f65f128d09a09984fed2cb7f55088e3e3ad35cdd13458c272ca3d441b13f11",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Headers run Mon to Sun in order; 1 Sep 2027 sits under Wed."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "Subtitle reads September 2027 above the grid."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "22 under Wed, 11 and 12 under Sat and Sun; blank cells before 1 and after 30 are unshaded."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Each event text sits inside its date cell, e.g. Opening day under 22."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive flagged with a double-arrow on 11, 12 and 13 (wrapping to next row), range 11-13 Sep written once in footnote."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five week rows, no crowded day."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Weekday headers and event names clearly sit over their columns and cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Book drive is named the same in cells and footnote."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard Mon/Sep style abbreviations, nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and dark blue links on pale grey cells read clearly; footnote grey is readable."
+      }
+    },
+    "consulting": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun in order, 1 Sep under Wed."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "September 2027 shown under the title."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "Dates sit under correct weekdays; empty leading and trailing cells are unshaded."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events are written inside their day cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive carries an arrow flag on 11, 12 and 13, range 11-13 Sep stated once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five rows, no crowded cell."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers and event labels clearly tied to columns and cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Book drive wording matches between cells and footnote."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard Mon/Sep abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright blue on light grey is legible at about 5:1 or better; black text strong."
+      }
+    },
+    "editorial": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun, 1 Sep under Wed."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "September 2027 subtitle."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "Every date under its correct weekday; blank pad cells unshaded."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events printed inside their date cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive arrow-flagged on 11, 12, 13 including the wrap to the next row; range once in footnote."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five week rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit directly over what they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same term Book drive in cells and note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif used for all labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Rust orange on beige is readable at large bold and normal sizes; looks above 4.5:1."
+      }
+    },
+    "midnight": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun with 1 Sep under Wed."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "September 2027 shown beneath title."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "Dates correct per weekday; dark unfilled cells outside the month are set apart."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events sit within their day cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive flagged on 11, 12, 13 with arrows; range written once in footnote."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers clearly name columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Book drive consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text only."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Standard abbreviations only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light blue text on navy; grey footnote still readable."
+      }
+    },
+    "neutral": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun order, 1 Sep under Wed."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "September 2027 under the title."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "Dates under right weekdays; padding cells blank."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events inside each date cell."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive flagged on 11, 12, 13 with arrows, range 11-13 Sep once below."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels clearly tied to their targets."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Book drive same in cells and note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue and black text on very light grey is legible."
+      }
+    },
+    "technical": {
+      "calendar-week-order": {
+        "answer": "yes",
+        "evidence": "Mon to Sun, 1 Sep under Wed."
+      },
+      "calendar-scope": {
+        "answer": "yes",
+        "evidence": "September 2027 subtitle."
+      },
+      "calendar-dates": {
+        "answer": "yes",
+        "evidence": "All dates in correct columns; padding cells unfilled."
+      },
+      "calendar-event-attachment": {
+        "answer": "yes",
+        "evidence": "Events appear in their day cells."
+      },
+      "calendar-intervals": {
+        "answer": "yes",
+        "evidence": "Book drive arrow-flagged on 11, 12, 13 across the row wrap; range stated once in footnote."
+      },
+      "calendar-capacity": {
+        "answer": "yes",
+        "evidence": "Five rows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clear header and event labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent Book drive term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue on pale blue-grey cells reads well."
+      }
+    }
+  }
+}

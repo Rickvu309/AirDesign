@@ -1,0 +1,143 @@
+{
+  "name": "journey-map",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show how one actor experiences a particular task or service, using stages across the top and actions and feelings in the corresponding lanes. Use a swimlane flow when the main story is who hands work to whom.",
+  "references": [
+    {
+      "title": "Journey Mapping 101",
+      "url": "https://www.nngroup.com/articles/journey-mapping-101/",
+      "page": null,
+      "what was measured": "Switching Mobile Plans worked figure. Four coloured phase cells across the top of the experience, eight numbered actions, five thought or feeling notes on one continuous curve, opportunity/owner strip below. Raster 1384 × 1326."
+    },
+    {
+      "title": "Nielsen Norman Group, 7 Ways to Analyze a Customer-Journey Map",
+      "url": "https://www.nngroup.com/articles/analyze-customer-journey-map/",
+      "page": null,
+      "what was measured": "Car-shopping worked figure (unannotated). Five phase cells in the experience, 16 numbered actions (2+3+3+4+4), one emotion curve with contextual quote callouts. Raster 1384 × 1189."
+    },
+    {
+      "title": "Nielsen Norman Group, When and How to Create Customer Journey Maps",
+      "url": "https://www.nngroup.com/articles/customer-journey-mapping/",
+      "page": null,
+      "what was measured": "Deconstruction of a Customer Journey Map. Four phase capsules with nine numbered action placeholders (3+2+2+2), one timeline-linked emotion curve. Published expert schematic, raster 998 × 684."
+    },
+    {
+      "title": "Singapore Public Service, Public Service Innovation Playbook",
+      "url": "https://file.go.gov.sg/psip.pdf",
+      "page": 60,
+      "what was measured": "Journey Map workshop diagram. No named phase cells or numbered action rows. Read the signed emotion axis and the time axis, with positive, neutral and negative touchpoint samples. Excluded from numeric phase/action range because the representation does not draw these lanes."
+    }
+  ],
+  "rules": [
+    {
+      "id": "journey-map-lens",
+      "rule": "Does the map name one actor and one scenario, visible before the reader starts scanning the stages?",
+      "source": {
+        "id": "FIELD-journey-mapping-101",
+        "section": "The 5 Key Components / Actor (\"Focus on one actor per map\"); Scenario + Expectations"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "journey-map-phases",
+      "rule": "Do the column headings progress through the experience in chronological order as recognizable phases?",
+      "source": {
+        "id": "W3-EP-NNG-JOURNEY-ANATOMY",
+        "section": "Deconstruction, Zone B (the experience \"aligned across chunkable phases of the journey\"); goals and actions compiled into a timeline"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "journey-map-aligned-lanes",
+      "rule": "Are the actions, thoughts and feelings read from the same actor’s viewpoint and located under the phase where they occur?",
+      "source": {
+        "id": "W3-EP-NNG-JOURNEY-ANATOMY",
+        "section": "Deconstruction, Zone B; Rules for Creating Successful Journey Maps"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "journey-map-feeling",
+      "rule": "Where the map identifies a changing experience, can the reader match the high or low point to the stage and its reason?",
+      "source": {
+        "id": "W3-EP-NNG-JOURNEY-ANALYSIS",
+        "section": "Identify Points Where User Expectations Are Not Met; Focus on Transitions"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "journey-map-opportunity",
+      "rule": "If the map highlights opportunities, can the reader connect each opportunity to a mapped experience or pain point?",
+      "source": {
+        "id": "FIELD-journey-mapping-101",
+        "section": "The 5 Key Components / Opportunities"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "journey-map-known-gap",
+      "rule": "If a phase lacks evidence about feeling, is the gap visible without drawing a measured feeling through it?",
+      "source": {
+        "id": "FIELD-journey-mapping-101",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1104 × 668 px",
+      "expected": "Five phases with three actions each, including a long heading and aligned evidence notes. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two phases",
+      "expected": "Draw two columns at the same pitch. Label the actor’s actions and place feeling markers with their context in each."
+    },
+    {
+      "case": "Five phases and three actions each (the most)",
+      "expected": "Budget 192 px of height for actions, including wrapping. If the phases require more detail, show an overview and then give the high-friction phase its own slide."
+    },
+    {
+      "case": "Long stage name",
+      "expected": "Wrap to two lines with a common header height. Shorten action labels before they stop lining up with their phases."
+    },
+    {
+      "case": "Missing feeling or action",
+      "expected": "Keep the phase and label the unknown lane entry. Break the feeling line over missing evidence. For interview language, use a quote only when supplied."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse when viewpoints or scenarios would share a single curve; split by actor or scenario, one map each. Use a swimlane flow when the story is who hands work to whom behind the scenes."
+    }
+  ],
+  "measures": [
+    {
+      "id": "journey-map-phase-count",
+      "what": "Named phases",
+      "how": "Count equal-status phase headings in the experience lane. Exclude the lens and opportunity zones.",
+      "min": 4,
+      "max": 5,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 4, 5, 4, —. Three figures with phase lanes. One reference is a workshop schematic."
+    },
+    {
+      "id": "journey-map-actions",
+      "what": "Drawn action entries",
+      "how": "Count individually numbered action entries or placeholders inside the experience lanes. Exclude emotion notes, touchpoint marks and the recommendations lane.",
+      "min": 8,
+      "max": 16,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 8, 16, 9, —. Descriptive. The 15-action slide limit protects the 680 px body."
+    },
+    {
+      "id": "journey-map-phase-width-ratio",
+      "what": "Equal-width phase cells",
+      "how": "Divide the narrowest laid-out width by the widest across phase cells.",
+      "min": 0.98,
+      "max": 1,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Nielsen Norman Group, Journey Mapping 101 worked example: four equal-width phase columns."
+    }
+  ]
+}

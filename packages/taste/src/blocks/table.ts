@@ -60,6 +60,16 @@ export function readTable(
   return { header, body, names, rowNames }
 }
 
+export function ruledHeading(
+  kit: Kit,
+  name: string,
+  children: readonly Child[],
+  layout: LayoutProps,
+  side: "bottom" | "top" = "bottom",
+): Child {
+  return kit.part("header-row", { name, side }, { ...layout, children })
+}
+
 export function ruledRows(
   kit: Kit,
   {
@@ -81,12 +91,12 @@ export function ruledRows(
   const rowOf = (children: readonly Child[], at: number): Child => {
     const name = rowNames[at] ?? ""
     const last = at === body.length - 1
-    if (heading?.(at) === true) return kit.part("header-row", { name, side: "bottom" }, { ...grid("body"), children })
-    if (total && last) return kit.part("header-row", { name, side: "top" }, { ...grid("body"), children })
+    if (heading?.(at) === true) return ruledHeading(kit, name, children, grid("body"))
+    if (total && last) return ruledHeading(kit, name, children, grid("body"), "top")
     if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("last"), children }
     return kit.part("row", { name }, { ...grid("body"), children })
   }
-  return [kit.part("header-row", { name: "Header" }, { ...grid("head"), children: header }), ...body.map(rowOf)]
+  return [ruledHeading(kit, "Header", header, grid("head")), ...body.map(rowOf)]
 }
 
 export type RuledRow = {

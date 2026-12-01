@@ -1,0 +1,134 @@
+{
+  "name": "calendar",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show scheduled events in their week or month, aligned to the dates people use to make short-term plans. Use milestones for sparse dates across a long period.",
+  "references": [
+    {
+      "title": "Helping HANDS, September/October 2022, senior center events calendars",
+      "url": "https://hands-foundation.org/wp-content/uploads/2022/09/HANDS-SEPT-OCT-2022-WEB.pdf",
+      "page": 6,
+      "what was measured": "Medina Senior Center, September 2022. Five weekday headers and five active weekly rows. Event labels and times sit in their day cells; the weekend is outside the scope of this weekday schedule."
+    },
+    {
+      "title": "Helping HANDS, September/October 2022, senior center events calendars",
+      "url": "https://hands-foundation.org/wp-content/uploads/2022/09/HANDS-SEPT-OCT-2022-WEB.pdf",
+      "page": 8,
+      "what was measured": "Brunswick Rec Center, September 2022 upper panel. Five day columns, five weekly rows, events and closures printed in their day cells. Weekend omitted by the programme schedule."
+    },
+    {
+      "title": "Salem Redeemer Christian School, 2025–2026 academic calendar (November 2025 revision)",
+      "url": "https://www.salemrcs.org/wp-content/uploads/2025/11/2025-2026-RCS-Calendar-Revised-Nov-2025.pdf",
+      "page": 1,
+      "what was measured": "October 2025 panel. Seven weekday columns, five weekly rows. Calendar callouts are keyed by corresponding numbered days and listed beside the grid."
+    },
+    {
+      "title": "Saint Elizabeth Ann Seton School, 2025–2026 School Event Calendar",
+      "url": "https://static1.squarespace.com/static/6438336e236742085e03989c/t/679a826519528001bd8fa8c5/1738179173216/25-26%2BOverview%2BCalendar%2BFinal.pdf",
+      "page": 1,
+      "what was measured": "September 2025 panel. Seven weekday columns, five weekly rows. The named events sit in the right-hand date list, with the numbered days flagged in the grid."
+    }
+  ],
+  "rules": [
+    {
+      "id": "calendar-week-order",
+      "rule": "Do weekday headers begin on the appropriate day for the selected locale or an explicitly chosen schedule and then follow in calendar order?",
+      "source": {
+        "id": "W3-EP-CLDR-WEEK-DATA",
+        "section": "Week Data / firstDay and First Day Overrides"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "calendar-scope",
+      "rule": "Does the title identify the month and year, or give an unambiguous start and end date for a week?",
+      "source": {
+        "id": "W3-EP-HANDS-EVENT-CALENDAR",
+        "section": "Observed in 4 of 4 references: each panel is headed with its month and year (Medina and Brunswick “September 2022”, Salem RCS “October 2025”, Seton “September 2025”)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "calendar-dates",
+      "rule": "Can each date be found under the correct weekday, with out-of-period dates clearly set apart if they are shown?",
+      "source": {
+        "id": "W3-EP-HANDS-EVENT-CALENDAR",
+        "section": "Observed in 4 of 4 references: dates sit under their weekday column; the school panels leave days outside the month blank."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "calendar-event-attachment",
+      "rule": "Can the reader tell which day each event belongs to, either in the cell or through a visible date-matched list?",
+      "source": {
+        "id": "W3-EP-HANDS-EVENT-CALENDAR",
+        "section": "Observed in 4 of 4 references: HANDS prints each event in its day cell; both school calendars list events beside the grid keyed by day number, the days flagged in the grid."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "calendar-intervals",
+      "rule": "Is an event that spans several days marked on every day it covers, as one continuous bar or as each day flagged with the date range written once, including where it wraps to the next week?",
+      "source": {
+        "id": "W3-EP-HANDS-EVENT-CALENDAR",
+        "section": "AirDesign convention. Salem RCS and Seton flag each day of a break in the grid and write the range once in the list (\"22-31 Christmas Break\"); no reference draws a continuous bar."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "calendar-capacity",
+      "rule": "Does the month fit in at most six week rows, with any crowded day shortened or moved to a named week view?",
+      "source": {
+        "id": "W3-EP-HANDS-EVENT-CALENDAR",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1196 × 676 px",
+      "expected": "Seven equal day columns, using the six-week fixture with two short events on one date. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two events",
+      "expected": "Place each in its actual date cell, within a complete week or month grid."
+    },
+    {
+      "case": "Six weeks, up to two short entries per cell (the most)",
+      "expected": "Use one month with up to 42 day slots. Week view can hold more named events by giving each day more height; split if multiple multi-day spans compete for tracks."
+    },
+    {
+      "case": "Long event name",
+      "expected": "Keep date and time intact. Use a short, recognizable name; add the full event name in a keyed adjacent list or use week view."
+    },
+    {
+      "case": "Missing event date",
+      "expected": "Keep undated events in a “Date to confirm” note outside the grid. If only time is missing, show the date and mark time unknown if material."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse more than one month or crowding that cannot be expressed honestly at readable type. Use a week view, a dated list or milestones as appropriate."
+    }
+  ],
+  "measures": [
+    {
+      "id": "calendar-days-across",
+      "what": "Drawn weekday columns",
+      "how": "Count day columns per week. Exclude adjacent keyed event lists.",
+      "min": 5,
+      "max": 7,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 5, 5, 7, 7. The weekday-only range comes from senior programmes, while the school examples show full weeks."
+    },
+    {
+      "id": "calendar-day-width-ratio",
+      "what": "Equal-width day slots",
+      "how": "Divide the narrowest laid-out width by the widest across day slots.",
+      "min": 0.98,
+      "max": 1,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Salem RCS, p. 1, October 2025 grid: seven equal-width day columns."
+    }
+  ]
+}
