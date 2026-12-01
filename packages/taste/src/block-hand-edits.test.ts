@@ -201,6 +201,7 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "share-box",
   "situation-complication-resolution",
   "statement",
+  "test-result",
   "swot",
   "two-by-two",
   "value-map",

@@ -1,0 +1,672 @@
+{
+  "block": "head-to-head",
+  "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
+  "checklist": "sha256:47bd6c7976350ab8d77f27706e9d4aeb2228ea844d48f703d9e009d0124690a4",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "head-to-head-01": {
+        "answer": "yes",
+        "evidence": "Per row bars share a scale: 6 vs 6 both 327px, 97 vs 91 gives 327 vs 307px; both grow outward from the centre band."
+      },
+      "head-to-head-02": {
+        "answer": "yes",
+        "evidence": "Only Cedar Parcel (blue, left) and Moorland Freight (green, right); left bars extend left and right bars extend right."
+      },
+      "head-to-head-03": {
+        "answer": "yes",
+        "evidence": "Column headings Cedar Parcel over the left and Moorland Freight over the right, same blue and green in every row."
+      },
+      "head-to-head-04": {
+        "answer": "yes",
+        "evidence": "Each measure carries its unit in the centre label: (%, higher), days, Claims per 1,000 parcels; comparison stays within the row."
+      },
+      "head-to-head-05": {
+        "answer": "yes",
+        "evidence": "Centre labels state '(%, higher)', '(lower)' and '(lower)', so direction of better is explicit where the headline names a winner."
+      },
+      "head-to-head-06": {
+        "answer": "yes",
+        "evidence": "Measure names sit in the central band; 97, 2.1, 92, 6 sit left of the left bars' outer ends and 91, 3.4, 81, 6 right of the right bars' ends."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says faster and higher renewal, which the 2.1 vs 3.4 days and 92 vs 81 rows show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with Cedar and the finding, key information first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'UK parcel delivery, claims and contract renewals · Q2 2026' gives measures, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; units and period are still given in labels and subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and mid slate-blue subtitle on white both read clearly at large size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Centre labels such as 'On-time deliveries' and 'Renewals' name each row's measure unambiguously."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use 'Renewals' and 'Transit days', matching the headline's renewal and subtitle wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and headings are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest label 'Claims per 1,000 parcels (lower)' wraps to two lines without cutting meaning."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is a clean sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; only '%' and 'per 1,000'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold labels on white background have high contrast."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns in the slide, so not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks present."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive; no negatives shown."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are short: 97, 2.1, 92, 6, 91, 3.4, 81, 6."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark value numbers on white are easily legible."
+      }
+    },
+    "consulting": {
+      "head-to-head-01": {
+        "answer": "yes",
+        "evidence": "Bars grow outward from the centre; 6 vs 6 draw equal lengths and 2.1 vs 3.4 draws about 0.6 of the right bar, so one scale per row."
+      },
+      "head-to-head-02": {
+        "answer": "yes",
+        "evidence": "Exactly two rivals, bright blue Cedar Parcel on the left and navy Moorland Freight on the right, bars pointing away from the centre."
+      },
+      "head-to-head-03": {
+        "answer": "yes",
+        "evidence": "Headings Cedar Parcel and Moorland Freight sit over fixed left and right columns with constant bar colours."
+      },
+      "head-to-head-04": {
+        "answer": "yes",
+        "evidence": "Units appear in each centre label: (%, higher), Transit days, Claims per 1,000 parcels."
+      },
+      "head-to-head-05": {
+        "answer": "yes",
+        "evidence": "'(higher)' and '(lower)' in the centre labels give the better direction per row."
+      },
+      "head-to-head-06": {
+        "answer": "yes",
+        "evidence": "Measure names are centred between the bars; value numbers sit just outside each bar's outer end."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the finding that rows 2 and 3 show: shorter transit days, higher renewals."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Cedar delivers faster', the key point."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle gives measures, 'UK' coverage and 'Q2 2026'."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; units and period are present anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and mid-grey subtitle on white, subtitle about 5:1 at large size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each centre label names its measure, for example 'Renewals (%, higher)'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Renewals' and 'Transit days' match the headline and subtitle wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Claims per 1,000 parcels (lower)' wraps onto two lines with meaning intact."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold labels on white."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns; not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are one to two digits, e.g. 97, 2.1, 3.4."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value numbers on white."
+      }
+    },
+    "editorial": {
+      "head-to-head-01": {
+        "answer": "yes",
+        "evidence": "Rust and green bars grow outward from the centre; 6 vs 6 are equal and 92 vs 81 differ in proportion, so equal values draw equal lengths per row."
+      },
+      "head-to-head-02": {
+        "answer": "yes",
+        "evidence": "Two rivals only, rust Cedar Parcel on the left and green Moorland Freight on the right, bars pointing away from each other."
+      },
+      "head-to-head-03": {
+        "answer": "yes",
+        "evidence": "Headings Cedar Parcel and Moorland Freight stay over their own side with constant rust and green colours."
+      },
+      "head-to-head-04": {
+        "answer": "yes",
+        "evidence": "Units in centre labels: %, days, per 1,000 parcels, and each comparison sits in its own row."
+      },
+      "head-to-head-05": {
+        "answer": "yes",
+        "evidence": "Centre labels carry '(higher)' or '(lower)' for each measure."
+      },
+      "head-to-head-06": {
+        "answer": "yes",
+        "evidence": "Measure names are centred; numbers 97, 2.1, 92, 6 sit outside the left bar ends and 91, 3.4, 81, 6 outside the right bar ends."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' on cream background."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline's faster and higher renewal match the 2.1 vs 3.4 and 92 vs 81 rows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key finding comes first in the sentence."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measures, UK, and Q2 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; units and period still shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and mid-grey subtitle on cream, subtitle roughly 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Centre labels name each measure plainly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Renewals' and 'Transit days' echo the headline and subtitle terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest label wraps to two lines, still complete."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is set in a sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No made-up abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on cream background."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Short one to two digit labels."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on cream."
+      }
+    },
+    "midnight": {
+      "head-to-head-01": {
+        "answer": "yes",
+        "evidence": "Light blue and teal bars grow outward from the centre; 6 vs 6 equal, 97 vs 91 proportionate within the row."
+      },
+      "head-to-head-02": {
+        "answer": "yes",
+        "evidence": "Just two rivals, blue Cedar Parcel left and teal Moorland Freight right, pointing away from the centre."
+      },
+      "head-to-head-03": {
+        "answer": "yes",
+        "evidence": "Headings Cedar Parcel and Moorland Freight fixed over left and right columns, same colours in all rows."
+      },
+      "head-to-head-04": {
+        "answer": "yes",
+        "evidence": "Centre labels carry units (%, days, per 1,000 parcels) and comparison is across each row."
+      },
+      "head-to-head-05": {
+        "answer": "yes",
+        "evidence": "'(higher)' and '(lower)' state the better direction in the centre labels."
+      },
+      "head-to-head-06": {
+        "answer": "yes",
+        "evidence": "Measure names centred; value labels 97, 2.1, 92, 6 to the left of left bars and 91, 3.4, 81, 6 to the right of right bars."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Cedar delivers faster and has a higher renewal rate' on dark navy."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the visible faster transit and higher renewals."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Cedar and the finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measures, UK and Q2 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on very dark navy, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Centre labels name each measure clearly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Renewals' and 'Transit days' align with the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest label wraps in two lines, meaning intact."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on dark navy."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels at most two digits plus one decimal."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numbers on dark navy."
+      }
+    },
+    "neutral": {
+      "head-to-head-01": {
+        "answer": "yes",
+        "evidence": "Blue and teal bars grow outward from the centre; 6 vs 6 identical and 2.1 vs 3.4 proportionate, one scale per row."
+      },
+      "head-to-head-02": {
+        "answer": "yes",
+        "evidence": "Two rivals only, Cedar Parcel left in blue and Moorland Freight right in teal, bars pointing away from each other."
+      },
+      "head-to-head-03": {
+        "answer": "yes",
+        "evidence": "Headings Cedar Parcel and Moorland Freight stay fixed above left and right columns."
+      },
+      "head-to-head-04": {
+        "answer": "yes",
+        "evidence": "Units in centre labels (%, days, per 1,000 parcels); comparison is within each row."
+      },
+      "head-to-head-05": {
+        "answer": "yes",
+        "evidence": "'(higher)' and '(lower)' accompany every measure name."
+      },
+      "head-to-head-06": {
+        "answer": "yes",
+        "evidence": "Measure names centred; value numbers sit at the outer ends of each bar."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate' at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline's faster and higher renewal rate are visible in rows 2 and 3."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Finding comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, UK and Q2 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white, about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row has a clear measure label."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse 'Renewals' and 'Transit days' consistent with the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest label wraps over two lines, complete."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Labels are short numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on white."
+      }
+    },
+    "technical": {
+      "head-to-head-01": {
+        "answer": "yes",
+        "evidence": "Navy and dark teal bars grow outward from the centre; 6 vs 6 same length, 92 vs 81 proportionate in the row."
+      },
+      "head-to-head-02": {
+        "answer": "yes",
+        "evidence": "Two rivals only, navy Cedar Parcel left and teal Moorland Freight right, pointing away from the centre."
+      },
+      "head-to-head-03": {
+        "answer": "yes",
+        "evidence": "Headings Cedar Parcel and Moorland Freight fixed above each side across all four rows."
+      },
+      "head-to-head-04": {
+        "answer": "yes",
+        "evidence": "Units given in centre labels (%, days, per 1,000 parcels); each comparison within its row."
+      },
+      "head-to-head-05": {
+        "answer": "yes",
+        "evidence": "Every measure label carries '(higher)' or '(lower)'."
+      },
+      "head-to-head-06": {
+        "answer": "yes",
+        "evidence": "Measure names in the centre; numbers at the outward bar ends, left on left bars and right on right bars."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cedar delivers faster and has a higher renewal rate'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches faster transit (2.1 vs 3.4) and higher renewals (92 vs 81)."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with the finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measures, UK, Q2 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on off-white, subtitle around 7:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Centre labels name each measure plainly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Renewals' and 'Transit days' consistent with headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest label wraps to two lines without losing meaning."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on off-white."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Short labels such as 97, 2.1, 3.4."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on off-white."
+      }
+    }
+  }
+}

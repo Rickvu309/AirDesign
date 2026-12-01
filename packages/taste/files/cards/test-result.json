@@ -1,0 +1,113 @@
+{
+  "name": "test-result",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Report a controlled comparison of two versions, with both results and an interpretation of the difference.",
+  "references": [
+    {
+      "title": "Kohavi et al., Online Controlled Experiments at Large Scale",
+      "url": "https://chbrown.github.io/kdd-2013-usb/kdd/p1168.pdf",
+      "page": 2,
+      "what was measured": "Figure 1, Bing ads with and without site links. Measure the labelled control/treatment pair. Outcome appears in the adjoining paragraph rather than within the graphic. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=584–960, y=378–605 px. Median selectable text size inside the envelope is 12.3 px after fitting."
+    },
+    {
+      "title": "Kohavi et al., Puzzling Outcomes in Controlled Experiments",
+      "url": "https://www.exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf",
+      "page": 1,
+      "what was measured": "Figure 1, Microsoft MSN real-estate widget experiment. Measure the six visual variants and their labels. The winner’s observed effect is adjacent in prose. An analogue with more than two arms. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=960–1344, y=389–745 px. Median selectable text size inside the envelope is 12.3 px after fitting."
+    },
+    {
+      "title": "Kohavi et al., Online Experimentation at Microsoft",
+      "url": "https://liacs.leidenuniv.nl/~puttenpwhvander/library/DMCS2009_Workshopproceedings4.pdf",
+      "page": 14,
+      "what was measured": "Figure 4, MSN Hotmail module marked inside a screenshot. Measure the marked screenshot. Third distinct experiment, with the control/treatment result described in prose. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=968–1336, y=346–626 px. Median selectable text size inside the envelope is 12.4 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "test-result-01",
+      "rule": "Is one primary outcome named, and is every other metric the conclusion cites (such as a guardrail) also shown?",
+      "source": {
+        "id": "W3-CS-MICROSOFT",
+        "section": "Capture Unexpected Effects Early with a Complete Metric Set (\"It's not uncommon for product changes to result in improvements in some aspects and unintended regressions in others\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "test-result-02",
+      "rule": "Does the slide state the period the test ran and, if it stopped before its planned end, say so?",
+      "source": {
+        "id": "W3R-CONSORT-2025-EXP",
+        "section": "Items 23a (“Dates defining the periods of recruitment and follow-up”) and 23b (“If relevant, why the trial ended or was stopped”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "test-result-03",
+      "rule": "If the slide flags the test as invalid (for example a sample ratio mismatch), does it name no winner?",
+      "source": {
+        "id": "W3-CS-MICROSOFT",
+        "section": "Set Up Alerts to Detect Unintended Degradations (\"SRMs typically invalidate the A/B test and make any results and metric movements untrustworthy\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "test-result-04",
+      "rule": "Are the two versions named as control and treatment, with the change under test shown or stated?",
+      "source": {
+        "id": "W3R-CONSORT-2025-EXP",
+        "section": "Abstract items, Methods (\"Intervention(s) and comparator(s) intended for each group\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "test-result-05",
+      "rule": "Does the slide give the result for each version and the difference between them with its precision (such as a 95% confidence interval), or say that no interval is available?",
+      "source": {
+        "id": "W3R-CONSORT-2025-EXP",
+        "section": "Item 26, Outcomes and estimation (\"result for each group, and the estimated effect size and its precision (such as 95% confidence interval)\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1064 × 354 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Control — original checkout” 353 px, “Treatment — one-step checkout” 411 px, “Conversion after checkout start” 404 px, “No clear improvement” 282 px. Fit equal side-by-side panels with 238 px of combined spacing and padding. Height allows a common outcome label, two short variants, two results and one delta row. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "The two items are the control and treatment. Keep the exhibit symmetrical and label the primary outcome once."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "Exactly two arms, one primary result and up to two short guardrail outcomes in a common row."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap variant labels to two lines and reserve equal widths for the comparable outputs."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "If a group result is missing, show Insufficient data and omit the delta and winner. If uncertainty is missing, mark it explicitly."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use a comparison table or small multiples for three or more arms or many outcomes."
+    }
+  ],
+  "measures": [
+    {
+      "id": "test-result-arm-balance",
+      "what": "Width balance of the two experiment arms",
+      "how": "Divide the narrower arm panel width by the wider and multiply by 100.",
+      "min": 99,
+      "max": 100,
+      "unit": "percent",
+      "basis": "Kohavi et al., Online Controlled Experiments at Large Scale, p. 2 Figure 1, rasterized at 1200 px page width. Both variant images run from x≈107 to x≈592, with a tolerance of a few pixels at the edges. Source register: W3-CS-TEST-MS1."
+    }
+  ],
+  "removed": [
+    "Measure test-result-exhibit-proportion (1.07–1.66) removed. The references measure page envelopes of differently shaped exhibits. At the card’s minimum width, even the widest allowed ratio requires 1064 ÷ 1.66 ≈ 641 px before the heading. That leaves 39 px of the 680 px body for the title, subtitle and spacing, which need more."
+  ]
+}

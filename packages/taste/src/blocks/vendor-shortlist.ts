@@ -1,0 +1,164 @@
+import { BlockPropertyError, blockRules, filled, gridMost, keysOf, picture, records, text } from "../block-props.js"
+import type { Child } from "../block-tree.js"
+import { ratingLevels } from "../parts/rating.js"
+import { type CardRow, cardColumns } from "./card-columns.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({ most: 3, findings: 2, gutter: 0.1 })
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+
+function findingsOf(words: string) {
+  const items = words
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+  if (items.length > rules.findings)
+    throw new BlockPropertyError(
+      "vendors",
+      "Give up to two strengths and two concerns per finalist. Use weighted scoring for the full assessment.",
+    )
+  return items.length === 0 ? ["Unknown"] : items
+}
+
+export const vendorShortlist = defineBlock({
+  name: "vendor-shortlist",
+  need: "compare",
+  purpose: "Compare finalists in panel order, with the evidence for each rating and recommendation.",
+  guidance:
+    "Give two or three finalists in the panel's order, preferred first. State the common criteria in the subtitle. Score every finalist on the same 0–4 scale and leave an unknown score empty. Give up to two strengths and two concerns as short lines of evidence per card. Use status for the panel's recommendation or the award decision, naming the stage. Use a comparison table for four or five finalists and weighted scoring for the full criteria breakdown.",
+  layout: "grid",
+  minimum: blockRules({ w: 1024, h: 416 }),
+  props: {
+    title: text("The panel recommends Fenwick for the payroll pilot", titleMeaning),
+    subtitle: text("UK payroll pilot · May 2026 · Accuracy and recovery, 0–4 overall", subtitleMeaning),
+    vendors: records(
+      {
+        name: filled("Fenwick Payroll"),
+        logo: picture(),
+        score: text("", "0–4 as text, or empty if not assessed"),
+        strengths: text("", "one short strength per line"),
+        concerns: text("", "one short concern per line"),
+        status: text("", "recommendation or award stage, or empty"),
+      },
+      [
+        {
+          name: "Fenwick Payroll",
+          score: "4",
+          strengths: "500 matches in 500 payslips\nRecovery in 18 minutes",
+          concerns: "One recovery region\nManual backup verification",
+          status: "Preferred for pilot",
+        },
+        {
+          name: "Marsh Payroll",
+          score: "2",
+          strengths: "498 matches in 500 payslips\nTwo recovery regions",
+          concerns: "Two overtime discrepancies\nRecovery in 51 minutes",
+          status: "Reserve finalist",
+        },
+      ],
+      { min: 1, max: gridMost.rows },
+    ),
+  },
+  variants: [],
+  build: ({ title, subtitle, vendors }, kit) => {
+    if (vendors.length < 2 || vendors.length > rules.most)
+      throw new BlockPropertyError(
+        "vendors",
+        "Give two or three finalists. Use a comparison table (options-table) for four or five, or shortlist further.",
+      )
+    const entries = vendors.map(({ name = "", logo = "", score = "", strengths = "", concerns = "", status = "" }) => {
+      if (name.trim() === "") throw new BlockPropertyError("vendors", "Name every finalist.")
+      const numeric = score.trim() === "" ? null : Number(score)
+      if (numeric !== null && (!/^\d+$/u.test(score.trim()) || !Number.isInteger(numeric) || numeric > ratingLevels))
+        throw new BlockPropertyError("vendors", "Use a whole score from 0 to 4, or leave it empty if not assessed.")
+      return { name, logo, score: numeric, strengths: findingsOf(strengths), concerns: findingsOf(concerns), status }
+    })
+    const row = (name: string, content: (entry: (typeof entries)[number]) => readonly Child[]): CardRow => ({
+      name,
+      cells: entries.map(content),
+    })
+    const evidence = (name: string, items: readonly string[], state: "positive" | "caution"): Child[] => [
+      {
+        type: "frame",
+        name: "Evidence heading",
+        props: {
+          sizing: { w: "fill", h: "hug" },
+          layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
+        },
+        children: [
+          kit.part("status-mark", { name: "Mark", state }),
+          kit.part("header", { name: "Heading", text: name, size: "smaller" }),
+        ],
+      },
+      kit.part("list-item", { name: "Evidence", text: items.join("\n"), size: "caption" }),
+    ]
+    const cards = cardColumns(kit, {
+      name: "Finalists",
+      keys: keysOf(entries.map(({ name }) => name)),
+      gutter: rules.gutter,
+      joined: false,
+      rows: [
+        ...(entries.some(({ logo }) => logo !== "")
+          ? [
+              row("Logo", ({ name, logo }) =>
+                logo === "" ? [] : [kit.part("logo", { name: "Logo", company: name, picture: logo })],
+              ),
+            ]
+          : []),
+        row("Name", ({ name }) => [kit.part("header", { name: "Vendor", text: name, size: "small" })]),
+        {
+          ...row("Score", ({ score }) => [
+            {
+              type: "frame",
+              name: "Assessment",
+              props: {
+                sizing: { w: "fill", h: "hug" },
+                layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
+              },
+              children: [
+                ...(score === null ? [] : [kit.part("rating", { name: "Rating", level: score, size: "small" })]),
+                kit.part("label", {
+                  name: "Score",
+                  text: score === null ? "Not assessed" : `${String(score)} / ${String(ratingLevels)}`,
+                  size: "small",
+                }),
+              ],
+            },
+          ]),
+          close: true,
+        },
+        row("Strengths", ({ strengths }) => evidence("Strengths", strengths, "positive")),
+        row("Concerns", ({ concerns }) => evidence("Concerns", concerns, "caution")),
+        ...(entries.some(({ status }) => status !== "")
+          ? [
+              row("Result", ({ status }) =>
+                status === "" ? [] : [kit.part("label", { name: "Result", text: status, size: "small" })],
+              ),
+            ]
+          : []),
+      ],
+    })
+    return {
+      type: "frame",
+      name: "Vendor shortlist",
+      props: {
+        box: {
+          x: 0,
+          y: 0,
+          w: "{layout.region.vendorShortlist.w}",
+          h: "{layout.region.vendorShortlist.h}",
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "hug" },
+        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+      },
+      children: [
+        chartHeader({ title, subtitle }, kit),
+        { ...cards, props: { ...cards.props, sizing: { w: "fill", h: "hug" } } },
+      ],
+    }
+  },
+})

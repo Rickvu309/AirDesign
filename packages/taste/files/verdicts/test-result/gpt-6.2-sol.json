@@ -1,0 +1,696 @@
+{
+  "block": "test-result",
+  "definition": "sha256:79ce04b8019bfa42b96b68367cd14c47e1b1b064090b1e2f2cf127d098016d96",
+  "checklist": "sha256:4cb1d501b64b48cb0ea2438b9824d197a0f9d758dd41a7d1d283d457c140eeaa",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "test-result-01": {
+        "answer": "yes",
+        "evidence": "Checkout completion rate is the sole outcome named and both percentages report it."
+      },
+      "test-result-02": {
+        "answer": "yes",
+        "evidence": "The subtitle gives 4–17 May 2026 and the footer says the test ended at the planned sample size."
+      },
+      "test-result-03": {
+        "answer": "yes",
+        "evidence": "The exhibit reports the planned sample size was reached and shows no invalid-test flag."
+      },
+      "test-result-04": {
+        "answer": "yes",
+        "evidence": "Control is named Two-step checkout and Treatment is named One-step checkout."
+      },
+      "test-result-05": {
+        "answer": "yes",
+        "evidence": "The cards show 61.2% and 63.8%, and the plotted +2.6 percentage point lift has a 95% interval from +1.2 to +4.0."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The version labels sit in the result cards, and No difference sits below the gray reference line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's One-step checkout is repeated verbatim on the treatment card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The version names, confidence interval labels and effect annotation all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category names fit as Two-step checkout and One-step checkout in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The confidence interval uses a capped whisker and a dot, with no horizontal bars carrying category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is a US store result, and both variant labels are already sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Confidence interval is written out, and US is conventional geographic shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate Control and Treatment text is visibly distinct from the pale card fill, and the variants use darker text."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "One-step checkout lifted completion is the bold title above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The treatment's 63.8% is above the control's 61.2%, supporting the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title has four words with One-step counted as one."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "One-step checkout and its effect are the first and only statement in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives checkout completion rate, the US mobile store and 4–17 May 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The page presents an experiment result without architecture components."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The headline and chart report a checkout experiment, with no IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title text and a slate subtitle appear against white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The capped interval is the only horizontal plot mark beside the dot, with no labeled bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The tall figures are text in cards and there are no vertical data columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The positive effect annotation is outside and to the right of the confidence-interval graphic."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The exhibit gives one estimate and its uncertainty, with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The percentages are positive and the three difference values all carry plus signs."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The longest result values, 61.2 and 63.8, have three digits each."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark card percentages, dark interval limits and green lift text stand out on their pale backgrounds."
+      }
+    },
+    "consulting": {
+      "test-result-01": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies checkout completion rate and the headline only makes a claim about that rate."
+      },
+      "test-result-02": {
+        "answer": "yes",
+        "evidence": "The subtitle states 4–17 May 2026, and the footer records the planned sample size."
+      },
+      "test-result-03": {
+        "answer": "yes",
+        "evidence": "There is no visible invalidity flag or sample ratio warning on the slide."
+      },
+      "test-result-04": {
+        "answer": "yes",
+        "evidence": "The left card labels the two-step version Control and the right card labels the one-step version Treatment."
+      },
+      "test-result-05": {
+        "answer": "yes",
+        "evidence": "The cards show 61.2% and 63.8% and the margin gives +2.6 percentage points with +1.2 and +4.0 as 95% limits."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two card percentages have distinct variant headings, and the whisker limits appear on opposite sides."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The treatment uses the same One-step checkout phrase as the title, and the effect text uses the same Control and Treatment labels as the cards."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label is horizontal, including the gray No difference note."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two checkout versions are labeled in full on one line each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The horizontal ink mark is a confidence interval and there are no bars with category boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The subtitle places the experiment in the US and the checkout category names are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The interval heading spells out confidence interval and the cards use full variant names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray variant-role labels and dark checkout labels are legible on the gray cards."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The first line is a bold title about the one-step result."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Both the higher treatment percentage and the interval above zero support lifted completion."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "One-step checkout lifted completion falls under 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words identify the one-step checkout and the title immediately gives its outcome."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Checkout completion rate, US mobile store and 4–17 May 2026 appear together under the title."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The page shows control and treatment results, with no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subject is an experiment on checkout completion, with no financial units or financial scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy headline and gray subtitle stand out on the white surface."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The pale cards show direct percentages and the lower plot contains a whisker, rather than a horizontal bar series."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The two large percentages are card text without columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The +2.6 percentage points label is positioned beyond the right edge of the interval graphic, on the positive side."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The blue point and its whisker make a single estimate, without a line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Only positive levels and positive differences are shown."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The two result levels have three digits and the effect and interval limits have two."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The values are near-black on white or pale gray, with dark green for the positive difference."
+      }
+    },
+    "editorial": {
+      "test-result-01": {
+        "answer": "yes",
+        "evidence": "The exhibit names checkout completion rate as its outcome and the conclusion cites no additional metric."
+      },
+      "test-result-02": {
+        "answer": "yes",
+        "evidence": "The period is 4–17 May 2026 and the closing line says it ended at the planned sample size."
+      },
+      "test-result-03": {
+        "answer": "yes",
+        "evidence": "The text says the planned size was reached and does not flag an invalid test."
+      },
+      "test-result-04": {
+        "answer": "yes",
+        "evidence": "Control and Treatment are paired with Two-step checkout and One-step checkout respectively."
+      },
+      "test-result-05": {
+        "answer": "yes",
+        "evidence": "The 61.2% and 63.8% rates accompany a +2.6 percentage point estimate and 95% limits of +1.2 and +4.0."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "No difference labels the vertical reference below it, and the two variant figures sit in separate named cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "One-step checkout matches the treatment card wording and the subtitle uses the same checkout completion language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Neither the named checkout variants nor the interval text is rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both chart categories fit without clipping or abbreviating checkout."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rust point sits on a capped interval, leaving no bar category labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies a US store, and the variant category text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The plot uses the full term confidence interval with no invented label shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-gray role labels and near-black names contrast with the beige cards."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent top line is a complete result title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The one-step card has the higher completion figure and the gain is explicitly positive."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title contains four words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline immediately identifies the changed checkout and its positive result."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the rate, US mobile store and the dates 4–17 May 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The graphic shows a checkout experiment and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The graphic reports completion percentages and their experimental difference."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and dark taupe subtitle are on light cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The only horizontal segment is a confidence whisker with endpoints."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The result figures are inside beige panels without vertical data columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The green lift label sits to the right of the estimate and interval, in the direction of positive change."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is a single rust estimate dot and no series of connected points."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The level labels are positive and all displayed changes are explicitly positive."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Every reported figure is compact, including the three-digit rates and one-decimal differences."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark card numerals and interval bounds and the forest-green effect label stand out on the light surfaces."
+      }
+    },
+    "midnight": {
+      "test-result-01": {
+        "answer": "yes",
+        "evidence": "The subtitle names checkout completion rate and the two cards and lift report that same single metric."
+      },
+      "test-result-02": {
+        "answer": "yes",
+        "evidence": "The test dates are 4–17 May 2026 and the bottom note confirms the planned sample size was reached."
+      },
+      "test-result-03": {
+        "answer": "yes",
+        "evidence": "The slide presents the completion finding without a visible invalidity warning."
+      },
+      "test-result-04": {
+        "answer": "yes",
+        "evidence": "The dark cards show Control over Two-step checkout and Treatment over One-step checkout."
+      },
+      "test-result-05": {
+        "answer": "yes",
+        "evidence": "The rates of 61.2% and 63.8% are accompanied by +2.6 points and a 95% interval labeled +1.2 to +4.0."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The named cards associate each rate with its variant, and the reference line is labeled No difference below."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The one-step name in the title matches the treatment label, and the effect restates Treatment vs control using the card terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The plot labels and card text are all unrotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both checkout version names fit completely and visibly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The white horizontal mark is capped as an interval and no horizontally barred categories are present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The setting is a US mobile store and the variant labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The label uses 95% confidence interval in full rather than a new technical abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The pale-gray role labels and white variant names stand out against the dark slate card fields."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The white headline is the largest heading over the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The treatment rate exceeds the control rate and the mint effect text quantifies the increase."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title states the result in four words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the design change and states the lift in the same short line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle specifies checkout completion rate, US mobile store and the testing window."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide presents two experiment arms with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit concerns completion rate, with no financial reporting measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is white and the subtitle pale slate on very dark navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The lower plot shows a point and white whisker, with no horizontal measure bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The dark cards contain plain percentage figures and no column marks."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The mint +2.6 percentage points annotation is outside the measure on its right, the side beyond the zero reference."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "The only plotted estimate is the blue dot on its confidence whisker."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The displayed results and bounds are all positive and no negative-format choice is needed."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The rates use three digits, and the signed effect and interval figures are shorter."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white percentages and bounds and bright mint lift label all contrast with dark navy surfaces."
+      }
+    },
+    "neutral": {
+      "test-result-01": {
+        "answer": "yes",
+        "evidence": "Checkout completion rate is the one named outcome and the headline's completion increase is displayed."
+      },
+      "test-result-02": {
+        "answer": "yes",
+        "evidence": "The dates appear as 4–17 May 2026, and the slide explicitly says the test ended at the planned sample size."
+      },
+      "test-result-03": {
+        "answer": "yes",
+        "evidence": "There is no invalidity flag alongside the headline or test status."
+      },
+      "test-result-04": {
+        "answer": "yes",
+        "evidence": "The card labels establish two-step checkout as the control and one-step checkout as the treatment."
+      },
+      "test-result-05": {
+        "answer": "yes",
+        "evidence": "The main cards show 61.2% and 63.8%, while the estimate is +2.6 percentage points with 95% limits of +1.2 and +4.0."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Treatment vs control labels the signed difference, and the 95% interval caption identifies the nearby paired endpoints."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The version label One-step checkout is the same wording as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The variant and interval labels run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The slide shows both complete checkout variant names on single lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There is a confidence whisker with a dot instead of a series of category bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies the US, and variant names appear in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Control, Treatment and confidence interval are all spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark variant names and slate role labels are clearly readable on the pale gray fill."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold line One-step checkout lifted completion is the visible chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "One-step checkout reaches 63.8% compared with 61.2% for two-step checkout, matching the stated lift."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline uses four words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the tested change and immediately says what happened."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies the measure, US mobile store coverage and the 4–17 May 2026 period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The data display shows an experiment and contains no system architecture notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit reports experiment completion percentages without a financial scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black heading text and a slate subtitle contrast with the white page."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The only horizontal plotted stroke is the confidence range, with no bars and exterior bar values."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The slide places results in cards and contains no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The green positive difference text is positioned to the right of the interval, on the positive side of the reference line."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no trend line or multi-point line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negatives appear among the two levels, effect or bounds."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The result labels have no more than three digits, with a single decimal place where used."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Card rates are near black, interval values are dark, and the green difference is deep-toned against white."
+      }
+    },
+    "technical": {
+      "test-result-01": {
+        "answer": "yes",
+        "evidence": "The subtitle names checkout completion rate and the exhibit reports only the rates and change for this outcome."
+      },
+      "test-result-02": {
+        "answer": "yes",
+        "evidence": "The dates are 4–17 May 2026, with an explicit planned-sample-size completion note."
+      },
+      "test-result-03": {
+        "answer": "yes",
+        "evidence": "The footer reports that the planned sample size was reached and the slide shows no invalid-test flag."
+      },
+      "test-result-04": {
+        "answer": "yes",
+        "evidence": "Two-step checkout is labeled Control and One-step checkout is labeled Treatment in the blue-gray cards."
+      },
+      "test-result-05": {
+        "answer": "yes",
+        "evidence": "The individual rates are 61.2% and 63.8%, with +2.6 percentage points and a 95% interval from +1.2 to +4.0."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each card places its percentage under the variant name, and the gray reference line has a No difference caption."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The one-step and control/treatment wording is repeated consistently between the title, cards and lift annotation."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The baselines of the card names, values and plot labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both variant names fit in full and neither needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The lower graphic is a confidence interval and there are no category labels beside horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit covers a US store and its category names use sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The technical term confidence interval is fully spelled out and US indicates geography."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate labeling contrasts with the pale card backgrounds."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The top bold dark line is the title and names the result."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The one-step card's higher percentage and the positive interval substantiate the stated completion lift."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains four words, counting the hyphenated first word as one."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The finding starts immediately with the one-step checkout and its gain."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the completion-rate measure, US mobile store and the full date range."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The two result cards and estimate have no C4 architecture content."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subject is a checkout conversion experiment with no financial measure or reporting scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate title lines are strongly visible against pale blue-gray."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The graphic shows a confidence whisker without exterior IBCS bar labels."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns appear, only cards and an interval estimate."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "The effect label is placed to the right of the confidence plot, on the positive side of the gray reference."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is a single dark blue point estimate and no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "The visible comparison values are all marked positive and the rates are above zero."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "The two percentages each use three digits, and +2.6, +1.2 and +4.0 are shorter."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark rate and bound numerals and dark teal lift text are legible on the light backgrounds."
+      }
+    }
+  }
+}

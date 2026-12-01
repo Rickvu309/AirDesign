@@ -1,0 +1,744 @@
+{
+  "block": "vendor-shortlist",
+  "definition": "sha256:aaa8c26143f9cd917b5a4bc809928195b0ff5059a0c287a45ac1811cce1ec742",
+  "checklist": "sha256:fd413e5141f507634d118ae0595a7aaadd6997d1cc4aebe093f38d66bfb54a80",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "vendor-shortlist-01": {
+        "answer": "yes",
+        "evidence": "The subtitle names accuracy and recovery, and both cards report payslip matches and recovery results."
+      },
+      "vendor-shortlist-02": {
+        "answer": "yes",
+        "evidence": "Each score is directly below its vendor name and above that vendor's supporting findings."
+      },
+      "vendor-shortlist-03": {
+        "answer": "yes",
+        "evidence": "Fenwick says Preferred for pilot and Marsh says Reserve finalist."
+      },
+      "vendor-shortlist-04": {
+        "answer": "yes",
+        "evidence": "Both cards put Strengths first and Concerns next, each with two findings."
+      },
+      "vendor-shortlist-05": {
+        "answer": "yes",
+        "evidence": "The subtitle gives 0–4 overall, and the score labels read 4 / 4 and 2 / 4."
+      },
+      "vendor-shortlist-06": {
+        "answer": "yes",
+        "evidence": "Fenwick, the preferred vendor, occupies the first card at left."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The recommendation is the large bold title above the pair of cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline recommends Fenwick, which the card identifies as preferred and scores 4 / 4."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible recommendation headline has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The panel's recommendation of Fenwick is stated before the pilot context."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives UK, May 2026, accuracy and recovery, and the overall scale."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The two cards describe vendors and contain no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Although the pilot concerns payroll, the results measure accuracy and recovery rather than financial totals."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title and slate subtitle both stand out on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 4 / 4 sits under Fenwick and the 2 / 4 under Marsh, each inside its own card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Preferred for pilot uses the same pilot language as the heading."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Names, score labels and statuses are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both vendor names and all category headings fit without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The scores are shown with circles, so there are no labels beside bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Strengths and Concerns are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels spell out the categories and the subtitle uses the familiar UK abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The card names and other text are dark on the pale card fills."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The bullets are noun phrases, including One recovery region and Manual backup verification."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The Strengths and Concerns bullets give findings with no stated internal sequence or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Both cards use dots for their independent findings."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Strengths and Concerns each introduce the findings directly below."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single phrase, such as Recovery in 18 minutes."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The findings end with words or numeric units and no trailing punctuation or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The green plus signifies strengths and the amber exclamation signifies concerns on both cards."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The small bullet text is dark on light blue-gray cards."
+      }
+    },
+    "consulting": {
+      "vendor-shortlist-01": {
+        "answer": "yes",
+        "evidence": "Accuracy and recovery are named over both vendors, with a match count and recovery time shown for each."
+      },
+      "vendor-shortlist-02": {
+        "answer": "yes",
+        "evidence": "Fenwick's 4 / 4 shares a card with its match and recovery findings, as Marsh's 2 / 4 shares the other."
+      },
+      "vendor-shortlist-03": {
+        "answer": "yes",
+        "evidence": "The footers specifically distinguish pilot preference from reserve finalist status."
+      },
+      "vendor-shortlist-04": {
+        "answer": "yes",
+        "evidence": "The two gray cards align their Strengths and Concerns sections in the same order."
+      },
+      "vendor-shortlist-05": {
+        "answer": "yes",
+        "evidence": "Both scores use a denominator of four and the subtitle explicitly starts the scale at zero."
+      },
+      "vendor-shortlist-06": {
+        "answer": "yes",
+        "evidence": "The recommended Fenwick card is first and the reserve Marsh card is second."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large dark recommendation sits above the subtitle and cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The highest score and preferred label are both on Fenwick, the vendor the title recommends."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The recommendation at the top is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the panel's recommendation and names Fenwick in its main clause."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies UK payroll pilot, May 2026, and the two evaluation measures with the scale."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The display consists of payroll-vendor cards and has no system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The card scores concern pilot evaluation criteria, with no financial series to identify."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy heading type and gray subtitle type contrast with white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each score, finding and status belongs to the vendor named at the top of its gray panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Recovery appears in both the subtitle and the findings about timing and regions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The card labels all run left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Fenwick Payroll and Marsh Payroll both fit in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The circular score symbols have no horizontal bar-category boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The headings for the two categories use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The exhibit's criterion and status words are written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The subsection headings and statuses are dark on pale gray."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Strengths entries such as 498 matches in 500 payslips and Two recovery regions are both noun phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The bullet findings show independent attributes and do not have a numbered order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dot bullets introduce each unordered finding under the two headings."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Both cards use bold section names to introduce their bullet pairs."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each finding is a one-line phrase, including Two overtime discrepancies."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The items stop after their last word, with no trailing commas, semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The green plus consistently heads Strengths and the amber exclamation heads Concerns."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet findings use dark lettering against light gray."
+      }
+    },
+    "editorial": {
+      "vendor-shortlist-01": {
+        "answer": "yes",
+        "evidence": "The shared Accuracy and recovery subtitle covers both cards' match counts and recovery findings."
+      },
+      "vendor-shortlist-02": {
+        "answer": "yes",
+        "evidence": "The rust score symbols and fractions sit within the vendor cards just above the evidence sections."
+      },
+      "vendor-shortlist-03": {
+        "answer": "yes",
+        "evidence": "The status under Fenwick specifies the pilot stage and the status under Marsh specifies finalist reserve."
+      },
+      "vendor-shortlist-04": {
+        "answer": "yes",
+        "evidence": "Both beige cards reserve their top findings section for Strengths and their second for Concerns."
+      },
+      "vendor-shortlist-05": {
+        "answer": "yes",
+        "evidence": "The subtitle gives 0–4 overall, echoed by 4 / 4 and 2 / 4."
+      },
+      "vendor-shortlist-06": {
+        "answer": "yes",
+        "evidence": "The card marked Preferred for pilot appears to the left of Reserve finalist."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold line naming the preferred payroll-pilot vendor titles the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Fenwick's preferred status and its leading score support the recommendation in the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The Fenwick recommendation headline uses eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The recommendation is the main clause, before the phrase for the payroll pilot."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "UK, May 2026, and Accuracy and recovery, 0–4 overall appear together in the subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows vendor findings in panels and no architecture notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit uses an overall pilot score and operational observations."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark brown-gray subtitle are readable against the cream canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two beige card boundaries keep vendor names, scores and findings visually associated."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Pilot and recovery use the same wording across the subtitle and card text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The rust score markers sit next to horizontal numbers and all card text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No vendor name or section label is clipped or cryptically shortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only score marks are a full and a half-filled circle."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The vendor and findings labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use full plain terms such as Reserve finalist, with UK used conventionally in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The labels are near black against the beige card surfaces."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Concerns bullets such as One recovery region and Manual backup verification use matching noun-phrase form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The finding bullets do not show a sequence or a priority within their section."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each independent observation starts with the same dot bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold Strengths and Concerns labels sit immediately above their respective lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "The entire Manual backup verification bullet is one phrase, as are the other entries."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No finding has a trailing comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "A green plus signals strengths and an ochre exclamation signals risks on both cards."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bullet text has a light beige immediate background."
+      }
+    },
+    "midnight": {
+      "vendor-shortlist-01": {
+        "answer": "yes",
+        "evidence": "The common subtitle says Accuracy and recovery, and each vendor shows match and recovery evidence."
+      },
+      "vendor-shortlist-02": {
+        "answer": "yes",
+        "evidence": "The full and half blue circles sit by ratings at the top of the cards containing their evidence."
+      },
+      "vendor-shortlist-03": {
+        "answer": "yes",
+        "evidence": "The left footer specifies preferred for the pilot and the right footer identifies a reserve finalist."
+      },
+      "vendor-shortlist-04": {
+        "answer": "yes",
+        "evidence": "Strengths and Concerns occupy aligned sections in both dark cards."
+      },
+      "vendor-shortlist-05": {
+        "answer": "yes",
+        "evidence": "The subtitle sets 0–4 overall and both fractions use the same denominator."
+      },
+      "vendor-shortlist-06": {
+        "answer": "yes",
+        "evidence": "Fenwick is first on the left and Marsh, identified as reserve, follows."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large white recommendation gives the slide a clear title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The Fenwick recommendation matches the 4 / 4 and Preferred for pilot shown in the first card."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline occupies eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The panel's recommendation appears in the opening clause ahead of its pilot context."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the UK scope, May 2026 timing and accuracy/recovery rating context."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a shortlist display made of cards, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The visible rating reports evaluation of vendors, with no financial subject or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white headline and pale slate subtitle stand out on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The score and status of each vendor appear within the same card as its name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The card's Preferred for pilot wording matches the headline's payroll pilot."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Vendor and section names and their score labels all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The complete names and short Strengths and Concerns headings fit on one line each."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The rating marks are circles, with no bars to align category labels against."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The light category labels use a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The findings and status labels use full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The label text is white on the dark card surfaces."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The findings use short noun phrases such as Two overtime discrepancies and Recovery in 51 minutes."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "There is no ranked or sequential ordering shown among the bullets in each section."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White dots mark the individual findings under both sections."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The mint-plus Strengths heading and amber-exclamation Concerns heading each introduce a list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Every dot introduces just one phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullet lines end cleanly without punctuation or a dangling conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Mint plus and amber exclamation consistently indicate different kinds of finding."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The findings are white on the dark slate-blue panels."
+      }
+    },
+    "neutral": {
+      "vendor-shortlist-01": {
+        "answer": "yes",
+        "evidence": "Both payroll cards provide payslip accuracy and recovery details under the shared criteria."
+      },
+      "vendor-shortlist-02": {
+        "answer": "yes",
+        "evidence": "Fenwick's 4 / 4 is followed by its perfect match count and recovery result, while Marsh's 2 / 4 sits with its own findings."
+      },
+      "vendor-shortlist-03": {
+        "answer": "yes",
+        "evidence": "The left card states Preferred for pilot and the right card states Reserve finalist."
+      },
+      "vendor-shortlist-04": {
+        "answer": "yes",
+        "evidence": "Each pale card shows Strengths above Concerns in matching positions."
+      },
+      "vendor-shortlist-05": {
+        "answer": "yes",
+        "evidence": "The subtitle names the overall scale from zero to four and each score is shown out of four."
+      },
+      "vendor-shortlist-06": {
+        "answer": "yes",
+        "evidence": "The preferred card comes first in left-to-right reading order."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold recommendation is visually separate above the cards and subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The card labels and scores support the headline that the panel favors Fenwick for the pilot."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The recommendation headline is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The recommendation naming Fenwick comes before the explanation of the stage."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle shows the UK payroll pilot, May 2026 and its accuracy and recovery score scale."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The gray panels depict vendor assessments without system components."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The scores measure vendor suitability and display no financial metric."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title text and the slate subtitle contrast with the white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names top the individual panels and the status text closes each corresponding panel."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label Preferred for pilot repeats the stage named in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, including the score fractions, run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The named vendors and category headings appear in full without abbreviating long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The solid and half-filled blue circles leave no horizontal bars to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The visible category labels are in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The card headings and findings are written out and introduce no specialist shorthand."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark card headings and score labels sit on a light gray fill."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The same-level findings take noun-phrase form, including 500 matches in 500 payslips and Recovery in 18 minutes."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The card findings are discrete observations with no ordering marked within each list."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each unordered observation has a round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The repeated Strengths and Concerns headings introduce their four lists."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is one brief phrase with no second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The bullets end on the findings themselves without trailing separators."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "Plus always heads Strengths and the exclamation always heads Concerns."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet text appears nearly black against pale gray."
+      }
+    },
+    "technical": {
+      "vendor-shortlist-01": {
+        "answer": "yes",
+        "evidence": "The subtitle's accuracy and recovery criteria both have visible evidence in each vendor card."
+      },
+      "vendor-shortlist-02": {
+        "answer": "yes",
+        "evidence": "The blue 4 / 4 marker precedes Fenwick's evidence within its card, and the 2 / 4 marker does the same for Marsh."
+      },
+      "vendor-shortlist-03": {
+        "answer": "yes",
+        "evidence": "The text specifies a preferred vendor for the pilot and a reserve finalist."
+      },
+      "vendor-shortlist-04": {
+        "answer": "yes",
+        "evidence": "The two blue-gray cards share the same Strengths and Concerns positions and order."
+      },
+      "vendor-shortlist-05": {
+        "answer": "yes",
+        "evidence": "The printed 0–4 overall scale applies to both fractions beside the circular marks."
+      },
+      "vendor-shortlist-06": {
+        "answer": "yes",
+        "evidence": "Fenwick is placed on the left before the reserve vendor."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold sentence at top identifies the panel's recommendation as the subject."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Fenwick's top rating and pilot preference support the recommendation stated above."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The main recommendation and vendor are stated before the final pilot phrase."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the coverage, timing, criteria and scale as UK, May 2026, and accuracy and recovery from 0–4."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The two boxes are vendor profiles with no C4 elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "These results are pilot assessment scores and recovery evidence."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and slate subtitle are legible on the pale blue-gray background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The vendor names head the cards enclosing their respective ratings, lists and statuses."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Recovery is used consistently between the criteria line and the card findings."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Card labels and value text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both payroll vendor names and the ratings headings are fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The two pictorial ratings are circular and have adjacent fractions, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The headings and card labels use sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels introduce no unexplained abbreviations and UK is familiar shorthand in the subtitle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark category labels and rating text contrast with the light card fills."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The items remain noun phrases, for example Two overtime discrepancies and Recovery in 51 minutes."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Neither the strengths nor the concerns are shown as a step sequence or ordered ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked findings have visible dot bullets in both panels."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list begins beneath a bold Strengths or Concerns heading."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet has a single observation in one phrase."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The items have no terminal comma, semicolon or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The teal plus signals a strength and the ochre exclamation signals a concern in both panels."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy bullets and findings clearly contrast with the pale card backgrounds."
+      }
+    }
+  }
+}

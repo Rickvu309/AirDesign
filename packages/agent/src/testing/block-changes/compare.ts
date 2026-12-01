@@ -8,8 +8,10 @@ export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>
     focus: "Buy",
   },
   "gap-analysis": { better: "higher" },
+  "head-to-head": { focus: "Renewals (%, higher)" },
   "positioning-map": { focal: "Hazel" },
   "risk-matrix": { period: "five years", zones: "none" },
+  "test-result": { treatmentResult: 63.6, interval: [1.1, 3.7] },
   "two-by-two": {
     yAxis: "Impact",
     xAxis: "Ease",
@@ -21,4 +23,5 @@ export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>
     ],
     focus: "Do now",
   },
+  "vendor-shortlist": { subtitle: "UK payroll pilot · June 2026 · Accuracy and recovery" },
 }
