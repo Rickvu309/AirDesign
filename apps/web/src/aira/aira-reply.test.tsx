@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { readSavedChat, restoredChat, savedChat } from "@/aira/aira-history"
 import { airaChat, airaStep, type AiraEnd, type AiraExchange, type AiraStep, type ToolState } from "@/aira/aira-loop"
-import { AiraActivity } from "@/aira/aira-activity"
+import { airaActivityAfter, type Activity } from "@/aira/aira-activity"
 import { ExchangeView } from "@/aira/aira-reply"
 import { stepLine } from "@/aira/aira-steps"
 import { airaCopy } from "@/copy/aira-copy"
@@ -22,8 +22,10 @@ function exchange(steps: readonly AiraStep[], end: AiraEnd = "done", runs: reado
   return { asked: "Make the title shorter", steps, end, runs }
 }
 
-function view(of: AiraExchange, onRetry?: () => void) {
-  return renderToStaticMarkup(<ExchangeView exchange={of} resets={undefined} onUndo={undefined} onRetry={onRetry} />)
+function view(of: AiraExchange, onRetry?: () => void, phase?: Activity) {
+  return renderToStaticMarkup(
+    <ExchangeView exchange={of} resets={undefined} onUndo={undefined} onRetry={onRetry} phase={phase} />,
+  )
 }
 
 function plain(markup: string): string {
@@ -64,17 +66,40 @@ describe("a step Aira takes", () => {
   })
 })
 
-describe("a request waiting for Aira", () => {
-  it("shows a labeled wait before the reply and after a tool finishes", () => {
-    const finished: AiraStep = { kind: "tool", id: "t1", name: "airdesign_execute", state: "done" }
-    expect(renderToStaticMarkup(<AiraActivity steps={[]} />)).toContain(airaCopy.waiting)
-    expect(renderToStaticMarkup(<AiraActivity steps={[finished]} />)).toContain(airaCopy.waiting)
+describe("Aira's reply activity", () => {
+  const tool = { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" } satisfies AiraStep
+  const text = { kind: "text", text: "I will check the result." } satisfies AiraStep
+
+  it("starts inside an Aira message before the first reply", () => {
+    expect(view(exchange([], "working"))).toMatch(/data-role="assistant"[^>]*>.*data-aira-activity="waiting"/u)
   })
 
-  it("shows the current step instead of a second waiting label", () => {
-    const running: AiraStep = { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" }
-    const text: AiraStep = { kind: "text", text: "I will check the result." }
-    expect(renderToStaticMarkup(<AiraActivity steps={[running, text]} />)).not.toContain(airaCopy.waiting)
+  it("keeps tool activity through trailing text and waits for the next reply after the result", () => {
+    const delta = { type: "text", text: text.text } as const
+    const writing = airaActivityAfter("waiting", delta, [text])
+    expect(view(exchange([text], "working"), undefined, writing)).toContain(airaCopy.writing)
+    const running = airaActivityAfter(writing, { type: "tool", id: tool.id, name: tool.name }, [tool])
+    expect(airaActivityAfter(running, delta, [tool, text])).toBe("tool")
+    expect(view(exchange([tool, text], "working"), undefined, running)).toContain(airaCopy.runningStep)
+    const finished = { ...tool, state: "done" } satisfies AiraStep
+    const next = airaActivityAfter(
+      running,
+      {
+        type: "answered",
+        answer: { type: "tool_result", tool_use_id: tool.id, content: "OK" },
+        state: "done",
+        run: undefined,
+      },
+      [finished, text],
+    )
+    expect(view(exchange([finished, text], "working"), undefined, next)).toContain(airaCopy.waitingForNext)
+    expect(airaActivityAfter(next, delta, [finished, text])).toBe("writing")
+  })
+
+  it("starts a retry from waiting and gives an interrupted reply an ending", () => {
+    expect(airaActivityAfter("writing", { type: "retry" }, [text])).toBe("waiting")
+    expect(view(exchange([], "stopped"))).toContain(airaCopy.requestStopped)
+    expect(view(exchange([text]))).not.toContain(airaCopy.writing)
   })
 })
 

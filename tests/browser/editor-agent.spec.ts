@@ -83,6 +83,7 @@ test("Stop ends Aira's turn before its edit lands and the deck stays as it was",
   const opened = await openEditor(page, context, stack)
   const base = (await saved(stack, opened)).rev
   const side = page.locator("[data-editor-panel]")
+  const reply = side.getByRole("log").locator('[data-role="assistant"]')
   const canvas = page.locator("[data-slide-box]")
   const requests: string[] = []
   page.on("request", (request) => requests.push(new URL(request.url()).pathname))
@@ -91,13 +92,18 @@ test("Stop ends Aira's turn before its edit lands and the deck stays as it was",
     fill: { deck: opened.deck, base: String(base), slide: opened.slide },
     holdAfter: 3,
   })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.clock.install()
   const reached = stack.hold()
   await ask(page, asked)
   await reached
   await expect(side.getByText("I will add", { exact: true })).toBeVisible()
-  await expect(side.getByText(airaCopy.waiting, { exact: true })).toBeVisible()
-  const slow = side.getByText(airaCopy.slow, { exact: true })
+  await expect(reply.getByText(airaCopy.writing, { exact: true })).toBeVisible()
+  const dot = reply.locator(".aira-activity-dots > span").first()
+  await expect(dot).toHaveCSS("animation-name", "aira-dot")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(dot).toHaveCSS("animation-name", "none")
+  const slow = reply.getByText(airaCopy.slow, { exact: true })
   await expect(slow).toHaveCount(0)
   await page.clock.fastForward(10_000)
   await expect(slow).toBeVisible()
@@ -105,11 +111,14 @@ test("Stop ends Aira's turn before its edit lands and the deck stays as it was",
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
   await expect(side.getByRole("textbox", { name: airaCopy.askAira })).toBeVisible()
   await expect(slow).toHaveCount(0)
-  await expect(side.getByText(airaCopy.waiting, { exact: true })).toHaveCount(0)
+  await expect(reply.getByText(airaCopy.requestStopped, { exact: true })).toBeVisible()
   stack.release()
   await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(0)
   expect(requests).not.toContain("/mcp")
   expect((await saved(stack, opened)).rev).toBe(base)
+  await page.reload()
+  await expect(reply.getByText(airaCopy.requestStopped, { exact: true })).toBeVisible()
+  await expect(side.locator("[data-aira-panel] > [role=status]")).toBeEmpty()
 })
 
 test("Stop while Aira's edit is on its way spends its call, so the edit arriving after Stop lands nothing", async ({

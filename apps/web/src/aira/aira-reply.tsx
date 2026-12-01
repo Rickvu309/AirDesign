@@ -21,6 +21,7 @@ import { usageCopy } from "@/copy/usage-copy"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import type { AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
+import { AiraActivity, type Activity } from "@/aira/aira-activity"
 import { replyPieces, type ReplyPiece } from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import type { WeekUsage } from "@/aira/aira-wire"
@@ -35,7 +36,7 @@ const cardClass =
 const cardTitle = "text-[length:var(--type-dense)] leading-ui-tight font-semibold text-foreground"
 const cardBody = "text-[length:var(--type-dense)] leading-[1.5] text-quiet"
 
-function segments(exchange: AiraExchange): readonly Segment[] {
+function segments(exchange: AiraExchange): Segment[] {
   const found: Segment[] = [{ from: "user", text: exchange.asked }]
   for (const step of exchange.steps) {
     const last = found.at(-1)
@@ -433,12 +434,16 @@ export function retryable(exchange: AiraExchange): boolean {
 export function ExchangeView({
   exchange,
   resets,
+  phase = "waiting",
+  slow = false,
   onUndo,
   onRetry,
   onNewChat,
 }: {
   exchange: AiraExchange
   resets: string | undefined
+  phase?: Activity | undefined
+  slow?: boolean
   onUndo: (() => void) | undefined
   onNewChat?: (() => void) | undefined
   onRetry: Retry | undefined
@@ -447,7 +452,13 @@ export function ExchangeView({
   const steps = remainingSteps(exchange.steps).filter((step) => step !== separate)
   const parts = segments({ ...exchange, steps })
   const ending = endingOf(exchange, resets, onUndo, onRetry, onNewChat)
-  const endsWithReply = parts.at(-1)?.from === "assistant"
+  const activity =
+    exchange.end === "working" || exchange.end === "stopped" ? (
+      <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} slow={slow} />
+    ) : null
+  if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null)) {
+    parts.push({ from: "assistant", steps: [] })
+  }
   return (
     <>
       {parts.map((part, index) =>
@@ -455,6 +466,7 @@ export function ExchangeView({
           <Asked key={index} text={part.text} />
         ) : (
           <Message key={index} from="assistant">
+            {index === parts.length - 1 ? activity : null}
             {replyPieces(part.steps).map((piece, at) => (
               <PieceView key={at} piece={piece} />
             ))}
@@ -462,7 +474,6 @@ export function ExchangeView({
           </Message>
         ),
       )}
-      {endsWithReply || ending === null ? null : <Message from="assistant">{ending}</Message>}
     </>
   )
 }
