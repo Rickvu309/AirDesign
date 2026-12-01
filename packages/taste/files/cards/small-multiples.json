@@ -1,0 +1,184 @@
+{
+  "name": "small multiples",
+  "kind": "block",
+  "layout": "grid",
+  "job": "The same small chart repeated once per category, in a grid or a row, on one shared scale. Use it to compare the trend or shape of many categories that would tangle as lines in one chart.",
+  "references": [
+    {
+      "title": "UN DESA Population Division, Addis Ababa Declaration on Population and Development: 10 Year Continental Review (Lusaka, 2023)",
+      "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2023_eca-regional-review_icpd_lusaka.pdf",
+      "page": 4,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Age distribution by region”: 8 stacked-area panels in 2 rows of 4, one per world region, each titled with its region at 31.9 px. Every panel runs 0% to 100% and 2020 to 2050, the same scale; the value ticks (28.1 px) repeat on every panel. Plot area 256.8 × 203.8 px; neighbouring plot areas start 403.7 px apart (median), so the plot fills 0.636 of the panel pitch."
+    },
+    {
+      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System project, final report (long version)",
+      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "page": 70,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 1.815 px/pt (page [842, 595] pt, rotated). “People in Capital region and South visit private specialists to a larger extent than others”: 8 horizontal-bar panels in one row (7 regions, then the country average), sharing one list of 15 specialties named once at the left. Every panel runs 0 to 400 visits per 1,000 on the same scale (about 0.255 px per visit in every panel); bars above the country average in red, below in green, with a key. Scale extent 102.3 px; panels start 154.3 px apart (median), plot share 0.663."
+    },
+    {
+      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017",
+      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-konsulentrapport-budgetanalyser-af-forsvaret-2017-.pdf",
+      "page": 124,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [780, 540] pt). Reduction in full-time staff by staff group: 4 column panels in one row (Civile, Militære, Tjenestemænd, Øvrige), titled at 28.1 px, each with two series for 2018 to 2022 on one shared scale (0.81 px per unit in every panel) and one zero line. Column envelope 274.8 px; panels start 364.5 px apart (median), plot share 0.754."
+    },
+    {
+      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2018",
+      "url": "https://www.rolandberger.com/publications/publication_pdf/roland_berger_global_automotive_supplier_study_2018.pdf",
+      "page": 7,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [780, 540] pt). Light vehicle production by region: 6 column panels in 2 rows of 3, each titled with its region and CAGR at 30 px. Five regional panels share one scale (4.18 to 4.24 px per million units); the World panel, framed as the highlight, is drawn on its own scale (1.22 px per million units), which the one-scale rule here rejects. Column envelope 370.5 px; panels start 465.7 px apart, plot share 0.796."
+    },
+    {
+      "title": "McKinsey & Company, Challenges in Mining: Scarcity or Opportunity? (World Materials Forum, 2015)",
+      "url": "https://worldmaterialsforum.com/files/downloads/5-Rare_20Raw_20Material_20Issues.pdf",
+      "page": 37,
+      "what was measured": "Fitted proportionally to 1920 × 1080 at 2.041 px/pt (page [705.6, 529.2] pt). Historical and future price estimates for five rare earths: 5 line panels stacked in one column, each named at 24.5 px on the left, sharing one 2002 to 2017 time axis labelled once at the bottom. Each panel has its own value scale (0 to 150 up to 0 to 3,000), which the one-scale rule here rejects; measured for proportions only. Plot height 113.2 px; panels start 152.1 px apart (median), plot share 0.744."
+    }
+  ],
+  "rules": [
+    {
+      "id": "sm-same-chart",
+      "rule": "Is every panel the same kind of chart, for the same measure, at the same size, so that the panels differ only in the category each one shows?",
+      "source": {
+        "id": "CENSUS-XD-SMALL-MULT",
+        "section": "Lead text (“the visualization type used and the data compared should be consistent across the entire series”); also IBCS-V12 CO 5.1 Show small multiples (charts of the same type and the same scale)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-one-scale",
+      "rule": "Do all panels share one value scale and one time or category axis, so the same value draws the same length or height in every panel and no panel is rescaled on its own?",
+      "source": {
+        "id": "ONS-SMALL-MULT",
+        "section": "Axis scale (every panel uses the same x and y axis scales; for series of very different size use an index instead of separate scales)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-panel-limit",
+      "rule": "Does the block hold no more than twelve panels?",
+      "source": {
+        "id": "ONS-SMALL-MULT",
+        "section": "Number of panels (keep to 12 panels or fewer); IBCS-V12 CO 5.1 allows up to around 25, see disagreements.md"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-order",
+      "rule": "Are the panels in a logical order the reader can name, such as by value, by time, by geography or by a natural sequence, rather than in an arbitrary order?",
+      "source": {
+        "id": "WILKE-FDV-MULTIPANEL",
+        "section": "21.1 Small multiples (“Always arrange the panels in a small multiples plot in a meaningful and logical order.”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-panel-names",
+      "rule": "Is each panel named by its own category in a title on the panel, not by a letter, a number or a legend?",
+      "source": {
+        "id": "WILKE-FDV-MULTIPANEL",
+        "section": "21.1 Small multiples (identify each panel by the value of the variable that splits them, not by letters)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-label-once",
+      "rule": "Are the shared axis titles and the legend given once for the block (value axis labels at most once per row), rather than written again inside every panel?",
+      "source": {
+        "id": "AF-C",
+        "section": "Considerations for line charts > Aim for a maximum for four lines > Alternative example: small multiples (“label the y-axis once in each row of small multiple charts”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-same-encoding",
+      "rule": "Does each colour, mark and category order mean the same thing in every panel, so one key serves the whole block?",
+      "source": {
+        "id": "WILKE-FDV-MULTIPANEL",
+        "section": "21.2 Compound figures (same colours, symbols and fonts for the same things across panels; keep category order the same across panels)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-context",
+      "rule": "When the title compares each category with a total, an average or the others, does every panel carry the same reference, such as an average line or the other categories in light grey behind its own?",
+      "source": {
+        "id": "ONS-SMALL-MULT",
+        "section": "Providing context (include reference data in every panel; for lines, a reference line or all series in grey behind the highlighted one)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-simple-panels",
+      "rule": "Is each panel a simple chart (line, column, bar, area, histogram or a small map) rather than a type too complex to read at panel size?",
+      "source": {
+        "id": "CENSUS-XD-SMALL-MULT",
+        "section": "Lead text (best for simple charts with few dimensions; other types are “too complex to be rendered at a small size”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sm-shape-not-exact",
+      "rule": "Does the title claim something about each category's own trend or shape, not an exact comparison between categories at one date, which one line chart shows better?",
+      "source": {
+        "id": "DW-SMALL-MULT-LINES",
+        "section": "When to use small multiple line charts (if readers must compare lines at exact dates, a single line chart is better); also IBCS-V12 EX 2.4 Replace spaghetti charts"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box, 520 × 480 px",
+      "expected": "Declare 520 × 480 px for four panels in two rows of two. Width: a value-label column once per row for a label such as “100%” (4 × 0.55 × 20 = 44 px, plus 16 px gap, 60 px), then two panels of 208 px each. A panel is wide enough for a 16-character title at 20 px (16 × 0.55 × 20 = 176 px, plus 32 px for real fonts, 208 px) and holds a plot of 160 px (0.77 of the slot, inside the measured 0.63 to 0.80) with room for four period labels such as “2020” (44 px each). 60 + 2 × 208 = 476 px, rounded up to 520 px for the last period label overhanging the right edge. Height per row: a 32 px title line, a 160 px plot and a 28 px period-label line, 220 px; two rows and a 16 px gap make 456 px, rounded up to 480 px. A wide box lays the same four panels in one row and needs 60 + 4 × 208 = 892 px by 240 px. Below the minimum, refuse and name it."
+    },
+    {
+      "case": "Two or three categories",
+      "expected": "Refuse: up to four series fit in one chart (AF-C, four lines). Use the line block, or the bar or column block with grouped series."
+    },
+    {
+      "case": "The most panels",
+      "expected": "Twelve panels, in three rows of four. With more categories, keep the twelve the message needs and fold the rest into one “Others” panel (IBCS-V12 CO 5.1), or split the categories over two slides with the same scale."
+    },
+    {
+      "case": "Long category names",
+      "expected": "Wrap a panel title onto a second line on word boundaries; every title in that row takes the two-line height so the plots stay aligned. Never shrink a title below the label size or cut it short."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Break that panel's line, or leave its column out, at the missing period with “No data” written there. A category with no data at all keeps its slot, so the order and grid hold, and says “No data” in the panel."
+    },
+    {
+      "case": "One category far larger than the rest",
+      "expected": "Keep the one scale. Draw that panel larger, or index every series to a common start; never rescale that panel alone, as the World panel in the Roland Berger reference does."
+    },
+    {
+      "case": "Panels that would show different measures or units",
+      "expected": "Refuse: small multiples repeat one measure. Put different measures in separate charts, each with its own title."
+    },
+    {
+      "case": "The reader must compare categories at an exact date",
+      "expected": "Refuse and use the line block with the lines of interest in colour and the rest in light grey."
+    }
+  ],
+  "measures": [
+    {
+      "id": "sm-panel-count",
+      "what": "Number of panels",
+      "how": "Count the panel groups in the block (each a plot area with its own category title).",
+      "min": 4,
+      "max": 8,
+      "unit": "panels",
+      "basis": "Measured, no published source for the count in practice (ONS-SMALL-MULT caps it at 12). Observed 4, 5, 6, 8 and 8 in the five exhibits."
+    },
+    {
+      "id": "sm-plot-share",
+      "what": "Plot area as a share of the panel pitch",
+      "how": "Along the direction the panels repeat, take the extent of one panel's plot area (its axis or frame, or the envelope of its marks when no axis line is drawn) and divide by the distance between the start of that plot area and the start of the next panel's; take the median over the block.",
+      "min": 0.63,
+      "max": 0.8,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed 0.636, 0.663, 0.744, 0.754 and 0.796 in the five exhibits, min rounded down and max rounded up. Two exhibits (Roland Berger, McKinsey) break the one-scale rule and were measured for proportions only; the other three share one scale."
+    }
+  ]
+}
