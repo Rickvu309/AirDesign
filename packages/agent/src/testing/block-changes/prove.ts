@@ -19,6 +19,14 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     focus: "Benelux",
     suffix: "%",
   },
+  "box-plot": {
+    groups: [
+      ["Laser", [13, 15, 16, 17, 19], []],
+      ["Resistance", [5, 11, 15, 20, 29], [35]],
+      ["Tungsten arc", null, []],
+    ],
+    title: "",
+  },
   bubble: {
     items: [
       ["North", 4, 12, 90],
@@ -116,6 +124,20 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     focus: "",
     suffix: "",
     note: "$250k to $1M: too few men in the sample",
+    title: "",
+  },
+  "error-bar-chart": {
+    seriesNames: ["Day", "Night"],
+    groups: [
+      [
+        "Akron",
+        [
+          [52, 60, [47, 57]],
+          [58, 70, null],
+        ],
+      ],
+      ["Toledo", [[75, 60, [70, 80]], null]],
+    ],
     title: "",
   },
   "fan-chart": {

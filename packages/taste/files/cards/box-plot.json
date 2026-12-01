@@ -1,0 +1,112 @@
+{
+  "name": "box-plot",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Compare the location and spread of distributions on a common scale, with individually visible outliers where the whisker convention calls for them.",
+  "references": [
+    {
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods, Box Plot",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/gif/boxplot0.gif",
+      "what was measured": "Energy readings by machine. Four boxes of equal width. Measured spans 33 / 66 px on the proportional page render or source image. Share 50.0%."
+    },
+    {
+      "title": "NIST Dataplot, BOX PLOT applied examples",
+      "url": "https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/gif/boxplot.jpg",
+      "what was measured": "GEAR.DAT, gear diameters by batch. Ten boxes. Measured spans 14 / 28 px on the proportional page render or source image. Share 50.0%."
+    },
+    {
+      "title": "NIST Dataplot, BOX PLOT applied examples",
+      "url": "https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/gif/boxplot3.jpg",
+      "what was measured": "Welding processes by machine and shift; boxes compared within the regularly spaced clusters. Measured spans 6 / 11 px on the proportional page render or source image. Share 54.5%."
+    },
+    {
+      "title": "Kruppa and Jung, Automated multigroup outlier identification in molecular high-throughput data using bagplots and gemplots",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/01b8/5414140/b3bd5f8534db/12859_2017_1645_Fig4_HTML.jpg",
+      "what was measured": "Figure 4, box plots for the first three principal components in the control and tumour groups. Left panel category widths. Measured spans 24 / 31 px on the proportional page render or source image. Share 77.4%."
+    }
+  ],
+  "rules": [
+    {
+      "id": "box-plot-quartiles",
+      "rule": "Does the figure identify the middle-half box and distinguish the median mark within or on its boundary?",
+      "source": {
+        "id": "W3-PROVE-BOX",
+        "section": "Definition"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "box-plot-shared-scale",
+      "rule": "Can the reader trace every group’s spread against the same response scale?",
+      "source": {
+        "id": "W3-PROVE-BOX",
+        "section": "Definition / Single or multiple box plots can be drawn"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "box-plot-whisker",
+      "rule": "Does the figure state whether the whiskers mark extrema or a specified fence convention?",
+      "source": {
+        "id": "W3-PROVE-BOX",
+        "section": "NIST gives distinct conventions under Definition and Box plots with fences; AirDesign makes the selected convention explicit"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "box-plot-outliers",
+      "rule": "When fences are used, are observations beyond the whiskers shown separately from the whisker ends?",
+      "source": {
+        "id": "W3-PROVE-BOX",
+        "section": "Box plots with fences"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "box-plot-width",
+      "rule": "Are equal widths used for equally weighted groups, or do unequal widths have a stated meaning such as sample size?",
+      "source": {
+        "id": "W3-PROVE-BOX",
+        "section": "Single or multiple box plots can be drawn"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 960 × 440 px for up to four groups. Allow 96 px for the value scale, 64 px of edge room and 800 px for the groups at a 200 px pitch. Use 28 px group names on at most two lines: “Electro-mechanical” wraps to “Electro-” / “mechanical”, whose wider line measures 149 px in Geist, the widest shipped font. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two equal-width boxes with one value scale. Apply the same quantile and whisker convention to both groups."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to eight groups when each gets a pitch of at least 165 px for its two-line name: about 1480 px wide, which fits the 1680 px body but not the 1248 px 4:3 body. In a narrower box, show at most (width − 160) / 165 groups, or turn the groups into horizontal rows with names at the left. Past eight, use aligned small multiples."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap at word boundaries. When vertical labels would be needed, switch to horizontal group rows or use two panels."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Keep a named group slot and indicate no data. Omit a complete box when its quartiles are unknown."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse inconsistent whisker definitions or inverted summaries. Recompute from observations or use a range chart for groups better described by endpoints."
+    }
+  ],
+  "measures": [
+    {
+      "id": "box-plot-geometry",
+      "what": "Median box width relative to neighbouring-group pitch",
+      "how": "Divide the median box extent along the category axis by the median within-cluster distance between consecutive centres. Exclude between-cluster gaps.",
+      "min": 50,
+      "max": 78,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed bounds rounded outward to whole percentages. Ratios are unchanged when the entire page or figure is fitted proportionally inside 1920 × 1080. Pixel spans are approximate. Four figures from NIST and a primary research article. The scientific article’s two-group comparison uses wider boxes relative to the category pitch."
+    }
+  ]
+}

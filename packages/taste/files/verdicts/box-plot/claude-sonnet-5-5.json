@@ -1,0 +1,528 @@
+{
+  "block": "box-plot",
+  "definition": "sha256:52045bd0d439458b1d4259165c3a7b82f5e0f31cc20ec585db3e5ef2a465657d",
+  "checklist": "sha256:509b8c95a6f96bacc93015e331b345c3e531ea0a94e911391ec941810b05f0ef",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Footnote says boxes show the middle half and lines mark medians; white median line crosses each blue box."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four boxes sit on one 0-60 seconds axis with shared gridlines."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "Footnote: whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Open circle dots sit beyond whisker caps for Ultrasonic, Resistance and Tungsten arc, and the footnote says dots show outliers."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four boxes have the same width."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Process names sit directly under each box; the subtitle names seconds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use Laser, Ultrasonic and so on, consistent with the title and subtitle 'process'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category and axis labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Category names are short; none needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; labels are below vertical boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey text on white, well above 4.5:1; the grey footnote is also readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Laser weld cycle times vary the least' is at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states that Laser has the smallest spread, which the narrow Laser box shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with 'Laser weld cycle times', the key subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (weld cycle time), place (Dayton plant), period (April to June 2025) and unit (seconds)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate-grey subtitle on white are clearly above 4.5:1."
+      }
+    },
+    "consulting": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Footnote explains middle-half boxes and median lines; white median lines are visible inside the bright blue boxes."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "One shared 0-60 axis with gridlines spans all four groups."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "Footnote states whiskers reach the farthest values within 1.5 box heights of box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Separate open blue circles above the whisker caps for three groups; footnote says dots show outliers."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All boxes are equal width."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each process name sits directly under its box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels and subtitle both say process and plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif type throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels and mid-grey footnote on white pass 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Laser varies least, visible in the narrow Laser box."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title starts with 'Laser weld cycle times'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measure, Dayton plant, April to June 2025 and seconds."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and grey subtitle on white have strong contrast."
+      }
+    },
+    "editorial": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Footnote names middle-half boxes and median lines; pale median line is visible in each rust box."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All groups share one 0-60 axis."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "Footnote gives the 1.5 box heights convention."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Open rust circles sit apart above the whisker caps and are explained as outliers."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "Boxes have equal widths."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Process names sit under each box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, grey-brown footnote still above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Laser varies least, matching the narrow Laser box."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Leads with 'Laser weld cycle times'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, plant, period and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and brown-grey subtitle on cream pass."
+      }
+    },
+    "midnight": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Footnote explains boxes and median lines; dark median lines are visible against the light blue boxes."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "One shared 0-60 axis."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "Footnote states the 1.5 box heights whisker rule."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Separate open blue circles above whisker caps, explained in the footnote."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "Equal box widths."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Process names under each box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms match subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey-blue text on near-black navy, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Laser varies least, matching the chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Laser weld cycle times'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, plant, period, unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on dark navy pass."
+      }
+    },
+    "neutral": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Footnote explains middle-half boxes and median lines; white median lines show inside blue boxes."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "One 0-60 axis for all groups."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "Footnote gives the 1.5 box heights fence."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Open circles beyond the whisker caps, explained as outliers."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "Equal widths."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names under each box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms consistent with subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and mid-grey footnote on white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says Laser varies least, as the narrow Laser box shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Leads with Laser weld cycle times."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, plant, period, unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey subtitle on white pass."
+      }
+    },
+    "technical": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Footnote explains boxes and medians; white median lines visible in navy boxes."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "Shared 0-60 axis."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "Footnote gives the 1.5 box heights rule."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Separate open circles beyond whisker caps."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "Equal widths."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names under boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on near-white passes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states Laser varies least, visible in chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Leads with Laser weld cycle times."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, plant, period, unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white pass."
+      }
+    }
+  }
+}

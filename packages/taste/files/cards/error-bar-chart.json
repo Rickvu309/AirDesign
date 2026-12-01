@@ -1,0 +1,110 @@
+{
+  "name": "error-bar-chart",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Compare point estimates and explicitly named uncertainty intervals on a shared quantitative axis.",
+  "references": [
+    {
+      "title": "Department for Work and Pensions, Fraud and Error in the Benefit System 2011/12",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7ba198ed915d13110607fb/fem_1112.pdf",
+      "what was measured": "Fig. 5.15, Housing Benefit underpayment, seven years, 95% confidence intervals. Remeasured from p. 59, Fig. 5.15. PDF vector geometry: median whisker span 42.0 pt of a 281.6 pt value axis, share 14.9%. Caps 4.1 pt wide.",
+      "page": 59
+    },
+    {
+      "title": "Department for Work and Pensions, Fraud and Error in the Benefit System 2011/12",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7ba198ed915d13110607fb/fem_1112.pdf",
+      "what was measured": "Fig. 5.1, Income Support overpayments, seven years, 95% confidence intervals. Remeasured from p. 37, Fig. 5.1. PDF vector geometry: median whisker span 40.2 pt of a 228.7 pt value axis, share 17.6%.",
+      "page": 37
+    },
+    {
+      "title": "Department for Work and Pensions, Fraud and Error in the Benefit System 2010/11",
+      "url": "https://assets.publishing.service.gov.uk/media/5a74a3fd40f0b61df4777471/fem_1011_revised2.pdf",
+      "what was measured": "Fig. 5.1, Income Support and Jobseeker’s Allowance overpayments, six years, 95% confidence intervals. Remeasured from p. 32, Fig. 5.1. PDF vector geometry: median whisker span 39.8 pt of a 214.6 pt value axis, share 18.5%.",
+      "page": 32
+    }
+  ],
+  "rules": [
+    {
+      "id": "error-bar-chart-interval-name",
+      "rule": "Does the chart state what the error bars represent: the kind of interval and its probability, such as a 95% confidence interval or one standard error?",
+      "source": {
+        "id": "UTK-ANALYSTS",
+        "section": "Chapter 6 / Error bars (“State what probability the error bars represent, and describe in prose how the viewer should ‘read’ the error bar.”); Cumming, Fidler and Vaux 2007, Rule 1, agrees"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "error-bar-chart-n",
+      "rule": "Does the chart state the sample size behind the estimates, in a note or beside each estimate?",
+      "source": {
+        "id": "W3R-PB-CUMMING-2007",
+        "section": "Rule 2 (“the value of n … must be stated in the figure legend”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "error-bar-chart-comparable",
+      "rule": "Where intervals are compared, are they all the same kind and level, or is any difference stated?",
+      "source": {
+        "id": "W3R-PB-CUMMING-2007",
+        "section": "Rule 5 (how SE bars relate to 95% CIs) and the overlap discussion (“As well as noting whether the figure shows SE bars or 95% CIs, it is vital to note n”)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "error-bar-chart-attach",
+      "rule": "Is it clear which estimate each interval belongs to, including when intervals overlap?",
+      "source": {
+        "id": "W3-PROVE-ERR3",
+        "section": "AirDesign convention for multi-series intervals"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "error-bar-chart-claim",
+      "rule": "If the title claims a difference, is it between independent estimates whose intervals are clearly apart, rather than a change within one group read from the overlap of its bars?",
+      "source": {
+        "id": "W3R-PB-CUMMING-2007",
+        "section": "Rules 6-8 (overlap rules “apply when the means are independent”; for repeated measurements on the same group “CIs or SE bars are irrelevant to comparisons within the same group”)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1040 × 460 px for six groups. Width: a 120 px value scale, six groups at 140 px pitch so a two-line 24 px name fits under each (“Sept. 2025” is 124 px at 24 px in Geist, the widest shipped font), and about 80 px for edges. Height: about 340 px of plot, two lines of names and a one-line note naming the interval and n. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show both point estimates and their intervals. Where they overlap, retain both on separate rows or positions."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to eight groups and two series on the 1680 px body (16:9, about 1280 px); six groups on 4:3. Run the intervals horizontally when names are long, or split into comparable panels with one scale."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap to two lines. Use horizontal intervals when long names need a label gutter."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Show a known estimate without its whiskers only if the interval is explicitly marked unavailable. Leave a full gap for a missing estimate."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse bounds in incompatible units or intervals whose definition is unknown. Supply empirical bounds and the method or show point estimates with an explicit limitation."
+    }
+  ],
+  "measures": [
+    {
+      "id": "error-bar-chart-geometry",
+      "what": "Median interval span as a share of the value axis",
+      "how": "Take the median distance between upper and lower whisker endpoints in the value direction and divide by the exhibited value axis span. Report this descriptively since it depends on the data.",
+      "min": 14,
+      "max": 19,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed min–max from PDF vector geometry in the three cited figures (14.9%, 17.6%, 18.5%), rounded outward. Raster readings gave 18–20%. One publisher, all bar charts. Interval length depends on sample precision and scale, so the range is descriptive: never rescale empirical intervals to force a pass."
+    }
+  ]
+}

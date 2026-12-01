@@ -11,8 +11,9 @@ export type Ticks = {
 }
 
 export function niceTicks(values: readonly number[], includeZero = true): Ticks {
-  const least = includeZero ? Math.min(0, ...values) : Math.min(...values)
-  const most = includeZero ? Math.max(0, ...values) : Math.max(...values)
+  const extent = includeZero || values.length === 0 ? [0, ...values] : values
+  const least = Math.min(...extent)
+  const most = Math.max(...extent)
   const rough = (most - least || 1) / intervals
   const power = decimal ** Math.floor(Math.log10(rough))
   const step = (niceSteps.find((each) => each * power >= rough) ?? decimal) * power

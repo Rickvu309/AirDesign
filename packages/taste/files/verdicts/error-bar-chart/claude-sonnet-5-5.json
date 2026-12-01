@@ -1,0 +1,528 @@
+{
+  "block": "error-bar-chart",
+  "definition": "sha256:289d2a1a1febde370b9333b8f6c600401de344ea5b269717fd7a86d0549d3bdc",
+  "checklist": "sha256:5f3167caa391a43a16781ebb145863765c4799e81cb12ebd0c132aee383a8575",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "error-bar-chart-interval-name": {
+        "answer": "yes",
+        "evidence": "Footnote: whiskers show 95% confidence intervals."
+      },
+      "error-bar-chart-n": {
+        "answer": "yes",
+        "evidence": "Footnote: n = 80 per estimate."
+      },
+      "error-bar-chart-comparable": {
+        "answer": "yes",
+        "evidence": "All intervals are the same 95% CI, stated once."
+      },
+      "error-bar-chart-attach": {
+        "answer": "yes",
+        "evidence": "Each whisker is centered on its dot above its city label, and none overlap."
+      },
+      "error-bar-chart-claim": {
+        "answer": "yes",
+        "evidence": "Toledo's interval (about 70-80) is clearly above Findlay's (about 57-67), independent samples per footnote."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City names sit under each estimate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "City labels match the Ohio plants subtitle; title says mean test score as the subtitle does."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal labels."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short city names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'n' in the footnote, a standard symbol; no invented abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and slate footnote on white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Toledo had the highest mean test score'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Toledo's point and interval are highest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Toledo and the finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measure, Ohio plants, 2025, points."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white pass."
+      }
+    },
+    "consulting": {
+      "error-bar-chart-interval-name": {
+        "answer": "yes",
+        "evidence": "Footnote says whiskers show 95% confidence intervals."
+      },
+      "error-bar-chart-n": {
+        "answer": "yes",
+        "evidence": "Footnote says n = 80 per estimate."
+      },
+      "error-bar-chart-comparable": {
+        "answer": "yes",
+        "evidence": "One interval kind and level for all, stated."
+      },
+      "error-bar-chart-attach": {
+        "answer": "yes",
+        "evidence": "Each interval is centered on its blue dot, separated, with no overlaps."
+      },
+      "error-bar-chart-claim": {
+        "answer": "yes",
+        "evidence": "Toledo's interval is clearly above all others; independent samples."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City labels under each dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'n'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and grey footnote on white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Toledo highest, as shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Toledo."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and grey subtitle on white pass."
+      }
+    },
+    "editorial": {
+      "error-bar-chart-interval-name": {
+        "answer": "yes",
+        "evidence": "Footnote: 95% confidence intervals."
+      },
+      "error-bar-chart-n": {
+        "answer": "yes",
+        "evidence": "Footnote: n = 80 per estimate."
+      },
+      "error-bar-chart-comparable": {
+        "answer": "yes",
+        "evidence": "All the same kind and level."
+      },
+      "error-bar-chart-attach": {
+        "answer": "yes",
+        "evidence": "Whiskers centered on rust dots above city labels, no overlap."
+      },
+      "error-bar-chart-claim": {
+        "answer": "yes",
+        "evidence": "Toledo's interval clearly apart from Findlay's; independent samples."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City labels under each dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'n'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, brown-grey footnote passes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Toledo's dot is the highest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Toledo."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and brown-grey subtitle on cream pass."
+      }
+    },
+    "midnight": {
+      "error-bar-chart-interval-name": {
+        "answer": "yes",
+        "evidence": "Footnote: whiskers show 95% confidence intervals."
+      },
+      "error-bar-chart-n": {
+        "answer": "yes",
+        "evidence": "Footnote: n = 80 per estimate."
+      },
+      "error-bar-chart-comparable": {
+        "answer": "yes",
+        "evidence": "All 95% CIs, stated once."
+      },
+      "error-bar-chart-attach": {
+        "answer": "yes",
+        "evidence": "White whiskers centered on light blue dots, no overlap."
+      },
+      "error-bar-chart-claim": {
+        "answer": "yes",
+        "evidence": "Toledo's interval clearly above others; independent samples."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City labels under dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'n'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey text on dark navy pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold white title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Toledo highest, as shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Toledo."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on dark navy pass."
+      }
+    },
+    "neutral": {
+      "error-bar-chart-interval-name": {
+        "answer": "yes",
+        "evidence": "Footnote: 95% confidence intervals."
+      },
+      "error-bar-chart-n": {
+        "answer": "yes",
+        "evidence": "Footnote: n = 80 per estimate."
+      },
+      "error-bar-chart-comparable": {
+        "answer": "yes",
+        "evidence": "Same kind and level for all."
+      },
+      "error-bar-chart-attach": {
+        "answer": "yes",
+        "evidence": "Whiskers centered on blue dots, no overlap."
+      },
+      "error-bar-chart-claim": {
+        "answer": "yes",
+        "evidence": "Toledo's interval clearly apart from the rest; independent samples."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City names under dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'n'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and grey footnote on white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Toledo is highest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Toledo."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey subtitle on white pass."
+      }
+    },
+    "technical": {
+      "error-bar-chart-interval-name": {
+        "answer": "yes",
+        "evidence": "Footnote: whiskers show 95% confidence intervals."
+      },
+      "error-bar-chart-n": {
+        "answer": "yes",
+        "evidence": "Footnote: n = 80 per estimate."
+      },
+      "error-bar-chart-comparable": {
+        "answer": "yes",
+        "evidence": "All 95% CIs."
+      },
+      "error-bar-chart-attach": {
+        "answer": "yes",
+        "evidence": "Whiskers centered on navy dots, no overlap."
+      },
+      "error-bar-chart-claim": {
+        "answer": "yes",
+        "evidence": "Toledo's interval clearly above Findlay's; independent samples."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "City names under dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard 'n'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on near-white pass."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Toledo is highest."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Toledo."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, Ohio plants, 2025, points."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white pass."
+      }
+    }
+  }
+}

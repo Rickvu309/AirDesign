@@ -340,8 +340,20 @@ function widthThatFits(choose: (room: Room) => Choice, room: Room, from: number,
 function fitted(definition: Definition, draw: (form: string) => TreeNode, room: Room, deck: Deck): TreeNode {
   const choose = chooser(definition, draw, deck)
   const { tree, laid } = choose(room)
+  const width = (tree.props as Settable).sizing?.minW ?? 0
+  if ((room.w ?? Infinity) < width && width > definition.minimum.w)
+    throw new BlockPropertyError(
+      "box.w",
+      `${definition.name}: give a box at least ${px(width)} wide for these items. ${definition.advice ?? "Use fewer items."}`,
+    )
   if (laid === undefined) return tree
   definition.fit?.(laid)
+  const limit = limitOf(definition.fills, laid.variables)
+  if (width > limit.w)
+    throw new BlockPropertyError(
+      "box",
+      `${definition.name}: this needs ${px(width)} of width and ${limit.name} holds ${px(limit.w)}. ${definition.advice ?? "Use fewer items."}`,
+    )
   if (laid.fault !== undefined) {
     const at = Math.round(room.w ?? (tree.props as Settable).box?.w ?? 0)
     const wider = widthThatFits(choose, room, at, limitOf(definition.fills, laid.variables).w)
