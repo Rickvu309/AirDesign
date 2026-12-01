@@ -35,6 +35,7 @@ import line from "../files/variables/by-part/line.json" with { type: "json" }
 import listItem from "../files/variables/by-part/list-item.json" with { type: "json" }
 import logo from "../files/variables/by-part/logo.json" with { type: "json" }
 import logoTile from "../files/variables/by-part/logo-tile.json" with { type: "json" }
+import mapPin from "../files/variables/by-part/map-pin.json" with { type: "json" }
 import markerNumber from "../files/variables/by-part/marker-number.json" with { type: "json" }
 import milestone from "../files/variables/by-part/milestone.json" with { type: "json" }
 import node from "../files/variables/by-part/node.json" with { type: "json" }
@@ -48,6 +49,7 @@ import quote from "../files/variables/by-part/quote.json" with { type: "json" }
 import rangeBar from "../files/variables/by-part/range-bar.json" with { type: "json" }
 import rating from "../files/variables/by-part/rating.json" with { type: "json" }
 import referenceLine from "../files/variables/by-part/reference-line.json" with { type: "json" }
+import region from "../files/variables/by-part/region.json" with { type: "json" }
 import ribbon from "../files/variables/by-part/ribbon.json" with { type: "json" }
 import row from "../files/variables/by-part/row.json" with { type: "json" }
 import rule from "../files/variables/by-part/rule.json" with { type: "json" }
@@ -108,6 +110,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "list-item": listItem,
   logo,
   "logo-tile": logoTile,
+  "map-pin": mapPin,
   "marker-number": markerNumber,
   milestone,
   node,
@@ -121,6 +124,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "range-bar": rangeBar,
   rating,
   "reference-line": referenceLine,
+  region,
   ribbon,
   row,
   rule,

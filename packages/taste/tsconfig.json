@@ -12,6 +12,6 @@
     "outDir": "dist",
     "tsBuildInfoFile": "./dist/tsconfig.tsbuildinfo"
   },
-  "include": ["src", "files/styles/*.json", "files/variables/**/*.json"],
+  "include": ["src", "files/styles/*.json", "files/maps/*.json", "files/variables/**/*.json"],
   "references": [{ "path": "../doom" }]
 }
