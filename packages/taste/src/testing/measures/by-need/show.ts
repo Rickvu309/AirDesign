@@ -1,0 +1,33 @@
+import { cardGrid } from "../card-grid.js"
+import { caseCard } from "../case-card.js"
+import { contact } from "../contact.js"
+import { customerQuote } from "../customer-quote.js"
+import { deviceShowcase } from "../device-showcase.js"
+import { heroPicture } from "../hero-picture.js"
+import { iconGrid } from "../icon-grid.js"
+import { pictureAndText } from "../picture-and-text.js"
+import { pictureGrid } from "../picture-grid.js"
+import { pictureWithCaption } from "../picture-with-caption.js"
+import { profile } from "../profile.js"
+import { quoteWall } from "../quote-wall.js"
+import { screenshot } from "../screenshot.js"
+import { teamGrid } from "../team-grid.js"
+import { video } from "../video.js"
+
+export const show = {
+  "card-grid": cardGrid,
+  "case-card": caseCard,
+  contact,
+  "customer-quote": customerQuote,
+  "device-showcase": deviceShowcase,
+  "hero-picture": heroPicture,
+  "icon-grid": iconGrid,
+  "picture-and-text": pictureAndText,
+  "picture-grid": pictureGrid,
+  "picture-with-caption": pictureWithCaption,
+  profile,
+  "quote-wall": quoteWall,
+  screenshot,
+  "team-grid": teamGrid,
+  video,
+}

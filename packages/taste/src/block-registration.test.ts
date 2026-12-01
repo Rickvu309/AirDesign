@@ -1,0 +1,71 @@
+import { readdirSync } from "node:fs"
+import { describe, expect, it } from "vitest"
+import { blocksByNeed as listedBlocks, definitions } from "./blocks/block-list.js"
+import { measuresByNeed as listedMeasures } from "./testing/measures/index.js"
+
+const moduleFiles = (folder: string) =>
+  readdirSync(new URL(folder, import.meta.url))
+    .filter((file) => file.endsWith(".ts") && file !== "index.ts")
+    .map((file) => `${folder}${file}`)
+
+const exportsOf = async (folder: string) =>
+  (
+    await Promise.all(
+      moduleFiles(folder).map(async (file) =>
+        Object.values(await import(file)).map((value: unknown) => ({ file: file.slice(2), value })),
+      ),
+    )
+  ).flat()
+
+type Definition = (typeof definitions)[number]
+
+const isBlock = (value: unknown): value is Definition =>
+  typeof value === "object" && value !== null && "need" in value && "build" in value && "minimumOf" in value
+
+const isMeasureSet = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === "object" &&
+  value !== null &&
+  Object.keys(value).length > 0 &&
+  Object.values(value).every((each) => typeof each === "function")
+
+const inNameOrder = (names: readonly string[]) => names.toSorted((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+
+const listedIn = new Map<unknown, string>(
+  Object.entries(listedBlocks).flatMap(([need, listed]) => listed.map((block): [unknown, string] => [block, need])),
+)
+
+describe("block registration", () => {
+  it("lists every block file in the list of its need", async () => {
+    const unlisted = (await exportsOf("./blocks/"))
+      .flatMap(({ value }) => (isBlock(value) ? [value] : []))
+      .filter((block) => listedIn.get(block) !== block.need)
+      .map(({ name, need }) => `${name} is not in src/blocks/by-need/${need}.ts`)
+    expect(unlisted).toEqual([])
+  })
+
+  it.each(Object.entries(listedBlocks))("lists only %s blocks, in name order", (need, listed) => {
+    const names = listed.map(({ name }) => name)
+    expect(listed.filter((block) => block.need !== need).map(({ name }) => name)).toEqual([])
+    expect(names).toEqual(inNameOrder(names))
+  })
+
+  it("lists every measures file in the list of its block's need", async () => {
+    const needOf = new Map(definitions.map(({ name, need }) => [name, need]))
+    const listed = new Set(Object.values(listedMeasures).flatMap((each) => Object.values(each)))
+    const unlisted = (await exportsOf("./testing/measures/"))
+      .filter(({ value }) => isMeasureSet(value) && !listed.has(value))
+      .map(({ file }) => `src/${file} is in no list in src/testing/measures/by-need/`)
+    expect(unlisted).toEqual([])
+    const misplaced = Object.entries(listedMeasures).flatMap(([need, each]) =>
+      Object.keys(each)
+        .filter((block) => needOf.get(block) !== need)
+        .map((block) => `${block} is measured in src/testing/measures/by-need/${need}.ts`),
+    )
+    expect(misplaced).toEqual([])
+  })
+
+  it.each(Object.entries(listedMeasures))("keeps the %s measures in name order", (_, listed) => {
+    const names = Object.keys(listed)
+    expect(names).toEqual(inNameOrder(names))
+  })
+})

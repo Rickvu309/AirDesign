@@ -1,0 +1,41 @@
+import { thirtySixtyNinety } from "../thirty-sixty-ninety.js"
+import { agenda } from "../agenda.js"
+import { budgetTable } from "../budget-table.js"
+import { checklist } from "../checklist.js"
+import { decisionsNeeded } from "../decisions-needed.js"
+import { gantt } from "../gantt.js"
+import { goalsAndMeasures } from "../goals-and-measures.js"
+import { kanban } from "../kanban.js"
+import { milestones } from "../milestones.js"
+import { nextSteps } from "../next-steps.js"
+import { nowNextLater } from "../now-next-later.js"
+import { ownersTable } from "../owners-table.js"
+import { phases } from "../phases.js"
+import { planTable } from "../plan-table.js"
+import { progressTracker } from "../progress-tracker.js"
+import { riskRegister } from "../risk-register.js"
+import { roadmap } from "../roadmap.js"
+import { timeline } from "../timeline.js"
+import { workstreams } from "../workstreams.js"
+
+export const plan = {
+  "30-60-90": thirtySixtyNinety,
+  agenda,
+  "budget-table": budgetTable,
+  checklist,
+  "decisions-needed": decisionsNeeded,
+  gantt,
+  "goals-and-measures": goalsAndMeasures,
+  kanban,
+  milestones,
+  "next-steps": nextSteps,
+  "now-next-later": nowNextLater,
+  "owners-table": ownersTable,
+  phases,
+  "plan-table": planTable,
+  "progress-tracker": progressTracker,
+  "risk-register": riskRegister,
+  roadmap,
+  timeline,
+  workstreams,
+}
