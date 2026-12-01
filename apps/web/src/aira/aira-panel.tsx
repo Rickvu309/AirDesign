@@ -11,6 +11,7 @@ import { cn } from "@/lib/class-names"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
 import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
+import { AiraTasks } from "@/aira/aira-tasks"
 import { AiraComposer } from "@/aira/aira-composer"
 import { Asked, ExchangeView, UsagePop, retryable } from "@/aira/aira-reply"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
@@ -359,6 +360,9 @@ export function AiraPanel({
           ? ""
           : `${productCopy.agentName}. ${airaActivityCopy[activity.phase]}${working && slow ? `. ${airaCopy.slow}` : ""}`}
       </div>
+      {last === undefined || last.end === "undone" ? null : (
+        <AiraTasks key={`${history.openId}-${String(chat.exchanges.length)}`} steps={last.steps} />
+      )}
       <AiraComposer
         draft={draft}
         working={working}
