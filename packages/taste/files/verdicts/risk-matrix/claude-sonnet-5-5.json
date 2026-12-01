@@ -1,0 +1,528 @@
+{
+  "block": "risk-matrix",
+  "definition": "sha256:bc92fc0c9a34a0e90cb4a8e2a4558d6278069e1fb5b3e6111d8b4726aecaab3b",
+  "checklist": "sha256:4d586244cb44463b8c79d4ea22603a811ca7c8d6a16eca739912e109a6c36feb",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "R1, R2 and R3, R4, R5 and R6 each appear in one cell of the 5 by 5 grid, with R2 and R3 sharing one cell."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Axis titles read 'Impact (1 lowest, 5 highest)' and 'Likelihood (1 lowest, 5 highest)', with 1 to 5 running bottom to top and left to right."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "'Priority by likelihood × impact' key maps pale blue to Monitor <8, mid blue to Review 8-14 and navy to Act ≥15."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'at least one event in the next 12 months'."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "R2 and R3 share the likelihood 4, impact 4 cell but both labels are written side by side without overlap and named in the legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "R1 to R6 tags in cells match the Risks legend names such as 'Cold-store outage'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles say Impact and Likelihood, the same words as the key 'likelihood × impact'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row labels, axis titles and cell tags are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest label 'Catastrophic 5' fits in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; the row labels are right-aligned to a common edge anyway."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 to R6 are defined in the Risks legend right beside the grid; no other abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy cells is high; dark text on the mid-blue cells is about 4.5:1 and on pale blue about 8.6:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Three grocery supply risks need action' above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Three risks (R1, R2, R3) sit in the navy Act zone, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 6 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Three grocery supply risks' comes first, then the action."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure 'Supply risk ratings' and the 12-month period; no geography is applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; subtitle still gives the measure and 12-month period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white and grey-blue subtitle at about 6.4:1."
+      }
+    },
+    "consulting": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "Each of R1 to R6 is in a single grid cell, one likelihood and one impact, with R2 and R3 sharing a cell."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "'Impact (1 lowest, 5 highest)' and 'Likelihood (1 lowest, 5 highest)' with 1 to 5 ticks in the right directions."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "Key lists light periwinkle Monitor <8, blue Review 8-14, deep navy Act ≥15."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "Subtitle states 'at least one event in the next 12 months'."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "R2 and R3 share one cell and appear as 'R2 R3', both readable and keyed in the legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cell tags R1 to R6 are keyed to named risks in the legend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Impact and Likelihood are used both on the axes and in the priority key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is shortened; 'Catastrophic 5' shows whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars here; row labels share a right edge anyway."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 to R6 are expanded in the legend beside the grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on deep navy is about 10.9:1; dark text on mid blue is about 5.7:1; on pale blue about 10.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Three grocery supply risks need action' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Exactly three risks (R1, R2, R3) fall in the Act zone."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "6 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with the count and subject 'Three grocery supply risks'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure 'Supply risk ratings' and the next 12 months; geography is not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the subtitle still gives measure and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title on white and grey subtitle at about 5.8:1."
+      }
+    },
+    "editorial": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "R1 to R6 each sit in one terracotta-toned cell at a single likelihood and impact; R2 and R3 share one cell."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Both axis titles say '(1 lowest, 5 highest)' and the tick numbers rise left to right and bottom to top."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "Key shows pale clay Monitor <8, terracotta Review 8-14, dark brown Act ≥15."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "Subtitle: 'at least one event in the next 12 months'."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "'R2 R3' shows both tags apart in the shared cell and the legend names each."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tags R1 to R6 match the named list under 'Risks'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis words Impact and Likelihood match the key 'likelihood × impact'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names; row labels are whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; row labels are right-aligned anyway."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif on cream."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 to R6 are defined in the legend next to the grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Cream on dark brown is about 10:1; dark text on terracotta about 5.2:1; on pale clay about 9.8:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Three grocery supply risks need action'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "R1, R2 and R3 are the three risks in the dark Act cells."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "6 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Three grocery supply risks'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure and the 12-month period; no geography applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; measure and period are still given."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream and warm grey subtitle at about 6.0:1."
+      }
+    },
+    "midnight": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "Each risk tag R1 to R6 is in one cell; R2 and R3 share the likelihood 4, impact 4 cell."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Axis titles 'Impact (1 lowest, 5 highest)' and 'Likelihood (1 lowest, 5 highest)' with ticks 1 to 5 in the right directions."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "Key shows dark Monitor <8, mid-blue Review 8-14 and pale-blue Act ≥15, matching the grid."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "Subtitle gives 'at least one event in the next 12 months'."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "'R2 R3' are two separate readable tags in one cell and are named in the legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "R1 to R6 tags map to named risks in the legend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Impact and Likelihood are the same words in the axes and the priority key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short, nothing truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; row labels share a right edge anyway."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 to R6 are defined in the adjacent legend."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on dark and mid-blue cells is about 5.2 to 10.7:1; dark text on the pale-blue cells is about 10.8:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Three grocery supply risks need action'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Three risks (R1, R2, R3) sit in the pale Act cells."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "6 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Three grocery supply risks'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the measure and 12-month period; geography is not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; measure and period are still stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on navy and grey-blue subtitle at about 7.4:1."
+      }
+    },
+    "neutral": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "R1 to R6 each have one cell; R2 and R3 share one."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Both axis titles say '1 lowest, 5 highest' and tick numbers run in the correct directions."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "Key maps light blue to Monitor <8, medium blue to Review 8-14 and dark blue to Act ≥15."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'at least one event in the next 12 months'."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "'R2 R3' both visible apart in their cell, and the legend names each."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cell tags R1 to R6 link to named risks in the legend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis words match the key's 'likelihood × impact'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; row labels right-aligned anyway."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 to R6 are explained in the legend."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue about 11:1; near-black on medium blue about 5.9:1; on light blue about 10.9:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Three grocery supply risks need action'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "R1, R2, R3 are the three risks in dark Act cells."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "6 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Three grocery supply risks'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measure and the 12-month period; geography not applicable."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; measure and period still named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title on white and grey subtitle at about 6.0:1."
+      }
+    },
+    "technical": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "Each of R1 to R6 is in one cell; R2 and R3 share one."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Axis titles 'Impact (1 lowest, 5 highest)' and 'Likelihood (1 lowest, 5 highest)' with correct tick order."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "Key shows pale slate Monitor <8, steel blue Review 8-14, navy Act ≥15."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "Subtitle gives 'at least one event in the next 12 months'."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "'R2 R3' are separate readable tags in a shared cell and both are in the legend."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cell tags match the named risks listed under 'Risks'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Impact and Likelihood match between axes and priority key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Nothing is truncated; 'Catastrophic 5' is whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars; row labels share a right edge anyway."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Geometric sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 to R6 are defined in the adjacent legend."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on navy about 12.5:1; dark text on steel blue about 4.8:1; on pale slate about 9.7:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Three grocery supply risks need action'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "R1, R2 and R3 are in the navy Act zone, three risks."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "6 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Three grocery supply risks'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measure and 12-month period; no geography applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; measure and period still given."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on near-white and slate subtitle at about 7.2:1."
+      }
+    }
+  }
+}
