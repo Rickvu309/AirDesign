@@ -1,0 +1,112 @@
+import { BlockPropertyError, blockRules, type Entry, filled, keysOf, picture, records, text } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
+import { titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+
+export const logoWallRules = blockRules({ fewest: 4, most: 30, inRow: 5, widest: 0.1, narrowest: 20, listed: 40 })
+
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+
+type Mark = { readonly company: string; readonly picture: string; readonly ratio: number }
+
+const refuse = (field: string, note: string): never => {
+  throw new BlockPropertyError(field, `logo-wall: ${note}`)
+}
+
+function marksOf(logos: readonly Entry[]): readonly Mark[] {
+  if (logos.length < logoWallRules.fewest)
+    refuse("logos", "give four logos or more. Name two or three in the text, or show one client in a case card.")
+  if (logos.length > logoWallRules.most)
+    refuse(
+      "logos",
+      `${String(logos.length)} logos are too many to read. Keep the ${String(logoWallRules.most)} that matter, or split them into labelled walls.`,
+    )
+  return logos.map(({ company = "", picture = "", ratio = "" }, at) => {
+    const given = ratio.trim() === "" ? 1 : Number(ratio)
+    if (!(given >= logoWallRules.widest && given <= logoWallRules.narrowest))
+      refuse(
+        `logos.${String(at)}.ratio`,
+        `give logo ${String(at + 1)}'s ratio as its width over its height, such as 3.4.`,
+      )
+    if (picture === "" && ratio.trim() !== "")
+      refuse(`logos.${String(at)}.ratio`, `logo ${String(at + 1)} has a ratio but no picture; give both, or neither.`)
+    return { company: company.trim(), picture, ratio: given }
+  })
+}
+
+function rowsOf(kit: Kit, marks: readonly Mark[], keys: readonly string[], most: number): readonly LayoutFrame[] {
+  const rows = Math.ceil(marks.length / most)
+  const perRow = Math.ceil(marks.length / rows)
+  return Array.from({ length: rows }, (_, row) => ({
+    type: "frame",
+    name: `Row ${String(row + 1)}`,
+    props: {
+      sizing: { w: "hug", h: "hug" },
+      layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-center" },
+    },
+    children: marks
+      .slice(row * perRow, (row + 1) * perRow)
+      .map(({ company, picture, ratio }, at): Child =>
+        kit.part("logo-tile", { name: `Logo: ${keys[row * perRow + at]!}`, company, picture, ratio, size: "large" }),
+      ),
+  }))
+}
+
+export const logoWall = defineBlock({
+  name: "logo-wall",
+  need: "show",
+  purpose: "Show customers, partners or investors as logos of equal weight on an even grid.",
+  guidance: `Give four to ${String(logoWallRules.most)} logos, each the company's name, the https address of its own logo (a PNG with a clear background, whole and unaltered) and ratio, its width over its height as text such as "3.4". Every logo gets the same area, so a wide wordmark and a round badge weigh the same, at most five to a row. A logo without a picture shows the company's name. Give the version of each logo made for a light background: on a dark style every logo sits on its own light tile. Say in the title what the logos are: customers, partners or investors. One call fetches at most ten new pictures: for more logos, insert the wall with ten, then update it with every logo, giving the first ten as the hashes its origin props now hold. For more than thirty, keep the ones that matter or split them into labelled walls.`,
+  layout: "grid",
+  minimum: blockRules({ w: 1216 }),
+  props: {
+    title: text("AirDesign is built with these thirteen tools and standards", titleMeaning),
+    logos: records(
+      { company: filled("Node.js"), picture: picture(), ratio: text("") },
+      [
+        "React",
+        "Node.js",
+        "Astro",
+        "Lucide",
+        "TypeScript",
+        "fast-check",
+        "pnpm",
+        "GitHub",
+        "Vite",
+        "Vitest",
+        "Fontsource",
+        "Terrazzo",
+        "JSON Schema",
+      ].map((company) => ({ company })),
+      { min: 1, max: logoWallRules.listed },
+    ),
+  },
+  variants: [],
+  build: ({ title, logos }, kit) => {
+    const marks = marksOf(logos)
+    const keys = keysOf(marks.map(({ company }) => company))
+    return {
+      type: "frame",
+      name: "Logo wall",
+      props: {
+        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
+      },
+      children: [
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
+        {
+          type: "frame",
+          name: "Logos",
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-center" },
+          },
+          children: rowsOf(kit, marks, keys, logoWallRules.inRow),
+        },
+      ],
+    }
+  },
+  advice: "Show fewer logos, or use a wider box.",
+})

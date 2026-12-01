@@ -79,6 +79,8 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "avatar.medium",
     "avatar.large",
     "logo",
+    "logoLarge",
+    "logoWide",
     "rule",
     "progress",
     "percent",

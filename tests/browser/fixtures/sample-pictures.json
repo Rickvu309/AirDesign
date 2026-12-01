@@ -94,5 +94,83 @@
     "source": "AirDesign, captured from the verify stack, own work",
     "author": "AirDesign",
     "licence": "Own work: AirDesign's present mode showing fictional test decks, no real person's data"
+  },
+  {
+    "file": "logo-react.png",
+    "source": "https://react.dev (header brand menu: 'Wordmark SVG', light)",
+    "author": "React (react.dev, reactjs/react.dev)",
+    "licence": "react.dev repo content CC-BY-4.0; React name and logo are trademarks (React Foundation). Offered as a download in react.dev's own brand menu."
+  },
+  {
+    "file": "logo-node-js.png",
+    "source": "https://nodejs.org/en/about/branding",
+    "author": "OpenJS Foundation (Node.js)",
+    "licence": "Repository MIT; logo use under the OpenJS Foundation trademark policy https://trademark-policy.openjsf.org/ (branding page: 'Please review the trademark policy for information about permissible use of Node.js® logos and marks.')."
+  },
+  {
+    "file": "logo-astro.png",
+    "source": "https://astro.build/press/",
+    "author": "Astro",
+    "licence": "Astro brand guidelines on the press page: use the logo to link to Astro or show built-in Astro support; 'Don't modify the Astro logo or change its colors'."
+  },
+  {
+    "file": "logo-lucide.png",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/docs/public/lucide-logo-repo.svg",
+    "author": "Lucide Icons and Contributors",
+    "licence": "Repository ISC; no separate brand terms found for Lucide's own logo."
+  },
+  {
+    "file": "logo-fast-check.png",
+    "source": "https://github.com/dubzzz/fast-check/blob/main/website/static/img/logo.svg",
+    "author": "fast-check (dubzzz/fast-check)",
+    "licence": "Repository MIT; no separate brand terms found."
+  },
+  {
+    "file": "logo-github.png",
+    "source": "https://brand.github.com/foundations/logo (github.com/logos)",
+    "author": "GitHub, Inc.",
+    "licence": "GitHub logo page 'Do these things': 'Show integration: Use a permitted GitHub logo to inform others that your project integrates with GitHub'; 'Secondary placement: use the permitted GitHub logos less prominently than your own company or product name or logo.' Don't imply affiliation, don't use as your own logo, don't modify (colour, dimensions, combining with other words). Legal note reserves all other uses."
+  },
+  {
+    "file": "logo-vite.png",
+    "source": "https://vite.dev (README picture: vite-dark.svg for prefers-color-scheme: light)",
+    "author": "Vite (vitejs/vite), rebrand by VoidZero, commit \"docs: rebrand (#21339)\" 2026-01-13",
+    "licence": "Repository MIT; no separate brand terms found."
+  },
+  {
+    "file": "logo-vitest.png",
+    "source": "https://vitest.dev (README picture: vitest-dark.svg for prefers-color-scheme: light)",
+    "author": "Vitest (vitest-dev/vitest), commit \"docs: rebrand (#9345)\"",
+    "licence": "Repository MIT; no separate brand terms found."
+  },
+  {
+    "file": "logo-fontsource.png",
+    "source": "https://fontsource.org (site header logo)",
+    "author": "Fontsource (fontsource/fontsource)",
+    "licence": "Repository MIT; no separate brand terms found."
+  },
+  {
+    "file": "logo-terrazzo.png",
+    "source": "https://terrazzo.app (site header logo)",
+    "author": "Terrazzo (terrazzoapp/terrazzo)",
+    "licence": "Repository MIT; no separate brand terms found."
+  },
+  {
+    "file": "logo-json-schema.png",
+    "source": "https://json-schema.org (site header logo); same logotype as JSON-Schema-logotype-col.svg in github.com/json-schema-org/brand",
+    "author": "JSON Schema Specification Authors (json-schema-org)",
+    "licence": "Website repository BSD-3-Clause (Copyright 2022 JSON Schema Specification Authors; clause 3: no use of the names to endorse derived products without permission). The brand repo has no licence file and no brand terms page was found, so the BSD-3 website copy is the one used."
+  },
+  {
+    "file": "logo-typescript.png",
+    "source": "https://www.typescriptlang.org/branding/",
+    "author": "Microsoft (TypeScript)",
+    "licence": "TypeScript-Website repo CC-BY-4.0; TypeScript is a Microsoft trademark. Branding page: 'Please use the blue TypeScript mark above as the primary logo for TypeScript.'"
+  },
+  {
+    "file": "logo-pnpm.png",
+    "source": "https://pnpm.io/logos",
+    "author": "pnpm",
+    "licence": "pnpm.io repo MIT; no separate brand terms on the logos page."
   }
 ]

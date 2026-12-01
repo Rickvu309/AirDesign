@@ -141,7 +141,10 @@
     "color.ramp.diverging.2": "negative-35",
     "color.ramp.diverging.3": "background2+18",
     "color.ramp.diverging.4": "accent1-40",
-    "color.ramp.diverging.5": "accent1"
+    "color.ramp.diverging.5": "accent1",
+    "part.logo.plate.fill": "{color.text.default}",
+    "part.logo.plate.ink": "{color.text.onEmphasis}",
+    "part.logo.plate.inkMuted": "{color.series.muted}"
   },
   "variants": {
     "briefing": {

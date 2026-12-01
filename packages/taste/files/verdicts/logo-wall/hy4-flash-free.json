@@ -1,0 +1,384 @@
+{
+  "block": "logo-wall",
+  "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
+  "checklist": "sha256:ff04de17dabd05f49a2fb8881eacee41282df59aaaaccbec8fdfe040b0a665d6",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "The thirteen marks sit in comparable bounded areas; the tall blue TS tile is offset by the wider wordmarks of React and GitHub, so none is set conspicuously larger."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Marks are centred in evenly spaced slots on three evenly spaced rows of five, five and three."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "The fullest row holds five logos, below the six-logo limit."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "Every dark or coloured mark reads cleanly on the plain white field, with none faint or lost."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "All marks keep their own brand colours, including the blue TS tile and orange pnpm grid, and none is recoloured or given a different enclosing box."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The header calls the marks 'thirteen tools and standards', saying what the logos are."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "Each mark appears whole, with no visible stretching, cropping or redrawing."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A clear bold title sits above the wall of marks."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "This is a logo wall rather than a finding-led chart, so no chart finding is claimed in the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the title is short in any case."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart, so ONS front-loading does not apply."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle or statistical measure that would need geographic or time context."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy title has strong contrast against the white background."
+      }
+    },
+    "consulting": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "The wordmarks and the compact TS and pnpm symbols occupy comparable areas; no single brand is noticeably enlarged."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Each logo is centred in the same repeating slot pattern, with even gaps across and between the three rows."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "No row contains more than five logos."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "All thirteen marks are crisp and dark or brightly coloured on the white ground."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "Every mark is shown in its own brand palette, with no odd recolouring or a special box around just one of them."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The header names the group as 'tools and standards' used to build AirDesign."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "The marks look complete and correctly proportioned, with no crop or distortion."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title is clearly visible at the top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "A logo wall with no chart exhibit, so the finding rule has nothing to apply to."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the headline is only nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold title against white gives ample contrast."
+      }
+    },
+    "editorial": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "The tall TS tile and square pnpm grid take about the same bounded area as the horizontal wordmarks, so the wall reads evenly."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Logos are centred on a regular five-column layout, with the last row centred across the middle three slots."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "The largest row has five marks, within the limit of six."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "Every logo stands out clearly on the warm cream background, none faint."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "Brand colours are preserved across all marks, and no one logo is singled out with a different treatment."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The header explains that these are the thirteen tools and standards behind AirDesign."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "All marks appear intact and undistorted on the cream field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "An identifiable bold title sits above the logos."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "This is not a general-audience finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle describing a statistical measure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on the pale cream background is well above the contrast threshold."
+      }
+    },
+    "midnight": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "Each logo sits in the same-size white card; the tall TS symbol does not claim a larger slot than the wide wordmarks."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "The identical white cards form even columns and evenly spaced rows, with the final three centred."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "At most five cards appear in any row."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "Every mark is dark or coloured on its own white card against the navy field, so all are easy to read."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "All logos share the same white card treatment and keep their brand colours; none is boxed or recoloured differently."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The header identifies the marks as the thirteen tools and standards AirDesign is built with."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "The logos are whole and undistorted inside their cards."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title is clearly present above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart exhibit is shown, so the finding-led headline rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white title has strong contrast against the dark navy background."
+      }
+    },
+    "neutral": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "The set is balanced by area: the solid TS tile and pnpm blocks correspond to the larger width of the wordmark logos."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Each mark is centred in an equal slot on a regular grid with even row spacing."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "Five logos is the most in any row."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "Every logo is sharply legible against the plain white background."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "All marks are in their own brand colours with no single recoloured or differently framed exception."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The header says these are the thirteen tools and standards used by AirDesign."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "No mark is cropped, stretched or redrawn; each is shown in full."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is a clearly identifiable title above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "This is a logo wall, not a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle with statistical context appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on clean white has high contrast."
+      }
+    },
+    "technical": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "The logos are scaled to comparable areas, so the compact TS and JSON Schema marks do not outweigh the horizontal wordmarks."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Slots and row bands are evenly spaced, with every mark centred in its slot."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "No row exceeds five logos."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "All marks read clearly against the very pale blue-white background."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "Brand colours are consistent across the set, and no single logo carries a special frame or altered colour."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The header describes the logos as thirteen tools and standards."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "Each mark is whole and keeps its proper proportions."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A distinct bold title is visible at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "No chart finding is being reported here."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title stands out clearly on the pale background."
+      }
+    }
+  }
+}

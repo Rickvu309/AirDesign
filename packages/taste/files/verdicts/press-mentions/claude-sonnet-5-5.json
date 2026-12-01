@@ -1,0 +1,552 @@
+{
+  "block": "press-mentions",
+  "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+  "checklist": "sha256:399cc5776132f5217fbe8a6bb920ae8b762dd1534913707c4497a6cc21e16b92",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "Each of the seven quotes has its outlet name (NPR, Al Jazeera, Astronomy, Space.com, Scientific American, CBC News, CTV News) directly to its left in the same position."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Every line is in quotation marks and reads as a news headline; none is an unquoted paraphrase."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Lines say historic flyby, breaks Apollo 13 record, farther than any human, breaks distance record; CTV's 'first non-American astronaut on a moon mission' is a historic first, so no item is there only for the outlet name."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "All outlet names are set in the same bold size and weight; none is larger."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each line is one headline of two lines at most, readable at a glance."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "Two columns with name then quote on identical rows, same type styles, names centred on x 216 and x 1068, quotes at x 336 and x 1188."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Seven outlets called Artemis II a historic, record-breaking flight' sits above the list."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the exhibit shows: seven outlets, and seven are listed, calling the flight historic and record-breaking."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with 'Seven outlets called Artemis II', the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white throughout, far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each outlet name sits beside its own quote, so the reader sees which publication said what."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain outlet names and the header calls them outlets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All outlet names run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; 'Scientific American' wraps onto two lines with its meaning intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars; labels share a centre line per column."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NPR, CBC and CTV are the outlets' own established names, not abbreviations invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold labels on white have very high contrast."
+      }
+    },
+    "consulting": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "All seven quotes carry an outlet name immediately to their left in a fixed position."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Every line is enclosed in quotation marks and reads as a headline."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Items cover historic flyby, record broken, farther than any human; the CTV item is a historic first, so none appears only for the outlet name."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "Outlet names share one bold size and weight."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each line is a single headline of at most two lines."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "All items follow name-then-quote on shared rows and columns with one text style."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold navy title heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that seven outlets called the flight historic and record-breaking, and seven are shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Seven outlets called Artemis II'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy text on white, far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each outlet label sits beside the quote it belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain outlet names, and the title calls them outlets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long label; 'Scientific American' wraps to two lines without losing meaning."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars are present, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a sans serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NPR, CBC and CTV are the outlets' real names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy labels on white are high contrast."
+      }
+    },
+    "editorial": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "Each of seven quotes has its outlet name to the left, in the same spot for every item."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "All lines are in quotation marks as headlines, none a bare paraphrase."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Each line is about the flight being historic or a record (or a historic first for CTV); none is filler for the outlet name."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "Outlet names are one bold size and colour, none larger."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each is one headline of two lines or fewer."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "One name-then-quote layout in two aligned columns, one text style for names and one for quotes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark title sits at top left of the content."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says seven outlets called the flight historic and record-breaking, and seven are listed."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Seven outlets called Artemis II'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on warm off-white is far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each outlet name stands next to its own quote."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain outlet names, matching the title's word outlets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; 'Scientific American' wraps neatly in two lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NPR, CBC and CTV are the outlets' own names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on off-white have high contrast."
+      }
+    },
+    "midnight": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "Each of the seven quotes has its outlet name in a tile directly to its left, in the same place every time."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Every line is in quotation marks and reads as a headline."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "All items speak to historic or record-setting flight (CTV's is a historic first), none only for the outlet name."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "All seven outlet tiles are identical 160x80 white rounded boxes with the same bold name size."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is a headline of two lines or fewer."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "Every item is tile then quote, rows aligned across two columns, with one type style for names and one for quotes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states seven outlets called the flight historic and record-breaking, and seven are shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Seven outlets called Artemis II'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and quote text on dark navy, and dark names on near-white tiles, all far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each tile with an outlet name sits beside its own quote."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Tiles carry plain outlet names, consistent with the title's outlets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All tile text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long; 'Scientific American' fits on two lines inside its tile."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars are present, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Names are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NPR, CBC and CTV are the outlets' own established names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold names on near-white tiles are high contrast."
+      }
+    },
+    "neutral": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "All seven quotes have an outlet name immediately to the left, in the same position."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Each line is within quotation marks and reads as a headline."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Every line supports historic or record flight (CTV's historic first included); none is there only for the outlet."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "Outlet names share one bold size and weight."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each is a single headline of two lines at most."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "One name-then-quote layout, two aligned columns, one text style for names and one for quotes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black title is at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says seven outlets called the flight historic and record-breaking, and seven are shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Seven outlets called Artemis II'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white is far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each outlet name sits next to the quote it belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain outlet names, matching the title's outlets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long label; 'Scientific American' wraps onto two lines intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars are present, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NPR, CBC and CTV are real outlet names, not invented shortenings."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold labels on white are high contrast."
+      }
+    },
+    "technical": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "Each of the seven quotes has an outlet name to its left in a consistent position."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "All lines are in quotation marks and read as headlines."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Each item concerns a historic or record-breaking flight (CTV's is a historic first); none exists only for the outlet name."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "Names share one bold size and weight; none is larger."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is a headline of two lines or fewer."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "Name-then-quote items sit on shared rows in two columns with one type style for each part."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark navy title heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says seven outlets called the flight historic and record-breaking, and seven are listed."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Seven outlets called Artemis II'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on a near-white background is far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each outlet name stands beside its own quote."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain outlet names consistent with the title's outlets."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is very long; 'Scientific American' wraps onto two lines intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars are present, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NPR, CBC and CTV are the outlets' own names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold labels on near-white are high contrast."
+      }
+    }
+  }
+}

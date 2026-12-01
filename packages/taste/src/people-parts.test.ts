@@ -82,7 +82,16 @@ describe("the logo", () => {
         for (const ratio of ratios)
           for (const align of ["center", "left"] as const) {
             const drawn = drawnPart(
-              (kit) => kit.part("logo", { name: "Logo", company: "Northwind", picture: photo, ratio, align, emphasis }),
+              (kit) =>
+                kit.part("logo", {
+                  name: "Logo",
+                  company: "Northwind",
+                  picture: photo,
+                  ratio,
+                  align,
+                  on: "slide",
+                  emphasis,
+                }),
               look,
             )
             expect(drawn.problems, `${String(ratio)} ${align} ${emphasis}`).toEqual([])
@@ -95,7 +104,10 @@ describe("the logo", () => {
             if (align === "left") expect(mark.x).toBe(box.x)
             else expect(mark.x - box.x).toBeCloseTo(box.x + box.w - mark.x - mark.w, 0)
           }
-        const named = drawnPart((kit) => kit.part("logo", { name: "Logo", company: "Northwind", emphasis }), look)
+        const named = drawnPart(
+          (kit) => kit.part("logo", { name: "Logo", company: "Northwind", on: "slide", emphasis }),
+          look,
+        )
         expect(named.problems, emphasis).toEqual([])
         expect(textOf(named.layer("Logo name").stored)?.chars).toBe("Northwind")
       }
