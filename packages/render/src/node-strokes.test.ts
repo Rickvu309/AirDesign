@@ -39,6 +39,7 @@ describe("a line's strokes", () => {
       })
     const plain = painted([line()])
     expect(plain).not.toContain("<mask")
+    expect(plain).toMatch(/stroke-linecap="butt"[^>]+marker-end=/)
     const labelled = painted([line("Sends")])
     expect(labelled).toContain(">Sends</span>")
     const grown = doom.doomFromTree({ theme: testTheme, slides: [{ children: [line("Sends")] }] })

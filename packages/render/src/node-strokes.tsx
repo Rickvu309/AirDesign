@@ -34,9 +34,15 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
   const align = open ? "center" : stroke.align
   const weight = align === "center" ? stroke.weight : stroke.weight * 2
   const dash = doom.strokeDash(stroke)
-  const round = open || stroke.dash === "dot" ? ({ strokeLinecap: "round", strokeLinejoin: "round" } as const) : {}
   const shape = outline.fill ?? outline.stroke[0] ?? ""
   const arrows = geometry?.kind === "line" ? geometry.arrows : (["none", "none"] as const)
+  const corners =
+    open || stroke.dash === "dot"
+      ? ({
+          strokeLinecap: arrows.includes("triangle") && stroke.dash !== "dot" ? "butt" : "round",
+          strokeLinejoin: "round",
+        } as const)
+      : {}
   const first = paints[0]
   const lineColor = first?.kind === "solid" ? first.color : "currentColor"
   const sides = stroke.sides
@@ -146,7 +152,7 @@ export function NodeStrokes({ node, outline }: { readonly node: Resolved; readon
               strokeOpacity={paint.opacity === 1 ? undefined : paint.opacity}
               strokeWidth={weight}
               strokeDasharray={dash.length === 0 ? undefined : dash.join(" ")}
-              {...round}
+              {...corners}
               {...(plate === undefined ? markers : {})}
             />
           )),

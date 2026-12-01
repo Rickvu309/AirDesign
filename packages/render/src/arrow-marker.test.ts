@@ -18,14 +18,10 @@ describe("ArrowMarker", () => {
     expect(head("arrow")).toContain('stroke-linejoin="round"')
   })
 
-  it("draws a closed arrow head whose rounded tip covers the line's round end", () => {
-    const corner = 3
-    const tipPastEnd = 37 - 33
-    const halfAngleSine = 21.5 / Math.hypot(37, 21.5)
-    expect(head("triangle")).toContain('refX="33" refY="21.5"')
+  it("keeps the rounded triangle tip at the path endpoint", () => {
+    expect(head("triangle")).toContain('refX="40" refY="21.5"')
     expect(head("triangle")).toContain('d="M0 0L37 21.5L0 43Z"')
     expect(head("triangle")).toContain('stroke-width="6"')
-    expect(tipPastEnd * halfAngleSine + corner).toBeGreaterThanOrEqual(5)
   })
 
   it("draws a round end as a circle centred on the line's end", () => {
