@@ -1,5 +1,15 @@
 {
   "base": {
+    "layout.region.headToHead.h": 320,
+    "layout.region.headToHead.w": 1232,
+    "layout.region.testResult.h": 354,
+    "layout.region.testResult.interval.h": 128,
+    "layout.region.testResult.interval.w": 384,
+    "layout.region.testResult.picture.h": 176,
+    "layout.region.testResult.w": 1064,
+    "layout.region.vendorShortlist.h": 416,
+    "layout.region.vendorShortlist.w": 1024,
+    "sizing.headToHead.row": 63,
     "sizing.rank": 96
   },
   "wide": {

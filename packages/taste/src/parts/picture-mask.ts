@@ -7,10 +7,16 @@ export const pictureMask = definePart({
   name: "picture-mask",
   group: "media",
   tier: "simple",
-  props: { name: text("Picture"), picture: picture(), shape: choice(maskShapes, "rectangle"), emphasis },
+  props: {
+    name: text("Picture"),
+    picture: picture(),
+    shape: choice(maskShapes, "rectangle"),
+    fit: choice(["fill", "fit"], "fill"),
+    emphasis,
+  },
   variants: emphases,
   settings: { radius: "{part.picture-mask.radius}", weight: "{part.picture-mask.weight}", empty: "background2" },
-  build: ({ name, picture, shape, emphasis }, { radius, weight, empty }) => ({
+  build: ({ name, picture, shape, fit, emphasis }, { radius, weight, empty }) => ({
     type: "shape",
     name,
     props: {
@@ -24,7 +30,7 @@ export const pictureMask = definePart({
           : {
               kind: "image",
               asset: picture,
-              fit: "fill",
+              fit,
               ...(emphasis === "muted" ? { filters: { saturation: -1 } } : {}),
             },
       ],

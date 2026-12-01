@@ -1,0 +1,123 @@
+{
+  "name": "head-to-head",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Compare exactly two rivals, measure by measure, with paired bars extending outward from a central band.",
+  "references": [
+    {
+      "title": "NCAIR, Designing for Clarity",
+      "url": "https://nc-air.org/wp-content/uploads/NCAIR-2025_Designing-for-Clarity-Effective-Approaches-to-Data-Visualization.pdf",
+      "page": 34,
+      "what was measured": "Butterfly chart for Comparing Two Numbers, six institutions comparing Men and Women. Measure paired strips, institution names and group key. Shared categories are at left. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=307–1344, y=238–940 px."
+    },
+    {
+      "title": "SAS Toronto User Group, ODS Graphics",
+      "url": "https://www.sas.com/content/dam/SAS/en_ca/User%20Group%20Presentations/TASS/Battiston-ODS-Mar2013.pdf",
+      "page": 22,
+      "what was measured": "ODS Graphics mirrored counts, paired populations with nested overlays. Measure the plotted bars and labels. Population comparison analogue. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=298–1608, y=184–994 px."
+    },
+    {
+      "title": "United Nations Statistics Division, Workshop on Evaluation and Analysis of Census Data (Nay Pyi Taw, 2014), session 6: Analysis of age and sex distribution data",
+      "url": "https://unstats.un.org/unsd/demographic/meetings/wshops/Myanmar/2014/docs/s06.pdf",
+      "page": 8,
+      "what was measured": "UN Statistics Division, Italy 2010 mirror population exhibit. Measure plot, scale and legend, excluding the outside blue comments. Demographic analogue. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=398–1349, y=367–972 px. Median selectable text size inside the envelope is 16.6 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "head-to-head-01",
+      "rule": "Does each row draw both rivals on one scale, both bars growing outward from the centre, so the same value draws the same length on either side?",
+      "source": {
+        "id": "IBCS-V12",
+        "section": "CH 4.1 Use identical scale for the same unit (\"If presenting more than one chart of the same unit on one page, use the identical scale for these charts\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "head-to-head-02",
+      "rule": "Does the block hold exactly two rivals, one per side, each side’s bars pointing away from the other’s?",
+      "source": {
+        "id": "WILKE-FDV-DISTRIBUTIONS",
+        "section": "7.2 Visualizing multiple distributions at the same time (back-to-back bars for \"exactly two distributions\"; it \"does not work when there are more than two\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "head-to-head-03",
+      "rule": "Do the column headings identify one fixed rival per side through all rows?",
+      "source": {
+        "id": "W3-CS-HEAD-NCAIR",
+        "section": "AirDesign convention informed by the two groups in the butterfly example on p. 34"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "head-to-head-04",
+      "rule": "If rows have different units, are the units visible and the comparison clearly within each row?",
+      "source": {
+        "id": "W3-CS-HEAD-NCAIR",
+        "section": "AirDesign convention informed by the butterfly example on p. 34"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "head-to-head-05",
+      "rule": "If the slide names a winner on a row, does the row state which direction is better where it could be ambiguous?",
+      "source": {
+        "id": "W3-CS-HEAD-NCAIR",
+        "section": "AirDesign convention for a directed comparison"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "head-to-head-06",
+      "rule": "Are measure names in the central band and value labels outside the outward end of each bar?",
+      "source": {
+        "id": "W3-CS-HEAD-NCAIR",
+        "section": "AirDesign convention for directly labelled, mirrored bars in the butterfly form on p. 34"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1232 × 320 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Delivery reliability” 226 px, “Customer renewal rate” 290 px, “North Coast Distribution” 310 px, “Central Logistics Cooperative” 375 px. Reserve 250 px of horizontal plotting allowance, end-value room and spacing after the longest test labels and column headings. Height holds a header plus three measure rows. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two shared measures and two fixed rival headings. One measure may use a standard bar comparison."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "7 rows on one slide, with room for one wrapped central label."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap rival headings and shared measure names. Maintain one central band and preserve a shared value-to-length scale within each pair."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Draw no bar for an unknown value and distinguish it from zero with explicit text."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use comparison, grouped bars or a scorecard for more than two rivals and variance chart for signed differences around zero."
+    }
+  ],
+  "measures": [
+    {
+      "id": "head-to-head-bar-share",
+      "what": "Bar thickness relative to row pitch",
+      "how": "Divide each bar’s thickness by the median distance between row starts.",
+      "min": 0.4,
+      "max": 0.46,
+      "unit": "ratio",
+      "basis": "NCAIR Designing for Clarity p. 34, rasterized at 1200 px page width. The strips are 24 px high and 56 px apart, or 0.43. Source register: W3-CS-HEAD-NCAIR."
+    }
+  ],
+  "removed": [
+    "Measure head-to-head-exhibit-proportion (1.47–1.62) removed. The references measure page envelopes of differently shaped exhibits. At the card’s minimum width, even the widest allowed ratio requires 1232 ÷ 1.62 ≈ 760 px of height, beyond the 680 px body."
+  ],
+  "instead": ["value-label-exterior-bar", "label-bar-category-alignment"]
+}

@@ -6,6 +6,7 @@ import { costBenefit } from "../cost-benefit.js"
 import { doAndDont } from "../do-and-dont.js"
 import { featureMatrix } from "../feature-matrix.js"
 import { gapAnalysis } from "../gap-analysis.js"
+import { headToHead } from "../head-to-head.js"
 import { mythAndFact } from "../myth-and-fact.js"
 import { optionsTable } from "../options-table.js"
 import { positioningMap } from "../positioning-map.js"
@@ -16,9 +17,11 @@ import { riskMatrix } from "../risk-matrix.js"
 import { scenarioComparison } from "../scenario-comparison.js"
 import { scorecard } from "../scorecard.js"
 import { spectrum } from "../spectrum.js"
+import { testResult } from "../test-result.js"
 import { thenAndNow } from "../then-and-now.js"
 import { tiers } from "../tiers.js"
 import { twoByTwo } from "../two-by-two.js"
+import { vendorShortlist } from "../vendor-shortlist.js"
 import { weightedScoring } from "../weighted-scoring.js"
 
 export const compare = {
@@ -30,6 +33,7 @@ export const compare = {
   "do-and-dont": doAndDont,
   "feature-matrix": featureMatrix,
   "gap-analysis": gapAnalysis,
+  "head-to-head": headToHead,
   "myth-and-fact": mythAndFact,
   "options-table": optionsTable,
   "positioning-map": positioningMap,
@@ -40,8 +44,10 @@ export const compare = {
   "scenario-comparison": scenarioComparison,
   scorecard,
   spectrum,
+  "test-result": testResult,
   "then-and-now": thenAndNow,
   tiers,
   "two-by-two": twoByTwo,
+  "vendor-shortlist": vendorShortlist,
   "weighted-scoring": weightedScoring,
 }

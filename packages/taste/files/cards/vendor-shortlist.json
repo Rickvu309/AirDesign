@@ -1,0 +1,122 @@
+{
+  "name": "vendor-shortlist",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Compare finalists in repeated cards showing evidence-backed strengths, concerns and an evaluation result.",
+  "references": [
+    {
+      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
+      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "page": 17,
+      "what was measured": "Orange County CAPS ERP assessment, comparison and scoring exhibits for alternatives. Measure both tables and their labels. Includes vendor options but uses a matrix, not repeated cards. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=635–1285, y=173–799 px. Median selectable text size inside the envelope is 15.1 px after fitting."
+    },
+    {
+      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
+      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "page": 32,
+      "what was measured": "Orange County CAPS, assessment of named vendor strengths and concerns. Measure the narrative comparison region. Content analogue only, with no repeated cards or aggregate ratings in the selected exhibit. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=643–1294, y=432–940 px. Median selectable text size inside the envelope is 15.1 px after fitting."
+    },
+    {
+      "title": "Shire of Capel, Ordinary Council Minutes 29 January 2025",
+      "url": "https://www.capel.wa.gov.au/Profiles/capel/Assets/ClientData/Document-Centre/Agendas_and_Minutes/2025_Agenda_and_Minutes/Confirmed_Minutes/Ordinary_Council_Meeting_January_29_2025_Confirmed_Minutes.pdf",
+      "page": 181,
+      "what was measured": "Capel council public minutes, ERP decision. Measure the recommendation, heading and decision box. Content analogue for preferred versus awarded status. Other finalists are redacted. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=639–1273, y=86–778 px. Median selectable text size inside the envelope is 14.2 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "vendor-shortlist-01",
+      "rule": "Is every vendor judged on the same stated evaluation criteria?",
+      "source": {
+        "id": "W3-CS-FAR",
+        "section": "15.305(a) (\"solely on the factors and subfactors specified in the solicitation\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "vendor-shortlist-02",
+      "rule": "Does each rating or rank sit beside the findings that support it?",
+      "source": {
+        "id": "W3-CS-FAR",
+        "section": "15.305(a)(3)(ii) (\"A summary, matrix, or quantitative ranking, along with appropriate supporting narrative, of each technical proposal using the evaluation factors\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "vendor-shortlist-03",
+      "rule": "If preferred or awarded status is shown, does the display make clear which stage of selection it represents?",
+      "source": {
+        "id": "W3-CS-FAR",
+        "section": "AirDesign convention for proposal evaluation summaries"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "vendor-shortlist-04",
+      "rule": "Does each card show the vendor’s strengths and its weaknesses or risks, in the same slots on every card?",
+      "source": {
+        "id": "W3-CS-VENDOR-NZ",
+        "section": "Make a recommendation (the panel \"records scores and the panel’s critique of each bid (relative strengths and weaknesses)\"); FAR 15.305(a): \"The relative strengths, deficiencies, significant weaknesses, and risks supporting proposal evaluation\" are documented"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "vendor-shortlist-05",
+      "rule": "If scores are shown, are all vendors scored on one rating scale that the slide names?",
+      "source": {
+        "id": "W3-CS-VENDOR-NZ",
+        "section": "Decide final scores (each panel member \"scores them according to the rating scale\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "vendor-shortlist-06",
+      "rule": "Are the vendors in the panel’s order of preference, the preferred one first?",
+      "source": {
+        "id": "W3-CS-VENDOR-NZ",
+        "section": "Make a recommendation (the panel \"ranks bids in order of preference\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1024 × 416 px (estimate)",
+      "expected": "Two cards of 500 px with a 24 px gutter. Each card: a vendor name at 28 px bold (“Central Logistics Cooperative” 419 px) on one line, a rating line, then Strengths and Concerns headings over two one-line items each at 24 px (“Commercial terms unverified” about 315 px), and the result line. Height with 16 px padding is about 408 px; items that wrap to two lines add 36 px each. Not rendered. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two finalists in equal-width cards and a shared criterion or rubric line."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "3 cards side by side at full body width, with at most two short strengths and two concerns each."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap vendor names to two lines and use the same card section order. Keep any abbreviated vendor names unambiguous."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Show Not assessed for an unknown rating and Unknown for missing evidence. Keep zero as a separate score."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "For four or five finalists, use a comparison table (NN/g: comparison tables suit up to 5 options). For a full criteria breakdown, use weighted scoring. Past five, shortlist further before the slide."
+    }
+  ],
+  "measures": [
+    {
+      "id": "vendor-shortlist-gutter-share",
+      "what": "Gutter relative to one finalist column",
+      "how": "Divide the space between adjacent card edges by the width of the card on the left.",
+      "min": 0.09,
+      "max": 0.11,
+      "unit": "ratio",
+      "basis": "Orange County CAPS ERP assessment, PDF p. 17, exhibit 10 rasterized at 1200 px page width. Grey gutters are 14–15 px and the four option columns are about 145 px wide, giving 0.10. Source register: REF-ORANGE-ERP."
+    }
+  ],
+  "removed": [
+    "Measure vendor-shortlist-exhibit-proportion (0.91–1.29) removed. The references measure page envelopes of differently shaped exhibits. At the card’s minimum width, even the widest allowed ratio requires 1024 ÷ 1.29 ≈ 794 px of height, beyond the 680 px body."
+  ]
+}
