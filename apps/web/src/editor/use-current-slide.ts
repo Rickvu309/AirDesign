@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { useEffect, useState } from "react"
-import { slideAddressOf, slideAddressRead } from "./slide-address"
+import { slideAddressOf, slideAddressRead } from "@/lib/slide-address"
 
 type Held = { readonly id: doom.NodeId | null; readonly index: number }
 

@@ -42,6 +42,7 @@ const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/deck-view/view-slide.tsx": ["ArrowLeft", "ArrowRight", "End", "Home"],
   "apps/web/src/decks/describe-deck.tsx": ["Enter"],
   "apps/web/src/decks/decks-shell.tsx": ["Escape"],
+  "apps/web/src/decks/mobile-home.tsx": ["Escape"],
   "apps/web/src/design/color-picker.tsx": arrows,
   "apps/web/src/design/controls/alignment-grid.tsx": arrows,
   "apps/web/src/design/controls/link.tsx": field,

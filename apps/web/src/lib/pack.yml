@@ -7,3 +7,4 @@ public:
   - gestures.ts
   - quiet-focus.ts
   - slide-numbering.ts
+  - slide-address.ts

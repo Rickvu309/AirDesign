@@ -3,10 +3,14 @@ import { useEffect, useState } from "react"
 
 export type ViewOpening =
   | { readonly status: "loading" }
-  | { readonly status: "missing" }
+  | { readonly status: "missing" | "unavailable" | "signed-out" }
   | { readonly status: "ready"; readonly deck: DoomDeck }
 
-export function useViewDeck(id: string, remote: DoomRemote, closed?: AbortSignal): ViewOpening {
+export function useViewDeck(
+  id: string,
+  remote: DoomRemote,
+  { closed, recover = false }: { readonly closed?: AbortSignal | undefined; readonly recover?: boolean } = {},
+): ViewOpening {
   const [opening, setOpening] = useState<ViewOpening>({ status: "loading" })
   useEffect(() => {
     const stop = new AbortController()
@@ -15,7 +19,8 @@ export function useViewDeck(id: string, remote: DoomRemote, closed?: AbortSignal
       (opened) => {
         if (following.aborted) return
         if (!opened.ok) {
-          setOpening({ status: "missing" })
+          if (!recover || opened.refusal === "deck" || opened.refusal === "owner") setOpening({ status: "missing" })
+          else setOpening({ status: opened.refusal === "session" ? "signed-out" : "unavailable" })
           return
         }
         void opened.deck.follow(following).then((followed) => {
@@ -24,10 +29,12 @@ export function useViewDeck(id: string, remote: DoomRemote, closed?: AbortSignal
         setOpening({ status: "ready", deck: opened.deck })
       },
       (error: unknown) => {
-        if (!following.aborted) throw error
+        if (following.aborted) return
+        if (!recover) throw error
+        setOpening({ status: "unavailable" })
       },
     )
     return () => stop.abort()
-  }, [id, remote, closed])
+  }, [id, remote, closed, recover])
   return opening
 }

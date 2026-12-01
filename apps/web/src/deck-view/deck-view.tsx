@@ -365,9 +365,12 @@ export function DeckView({
   readonly shell?: Shell
   readonly source?: AssetSource
 }) {
-  const opening = useViewDeck(id, remote, shell.closed)
-  if (opening.status === "missing") return <Missing shell={shell} />
+  const opening = useViewDeck(id, remote, { closed: shell.closed })
+  if (opening.status === "ready")
+    return <ShownDeck id={id} client={opening.deck} slide={slide} shell={shell} source={source} />
   if (opening.status === "loading")
     return <OpeningDeck insets={shell.displayMode === "fullscreen" ? shell.safeAreaInsets : undefined} />
-  return <ShownDeck id={id} client={opening.deck} slide={slide} shell={shell} source={source} />
+  return <Missing shell={shell} />
 }
+
+export { default as MobileDeckView } from "./mobile-deck-view"
