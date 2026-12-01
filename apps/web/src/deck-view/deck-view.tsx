@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import type { DoomDeck, DoomRemote } from "@airdesign/live"
+import type { DoomRemote, DoomView } from "@airdesign/live"
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -86,7 +86,7 @@ function ShownDeck({
   source,
 }: {
   readonly id: string
-  readonly client: DoomDeck
+  readonly client: DoomView
   readonly slide: string | undefined
   readonly shell: Shell
   readonly source: AssetSource | undefined

@@ -39,10 +39,17 @@ export type Synced =
   | { readonly ok: false; readonly reason: "offline" }
   | { readonly ok: false; readonly reason: "blocked"; readonly refusal: DoomRefusal["refusal"] }
 
-export type DoomDeck = {
+export type DoomView = {
   readonly deck: DeckId
   view(): doom.Doom
   server(): doom.Doom
+  follow(signal: AbortSignal): Promise<Followed>
+  reportScreenshots(rev: number, screenshots: SlideScreenshots): Promise<DoomScreenshotsKept>
+  screenshotsWanted(): boolean
+  subscribe(listener: () => void): () => void
+}
+
+export type DoomDeck = DoomView & {
   pending(): readonly doom.Edit[]
   notices(): readonly Notice[]
   clearNotices(): void
@@ -64,10 +71,6 @@ export type DoomDeck = {
   sync(): Promise<Synced>
   catchUp(): Promise<{ readonly ok: boolean }>
   reportSelection(selection: { readonly slide: doom.NodeId; readonly ids: readonly doom.NodeId[] } | undefined): void
-  follow(signal: AbortSignal): Promise<Followed>
-  reportScreenshots(rev: number, screenshots: SlideScreenshots): Promise<DoomScreenshotsKept>
-  screenshotsWanted(): boolean
-  subscribe(listener: () => void): () => void
 }
 
 export type Followed = "stopped" | "gone"

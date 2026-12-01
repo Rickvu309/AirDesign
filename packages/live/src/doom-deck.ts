@@ -74,7 +74,6 @@ function connected(
   const measure = () => options.measure?.() ?? estimate
   const nextOnce = (options.once ?? crypto.randomUUID).bind(crypto)
   const client = options.client ?? nextOnce().replaceAll("-", "").slice(0, 10)
-  const pause = options.pause ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)))
   const author: doom.Author = { kind: "person", id: client }
   let counter = 0
   let server = first
@@ -447,13 +446,13 @@ function connected(
 
   const following = followDoom({
     deck,
-    since: (body, signal) => remote.since(body, signal),
+    remote,
     revision: () => server.rev,
     leave,
     resync,
     apply,
     tell,
-    pause,
+    pause: options.pause,
     send: () => {
       if (queue.length > 0) void sync()
     },
@@ -478,10 +477,6 @@ function connected(
     sync,
     catchUp,
     ...following.shown,
-    reportScreenshots: async (rev, screenshots) =>
-      remote.screenshots === undefined
-        ? { ok: false, refusal: "server" }
-        : remote.screenshots({ deck, rev, screenshots }),
     subscribe(listener) {
       listeners.add(listener)
       return () => {
