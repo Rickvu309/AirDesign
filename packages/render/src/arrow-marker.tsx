@@ -7,7 +7,7 @@ const heads: Readonly<
   >
 > = {
   arrow: { length: 3.2, width: 6.4, stroke: 1, pastEnd: 0 },
-  triangle: { length: 3.7, width: 4.3, stroke: 0.6, pastEnd: 0.4 },
+  triangle: { length: 3.7, width: 4.3, stroke: 0.6, pastEnd: 0 },
   circle: { length: 4, width: 4, stroke: 0, pastEnd: 2 },
 }
 
@@ -21,13 +21,14 @@ export function ArrowMarker(props: {
   const head = heads[kind]
   const length = head.length * weight
   const width = head.width * weight
+  const refX = kind === "triangle" ? length + (head.stroke * weight) / 2 : length - head.pastEnd * weight
   const point = `M0 0L${String(length)} ${String(width / 2)}L0 ${String(width)}`
   return (
     <marker
       id={id}
       markerWidth={length}
       markerHeight={width}
-      refX={length - head.pastEnd * weight}
+      refX={refX}
       refY={width / 2}
       orient="auto-start-reverse"
       markerUnits="userSpaceOnUse"
