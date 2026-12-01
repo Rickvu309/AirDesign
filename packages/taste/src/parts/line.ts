@@ -13,13 +13,7 @@ export const line = definePart({
   name: "line",
   group: "mark",
   tier: "simple",
-  props: {
-    name: text("Series"),
-    points: points(),
-    emphasis,
-    dash: choice(["solid", "dash", "dot"], "solid"),
-    on: choice(["page", "columns", "emphasis"], "page"),
-  },
+  props: { name: text("Series"), points: points(), emphasis, on: choice(["page", "columns"], "page") },
   variants: emphases,
   settings: {
     weights: {
@@ -31,7 +25,7 @@ export const line = definePart({
     muted: { color: "text", opacity: "{part.line.faded}" },
     onColumns: { color: "text", weight: "{part.line.weight.onColumns}" },
   },
-  build: ({ name, points: track, emphasis, dash, on }, { weights, lit, muted, onColumns }) => ({
+  build: ({ name, points: track, emphasis, on }, { weights, lit, muted, onColumns }) => ({
     type: "shape",
     name,
     props: {
@@ -40,19 +34,10 @@ export const line = definePart({
       strokes: [
         {
           kind: "solid",
-          color: {
-            var:
-              on === "emphasis"
-                ? "background"
-                : on === "columns"
-                  ? onColumns.color
-                  : emphasis === "muted"
-                    ? muted.color
-                    : lit,
-          },
+          color: { var: on === "columns" ? onColumns.color : emphasis === "muted" ? muted.color : lit },
         },
       ],
-      stroke: { weight: on === "page" ? weights[emphasis] : onColumns.weight, align: "center", dash },
+      stroke: { weight: on === "columns" ? onColumns.weight : weights[emphasis], align: "center", dash: "solid" },
       ...(emphasis === "muted" ? { opacity: muted.opacity } : {}),
     },
   }),

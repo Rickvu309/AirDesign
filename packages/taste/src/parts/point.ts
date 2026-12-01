@@ -5,17 +5,11 @@ export const point = definePart({
   name: "point",
   group: "mark",
   tier: "simple",
-  props: {
-    name: text("Point"),
-    emphasis,
-    tone: choice(["accent", "negative"], "accent"),
-    fill: choice(["solid", "ring"], "solid"),
-  },
+  props: { name: text("Point"), emphasis, fill: choice(["solid", "ring"], "solid") },
   variants: emphases,
   settings: {
     size: "{part.point.size}",
     ring: "{part.point.ring}",
-    alert: { color: { var: "negative" } },
     edge: { weight: "{part.point.edge}", color: "background" },
     inks: {
       default: { color: { var: "accent1" } },
@@ -23,7 +17,7 @@ export const point = definePart({
       muted: { color: "{part.point.muted}" },
     },
   },
-  build: ({ name, emphasis, fill, tone }, { size, ring, edge, inks, alert }) => ({
+  build: ({ name, emphasis, fill }, { size, ring, edge, inks }) => ({
     type: "shape",
     name,
     props: {
@@ -33,11 +27,11 @@ export const point = definePart({
       ...(fill === "ring"
         ? {
             fills: [],
-            strokes: [{ kind: "solid", ...(tone === "negative" ? alert : inks[emphasis]) }],
+            strokes: [{ kind: "solid", ...inks[emphasis] }],
             stroke: { weight: ring, align: "inside", dash: "solid" },
           }
         : {
-            fills: [{ kind: "solid", ...(tone === "negative" ? alert : inks[emphasis]) }],
+            fills: [{ kind: "solid", ...inks[emphasis] }],
             strokes: [{ kind: "solid", color: { var: edge.color } }],
             stroke: { weight: edge.weight, align: "outside", dash: "solid" },
           }),

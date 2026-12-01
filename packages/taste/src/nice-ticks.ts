@@ -10,9 +10,9 @@ export type Ticks = {
   readonly printed: readonly string[]
 }
 
-export function niceTicks(values: readonly number[], includeZero = true): Ticks {
-  const least = includeZero ? Math.min(0, ...values) : Math.min(...values)
-  const most = includeZero ? Math.max(0, ...values) : Math.max(...values)
+export function niceTicks(values: readonly number[]): Ticks {
+  const least = Math.min(0, ...values)
+  const most = Math.max(0, ...values)
   const rough = (most - least || 1) / intervals
   const power = decimal ** Math.floor(Math.log10(rough))
   const step = (niceSteps.find((each) => each * power >= rough) ?? decimal) * power

@@ -44,7 +44,6 @@ const pairs: readonly (readonly [string, string, number])[] = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => [`color.series.${String(n)}`, "color.surface.default", 3] as const),
   ["color.series.muted", "color.surface.default", 1.5],
   ...rampPairs("color.ramp"),
-  ...rampPairs("part.area"),
   ...rampPairs("part.heat-cell"),
   ...rampPairs("part.segment"),
   ...rampPairs("part.region"),

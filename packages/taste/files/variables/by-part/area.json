@@ -3,15 +3,5 @@
   "part.area.shade.dark": "{opacity.300}",
   "part.area.shade.light": "{opacity.200}",
   "part.area.shade.lightest": "{opacity.100}",
-  "part.area.gap": "{stroke.thin}",
-  "part.area.sequential.1": "{color.ramp.sequential.1}",
-  "part.area.sequential.2": "{color.ramp.sequential.2}",
-  "part.area.sequential.3": "{color.ramp.sequential.3}",
-  "part.area.sequential.4": "{color.ramp.sequential.4}",
-  "part.area.sequential.5": "{color.ramp.sequential.5}",
-  "part.area.diverging.1": "{color.ramp.diverging.1}",
-  "part.area.diverging.2": "{color.ramp.diverging.2}",
-  "part.area.diverging.3": "{color.ramp.diverging.3}",
-  "part.area.diverging.4": "{color.ramp.diverging.4}",
-  "part.area.diverging.5": "{color.ramp.diverging.5}"
+  "part.area.gap": "{stroke.thin}"
 }
