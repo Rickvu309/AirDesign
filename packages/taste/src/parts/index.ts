@@ -68,6 +68,7 @@ import { targetMark } from "./target-mark.js"
 import { thresholdLabel } from "./threshold-label.js"
 import { tickBox } from "./tick-box.js"
 import { tier } from "./tier.js"
+import { tile } from "./tile.js"
 import { timeAxis } from "./time-axis.js"
 import { titledBox } from "./titled-box.js"
 import { track } from "./track.js"
@@ -151,6 +152,7 @@ export const parts: readonly Part[] = [
   thresholdLabel,
   tickBox,
   tier,
+  tile,
   timeAxis,
   titledBox,
   track,

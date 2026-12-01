@@ -297,6 +297,18 @@ export const blockChanges: Readonly<Record<string, Readonly<Record<string, unkno
     ],
     subtitle: "Customers by age band, % of each channel, FY26",
   },
+  treemap: {
+    rows: [
+      ["Payroll", 52],
+      ["Rent", 21],
+      ["Energy", 12],
+      ["Travel", 9],
+      ["Software", null],
+    ],
+    focus: "Rent",
+    suffix: "%",
+    note: "Software: billed next quarter",
+  },
   "ranked-list": {
     rows: [
       ["Dublin", 31],
