@@ -114,7 +114,6 @@ import { thenAndNow } from "./then-and-now.js"
 import { tiers } from "./tiers.js"
 import { thirtySixtyNinety } from "./thirty-sixty-ninety.js"
 import { timeline } from "./timeline.js"
-import { treemap } from "./treemap.js"
 import { twoByTwo } from "./two-by-two.js"
 import { valueChain } from "./value-chain.js"
 import { varianceChart } from "./variance-chart.js"
@@ -249,7 +248,6 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   tiers,
   "30-60-90": thirtySixtyNinety,
   timeline,
-  treemap,
   "two-by-two": twoByTwo,
   "value-chain": valueChain,
   "variance-chart": varianceChart,
