@@ -1,0 +1,119 @@
+{
+  "name": "radar",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Show the profile of one or two subjects on the same ordered set of indicators using a common score scale.",
+  "references": [
+    {
+      "title": "OECD Skills Outlook 2025, Figure 3.16",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/oecd-skills-outlook-2025_ac37c7d4/26163cd3-en.pdf",
+      "what was measured": "Fig. 3.16 panel A, training focus, ages 30–49 and 50–65. Measured spans 42 / 112 px on the proportional page render or source image. Share 37.5%.",
+      "page": 184
+    },
+    {
+      "title": "OECD Skills Outlook 2017, United Kingdom country note",
+      "url": "https://web-archive-storage.oecd.org/aemint-web-archive-prod/web-archive/09/09ddc1d347fafe94f9e32e00857a5ad664970b27d88e4b2562ac6e42a280757c.pdf",
+      "what was measured": "Fig. 1, UK skills and global value chains with benchmark lines. Measured spans 51 / 126 px on the proportional page render or source image. Share 40.5%.",
+      "page": 1
+    },
+    {
+      "title": "OECD Global Teaching InSights, Figure 19.2",
+      "url": "https://web-archive-storage.oecd.org/aemint-web-archive-prod/web-archive/5f/5f9dbf0472b976c9187d46c6db4f85ea21b2b6a1193dfbff8d5bad6dae0f9ce6.pdf",
+      "what was measured": "Fig. 19.2, country/economy domain scores. Measured spans 75 / 135 px on the proportional page render or source image. Share 55.6%.",
+      "page": 13
+    }
+  ],
+  "rules": [
+    {
+      "id": "radar-common-scale",
+      "rule": "Do all spokes use one common scale, so a point farther out means a higher score on every spoke?",
+      "source": {
+        "id": "W3R-CDC-COVE-RADAR",
+        "section": "When to Use (\"When comparing multivariate data on a common scale\") and When Not to Use (\"If the variables do not share the same scale\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "radar-order",
+      "rule": "Are the spokes in an order that makes sense to the reader (related criteria side by side, or a stated sequence), the same order for every profile?",
+      "source": {
+        "id": "W3R-FT-VV-README",
+        "section": "Magnitude / Radar chart (\"make sure they are organised in a way that makes sense to reader\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "radar-few-spokes",
+      "rule": "Are there few enough spokes (at most eight) that every criterion name sits clear of its neighbours?",
+      "source": {
+        "id": "W3R-CDC-COVE-RADAR",
+        "section": "When Not to Use (\"When showing too many variables or indicators, as radar charts can become cluttered easily\"); the eight-spoke cap is the slide fit in the range cases"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "radar-overlay-readable",
+      "rule": "Where profiles overlap, are they drawn as outlines or light fills so every line stays visible?",
+      "source": {
+        "id": "W3R-FEW-RADAR",
+        "section": "The Merits of Each Claim (Figure 3, five profiles: \"completely unreadable if the polygons ... were filled in with color\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "radar-line-key",
+      "rule": "Is each profile named, by a label on its line or a key, and told apart from the other by line style or colour at every crossing?",
+      "source": {
+        "id": "W3-PROVE-RAD2",
+        "section": "Measured, no published source. OECD Figure 3.16 and the 2017 UK note name each line in a key; Few’s Figure 3 needs a key for five"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "radar-no-area",
+      "rule": "Does the title name scores on criteria, not a polygon’s area or roundness, as the finding?",
+      "source": {
+        "id": "W3R-FEW-RADAR",
+        "section": "The Merits of Each Claim (\"we tend to prefer polygons with symmetrical shapes\"; \"you almost never care more about something being more well rounded ... than you care about the magnitude\")"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 820 × 600 px. A 420 px dial; a 172 px label column plus 16 px gap on each side, since “Project management” (273 px at 28 px in Geist, the widest shipped font) wraps to “management”, 172 px; and 86 px above and below for two-line top and bottom names (2 × 35 px lines plus 16 px). The earlier 1040 × 560 estimate could not hold its own 580 px dial in 560 px of height. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Two profiles may share a dial if they are distinguishable at every crossing. Two criteria alone go to a dot plot or table."
+    },
+    {
+      "case": "Most items",
+      "expected": "Use three to eight criteria and up to two overlaid profiles. Split further profiles into panels with the same spoke order and scale."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap outward-facing labels into two lines. Shorten visibly with a keyed expansion if a name would run into its neighbour."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Keep the spoke. Leave a gap through the missing point, with the missing score stated in a note."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse criteria on different scales, more than eight spokes and more than two overlaid profiles. Normalise to one stated scale, or use aligned bars or a dot plot per criterion, as Few recommends; split extra profiles into panels with the same spoke order."
+    }
+  ],
+  "measures": [
+    {
+      "id": "radar-geometry",
+      "what": "Dial width as a share of dial plus criteria labels",
+      "how": "Divide the outer reference polygon’s width by the union width of that polygon and its surrounding criterion labels. Exclude title and profile key.",
+      "min": 37,
+      "max": 56,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed bounds rounded outward to whole percentages. Ratios are unchanged when the entire page or figure is fitted proportionally inside 1920 × 1080. Pixel spans are approximate. Three OECD publications. Some use 13 criteria or three profiles, so the AirDesign overlay limit is a convention."
+    }
+  ]
+}

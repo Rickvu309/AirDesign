@@ -1,0 +1,116 @@
+{
+  "name": "sankey",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Trace a conserved quantity through sources, transfers and destinations.",
+  "references": [
+    {
+      "title": "Inter-American Development Bank at EIA, Western Hemisphere Oil Products Balance",
+      "url": "https://www.eia.gov/conference/2014/pdf/presentations/espinasa.pdf",
+      "what was measured": "Energy Matrix USA 2011, from Crude and other sources to the five end uses. Measured spans 342 / 413 px on the proportional page render or source image. Share 82.8%.",
+      "page": 5
+    },
+    {
+      "title": "Evolved Energy Research at EIA, Four Pillars of a Net-Zero or Net-Negative Energy System",
+      "url": "https://www.eia.gov/environment/workshop/decarbonization/PDF%20presentations/Ben%20Haley.pdf",
+      "what was measured": "Left panel, 2020 US energy system baseline. Panel ends before the 2050 heading. Measured spans 180 / 204 px on the proportional page render or source image. Share 88.2%.",
+      "page": 3
+    },
+    {
+      "title": "Evolved Energy Research at EIA, Four Pillars of a Net-Zero or Net-Negative Energy System",
+      "url": "https://www.eia.gov/environment/workshop/decarbonization/PDF%20presentations/Ben%20Haley.pdf",
+      "what was measured": "Right panel, US carbon-neutral 2050 scenario. Measured spans 194 / 218 px on the proportional page render or source image. Share 89.0%.",
+      "page": 3
+    },
+    {
+      "title": "Eurostat Statistics Explained, Sankey diagrams for energy balance",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/50452.pdf",
+      "what was measured": "Fig. 2, Eurostat default energy balance view, excluding the app toolbar and timeline from the marks. Measured spans 180 / 201 px on the proportional page render or source image. Share 89.6%.",
+      "page": 4
+    }
+  ],
+  "rules": [
+    {
+      "id": "sankey-applicability",
+      "rule": "Can the reader trace one additive quantity from named origins to named destinations, in stated units?",
+      "source": {
+        "id": "W3-PROVE-SAN5",
+        "section": "Introduction and Use for energy balances"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sankey-width",
+      "rule": "Do wider flows represent larger amounts throughout the same network?",
+      "source": {
+        "id": "W3-PROVE-SAN5",
+        "section": "Introduction"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sankey-balance",
+      "rule": "At stages where quantities split or merge, do the incoming and outgoing flows visibly account for losses or other exits?",
+      "source": {
+        "id": "W3-PROVE-SAN5",
+        "section": "Methodology notes / Modified or missing aggregates and New aggregates in Sankey"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sankey-progression",
+      "rule": "Are the stages laid out in the order the quantity moves, sources first and final uses last, so no ribbon runs backwards?",
+      "source": {
+        "id": "W3-PROVE-SAN5",
+        "section": "Methodology notes (\"Fuels entering the Sankey have to be displayed before the transformation sector ... Exiting fuels need to be displayed after\"; \"negative flows cannot be represented visually\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sankey-trace",
+      "rule": "Can each named ribbon be followed from its origin to its eventual outcome, without being lost where ribbons cross or pass near nodes?",
+      "source": {
+        "id": "W3R-FT-VV-README",
+        "section": "Flow / Sankey (\"good for tracing the eventual outcome of a complex process\"); Eurostat Introduction (\"combined, split and traced through a series of events or stages\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1160 × 480 px for three stages and up to four named nodes per stage. Allow 200 px for end labels on each side and 760 px between them. Names take two 28 px lines (70 px) with at least 50 px between neighbouring named nodes: four nodes need 430 px. “Electricity generation” wraps to “Electricity” / “generation”, 141 px at 28 px in Geist, the widest shipped font. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Two endpoints and one known flow fit. Prefer a single annotated connector or a KPI if tracing its direction adds no information."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to four stages, six named nodes per stage and sixteen links. Six nodes need 6 × 70 + 5 × 50 = 670 px, the full 680 px body. A fourth stage puts names between ribbons and needs about 1500 px (two 200 px end-label columns, two 160 px inner label columns, three ribbon gaps of 240 px), so on 4:3 keep three stages. Combine small flows only into a named residual."
+    },
+    {
+      "case": "Long names",
+      "expected": "Put long labels outside end nodes or use keyed names. Widen the stage gap when internal labels need it."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Request the amount or name a known residual. Omit a truly unknown link only if the incomplete scope is explicit and no downstream total is inferred from it."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse negative or inconsistent fixed-unit flows, unresolved cycles in this left-to-right block, and unreadable crossings. Use a stock-and-flow diagram for feedback or split the network."
+    }
+  ],
+  "measures": [
+    {
+      "id": "sankey-geometry",
+      "what": "Node-and-flow width as a share of its exhibit allocation",
+      "how": "Divide the x-span of the union of nodes and ribbons by the width available to the exhibit, including its names or retained margins. Measure panels individually.",
+      "min": 82,
+      "max": 90,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed bounds rounded outward to whole percentages. Ratios are unchanged when the entire page or figure is fitted proportionally inside 1920 × 1080. Pixel spans are approximate. Four expert panels across three publications. Complex energy systems are denser than the block defaults."
+    }
+  ]
+}

@@ -97,17 +97,21 @@ describe.each(looks)("chart parts in $label", (look) => {
 
   it("runs a spoke from the common centre to its caption on either side", () => {
     for (const side of ["left", "right", "above", "below"]) {
-      const drawn = drawnPart((kit) => kit.part("spoke-axis", { text: "Coverage", x: 0.75, y: 0.25, side }), look)
+      const across = side === "left" ? 0.25 : 0.75
+      const down = side === "below" ? 0.75 : 0.25
+      const drawn = drawnPart((kit) => kit.part("spoke-axis", { text: "Coverage", x: across, y: down, side }), look)
       const {
         box: { x, y, w, h },
       } = drawn.layer("Spoke axis")
       const { box: caption, stored } = drawn.layer("Spoke axis label")
-      const end = { x: x + w * 0.75, y: y + h * 0.25 }
+      const end = { x: x + w * across, y: y + h * down }
       expect(drawn.problems).toEqual([])
-      expect(drawn.layer("Spoke axis line").resolved.geometry).toMatchObject({
-        kind: "path",
-        d: `M${w / 2} ${h / 2}L${w * 0.75} ${h * 0.25}`,
-      })
+      const spoke = drawn.layer("Spoke axis line")
+      expect(spoke.resolved.geometry).toMatchObject({ kind: "line" })
+      expect(spoke.box.x).toBeCloseTo(Math.min(x + w / 2, end.x))
+      expect(spoke.box.y).toBeCloseTo(Math.min(y + h / 2, end.y))
+      expect(spoke.box.w).toBeCloseTo(w / 4)
+      expect(spoke.box.h).toBeCloseTo(h / 4)
       expect(propOf(stored, "text")?.chars).toBe("Coverage")
       if (side === "left") expect(caption.x + caption.w).toBeCloseTo(end.x)
       if (side === "right") expect(caption.x).toBeCloseTo(end.x)

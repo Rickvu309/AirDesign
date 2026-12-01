@@ -213,6 +213,7 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     note: "One site did not report label errors. Shares cover the 90 classified cases.",
     title: "",
   },
+  pictogram: { groups: [["Scheduled patients", [27]]], title: "27 patients missed their follow-up" },
   pie: {
     parts: [
       ["Online", 62],
@@ -232,6 +233,12 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     focus: "Orders delivered next day",
     title: "",
     suffix: "%",
+  },
+  radar: {
+    profiles: [
+      ["North", [72, 82, 78, 90, 80, 73]],
+      ["South", [80, 72, 79, 58, 48, 64]],
+    ],
   },
   "range-chart": {
     standalone: [
@@ -254,6 +261,7 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     title: "",
     subtitle: "Top 3 of 24 cities by share of online orders, FY26, %",
   },
+  sankey: { measureUnit: "kilowatt-hours", title: "Space heating used most of the heat" },
   scatter: {
     items: [
       ["Oslo", 2.1, 14.2],

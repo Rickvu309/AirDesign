@@ -1,0 +1,264 @@
+import { BlockPropertyError, blockRules, filled, items, keysOf, names, text, type Item } from "../block-props.js"
+import type { Child } from "../block-tree.js"
+import { chartFrame, digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({
+  w: 1160,
+  h: 480,
+  wide: 1500,
+  tall: 650,
+  stages: 4,
+  smallNodes: 4,
+  nodes: 6,
+  links: 16,
+  margin: 0.075,
+  labelInset: 0.005,
+  bar: 0.018,
+  top: 0.16,
+  bottom: 0.04,
+  flow: 0.35,
+  denseFlow: 0.31,
+  tolerance: 1e-10,
+})
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const unit = { kind: "linear", min: 0, max: 1 } as const
+const split = "Reorder the nodes or split the network."
+const alternate = "Use a stock-and-flow diagram for feedback, or split the network."
+const refuse = (field: string, fix: string): never => {
+  throw new BlockPropertyError(field, `sankey: ${fix}`)
+}
+
+function network(
+  stages: readonly string[],
+  nodes: readonly Item<"name" | "stage">[],
+  flows: readonly Item<"from" | "to" | "amount">[],
+) {
+  const byStage = stages.map((stage) => nodes.filter((node) => node.stage === stage))
+  if (
+    new Set(nodes.map(({ name }) => name)).size !== nodes.length ||
+    nodes.some(({ name, stage }) => name.trim() === "" || !stages.includes(stage))
+  )
+    refuse("nodes", "Give each node a different name and place it in a listed stage.")
+  if (byStage.some((each) => each.length === 0 || each.length > rules.nodes))
+    refuse("nodes", `Give each stage one to six nodes. ${split}`)
+
+  const stageOf = new Map(byStage.flatMap((each, stage) => each.map(({ name }) => [name, stage] as const)))
+  const rankOf = new Map(byStage.flatMap((each) => each.map(({ name }, rank) => [name, rank] as const)))
+  const keys = keysOf(nodes.map(({ name }) => name))
+  const seen = new Map<string, Set<string>>()
+  const links = flows
+    .map(({ from, to, amount }) => {
+      const value = Number(amount)
+      if (amount.trim() === "" || !Number.isFinite(value) || value <= 0)
+        refuse("flows", `Give each flow a positive amount in the same unit. ${alternate}`)
+      const stage = stageOf.get(from)
+      if (stage === undefined || stageOf.get(to) !== stage + 1)
+        return refuse("flows", `Join a named node to a named node in the next stage. ${alternate}`)
+      const destinations = seen.get(from) ?? new Set<string>()
+      if (destinations.has(to)) refuse("flows", "Combine repeated flows between the same pair into one amount.")
+      destinations.add(to)
+      seen.set(from, destinations)
+      return { from, to, value, stage, start: rankOf.get(from)!, end: rankOf.get(to)! }
+    })
+    .toSorted((a, b) => a.stage - b.stage || a.start - b.start || a.end - b.end)
+
+  if (links.some((a, at) => links.slice(at + 1).some((b) => a.stage === b.stage && a.start < b.start && a.end > b.end)))
+    refuse("flows", `These flows cross. ${split}`)
+
+  const totals = new Map(
+    nodes.map(({ name }, at) => {
+      const incoming = links.filter((link) => link.to === name).reduce((sum, link) => sum + link.value, 0)
+      const outgoing = links.filter((link) => link.from === name).reduce((sum, link) => sum + link.value, 0)
+      const value = Math.max(incoming, outgoing)
+      const stage = stageOf.get(name)!
+      if (value === 0 || !Number.isFinite(value))
+        refuse("flows", `Give ${name} a known, finite amount or leave that node out.`)
+      if (stage > 0 && stage < stages.length - 1 && Math.abs(incoming - outgoing) > value * rules.tolerance)
+        refuse(
+          "flows",
+          `Balance the incoming and outgoing amounts at ${name}. Give any loss or other exit its own node.`,
+        )
+      return [name, { value, key: keys[at]! }] as const
+    }),
+  )
+
+  return { byStage, links, totals }
+}
+
+export const sankey = defineBlock({
+  name: "sankey",
+  need: "prove",
+  purpose: "Trace a conserved quantity through stages from source to destination.",
+  guidance:
+    "Name two to four stages in process order. List nodes in top-to-bottom order within each stage, and use one unit for every amount. Balance each transfer, name losses as separate destinations, and use three stages at most in 4:3.",
+  layout: "graph",
+  minimum: ({ stages, nodes }) => ({
+    w: stages.length === rules.stages ? rules.wide : rules.w,
+    h: stages.some((stage) => nodes.filter((node) => node.stage === stage).length > rules.smallNodes)
+      ? rules.tall
+      : rules.h,
+  }),
+  props: {
+    title: text("Space heating used most of the heat supplied", titleMeaning),
+    subtitle: text("District heat supplied and delivered, East Wharf, winter 2025", subtitleMeaning),
+    measureUnit: filled("megawatt-hours", "the shared unit of measure for every flow"),
+    stages: names(
+      ["Heat sources", "Distribution", "Heat destinations"],
+      { min: 2, max: rules.stages },
+      "different stage names in process order. Split the network when it needs more stages",
+    ),
+    nodes: items(
+      ["stage", "name"],
+      [
+        { stage: "Heat sources", name: "Boilers" },
+        { stage: "Heat sources", name: "Heat pumps" },
+        { stage: "Distribution", name: "Heat loop" },
+        { stage: "Heat destinations", name: "Space heating" },
+        { stage: "Heat destinations", name: "Hot water" },
+        { stage: "Heat destinations", name: "Pipe loss" },
+      ],
+      { min: 2, max: rules.stages * rules.nodes },
+      [],
+      split,
+    ),
+    flows: items(
+      ["from", "to", "amount"],
+      [
+        { from: "Boilers", to: "Heat loop", amount: "70" },
+        { from: "Heat pumps", to: "Heat loop", amount: "30" },
+        { from: "Heat loop", to: "Space heating", amount: "65" },
+        { from: "Heat loop", to: "Hot water", amount: "25" },
+        { from: "Heat loop", to: "Pipe loss", amount: "10" },
+      ],
+      { min: 1, max: rules.links },
+      [],
+      alternate,
+    ),
+  },
+  variants: [],
+  advice: split,
+  build: ({ title, subtitle, measureUnit, stages, nodes, flows }, kit) => {
+    const { byStage, links, totals } = network(stages, nodes, flows)
+    const width = 1 - 2 * rules.margin
+    const stageLeft = (at: number) => rules.margin + ((width - rules.bar) * at) / (stages.length - 1)
+    const mass = Math.max(...byStage.map((each) => each.reduce((sum, { name }) => sum + totals.get(name)!.value, 0)))
+    if (!Number.isFinite(mass)) refuse("flows", "Use a larger unit for these amounts.")
+    const flowShare = byStage.some((each) => each.length >= rules.smallNodes) ? rules.denseFlow : rules.flow
+    const thickness = (amount: number) => (amount / mass) * flowShare
+    const bands = new Map(
+      byStage.flatMap((each, stage) => {
+        const filled = each.reduce((sum, { name }) => sum + thickness(totals.get(name)!.value), 0)
+        const gap = (1 - rules.top - rules.bottom - filled) / (each.length + 1)
+        let y = rules.top + gap
+        return each.map(({ name }) => {
+          const total = totals.get(name)!
+          const band = { ...total, x: stageLeft(stage), y, h: thickness(total.value) }
+          y += band.h + gap
+          return [name, band] as const
+        })
+      }),
+    )
+    const sent = new Map<string, number>()
+    const received = new Map<string, number>()
+    const ribbons = links.map(({ from, to, value }) => {
+      const source = bands.get(from)!
+      const target = bands.get(to)!
+      const before = sent.get(from) ?? 0
+      const after = received.get(to) ?? 0
+      const drawn = thickness(value)
+      if (drawn === 0) refuse("flows", `Use a named residual for flows too small to draw. ${split}`)
+      sent.set(from, before + drawn)
+      received.set(to, after + drawn)
+      const fromTop = source.y + before
+      const toTop = target.y + after
+      return kit.part(
+        "ribbon",
+        {
+          name: `Flow: ${source.key} to ${target.key}`,
+          from: fromTop,
+          to: toTop,
+          share: drawn,
+          emphasis: "emphasised",
+        },
+        { plot: { x: [source.x + rules.bar, target.x], y: [0, 1] } },
+      )
+    })
+    const digits = digitsOf(links.map(({ value }) => value))
+    const marks = nodes.flatMap(({ name }): readonly Child[] => {
+      const { key, x, y, h, value } = bands.get(name)!
+      const align = x === stageLeft(0) ? "left" : x === stageLeft(stages.length - 1) ? "right" : "center"
+      const labelAt =
+        x + (align === "left" ? rules.bar + rules.labelInset : align === "right" ? -rules.labelInset : rules.bar / 2)
+      return [
+        kit.part(
+          "segment",
+          { name: `Node: ${key}`, emphasis: "emphasised" },
+          { plot: { x: [x, x + rules.bar], y: [1 - y - h, 1 - y] }, sizing: { w: "fill", h: "fill" } },
+        ),
+        kit.part(
+          "label",
+          {
+            name: `Node label: ${key}`,
+            text: `${name}  **${shown(value, digits, "")}**`,
+            side: "above",
+            size: "caption",
+          },
+          { plot: { x: labelAt, y: 1 - y, align: `bottom-${align}` }, sizing: { w: "hug", h: "hug" } },
+        ),
+      ]
+    })
+    return chartFrame(
+      "Sankey",
+      "{layout.region.body.w}",
+      {
+        title,
+        subtitle: [subtitle, measureUnit].filter(Boolean).join(", "),
+      },
+      {
+        type: "frame",
+        name: "Exhibit",
+        props: { sizing: { w: "fill", h: "fill" }, layout: { mode: "plot", x: unit, y: unit, padding: flat } },
+        children: [
+          {
+            type: "frame",
+            name: "Flows",
+            props: { sizing: { w: "fill", h: "fill" }, layout: { mode: "plot", x: unit, y: unit, padding: flat } },
+            children: ribbons,
+          },
+          ...marks,
+          ...stages.map((stage, at) =>
+            kit.part(
+              "label",
+              {
+                name: `Stage: ${stage}`,
+                text: `**${stage}**`,
+                size: "caption",
+                emphasis: "muted",
+                fit: "hug",
+              },
+              {
+                plot: {
+                  x:
+                    stageLeft(at) +
+                    (at === 0
+                      ? rules.bar + rules.labelInset
+                      : at === stages.length - 1
+                        ? -rules.labelInset
+                        : rules.bar / 2),
+                  y: 1,
+                  align: at === 0 ? "top-left" : at === stages.length - 1 ? "top-right" : "top-center",
+                },
+              },
+            ),
+          ),
+        ],
+      },
+      kit,
+    )
+  },
+  fit: ({ drawn, variables }) => {
+    if (drawn.box.w >= rules.wide && Number(variables["layout.region.body.w"]) < rules.wide)
+      refuse("box", "A 4:3 slide fits three stages. Split a four-stage network across slides.")
+  },
+})

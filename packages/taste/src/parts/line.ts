@@ -18,7 +18,7 @@ export const line = definePart({
     points: points(),
     emphasis,
     dash: choice(["solid", "dash", "dot"], "solid"),
-    on: choice(["page", "columns", "emphasis"], "page"),
+    on: choice(["page", "columns", "emphasis", "comparison", "grid"], "page"),
   },
   variants: emphases,
   settings: {
@@ -29,9 +29,10 @@ export const line = definePart({
     },
     lit: "accent1",
     muted: { color: "text", opacity: "{part.line.faded}" },
+    grid: { color: "text", weight: "{part.line.weight.grid}", opacity: "{part.line.gridOpacity}" },
     onColumns: { color: "text", weight: "{part.line.weight.onColumns}" },
   },
-  build: ({ name, points: track, emphasis, dash, on }, { weights, lit, muted, onColumns }) => ({
+  build: ({ name, points: track, emphasis, dash, on }, { weights, lit, muted, onColumns, grid }) => ({
     type: "shape",
     name,
     props: {
@@ -42,18 +43,27 @@ export const line = definePart({
           kind: "solid",
           color: {
             var:
-              on === "emphasis"
-                ? "background"
-                : on === "columns"
+              on === "grid"
+                ? grid.color
+                : on === "comparison"
                   ? onColumns.color
-                  : emphasis === "muted"
-                    ? muted.color
-                    : lit,
+                  : on === "emphasis"
+                    ? "background"
+                    : on === "columns"
+                      ? onColumns.color
+                      : emphasis === "muted"
+                        ? muted.color
+                        : lit,
           },
         },
       ],
-      stroke: { weight: on === "page" ? weights[emphasis] : onColumns.weight, align: "center", dash },
-      ...(emphasis === "muted" ? { opacity: muted.opacity } : {}),
+      stroke: {
+        weight:
+          on === "grid" ? grid.weight : on === "page" || on === "comparison" ? weights[emphasis] : onColumns.weight,
+        align: "center",
+        dash,
+      },
+      ...(on === "grid" ? { opacity: grid.opacity } : emphasis === "muted" ? { opacity: muted.opacity } : {}),
     },
   }),
 })
