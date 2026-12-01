@@ -11,23 +11,29 @@ import { baseVariables } from "./variables.js"
 
 const wide = formats[0]!.size
 const standard = formats[1]!.size
+const blockCases = blocks()
 
-describe("blocks and parts", () => {
-  it("builds every block using only parts and layout frames, with unique sibling names", () => {
-    for (const { name, props, variants } of blocks())
+describe.each([...new Set(blockCases.map(({ need }) => need))])("%s blocks", (need) => {
+  const listed = blockCases.filter((block) => block.need === need)
+  const { theme } = styles[0]!
+  const neutral = style("neutral")!.theme
+
+  it.each(listed)(
+    "builds $name using only parts and layout frames, with unique sibling names",
+    ({ name, props, variants }) => {
       for (const variant of variants.length === 0 ? [undefined] : variants) {
         const input = variant !== undefined && "emphasis" in props ? { emphasis: variant } : {}
-        const { theme } = styles[0]!
         expect(block(name, input, { theme, size: wide })).toMatchObject({
           type: "frame",
           props: { origin: { block: name } },
         })
       }
-  })
+    },
+  )
 
-  it("holds every block's root at the minimum of the layout it draws, no larger than its own box", () => {
-    const { theme } = styles[0]!
-    for (const { name, forms } of blocks())
+  it.each(listed)(
+    "holds $name's root at the minimum of the layout it draws, no larger than its own box",
+    ({ name, forms }) => {
       for (const { name: format, size } of formats) {
         const { box, sizing, origin } = block(name, {}, { theme, size }).props as Props
         const { minimum } = forms.find(({ form }) => form === (origin.form ?? forms[0]!.form))!
@@ -37,12 +43,19 @@ describe("blocks and parts", () => {
         })
         expect(box.w >= minimum.w && box.h >= (minimum.h ?? 0), `${name} ${format}`).toBe(true)
       }
-  })
+    },
+  )
 
+  it.each(listed)("draws $name using parts and layout frames in a box too narrow for any form", ({ name }) => {
+    expect(() => block(name, {}, { theme: neutral, size: wide, room: { w: 1 } })).not.toThrow()
+  })
+})
+
+describe("blocks and parts", () => {
   const estimate = measureWith({})
   for (const { name: format, size } of formats)
     for (const { id, theme } of styles)
-      for (const { name, forms } of blocks())
+      for (const { name, forms } of blockCases)
         it(`draws every ${name} layout with no problems at its minimum in ${id} / ${format}`, () => {
           const { origin } = block(name, {}, { theme, size }).props as Props
           for (const { form, minimum } of forms) {
@@ -115,10 +128,6 @@ describe("the form a block draws for its box", () => {
     expect(refusal(undefined).message).toContain('airdesign_read_skill({ name: "kit" })')
     for (const name of ["timelin", "stacked-colum", "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz", undefined])
       expect(refusal(name).message.length).toBeLessThan(160)
-  })
-
-  it("draws every form of every block with parts and layout frames, down to a box too narrow for any", () => {
-    for (const { name } of blocks()) expect(() => block(name, {}, { theme, size: wide, room: { w: 1 } })).not.toThrow()
   })
 
   it("rebuilds from the form the block drew, and fits the new drawing to the block's box", () => {

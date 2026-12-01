@@ -31,14 +31,8 @@ describe("a block's props never share a name with insert's own fields", () => {
     expect(insertOwns).toEqual(expect.arrayContaining(["parent", "kind", "block", "after"]))
   })
 
-  it("leaves every block prop to the block, since insert spreads them beside its own fields", () => {
-    expect(
-      blocks().flatMap(({ name, props }) =>
-        Object.keys(props)
-          .filter((prop) => insertOwns.includes(prop))
-          .map((prop) => `${name}.${prop}`),
-      ),
-    ).toEqual([])
+  it.each(blocks())("leaves $name's props to the block when inserting it", ({ props }) => {
+    expect(Object.keys(props).filter((prop) => insertOwns.includes(prop))).toEqual([])
   })
 
   it("places an organisation profile and a before and after with named states through insert", async () => {

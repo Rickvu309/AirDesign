@@ -7,6 +7,8 @@ import { describe, expect, it } from "vitest"
 import { blocks, guide, guides, needs } from "./index.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
+const blockCases = blocks()
+const casesByNeed = new Map(Object.keys(needs).map((need) => [need, blockCases.filter((block) => block.need === need)]))
 
 function guideFoldersIn(dir: string, prefix = ""): string[] {
   const found: string[] = []
@@ -19,16 +21,19 @@ function guideFoldersIn(dir: string, prefix = ""): string[] {
 }
 
 const needLine = (need: string, when: string) => {
-  const count = blocks().filter((block) => block.need === need).length
+  const count = casesByNeed.get(need)?.length ?? 0
   return `- \`kit/${need}\` (${String(count)} ${count === 1 ? "block" : "blocks"}). ${when}`
 }
 
 const sha256 = (bytes: Uint8Array) => `sha256:${createHash("sha256").update(bytes).digest("hex")}`
 
 describe("guides", () => {
+  const all = guides()
+  const listed = all.map((each) => each.name)
+  const kit = all.find(({ name }) => name === "kit")
+
   it("reads every SKILL.md folder as a guide named by its path", () => {
-    const all = guides()
-    expect(all.map((each) => each.name)).toEqual(guideFoldersIn(filesDir))
+    expect(listed).toEqual(guideFoldersIn(filesDir))
     for (const each of all) {
       const raw = readFileSync(path.join(filesDir, each.name, "SKILL.md"), "utf8")
       expect(raw.startsWith(`---\nname: ${each.name.split("/").at(-1)!}\n`)).toBe(true)
@@ -47,43 +52,44 @@ describe("guides", () => {
         expect(each.markdown.startsWith(before!)).toBe(true)
         expect(each.markdown.endsWith(after!)).toBe(true)
         for (const [need, when] of Object.entries(needs)) expect(each.markdown).toContain(needLine(need, when))
-        for (const { name } of blocks()) expect(each.markdown).not.toContain(`\`${name}\``)
       } else expect(each.markdown).toBe(body)
     }
   })
 
-  it("lists each need's blocks on its own page, one line each", () => {
-    const listed = guides().map((each) => each.name)
-    for (const [need, when] of Object.entries(needs)) {
-      expect(listed).not.toContain(`kit/${need}`)
-      const page = guide(`kit/${need}`)
-      expect(page?.description).toBe(when)
-      const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
-      const held = blocks().filter((block) => block.need === need)
-      expect(lines).toEqual(held.map(({ name, layout, purpose }) => `- \`${name}\` (${layout}). ${purpose}`))
-    }
+  it.each(blockCases)("keeps $name off the kit's map of needs", ({ name }) => {
+    expect(kit?.markdown).not.toContain(`\`${name}\``)
+  })
+
+  it.each(Object.entries(needs))("lists %s blocks on their own page, one line each", (need, when) => {
+    expect(listed).not.toContain(`kit/${need}`)
+    const page = guide(`kit/${need}`)
+    expect(page?.description).toBe(when)
+    const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
+    const held = casesByNeed.get(need) ?? []
+    expect(lines).toEqual(held.map(({ name, layout, purpose }) => `- \`${name}\` (${layout}). ${purpose}`))
+  })
+
+  it("lists the bar and options table on their needs' pages", () => {
     expect(guide("kit/prove")?.markdown).toContain("- `bar` (plot). Rank categories.")
     expect(guide("kit/compare")?.markdown).toContain("- `options-table` (grid).")
   })
 
-  it("names no block after a need", () => {
-    for (const { name, need } of blocks()) {
-      expect(Object.keys(needs), name).not.toContain(name)
-      expect(Object.keys(needs), name).toContain(need)
-    }
+  it.each(blockCases)("names $name separately from its need", ({ name, need }) => {
+    expect(Object.keys(needs), name).not.toContain(name)
+    expect(Object.keys(needs), name).toContain(need)
   })
 
-  it("opens each block's details without adding it to the skill listing", () => {
-    const listed = guides().map((each) => each.name)
-    for (const { name, props } of blocks()) {
-      const detail = `kit/${name}`
-      expect(listed).not.toContain(detail)
-      const markdown = guide(detail)?.markdown
-      expect(markdown).toContain("Minimum box")
-      expect(markdown).toContain("Default box")
-      for (const [key, { type, default: value }] of Object.entries(props))
-        expect(markdown).toContain(`- \`${key}\` (${type}). Default \`${JSON.stringify(value)}\`.`)
-    }
+  it.each(blockCases)("opens $name's details without adding it to the skill listing", ({ name, props }) => {
+    const detail = `kit/${name}`
+    expect(listed).not.toContain(detail)
+    const markdown = guide(detail)?.markdown
+    expect(markdown).toContain("Minimum box")
+    expect(markdown).toContain("Default box")
+    for (const [key, { type, default: value }] of Object.entries(props))
+      expect(markdown).toContain(`- \`${key}\` (${type}). Default \`${JSON.stringify(value)}\`.`)
+  })
+
+  it("shows the bar's box bindings and refuses an inexact path", () => {
     expect(guide("kit/bar")?.markdown).toContain("Width `layout.region.bar.w`, height `layout.region.body.h`")
     expect(guide("kit/../bar")).toBeUndefined()
   })

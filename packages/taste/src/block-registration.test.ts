@@ -8,14 +8,10 @@ const moduleFiles = (folder: string) =>
     .filter((file) => file.endsWith(".ts") && file !== "index.ts")
     .map((file) => `${folder}${file}`)
 
-const exportsOf = async (folder: string) =>
-  (
-    await Promise.all(
-      moduleFiles(folder).map(async (file) =>
-        Object.values(await import(file)).map((value: unknown) => ({ file: file.slice(2), value })),
-      ),
-    )
-  ).flat()
+const exportsIn = async (file: string) =>
+  Object.values(await import(file)).map((value: unknown) => ({ file: file.slice(2), value }))
+
+const exportsOf = async (folder: string) => (await Promise.all(moduleFiles(folder).map(exportsIn))).flat()
 
 type Definition = (typeof definitions)[number]
 
@@ -35,8 +31,8 @@ const listedIn = new Map<unknown, string>(
 )
 
 describe("block registration", () => {
-  it("lists every block file in the list of its need", async () => {
-    const unlisted = (await exportsOf("./blocks/"))
+  it.each(moduleFiles("./blocks/"))("lists the blocks in %s under their needs", async (file) => {
+    const unlisted = (await exportsIn(file))
       .flatMap(({ value }) => (isBlock(value) ? [value] : []))
       .filter((block) => listedIn.get(block) !== block.need)
       .map(({ name, need }) => `${name} is not in src/blocks/by-need/${need}.ts`)
