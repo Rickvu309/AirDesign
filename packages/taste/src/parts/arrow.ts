@@ -12,6 +12,7 @@ export const arrow = definePart({
     to: text(""),
     direction: choice(directions, "right"),
     emphasis,
+    heads: choice(["one", "both"], "one"),
     label: text(""),
     ends: choice(lineEnds, "touch"),
   },

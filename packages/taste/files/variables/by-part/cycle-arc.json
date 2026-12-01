@@ -1,4 +1,5 @@
 {
+  "part.cycle-arc.gap": "{space.125}",
   "part.cycle-arc.weight.default": "{stroke.regular}",
   "part.cycle-arc.weight.emphasised": "{stroke.heavy}",
   "part.cycle-arc.weight.muted": "{stroke.thin}"

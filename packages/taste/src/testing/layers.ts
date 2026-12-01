@@ -16,6 +16,7 @@ export type Layer = {
   readonly stroke?: number
   readonly shape?: string
   readonly path?: string
+  readonly hasArrowhead?: boolean
 }
 export type TextLayer = Layer & {
   readonly fontSize: number
@@ -65,6 +66,8 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
       const geometry = node.geometry
       const shape = geometry === null ? {} : { shape: geometry.kind === "preset" ? geometry.name : geometry.kind }
       const path = geometry?.kind === "path" ? { path: geometry.d } : {}
+      const arrowhead =
+        geometry?.kind === "line" ? { hasArrowhead: geometry.arrows.some((arrow) => arrow !== "none") } : {}
       const layer = {
         id: node.id,
         name: doom.propOf(stored, "name") ?? "",
@@ -74,6 +77,7 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
         ...stroke,
         ...shape,
         ...path,
+        ...arrowhead,
       }
       return [layer, ...flat(node.children, box, node.id)]
     })

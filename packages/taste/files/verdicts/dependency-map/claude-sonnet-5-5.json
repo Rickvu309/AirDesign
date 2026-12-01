@@ -1,0 +1,744 @@
+{
+  "block": "dependency-map",
+  "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
+  "checklist": "sha256:1d5043460120eebb8129ca51487449988dabd1c3900b404c420d49aa2e7b2405",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "dependency-map-direction": {
+        "answer": "yes",
+        "evidence": "Arrows run from Booking portal down to Booking service and on to Identity service and Availability index; the caption says arrows point to what an item depends on."
+      },
+      "dependency-map-mutual": {
+        "answer": "yes",
+        "evidence": "Identity service and Key store are joined by one line with arrowheads at both ends."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "No boundaries or layers drawn, so the rule does not apply."
+      },
+      "dependency-map-transitive": {
+        "answer": "yes",
+        "evidence": "Availability index is reached directly from Booking portal by the long right-hand arrow and also via Booking service; both paths are drawn."
+      },
+      "dependency-map-root": {
+        "answer": "yes",
+        "evidence": "Booking portal is highlighted blue at the top and the caption states the arrow direction."
+      },
+      "dependency-map-limit": {
+        "answer": "yes",
+        "evidence": "Five nodes and six links."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node has a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no meaning; all plain rectangles."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Only the root is blue, the rest pale grey; no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold text on pale grey and light blue boxes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title 'Booking portal dependencies' at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; 3 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; it opens with the subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit inside the boxes they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain node names, used once each."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name is 'Availability index', which fits."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale boxes; the slate caption is above 4.5:1."
+      }
+    },
+    "consulting": {
+      "dependency-map-direction": {
+        "answer": "yes",
+        "evidence": "Arrows run from dependent to dependency, portal to service to identity and availability, and the caption says so."
+      },
+      "dependency-map-mutual": {
+        "answer": "yes",
+        "evidence": "Identity service and Key store share a two-headed arrow."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "No boundaries drawn."
+      },
+      "dependency-map-transitive": {
+        "answer": "yes",
+        "evidence": "Availability index has both the direct arrow from portal and the one from Booking service."
+      },
+      "dependency-map-root": {
+        "answer": "yes",
+        "evidence": "Booking portal is the periwinkle root and the caption gives the direction."
+      },
+      "dependency-map-limit": {
+        "answer": "yes",
+        "evidence": "Five nodes, six links."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes named."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Root in periwinkle, others light grey; no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; 3 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit inside their boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Node labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on light boxes; grey caption is around 5:1."
+      }
+    },
+    "editorial": {
+      "dependency-map-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads land on what each item depends on, as the caption states."
+      },
+      "dependency-map-mutual": {
+        "answer": "yes",
+        "evidence": "Identity service and Key store have arrowheads at both ends of one connector."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "No boundaries used."
+      },
+      "dependency-map-transitive": {
+        "answer": "yes",
+        "evidence": "Availability index is reached directly and via Booking service, both drawn."
+      },
+      "dependency-map-root": {
+        "answer": "yes",
+        "evidence": "Terracotta Booking portal is the root, with a direction caption."
+      },
+      "dependency-map-limit": {
+        "answer": "yes",
+        "evidence": "Five nodes and six links."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes carry a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Terracotta root, beige others; no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on beige and terracotta."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names inside their boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on beige; brown-grey caption around 5:1 on cream."
+      }
+    },
+    "midnight": {
+      "dependency-map-direction": {
+        "answer": "yes",
+        "evidence": "Arrows run from dependent to dependency and the caption states it."
+      },
+      "dependency-map-mutual": {
+        "answer": "yes",
+        "evidence": "Identity service and Key store have a two-headed connector."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "No boundaries."
+      },
+      "dependency-map-transitive": {
+        "answer": "yes",
+        "evidence": "Both the direct portal-to-Availability arrow and the one via Booking service are drawn."
+      },
+      "dependency-map-root": {
+        "answer": "yes",
+        "evidence": "Blue Booking portal is the root with a direction caption."
+      },
+      "dependency-map-limit": {
+        "answer": "yes",
+        "evidence": "Five nodes, six links."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes named in white bold."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue root, dark navy others; no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy and mid blue."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit inside their boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on navy; the muted grey-blue caption is well over 4.5:1."
+      }
+    },
+    "neutral": {
+      "dependency-map-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads point at what each item depends on; caption confirms."
+      },
+      "dependency-map-mutual": {
+        "answer": "yes",
+        "evidence": "Identity service and Key store share a two-headed arrow."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "No boundaries."
+      },
+      "dependency-map-transitive": {
+        "answer": "yes",
+        "evidence": "Availability index has both a direct and an indirect arrow."
+      },
+      "dependency-map-root": {
+        "answer": "yes",
+        "evidence": "Periwinkle Booking portal is the root with a direction caption."
+      },
+      "dependency-map-limit": {
+        "answer": "yes",
+        "evidence": "Five nodes, six links."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes named."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Periwinkle root, light grey others; no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on pale fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names inside boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on light boxes; grey caption around 5:1."
+      }
+    },
+    "technical": {
+      "dependency-map-direction": {
+        "answer": "yes",
+        "evidence": "Arrows point from dependent to dependency; caption states it."
+      },
+      "dependency-map-mutual": {
+        "answer": "yes",
+        "evidence": "Identity service and Key store joined by a connector with two arrowheads."
+      },
+      "dependency-map-boundaries": {
+        "answer": "yes",
+        "evidence": "No boundaries."
+      },
+      "dependency-map-transitive": {
+        "answer": "yes",
+        "evidence": "Direct arrow from portal to Availability index plus the path via Booking service."
+      },
+      "dependency-map-root": {
+        "answer": "yes",
+        "evidence": "Steel-blue Booking portal root and a direction caption."
+      },
+      "dependency-map-limit": {
+        "answer": "yes",
+        "evidence": "Five nodes, six links."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nodes named."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue root, pale others; no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on pale and steel-blue fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on near-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names inside boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on pale boxes; slate caption above 4.5:1."
+      }
+    }
+  }
+}

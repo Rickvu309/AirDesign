@@ -1,0 +1,143 @@
+{
+  "name": "dependency-map",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Show what selected items depend on, using directed arrows from each dependent to its prerequisite. Use a sequence diagram for time-ordered messages and a critical path for a finish date driven by scheduled work.",
+  "references": [
+    {
+      "title": "Microsoft Learn, NuGet Package Dependency Resolution",
+      "url": "https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution",
+      "page": null,
+      "what was measured": "Direct dependency wins, first worked graph. Four node boxes (application, A, and two B occurrences), three directed connectors. Raster 600 × 234. Width per typical package node about 165 px, layer pitch about 210 px."
+    },
+    {
+      "title": "Microsoft Learn, NuGet Package Dependency Resolution",
+      "url": "https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution",
+      "page": null,
+      "what was measured": "Direct dependency wins, ignored transitive branch graph. Five drawn node boxes and four directed connectors; the two C occurrences belong to different branches. Raster 800 × 231."
+    },
+    {
+      "title": "Microsoft Learn, NuGet Package Dependency Resolution",
+      "url": "https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution",
+      "page": null,
+      "what was measured": "Direct dependency wins, application adds a direct package constraint. Six drawn node boxes and five directed connectors. Raster 800 × 322."
+    },
+    {
+      "title": "Microsoft Learn, Dependency Diagrams: Reference",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/modeling/layer-diagrams-reference?view=visualstudio",
+      "page": null,
+      "what was measured": "Elements on dependency diagrams. Eight named layers (three parent and five nested); six dependency arrow shafts, two of which are double-headed. Exclude the anchored task comment and numbered annotation leaders. Raster 471 × 284."
+    }
+  ],
+  "rules": [
+    {
+      "id": "dependency-map-direction",
+      "rule": "Does each arrow run from the dependent item at its tail to the item it depends on at its head?",
+      "source": {
+        "id": "W3R-EX-OMG-UML-DEPENDENCY",
+        "section": "7.7.4 Notation (\"The model Element at the tail of the arrow (the client) depends on the model Element at the arrowhead (the supplier)\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dependency-map-mutual",
+      "rule": "Where the dependence is mutual, does the diagram show both directions visibly?",
+      "source": {
+        "id": "W3-EP-MS-DEPENDENCY",
+        "section": "Read a Dependency Diagram / Dependency and Bidirectional Dependency"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dependency-map-boundaries",
+      "rule": "Where boundaries are used, are the contained items visibly grouped inside the named layer to which they belong?",
+      "source": {
+        "id": "W3-EP-MS-DEPENDENCY",
+        "section": "Read a Dependency Diagram / Layer"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "dependency-map-transitive",
+      "rule": "Where an item is reached both directly and through another item, are both paths drawn, so the reader can tell a direct prerequisite from an indirect one?",
+      "source": {
+        "id": "W3-EP-NUGET-DEPENDENCY",
+        "section": "Measured, no published source. The three NuGet “Direct dependency wins” figures draw the direct and the transitive path to the same package (3 of 4 references; the Visual Studio layer diagram has no transitive case). The page states a resolution rule, not a drawing rule."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "dependency-map-root",
+      "rule": "Is there one named item or family whose dependencies the reader can trace, with the direction of arrows stated on the exhibit?",
+      "source": {
+        "id": "W3-EP-NUGET-DEPENDENCY",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "dependency-map-limit",
+      "rule": "Does the map fit within twelve item nodes and sixteen links, with a labelled expansion for any omitted group?",
+      "source": {
+        "id": "W3-EP-NUGET-DEPENDENCY",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 840 × 568 px",
+      "expected": "Place the sample at 840 × 568 px. Refuse a smaller width or height and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Draw one directed dependency. If the relationship is mutual, make both directions explicit."
+    },
+    {
+      "case": "Twelve nodes and sixteen links (the most)",
+      "expected": "Use up to four ranks of three. Keep branch paths traceable at their crossings. Refuse a larger link set or any graph whose labels cannot reserve lanes."
+    },
+    {
+      "case": "Long item name",
+      "expected": "Wrap to two lines, or show a recognizable short name with a key tying it to the full component."
+    },
+    {
+      "case": "Missing or unresolved prerequisite",
+      "expected": "If it is a known unresolved dependency, show a named unresolved node. If the dependent or direction is unknown, ask for it before drawing the relationship."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse and ask for one dependency neighborhood or split by subsystem. Use critical path when durations and a completion date are the point."
+    }
+  ],
+  "measures": [
+    {
+      "id": "dependency-map-nodes",
+      "what": "Drawn dependency nodes",
+      "how": "Count each named dependent or prerequisite occurrence. Count explicitly named parent layers, excluding notes and callouts.",
+      "min": 4,
+      "max": 8,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 4, 5, 6, 8. Descriptive of software examples."
+    },
+    {
+      "id": "dependency-map-links",
+      "what": "Drawn dependency connector shafts",
+      "how": "Count each dependency connector once. Exclude callout leaders. A bidirectional shaft counts once.",
+      "min": 3,
+      "max": 6,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 3, 4, 5, 6. Descriptive of software examples."
+    },
+    {
+      "id": "dependency-map-arrowed-links",
+      "what": "Dependency shafts with a visible directional head",
+      "how": "Divide connector shafts with one or more arrowheads by all dependency shafts, then multiply by 100.",
+      "min": 100,
+      "max": 100,
+      "unit": "%",
+      "basis": "OMG UML 2.5.1 §7.7.4 and Microsoft Learn Dependency Diagrams Reference, dependency and bidirectional dependency notation."
+    }
+  ]
+}

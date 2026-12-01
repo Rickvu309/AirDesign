@@ -1,6 +1,16 @@
 {
   "base": {
+    "layout.region.causalLoop.h": 584,
+    "layout.region.conceptMap.h": 640,
+    "layout.region.dependencyMap.h": 568,
+    "sizing.causalLoop.ring": 448,
+    "sizing.causalLoop.variable": 224,
+    "sizing.causalLoop.width": 1240,
+    "sizing.conceptMap.node": 224,
+    "sizing.conceptMap.width": 1120,
     "sizing.decision": 128,
+    "sizing.dependencyMap.node": 248,
+    "sizing.dependencyMap.width": 1080,
     "sizing.hub": 456,
     "sizing.hub.item": 228,
     "sizing.node": 440,
