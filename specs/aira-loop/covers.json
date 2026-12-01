@@ -14,14 +14,14 @@
         "closeRuns",
         "changes"
       ],
-      "digest": "bca0a63ceadb",
-      "blob": "ee909f1764e8e8f132602384ec1697095b28e28d"
+      "digest": "96a349b2d342",
+      "blob": "59278273ef3cd109fa23cc4acac30e5790720b86"
     },
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "08d6801fd33a",
-      "blob": "31545dde53fe67f759021314711ebf16198e90d8"
+      "digest": "13ee050b1d84",
+      "blob": "23d4ebfd776c5b25ce5df6c9a1fe3d6daad7690c"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",
