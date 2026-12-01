@@ -180,7 +180,7 @@ const places: ReadonlySet<string> = new Set([
   "two-by-two quadrants",
 ])
 
-const withoutRepeatedItems: ReadonlySet<string> = new Set([
+const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "30-60-90",
   "callout-box",
   "customer-quote",
@@ -203,6 +203,7 @@ const withoutRepeatedItems: ReadonlySet<string> = new Set([
   "statement",
   "swot",
   "two-by-two",
+  "value-map",
   "video",
 ])
 
@@ -224,7 +225,7 @@ describe("every block's rebuild keeps a hand edit with the item it was made on",
         }
       }
       expect(checked > 0, `${name}: no insert, delete or reorder of its items could be checked`).toBe(
-        !withoutRepeatedItems.has(name),
+        !withoutRepeatedItemText.has(name),
       )
     })
 })

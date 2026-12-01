@@ -28,6 +28,7 @@
   "color.ramp.diverging.3": "text+78",
   "color.ramp.diverging.4": "accent1+50",
   "color.ramp.diverging.5": "accent1-25",
+  "color.ramp.diverging.lower": "negative+14",
   "color.ramp.empty": "text+35",
   "size.16": 16,
   "size.18": 18,

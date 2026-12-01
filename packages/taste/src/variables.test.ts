@@ -32,7 +32,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("color.status", ["positive", "negative", "total", "caution", "neutral"]),
     ...each("color.series", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, "muted"]),
     ...each("color.ramp.sequential", [1, 2, 3, 4, 5]),
-    ...each("color.ramp.diverging", [1, 2, 3, 4, 5]),
+    ...each("color.ramp.diverging", [1, 2, 3, 4, 5, "lower"]),
     "color.ramp.empty",
   ],
   fontFamily: each("font", ["heading", "body", "mono"]),

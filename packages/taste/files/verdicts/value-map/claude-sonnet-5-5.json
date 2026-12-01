@@ -1,0 +1,528 @@
+{
+  "block": "value-map",
+  "definition": "sha256:704e50ba2f000aebadfd7be06214ce946d5fed6c529bc0114f7996e170abae33",
+  "checklist": "sha256:5d6de1f7514e2dcbfc9ed8d19f16f67299993bb6d8e749b08ec2af23d6bf5af4",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "value-map-place": {
+        "answer": "yes",
+        "evidence": "Title 'Working from home peaks in South East England' names where values run high; dark navy on the south east"
+      },
+      "value-map-rate": {
+        "answer": "yes",
+        "evidence": "Key titled 'Employees, %' so the mapped quantity is a share"
+      },
+      "value-map-bands": {
+        "answer": "yes",
+        "evidence": "Key shows five ordered bands 15.0 to 19.9% up to 35.0 to 40.0% plus No data"
+      },
+      "value-map-midpoint": {
+        "answer": "yes",
+        "evidence": "Single-hue light-to-dark blue sequence, not diverging, so no midpoint needed"
+      },
+      "value-map-one-period-change": {
+        "answer": "yes",
+        "evidence": "Shows one year, 2025, not a two-period comparison"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left above the map"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says peak is South East England, which is the darkest region"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is seven words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Working from home peaks', the key point"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (employees mainly working from home), coverage (UK region), period 2025 and unit %"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, rule does not apply"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, rule does not apply"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and slate-grey subtitle on white are clearly above 4.5:1"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Key heading 'Employees, %' and band labels make clear what the colours mean"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Key says 'Employees' matching the subtitle's 'Employees'"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All key and title text is horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; band labels are short"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars in this image"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans serif face"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; only '%'"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white background"
+      }
+    },
+    "consulting": {
+      "value-map-place": {
+        "answer": "yes",
+        "evidence": "Title names South East England as the peak; darkest blue sits there"
+      },
+      "value-map-rate": {
+        "answer": "yes",
+        "evidence": "Key 'Employees, %' is a share"
+      },
+      "value-map-bands": {
+        "answer": "yes",
+        "evidence": "Five ordered bands from 15.0 to 19.9% to 35.0 to 40.0%"
+      },
+      "value-map-midpoint": {
+        "answer": "yes",
+        "evidence": "Sequential blue scale, not diverging"
+      },
+      "value-map-one-period-change": {
+        "answer": "yes",
+        "evidence": "Single period 2025 only"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title above the map"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states peak in South East England, visible as darkest region"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Working from home peaks'"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measure, UK region coverage, 2025, %"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and mid-grey subtitle on white, above 4.5:1"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Key heading and band ranges are clear"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Employees' in key matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black key text on white"
+      }
+    },
+    "editorial": {
+      "value-map-place": {
+        "answer": "yes",
+        "evidence": "Title says working from home peaks in South East England; darkest brown there"
+      },
+      "value-map-rate": {
+        "answer": "yes",
+        "evidence": "Key 'Employees, %' shows a share"
+      },
+      "value-map-bands": {
+        "answer": "yes",
+        "evidence": "Five ordered brown bands from 15.0 to 19.9% to 35.0 to 40.0%"
+      },
+      "value-map-midpoint": {
+        "answer": "yes",
+        "evidence": "Single-hue sequence, not diverging"
+      },
+      "value-map-one-period-change": {
+        "answer": "yes",
+        "evidence": "One year, 2025, no two-period comparison"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title on cream background"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the darkest region shown"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Subject and verb come first"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle lists measure, UK region, 2025, %"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and dark grey subtitle on cream, well above 4.5:1"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Key heading 'Employees, %' identifies the mapped measure"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Employees' matches subtitle wording"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on cream"
+      }
+    },
+    "midnight": {
+      "value-map-place": {
+        "answer": "yes",
+        "evidence": "Title names South East England as the peak; lightest region on the dark map"
+      },
+      "value-map-rate": {
+        "answer": "yes",
+        "evidence": "Key 'Employees, %' is a share"
+      },
+      "value-map-bands": {
+        "answer": "yes",
+        "evidence": "Five ordered bands from 15.0 to 19.9% to 35.0 to 40.0%"
+      },
+      "value-map-midpoint": {
+        "answer": "yes",
+        "evidence": "Sequential single-hue scale, not diverging"
+      },
+      "value-map-one-period-change": {
+        "answer": "yes",
+        "evidence": "One period, 2025"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title on dark navy"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the South East peak, shown as the brightest region"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key point opens the title"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, UK region, 2025, %"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light blue-grey subtitle on near-black navy, high contrast"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Key heading and band ranges identify the measure"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Employees' matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White key text on dark navy"
+      }
+    },
+    "neutral": {
+      "value-map-place": {
+        "answer": "yes",
+        "evidence": "Title says peak is in South East England; darkest navy region is there"
+      },
+      "value-map-rate": {
+        "answer": "yes",
+        "evidence": "Key 'Employees, %' is a share"
+      },
+      "value-map-bands": {
+        "answer": "yes",
+        "evidence": "Five ordered bands 15.0 to 19.9% through 35.0 to 40.0%"
+      },
+      "value-map-midpoint": {
+        "answer": "yes",
+        "evidence": "Sequential blue scale, not diverging"
+      },
+      "value-map-one-period-change": {
+        "answer": "yes",
+        "evidence": "Only 2025 shown"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the map"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the visible peak in the south east"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with the topic and verb"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, UK region, 2025, %"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Key heading identifies the measure"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Employees' matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white"
+      }
+    },
+    "technical": {
+      "value-map-place": {
+        "answer": "yes",
+        "evidence": "Title names South East England as the peak; darkest navy region is there"
+      },
+      "value-map-rate": {
+        "answer": "yes",
+        "evidence": "Key 'Employees, %' is a share"
+      },
+      "value-map-bands": {
+        "answer": "yes",
+        "evidence": "Five ordered bands from 15.0 to 19.9% to 35.0 to 40.0%"
+      },
+      "value-map-midpoint": {
+        "answer": "yes",
+        "evidence": "Sequential navy scale, not diverging"
+      },
+      "value-map-one-period-change": {
+        "answer": "yes",
+        "evidence": "Single year 2025"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title above the map"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the South East peak visible on the map"
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words"
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information opens the title"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, UK region, 2025, %"
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Key heading and ranges identify the measure"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Employees' matches subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal"
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars"
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif labels"
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on near-white"
+      }
+    }
+  }
+}

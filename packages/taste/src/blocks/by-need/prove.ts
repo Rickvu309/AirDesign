@@ -2,6 +2,7 @@ import { area } from "../area.js"
 import { bar } from "../bar.js"
 import { boxPlot } from "../box-plot.js"
 import { bubble } from "../bubble.js"
+import { bubbleMap } from "../bubble-map.js"
 import { bumpChart } from "../bump-chart.js"
 import { butterfly } from "../butterfly.js"
 import { calendarHeatMap } from "../calendar-heat-map.js"
@@ -40,6 +41,7 @@ import { table } from "../table.js"
 import { targetAgainstActual } from "../target-against-actual.js"
 import { tornado } from "../tornado.js"
 import { treemap } from "../treemap.js"
+import { valueMap } from "../value-map.js"
 import { varianceChart } from "../variance-chart.js"
 import { waffle } from "../waffle.js"
 import { waterfall } from "../waterfall.js"
@@ -49,6 +51,7 @@ export const prove = [
   bar,
   boxPlot,
   bubble,
+  bubbleMap,
   bumpChart,
   butterfly,
   calendarHeatMap,
@@ -87,6 +90,7 @@ export const prove = [
   targetAgainstActual,
   tornado,
   treemap,
+  valueMap,
   varianceChart,
   waffle,
   waterfall,

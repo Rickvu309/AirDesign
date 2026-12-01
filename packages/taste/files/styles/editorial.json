@@ -137,6 +137,7 @@
     "color.ramp.sequential.3": "accent1+30",
     "color.ramp.diverging.1": "accent1-25",
     "color.ramp.diverging.2": "accent1+45",
+    "color.ramp.diverging.lower": "accent1+12",
     "color.ramp.diverging.3": "text+75",
     "color.ramp.diverging.4": "accent5+45",
     "color.ramp.diverging.5": "accent5-25"
@@ -151,6 +152,7 @@
       "variables": {
         "color.ramp.diverging.1": "accent5-25",
         "color.ramp.diverging.2": "accent5+45",
+        "color.ramp.diverging.lower": "accent5+12",
         "color.ramp.diverging.4": "accent1+45",
         "color.ramp.diverging.5": "accent1-25"
       }

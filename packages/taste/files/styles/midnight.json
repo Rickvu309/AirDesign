@@ -139,6 +139,7 @@
     "color.ramp.sequential.5": "accent1+45",
     "color.ramp.diverging.1": "negative",
     "color.ramp.diverging.2": "negative-35",
+    "color.ramp.diverging.lower": "negative-18",
     "color.ramp.diverging.3": "background2+18",
     "color.ramp.diverging.4": "accent1-40",
     "color.ramp.diverging.5": "accent1",

@@ -22,7 +22,8 @@ export const region = definePart({
   props: {
     name: text("Region"),
     outline,
-    fill: choice(["land", "missing", ...rampFills], "land"),
+    fill: choice(["land", "missing", ...rampFills, "diverging lower"], "land"),
+    edge: choice(["local", "map"], "local"),
     emphasis,
   },
   variants: emphases,
@@ -35,11 +36,12 @@ export const region = definePart({
     focusWeight: "{part.region.focus.weight}",
     fills: {
       ...fillSettings("region"),
+      "diverging lower": "{part.region.diverging.lower}",
       land: "{part.region.land}",
       missing: "{part.region.missing}",
     },
   },
-  build: ({ name, outline, fill, emphasis }, settings) => ({
+  build: ({ name, outline, fill, edge, emphasis }, settings) => ({
     type: "shape",
     name,
     props: {
@@ -47,11 +49,16 @@ export const region = definePart({
       box: { x: 0, y: 0, w: settings.width, h: settings.height, rotation: 0, flipH: false, flipV: false },
       sizing: { w: "fixed", h: "fixed" },
       fills: [{ kind: "solid", color: settings.fills[fill] }],
-      strokes: [{ kind: "solid", color: emphasis === "emphasised" ? settings.focus : settings.border }],
+      strokes: [
+        {
+          kind: "solid",
+          color: emphasis === "emphasised" || edge === "map" ? settings.focus : settings.border,
+        },
+      ],
       stroke: {
         weight: emphasis === "emphasised" ? settings.focusWeight : settings.borderWeight,
         align: "center",
-        dash: "solid",
+        dash: edge === "map" && fill === "missing" ? "dash" : "solid",
       },
     },
   }),
