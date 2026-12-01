@@ -33,6 +33,12 @@ export function problemNote(fold: doom.Doom, problem: Measured): string {
       return `${node}: its words and ${problem.with} overlap over ${String(w)}x${String(h)} px at ${String(x)},${String(y)}; move one clear of the other.`
     }
     case "line-crosses-text":
+      if (problem.part === "bar")
+        return problem.with === node
+          ? `A segment of ${named(fold, node)} crowds its own label. Move the label along the line.`
+          : `Move ${named(fold, problem.with)} clear of the label on ${named(fold, node)}.`
+      if (problem.with === node)
+        return `The arrowhead on ${named(fold, node)} crowds its own label. Move the label along the line or shorten it.`
       return `Move ${named(fold, problem.with)} so it no longer crosses ${named(fold, node)}.`
     case "rule-crosses-text":
       return `${named(fold, node)}: the thin rule ${named(fold, problem.with)} runs through its words; use fewer words or a wider box so they clear the rule.`

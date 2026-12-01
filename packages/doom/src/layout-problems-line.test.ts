@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { rules } from "./testing/problem-rules.js"
 import { type TreeNode, doomFromTree } from "./doom-tree.js"
 import { layoutProblems } from "./layout-problems.js"
-import { block, label, measure, plainTheme, spot } from "./testing/doom-fixtures-art.js"
+import { block, label, measure, plainTheme, spot, words } from "./testing/doom-fixtures-art.js"
 
 function rule(
   name: string,
@@ -34,6 +34,55 @@ function found(children: readonly TreeNode[]) {
 }
 
 describe("layout problems: strokes through words", () => {
+  it("reports an end arrowhead over the last letter of its own label", () => {
+    const { ids, problems } = found([
+      {
+        type: "shape",
+        name: "Connector",
+        props: {
+          box: spot(100, 120, 120, 0),
+          geometry: {
+            kind: "line",
+            start: { x: 100, y: 120 },
+            end: { x: 220, y: 120 },
+            route: "straight",
+            arrows: ["none", "triangle"],
+            labelAt: 0.6,
+          },
+          text: words("complement"),
+          strokes: [{ kind: "solid", color: { var: "text" } }],
+        },
+      },
+    ])
+    expect(problems).toEqual([{ code: "line-crosses-text", node: ids.Connector, with: ids.Connector }])
+  })
+
+  it.each([1, 0])("reports an arrowhead over text in its attached box with shaft opacity %s", (opacity) => {
+    const { ids, problems } = found([
+      {
+        ...block("End", 100, 50, { box: spot(300, 100, 100, 50) }),
+        children: [label("Last label", "Off", { box: spot(45, 10, 50, 30) })],
+      },
+      {
+        type: "shape",
+        name: "Connector",
+        props: (ids) => ({
+          box: spot(150, 125, 200, 0),
+          geometry: {
+            kind: "line",
+            start: { x: 150, y: 125 },
+            end: { node: ids.End!, site: "c" },
+            route: "straight",
+            arrows: ["none", "arrow"],
+          },
+          strokes: [{ kind: "solid", color: { var: "text" }, opacity }],
+          stroke: { weight: 3, align: "center", dash: "solid" },
+        }),
+      },
+    ])
+    expect(problems).toEqual([{ code: "line-crosses-text", node: ids["Last label"], with: ids.Connector }])
+  })
+
   it("reports a one-pixel rule across words in a table row, naming the actual layers", () => {
     const { ids, problems } = found([
       {
@@ -91,7 +140,7 @@ describe("layout problems: strokes through words", () => {
       label("Crossed label", "Via", { box: spot(220, 110, 60, 30) }),
       arrow,
     ])
-    expect(problems).toMatchObject([{ code: "line-crosses-text", node: ids["Crossed label"], with: ids.Connector }])
+    expect(problems).toEqual([{ code: "line-crosses-text", node: ids["Crossed label"], with: ids.Connector }])
   })
 
   it("allows a leader ending at its label and a rule crossing only the label box padding", () => {

@@ -40,7 +40,7 @@ export function strokeRoute(points: readonly Point[], radius: number, dash: read
   }
 }
 
-function windowOn(from: Point, to: Point, box: Rect, extra = 0): readonly [number, number] | null {
+export function windowOn(from: Point, to: Point, box: Rect, extra = 0): readonly [number, number] | null {
   let enter = 0
   let leave = 1
   for (const [start, end, low, high] of [
@@ -61,7 +61,7 @@ function windowOn(from: Point, to: Point, box: Rect, extra = 0): readonly [numbe
   return [enter, leave]
 }
 
-function touchesInk(from: Point, to: Point, ink: Rect, radius: number): boolean {
+export function touchesInk(from: Point, to: Point, ink: Rect, radius: number): boolean {
   if (windowOn(from, to, ink) !== null) return true
   const x = ink.x + ink.w
   const y = ink.y + ink.h
@@ -111,4 +111,30 @@ export function routeCrosses(stroke: StrokeRoute, ink: Rect, inset: number): boo
 export function strokeCrosses(stroke: StrokeRoute, ink: Rect, inset: number): boolean {
   const { points } = stroke
   return endsIn(ink, points[0]) === endsIn(ink, points.at(-1)) && routeCrosses(stroke, ink, inset)
+}
+
+type Axis = "x" | "y"
+const aligned = (one: number, two: number) => Math.abs(one - two) < 1e-6
+
+function segmentAxis(from: Point, to: Point): Axis | undefined {
+  if (aligned(from.x, to.x)) return aligned(from.y, to.y) ? undefined : "y"
+  return aligned(from.y, to.y) ? "x" : undefined
+}
+
+export function routeAxisAt(points: readonly Point[], at: Point): Axis | undefined {
+  const axes = new Set<Axis>()
+  for (const [index, to] of points.entries()) {
+    const from = points[index - 1]
+    if (from === undefined || !aligned(distanceToSegment(at, from, to), 0)) continue
+    const axis = segmentAxis(from, to)
+    if (axis !== undefined) axes.add(axis)
+  }
+  return axes.size === 1 ? axes.values().next().value : undefined
+}
+
+export function barCrosses({ segments, radius, dash }: StrokeRoute, label: Rect, axis: Axis): boolean {
+  const across = axis === "x" ? "y" : "x"
+  return segments.some(
+    (segment) => segmentAxis(segment.from, segment.to) === across && crossesInk(segment, label, radius, dash),
+  )
 }

@@ -224,7 +224,7 @@ export function siteSpot(shaped: Shaped | null | undefined, w: number, h: number
   return best === null || best.score <= 0 ? plain : best.spot
 }
 
-function inside(rings: readonly (readonly Point[])[], at: Point): boolean {
+export function inside(rings: readonly (readonly Point[])[], at: Point): boolean {
   let crossed = false
   for (const ring of rings)
     for (let index = 0; index < ring.length; index += 1) {

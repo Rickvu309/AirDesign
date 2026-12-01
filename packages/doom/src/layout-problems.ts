@@ -1,3 +1,4 @@
+import { arrowLabelClearance } from "./layout-arrowheads.js"
 import { splitsWord } from "./line-breaks.js"
 import { loneWordExtra } from "./lone-words.js"
 import { charsByFace } from "./measure.js"
@@ -6,15 +7,14 @@ import type { Doom, Write } from "./doom.js"
 import { descendantsOf, propOf, slideOf, slidesOf } from "./doom-walk.js"
 import { readNodeId, type NodeId } from "./ids.js"
 import { type Backing, type Contrast, lowContrast, slideBase } from "./layout-contrast.js"
-import { routeCrosses, strokeCrosses, strokeRoute, type StrokeRoute } from "./layout-line-crossing.js"
+import { barCrosses, routeCrosses, strokeCrosses, strokeRoute } from "./layout-line-crossing.js"
+import { connectorStroke, lineLabel, type LayoutStroke, type LineLabel } from "./layout-line-placement.js"
 import { mapRect, type Spin, turn } from "./layout-spins.js"
-import { routeSpots } from "./line-ends.js"
 import type { Measure } from "./measure.js"
 import { boxAroundWords, textArea } from "./preset-geometry.js"
 import { resolveSlide, slideBackground } from "./resolve-slide.js"
 import type { Rgb } from "./color.js"
 import type { Resolved, ResolvedLine } from "./resolved.js"
-import { strokeDash } from "./stroke-dash.js"
 import type { Text } from "./text.js"
 import { paragraphCuts } from "./text-ellipsis.js"
 import type { Theme } from "./theme.js"
@@ -31,7 +31,7 @@ export type LayoutProblem = { readonly node: NodeId } & (
       readonly lines?: number
     }
   | { readonly code: "overlap"; readonly with: NodeId; readonly area: Rect }
-  | { readonly code: "line-crosses-text"; readonly with: NodeId }
+  | { readonly code: "line-crosses-text"; readonly with: NodeId; readonly part?: "bar" }
   | { readonly code: "rule-crosses-text"; readonly with: NodeId }
   | { readonly code: "off-slide"; readonly past: number; readonly whole: boolean }
   | { readonly code: "small-text"; readonly size: number; readonly min: number }
@@ -51,6 +51,7 @@ export type ProblemRules = {
 const spill = 1
 const pastEdge = 1
 const crossing = 3
+const barLabelClearance = 4
 
 type Placed = {
   readonly node: Resolved
@@ -70,14 +71,8 @@ type Slide = {
   readonly missing: MissingGlyphs
   readonly base: Rgb | null
   readonly backings: Backing[]
-  readonly letters: { readonly id: NodeId; readonly inks: readonly Rect[] }[]
-  readonly strokes: {
-    readonly id: NodeId
-    readonly code: "line-crosses-text" | "rule-crosses-text"
-    readonly route: StrokeRoute
-    readonly attached: ReadonlySet<NodeId>
-    readonly under: number
-  }[]
+  readonly letters: { readonly id: NodeId; readonly inks: readonly Rect[]; readonly label: LineLabel | null }[]
+  readonly strokes: LayoutStroke[]
 }
 
 const onSlide = (slide: Slide, size: number) => (size * slide.size.h) / slide.rules.onHeight
@@ -97,6 +92,13 @@ function clipped(a: Rect, b: Rect): Rect {
   const y = Math.max(a.y, b.y)
   return { x, y, w: Math.min(right(a), right(b)) - x, h: Math.min(bottom(a), bottom(b)) - y }
 }
+
+const expanded = ({ x, y, w, h }: Rect, by: number): Rect => ({
+  x: x - by,
+  y: y - by,
+  w: w + by * 2,
+  h: h + by * 2,
+})
 
 function meet(a: Rect, b: Rect): Rect | null {
   const shared = clipped(a, b)
@@ -155,14 +157,15 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
   const ownInk = inked.map((line) => line.ink)
   const id = readNodeId(node.id)
   if (shown && id !== undefined) {
-    if (ownInk.length > 0) slide.letters.push({ id, inks: ownInk })
+    if (ownInk.length > 0) slide.letters.push({ id, inks: ownInk, label: lineLabel(node, box, chain) })
     if (slide.rules.contrast !== undefined) {
       const { contrast } = slide.rules
       const large = onSlide(slide, contrast.large.size)
       const low = lowContrast(contrast, large, slide.base, slide.backings.slice(0, below), node.id, inked, alpha)
       if (low !== null) slide.found.push({ code: "low-contrast", node: id, ...low })
     }
-    placeStroke(slide, id, node, box, chain)
+    const stroke = connectorStroke(slide.doom, id, node, box, chain, slide.backings.length)
+    if (stroke !== null) slide.strokes.push(stroke)
     placeRule(slide, id, node, box, chain)
   }
   const inks = [...ownInk, ...laid.flatMap((kid) => kid.inks)]
@@ -194,29 +197,6 @@ function judgeHeld(slide: Slide, node: Resolved, box: Rect, laid: readonly Place
   if (wide.need > wide.room + spill) slide.found.push({ code: "overflow", node: id, ...wide, side: "w" })
 }
 
-function placeStroke(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain: readonly Spin[]): void {
-  const { geometry, stroke, strokes } = node
-  if (geometry?.kind !== "line" || stroke === null || stroke.weight <= 0 || !strokes.some((paint) => paint.opacity > 0))
-    return
-  if (stroke.sides !== undefined && strokes[0]?.kind === "solid") return
-  const points = routeSpots(geometry.points, geometry.route === "curve").map(({ x, y }) =>
-    chain.reduceRight((at, spin) => turn(at.x, at.y, spin), {
-      x: box.x + (node.box.flipH ? box.w - x : x),
-      y: box.y + (node.box.flipV ? box.h - y : y),
-    }),
-  )
-  const stored = propOf(slide.doom.nodes.get(id), "geometry")
-  const attached = new Set<NodeId>()
-  if (stored?.kind === "line")
-    for (const end of [stored.start, stored.end])
-      if ("node" in end) {
-        attached.add(end.node)
-        for (const layer of descendantsOf(slide.doom, end.node)) attached.add(layer.id)
-      }
-  const route = strokeRoute(points, stroke.weight / 2, strokeDash(stroke))
-  slide.strokes.push({ id, code: "line-crosses-text", route, attached, under: slide.backings.length })
-}
-
 function placeRule(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain: readonly Spin[]): void {
   const { thinRule } = slide.rules
   if (thinRule === undefined || !filled(node) || node.mask || node.children.length > 0 || !wordless(node)) return
@@ -242,14 +222,32 @@ const opaque = (backing: Backing) =>
   backing.exact && backing.alpha >= 1 && backing.paints.some((paint) => paint.kind === "solid" && paint.opacity >= 1)
 
 function judgeStrokes(slide: Slide): void {
-  for (const { id: line, code, route, attached, under } of slide.strokes) {
+  for (const { id: line, code, route, heads = [], attached, under } of slide.strokes) {
     const crosses = code === "rule-crosses-text" ? routeCrosses : strokeCrosses
     const over = slide.backings.slice(under).filter(opaque)
-    const seen = (ink: Rect) => !over.some((cover) => contains(cover.area, clipped(ink, route.box)))
-    for (const { id: text, inks } of slide.letters) {
-      if (line === text || attached.has(text) || !inks.some((ink) => crosses(route, ink, crossing) && seen(ink)))
-        continue
-      slide.found.push({ code, node: text, with: line })
+    const seen = (area: Rect) => !over.some((cover) => contains(cover.area, area))
+    const headCrosses = (ink: Rect) =>
+      heads.some((head) => {
+        const area = clipped(ink, head.box)
+        return area.w > 0 && area.h > 0 && head.overlaps(ink) && seen(area)
+      })
+    for (const { id: text, inks, label } of slide.letters) {
+      const shaft = line !== text && !attached.has(text)
+      const ownHead = line === text && label !== null && headCrosses(expanded(label.box, arrowLabelClearance))
+      if (
+        ownHead ||
+        inks.some(
+          (ink) =>
+            (shaft && route !== null && crosses(route, ink, crossing) && seen(clipped(ink, route.box))) ||
+            headCrosses(ink),
+        )
+      ) {
+        slide.found.push({ code, node: text, with: line })
+      } else if (code === "line-crosses-text" && route !== null && label?.axis !== undefined && !attached.has(text)) {
+        const room = expanded(label.box, barLabelClearance)
+        if (barCrosses(route, room, label.axis) && seen(clipped(room, route.box)))
+          slide.found.push({ code, node: text, with: line, part: "bar" })
+      }
     }
   }
 }

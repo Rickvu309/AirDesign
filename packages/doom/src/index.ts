@@ -152,3 +152,4 @@ export type { LayerPositions } from "./standing-layers.js"
 export { deckTexts } from "./deck-of.js"
 
 export { strokeDash } from "./stroke-dash.js"
+export { arrowhead, type Arrowhead } from "./arrowhead.js"

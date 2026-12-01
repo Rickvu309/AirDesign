@@ -263,6 +263,11 @@ function problemWords(fold: Doom, problem: ContentProblem): string {
     case "overlap":
       return `${it} overlaps ${layerName(fold, problem.with)}`
     case "line-crosses-text":
+      if (problem.with === problem.node)
+        return problem.part === "bar"
+          ? `a segment of ${it} crowds its own label`
+          : `the arrowhead on ${it} crowds its own label`
+      if (problem.part === "bar") return `${layerName(fold, problem.with)} crowds the label on ${it}`
       return `${layerName(fold, problem.with)} crosses ${it}`
     case "rule-crosses-text":
       return `${layerName(fold, problem.with)} runs through ${it}`
