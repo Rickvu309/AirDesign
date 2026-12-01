@@ -1,6 +1,9 @@
 export { intentsSchema } from "./intent-schema.js"
 export { refusalCopy } from "./refusal-words.js"
 export {
+  airaBodyCap,
+  airaMessageCap,
+  airaWordBytes,
   airaScreenshotBytes,
   airaScreenshotCap,
   screenshotNotFitted,

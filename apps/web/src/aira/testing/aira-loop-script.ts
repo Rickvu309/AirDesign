@@ -10,7 +10,7 @@ export const usage = { used: 0.5, allowed: 2, resets: "2026-11-16T00:00:00.000Z"
 
 type Turn =
   | { readonly lines: readonly unknown[]; readonly then?: "drop" | "hold" }
-  | { readonly status: number; readonly body: unknown }
+  | { readonly status: number; readonly body: unknown; readonly headers?: HeadersInit }
 
 type Answer = {
   readonly structuredContent?: unknown
@@ -67,7 +67,11 @@ export function scripted(
     if (path === airaRoutes.turn.path) {
       const turn = queue.shift()
       if (turn === undefined) throw new Error("no turn left")
-      if ("status" in turn) return new Response(JSON.stringify(turn.body), { status: turn.status })
+      if ("status" in turn)
+        return new Response(JSON.stringify(turn.body), {
+          status: turn.status,
+          ...(turn.headers === undefined ? {} : { headers: turn.headers }),
+        })
       return new Response(streamed(turn, init?.signal), { status: 200 })
     }
     if (path === airaRoutes.stop.path) {

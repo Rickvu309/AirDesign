@@ -1,8 +1,10 @@
+import { bytesOf } from "@airdesign/doom"
 import { catalog, projectTools, toolInputSchema } from "./catalog.js"
 import { inlinedSchema } from "./shared-schema.js"
 import { screenshotBytes, screenshotType } from "./slide-screenshots-wire.js"
 import { deckPattern, readDeckId, type DeckId } from "./wire.js"
 
+export const airaBodyCap = 262_144
 export const airaTextCap = 8000
 export const airaMessageCap = 199
 export const airaScreenshotCap = 10
@@ -156,6 +158,13 @@ export function screenshotsIn(messages: readonly ModelMessage[]): readonly Image
     message.role === "user" && Array.isArray(message.content)
       ? message.content.flatMap((block) => (block.type === "tool_result" ? screenshotsOf(block) : []))
       : [],
+  )
+}
+
+export function airaWordBytes(messages: readonly ModelMessage[]): number {
+  return (
+    bytesOf(JSON.stringify(messages)) -
+    screenshotsIn(messages).reduce((total, { source }) => total + source.data.length, 0)
   )
 }
 

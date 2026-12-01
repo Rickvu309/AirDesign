@@ -1,0 +1,139 @@
+import { readTurn } from "@airdesign/catalog"
+import { describe, expect, it, vi } from "vitest"
+import { airaChat } from "./aira-loop"
+import { asking, call, deck, edit, editCall, edited, ended, read, scripted, stop } from "./testing/aira-loop-script"
+
+describe("long Aira requests", () => {
+  it.each([
+    { count: 105, result: "A slide read" },
+    { count: 30, result: "🟢".repeat(2_500) },
+  ])("keeps the request and recent tool calls after $count calls", async ({ count, result }) => {
+    const calls = Array.from({ length: count }, (_, index) => call(`call_${String(index)}`, read, { deck }))
+    const link = scripted(
+      [...calls.map((each) => ({ lines: [ended([each])] })), { lines: [ended([{ type: "text", text: "Done" }])] }],
+      calls.map(() => ({ text: result })),
+    )
+    const request = "Review every slide and fix inconsistent units"
+    const { done } = await asking(airaChat(deck), request, link)
+    expect(done.exchanges[0]?.end).toBe("done")
+    expect(link.toolsSent()).toHaveLength(count)
+    for (const messages of link.turnsSent()) {
+      expect(readTurn({ deck, messages }).ok).toBe(true)
+      expect(new TextEncoder().encode(JSON.stringify(messages)).length).toBeLessThanOrEqual(262_144)
+    }
+    const last = link.turnsSent().at(-1)
+    expect(last?.[0]).toMatchObject({ role: "user", content: expect.stringContaining(request) })
+    expect(last?.at(-1)).toMatchObject({ content: [{ tool_use_id: `call_${String(count - 1)}`, content: result }] })
+  })
+
+  it("carries a correction forward with an ask that already fills its text limit", async () => {
+    const asked = "Fix the labels. ".padEnd(8_000, "x")
+    const correction = "Only edit slide 3."
+    const calls = Array.from({ length: 15 }, (_, index) => call(`call_${String(index)}`, read, { deck }))
+    const link = scripted(
+      [...calls.map((each) => ({ lines: [ended([each])] })), { lines: [ended([{ type: "text", text: "Done" }])] }],
+      calls.map(() => ({ text: "x".repeat(30_000) })),
+    )
+    const added = [correction]
+    await asking(airaChat(deck), asked, link, { added: () => added.shift() })
+    const last = link.turnsSent().at(-1)
+    expect(last?.[0]).toEqual({ role: "user", content: asked })
+    expect(last).toContainEqual({
+      role: "user",
+      content: [
+        { type: "tool_result", tool_use_id: "call_0", content: expect.any(String) },
+        { type: "text", text: correction },
+      ],
+    })
+  })
+
+  it("keeps a new request after the previous reply when trimming an older conversation", async () => {
+    const largeRead = call("large", read, { deck })
+    const link = scripted(
+      [
+        { lines: [ended([largeRead])] },
+        { lines: [ended([{ type: "text", text: "Those figures are consistent." }])] },
+        { lines: [ended([{ type: "text", text: "Done" }])] },
+      ],
+      [{ text: "x".repeat(262_000) }],
+    )
+    const { done } = await asking(airaChat(deck), "Check the figures", link)
+    const next = "Rename the title to last quarter’s results and include " + "revenue".repeat(50)
+    await asking(done, next, link)
+    const messages = link.turnsSent().at(-1)
+    expect(messages?.[0]).toEqual({ role: "user", content: "Check the figures" })
+    expect(messages?.slice(-2)).toEqual([
+      { role: "assistant", content: [{ type: "text", text: "Those figures are consistent." }] },
+      { role: "user", content: next },
+    ])
+  })
+
+  it("fits an oversized result without replacing the other answer in the batch", async () => {
+    const large = call("large", read, { deck })
+    const link = scripted(
+      [{ lines: [ended([large, editCall])] }, { lines: [ended([{ type: "text", text: "Done" }])] }],
+      [{ text: "x".repeat(262_144) }, edited],
+    )
+    await asking(airaChat(deck), "Retitle", link)
+    expect(link.turnsSent()[1]?.at(-1)).toEqual({
+      role: "user",
+      content: [
+        { type: "tool_result", tool_use_id: "large", content: expect.stringContaining("too large") },
+        { type: "tool_result", tool_use_id: "call_1", content: JSON.stringify(edited.structuredContent) },
+      ],
+    })
+  })
+
+  it("waits for the turn limit to reset and sends the same tool result without repeating the edit", async () => {
+    vi.useFakeTimers()
+    try {
+      const link = scripted(
+        [
+          { lines: [ended([editCall])] },
+          { status: 429, body: { refusal: "rate" }, headers: { "retry-after": "2" } },
+          { lines: [ended([{ type: "text", text: "Done" }])] },
+        ],
+        [edited],
+      )
+      const pending = asking(airaChat(deck), "Retitle", link)
+      await vi.advanceTimersByTimeAsync(1_999)
+      expect(link.turnsSent()).toHaveLength(2)
+      await vi.advanceTimersByTimeAsync(1)
+      const { done } = await pending
+      expect(link.turnsSent()).toHaveLength(3)
+      expect(link.turnsSent()[2]).toEqual(link.turnsSent()[1])
+      expect(link.toolsSent()).toEqual([edit, stop])
+      expect(done.exchanges[0]).toMatchObject({ end: "done", runs: ["run-1"] })
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("stops during a rate-limit wait and closes the edits already made", async () => {
+    const link = scripted(
+      [{ lines: [ended([editCall])] }, { status: 429, body: { refusal: "rate" }, headers: { "retry-after": "300" } }],
+      [edited],
+    )
+    const { done } = await asking(airaChat(deck), "Retitle", link, {
+      stopOn: (chat) => chat.exchanges[0]?.waitingForTurn === true,
+    })
+    expect(done.exchanges[0]).toMatchObject({ end: "stopped", runs: ["run-1"] })
+    expect(done.exchanges[0]?.waitingForTurn).toBeUndefined()
+    expect(link.toolsSent()).toEqual([edit, stop])
+    expect(link.turnsSent()).toHaveLength(2)
+  })
+
+  it("starts a new request after a long chat full of earlier instructions", async () => {
+    const words = "🔵".repeat(4_000)
+    const turns = Array.from({ length: 13 }, () => ({ lines: [ended([{ type: "text", text: words }])] }))
+    const link = scripted(turns, [])
+    let chat = airaChat(deck)
+    for (let index = 0; index < turns.length; index += 1) {
+      const ask = `${String(index)} ${words.slice(2)}`
+      chat = (await asking(chat, ask, link)).done
+      expect(chat.exchanges.at(-1)?.end).toBe("done")
+      expect(link.turnsSent().at(-1)?.at(-1)).toEqual({ role: "user", content: ask })
+    }
+    expect(link.turnsSent()).toHaveLength(13)
+  })
+})
