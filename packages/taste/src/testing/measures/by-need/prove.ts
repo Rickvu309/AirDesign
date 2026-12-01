@@ -26,10 +26,13 @@ import { line } from "../line.js"
 import { mekko } from "../mekko.js"
 import { numberWithPicture } from "../number-with-picture.js"
 import { pareto } from "../pareto.js"
+import { pictogram } from "../pictogram.js"
 import { pie } from "../pie.js"
 import { progressBars } from "../progress-bars.js"
+import { radar } from "../radar.js"
 import { rangeChart } from "../range-chart.js"
 import { rankedList } from "../ranked-list.js"
+import { sankey } from "../sankey.js"
 import { scatter } from "../scatter.js"
 import { shareBox } from "../share-box.js"
 import { slope } from "../slope.js"
@@ -75,10 +78,13 @@ export const prove = {
   mekko,
   "number-with-picture": numberWithPicture,
   pareto,
+  pictogram,
   pie,
   "progress-bars": progressBars,
+  radar,
   "range-chart": rangeChart,
   "ranked-list": rankedList,
+  sankey,
   scatter,
   "share-box": shareBox,
   slope,

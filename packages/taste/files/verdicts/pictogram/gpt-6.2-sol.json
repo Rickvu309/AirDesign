@@ -1,0 +1,552 @@
+{
+  "block": "pictogram",
+  "definition": "sha256:29d06078650ba199e3ae8dfba808d412775c9527921b98e4b138002f084c58b3",
+  "checklist": "sha256:d93e20fcfe35135c8dd21f78fc0401966649a19e914237d50c51a8597d7bf09e",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "The captions name Riverside Clinic and Hilltop Clinic and state that 23 in 100 and 12 in 100 patients missed follow-up, respectively."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "The filled and outlined circles share the same diameter, and the legend states that each mark is 1 in 100 patients."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "Both arrays consist entirely of complete filled disks and complete hollow circles."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "The 23 and 12 blue circles are complemented by 77 and 88 outlined circles, respectively, completing both grids of 100."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Both clinics use 10-by-10 arrays and each caption explicitly gives its missed count out of 100."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "The missed marks start at upper left, filling two rows plus three at Riverside and one row plus two at Hilltop."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The key shows a filled circle by Missed follow-up and an open one by Attended follow-up, with clinic captions directly beneath their grids."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Missed follow-up and Attended follow-up repeat between the legend and the numeric captions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The legend and both clinic captions use horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both follow-up categories fit in full on single lines beside their symbols."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit compares arrays of circles and has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The two legend outcomes and the clinic names are set in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The follow-up categories and clinic names are spelled out and the mark unit is expressed in patients."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark caption and legend text and a dark slate unit note appear on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold main title runs above the subtitle and icon key."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's nearly twice claim matches 23 in 100 missed at Riverside and 12 in 100 at Hilltop."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eight words, counting follow-up as one."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Riverside patients missed follow-up is the opening phrase, followed by the size of the comparison."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives follow-up attendance per 100 patients at East Wharf clinics in spring 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit uses icon arrays of patients and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Attendance per 100 patients is a clinical measure and the financial exhibit rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is near-black and the subtitle dark slate on the white field."
+      }
+    },
+    "consulting": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "Below the left grid is Riverside Clinic with 23 in 100 missed, and below the right grid is Hilltop Clinic with 12 in 100 missed."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "Both grids use same-sized round marks, with one in 100 patients assigned to each by the key."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "Every bright-blue highlight is a solid disk and every remaining mark is a complete ring."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Open circles represent the attendees and occupy every slot after the missed counts, completing each 100-patient array."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "The left and right captions both use in 100 for missed follow-up, and both arrays have ten rows of ten."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "The blue marks are contiguous in reading order at the top of each grid and end partway through the next row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The nearby swatches identify filled blue as missed and hollow gray as attended, and each grid has its own clinic caption."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend and below-grid captions use identical wording for Missed follow-up and Attended follow-up."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All outcome labels and counts read straight across."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Attended follow-up fits in full beside the outline symbol."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are grids of circular marks, with no category labels beside horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Both clinic captions and outcome labels use a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The outcome names are written out and the unit note uses the word patients."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy-black legend and caption text and darker gray unit note are on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold sentence about missed follow-up appears above the smaller subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Riverside's 23 missed exceeds Hilltop's 12 by nearly a factor of two, matching the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline reads as eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title immediately names Riverside patients and missed follow-up before giving the relative frequency."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The gray line specifies follow-up attendance, East Wharf clinics, spring 2025 and the per-100-patients basis."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a clinical pictogram, outside the C4 diagram title rule."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit reports two missed follow-up rates and no financial result."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy title and medium-dark gray subtitle both have a white background."
+      }
+    },
+    "editorial": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "The text below the grids identifies Riverside Clinic at 23 in 100 missed and Hilltop Clinic at 12 in 100 missed."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "The rust disks and hollow rings use matching diameters in both arrays, and each mark is explicitly one in 100 patients."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "The transition from rust to outline uses complete circles on either side, with no partial marks."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Each grid combines solid and hollow circles, with captions giving both 23 and 77 for Riverside and 12 and 88 for Hilltop."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "The two 100-circle grids and the two in 100 captions put both clinics on the same denominator."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Riverside's rust group spans two full rows and three more marks, and Hilltop's spans one full row and two more."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The rust and outline swatches directly precede their labels, and the two clinic names sit below the corresponding arrays."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Missed follow-up and Attended follow-up have the same wording in the key and under both clinics."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text beside the symbols and below the grids has horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest outcome label, Attended follow-up, is fully spelled and has room on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart represents counts with round icons, so horizontal bar alignment does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Riverside Clinic, Hilltop Clinic and both outcome entries are displayed in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The clinic names and both follow-up outcomes appear in full and the unit is expressed in words and numbers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black outcome and clinic text and the dark brown-gray unit note are on light cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The cream slide has a bold main title above the smaller follow-up attendance subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The comparison of 23 misses per 100 at Riverside and 12 at Hilltop supports the nearly twice headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold headline is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Riverside patients and immediately names the outcome, missed follow-up."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names follow-up attendance per 100 patients, East Wharf clinics and spring 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The scene presents two patient grids and does not contain a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The content is a patient attendance comparison, outside the financial title rule."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and dark taupe context text stand against the light cream field."
+      }
+    },
+    "midnight": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "The light captions under the left and right grids name both clinics and give the missed counts as 23 in 100 and 12 in 100."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "Blue disks and pale outline circles have equal outside diameters, with each mark assigned the same one-in-100 unit in the legend."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "The circles remain whole in every row, with marks either filled or hollow."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "The darker field shows whole arrays of blue missed icons and pale outlined attended icons, with both numbers given below each array."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "The labels place both Riverside's 23 and Hilltop's 12 on a denominator of 100, represented by equal 10-by-10 grids."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "The blue icons form consecutive groups from the upper left, ending after the third mark of row three at Riverside and the second mark of row two at Hilltop."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The legend pairs blue with missed and a pale ring with attended, and the clinic labels sit beneath their own grids."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The light key and the captions repeat the same two follow-up outcome terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The pale legend terms, clinic names and count labels all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Both follow-up outcome labels are visible in full on single lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The two arrays are made of circles and contain no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The clinic captions and legend categories use clean sans serif letters."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The legend and clinic labels use full terms, including the spelled-out unit patients."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white labels and pale slate note each sit directly on dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The top-left bold white sentence is an identifiable headline above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The nearly twice headline is illustrated by 23 blue missed marks in the left array compared with 12 in the right."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white main title contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening phrase identifies Riverside patients missing follow-up before stating how often."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle specifies follow-up attendance per 100 patients for East Wharf clinics, spring 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The subject is patient attendance in icon grids, so C4 scope does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The values are patient counts and frequencies, with no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both the white title and the light slate subtitle are set on the dark navy ground."
+      }
+    },
+    "neutral": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "Below the arrays, the Riverside and Hilltop captions state 23 in 100 and 12 in 100 missed follow-up."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "Filled blue and outlined gray circles have the same exterior size in both grids, and the unit note assigns one patient per mark."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "Every mark is a complete circle, including the last highlighted disks in the partially highlighted rows."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Solid dots mark missed follow-up and rings account for the 77 and 88 attendees shown beneath the grids."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Riverside and Hilltop each show 100 positions and each missed count is explicitly worded in 100."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "The highlighted marks start at top left and run across complete rows before the final three or two marks, without any gaps."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Legend text sits by the corresponding blue disk or outlined ring, and each clinic name starts under its grid."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two outcomes are called Missed follow-up and Attended follow-up in both the key and captions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The circle key and all captions are set on horizontal lines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Every category fits in full, including Attended follow-up beside its circle sample."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit uses circle grids and has no horizontal bar categories."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The outcome terms and clinic names are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The legend spells out the two outcomes and states the mark unit without acronyms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The legend and clinic captions are near-black and the per-mark note is dark gray on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent bold sentence sits above the subtitle and serves as the chart title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the nearly twofold difference shown by Riverside's 23 in 100 misses versus Hilltop's 12 in 100."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title consists of eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Riverside patients and the missed follow-up outcome come first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives follow-up attendance, the area of East Wharf clinics, spring 2025, and the per-100 basis."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is a two-clinic pictogram and no C4 architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The measure is follow-up attendance per 100 patients, outside the finance rule."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black title text and dark gray subtitle text appear on the white field."
+      }
+    },
+    "technical": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "The captions explicitly name Riverside and Hilltop and state 23 in 100 and 12 in 100 missed, respectively."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "All grid marks have the same circular size, and the line alongside the legend says each mark is 1 in 100 patients."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "The navy marks are whole disks and the slate outlines are complete circles throughout."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "The outlined attendees fill all positions beyond the solid missed circles, with totals of 77 and 88 attendees written below."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "The two arrays have the same 100-mark capacity and use a stated denominator of 100 in both missed-count captions."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Riverside's first 23 symbols and Hilltop's first 12 are solid blue in row order from the upper-left corners."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Missed follow-up sits next to a filled disk and Attended follow-up next to a ring, with each clinic named beneath its own array."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same two outcome names appear next to the key samples and next to the counts."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All legend and clinic-caption lines read from left to right horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The full phrase Attended follow-up fits cleanly and does not run into the unit note."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Both clinic series are displayed as circle arrays, with no horizontal bars to label."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The chart's two outcome labels and both clinic names have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The technical style preserves full terms such as Missed follow-up and per 100 patients."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy labels and dark slate explanatory text have a pale blue-gray background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline above the subtitle identifies the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 23 versus 12 counts on the shared per-100 basis substantiate nearly twice as often in the title."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Counting the title words yields eight."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with Riverside patients missed follow-up, then gives the relative frequency."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies follow-up attendance per 100 patients at East Wharf clinics during spring 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a pictogram of patient outcomes and there is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit reports clinical attendance in units of patients and has no financial subject."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark-navy headline and the smaller slate subtitle both sit on a pale blue-gray field."
+      }
+    }
+  }
+}

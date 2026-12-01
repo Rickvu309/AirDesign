@@ -1,0 +1,552 @@
+{
+  "block": "pictogram",
+  "definition": "sha256:29d06078650ba199e3ae8dfba808d412775c9527921b98e4b138002f084c58b3",
+  "checklist": "sha256:d93e20fcfe35135c8dd21f78fc0401966649a19e914237d50c51a8597d7bf09e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "'23 in 100' and '12 in 100' beside the grids, plus 'Each mark is 1 in 100 patients'."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "All circles same diameter, each one patient per 100."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "Every circle is a whole filled or hollow dot, none partly filled."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Filled missed and hollow attended dots both shown, 23+77 and 12+88."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Both grids are 100 dots, 10 by 10."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Filled dots fill rows from top-left contiguously (20+3, 10+2)."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clinic names and counts sit under each grid; legend names the dots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Missed follow-up' and 'Attended follow-up' match legend, captions and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Riverside patients missed follow-up nearly twice as often' matches 23 vs 12."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with Riverside patients missed follow-up."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, clinics place, spring 2025, per 100 patients."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white."
+      }
+    },
+    "consulting": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "'23 in 100', '12 in 100' and 'Each mark is 1 in 100 patients' shown."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "All circles equal size."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "No partly filled circles."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Both missed (filled) and attended (hollow) shown with 77 and 88."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Both arrays are 100 dots."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Filled dots contiguous from top-left."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clinic name and counts under each grid."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same 'Missed/Attended follow-up' wording everywhere."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Finding matches 23 vs 12 per 100."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Riverside patients missed follow-up."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, place, season, per 100 patients."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey subtitle on white."
+      }
+    },
+    "editorial": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "'23 in 100', '12 in 100' and key 'Each mark is 1 in 100 patients'."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "Equal circles."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "All dots whole."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Terracotta filled and hollow dots both drawn; 77 and 88 stated."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Both grids 100 dots."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Filled dots grouped contiguously at top."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clinic labels under grids."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Matches 23 vs 12 in 100."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key info first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle with measure, place, season, per 100 patients."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and brown-grey subtitle on cream above 4.5:1."
+      }
+    },
+    "midnight": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "'23 in 100', '12 in 100' and 'Each mark is 1 in 100 patients'."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "Equal circles."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "No partial dots."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Filled and hollow dots both shown with 77 and 88."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Both 100-dot grids."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Filled dots contiguous from top-left."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clinic names and counts under each grid."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title matches 23 vs 12."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key info first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle with measure, place, season, per 100 patients."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on dark navy."
+      }
+    },
+    "neutral": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "'23 in 100', '12 in 100' and a key line for 1 in 100."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "Identical circles."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "All whole."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Missed and attended both drawn with counts."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Both arrays have 100 dots."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Filled dots contiguous."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clinic names under grids."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same wording across legend and captions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Matches 23 vs 12."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Riverside patients missed follow-up."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle with measure, place, season, per 100 patients."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey subtitle on white."
+      }
+    },
+    "technical": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "'23 in 100', '12 in 100' and the key 'Each mark is 1 in 100 patients'."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "All circles same size."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "No partial dots."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Filled and hollow dots both present, 77 and 88 stated."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Both grids 100 dots."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Filled dots contiguous from top-left."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clinic names under each grid."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "None."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Matches 23 vs 12 per 100."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key info first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle with measure, place, season, per 100 patients."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on near-white."
+      }
+    }
+  }
+}

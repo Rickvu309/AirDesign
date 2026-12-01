@@ -1,0 +1,528 @@
+{
+  "block": "sankey",
+  "definition": "sha256:a5b6d96f3aba85bc32e30a76d1f4e42de09c83152c1f55bbdd5d300e529dcb64",
+  "checklist": "sha256:909142074a8c504090a9cb1863b10c2f4e17673d9d61789c397e51b339d17dee",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "sankey-applicability": {
+        "answer": "yes",
+        "evidence": "Boilers 70 and Heat pumps 30 flow into Heat loop 100, then to Space heating 65, Hot water 25, Pipe loss 10; subtitle gives megawatt-hours."
+      },
+      "sankey-width": {
+        "answer": "yes",
+        "evidence": "Boilers ribbon is about twice the Heat pumps ribbon; Space heating is widest of the outputs and Pipe loss the thinnest, consistent across the network."
+      },
+      "sankey-balance": {
+        "answer": "yes",
+        "evidence": "Heat loop takes in 70+30=100 and sends out 65+25+10, with the loss shown as its own Pipe loss ribbon."
+      },
+      "sankey-progression": {
+        "answer": "yes",
+        "evidence": "Columns read left to right: Heat sources, Distribution, Heat destinations; no ribbon runs backwards."
+      },
+      "sankey-trace": {
+        "answer": "yes",
+        "evidence": "Ribbons do not cross; each source and destination ribbon runs cleanly to the Heat loop node and out."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label (Boilers 70, Hot water 25) sits directly above its node or ribbon edge."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Node labels use plain words, and the subtitle's 'heat supplied and delivered' matches the headline's 'heat supplied'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and column headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; longest is 'Heat destinations', short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars with side labels; destination labels share a right edge anyway."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear; units are written out as megawatt-hours."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white background, well above 4.5:1; muted column headings are still dark slate."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Space heating used most of the heat supplied' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding and the Space heating ribbon (65 of 100) is visibly the widest output."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject, 'Space heating used most'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measure (heat supplied and delivered), place (East Wharf), time (winter 2025) and unit (megawatt-hours)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit; the subtitle still names measure, unit and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and slate subtitle on white, comfortably above 4.5:1."
+      }
+    },
+    "consulting": {
+      "sankey-applicability": {
+        "answer": "yes",
+        "evidence": "Boilers 70 and Heat pumps 30 flow via Heat loop 100 to Space heating 65, Hot water 25, Pipe loss 10, in megawatt-hours."
+      },
+      "sankey-width": {
+        "answer": "yes",
+        "evidence": "Ribbon thickness scales with the numbers: 70 about twice 30, 65 widest output, 10 thinnest."
+      },
+      "sankey-balance": {
+        "answer": "yes",
+        "evidence": "Inputs 70+30 equal the Heat loop 100, outputs 65+25+10 include a visible Pipe loss ribbon."
+      },
+      "sankey-progression": {
+        "answer": "yes",
+        "evidence": "Sources on the left, Distribution in the middle, destinations on the right."
+      },
+      "sankey-trace": {
+        "answer": "yes",
+        "evidence": "No ribbons cross and each runs plainly into or out of the Heat loop node."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit directly above the node they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain terms consistent with the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on white; grey column headings are dark enough for 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy-black title at the top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Space heating used most of the heat supplied' matches the widest 65 ribbon."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Space heating used most'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names measure, East Wharf, winter 2025 and megawatt-hours."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and mid-grey subtitle on white, above 4.5:1."
+      }
+    },
+    "editorial": {
+      "sankey-applicability": {
+        "answer": "yes",
+        "evidence": "Terracotta ribbons carry heat from Boilers and Heat pumps through the Heat loop to three named destinations, units in megawatt-hours."
+      },
+      "sankey-width": {
+        "answer": "yes",
+        "evidence": "Widths match values: Boilers 70 thick, Heat pumps 30 thinner, Pipe loss 10 thinnest."
+      },
+      "sankey-balance": {
+        "answer": "yes",
+        "evidence": "Heat loop 100 equals 70+30 in and 65+25+10 out, loss shown as Pipe loss."
+      },
+      "sankey-progression": {
+        "answer": "yes",
+        "evidence": "Left to right from sources to destinations, nothing runs backwards."
+      },
+      "sankey-trace": {
+        "answer": "yes",
+        "evidence": "Ribbons stay separate and meet only at the Heat loop node."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits right above its node."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms match the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars; not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif typeface on every label."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on cream, brown-grey headings still dark enough."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states space heating used most, visible as the widest output ribbon."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Leads with 'Space heating used most'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, East Wharf, winter 2025, megawatt-hours."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and mid-brown-grey subtitle on cream, above 4.5:1."
+      }
+    },
+    "midnight": {
+      "sankey-applicability": {
+        "answer": "yes",
+        "evidence": "Blue ribbons trace heat from Boilers and Heat pumps to Space heating, Hot water and Pipe loss in megawatt-hours."
+      },
+      "sankey-width": {
+        "answer": "yes",
+        "evidence": "Ribbon widths follow values (70, 30, 65, 25, 10)."
+      },
+      "sankey-balance": {
+        "answer": "yes",
+        "evidence": "Heat loop 100 in and out, with Pipe loss 10 as the visible exit."
+      },
+      "sankey-progression": {
+        "answer": "yes",
+        "evidence": "Three columns ordered sources, distribution, destinations."
+      },
+      "sankey-trace": {
+        "answer": "yes",
+        "evidence": "No crossings; each ribbon is easily followed to its node."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit directly above their nodes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on navy; grey-blue column headings still clearly above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states space heating used most, matching the widest output ribbon."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with the key subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, place, season and unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on dark navy, high contrast."
+      }
+    },
+    "neutral": {
+      "sankey-applicability": {
+        "answer": "yes",
+        "evidence": "Heat flows from two named sources via Heat loop to three named uses, in megawatt-hours."
+      },
+      "sankey-width": {
+        "answer": "yes",
+        "evidence": "Ribbon thickness proportional to 70, 30, 65, 25, 10."
+      },
+      "sankey-balance": {
+        "answer": "yes",
+        "evidence": "Loop of 100 splits into 65, 25 and a Pipe loss of 10, so the loss is accounted for."
+      },
+      "sankey-progression": {
+        "answer": "yes",
+        "evidence": "Left-to-right order of sources, distribution, destinations."
+      },
+      "sankey-trace": {
+        "answer": "yes",
+        "evidence": "Ribbons do not tangle and meet cleanly at the node."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels are placed right above each node."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms consistent with title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white, grey headings dark enough."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding shown by the widest 65 ribbon."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Space heating used most'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, East Wharf, winter 2025, megawatt-hours."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey subtitle on white, above 4.5:1."
+      }
+    },
+    "technical": {
+      "sankey-applicability": {
+        "answer": "yes",
+        "evidence": "Dark-blue ribbons trace heat from Boilers and Heat pumps to Space heating, Hot water, Pipe loss in megawatt-hours."
+      },
+      "sankey-width": {
+        "answer": "yes",
+        "evidence": "Widths scale with 70/30/65/25/10."
+      },
+      "sankey-balance": {
+        "answer": "yes",
+        "evidence": "Heat loop 100 matches inputs and outputs, Pipe loss 10 shown as a separate exit."
+      },
+      "sankey-progression": {
+        "answer": "yes",
+        "evidence": "Sources left, Distribution middle, destinations right."
+      },
+      "sankey-trace": {
+        "answer": "yes",
+        "evidence": "No crossings; ribbons clearly connect to nodes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits above the node it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Terms match title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white background, slate headings above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states space heating used most, visible in the widest output ribbon."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key information first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle includes measure, place, period, unit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy title and slate subtitle on near-white, above 4.5:1."
+      }
+    }
+  }
+}
