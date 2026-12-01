@@ -1,6 +1,6 @@
 import { readTurn } from "@airdesign/catalog"
 import { describe, expect, it, vi } from "vitest"
-import { airaChat } from "./aira-loop"
+import { airaChat, askAira } from "./aira-loop"
 import { asking, call, deck, edit, editCall, edited, ended, read, scripted, stop } from "./testing/aira-loop-script"
 
 describe("long Aira requests", () => {
@@ -114,11 +114,22 @@ describe("long Aira requests", () => {
       [{ lines: [ended([editCall])] }, { status: 429, body: { refusal: "rate" }, headers: { "retry-after": "300" } }],
       [edited],
     )
-    const { done } = await asking(airaChat(deck), "Retitle", link, {
-      stopOn: (chat) => chat.exchanges[0]?.waitingForTurn === true,
-    })
-    expect(done.exchanges[0]).toMatchObject({ end: "stopped", runs: ["run-1"] })
-    expect(done.exchanges[0]?.waitingForTurn).toBeUndefined()
+    vi.useFakeTimers()
+    try {
+      const controller = new AbortController()
+      const pending = askAira(airaChat(deck), "Retitle", {
+        signal: controller.signal,
+        fetch: link.send,
+        show: () => undefined,
+      })
+      await vi.advanceTimersByTimeAsync(1)
+      expect(link.turnsSent()).toHaveLength(2)
+      controller.abort()
+      const done = await pending
+      expect(done.exchanges[0]).toMatchObject({ end: "stopped", runs: ["run-1"] })
+    } finally {
+      vi.useRealTimers()
+    }
     expect(link.toolsSent()).toEqual([edit, stop])
     expect(link.turnsSent()).toHaveLength(2)
   })

@@ -102,7 +102,6 @@ export function airaChatsKeptOf(count: number): string {
 }
 
 export const airaCopy = {
-  waitingForTurn: "Aira will continue when the turn limit resets.",
   askAira: "Ask Aira",
   newChat: "New chat",
   welcome: "Tell Aira what to change in this deck.",
