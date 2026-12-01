@@ -2,6 +2,8 @@ import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { directions, lineEnds, lineLayer } from "./line-layer.js"
 
+export const messageKinds = ["call", "signal", "reply"] as const
+
 export const arrow = definePart({
   name: "arrow",
   group: "connector",
@@ -15,6 +17,8 @@ export const arrow = definePart({
     heads: choice(["one", "both"], "one"),
     label: text(""),
     ends: choice(lineEnds, "touch"),
+    message: choice(["", ...messageKinds], ""),
+    external: choice(["none", "start", "end"], "none"),
   },
   variants: emphases,
   settings: {
@@ -27,5 +31,11 @@ export const arrow = definePart({
     head: "triangle",
     gap: "{part.arrow.gap}",
   },
-  build: lineLayer,
+  build: ({ message, external, ...props }, look) =>
+    lineLayer(props, {
+      ...look,
+      ...(message === "" ? {} : { route: "straight", dash: message === "reply" ? "dash" : "solid" }),
+      head: external === "end" ? "circle" : message === "signal" || message === "reply" ? "arrow" : look.head,
+      ...(external === "start" ? { tail: "circle" } : {}),
+    }),
 })

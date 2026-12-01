@@ -62,8 +62,10 @@ type Joins = {
 export type LineLook = {
   readonly colors: Readonly<Record<Emphasis, ColorVar>>
   readonly weights: Readonly<Record<Emphasis, `{${string}}`>>
-  readonly head: "none" | "triangle"
-  readonly route?: "elbow" | "curve"
+  readonly head: "none" | "triangle" | "arrow" | "circle"
+  readonly tail?: "circle"
+  readonly dash?: "solid" | "dash"
+  readonly route?: "straight" | "elbow" | "curve"
   readonly gap?: `{${string}}`
   readonly nearHead?: number
   readonly landing?: Readonly<Record<Exclude<(typeof landings)[number], "middle">, number>>
@@ -86,7 +88,7 @@ export function lineLayer(
     heads = "one",
     ends = "touch",
   }: Joins,
-  { colors, weights, head, route = "elbow", gap, nearHead, landing: ports }: LineLook,
+  { colors, weights, head, tail, dash = "solid", route = "elbow", gap, nearHead, landing: ports }: LineLook,
 ): TemplateNode {
   const [out, into] = sites[direction]
   const words = textFromMarkdown(label, "caption")
@@ -96,7 +98,7 @@ export function lineLayer(
     props: {
       ...(label === "" ? {} : { text: { ...words, resize: "widthAndHeight", paras: words.paras.map(() => centred) } }),
       strokes: [{ kind: "solid", color: { var: colors[emphasis] } }],
-      stroke: { weight: weights[emphasis], align: "center", dash: "solid" },
+      stroke: { weight: weights[emphasis], align: "center", dash },
       geometry: {
         kind: "line",
         start: {
@@ -110,7 +112,7 @@ export function lineLayer(
           ...(landing === "middle" || ports === undefined ? {} : { along: ports[landing] }),
         },
         route,
-        arrows: [heads === "both" ? head : "none", head],
+        arrows: [tail ?? (heads === "both" ? head : "none"), head],
         ...(labelPosition === "near-head" && nearHead !== undefined ? { labelAt: nearHead } : {}),
         ...(ends === "clear" && gap !== undefined ? { gap } : {}),
       },

@@ -1,0 +1,152 @@
+{
+  "name": "formula-breakdown",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Teach what one formula means. Keep the exact expression intact and map every symbol or grouped term to a plain-language explanation, with units and material assumptions. Use a driver equation to quantify the drivers of a result.",
+  "references": [
+    {
+      "title": "NASA Glenn Research Center, Lift Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/",
+      "page": null,
+      "what was measured": "Published Lift Equation slide raster, 600 × 382. The displayed force equation names four independent inputs in the word equation: coefficient, density, speed and wing area. Three displayed tiers: symbolic relation, verbal equivalent, coefficient note."
+    },
+    {
+      "title": "NASA Glenn Research Center, Drag Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/",
+      "page": null,
+      "what was measured": "Published Drag Equation slide raster, 1024 × 622. Four inputs named in the verbal restatement (coefficient, density, speed, reference area). Four text tiers: symbolic, verbal, coefficient note and area note."
+    },
+    {
+      "title": "NASA Glenn Research Center, Bernoulli’s Equation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoullis-equation/",
+      "page": null,
+      "what was measured": "Bernoulli equation slide raster 600 × 450, incompressible form. Three named quantities in its symbol key (pressure, velocity and density). Three lower equation tiers: word equation, compact expression, two-point equality. Text at left states restrictions."
+    },
+    {
+      "title": "NASA Glenn Research Center, Equation of State",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/equation-of-state/",
+      "page": null,
+      "what was measured": "Equation of State slide raster 600 × 375. In the combined form pV/T = nR, count p, V, T and n plus the named constant R. Three tiers within the main combination and its explanation: symbolic, n definition and R definition. Exclude the later specific-volume rewrite."
+    }
+  ],
+  "rules": [
+    {
+      "id": "formula-breakdown-terms",
+      "rule": "Does every symbol in the displayed equation, quantities and units alike, have a definition the reader can find on the slide?",
+      "source": {
+        "id": "W3R-EX-IEEE-SA-STYLE-2021",
+        "section": "15.1 Letter symbols and units (\"All terms shall be defined, including both quantities and units, in a tabulation following the equation\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "formula-breakdown-one-relation",
+      "rule": "Is the result identifiable and is the equation presented as one intact relationship with grouped terms and operators preserved?",
+      "source": {
+        "id": "W3-EP-NASA-LIFT",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "formula-breakdown-assumptions",
+      "rule": "If the formula depends on a condition that changes when it can be used, is that condition visible beside the formula?",
+      "source": {
+        "id": "W3-EP-NASA-BERNOULLI",
+        "section": "Measured, no published source. Bernoulli slide / Restrictions. Equation of State also states the conditions of the component laws."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "formula-breakdown-basis",
+      "rule": "If the formula only holds in particular units, are those units stated on the equation itself rather than only in the list of definitions?",
+      "source": {
+        "id": "W3R-EX-IEEE-SA-STYLE-2021",
+        "section": "15.4 Quantity and numerical value equations (\"Stipulation of units for substituted values in the variable list below the equation does not suffice\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "formula-breakdown-traceable",
+      "rule": "When an explanation sits away from the equation, can the reader trace it back to exactly one term by a repeated symbol, bracket or leader?",
+      "source": {
+        "id": "W3-EP-NASA-LIFT",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "formula-breakdown-type",
+      "rule": "Are quantity symbols set in italic, and units, function names, words and numerals upright, with × rather than the letter x for multiplication?",
+      "source": {
+        "id": "W3R-EX-IEEE-SA-STYLE-2021",
+        "section": "15.3 Presentation of equations (\"All variables are italic\"; unit symbols, functions, abbreviations and numerals upright; \"A multiplication sign (×), not the letter 'x'\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "formula-breakdown-limit",
+      "rule": "Can the reader account for at most five named inputs or groups in the main equation before consulting a further example?",
+      "source": {
+        "id": "W3-EP-NASA-LIFT",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 960 × 444 px",
+      "expected": "The fee revenue sample fits in all styles. With five inputs, definitions use two rows and the box grows to fit longer explanations within the slide body. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two terms",
+      "expected": "Show both terms and their names, with the result prominent. One label line may cover an entire grouped term."
+    },
+    {
+      "case": "Five inputs or grouped terms (the most)",
+      "expected": "Use compact definitions over two rows if necessary. Keep the symbolic expression readable as a single relationship."
+    },
+    {
+      "case": "Long term name",
+      "expected": "Keep the mathematical symbol stable and wrap its plain-language explanation outside the equation."
+    },
+    {
+      "case": "Missing quantity name or units",
+      "expected": "Leave a clearly labelled unresolved definition and request it. A missing example value may stay symbolic."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse an equation that cannot fit at readable size. Divide a multi-step derivation across slides with one principal equation each."
+    }
+  ],
+  "measures": [
+    {
+      "id": "formula-breakdown-inputs",
+      "what": "Named non-result quantities in the principal relation",
+      "how": "Count distinct input symbols or explicitly named constants unpacked in the principal relation. Exclude numeric literals and symbols introduced by unrelated alternate formulae.",
+      "min": 3,
+      "max": 5,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 4, 4, 3, 5. Worked teaching illustrations. Distinct quantities in subsidiary formulae are out of scope."
+    },
+    {
+      "id": "formula-breakdown-explanation-tiers",
+      "what": "Drawn expression and explanation tiers",
+      "how": "Count the principal expression tier and accompanying verbal-equivalent or definition tiers in its reading stack. Exclude title, unrelated illustrations and equation rewrites outside that stack.",
+      "min": 3,
+      "max": 4,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 3, 4, 3, 3. Descriptive. Compact annotations may replace a word equation; the NASA examples vary in placement."
+    },
+    {
+      "id": "formula-breakdown-symbol-coverage",
+      "what": "Share of formula quantity symbols with a matching definition",
+      "how": "Count distinct italic symbols in the displayed equation that are repeated in the definitions, divided by all distinct italic symbols in the displayed equation.",
+      "min": 100,
+      "max": 100,
+      "unit": "percent",
+      "basis": "IEEE SA Standards Style Manual (2021), §15.1, requires every term to appear in the tabulation after the equation."
+    }
+  ]
+}

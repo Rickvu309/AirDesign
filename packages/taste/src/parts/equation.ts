@@ -20,25 +20,27 @@ const term: Property<Term> = {
     Object.keys(value).length === 2,
 }
 
+export const equationTerms = list(
+  term,
+  [
+    { kind: "variable", text: "R" },
+    { kind: "upright", text: " = " },
+    { kind: "variable", text: "n" },
+    { kind: "upright", text: " × " },
+    { kind: "variable", text: "v" },
+    { kind: "upright", text: " − " },
+    { kind: "variable", text: "c" },
+  ],
+  64,
+)
+
 export const equation = definePart({
   name: "equation",
   group: "text",
   tier: "simple",
   props: {
     name: text("Equation"),
-    terms: list(
-      term,
-      [
-        { kind: "variable", text: "R" },
-        { kind: "upright", text: " = " },
-        { kind: "variable", text: "n" },
-        { kind: "upright", text: " × " },
-        { kind: "variable", text: "v" },
-        { kind: "upright", text: " − " },
-        { kind: "variable", text: "c" },
-      ],
-      64,
-    ),
+    terms: equationTerms,
     align: choice(aligns, "left"),
     emphasis,
   },

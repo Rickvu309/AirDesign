@@ -11,6 +11,7 @@ import { driverEquation } from "../driver-equation.js"
 import { fishbone } from "../fishbone.js"
 import { fiveForces } from "../five-forces.js"
 import { flowchart } from "../flowchart.js"
+import { formulaBreakdown } from "../formula-breakdown.js"
 import { framework } from "../framework.js"
 import { funnel } from "../funnel.js"
 import { goalTree } from "../goal-tree.js"
@@ -27,6 +28,7 @@ import { orgChart } from "../org-chart.js"
 import { pipeline } from "../pipeline.js"
 import { processFlow } from "../process-flow.js"
 import { pyramid } from "../pyramid.js"
+import { sequenceDiagram } from "../sequence-diagram.js"
 import { stageGate } from "../stage-gate.js"
 import { stakeholderMap } from "../stakeholder-map.js"
 import { swimlaneFlow } from "../swimlane-flow.js"
@@ -48,6 +50,7 @@ export const explain = [
   fishbone,
   fiveForces,
   flowchart,
+  formulaBreakdown,
   framework,
   funnel,
   goalTree,
@@ -64,6 +67,7 @@ export const explain = [
   pipeline,
   processFlow,
   pyramid,
+  sequenceDiagram,
   stageGate,
   stakeholderMap,
   swimlaneFlow,
