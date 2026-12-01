@@ -1,5 +1,6 @@
 import { area } from "../area.js"
 import { bar } from "../bar.js"
+import { boxPlot } from "../box-plot.js"
 import { bubble } from "../bubble.js"
 import { bumpChart } from "../bump-chart.js"
 import { butterfly } from "../butterfly.js"
@@ -11,6 +12,7 @@ import { compositionBar } from "../composition-bar.js"
 import { controlChart } from "../control-chart.js"
 import { divergingBar } from "../diverging-bar.js"
 import { dotPlot } from "../dot-plot.js"
+import { errorBarChart } from "../error-bar-chart.js"
 import { fanChart } from "../fan-chart.js"
 import { financialTable } from "../financial-table.js"
 import { gauge } from "../gauge.js"
@@ -45,6 +47,7 @@ import { waterfall } from "../waterfall.js"
 export const prove = {
   area,
   bar,
+  "box-plot": boxPlot,
   bubble,
   "bump-chart": bumpChart,
   butterfly,
@@ -56,6 +59,7 @@ export const prove = {
   "control-chart": controlChart,
   "diverging-bar": divergingBar,
   "dot-plot": dotPlot,
+  "error-bar-chart": errorBarChart,
   "fan-chart": fanChart,
   "financial-table": financialTable,
   gauge,

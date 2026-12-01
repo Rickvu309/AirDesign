@@ -1,0 +1,528 @@
+{
+  "block": "box-plot",
+  "definition": "sha256:52045bd0d439458b1d4259165c3a7b82f5e0f31cc20ec585db3e5ef2a465657d",
+  "checklist": "sha256:509b8c95a6f96bacc93015e331b345c3e531ea0a94e911391ec941810b05f0ef",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "The footnote defines the middle-half boxes and median lines, and each blue box has a distinct white line."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "The 0, 20, 40 and 60 gridlines extend across all four processes on one seconds scale."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The footnote says the whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Hollow blue circles sit visibly above the upper caps for Ultrasonic, Resistance and Tungsten arc."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four blue rectangles span the same horizontal width."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each process name is centered directly beneath its box, and the tick values line up with the horizontal grid."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The leftmost label says Laser, matching the process named at the start of the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The four process names and all response tick numbers read left to right without rotation."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Tungsten arc is the longest category name and fits comfortably on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels sit beneath vertical box plots, so the horizontal-bar alignment rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The process names are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The process names are written out and the unit appears as seconds."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark process names and slate-colored tick labels and note stand out against the near-white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold upper-left title reads Laser weld cycle times vary the least."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The Laser box and total whisker span are the shortest, matching the stated finding about variation."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Laser weld cycle times and states their distinguishing result in the same line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives weld cycle time by process in seconds, Dayton plant, and April to June 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows weld-time distributions in a box plot, so C4 diagram scope does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subject is manufacturing cycle time in seconds, so the IBCS title requirement does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bold title and slate subtitle are both clearly separated from the near-white background."
+      }
+    },
+    "consulting": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "White median strokes cut across the vivid blue boxes, and the note identifies the boxes as the middle half."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "Every process uses the same vertical grid from 0 to 60 seconds at 20-second steps."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The bottom sentence defines the whisker ends as the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Three blue rings float clear of their black whisker caps, with the highest ring above Tungsten arc."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "Laser has a much shorter box vertically, while its horizontal width matches the other three."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name lies directly below the center of its own box and whisker, including Ultrasonic and Resistance."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Laser appears in both the category labels and the finding headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both the process row and the numeric scale use level text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two-word Tungsten arc label fits with ample space around it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart uses vertical whiskers with categories along the bottom, outside the horizontal-bar rule."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The bottom labels use plain sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Words such as Ultrasonic and Resistance and the unit seconds are shown in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black category labels and darker gray tick and note text are legible on the white field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold sentence above the gray subtitle identifies the chart's title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Laser is named as varying least and visibly has the smallest box and shortest distance between its caps."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The main title runs to seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first word is Laser, the process that the headline singles out."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the weld cycle time measure and seconds unit, with Dayton plant and April to June 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a process box plot, so the C4 rule is inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The chart reports weld duration by process, outside the IBCS title rule."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline and gray subtitle read clearly against white."
+      }
+    },
+    "editorial": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "A light median stripe is visible inside each rust-colored box, and the note explains that the boxes show the middle half."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "The same 0-to-60 vertical axis and spanning gridlines cover Laser through Tungsten arc."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The footnote describes the fence convention in box heights and says the whiskers reach the farthest values within it."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Unfilled rust dots sit above and apart from the capped ends for the three rightmost processes."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "The four rust boxes are equal in horizontal extent."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each process name is centered with its respective box, including Tungsten arc beneath the rightmost distribution."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The name Laser is shared by the axis label and the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The category names lie along a horizontal baseline and the tick numbers are upright."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Even Tungsten arc, the longest label, fits fully below its box."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "These category labels belong to vertical box plots, with no horizontal bar labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The letters in the process names have sans serif forms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out seconds and the note describes the fence in box heights."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The axis numbers and note are dark brown-gray, and the process labels are near-black against cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold sentence above the plot about laser weld cycle times is an identifiable title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The shallow Laser box and tightly spaced caps support the title's least-variation finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title has seven words, from Laser through least."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts by naming Laser weld cycle times and immediately states how they vary."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies weld cycle time by process, measured in seconds at the Dayton plant from April to June 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a statistical box plot, making C4 type and scope inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The display concerns weld seconds at a plant, outside financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and brown-gray subtitle both contrast clearly with the cream field."
+      }
+    },
+    "midnight": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Dark horizontal median lines are distinct inside the light blue boxes, and the note identifies both marks."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four distributions sit across the same 0, 20, 40 and 60 horizontal guides."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The light footnote specifies farthest values within 1.5 box heights from the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Three outlined blue circles stand separately above the light whisker caps."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "The blue boxes have matching widths across the four processes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The names align under the respective middle of each box, from Laser on the left to Tungsten arc on the right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The leftmost label and the headline each use Laser for the same process."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All four white category names and the gray tick numbers are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All category names are one or two words and fit in the space provided."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The names are below vertical distributions, so the horizontal-bar rule is inapplicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The white process labels have a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The names are written out and the subtitle spells out seconds."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white category text and lighter gray numeric ticks and notes stand out on the dark navy background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline is visible at the top of the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The comparatively thin Laser box with short whiskers supports the stated finding that it varies least."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white headline contains seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Laser weld cycle times lead the headline, with the least-variation result in the same sentence."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle shows the seconds measure, process grouping, Dayton plant and April to June 2025 period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit plots weld-time distributions and contains no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title describes production timing, outside the IBCS exhibit rule."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white title and light gray-blue subtitle are clearly legible on dark navy."
+      }
+    },
+    "neutral": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "White lines mark medians inside all four blue middle-half boxes, as the annotation explains."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "Each group's box, whiskers and any outlier can be read against the same 0-to-60 scale."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The annotation states the whisker limit relative to each box edge as 1.5 box heights."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "The three open blue dots are separated by visible gaps from their corresponding upper caps."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four boxes occupy the same horizontal width despite differing in height."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Resistance is centered under the third box and the other three names likewise align with their marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Laser axis label matches the term used for that process in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Axis numbers and process names remain horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no long category names requiring shortening, and Tungsten arc is fully visible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels are aligned under vertical box plots and there are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The four process names use sans serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Process names and the unit seconds appear without abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The process labels are near-black and the ticks and explanatory sentence are dark gray on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart has a prominent bold title above the measure and date line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Laser has the smallest central box and the least distance between end caps, consistent with the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title occupies one line of seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title puts Laser first and immediately gives the finding about its cycle times."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Weld cycle time by process in seconds, Dayton plant, and April to June 2025 are all present in the subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visible subject is a box plot of cycle times, so there is no C4 title to assess."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The measure is process cycle time, outside the scope of the IBCS financial-title rule."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and gray subtitle have strong contrast with the white slide."
+      }
+    },
+    "technical": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "A pale horizontal stroke distinguishes the median in every dark blue box and the footer explains the middle half."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four boxes and their whiskers share the grid marked 0, 20, 40 and 60."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "The footer explicitly limits the whiskers to farthest values within 1.5 box heights of the edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Outlined blue dots are detached from the caps for Ultrasonic, Resistance and Tungsten arc."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "The box sides enclose equally wide spans in each of the four categories."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "An upright process name is centered directly beneath each distribution and the numeric ticks sit by their gridlines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The category label Laser repeats the name used in the heading."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The four category names and response tick values are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest name, Tungsten arc, fits on one line with clear space on either side."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit uses vertical box plots, making right alignment beside horizontal bars inapplicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The text uses the full process names and explains the whisker convention in words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy category text and dark slate ticks and notes stand out against the pale blue-gray slide."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent dark bold line about laser cycle time sits above the subtitle and grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Laser's middle-half box and whisker span are both visibly smaller than the other processes' spans."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold finding uses seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with the process whose variation is smallest, Laser."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states weld cycle time by process in seconds, location Dayton plant, and dates April to June 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The marks show statistical distributions, making C4 type and scope inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit reports an operational duration in seconds, outside IBCS financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and slate subtitle are both dark on the pale blue-gray background."
+      }
+    }
+  }
+}
