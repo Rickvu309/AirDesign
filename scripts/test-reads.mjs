@@ -8,8 +8,10 @@ const joined = new RegExp(`(?:${quote}${piece}${quote}\\s*,\\s*)+${quote}${piece
 const templateFolder = /`((?:\.{1,2}\/)+[\w@.-]+(?:\/[\w@.-]+)*\/)\$\{/g
 const testFile = /\.test\.(mjs|mts|ts|tsx)$/
 const readsTheScanMisses = {
-  "packages/taste/src/quality-cards.test.ts": ["packages/doom/src/", "packages/taste/src/", "packages/taste/files/"],
+  "packages/taste/src/quality-cards/": ["packages/doom/src/", "packages/taste/src/", "packages/taste/files/"],
 }
+const missedReadsOf = (test) =>
+  Object.entries(readsTheScanMisses).flatMap(([reader, reads]) => (test.startsWith(reader) ? reads : []))
 const importedScript = /^scripts\/[^/]+\.mjs$/
 const testOrSpec = /\.(test|spec)\.[a-z]+$/
 const withExtension = /\.[a-z]+$/i
@@ -94,7 +96,7 @@ export const testReads = (root, files) => {
         const links = names
           .flatMap((found) => linksFor({ ...found, from: test }, tracked, inFolder))
           .filter((link) => link !== test)
-        return [test, [...new Set([...links, ...(readsTheScanMisses[test] ?? [])])].sort()]
+        return [test, [...new Set([...links, ...missedReadsOf(test)])].sort()]
       }),
   )
 }

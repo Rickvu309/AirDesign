@@ -43,8 +43,8 @@ describe("block registration", () => {
     expect(unlisted).toEqual([])
   })
 
-  it("gives every need its own style switch test", () => {
-    expect(readdirSync(new URL("./block-style-switch/", import.meta.url)).toSorted()).toEqual(
+  it.each(["block-style-switch", "quality-cards"])("gives every need its own file in %s", (folder) => {
+    expect(readdirSync(new URL(`./${folder}/`, import.meta.url)).toSorted()).toEqual(
       Object.keys(listedBlocks)
         .map((need) => `${need}.test.ts`)
         .toSorted(),

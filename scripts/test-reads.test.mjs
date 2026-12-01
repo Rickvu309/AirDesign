@@ -158,6 +158,9 @@ try {
 
 const tracked = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean)
 const real = testReads(root, tracked)
+const qualityCardTests = tracked.filter((file) => file.startsWith("packages/taste/src/quality-cards/"))
+const readByEveryQualityCardTest = (file) =>
+  qualityCardTests.length > 0 && qualityCardTests.every((test) => readersOf(real, file).includes(test))
 
 same(
   "AGENTS.md is read by the test that holds its size",
@@ -186,20 +189,18 @@ same(
 )
 same("no test reads a path nobody wrote", readersOf(real, "no/such/file.txt"), [])
 same(
-  "the quality cards test judges every taste source and file, whose stale verdicts PR 2030 took to main past the recheck",
+  "the quality cards tests judge every taste source and file, whose stale verdicts PR 2030 took to main past the recheck",
   [
     "packages/taste/src/blocks/principles.ts",
     "packages/taste/src/parts/quote.ts",
     "packages/taste/files/verdicts/principles/claude-sonnet-5-5.json",
     "packages/taste/files/cards/principles.json",
-  ].map((file) => readersOf(real, file).includes("packages/taste/src/quality-cards.test.ts")),
+  ].map(readByEveryQualityCardTest),
   [true, true, true, true],
 )
 same(
-  "the quality cards test hashes drawings Doom lays out, which the fit slack of PR 2038 changed",
-  ["packages/doom/src/measure.ts", "packages/doom/src/line-breaks.ts"].map((file) =>
-    readersOf(real, file).includes("packages/taste/src/quality-cards.test.ts"),
-  ),
+  "the quality cards tests hash drawings Doom lays out, which the fit slack of PR 2038 changed",
+  ["packages/doom/src/measure.ts", "packages/doom/src/line-breaks.ts"].map(readByEveryQualityCardTest),
   [true, true],
 )
 same(
