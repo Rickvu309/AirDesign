@@ -1,0 +1,125 @@
+{
+  "name": "document-excerpt",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show a source passage as evidence, with enough of the original document to locate it and an enlarged reading view where needed.",
+  "references": [
+    {
+      "title": "US Department of Justice, Apple ebooks trial demonstratives",
+      "url": "https://www.justice.gov/d9/atr/case-documents/attachments/2013/06/03/297258.pdf",
+      "page": 24,
+      "what was measured": "Public Apple e-books opening demonstrative, email excerpt. Measure the source page and enlarged quotation, leaving out the adjacent actor timeline. Approximate exhibit bounds on a fitted 1920 × 1080 canvas: x=470–1450, y=205–1015 px. Quote box and source-page widths on an 850 px scan: 578/344 px."
+    },
+    {
+      "title": "US Department of Justice, Apple ebooks trial demonstratives",
+      "url": "https://www.justice.gov/d9/atr/case-documents/attachments/2013/06/03/297258.pdf",
+      "page": 25,
+      "what was measured": "PX-0162. The visible source page is paired with one enlarged quotation connected to the highlighted text. Approximate exhibit bounds on a fitted 1920 × 1080 canvas: x=269–1651, y=194–1048 px. Quote box and source-page widths on an 850 px scan: 416/365 px."
+    },
+    {
+      "title": "US Department of Justice, Apple ebooks trial demonstratives",
+      "url": "https://www.justice.gov/d9/atr/case-documents/attachments/2013/06/03/297258.pdf",
+      "page": 27,
+      "what was measured": "Two marked original pages with two enlargements of selected handwriting. Measure both document-and-quote pairs. Approximate exhibit bounds on a fitted 1920 × 1080 canvas: x=269–1565, y=227–1015 px. Quote box and source-page widths on an 850 px scan: 611/297 px, 593/297 px."
+    },
+    {
+      "title": "US Department of Justice, Apple ebooks trial demonstratives",
+      "url": "https://www.justice.gov/d9/atr/case-documents/attachments/2013/06/03/297258.pdf",
+      "page": 28,
+      "what was measured": "PX-0036. Measure the shown pages, highlight, connector and enlarged quote. The measured primary page is the one containing the marked passage. Approximate exhibit bounds on a fitted 1920 × 1080 canvas: x=269–1651, y=184–1037 px. Quote box and source-page widths on an 850 px scan: 416/333 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "document-excerpt-01",
+      "rule": "Is the evidence passage clearly marked in the source view?",
+      "source": {
+        "id": "W3-CS-DOCUMENT-GUIDANCE",
+        "section": "Part Four: Trial, printed pp. 159–160 (PDF pp. 170–171): pages, \"the enlargements of parts of those pages, the boxes marking particular language, or the callouts enlarging the words … are all standard techniques for explaining a document\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "document-excerpt-02",
+      "rule": "If words are enlarged, can the reader trace the enlargement to the marked passage?",
+      "source": {
+        "id": "W3-CS-DOCUMENT-GUIDANCE",
+        "section": "Part Four: Trial, printed pp. 159–160 (PDF pp. 170–171): pages, \"the enlargements of parts of those pages, the boxes marking particular language, or the callouts enlarging the words … are all standard techniques for explaining a document\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "document-excerpt-03",
+      "rule": "Is the marked passage shown inside enough of its page that the reader can see where it sits?",
+      "source": {
+        "id": "W3-CS-DOCUMENT-GUIDANCE",
+        "section": "Convention. Printed p. 163 (PDF p. 174) notes the page \"may be the full page … or some parts of it may have been cut away\" as something to check, not a rule on how much to show."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "document-excerpt-04",
+      "rule": "Can the reader identify the document and the location of the passage from the exhibit number, section or page?",
+      "source": {
+        "id": "W3-CS-DOCUMENT-DOJ",
+        "section": "AirDesign convention informed by the exhibit identifiers on slides 25 and 28"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "document-excerpt-05",
+      "rule": "Is any comment or label written by the author set apart from the document’s own words, so the reader cannot take it for a quote?",
+      "source": {
+        "id": "W3-CS-DOCUMENT-GUIDANCE",
+        "section": "Printed pp. 160–163 (PDF pp. 171–174): the comment box on the policy slide \"should draw an objection as argument\"; bullet points beside a document \"may be a fair characterization of (or direct quotes from) the document, or they may not\""
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1040 × 380 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Executed distribution agreement” 416 px, “Exhibit 4 — section 3, page 18” 378 px, “The supplier must provide written notice” 511 px. Reserve 292 px for the source thumbnail, gutter and locator allowance. Read the enlarged quote in the other area, with space for evidence context. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show one or two passages from one document. Pair each enlargement with its own visible origin."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "One source crop and up to two brief enlargements in a full-height block."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap the source locator outside the image. Keep the quoted words readable in the enlargement."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "If the source image is absent, switch to a sourced text quotation. If a word is unreadable, indicate that without reconstructing it."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Split across numbered exhibits for several passages or source pages. Use a table for multiple clauses evaluated against criteria."
+    }
+  ],
+  "measures": [
+    {
+      "id": "document-excerpt-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 1.2,
+      "max": 1.65,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Four actual exhibits come from the same public filing. Judicial guidance comes from a separate source."
+    },
+    {
+      "id": "document-excerpt-quote-width-ratio",
+      "what": "Width of enlargement relative to the matching source page",
+      "how": "Divide the enlargement body width by the width of the source-page box it points to. Exclude leader and tail. Measure each pair independently.",
+      "min": 1.13,
+      "max": 2.06,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Five enlargement-to-page pairs in four public trial demonstratives, all from one proceeding."
+    }
+  ]
+}

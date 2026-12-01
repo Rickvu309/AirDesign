@@ -1,0 +1,122 @@
+{
+  "name": "annotated-picture",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Explain the relevant features of one picture with callouts that point to visible locations.",
+  "references": [
+    {
+      "title": "NASA Apollo photography applications report",
+      "url": "https://ntrs.nasa.gov/api/citations/19720019772/downloads/19720019772.pdf",
+      "page": 11,
+      "what was measured": "Fig. 1, Apollo VI photo with 18 indexed land features. Measure the square-ish photo and baked-in arrows. Dense archival example, above the block’s slide limit. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=617–1278, y=151–864 px. Median selectable text size inside the envelope is 14.1 px after fitting."
+    },
+    {
+      "title": "NASA, Opportunity Rover’s Final Mars Images, figure 1",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/-/PIA-22908-LegacyPan-ANNOTATED-NASA.jpg?w=2048&h=668&fit=clip",
+      "what was measured": "Opportunity panorama. Measure the full photograph plus overlaid feature-name leaders. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=0–1920, y=326–754 px."
+    },
+    {
+      "title": "NASA, Annotated Version of Perseverance Selfie With Sample Tubes, figure 1",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25735/PIA25735.jpg?w=1280&h=1197&fit=clip",
+      "what was measured": "Perseverance selfie with sample tube annotations. Measure the full photo and the numbered marks. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=383–1537, y=0–1080 px."
+    },
+    {
+      "title": "NASA, Annotated Image of Curiosity Rover and All of its Cameras, figure 1",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/mars/resources/detail_files/7/7550_672640main_malin-4_full-full2.jpg?w=1280&h=720&fit=clip",
+      "what was measured": "Curiosity camera diagram. Measure the image panel and leaders, cropping the surrounding black matte. Annotated rendering analogue. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=288–1632, y=86–994 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "annotated-picture-01",
+      "rule": "Are the callouts brief labels, mostly phrases rather than full sentences?",
+      "source": {
+        "id": "GDS",
+        "section": "Text in figures (\"Keep text brief. Avoid complete sentences and punctuation when possible.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "annotated-picture-02",
+      "rule": "If a numbered marker is used, is its meaning available in the accompanying text?",
+      "source": {
+        "id": "GDS",
+        "section": "Text in figures (\"Use numbered callouts in figures to help you write a figure description\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "annotated-picture-03",
+      "rule": "Does longer explanatory text sit outside the image?",
+      "source": {
+        "id": "GDS",
+        "section": "Text in figures (\"don't use callouts for detailed annotations in the image\"; \"Don't embed figure descriptions or captions in the figure or image.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "annotated-picture-04",
+      "rule": "Does each marker or leader end on the feature it names?",
+      "source": {
+        "id": "W3-CS-PICTURE-PERSEVERANCE",
+        "section": "Convention. The NASA figure ends each leader on its feature; no standard read states it."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "annotated-picture-05",
+      "rule": "Is the picture cropped to the part the callouts discuss, with no callout or note covering a feature it names?",
+      "source": {
+        "id": "GDS",
+        "section": "Create and save images (\"Crop screenshots to show the relevant information.\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1032 × 340 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Secondary pressure relief valve” 400 px, “The indicator shows the current setting” 497 px, “Primary intake” 185 px. Allow at least 600 px for the photo and 32 px for a gutter, plus a note column of at least 398 px whose longest example can wrap. Allow a 340 px minimum height for picture and two short notes. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Place two notes against one picture, keeping the identifier on each matched to a visible feature."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "6 short notes with a keyed list or leaders. Split if the marks cover significant features."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap long names in a note column and keep the numbered marker anchored to the image feature."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "List an unverified feature as unidentified without pinning it to a guessed position. Refuse when the picture is missing."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use separate annotated views for many marks or a diagram for relationships that a photograph does not show."
+    }
+  ],
+  "measures": [
+    {
+      "id": "annotated-picture-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 0.92,
+      "max": 4.49,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Large publication figures use inline direct labels or many marks. The slide card’s numbered key and cap are conditional."
+    },
+    {
+      "id": "annotated-picture-leader-reach",
+      "what": "Distance from the feature to its marker relative to the photo’s short edge",
+      "how": "Measure from the feature endpoint to the marker center. Divide by the photo’s shorter side.",
+      "min": 0.03,
+      "max": 0.19,
+      "unit": "ratio",
+      "basis": "Measured, no published source. In the NASA Curiosity camera figure fitted to 800 × 450 px, visible feature-to-label connectors run approximately 14–68 px and the cropped photo is 367 px tall. On a keyed photo the number takes the place of the inline label."
+    }
+  ]
+}

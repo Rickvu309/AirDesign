@@ -1,0 +1,336 @@
+{
+  "block": "document-excerpt",
+  "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
+  "checklist": "sha256:298e6772e35607776a6d5d21b417b0872569fce316314e8e5767f93f58c51dc9",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Thin blue rectangles frame Section 1 and the age phrase in Section 2."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Separate blue lines lead from the outlined passages to their corresponding enlarged quotations."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The page at left shows the document heading, preamble, Article I text, footnotes, and page number around the outlines."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The source line names the U.S. Constitution and Senate Manual page 569, and the source view shows the Article I and section headings."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The slide's bold summary and citation sit above two shaded boxes whose document text is in quotation marks."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large Article I headline identifies the document exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit presents written constitutional evidence without a statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has seven words and the visual is a document excerpt."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with Article I and its establishment of Congress."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The secondary line is a document citation and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The two callouts link a scanned page to quotations, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The page and quotations address Congress and eligibility, with no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark type contrasts with white and pale gray, including the headline, citation, and enlarged quotations."
+      }
+    },
+    "consulting": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "One blue outline encloses the Congress sentence and a second encloses the twenty-five-years phrase."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue connectors run directly from the two marked passages to the two gray enlargement boxes."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "Both excerpts appear within a page view that includes the preamble above and footnotes and folio below."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The citation specifies U.S. Constitution, Senate Manual p. 569, and the scan shows the Article I section markers."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The author headline is above the citation while the quoted words are in their own gray boxes with quotation marks."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The document display has a prominent title above the source line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The materials shown are a source page and quotations, with no statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title above the citation runs to seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Article I and its establishment of Congress are the first information in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text under the title names a constitution and a page, and the exhibit has no statistical measure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visible leaders connect printed words to enlarged quotes, and there is no system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and exhibits address congressional structure and eligibility with no financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and quotation text contrast with white and pale gray backgrounds."
+      }
+    },
+    "editorial": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Rust-colored rectangles enclose the full first section and the minimum-age phrase in the source."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "A rust leader connects each source rectangle to its matching beige quote box."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The whole page is visible as a white sheet, including its heading, surrounding paragraphs, footnotes, and folio."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The right-hand credit gives the document name and page 569, and the left page places the highlights under Article I."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The author summary is a bold heading and the source language displays in separate tan boxes enclosed by quotation marks."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The heavy, two-line Article I title stands above the evidence and source line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit consists of document passages and leaders and contains no statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The editorial title contains seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with Article I and the establishment of Congress."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The brown secondary text cites the source document and page and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit enlarges lines of a printed document, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The legal text is the exhibit and there is no financial reporting title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and quote text sit on light cream and beige, and the dark brown citation stands out on cream."
+      }
+    },
+    "midnight": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Blue outlines pick out Section 1 and the line fragment about attaining the required age on the white source page."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Each marked area is tethered by its own light-blue leader to a highlighted quotation on the right."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The page edges, constitutional heading, Article I heading, and folio are visible around the marked lines."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The citation identifies the U.S. Constitution and Senate Manual page 569, which is also printed at the foot of the scan."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The author's white headline stands above the citation and the quoted wording is in two separate navy panels with quotation marks."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The white Article I heading is clearly identifiable above the callouts."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The primary evidence is a constitution page and two quotations, with no statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading is seven words, split across two lines."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Article I and the creation of Congress lead the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The muted blue text is a source citation, and the slide has no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "A white source page and two enlarged passages make up the visual, with no C4 model."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title concerns Article I and the display includes no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The light heading, blue-gray citation, and white quotations all stand out against their dark backgrounds."
+      }
+    },
+    "neutral": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two blue rectangles distinguish the Congress clause and the age phrase from the unmarked source text."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "A line from the upper rectangle reaches the Congress quote and a line from the lower rectangle reaches the age quote."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The source view shows the heading, preamble, adjacent clauses, notes, and page number around the highlighted text."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The citation names both the U.S. Constitution and Senate Manual p. 569, and the marked paragraphs sit under Article I."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The summary and citation are above the callouts, while each enlarged excerpt appears in quotation marks on pale gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large black Article I summary is the exhibit's identifiable title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline summarizes a source document and the exhibit has no statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is seven words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with Article I establishing Congress."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The secondary line identifies the source and page, and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The connectors link regions of a printed page to quotations and there is no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The source passages address legislative power and eligibility and there is no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline and quotation text and dark gray citation text contrast with their light backgrounds."
+      }
+    },
+    "technical": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Blue rectangles mark the Section 1 paragraph and the age requirement within the Section 2 text."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Both blue leaders can be followed from source rectangle to quote panel, including the two-line age enlargement."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The full white source sheet shows the preamble, Article I, nearby paragraphs, footnotes, and the printed folio."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The source line identifies U.S. Constitution and Senate Manual p. 569, and the marked text is under Article I in the scan."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The bold title and source citation stay above the two tinted panels, whose enlarged words are in quotation marks."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold Article I title is clearly visible above the source citation."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit consists of a source page and enlarged text without a statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline above the document citation contains seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening words identify Article I and what it establishes."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The secondary line is a document and page citation, and the exhibit has no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Two excerpts branch from a scanned page, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and excerpts concern legislative structure and an age requirement, with no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy headline and quotation lettering sit on light blue-gray, and the citation is a dark slate blue."
+      }
+    }
+  }
+}

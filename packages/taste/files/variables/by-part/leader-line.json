@@ -1,3 +1,9 @@
 {
-  "part.leader-line.weight": "{stroke.thin}"
+  "part.leader-line.weight": "{stroke.thin}",
+  "part.leader-line.photo.ink": "#ffffff",
+  "part.leader-line.photo.halo": "#000000",
+  "part.leader-line.photo.weight": "{stroke.regular}",
+  "part.leader-line.photo.cap": 1.5,
+  "part.leader-line.photo.haloCap": 3,
+  "part.leader-line.photo.haloWeight": 6
 }
