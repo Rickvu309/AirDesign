@@ -4,6 +4,7 @@ import { area } from "./area.js"
 import { arrow } from "./arrow.js"
 import { avatar } from "./avatar.js"
 import { axis } from "./axis.js"
+import { axisBreak } from "./axis-break.js"
 import { backdrop } from "./backdrop.js"
 import { bar } from "./bar.js"
 import { bigNumber } from "./big-number.js"
@@ -44,6 +45,7 @@ import { milestone } from "./milestone.js"
 import { node } from "./node.js"
 import { note } from "./note.js"
 import { operator } from "./operator.js"
+import { pictogramUnit } from "./pictogram-unit.js"
 import { pictureMask } from "./picture-mask.js"
 import { pictureWithCaption } from "./picture-with-caption.js"
 import { point } from "./point.js"
@@ -52,12 +54,14 @@ import { quote } from "./quote.js"
 import { rangeBar } from "./range-bar.js"
 import { rating } from "./rating.js"
 import { referenceLine } from "./reference-line.js"
+import { ribbon } from "./ribbon.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
 import { segment } from "./segment.js"
 import { set } from "./set.js"
 import { slice } from "./slice.js"
 import { sparkline } from "./sparkline.js"
+import { spokeAxis } from "./spoke-axis.js"
 import { statusMark } from "./status-mark.js"
 import { stepIndicator } from "./step-indicator.js"
 import { stepLine } from "./step-line.js"
@@ -74,6 +78,7 @@ import { titledBox } from "./titled-box.js"
 import { track } from "./track.js"
 import { valueLabel } from "./value-label.js"
 import { videoPlaceholder } from "./video-placeholder.js"
+import { whisker } from "./whisker.js"
 
 type Part = {
   readonly name: string
@@ -89,6 +94,7 @@ export const parts: readonly Part[] = [
   arrow,
   avatar,
   axis,
+  axisBreak,
   backdrop,
   bar,
   bigNumber,
@@ -128,6 +134,7 @@ export const parts: readonly Part[] = [
   node,
   note,
   operator,
+  pictogramUnit,
   pictureMask,
   pictureWithCaption,
   point,
@@ -136,12 +143,14 @@ export const parts: readonly Part[] = [
   rangeBar,
   rating,
   referenceLine,
+  ribbon,
   row,
   rule,
   segment,
   set,
   slice,
   sparkline,
+  spokeAxis,
   statusMark,
   stepIndicator,
   stepLine,
@@ -158,6 +167,7 @@ export const parts: readonly Part[] = [
   track,
   valueLabel,
   videoPlaceholder,
+  whisker,
 ]
 
 const registered = new Map(parts.map((part) => [part.name, part]))

@@ -121,6 +121,8 @@
   "opacity.200": 0.2,
   "opacity.300": 0.3,
   "opacity.400": 0.4,
+  "opacity.650": 0.65,
+  "opacity.900": 0.9,
   "blur.soft": 8,
   "blur.strong": 24,
   "chart.barShare": 0.6,

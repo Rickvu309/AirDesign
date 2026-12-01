@@ -77,7 +77,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
   strokeWidth: each("stroke", ["hairline", "thin", "regular", "heavy", "icon"]),
   strokeStyle: each("line", ["solid", "dashed", "dotted"]),
   shadow: each("shadow", ["soft", "lifted", "glow"]),
-  opacity: each("opacity", [100, 200, 300, 400]),
+  opacity: each("opacity", [100, 200, 300, 400, 650, 900]),
   chart: each("chart", [
     "barShare",
     "barMax",
