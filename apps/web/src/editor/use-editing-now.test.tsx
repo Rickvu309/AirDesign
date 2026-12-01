@@ -50,7 +50,7 @@ it("shows an agent's write as editing in the render that paints it, without a se
   const { createRoot } = await import("react-dom/client")
   const seen: (readonly string[])[] = []
   function Probe({ view }: { readonly view: doom.Doom }) {
-    seen.push([...useEditingNow(view, now)])
+    seen.push([...useEditingNow(view, now, () => grown.doom.rev)])
     return null
   }
   const root = createRoot(window.document.createElement("div"))

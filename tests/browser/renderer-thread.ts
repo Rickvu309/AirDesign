@@ -253,6 +253,11 @@ const taskDump = (spans: readonly ThreadSpan[], task: ThreadSpan): TaskDump => {
   }
 }
 
+export const idleTaskDumps = (spans: readonly ThreadSpan[]): readonly TaskDump[] =>
+  topTasks(spans)
+    .map((task) => taskDump(spans, task))
+    .filter((task) => task.events.length > 0)
+
 export const keyTaskDumps = (spans: readonly ThreadSpan[]): readonly TaskDump[] =>
   keydownTasks(spans).map((task) => taskDump(spans, task))
 

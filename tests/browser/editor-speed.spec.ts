@@ -10,6 +10,7 @@ import { editorSpeedBudget } from "./editor-speed-budget"
 import { keptWait, keptWaitApproval } from "./kept-wait"
 import {
   agentPaintTasks,
+  idleTaskDumps,
   keyTaskDumps,
   keyTasks,
   quietThread,
@@ -109,7 +110,11 @@ test("a 40-slide Doom deck does no screenshot work while no agent reads it and k
     post: (route: { path: string }, body: unknown, cookie: string) => stack.post(route.path, body, cookie),
   }
   const device = await context.newCDPSession(page)
+  const catchingUp = (url: URL) => url.pathname === doomRoutes.since.path
+  const unheard = () => undefined
+  await page.route(catchingUp, unheard)
   await boardDeck(kit, opened.cookie, budget.slides, opened.deck)
+  await page.unroute(catchingUp, unheard)
   await page.reload()
   await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   await page.locator('[data-slide-entry="2"]').click()
@@ -121,6 +126,10 @@ test("a 40-slide Doom deck does no screenshot work while no agent reads it and k
   await page.mouse.click(from.x, from.y)
   await expect(page.locator("[data-selection-outline]")).toHaveCount(1)
   await frames(page, 240)
+  await expect(
+    page.locator("[data-agent-at-work]"),
+    "a deck opened after an agent's last write shows no agent at work, though the tab heard those writes only after it opened",
+  ).toHaveCount(0)
 
   const { reading: idle, checkSpeed: checkIdleSpeed } = await measure("idle", () =>
     tracedSpans(device, () =>
@@ -134,7 +143,12 @@ test("a 40-slide Doom deck does no screenshot work while no agent reads it and k
     ),
   )
   const quiet = quietThread(idle, budget.idleLongTaskMilliseconds)
-  speedTasks.set("idle", { work: quiet.work, tasks: quiet.tasks, longTasks: quiet.longTasks })
+  speedTasks.set("idle", {
+    work: quiet.work,
+    tasks: quiet.tasks,
+    longTasks: quiet.longTasks,
+    dumps: idleTaskDumps(idle),
+  })
   checkIdleSpeed(() => {
     expect(
       quiet.work,
