@@ -17,12 +17,16 @@ import { card } from "./card.js"
 import { callout } from "./callout.js"
 import { cell } from "./cell.js"
 import { chevron } from "./chevron.js"
+import { codeMark } from "./code-mark.js"
+import { codeSnippet } from "./code-snippet.js"
 import { colorScale } from "./color-scale.js"
 import { cycleArc } from "./cycle-arc.js"
 import { definition } from "./definition.js"
 import type { Group, Kit } from "./define-part.js"
 import { delta } from "./delta.js"
 import { deviceFrame } from "./device-frame.js"
+import { equation } from "./equation.js"
+import { footnote } from "./footnote.js"
 import { gridline } from "./gridline.js"
 import { header } from "./header.js"
 import { headerRow } from "./header-row.js"
@@ -36,6 +40,7 @@ import { kicker } from "./kicker.js"
 import { label } from "./label.js"
 import { leaderLine } from "./leader-line.js"
 import { legend } from "./legend.js"
+import { lifeline } from "./lifeline.js"
 import { line } from "./line.js"
 import { listItem } from "./list-item.js"
 import { logo } from "./logo.js"
@@ -45,6 +50,7 @@ import { milestone } from "./milestone.js"
 import { node } from "./node.js"
 import { note } from "./note.js"
 import { operator } from "./operator.js"
+import { panel } from "./panel.js"
 import { pictogramUnit } from "./pictogram-unit.js"
 import { pictureMask } from "./picture-mask.js"
 import { pictureWithCaption } from "./picture-with-caption.js"
@@ -107,11 +113,15 @@ export const parts: readonly Part[] = [
   card,
   cell,
   chevron,
+  codeMark,
+  codeSnippet,
   colorScale,
   cycleArc,
   definition,
   delta,
   deviceFrame,
+  equation,
+  footnote,
   gridline,
   header,
   headerRow,
@@ -125,6 +135,7 @@ export const parts: readonly Part[] = [
   label,
   leaderLine,
   legend,
+  lifeline,
   line,
   listItem,
   logo,
@@ -134,6 +145,7 @@ export const parts: readonly Part[] = [
   node,
   note,
   operator,
+  panel,
   pictogramUnit,
   pictureMask,
   pictureWithCaption,

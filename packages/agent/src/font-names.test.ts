@@ -61,6 +61,21 @@ describe("a raw size and font over the protocol", () => {
     expect(String(read.fields.layers)).toContain('size=72 font="Montserrat"')
   })
 
+  it("lands the kit's mono role without warning that its font is off theme", async () => {
+    const call = agent()
+    const { deck, slides } = (await call("execute", { script: "createDeck()" })).fields as {
+      deck: string
+      slides: string[]
+    }
+    const landed = await call("execute", {
+      deck,
+      script: scriptOf([{ op: "update", target: `${slides[0]!}.title`, font: "JetBrains Mono" }]),
+    })
+    expect(landed.ok).toBe(true)
+    expect(landed.fields.problems ?? []).toEqual([])
+    expect(String((await readOf(call, deck)).fields.layers)).toContain('font="JetBrains Mono"')
+  })
+
   it("sets a weight the panel names, and reads the family and that weight", async () => {
     const call = agent()
     const { deck, slides } = (await call("execute", { script: "createDeck()" })).fields as {

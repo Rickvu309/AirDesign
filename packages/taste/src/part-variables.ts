@@ -15,11 +15,15 @@ import bubble from "../files/variables/by-part/bubble.json" with { type: "json" 
 import callout from "../files/variables/by-part/callout.json" with { type: "json" }
 import card from "../files/variables/by-part/card.json" with { type: "json" }
 import chevron from "../files/variables/by-part/chevron.json" with { type: "json" }
+import codeMark from "../files/variables/by-part/code-mark.json" with { type: "json" }
+import codeSnippet from "../files/variables/by-part/code-snippet.json" with { type: "json" }
 import colorScale from "../files/variables/by-part/color-scale.json" with { type: "json" }
 import cycleArc from "../files/variables/by-part/cycle-arc.json" with { type: "json" }
 import definition from "../files/variables/by-part/definition.json" with { type: "json" }
 import delta from "../files/variables/by-part/delta.json" with { type: "json" }
 import deviceFrame from "../files/variables/by-part/device-frame.json" with { type: "json" }
+import equation from "../files/variables/by-part/equation.json" with { type: "json" }
+import footnote from "../files/variables/by-part/footnote.json" with { type: "json" }
 import gridline from "../files/variables/by-part/gridline.json" with { type: "json" }
 import header from "../files/variables/by-part/header.json" with { type: "json" }
 import headerRow from "../files/variables/by-part/header-row.json" with { type: "json" }
@@ -31,6 +35,7 @@ import keycap from "../files/variables/by-part/keycap.json" with { type: "json" 
 import label from "../files/variables/by-part/label.json" with { type: "json" }
 import leaderLine from "../files/variables/by-part/leader-line.json" with { type: "json" }
 import legend from "../files/variables/by-part/legend.json" with { type: "json" }
+import lifeline from "../files/variables/by-part/lifeline.json" with { type: "json" }
 import line from "../files/variables/by-part/line.json" with { type: "json" }
 import listItem from "../files/variables/by-part/list-item.json" with { type: "json" }
 import logo from "../files/variables/by-part/logo.json" with { type: "json" }
@@ -39,6 +44,7 @@ import markerNumber from "../files/variables/by-part/marker-number.json" with { 
 import milestone from "../files/variables/by-part/milestone.json" with { type: "json" }
 import node from "../files/variables/by-part/node.json" with { type: "json" }
 import operator from "../files/variables/by-part/operator.json" with { type: "json" }
+import panel from "../files/variables/by-part/panel.json" with { type: "json" }
 import pictogramUnit from "../files/variables/by-part/pictogram-unit.json" with { type: "json" }
 import pictureMask from "../files/variables/by-part/picture-mask.json" with { type: "json" }
 import pictureWithCaption from "../files/variables/by-part/picture-with-caption.json" with { type: "json" }
@@ -88,11 +94,15 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   callout,
   card,
   chevron,
+  "code-mark": codeMark,
+  "code-snippet": codeSnippet,
   "color-scale": colorScale,
   "cycle-arc": cycleArc,
   definition,
   delta,
   "device-frame": deviceFrame,
+  equation,
+  footnote,
   gridline,
   header,
   "header-row": headerRow,
@@ -104,6 +114,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   label,
   "leader-line": leaderLine,
   legend,
+  lifeline,
   line,
   "list-item": listItem,
   logo,
@@ -112,6 +123,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   milestone,
   node,
   operator,
+  panel,
   "pictogram-unit": pictogramUnit,
   "picture-mask": pictureMask,
   "picture-with-caption": pictureWithCaption,

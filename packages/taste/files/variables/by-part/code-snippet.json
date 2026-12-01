@@ -1,0 +1,7 @@
+{
+  "part.code-snippet.size": "{size.24}",
+  "part.code-snippet.height": "{space.500}",
+  "part.code-snippet.inset": "{space.150}",
+  "part.code-snippet.gutter": "{space.400}",
+  "part.code-snippet.gap": "{gap.related}"
+}
