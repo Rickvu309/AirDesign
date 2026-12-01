@@ -104,6 +104,7 @@ import { thenAndNow } from "./then-and-now.js"
 import { thirtySixtyNinety } from "./thirty-sixty-ninety.js"
 import { tiers } from "./tiers.js"
 import { timeline } from "./timeline.js"
+import { treemap } from "./treemap.js"
 import { twoByTwo } from "./two-by-two.js"
 import { valueChain } from "./value-chain.js"
 import { varianceChart } from "./variance-chart.js"
@@ -223,6 +224,7 @@ export const definitions = [
   thirtySixtyNinety,
   tiers,
   timeline,
+  treemap,
   twoByTwo,
   valueChain,
   venn,

@@ -1,0 +1,768 @@
+{
+  "block": "treemap",
+  "definition": "sha256:75eba34c6e78a1aefc34abf512d8a81f87671a483ca90e6474ddad23ae745f58",
+  "checklist": "sha256:7f833f6547faf114366eabb370641e01cb3cf250774419ebc8bca2bc40d73610",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "Seven boxes 126+78+62+48+36+30+26 add to the stated Total 406; subtitle names online sales by category, FY26, $M; no negatives."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "Title is about Clothing being 31% of sales, so the point is the largest part and its rough share, not a fine comparison of similar parts."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Top row runs Clothing 126, Shoes 78, Home 62, bottom row Beauty 48, Sport 36, Kids 30, Tech 26, so sizes fall from top left to bottom right."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "Widest box is Beauty at about 424 by 175 px, roughly 2.4 to 1; every other box is closer to square."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "All seven boxes carry name and value at their top left, including the smallest Tech 26; nothing is too small to label so no Other box is needed."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "Only one level of boxes is drawn, with no nested groups, which is within the two-level limit."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Only Clothing is solid blue and the other six are the same pale grey-blue, so colour picks out the box the title names."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "Clothing, Shoes, Home, Beauty, Sport, Kids and Tech are product categories with no inherent sequence."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each box has its category name in bold with the value below it, so the reader knows which part each number belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the category names the subtitle refers to, and the title says Clothing, matching the Clothing box label."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All box labels and values are set in horizontal lines of text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest category name is Clothing; no long names appear, so nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on this slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are in a humanist sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Box labels are full words; the only abbreviations are FY26 and $M in the subtitle, both standard, none invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the blue Clothing box measures about 6.4 to 1 and dark slate on the pale boxes about 13 to 1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars here, so outside bar labels do not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns here, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks on the slide, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values appear, so there is no inconsistent negative formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are whole numbers of at most three digits, such as 126 and 26, and the total is 406."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value numbers are white on blue at about 6.4 to 1 or dark slate on pale grey at about 13 to 1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title reads Clothing alone brings in 31% of online sales above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states Clothing is 31% of sales, and the Clothing box is the largest and highlighted; 126 of 406 is 31%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with Clothing and the 31% figure, the key information, before the context words."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measure online sales by category, the unit $M and the period FY26; no place is named but none seems needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the subtitle still names the measure online sales, unit $M and period FY26, with the online channel as the subject."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is near-black slate on white at about 14 to 1 and the grey-blue subtitle is about 6.4 to 1."
+      }
+    },
+    "consulting": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The seven boxes sum to 406, which is printed as Total 406 under the chart, and the subtitle names online sales by category in $M for FY26."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The headline asks the reader to see that Clothing is about a third of sales; it is a rough-share message, not an exact ranking of close parts."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Clothing 126 sits at top left, then Shoes 78 and Home 62 across, then Beauty 48 down to Tech 26 on the lower row, shrinking toward bottom right."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "The most elongated box is Beauty, about 424 by 175 px (2.4 to 1), well under four to one."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Every box shows name and number inside at the top left, even the smallest, Tech 26, so no Other box is needed."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "A single flat layer of boxes, no group headings, so well within two levels."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "One saturated blue marks Clothing, the box the title names, and the remaining six boxes are a uniform light grey."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "Product categories such as Shoes, Home and Beauty have no built-in order for the packing to scramble."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold category names sit directly above their values inside each box, so each number is tied to one category."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Box names such as Clothing match the word used in the title, and the subtitle says categories."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text inside the boxes runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category name is long; the longest is Clothing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so this rule is not in play."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slide is not a UK government chart; the labels are in a clean sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are plain words; FY26 and $M in the subtitle are common conventions and nothing is abbreviated to make a label fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on the bright blue box measures about 5.7 to 1 and near-black navy on the light grey boxes about 15 to 1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bar chart on the slide, so not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No column chart on the slide, so not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks are drawn, so not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is shown, so not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive, so no negative formatting issue arises."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are short whole numbers of three digits or fewer, in $M as the subtitle states."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Numbers are white on the blue box at about 5.7 to 1 and dark navy on light grey at about 15 to 1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline sits above the treemap."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Clothing alone brings in 31% of online sales is visible as the large highlighted box, 126 of the 406 total."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Clothing and 31% come in the first words of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the measure, online sales by category, the unit $M and the period FY26; geography is not given but nothing suggests it is needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here, so the rule is not relevant."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS exhibit, and the subtitle still gives measure, unit $M and FY26 period for the online channel."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy title on white is about 17 to 1 and the mid-grey subtitle on white is about 5.8 to 1."
+      }
+    },
+    "editorial": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The seven boxes add up to the printed Total 406, the subtitle names online sales by category, FY26, $M, and all values are positive."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The story is that one category, Clothing, takes about 31%, which is a largest-part, rough-share point."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Reading from top left, 126, 78, 62 on the first row and 48, 36, 30, 26 on the second, each smaller than the last."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "Beauty is the longest at roughly 2.4 times as wide as tall; no box nears four to one."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Name and figure appear inside all seven boxes, down to Tech 26; no part is unlabelled so no Other box is needed."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "The treemap has one flat level with no group labels."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Only Clothing is rust-coloured; the other six are one muted beige, so colour only singles out the box the title names."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The parts are retail categories with no inherent order such as years or steps."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each box names its category in bold with the value under it, so the reader can tell what each figure refers to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Clothing in the box and in the title is the same word, and the subtitle uses the plain word category."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text; every label reads left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All category names are short single words, so none needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide has no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; box labels are in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No label is abbreviated; FY26 and $M are standard shorthand in the subtitle, not invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Cream text on the rust box is about 5.3 to 1 and near-black on beige about 13 to 1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "There are no bars, so this does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no columns, so this does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark is drawn, so this does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears, so this does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Every value is positive, so negatives are not shown."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values like 126, 78 and 26 are at most three digits with no decimals."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The Clothing value is cream on rust at about 5.3 to 1 and the others are near-black on beige at about 13 to 1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold headline Clothing alone brings in 31% of online sales sits above the treemap."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline claim is shown by the big rust Clothing box, 126 of 406, about 31%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words in the title."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key facts, Clothing and 31%, are at the start of the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle supplies the measure online sales by category, the unit $M and FY26; no geography is stated and none seems required."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This slide is not a C4 diagram, so the rule is moot."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, but the subtitle gives measure, unit and period for the online channel anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on cream is about 15 to 1 and the brown-grey subtitle about 6.0 to 1."
+      }
+    },
+    "midnight": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The boxes sum to 406, which the slide states as Total 406; the subtitle names the whole as online sales by category in FY26, $M; no negatives."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The title points at the single largest part, Clothing at 31%, so the message is a rough share rather than an exact comparison of similar parts."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Clothing 126 is top left, the first row falls to Shoes 78 then Home 62, and the second row goes 48, 36, 30, 26."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "Aspect ratios run from about 0.9 to 2.4; the longest, Beauty, is far from four to one."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "All seven boxes carry a name and number inside, including Tech 26; nothing needs merging into Other."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "Only one level of boxes appears, with no groups drawn."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Clothing is a light blue on the dark slide and the other six boxes share one dark navy, so colour only emphasises the title's subject."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "Categories such as Shoes, Home and Kids carry no natural sequence."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each category name sits above its value inside its own box, so the target of each number is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Box names are plain category words, and Clothing matches the title's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category name is long, so no shortening is needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so this does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels use a sans serif face in any case."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Box labels have no abbreviations; FY26 and $M in the subtitle are ordinary conventions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on the light blue Clothing box is about 6.7 to 1 and near-white on the dark boxes about 14 to 1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "There are no bars, so not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no columns, so not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks, so not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart, so not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values are present."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All values are whole numbers of three digits or fewer."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 126 is dark navy on light blue at about 6.7 to 1 and the other values are near-white on dark navy at about 14 to 1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A white bold title sits at the top left of the chart area."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says Clothing alone is 31% of online sales, and the lit-up Clothing box at 126 of 406 shows exactly that."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Clothing and 31% come first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measure online sales by category, unit $M and period FY26; geography is absent but not obviously needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule has nothing to judge."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, though the subtitle still carries the measure, unit $M and period FY26 for online sales."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white title on dark navy is about 16.7 to 1 and the grey-blue subtitle about 7.4 to 1."
+      }
+    },
+    "neutral": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The seven box values add to 406, matching the Total 406 line, and the subtitle says online sales by category, FY26, $M; none is negative."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The slide is about one dominant part, Clothing, taking 31%, not about telling apart parts of similar size."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Biggest box Clothing is at top left, then 78 and 62 on the same row, then 48, 36, 30, 26 on the next row, getting smaller to the bottom right."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "No box is more than about 2.4 times as long as wide, the widest being Beauty."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Each of the seven boxes holds its name and value, so no unlabelled sliver or Other box is needed."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "The chart is a single level of parts, no nested groups."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Clothing alone is mid blue while the six others are the same pale grey, so colour marks the box the title names."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "Retail categories are not a time or age sequence."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold name over value in each box makes it clear which category each figure belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same plain word Clothing is used in the title and the box, and the subtitle speaks of categories."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label reads horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All names are short; the longest is Clothing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide has no bars with side labels, so the rule is not triggered."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not UK government; labels are sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are written out; FY26 and $M in the subtitle are standard shorthand and not invented for fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on the mid blue box is about 5.9 to 1 and near-black on the pale boxes about 16 to 1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars to place outside labels on."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns to place outside labels on."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark is present."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is present."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "No negative values need formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Numbers like 126 and 30 are at most three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 126 on blue at about 5.9 to 1; dark values on pale grey at about 16 to 1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black title heads the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title says Clothing alone is 31% of online sales, which the large blue box at 126 of 406 shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with Clothing and 31%, the point of the chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle covers the measure, online sales by category, the unit $M and the period FY26; no geography shown and none apparently needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram on this slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the subtitle nonetheless names measure, $M unit and FY26 for the online channel."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white is about 17.6 to 1 and the grey subtitle about 6.0 to 1."
+      }
+    },
+    "technical": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The seven values add to 406, which the slide prints as Total 406; the subtitle names the whole as online sales by category in FY26, $M; no negative parts."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The point made is that Clothing is the largest part at 31%, a rough-share story, not a precise ranking of near-equal parts."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Clothing 126 starts top left, with 78 and 62 beside it, then 48, 36, 30 and 26 along the lower row, so sizes fall toward the bottom right."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "Most elongated is Beauty at roughly 424 by 175 px, about 2.4 to 1, under the four to one limit."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Name and value are inside every box, even the smallest Tech 26, so no Other box is required."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "There is just one level of boxes and no nested groups."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Clothing alone is deep blue and the remaining six boxes share one pale blue-grey, so colour picks out what the title names."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "Product categories have no natural order that packing could scramble."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Category name in bold with value below, inside each box, makes the target of every number plain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Clothing in the box matches Clothing in the title, and the subtitle uses the plain word category."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All box text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; all are one short word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide, so it does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; labels are in a sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Names are spelled out; the only shorthand, FY26 and $M, is conventional and in the subtitle, not coined for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white on the deep blue Clothing box is about 7.5 to 1 and dark navy on the pale boxes about 15 to 1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No bars are drawn, so not applicable."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns are drawn, so not applicable."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks, so not applicable."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart, so not applicable."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Nothing negative on the slide."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are whole numbers of three digits at most."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value 126 is off-white on deep blue at about 7.5 to 1 and other values dark navy on pale at about 15 to 1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark title is placed above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title claims Clothing is 31% of online sales and the dominant deep-blue box, 126 of 406, shows it."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words in the title."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Clothing and the 31% share lead the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measure online sales by category, the unit $M and the period FY26; geography not stated but not clearly needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so nothing to judge."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; subtitle still gives the online sales measure, $M unit and FY26 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title on off-white is about 16 to 1 and the slate subtitle about 7.2 to 1."
+      }
+    }
+  }
+}
