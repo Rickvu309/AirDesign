@@ -138,9 +138,9 @@
     "color.ramp.sequential.4": "accent1",
     "color.ramp.sequential.5": "accent1+45",
     "color.ramp.diverging.1": "negative",
-    "color.ramp.diverging.2": "negative-55",
-    "color.ramp.diverging.3": "background2",
-    "color.ramp.diverging.4": "accent1-55",
+    "color.ramp.diverging.2": "negative-35",
+    "color.ramp.diverging.3": "background2+18",
+    "color.ramp.diverging.4": "accent1-40",
     "color.ramp.diverging.5": "accent1"
   },
   "variants": {
@@ -164,7 +164,7 @@
       },
       "variables": {
         "color.ramp.sequential.3": "accent1-40",
-        "color.ramp.diverging.4": "accent2-55",
+        "color.ramp.diverging.4": "accent2-40",
         "color.ramp.diverging.5": "accent2"
       }
     }

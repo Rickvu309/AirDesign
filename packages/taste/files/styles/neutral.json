@@ -139,7 +139,7 @@
         "link": "#0a7c70"
       },
       "variables": {
-        "color.ramp.diverging.4": "accent2+55",
+        "color.ramp.diverging.4": "accent2+50",
         "color.ramp.diverging.5": "accent2-25"
       }
     },
