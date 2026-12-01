@@ -203,7 +203,7 @@ describe("words in a part", () => {
 
 describe("part settings", () => {
   const namedIn = (value: unknown, field: string): readonly string[] => {
-    if (field === "text.chars") return []
+    if (field === "text.chars" || (value === "{font.mono}" && /^text\.spans\.\d+\.font$/.test(field))) return []
     if (typeof value === "string") return /^\{([^{}]+)\}$/.exec(value)?.slice(1) ?? []
     if (typeof value !== "object" || value === null) return []
     return Object.entries(value).flatMap(([key, each]) => namedIn(each, field === "" ? key : `${field}.${key}`))

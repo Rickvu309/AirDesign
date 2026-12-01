@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import type { IconProblem } from "@airdesign/taste"
+import { type IconProblem, variablesOf } from "@airdesign/taste"
 
 export type Measured = doom.LayoutProblem | doom.PictureProblem | doom.ThemeProblem | IconProblem
 export type Problem = Measured & { readonly note: string }
@@ -65,5 +65,14 @@ export function problemNote(fold: doom.Doom, problem: Measured): string {
   }
 }
 
+function isMonoFont(fold: doom.Doom, font: string): boolean {
+  const { theme, size } = doom.deckOf(fold)
+  return doom.familyOf(font) === variablesOf(theme, size)["font.mono"]
+}
+
 export const worded = (fold: doom.Doom, problems: readonly Measured[]): readonly Problem[] =>
-  problems.map((problem) => ({ ...problem, note: problemNote(fold, problem) }))
+  problems.flatMap((problem) =>
+    problem.code === "off-font" && isMonoFont(fold, problem.font)
+      ? []
+      : [{ ...problem, note: problemNote(fold, problem) }],
+  )

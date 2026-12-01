@@ -1,0 +1,6 @@
+{
+  "part.panel.inset": "{inset.text}",
+  "part.panel.gap": "{gap.related}",
+  "part.panel.radius": "{radius.card}",
+  "part.panel.weight": "{stroke.thin}"
+}

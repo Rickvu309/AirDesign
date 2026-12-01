@@ -218,6 +218,7 @@ export function resolvedTree(owner: string, frame: TemplateNode, { theme, size }
   checkJoins(frame)
   return resolved(frame, (key, field) => {
     if (field.join(".") === "text.chars") return `{${key}}`
+    if (key === "font.mono" && /^text\.spans\.\d+\.font$/.test(field.join("."))) return variables[key]
     const problem = bindingProblem(key, field)
     if (problem !== undefined) throw new Error(`${owner} ${field.join(".")}: ${problem}`)
     const value = boundValue(variables, key, field.join("."))

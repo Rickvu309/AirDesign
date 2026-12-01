@@ -129,7 +129,7 @@
     "color.series.9": "#1a7090",
     "color.series.10": "#a83a7a",
     "radius.card": "{radius.medium}",
-    "font.mono": "Geist Mono",
+    "font.mono": "JetBrains Mono",
     "color.rule": "text+80",
     "color.series.muted": "text+70",
     "stroke.icon": "{stroke.thin}",
