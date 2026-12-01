@@ -1,0 +1,82 @@
+import * as doom from "@airdesign/doom"
+import { expect, it } from "vitest"
+import { definitions } from "./blocks/block-list.js"
+import { resolvedTree } from "./blocks/index.js"
+import { formats, styles } from "./index.js"
+import { kitFor } from "./parts/index.js"
+import coverage from "./testing/block-font-coverage.js"
+import { sampleOf } from "./testing/samples.js"
+
+type Faces = Readonly<Record<string, Readonly<Record<number, { normal: number; italic: number }>>>>
+
+const faces: Faces = coverage.faces
+const codePoints = coverage.codePoints.map((lines) => {
+  const points = new Set<number>()
+  for (const range of lines.join(" ").split(" ")) {
+    const [first, last = first] = range.split("-")
+    const start = Number.parseInt(first ?? "", 16)
+    const end = Number.parseInt(last ?? "", 16)
+    for (let point = start; point <= end; point++) points.add(point)
+  }
+  return points
+})
+const measure = doom.measureWith({})
+const themes = styles.flatMap(({ id, theme, variants }) => [
+  { style: id, theme },
+  ...variants.map(({ name, theme }) => ({ style: `${id}/${name}`, theme })),
+])
+
+function* paintedRuns(fold: doom.Doom, theme: doom.Theme): Generator<{ role: string; run: doom.ResolvedRun }> {
+  for (const node of fold.nodes.values()) {
+    const text = doom.propOf(node, "text")
+    if (text === undefined) continue
+    for (const line of measure(text, theme, null).lines) {
+      for (const run of line.runs) {
+        yield { role: text.style, run }
+        if (text.overflow === "ellipsis") yield { role: text.style, run: { ...run, text: "…" } }
+      }
+      if (line.label !== undefined) yield { role: text.style, run: line.label.run }
+    }
+  }
+}
+
+function* missingGlyphs({ font, bold, italic, text }: doom.ResolvedRun) {
+  const { family, weight } = doom.paintedFace(font, bold ? 700 : 400, undefined)
+  const slant = italic ? "italic" : "normal"
+  const index = faces[family]?.[weight]?.[slant]
+  const points = index === undefined ? undefined : codePoints[index]
+  for (const char of new Set(text.normalize("NFC"))) {
+    if (/\p{Default_Ignorable_Code_Point}/u.test(char)) continue
+    const point = char.codePointAt(0) ?? 0
+    if (points?.has(point)) continue
+    const code = point.toString(16).toUpperCase().padStart(4, "0")
+    const reason = points === undefined ? "has no coverage data for" : "cannot draw"
+    yield `${family} ${weight} ${slant} ${reason} ${JSON.stringify(char)} (U+${code})`
+  }
+}
+
+const cases = themes.flatMap(({ style, theme }) =>
+  formats.map(({ name: format, size }) => ({ style, theme, format, size })),
+)
+
+it.each(cases)(
+  "$style / $format draws the default text of every block with covered glyphs",
+  ({ style, theme, format, size }) => {
+    const missing = new Set<string>()
+    for (const definition of definitions) {
+      const { name, forms } = definition
+      const kit = kitFor(definition)
+      const sample = sampleOf(name)
+      const inputs = Object.keys(sample).length === 0 ? [{}] : [{}, sample]
+      for (const { props, form } of inputs.flatMap((props) => forms.map((form) => ({ props, form })))) {
+        const { frame } = definition.build(props, kit, form)
+        const child = resolvedTree(name, frame, { theme, size })
+        const { doom: fold } = doom.doomFromTree({ theme, size, slides: [{ children: [child] }] })
+        for (const { role, run } of paintedRuns(fold, theme)) {
+          for (const glyph of missingGlyphs(run)) missing.add(`${name} / ${style} / ${format} / ${role}: ${glyph}`)
+        }
+      }
+    }
+    expect([...missing]).toEqual([])
+  },
+)
