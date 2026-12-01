@@ -9,9 +9,18 @@ export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>
   },
   "gap-analysis": { better: "higher" },
   "head-to-head": { focus: "Renewals (%, higher)" },
+  "maturity-assessment": {
+    period: "Q4 2026 assessment · Q1 2027 targets",
+  },
+  "peer-strip": {
+    benchmark: 94,
+  },
   "positioning-map": { focal: "Hazel" },
   "risk-matrix": { period: "five years", zones: "none" },
   "test-result": { treatmentResult: 63.6, interval: [1.1, 3.7] },
+  "trade-off-scale": {
+    position: 4,
+  },
   "two-by-two": {
     yAxis: "Impact",
     xAxis: "Ease",

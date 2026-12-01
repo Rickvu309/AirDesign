@@ -177,6 +177,7 @@ const places: ReadonlySet<string> = new Set([
   "30-60-90 windows",
   "do-and-dont headings",
   "pros-and-cons headings",
+  "trade-off-scale levels",
   "two-by-two quadrants",
 ])
 
@@ -203,6 +204,7 @@ const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "statement",
   "test-result",
   "swot",
+  "trade-off-scale",
   "two-by-two",
   "value-map",
   "video",
