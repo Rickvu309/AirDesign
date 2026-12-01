@@ -7,6 +7,7 @@ import {
   blocks,
   formats,
   placementRules,
+  problemRules,
   rebuildOf,
   startRules,
   styles,
@@ -246,5 +247,24 @@ describe("a rebuild that reorders a block's items", () => {
     const after = rebuilt(typedOver(placed("table", { rows: twice }), "22", typedWords), { rows: inserted })
     const fresh = typedOver(placed("table", { rows: inserted }), "22", typedWords)
     expect(textsOf(after)).toEqual(textsOf(fresh))
+  })
+})
+
+describe("a rebuild that moves a typed label to the other side of its mark", () => {
+  const movedLeeds = (
+    blocks().find(({ name }) => name === "scatter")!.props.items!.default as readonly (readonly unknown[])[]
+  ).map((item) => (item[0] === "Leeds" ? ["Leeds", 2.5, 6] : item))
+  const named = (fold: doom.Doom) => layersOf(fold).find((node) => doom.propOf(node, "name") === "Name: Leeds")!
+  const problemsOf = (fold: doom.Doom) => doom.layoutProblems(fold, [doom.slidesOf(fold)[0]!.id], measure, problemRules)
+
+  it("draws a scatter point's typed name on the side the new data gives it, clear of the point", () => {
+    const before = placed("scatter", {})
+    const { w, h } = doom.propOf(rootOf(before), "box")!
+    const fresh = typedOver(placed("scatter", { items: movedLeeds }, { w, h }), "Leeds", "Leeds HQ")
+    const after = rebuilt(typedOver(before, "Leeds", "Leeds HQ"), { items: movedLeeds })
+    expect(doom.propOf(named(fresh), "text")!.padding).not.toEqual(doom.propOf(named(before), "text")!.padding)
+    expect(problemsOf(after)).toEqual([])
+    expect(doom.propOf(named(after), "text")).toEqual(doom.propOf(named(fresh), "text"))
+    expect(doom.propOf(named(after), "bound")).toEqual(doom.propOf(named(fresh), "bound"))
   })
 })

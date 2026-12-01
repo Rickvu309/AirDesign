@@ -10,13 +10,13 @@ import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { keptByHand } from "./linked-block.js"
 import type { Bound, PropName, Props } from "./props.js"
+import type { Text } from "./text.js"
 
 type Tree = { readonly doom: Doom; readonly root: Node }
 type Pair = { readonly current: Node | undefined; readonly base: Node | undefined; readonly next: Node }
 type Box = Props["box"]
 
 const unmerged: ReadonlySet<string> = new Set(["id", "rev", "type", "parent"])
-const boxKeys = ["x", "y", "w", "h", "rotation", "flipH", "flipV"] as const
 
 const nameOf = (node: Node) => propOf(node, "name")
 
@@ -46,8 +46,25 @@ function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
   return { doom: grown.doom, root }
 }
 
-const mergedBox = (now: Box, was: Box, wanted: Box): Box =>
-  Object.fromEntries(boxKeys.map((key) => [key, now[key] === was[key] ? wanted[key] : now[key]])) as Box
+function mergedFields<T extends object>(now: T, was: T, wanted: T): T {
+  const field = (from: T, key: string) => (from as Readonly<Record<string, unknown>>)[key]
+  const keys = new Set([...Object.keys(now), ...Object.keys(wanted)])
+  return Object.fromEntries(
+    [...keys].flatMap((key) => {
+      const value = sameValue(field(now, key), field(was, key)) ? field(wanted, key) : field(now, key)
+      return value === undefined ? [] : [[key, value] as const]
+    }),
+  ) as T
+}
+
+const paraAt = (text: Text, at: number) => text.paras[at] ?? text.paras.at(-1)!
+
+function mergedText(now: Text, was: Text, wanted: Text): Text {
+  const typed = now.chars !== was.chars || !sameValue(now.spans, was.spans)
+  const words = typed ? now : wanted
+  const paras = words.paras.map((_, at) => mergedFields(paraAt(now, at), paraAt(was, at), paraAt(wanted, at)))
+  return { ...mergedFields(now, was, wanted), chars: words.chars, spans: words.spans, paras }
+}
 
 function mergedBound(pair: Pair, root: boolean, ids: ReadonlyMap<NodeId, NodeId>): Bound | undefined {
   const next = propOf(pair.next, "bound") ?? {}
@@ -74,8 +91,10 @@ function mergedValue(prop: PropName, pair: Pair, root: boolean, ids: ReadonlyMap
   if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
-  if (prop === "box" && now !== undefined && was !== undefined && wanted !== undefined)
-    return mergedBox(now as Box, was as Box, wanted as Box)
+  if (now !== undefined && was !== undefined && wanted !== undefined) {
+    if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box)
+    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text)
+  }
   return sameValue(now, was) ? wanted : now
 }
 

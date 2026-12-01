@@ -108,6 +108,38 @@ describe("rebuild redraws a placed block from its definition", () => {
     expect(textOf(rebuilt, layer(rebuilt, root, "Figures", "Value"))).toBe("57")
   })
 
+  it("keeps the words a person typed on a label and takes the padding and alignment of the side the data moves it to", () => {
+    const sideText = (side: "left" | "right") =>
+      words("Leeds", {
+        resize: "widthAndHeight",
+        wrap: "words",
+        padding: side === "right" ? { t: 0, r: 0, b: 0, l: 12 } : { t: 0, r: 12, b: 0, l: 0 },
+        paras: [side === "right" ? { wrap: "pretty" } : { align: "right", wrap: "pretty" }],
+      })
+    const chart = (side: "left" | "right"): TreeNode => ({
+      type: "frame",
+      name: "Chart",
+      props: { box: spot(0, 0, 400, 200), origin: { block: "chart", props: { side } } },
+      children: [{ type: "shape", name: "Name: Leeds", props: { box: spot(0, 0, 120, 40), text: sideText(side) } }],
+    })
+    const doom = build(agentDeck(), { op: "paste", piece: chart("right"), parent: ids.slide, box: spotAt })
+    const root = lastChild(doom, ids.slide).id
+    const name = layer(doom, root, "Name: Leeds")
+    const typed = edited(doom, [{ node: name, prop: "text", value: { ...sideText("right"), chars: "Leeds HQ" } }])
+    const flipped = redraw(typed, { op: "rebuild", target: root, base: chart("right"), next: chart("left") })
+    expect(propOf(flipped.nodes.get(name), "text")).toEqual({ ...sideText("left"), chars: "Leeds HQ" })
+  })
+
+  it("keeps an alignment a person picked and still takes the words from the data", () => {
+    const { doom, root } = placed(first)
+    const label = layer(doom, root, "Figures", "Label")
+    const centred = edited(doom, [
+      { node: label, prop: "text", value: words(first.label, { paras: [{ align: "center" }] }) },
+    ])
+    const rebuilt = redraw(centred, rebuild(root, first, second))
+    expect(propOf(rebuilt.nodes.get(label), "text")).toEqual(words(second.label, { paras: [{ align: "center" }] }))
+  })
+
   it("keeps a layer a person hid hidden, and still updates its text", () => {
     const { doom, root } = placed(second)
     const delta = layer(doom, root, "Delta")
