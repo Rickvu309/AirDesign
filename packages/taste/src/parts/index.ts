@@ -40,6 +40,7 @@ import { line } from "./line.js"
 import { listItem } from "./list-item.js"
 import { logo } from "./logo.js"
 import { logoTile } from "./logo-tile.js"
+import { mapPin } from "./map-pin.js"
 import { markerNumber } from "./marker-number.js"
 import { milestone } from "./milestone.js"
 import { node } from "./node.js"
@@ -54,6 +55,7 @@ import { quote } from "./quote.js"
 import { rangeBar } from "./range-bar.js"
 import { rating } from "./rating.js"
 import { referenceLine } from "./reference-line.js"
+import { region } from "./region.js"
 import { ribbon } from "./ribbon.js"
 import { row } from "./row.js"
 import { rule } from "./rule.js"
@@ -129,6 +131,7 @@ export const parts: readonly Part[] = [
   listItem,
   logo,
   logoTile,
+  mapPin,
   markerNumber,
   milestone,
   node,
@@ -143,6 +146,7 @@ export const parts: readonly Part[] = [
   rangeBar,
   rating,
   referenceLine,
+  region,
   ribbon,
   row,
   rule,

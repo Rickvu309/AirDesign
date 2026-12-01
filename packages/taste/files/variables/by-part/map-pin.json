@@ -1,0 +1,12 @@
+{
+  "part.map-pin.width": "{size.24}",
+  "part.map-pin.height": "{size.32}",
+  "part.map-pin.gap": "{space.050}",
+  "part.map-pin.inset": "{space.050}",
+  "part.map-pin.radius": "{radius.small}",
+  "part.map-pin.rim": "{stroke.hairline}",
+  "part.map-pin.plate": "{color.surface.default}",
+  "part.map-pin.ink": "{color.text.default}",
+  "part.map-pin.mark": "{color.emphasis}",
+  "part.map-pin.quiet": "{color.text.muted}"
+}
