@@ -212,7 +212,7 @@ export const riskMatrix = defineBlock({
             name: "Risk key",
             props: {
               sizing: { w: "fill", h: "hug" },
-              layout: { mode: "column", gap: "{space.025}", padding: flat, align: "top-left" },
+              layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
             },
             children: [
               kit.part("label", { name: "Key heading", text: "**Risks**", size: "caption" }),
@@ -225,7 +225,7 @@ export const riskMatrix = defineBlock({
                       text: "**Priority by likelihood × impact**",
                       size: "caption",
                     }),
-                    swatchKey(
+                    ...swatchKey(
                       zones.map((zone) => ({
                         key: zone,
                         name: `Priority: ${zone}`,
@@ -234,7 +234,7 @@ export const riskMatrix = defineBlock({
                         mark: "heat-cell",
                       })),
                       kit,
-                    ),
+                    ).children,
                   ]),
             ],
           },
