@@ -155,7 +155,12 @@ function seen(name: string, key: string, list: readonly unknown[], { change, bas
   const fresh = refusedOr(() => placed(name, props(next), { w, h }))
   if (fresh === undefined) return undefined
   const labelOf = (item: unknown) => {
-    const others = new Set(list.filter((each) => each !== item).flatMap(stringsIn))
+    const others = new Set(
+      list
+        .filter((each) => each !== item)
+        .flatMap(stringsIn)
+        .filter((words) => words.trim() !== ""),
+    )
     return stringsIn(item).find(
       (words) =>
         words.trim() !== "" &&

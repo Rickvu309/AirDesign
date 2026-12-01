@@ -1,0 +1,128 @@
+import { blockRules, filled, keysOf, list, text } from "../block-props.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({ minWidth: 1210, minHeight: 560, entries: 4, assumptionsRow: 3 })
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const advice = "Keep one model per programme. Use a pipeline for recurring work stages."
+
+const roles = [
+  ["inputs", "Inputs", "Inputs to define"],
+  ["activities", "Activities", "Activities to define"],
+  ["outputs", "Outputs", "Outputs to define"],
+  ["outcomes", "Outcomes", "Outcome to define"],
+  ["impact", "Impact", ""],
+] as const
+
+const entries = (fallback: readonly string[]) =>
+  list(filled("Energy advisers"), fallback, rules.entries, `a list of up to four short entries. ${advice}`)
+
+export const logicModel = defineBlock({
+  name: "logic-model",
+  need: "explain",
+  purpose: "Explain how a programme’s resources and activities are expected to lead to results.",
+  guidance:
+    "State the expected change in the heading. Write up to four short entries per stage. Inputs are resources. Activities are the work. Outputs are the direct products or services delivered. Outcomes are the intended changes for people. Add impact only for a distinct longer-term change and put conditions the programme relies on in assumptions. For a single cause and effect, use cause and effect.",
+  layout: "sequence",
+  minimum: { w: rules.minWidth, h: rules.minHeight },
+  advice,
+  props: {
+    heading: filled("Retrofit grants aim to cut fuel poverty"),
+    inputs: entries(["Energy advisers", "Retrofit grants"]),
+    activities: entries(["Assess homes", "Fund insulation"]),
+    outputs: entries(["Home energy plans", "Insulated homes"]),
+    outcomes: entries(["Less heat loss", "Lower heating bills"]),
+    impact: entries(["Less fuel poverty"]),
+    assumptions: text("Landlords agree to the work and grant funding covers the upfront costs."),
+  },
+  variants: [],
+  build: (props, kit) => {
+    const active = roles.filter(([key]) => key !== "impact" || props.impact.length > 0)
+    const assumptions = props.assumptions.trim()
+    const planned = 2
+    return {
+      type: "frame",
+      name: "Logic model",
+      props: {
+        box: {
+          x: 0,
+          y: 0,
+          w: "{layout.region.body.w}",
+          h: "{sizing.logicModel.h}",
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "hug" },
+        layout: {
+          mode: "grid",
+          columns: active.map(() => ({ fr: 1 })),
+          rows: assumptions === "" ? ["hug", "hug", "hug"] : ["hug", "hug", "hug", "hug"],
+          gap: "{space.350}",
+          padding: flat,
+        },
+      },
+      children: [
+        kit.part(
+          "header",
+          { name: "Heading", text: props.heading, size: "regular" },
+          { cell: { row: 0, col: 0, colSpan: active.length } },
+        ),
+        kit.part(
+          "header",
+          { name: "Planned work", text: "Planned work", size: "smaller", emphasis: "muted" },
+          { cell: { row: 1, col: 0, colSpan: planned } },
+        ),
+        kit.part(
+          "header",
+          { name: "Intended results", text: "Intended results", size: "smaller", emphasis: "emphasised" },
+          { cell: { row: 1, col: planned, colSpan: active.length - planned } },
+        ),
+        ...active.map(([key, title, missing], col) => {
+          const lines = props[key].length === 0 ? [missing] : props[key]
+          const keys = keysOf(lines)
+          return kit.part(
+            "titled-box",
+            {
+              name: `Stage: ${title}`,
+              title,
+              size: "small",
+              spacing: "compact",
+              emphasis: col < planned ? "default" : "emphasised",
+            },
+            {
+              cell: { row: 2, col },
+              sizing: { w: "fill", h: "fill", minH: "{sizing.logicModel.column}" },
+              children: lines.map((line, at) =>
+                kit.part("label", {
+                  name: `${title}: ${keys[at]!}`,
+                  text: line,
+                  size: "caption",
+                  emphasis: line === missing ? "muted" : "default",
+                }),
+              ),
+            },
+          )
+        }),
+        ...active.slice(1).map(([, title], at) =>
+          kit.part("arrow", {
+            name: `${active[at]![1]} → ${title}`,
+            from: `Stage: ${active[at]![1]}`,
+            to: `Stage: ${title}`,
+          }),
+        ),
+        ...(assumptions === ""
+          ? []
+          : [
+              kit.part(
+                "titled-box",
+                { name: "Assumptions", title: "Assumptions", size: "small", spacing: "compact" },
+                {
+                  cell: { row: rules.assumptionsRow, col: 0, colSpan: active.length },
+                  children: [kit.part("label", { name: "Assumptions text", text: assumptions, size: "caption" })],
+                },
+              ),
+            ]),
+      ],
+    }
+  },
+})

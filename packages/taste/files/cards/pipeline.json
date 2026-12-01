@@ -1,0 +1,137 @@
+{
+  "name": "pipeline",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Show how a unit of data or work passes from its source through successive operations to a destination. Read left to right. Use a logic model for a programme’s intended change and a flowchart when decisions and their branches are the focus.",
+  "references": [
+    {
+      "title": "Google Cloud, Design Dataflow pipeline workflows",
+      "url": "https://docs.cloud.google.com/dataflow/docs/guides/pipeline-workflows",
+      "page": null,
+      "what was measured": "High availability: SVG viewBox 1320 × 741. Each branch has four data-handling boxes: topic, subscription, regional processing job and destination table. Two parallel routes."
+    },
+    {
+      "title": "Google Cloud, Plan your Dataflow pipeline",
+      "url": "https://docs.cloud.google.com/dataflow/docs/guides/plan-pipelines",
+      "page": null,
+      "what was measured": "Single pipeline with mixed SLOs: SVG viewBox 1780 × 560. Six successive stages counting the application and reporting endpoint, plus Kafka topic, subscription, streaming job and finalized payments table. One route."
+    },
+    {
+      "title": "Google Cloud, Plan your Dataflow pipeline",
+      "url": "https://docs.cloud.google.com/dataflow/docs/guides/plan-pipelines",
+      "page": null,
+      "what was measured": "Load balance with two pipelines: SVG viewBox 1780 × 840. Longest route has six stages from payment client via topic, subscription, streaming job and sink to reporting. The shorter route passes through a database and batch job. Two routes."
+    }
+  ],
+  "rules": [
+    {
+      "id": "pipeline-endpoints",
+      "rule": "Can the reader trace what data enters, where it is processed and which destination receives the result?",
+      "source": {
+        "id": "W3-EP-GOOGLE-DATAFLOW-PLAN",
+        "section": "Measured, no published source. All 3 Dataflow figures draw a named source, the processing job and a named sink; the page text designs pipelines and does not set how to draw them."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "pipeline-parallel",
+      "rule": "When parallel lanes serve regions or copies, does the diagram identify the shared input and make each branch’s destination clear?",
+      "source": {
+        "id": "W3-EP-GOOGLE-DATAFLOW-WORKFLOWS",
+        "section": "Measured, no published source. High availability figure: two regional pipelines read one global topic through separate subscriptions and write to named US and Europe tables; the page states no drawing rule."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "pipeline-branch-meaning",
+      "rule": "When a split routes different workloads, does the diagram identify which workload goes down each route and where results converge, if they converge?",
+      "source": {
+        "id": "W3-EP-GOOGLE-DATAFLOW-PLAN",
+        "section": "Measured, no published source. Load-balance figure: high-priority and standard-priority payments are named on their own routes; the page states no drawing rule."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "pipeline-read-order",
+      "rule": "Do arrows progress predominantly left to right and preserve the actual handoff order at each stage?",
+      "source": {
+        "id": "W3-EP-GOOGLE-DATAFLOW-WORKFLOWS",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "pipeline-single-level",
+      "rule": "Is each stage one processing step that takes input from the previous stage and passes its output to the next, with no more than six stages on a route?",
+      "source": {
+        "id": "W3R-EX-EIP-PIPES-FILTERS",
+        "section": "Solution (\"divide a larger processing task into a sequence of smaller, independent processing steps (Filters) that are connected by channels (Pipes)\"); the six-stage cap is a slide-fit convention"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "pipeline-focus",
+      "rule": "If one stage is emphasized, is the title or a brief annotation explicit about what happens there?",
+      "source": {
+        "id": "W3-EP-GOOGLE-DATAFLOW-WORKFLOWS",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1248 × 480 px",
+      "expected": "Estimate (not rendered). Five stages with names at the 24 px label size: a 14-character single word such as “Transformation” is 172 px in Geist, so a stage is 208 px with insets; four 40 px arrow gaps and 48 px side room give 1248 px, the 4:3 body width. Names at 28 px need 249 px stages and 1456 px. Height: two lanes of 134 px (three 24 px lines with padding), a 96 px routing band and 116 px for route labels and boundaries give 480 px. Six stages need 1496 px, so they fit only the 16:9 body; on 4:3 refuse the sixth and split the route. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two stages",
+      "expected": "Show a source and destination with the transfer named, or use the process flow block if a transformation is the main point."
+    },
+    {
+      "case": "Six stages on the longest route, two simultaneous routes (the most)",
+      "expected": "On a wider box, preserve both endpoints and place shared stages only once. Give the split and join distinct routing corridors."
+    },
+    {
+      "case": "Long stage name",
+      "expected": "Wrap its name to two lines at the same type size. Use a short action and object, with product details on another line if essential."
+    },
+    {
+      "case": "Missing input or sink",
+      "expected": "Label an explicitly unresolved source or sink and leave its details open. Refuse a missing endpoint when it would obscure where the work goes."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse and show one route at overview level, with branches expanded on separate slides. Use flowchart for nested decisions."
+    }
+  ],
+  "measures": [
+    {
+      "id": "pipeline-stages",
+      "what": "Stages on the longest source-to-sink route",
+      "how": "Count the named operation and endpoint boxes on the longest visible route, omitting group or region boundaries.",
+      "min": 4,
+      "max": 6,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 4, 6, 6. Three expert data pipeline figures from one publisher."
+    },
+    {
+      "id": "pipeline-routes",
+      "what": "Distinct source-to-sink routes",
+      "how": "Count paths through the drawn operational stages. Count a parallel regional copy as a route but omit arrow paths showing separate administrative calls.",
+      "min": 1,
+      "max": 2,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 2, 1, 2. Observed in architectural documentation."
+    },
+    {
+      "id": "pipeline-forward-handoffs",
+      "what": "Handoffs with horizontal clearance",
+      "how": "Divide the number of distinct stage-to-stage links whose receiving stage’s left edge lies strictly to the right of the sending stage’s right edge by all stage-to-stage links, then multiply by 100. Ignore group boundaries and administrative links.",
+      "min": 100,
+      "max": 100,
+      "unit": "%",
+      "basis": "Measured, no published source. Direct measurement of the stage bounds in the three Google Cloud SVGs in reference order: 6 of 6, 5 of 5, and 8 of 8 links have positive horizontal clearance. The merged table-to-dashboard link in the third figure counts once."
+    }
+  ]
+}

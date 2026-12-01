@@ -231,6 +231,12 @@ function drawing(definition: Definition, raw: unknown, deck: Deck) {
   const kit = kitFor(definition)
   return (form: string): TreeNode => {
     const { frame, props } = definition.build(raw, kit, form)
+    const advice = definition.bodyWidthAdvice
+    const sizing = frame.props?.sizing
+    if (advice !== undefined && typeof sizing === "object" && typeof sizing.minW === "number") {
+      const width = Number(variablesOf(deck.theme, deck.size)["layout.region.body.w"])
+      if (sizing.minW > width) throw new BlockPropertyError(advice.field, `${definition.name}: ${advice.note}`)
+    }
     const tree = resolvedTree(definition.name, frame, deck)
     const origin = { block: definition.name, props, ...(form === definition.forms[0] ? {} : { form }) }
     return { ...tree, props: { ...(tree.props as Settable), origin } }

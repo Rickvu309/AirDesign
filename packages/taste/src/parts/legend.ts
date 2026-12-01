@@ -1,9 +1,10 @@
 import { BlockPropertyError, emphasis, emphases, items, text } from "../block-props.js"
 import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
+import { lightNode } from "./node.js"
 import { textLayer } from "./text-layer.js"
 
-export const legendMarks = ["part", "line", "path", "group"] as const
+export const legendMarks = ["part", "line", "path", "group", "highlighted-node"] as const
 type Mark = (typeof legendMarks)[number]
 type Look = {
   readonly swatch: `{${string}}`
@@ -32,16 +33,24 @@ function swatchOf(mark: Mark, name: string, look: Look): readonly TemplateNode[]
         },
       },
     ]
-  if (mark === "path")
+  if (mark === "path" || mark === "highlighted-node")
     return [
       {
         type: "shape",
         name,
         props: {
           ...sized,
-          fills: [{ kind: "solid", color: { var: "background2" } }],
-          strokes: [{ kind: "solid", color: { var: "accent1" } }],
-          stroke: { weight: look.path, align: "inside", dash: "solid" },
+          fills: [
+            mark === "highlighted-node"
+              ? { kind: "solid", color: { var: lightNode.color }, opacity: lightNode.opacity }
+              : { kind: "solid", color: { var: "background2" } },
+          ],
+          strokes: [{ kind: "solid", color: { var: lightNode.color } }],
+          stroke: {
+            weight: mark === "highlighted-node" ? lightNode.weight : look.path,
+            align: "inside",
+            dash: "solid",
+          },
         },
       },
     ]

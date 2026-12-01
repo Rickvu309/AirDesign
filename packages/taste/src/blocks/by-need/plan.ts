@@ -2,6 +2,7 @@ import { thirtySixtyNinety } from "../thirty-sixty-ninety.js"
 import { agenda } from "../agenda.js"
 import { budgetTable } from "../budget-table.js"
 import { checklist } from "../checklist.js"
+import { criticalPath } from "../critical-path.js"
 import { decisionsNeeded } from "../decisions-needed.js"
 import { gantt } from "../gantt.js"
 import { goalsAndMeasures } from "../goals-and-measures.js"
@@ -23,6 +24,7 @@ export const plan = [
   agenda,
   budgetTable,
   checklist,
+  criticalPath,
   decisionsNeeded,
   gantt,
   goalsAndMeasures,

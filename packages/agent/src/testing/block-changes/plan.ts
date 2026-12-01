@@ -1,4 +1,5 @@
 export const plan: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "critical-path": { near: 4, finish: "Plant handover" },
   gantt: {
     tasks: [
       { group: "Open stores", task: "Sign store leases", start: "2027-02-01", end: "2027-03-31", owner: "Lea" },

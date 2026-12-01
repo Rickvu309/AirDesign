@@ -1,0 +1,552 @@
+{
+  "block": "logic-model",
+  "definition": "sha256:a221e706edd5fd362152a0320979ffc2649c45288f32d2002510bba07225f197",
+  "checklist": "sha256:e66045beeec902d15095a0e86beaf3f44ab7cd4e7a8a17d70b5f49bfbea8f281",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "logic-model-chain": {
+        "answer": "yes",
+        "evidence": "Arrows connect Inputs, Activities, Outputs, Outcomes and Impact in that order."
+      },
+      "logic-model-planned-results": {
+        "answer": "yes",
+        "evidence": "Planned work sits over the first two gray-topped cards and Intended results starts at the first of three blue-topped cards."
+      },
+      "logic-model-output-outcome": {
+        "answer": "yes",
+        "evidence": "Outputs lists energy plans and insulated homes, and Outcomes lists reduced heat loss and lower bills."
+      },
+      "logic-model-connections": {
+        "answer": "yes",
+        "evidence": "Advisers and grants enable assessments and insulation, which yield plans and insulated homes that can lower bills and reduce fuel poverty."
+      },
+      "logic-model-assumptions": {
+        "answer": "yes",
+        "evidence": "Landlord agreement and upfront funding are in their own labeled box below the five stages."
+      },
+      "logic-model-capacity": {
+        "answer": "yes",
+        "evidence": "Each stage has one or two short entries, and arrows join the five labeled cards in one row."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Retrofit grants aim to cut fuel poverty is the large headline above the model."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names the program aim that appears as Less fuel poverty in the final card."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible headline uses seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with Retrofit grants and states their aim immediately."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Planned work and Intended results are column group headings in a qualitative model."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The five headings identify a program logic model with no C4 architecture shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The model mentions grants as an input and contains no financial figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark title and the slate and blue group headings stand out on the white canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading sits atop its own entries within the same card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Retrofit grants appears verbatim in both the title and the Inputs card."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The headings and their entries all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Stage names such as Activities and Outcomes already fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Text labels sit in stage cards, and the connecting marks are arrows."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The stage labels, including Outputs and Impact, are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The stage headings and entries use full words such as Home energy plans."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light cards and white text on blue stage bands are both distinct."
+      }
+    },
+    "consulting": {
+      "logic-model-chain": {
+        "answer": "yes",
+        "evidence": "The row reads from Inputs to Activities to Outputs to Outcomes to Impact."
+      },
+      "logic-model-planned-results": {
+        "answer": "yes",
+        "evidence": "The first two light gray headers sit under Planned work, while the last three blue headers follow Intended results."
+      },
+      "logic-model-output-outcome": {
+        "answer": "yes",
+        "evidence": "The two deliverables appear under Outputs, with less heat loss and lower heating bills under Outcomes."
+      },
+      "logic-model-connections": {
+        "answer": "yes",
+        "evidence": "The arrows link advisers and grants to assessment and insulation, then tangible deliverables, lower costs and less fuel poverty."
+      },
+      "logic-model-assumptions": {
+        "answer": "yes",
+        "evidence": "The statement about landlords and upfront costs appears in a separate full-width Assumptions card."
+      },
+      "logic-model-capacity": {
+        "answer": "yes",
+        "evidence": "Inputs through Outcomes have two short lines each and Impact has one, with an arrow between each pair of stages."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large serif headline reads Retrofit grants aim to cut fuel poverty."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the grant program's intended impact, matching the last card."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline takes seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the named intervention and immediately gives its aim."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text below the title labels parts of a program model without introducing a statistical measure."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Inputs and results frame a program model with no C4 architecture view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The only grant reference describes a program input without a financial unit or measure."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif title and the gray and vivid blue group headings are clear on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every stage name is in the header band directly above its entries."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Inputs card repeats Retrofit grants from the headline and the Impact card uses the same fuel poverty term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Stage headings, entries and the assumptions text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category headings are short enough to fit intact within each band."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal data bars alongside the stage labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Inputs, Activities and the other card headings use sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The diagram writes out its headings and entries in full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pale stage bands use dark lettering and the saturated blue stage bands use white lettering."
+      }
+    },
+    "editorial": {
+      "logic-model-chain": {
+        "answer": "yes",
+        "evidence": "The five cards proceed left to right from Inputs and Activities through Outputs, Outcomes and Impact."
+      },
+      "logic-model-planned-results": {
+        "answer": "yes",
+        "evidence": "Beige headers belong to Planned work and terracotta headers to Intended results, with text naming both groups."
+      },
+      "logic-model-output-outcome": {
+        "answer": "yes",
+        "evidence": "Plans and insulated homes are listed under Outputs, and lower heat loss and heating bills are listed under Outcomes."
+      },
+      "logic-model-connections": {
+        "answer": "yes",
+        "evidence": "Inputs fund assessments and insulation, which produce plans and insulated homes and lead toward lower bills and reduced fuel poverty."
+      },
+      "logic-model-assumptions": {
+        "answer": "yes",
+        "evidence": "A wide Assumptions box has a gap separating it from the stage row."
+      },
+      "logic-model-capacity": {
+        "answer": "yes",
+        "evidence": "The most any stage shows is two short entries, and the single chain is connected by arrows."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large serif line above the group headings clearly titles the model."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the aim of cutting fuel poverty, which matches the Impact card."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single-line headline is seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with Retrofit grants and succinctly names their intended effect."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The line under the headline contains stage group headings for a qualitative model."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is organized into program stages without C4 notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Grant funding is mentioned as a resource and assumption, without financial figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black headline and the dark brown and rust group headings stand out against warm off-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is inside the header band of the column that it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Retrofit grants and fuel poverty appear in the stage contents with the same terms as the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All stage labels and body entries run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category labels are short and intact on their respective header bands."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit uses stage cards rather than data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels Inputs through Impact have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The card text uses full expressions such as Lower heating bills."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The stage bands pair dark lettering with beige and white lettering with dark terracotta."
+      }
+    },
+    "midnight": {
+      "logic-model-chain": {
+        "answer": "yes",
+        "evidence": "Four right-pointing arrows run from Inputs through Activities, Outputs and Outcomes to Impact."
+      },
+      "logic-model-planned-results": {
+        "answer": "yes",
+        "evidence": "The Planned work heading marks two dark-header cards, and Intended results marks the three bright blue-header cards."
+      },
+      "logic-model-output-outcome": {
+        "answer": "yes",
+        "evidence": "The model groups plans and insulated homes as outputs and groups less heat loss and lower bills as outcomes."
+      },
+      "logic-model-connections": {
+        "answer": "yes",
+        "evidence": "The linked row shows resources enabling assessments and insulation, with insulated homes leading to less heat loss, lower bills and less fuel poverty."
+      },
+      "logic-model-assumptions": {
+        "answer": "yes",
+        "evidence": "The landlord and funding text occupies a separate rounded Assumptions box below the row."
+      },
+      "logic-model-capacity": {
+        "answer": "yes",
+        "evidence": "Each card has a short heading, at most two entries and a connector to its neighbor where the chain continues."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large white headline states the retrofit grants' aim at upper left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title presents the same intended reduction in fuel poverty that appears in the final stage."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There are seven words in the headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Retrofit grants opens the headline, followed at once by the intended result."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The only lines beneath the headline label the two groups of program stages."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Inputs, Activities and the three result stages identify a logic model without C4 notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Grants and upfront costs occur as words within a qualitative model, without financial measures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline text and blue and light slate group labels are distinct on dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading shares its card with the entries it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The stage text reuses the headline terms Retrofit grants and fuel poverty."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The group and stage labels read left to right on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All stage categories fit at full length on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The stage boxes are connected by arrows and there are no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The stage names and group headings use sans serif lettering."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels spell out terms such as Home energy plans and Less heat loss."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark lettering is distinct against the light blue bands, and white lettering stands out on the navy cards."
+      }
+    },
+    "neutral": {
+      "logic-model-chain": {
+        "answer": "yes",
+        "evidence": "Inputs leads through Activities and Outputs to Outcomes and then Impact."
+      },
+      "logic-model-planned-results": {
+        "answer": "yes",
+        "evidence": "Planned work and gray headers designate the first two cards, and Intended results and blue headers designate the last three."
+      },
+      "logic-model-output-outcome": {
+        "answer": "yes",
+        "evidence": "The outputs are the plans and insulated homes, while outcomes are less heat loss and lower heating bills."
+      },
+      "logic-model-connections": {
+        "answer": "yes",
+        "evidence": "The arrows join grants and advisers to assessments and insulation, then to plans and insulated homes, lower bills and less fuel poverty."
+      },
+      "logic-model-assumptions": {
+        "answer": "yes",
+        "evidence": "The assumptions appear beneath all five stages in a dedicated box with its own gray header."
+      },
+      "logic-model-capacity": {
+        "answer": "yes",
+        "evidence": "No stage exceeds two short entries, and each arrow connects adjacent stage cards."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold title about retrofit grants sits above the two group headings."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the aim of cutting fuel poverty, echoing the final Impact entry."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is seven words on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Retrofit grants appears at the beginning, directly followed by the intended effect."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The secondary headings group the qualitative stages without a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The five columns describe a program chain without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide names grants as resources without a financial chart or report."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark title, dark gray Planned work and blue Intended results are clear on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each heading appears within the top of the rounded card that contains its entries."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Input and Impact text uses the same Retrofit grants and fuel poverty terms as the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The title, stage labels and entries all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Every stage label fits as a single full word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels sit above text within cards without horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels in the rounded stage bands use sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The headings and entries use full words throughout."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text stands out against blue bands and black text stands out against pale bands and white card bodies."
+      }
+    },
+    "technical": {
+      "logic-model-chain": {
+        "answer": "yes",
+        "evidence": "The connectors run from Inputs to Activities to Outputs to Outcomes to Impact."
+      },
+      "logic-model-planned-results": {
+        "answer": "yes",
+        "evidence": "The headings Planned work and Intended results align with the first gray and first dark blue sections respectively."
+      },
+      "logic-model-output-outcome": {
+        "answer": "yes",
+        "evidence": "Home energy plans and insulated homes appear as outputs, with reduced heat loss and bills listed as outcomes."
+      },
+      "logic-model-connections": {
+        "answer": "yes",
+        "evidence": "The chain ties the listed resources to assessment and insulation, then to their outputs, lower bills and less fuel poverty."
+      },
+      "logic-model-assumptions": {
+        "answer": "yes",
+        "evidence": "The landlords and grant-funding conditions appear in the separate Assumptions box beneath the stages."
+      },
+      "logic-model-capacity": {
+        "answer": "yes",
+        "evidence": "The stage bodies have one or two brief entries each, and adjacent cards are joined by arrows."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark upper-left title names retrofit grants and their aim."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title expresses the aim of reducing fuel poverty, matching the Impact card."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the named intervention and immediately gives its goal."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text beneath the headline labels the two groups of stages in the qualitative model."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The row shows a program logic model with no C4 notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Grants are an input and no financial magnitude or reporting period is displayed."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and the slate and dark blue group headings stand out on the light blue-gray canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Stage names appear in the header bands inside the corresponding cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The stage labels and entries retain the same retrofit grants and fuel poverty vocabulary as the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The card headings and entries are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The stage categories are compact, unabbreviated headings."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The categories are charted as stage boxes without data bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The stage headings are rendered in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Inputs and results are written in full, including the phrase Home energy plans."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels stand out on blue bands and near-black labels stand out on the pale header and body fills."
+      }
+    }
+  }
+}

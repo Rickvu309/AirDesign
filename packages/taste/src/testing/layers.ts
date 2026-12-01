@@ -13,6 +13,8 @@ export type Layer = {
   readonly sizes?: readonly number[]
   readonly chars?: string
   readonly lines?: number
+  readonly ends?: readonly [string, string]
+  readonly dash?: string
   readonly stroke?: number
   readonly shape?: string
   readonly path?: string
@@ -62,7 +64,12 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
                   }),
                 ),
             }
-      const stroke = node.stroke === null ? {} : { stroke: node.stroke.weight }
+      const stroke = node.stroke === null ? {} : { stroke: node.stroke.weight, dash: node.stroke.dash }
+      const storedGeometry = doom.propOf(stored, "geometry")
+      const ends: Layer["ends"] =
+        storedGeometry?.kind === "line" && "node" in storedGeometry.start && "node" in storedGeometry.end
+          ? [storedGeometry.start.node, storedGeometry.end.node]
+          : undefined
       const geometry = node.geometry
       const shape = geometry === null ? {} : { shape: geometry.kind === "preset" ? geometry.name : geometry.kind }
       const path = geometry?.kind === "path" ? { path: geometry.d } : {}
@@ -75,6 +82,7 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
         box,
         ...words,
         ...stroke,
+        ...(ends === undefined ? {} : { ends }),
         ...shape,
         ...path,
         ...arrowhead,

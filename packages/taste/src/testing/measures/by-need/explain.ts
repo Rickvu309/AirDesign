@@ -18,8 +18,10 @@ import { hubAndSpoke } from "../hub-and-spoke.js"
 import { issueTree } from "../issue-tree.js"
 import { keyboardShortcuts } from "../keyboard-shortcuts.js"
 import { layers } from "../layers.js"
+import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
 import { orgChart } from "../org-chart.js"
+import { pipeline } from "../pipeline.js"
 import { processFlow } from "../process-flow.js"
 import { pyramid } from "../pyramid.js"
 import { stageGate } from "../stage-gate.js"
@@ -50,8 +52,10 @@ export const explain = {
   "issue-tree": issueTree,
   "keyboard-shortcuts": keyboardShortcuts,
   layers,
+  "logic-model": logicModel,
   "maturity-ladder": maturityLadder,
   "org-chart": orgChart,
+  pipeline,
   "process-flow": processFlow,
   pyramid,
   "stage-gate": stageGate,

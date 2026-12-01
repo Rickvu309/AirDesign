@@ -1,5 +1,9 @@
 {
   "base": {
+    "sizing.criticalPath.finish": 164,
+    "sizing.criticalPath.finishRow": 156,
+    "sizing.criticalPath.h": 600,
+    "sizing.criticalPath.node": 120,
     "sizing.percent": 72
   },
   "wide": {
