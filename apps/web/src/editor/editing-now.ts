@@ -5,12 +5,12 @@ export const editingWindow = 30_000
 
 export type Heard = ReadonlyMap<string, { readonly wrote: doom.Rev; readonly at: number }>
 
-export function heardWrites(heard: Heard, view: doom.Doom, now: number, opening: boolean): Heard {
+export function heardWrites(heard: Heard, view: doom.Doom, now: number, caught: doom.Rev): Heard {
   const next = new Map<string, { readonly wrote: doom.Rev; readonly at: number }>()
   for (const run of liveRuns(view)) {
     const before = heard.get(run.id)
-    if (before === undefined) next.set(run.id, { wrote: run.wrote, at: opening ? -Infinity : now })
-    else next.set(run.id, before.wrote === run.wrote ? before : { wrote: run.wrote, at: now })
+    if (before?.wrote === run.wrote) next.set(run.id, before)
+    else next.set(run.id, { wrote: run.wrote, at: run.wrote > caught ? now : -Infinity })
   }
   return next.size === heard.size && [...next].every(([id, each]) => heard.get(id) === each) ? heard : next
 }

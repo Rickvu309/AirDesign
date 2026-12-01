@@ -90,7 +90,7 @@ function Editing({
 }) {
   const view = useDoomView(client)
   const saved = useSaveShown(client, start.save)
-  const editingRuns = useEditingNow(view, Date.now)
+  const editingRuns = useEditingNow(view, Date.now, client.caught)
   const slides = doom.slidesOf(view).map((each) => each.id)
   const [slide, showSlide] = useCurrentSlide(slides)
   const measure = useDoomMeasure(view)

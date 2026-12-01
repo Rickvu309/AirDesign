@@ -27,9 +27,9 @@ const write = (fold: doom.Doom, value: string, phase?: "start") =>
 describe("which agents are editing now", () => {
   it("counts a run as editing for thirty seconds after a write this tab saw, while the run stays open", () => {
     const open = grown.doom
-    let heard = heardWrites(new Map(), open, 0, true)
+    let heard = heardWrites(new Map(), open, 0, open.rev)
     const started = write(open, "A", "start")
-    heard = heardWrites(heard, started, 1_000, false)
+    heard = heardWrites(heard, started, 1_000, open.rev)
     expect(editingNow(heard, 1_000 + editingWindow - 1)).toEqual(new Set(["c1"]))
     expect(editingNow(heard, 1_000 + editingWindow)).toEqual(new Set())
     expect(started.runs.get("c1")?.phase).toBe("running")
@@ -38,23 +38,33 @@ describe("which agents are editing now", () => {
 
   it("starts the thirty seconds again at a late write into the same run", () => {
     const started = write(grown.doom, "A", "start")
-    let heard = heardWrites(heardWrites(new Map(), grown.doom, 0, true), started, 0, false)
+    let heard = heardWrites(heardWrites(new Map(), grown.doom, 0, grown.doom.rev), started, 0, grown.doom.rev)
     const late = write(started, "B")
-    heard = heardWrites(heard, late, 300_000, false)
+    heard = heardWrites(heard, late, 300_000, grown.doom.rev)
     expect(editingNow(heard, 300_000 + 1_000)).toEqual(new Set(["c1"]))
   })
 
   it("keeps what it heard when no run wrote since", () => {
     const started = write(grown.doom, "A", "start")
-    const heard = heardWrites(heardWrites(new Map(), grown.doom, 0, true), started, 0, false)
-    expect(heardWrites(heard, started, 5_000, false)).toBe(heard)
+    const heard = heardWrites(heardWrites(new Map(), grown.doom, 0, grown.doom.rev), started, 0, grown.doom.rev)
+    expect(heardWrites(heard, started, 5_000, grown.doom.rev)).toBe(heard)
+  })
+
+  it("does not call a run editing for writes it made before the tab opened that the tab catches up on after", () => {
+    const started = write(grown.doom, "A", "start")
+    const opened = heardWrites(new Map(), started, 5_000, started.rev)
+    const before = write(started, "B")
+    const caught = heardWrites(opened, before, 6_000, before.rev)
+    expect(editingNow(caught, 6_000)).toEqual(new Set())
+    expect(quietIn(caught, 6_000)).toBeUndefined()
+    expect(editingNow(heardWrites(caught, write(before, "C"), 7_000, before.rev), 7_000)).toEqual(new Set(["c1"]))
   })
 
   it("does not call a run that was already open when the tab opened editing until it writes again", () => {
     const started = write(grown.doom, "A", "start")
-    const heard = heardWrites(new Map(), started, 5_000, true)
+    const heard = heardWrites(new Map(), started, 5_000, started.rev)
     expect(editingNow(heard, 5_000)).toEqual(new Set())
     expect(quietIn(heard, 5_000)).toBeUndefined()
-    expect(editingNow(heardWrites(heard, write(started, "B"), 6_000, false), 6_000)).toEqual(new Set(["c1"]))
+    expect(editingNow(heardWrites(heard, write(started, "B"), 6_000, started.rev), 6_000)).toEqual(new Set(["c1"]))
   })
 })
