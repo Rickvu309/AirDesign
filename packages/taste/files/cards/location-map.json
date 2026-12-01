@@ -1,0 +1,127 @@
+{
+  "name": "location-map",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Show named sites in geographic context with location markers and a key where needed.",
+  "references": [
+    {
+      "title": "National Park Service, Global Change Research in National Parks",
+      "url": "https://www.npshistory.com/publications/climate-change/global-change-research-national-parks.pdf",
+      "page": 4,
+      "what was measured": "NPS national research sites. Measure map, insets and keyed site names. More pins than a standard slide should carry. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=153–1750, y=0–1058 px. Median selectable text size inside the envelope is 13.5 px after fitting."
+    },
+    {
+      "title": "US Department of Energy, ASCR Facilities Overview",
+      "url": "https://science.osti.gov/-/media/ascr/pdf/Office-Hours/2024/ASCR-Facilities-Overview-for-Office-Hours-2024-06-11.pdf",
+      "page": 7,
+      "what was measured": "Office of Science User Facilities. Measure map, geographic insets and names keyed by program. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=58–1882, y=11–983 px."
+    },
+    {
+      "title": "USGS, Energy and Minerals Mission Area location map, figure 1",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/EMMA%20Locations%20map.png",
+      "what was measured": "USGS Energy and Minerals Mission Area locations. Measure the published map including location markers and map labels. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=96–1824, y=0–1080 px."
+    }
+  ],
+  "rules": [
+    {
+      "id": "location-map-labels",
+      "rule": "Are one or two sites named directly beside their markers, and larger sets named through a key matched by number or symbol?",
+      "source": {
+        "id": "W3R-SHOW-GOVUK-MAPS",
+        "section": "Elements of a map / Labels (\"If only showing one or two features, label them directly on the map. This removes the need for a legend\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "location-map-not-colour-only",
+      "rule": "Where marker types mean categories, does each type differ by shape, pattern or label as well as colour, with every type named in the key?",
+      "source": {
+        "id": "W3R-SHOW-GOVUK-MAPS",
+        "section": "Map accessibility / Colour (\"Do not use colour as the only way to show differences on a map. Use patterns, shapes or clear labels alongside colour\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "location-map-simple-base",
+      "rule": "Is the base map kept to the geography needed to place the sites, with towns, roads and rivers left out unless they help, and drawn quieter than the markers?",
+      "source": {
+        "id": "W3R-SHOW-GOVUK-MAPS",
+        "section": "Elements of a map / Geographical features (\"Keep your map simple. Remove any features that are not essential to the map's message\") and Map considerations / Hierarchy (\"Secondary features should fall to the background\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "location-map-legend-order",
+      "rule": "Does the key list the most important marker type first?",
+      "source": {
+        "id": "W3R-SHOW-GOVUK-MAPS",
+        "section": "Elements of a map / Legend (\"Organise the legend from the most important data to the least important\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "location-map-inset",
+      "rule": "When sites crowd a small area or lie outside the main view, are they shown in an inset named for the area it shows?",
+      "source": {
+        "id": "W3R-SHOW-GSS-MAPS",
+        "section": "Insets, p. 7 (\"Use an inset to distinguish small areas, or to highlight details for a particular region or provide context.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "location-map-traceable-label",
+      "rule": "If a crowded site’s label is moved off its marker, can the reader trace it back by a leader or a matching number?",
+      "source": {
+        "id": "W3-CS-LOCATIONS-NPS",
+        "section": "Convention informed by the national parks research map, p. 4"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 960 × 340 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Riverbend distribution center” 370 px, “Northern service region” 298 px, “Pop-up service site” 246 px. Reserve at least 640 px for the map and allow key names to wrap in the remaining space. Height supports one map and a short key. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two named sites in one meaningful view, or use a clearly labelled inset for an outlier."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "12 pins on one map using nearby place labels or keyed identifiers. Use an inset before reducing separation between pin labels."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Keep coordinates fixed and move a label into a callout or key."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Put sites without verified coordinates in an Unmapped list. Do not infer a location."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use a regional overview and detail map when many sites crowd the same area. Use a choropleth to compare rates by area."
+    }
+  ],
+  "measures": [
+    {
+      "id": "location-map-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 1.5,
+      "max": 1.88,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. The examples use different geographic detail and include far more sites than the compact slide cap."
+    },
+    {
+      "id": "location-map-main-map-width-share",
+      "what": "Main map width as a share of the exhibit width",
+      "how": "Divide the main map's outline envelope width by the full visible exhibit envelope width, including the key and attribution.",
+      "min": 0.39,
+      "max": 0.72,
+      "unit": "ratio",
+      "basis": "Measured on 960 px-wide references. The contiguous outline spans about 363 px of DOE p. 7's 912 px exhibit (0.398), using the exhibit width above scaled to 960 px. In the USGS image it spans about 648 px of 918 px from the westernmost label to the easternmost callout (0.706). The interval rounds outward for the approximate edges."
+    }
+  ]
+}

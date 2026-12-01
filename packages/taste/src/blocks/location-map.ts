@@ -1,0 +1,388 @@
+import { BlockPropertyError, blockRules, keysOf, names, text } from "../block-props.js"
+import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import { type MapBounds, type MapRegion, ukMapAttribution, ukRegions, worldCountries } from "../map-geography.js"
+import { clipMapRegions, worldCountriesFor } from "../map-outlines.js"
+import type { Kit } from "../parts/define-part.js"
+import { type Plotted, plotted } from "../plotted-property.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({
+  most: 12,
+  direct: 2,
+  keyColumn: 6,
+  directCharacters: 18,
+  longitudeLimit: 180,
+  latitudeLimit: 90,
+  mapWidth: 640,
+  mapHeight: 460,
+  compactHeight: 152,
+  insetWidth: 180,
+  insetGap: 24,
+  mapPadding: 40,
+  pinHeadroom: 60,
+  landClearance: 4,
+  labelClearance: 148,
+  pinClearance: 72,
+})
+const flat = { t: 0, r: 0, b: 0, l: 0 }
+const guidance =
+  "Use separate location maps for the regional overview and detail, or the comparison block for a site list."
+const box = { x: 0, y: 0, rotation: 0, flipH: false, flipV: false }
+const fixed = { w: "fixed", h: "fixed" } as const
+
+type Coordinates = readonly [name: string, longitude: number, latitude: number]
+type Site = { readonly name: string; readonly key: string; readonly point: Coordinates; readonly number: number }
+
+const regions = new Map([...ukRegions, ...worldCountries].map((region) => [region.code, region]))
+const ukCodes = new Set(ukRegions.map(({ code }) => code))
+
+function regionsOf(field: string, codes: readonly string[]): MapRegion[] {
+  return codes.map((code) => {
+    const region = regions.get(code)
+    if (region === undefined)
+      throw new BlockPropertyError(
+        field,
+        `location-map: no outline for ${code}; use a Natural Earth ADM0_A3 or ONS ITL1 code.`,
+      )
+    return region
+  })
+}
+
+function viewport(regions: readonly MapRegion[]): MapBounds {
+  return {
+    west: Math.min(...regions.map(({ bounds }) => bounds.west)),
+    east: Math.max(...regions.map(({ bounds }) => bounds.east)),
+    south: Math.min(...regions.map(({ bounds }) => bounds.south)),
+    north: Math.max(...regions.map(({ bounds }) => bounds.north)),
+  }
+}
+
+function dimensions(bounds: MapBounds, width: number, height: number) {
+  const { west, east, south, north } = bounds
+  const standardParallel = ((south + north) / 2) * (Math.PI / rules.longitudeLimit)
+  const aspect = ((east - west) * Math.cos(standardParallel)) / (north - south)
+  const h = Math.min(height, width / aspect)
+  return { w: h * aspect, h }
+}
+
+function contains({ west, east, south, north }: MapBounds, [, x, y]: Coordinates) {
+  return x >= west && x <= east && y >= south && y <= north
+}
+
+function located(item: Plotted): item is Coordinates {
+  return item[1] !== null && item[2] !== null
+}
+
+function mapPlot(
+  name: string,
+  regions: readonly MapRegion[],
+  bounds: MapBounds,
+  size: ReturnType<typeof dimensions>,
+  sites: readonly Site[],
+  keyed: boolean,
+  kit: Kit,
+): LayoutFrame {
+  const { west, east, south, north } = bounds
+  const degreesAcross = (east - west) / size.w
+  const degreesUp = (north - south) / size.h
+  const northWithHeadroom = north + rules.pinHeadroom * degreesUp
+  const plot = {
+    box: { ...box, w: size.w + rules.mapPadding * 2, h: size.h + rules.pinHeadroom + rules.landClearance },
+    sizing: fixed,
+    layout: {
+      mode: "plot",
+      x: { kind: "linear", min: west - rules.mapPadding * degreesAcross, max: east + rules.mapPadding * degreesAcross },
+      y: { kind: "linear", min: south - rules.landClearance * degreesUp, max: northWithHeadroom },
+      padding: flat,
+    },
+  } satisfies LayoutProps
+  const worldCodes = new Set(regions.filter(({ code }) => !ukCodes.has(code)).map(({ code }) => code))
+  const ukViewport = worldCodes.size === 0
+  const landBounds = { ...bounds, north: ukViewport ? northWithHeadroom : north }
+  const sourceRegions = ukViewport
+    ? ukRegions
+    : [
+        ...regions.filter(({ code }) => ukCodes.has(code)),
+        ...worldCountriesFor(bounds).filter(({ code }) => worldCodes.has(code)),
+      ]
+  const outlines = clipMapRegions(sourceRegions, landBounds)
+  return {
+    type: "frame",
+    name,
+    props: { box: plot.box, sizing: fixed },
+    children: [
+      kit.part(
+        "card",
+        { name: "Map background" },
+        {
+          box: plot.box,
+          sizing: fixed,
+          children: [
+            {
+              type: "frame",
+              name: "Land",
+              props: {
+                box: {
+                  ...box,
+                  x: rules.mapPadding,
+                  y: ukViewport ? 0 : rules.pinHeadroom,
+                  w: size.w,
+                  h: ukViewport ? size.h + rules.pinHeadroom : size.h,
+                },
+                sizing: fixed,
+                clip: true,
+                layout: {
+                  mode: "plot",
+                  x: { kind: "linear", min: west, max: east },
+                  y: { kind: "linear", min: south, max: landBounds.north },
+                  padding: flat,
+                },
+              },
+              children: outlines.map(({ code, outline, bounds: { west, east, south, north } }) =>
+                kit.part(
+                  "region",
+                  { name: `Region: ${code}`, outline },
+                  { plot: { x: [west, east], y: [south, north] } },
+                ),
+              ),
+            },
+          ],
+        },
+      ),
+      {
+        type: "frame",
+        name: "Pins",
+        props: plot,
+        children: sites.map(({ key, name, number, point: [, x, y] }) =>
+          kit.part("map-pin", { name: `Pin: ${key}`, label: keyed ? String(number) : name }, { plot: { x, y } }),
+        ),
+      },
+    ],
+  }
+}
+
+function keyOf(sites: readonly Site[], compact: boolean, kit: Kit): LayoutFrame {
+  const entries = sites.map(({ key, name, number }) => ({ mark: "key", key, words: `${String(number)}  ${name}` }))
+  const columns =
+    compact && entries.length > rules.keyColumn
+      ? [entries.slice(0, rules.keyColumn), entries.slice(rules.keyColumn)]
+      : [entries]
+  return {
+    type: "frame",
+    name: "Key columns",
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "row", align: "top-left", gap: "{gap.related}", padding: flat },
+    },
+    children: columns.map((entries, index) =>
+      kit.part(
+        "legend",
+        { name: index === 0 ? "Site key" : "Site key continued", entries, flow: "column" },
+        { sizing: { w: "fill", h: "hug" } },
+      ),
+    ),
+  }
+}
+
+function pixelsApart(a: Site, b: Site, bounds: MapBounds, size: ReturnType<typeof dimensions>) {
+  return {
+    x: (Math.abs(a.point[1] - b.point[1]) * size.w) / (bounds.east - bounds.west),
+    y: (Math.abs(a.point[2] - b.point[2]) * size.h) / (bounds.north - bounds.south),
+  }
+}
+
+function needsKey(sites: readonly Site[], bounds: MapBounds, size: ReturnType<typeof dimensions>) {
+  if (
+    sites.some(
+      ({ name, point: [, x] }) =>
+        [...name].length > rules.directCharacters ||
+        (Math.min(x - bounds.west, bounds.east - x) * size.w) / (bounds.east - bounds.west) + rules.mapPadding <
+          rules.labelClearance / 2,
+    )
+  )
+    return true
+  return sites.some((a, index) =>
+    sites.slice(index + 1).some((b) => {
+      const { x, y } = pixelsApart(a, b, bounds, size)
+      return x < rules.labelClearance && y < rules.pinClearance
+    }),
+  )
+}
+
+export const locationMap = defineBlock({
+  name: "location-map",
+  need: "show",
+  purpose: "Show where named offices, sites or customers are.",
+  guidance: `Give [name, longitude, latitude] in WGS84, most important first. Supply the outline codes framing the sites. Use null for an unknown coordinate. Give insetRegions and insetTitle for a distant or crowded area; list names in insetSites to move sites that also lie in the main view into the inset. ${guidance}`,
+  layout: "plot",
+  minimum: {
+    default: blockRules({ w: 960, h: 660 }),
+    compact: blockRules({ w: 960, h: 340 }),
+  },
+  forms: ["default", "compact"],
+  props: {
+    title: text("Four depots span southern Britain", titleMeaning),
+    subtitle: text("Southern Britain, November 2026 · Illustrative sites", subtitleMeaning),
+    items: {
+      ...plotted(
+        [
+          ["Birmingham depot", -1.89983, 52.48142],
+          ["Norwich depot", 1.29834, 52.62783],
+          ["Newport depot", -2.99835, 51.58774],
+          ["Plymouth depot", -4.14305, 50.37153],
+        ],
+        { min: 1, max: rules.most },
+      ),
+      type: `one to ${String(rules.most)} [name, longitude, latitude] sites in importance order, coordinates in WGS84 or null when unknown. ${guidance}`,
+    },
+    regions: names(["TLF", "TLG", "TLH", "TLI", "TLJ", "TLK", "TLL"], { min: 1, max: regions.size }, "outline codes"),
+    insetRegions: names([], { min: 0, max: regions.size }, "outline codes for the inset"),
+    insetTitle: text("", "the place shown in the inset"),
+    insetSites: names(
+      [],
+      { min: 0, max: rules.most },
+      "site names to show in the inset even if they fall in the main view",
+    ),
+    source: text("", "site data attribution, with the map attribution supplied automatically"),
+  },
+  variants: [],
+  build: ({ title, subtitle, items, regions, insetRegions, insetTitle, insetSites, source }, kit, form) => {
+    const land = regionsOf("regions", regions)
+    const insetLand = regionsOf("insetRegions", insetRegions)
+    const bounds = viewport(land)
+    const insetBounds = insetLand.length === 0 ? undefined : viewport(insetLand)
+    if (insetBounds !== undefined && insetTitle.trim() === "")
+      throw new BlockPropertyError("insetTitle", "location-map: name the area shown in the inset.")
+    const keys = keysOf(items.map(([name]) => name))
+    const known: Site[] = items.flatMap((point, index) =>
+      located(point) ? [{ name: point[0], point, key: keys[index]!, number: index + 1 }] : [],
+    )
+    if (insetSites.some((name) => !known.some((site) => site.name === name)))
+      throw new BlockPropertyError("insetSites", "location-map: list only sites with verified coordinates.")
+    const main: Site[] = []
+    const inset: Site[] = []
+    for (const site of known) {
+      const [, x, y] = site.point
+      if (Math.abs(x) > rules.longitudeLimit || Math.abs(y) > rules.latitudeLimit)
+        throw new BlockPropertyError("items", `location-map: give ${site.name} a valid WGS84 longitude and latitude.`)
+      if (!insetSites.includes(site.name) && contains(bounds, site.point)) main.push(site)
+      else if (insetBounds !== undefined && contains(insetBounds, site.point)) inset.push(site)
+      else
+        throw new BlockPropertyError(
+          "items",
+          `location-map: ${site.name} is outside its view. Supply outline codes for an inset that contains it.`,
+        )
+    }
+
+    const compact = form === "compact"
+    const height = (compact ? rules.compactHeight : rules.mapHeight) - rules.pinHeadroom - rules.landClearance
+    const insetWidth = insetBounds === undefined ? 0 : rules.insetWidth + rules.insetGap
+    const mainSize = dimensions(bounds, rules.mapWidth - rules.mapPadding * 2 - insetWidth, height)
+    const insetSize =
+      insetBounds === undefined
+        ? undefined
+        : dimensions(insetBounds, rules.insetWidth - rules.mapPadding * 2, height / 2)
+    const keyed =
+      known.length > rules.direct ||
+      needsKey(main, bounds, mainSize) ||
+      (insetBounds !== undefined && insetSize !== undefined && needsKey(inset, insetBounds, insetSize))
+    const unmapped = items.filter((point) => !located(point)).map(([name]) => name)
+    const mapSource = [
+      ...([...regions, ...insetRegions].some((code) => ukCodes.has(code)) ? [ukMapAttribution] : []),
+      ...([...regions, ...insetRegions].some((code) => !ukCodes.has(code)) ? ["Boundaries: Natural Earth."] : []),
+    ].join(" ")
+    const attribution = [source, mapSource].filter(Boolean).join("\n")
+    const map = mapPlot("Main map", land, bounds, mainSize, main, keyed, kit)
+    const insetFrame: Child[] =
+      insetBounds === undefined || insetSize === undefined
+        ? []
+        : [
+            {
+              type: "frame",
+              name: "Inset",
+              props: {
+                box: { ...box, w: "{layout.region.locationMap.inset.w}", h: 0 },
+                sizing: { w: "fixed", h: "hug" },
+                layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-center" },
+              },
+              children: [
+                kit.part("label", {
+                  name: "Inset title",
+                  text: insetTitle,
+                  size: "caption",
+                  emphasis: "emphasised",
+                  align: "center",
+                }),
+                mapPlot(`Inset: ${insetTitle}`, insetLand, insetBounds, insetSize, inset, keyed, kit),
+              ],
+            },
+          ]
+    const key = keyed ? [keyOf(known, compact, kit)] : []
+    const exhibit: LayoutFrame = {
+      type: "frame",
+      name: "Map exhibit",
+      props: {
+        sizing: { w: "fill", h: "hug" },
+        layout: { mode: "row", gap: "{gap.related}", align: "top-left", padding: flat },
+      },
+      children: [
+        {
+          type: "frame",
+          name: "Map views",
+          props: {
+            box: { ...box, w: "{layout.region.locationMap.views.w}", h: 0 },
+            sizing: { w: "fixed", h: "hug" },
+            layout: {
+              mode: "row",
+              gap: "{space.300}",
+              align: "top-left",
+              padding: flat,
+            },
+          },
+          children: [map, ...insetFrame],
+        },
+        {
+          type: "frame",
+          name: "Site list",
+          props: {
+            sizing: { w: "fill", h: "hug" },
+            layout: { mode: "column", gap: "{gap.related}", align: "top-left", padding: flat },
+          },
+          children: [
+            ...key,
+            ...(unmapped.length === 0
+              ? []
+              : [kit.part("label", { name: "Unmapped", text: `Unmapped: ${unmapped.join(", ")}`, size: "caption" })]),
+          ],
+        },
+      ],
+    }
+    return {
+      type: "frame",
+      name: "Location map",
+      props: {
+        box: {
+          ...box,
+          x: "{layout.margin.side}",
+          y: "{layout.region.body.y}",
+          w: "{layout.region.locationMap.w}",
+          h: compact ? "{layout.region.locationMap.compact.h}" : "{layout.region.locationMap.h}",
+        },
+        sizing: fixed,
+        layout: { mode: "column", gap: compact ? 0 : "{space.100}", align: "top-left", padding: flat },
+      },
+      children: [
+        ...(compact
+          ? [
+              ...(title === "" ? [] : [kit.part("label", { name: "Title", text: `**${title}**` })]),
+              ...(subtitle === "" ? [] : [kit.part("label", { name: "Subtitle", text: subtitle, size: "caption" })]),
+            ]
+          : [chartHeader({ title, subtitle }, kit)]),
+        exhibit,
+        kit.part("label", { name: "Attribution", text: attribution, size: "caption", emphasis: "muted" }),
+      ],
+    }
+  },
+  advice: guidance,
+})

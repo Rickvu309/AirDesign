@@ -1,0 +1,720 @@
+{
+  "block": "location-map",
+  "definition": "sha256:129d53290f1cb002a8f7950ee1292ed186b6cc98321482bd42f78d45f5f55e5c",
+  "checklist": "sha256:d26bfdc6ef39a9ac5b5dd1e1301df352fa38a73e54f6c0ac8bdc8c36e0aa75da",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "Four numbered pins 1-4 on the map are matched to a numbered key listing the four depot names beside the map."
+      },
+      "location-map-not-colour-only": {
+        "answer": "yes",
+        "evidence": "All four pins are one type (blue depot pins), so there are no colour-coded categories to separate; the number on each pin is also a non-colour cue."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Plain light-grey England and Wales shape with faint region lines, no towns, roads or rivers; the grey is much quieter than the saturated blue pins."
+      },
+      "location-map-legend-order": {
+        "answer": "yes",
+        "evidence": "The key has one entry type (depot, numbered 1 to 4), so the most important marker type is trivially first."
+      },
+      "location-map-inset": {
+        "answer": "yes",
+        "evidence": "The four sites are spread across the whole map, none crowd a small area or lie outside the view, so no inset is needed."
+      },
+      "location-map-traceable-label": {
+        "answer": "yes",
+        "evidence": "Each number tag sits directly above its pin and the same number appears in the key, so every label traces back to its marker."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Four sites are named through a numbered key matched to pin numbers, which is the right form for a set larger than two; no redundant series key is added."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "Not an IBCS chart; the one marker type is named by the title 'Four depots span southern Britain' and the numbered list only names sites."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "There is no stacked chart here, so the rule does not apply."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The numbered key sits on the plain white slide with no enclosing box or border."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each key entry such as '1 Birmingham depot' sits on a single line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries are matched to pins by the visible number on each pin, not by colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark near-black key text on white is far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Four depots span southern Britain' sits above the map."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says the depots span southern Britain, which the four pins across the map visibly show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has five words, well under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with 'Four depots', the key information, then adds the span."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Southern Britain, November 2026 · Illustrative sites' gives the coverage, period and nature of the points."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a location map, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and mid-dark grey subtitle on white both read clearly above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each number sits directly above one pin and the key names that depot, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key says 'depot' and the title says 'depots', the same plain term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The pin numbers and all key and title text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short, such as 'Plymouth depot', and none needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used in the labels; the only short form is 'OS' in the standard source line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numbers on white tags and dark key text on white are high contrast."
+      }
+    },
+    "consulting": {
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "Pins 1-4 carry number tags matched to a four-entry numbered key of depot names at the right."
+      },
+      "location-map-not-colour-only": {
+        "answer": "yes",
+        "evidence": "One marker type only (bright blue pins); each pin also carries its number, so nothing relies on colour alone."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey land with thin region lines, no towns, roads or rivers, and visibly quieter than the vivid blue pins."
+      },
+      "location-map-legend-order": {
+        "answer": "yes",
+        "evidence": "Single marker type in the key, so there is no ordering issue."
+      },
+      "location-map-inset": {
+        "answer": "yes",
+        "evidence": "Sites are well spread over the map and none are crowded or off the view, so no inset is needed."
+      },
+      "location-map-traceable-label": {
+        "answer": "yes",
+        "evidence": "Numbers 1-4 sit right above their pins and repeat in the key."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "A numbered key is used for four sites, which is appropriate when more than two sites are named."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "Not an IBCS chart; the one series is named by the title and the list only names sites."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "No stacked chart is present."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is free text on the white slide with no box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Every key line such as '3 Newport depot' stays on one line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Pin numbers match the key numbers, a cue beyond colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy key text on white, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark title 'Four depots span southern Britain' above the map."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the spread of the depots, which the map shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words in the headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Four depots' comes first in the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives 'Southern Britain, November 2026 · Illustrative sites', covering coverage and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark title and mid-grey subtitle on white are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each number tag is attached above its pin and keyed to a named depot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and key both use 'depot(s)'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All pin numbers, key entries and titles are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names like 'Birmingham depot' are short, nothing needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars here, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels use a sans-serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations in labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numerals on white tags and dark key text on white are high contrast."
+      }
+    },
+    "editorial": {
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "Four rust-coloured pins carry numbers 1-4 and the key at the right lists the four depot names by number."
+      },
+      "location-map-not-colour-only": {
+        "answer": "yes",
+        "evidence": "All pins are one type (rust), and each also has a number tag, so colour is not the only cue."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Neutral grey land with faint region lines on a pale cream sea, no towns, roads or rivers, quieter than the rust pins."
+      },
+      "location-map-legend-order": {
+        "answer": "yes",
+        "evidence": "Only one marker type appears in the key, so it is first by default."
+      },
+      "location-map-inset": {
+        "answer": "yes",
+        "evidence": "The four sites are spread out within the main view, so no inset is needed."
+      },
+      "location-map-traceable-label": {
+        "answer": "yes",
+        "evidence": "Each number tag sits just above its pin and is repeated in the key."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The numbered key names four sites, appropriate for a set larger than two."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "Not an IBCS chart; the single series is named by the title."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "No stack in the image."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is plain text on the cream background, no box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each key entry is a single line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key numbers match numbers on the pins."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black key text on cream is well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Four depots span southern Britain' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes the spread that the pins show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title starts with 'Four depots'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the area, 'Southern Britain', and the period, 'November 2026'."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and mid-grey subtitle on cream are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbers tagged above each pin are tied to named depots in the key."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Key and title both say 'depot'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every piece of text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short two-word names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are set in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No made-up abbreviations in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numerals on white tags and dark key text on cream are high contrast."
+      }
+    },
+    "midnight": {
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "Four light-blue pins have dark number tags 1-4 and a numbered key of depot names sits to the right."
+      },
+      "location-map-not-colour-only": {
+        "answer": "yes",
+        "evidence": "One marker type only, and each pin carries a visible number, so colour is not the sole cue."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Mid-grey land with thin dark region lines on a navy sea, no towns, roads or rivers, and dimmer than the bright blue pins."
+      },
+      "location-map-legend-order": {
+        "answer": "yes",
+        "evidence": "The key lists a single marker type, so the most important is first."
+      },
+      "location-map-inset": {
+        "answer": "yes",
+        "evidence": "The sites are well spread, not crowded or outside the view, so no inset is needed."
+      },
+      "location-map-traceable-label": {
+        "answer": "yes",
+        "evidence": "Each number tag sits directly over its pin and matches the numbered key."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The numbered key is the right way to name four sites."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "Not an IBCS chart; the one series is named by the title."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "No stacked chart is present."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is bare text on the dark slide with no box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each key entry fits on one line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Pin numbers match key numbers."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "White key text on dark navy is far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Four depots span southern Britain' appears above the map."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the spread that the pins show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with 'Four depots'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives 'Southern Britain, November 2026 · Illustrative sites'."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is shown, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is shown, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on dark navy are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Number tags sit on their pins and key to named depots."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and key both use 'depot'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short and not truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans-serif type throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations are invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on dark tags and white key text on navy are high contrast."
+      }
+    },
+    "neutral": {
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "Pins 1-4 carry number tags and a numbered key to the right names Birmingham, Norwich, Newport and Plymouth depots."
+      },
+      "location-map-not-colour-only": {
+        "answer": "yes",
+        "evidence": "One blue pin type, each also marked with a number, so colour is not the only cue."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Light grey land with faint region lines, no towns, roads or rivers, calmer than the saturated blue pins."
+      },
+      "location-map-legend-order": {
+        "answer": "yes",
+        "evidence": "A single marker type is listed, so order is not an issue."
+      },
+      "location-map-inset": {
+        "answer": "yes",
+        "evidence": "No sites crowd or fall outside the view, so no inset is needed."
+      },
+      "location-map-traceable-label": {
+        "answer": "yes",
+        "evidence": "Each number tag is directly above its pin and repeated in the key."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Key is used for four numbered sites, which is appropriate."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "Not an IBCS chart; the single series is named by the title."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "No stack is present."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is plain text on white, no frame."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Every key entry is one line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Numbers on the pins match the key."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black key text on white is above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Four depots span southern Britain' at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the spread of depots shown by the pins."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Four depots' leads the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives coverage 'Southern Britain' and period 'November 2026'."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and mid-grey subtitle on white exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Number tags sit on pins and tie to named depots in the key."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Both title and key say 'depot'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short and complete."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Text is in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No made-up abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numerals on white tags and dark key text on white are high contrast."
+      }
+    },
+    "technical": {
+      "location-map-labels": {
+        "answer": "yes",
+        "evidence": "Four navy pins have number tags 1-4 and a numbered key at the right names the four depots."
+      },
+      "location-map-not-colour-only": {
+        "answer": "yes",
+        "evidence": "Only one marker type, and each pin also carries its number, so colour is not the only cue."
+      },
+      "location-map-simple-base": {
+        "answer": "yes",
+        "evidence": "Grey land with light region lines on a pale blue sea, no towns, roads or rivers, quieter than the dark blue pins."
+      },
+      "location-map-legend-order": {
+        "answer": "yes",
+        "evidence": "The key lists one marker type, so the most important is first."
+      },
+      "location-map-inset": {
+        "answer": "yes",
+        "evidence": "Sites are spread across the view with none crowded or outside it, so no inset is needed."
+      },
+      "location-map-traceable-label": {
+        "answer": "yes",
+        "evidence": "Each number tag sits just above its pin and matches the key number."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "A numbered key is used for four sites, which is the appropriate form."
+      },
+      "legend-single-series": {
+        "answer": "yes",
+        "evidence": "Not an IBCS chart; the title names the one series."
+      },
+      "legend-stack-order": {
+        "answer": "yes",
+        "evidence": "No stacked chart is shown."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is plain text on the off-white slide with no box."
+      },
+      "legend-unbroken-entry": {
+        "answer": "yes",
+        "evidence": "Each key entry sits on one line."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Pin numbers match the key numbers."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on near-white is well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold dark title 'Four depots span southern Britain' above the map."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states the spread that the pins show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Five words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title begins 'Four depots'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives 'Southern Britain, November 2026 · Illustrative sites'."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram here, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit here, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white are above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Number tags on pins link to named depots in the key."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and key both say 'depot'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including pin numbers, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names are short, nothing truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numerals on white tags and dark key text on near-white are high contrast."
+      }
+    }
+  }
+}
