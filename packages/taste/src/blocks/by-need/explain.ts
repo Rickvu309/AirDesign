@@ -1,4 +1,5 @@
 import { architecture } from "../architecture.js"
+import { businessModelCanvas } from "../business-model-canvas.js"
 import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
 import { concentricCircles } from "../concentric-circles.js"
@@ -8,6 +9,7 @@ import { decisionTree } from "../decision-tree.js"
 import { dependencyMap } from "../dependency-map.js"
 import { driverEquation } from "../driver-equation.js"
 import { fishbone } from "../fishbone.js"
+import { fiveForces } from "../five-forces.js"
 import { flowchart } from "../flowchart.js"
 import { framework } from "../framework.js"
 import { funnel } from "../funnel.js"
@@ -34,6 +36,7 @@ import { venn } from "../venn.js"
 
 export const explain = [
   architecture,
+  businessModelCanvas,
   causalLoop,
   causeAndEffect,
   concentricCircles,
@@ -43,6 +46,7 @@ export const explain = [
   dependencyMap,
   driverEquation,
   fishbone,
+  fiveForces,
   flowchart,
   framework,
   funnel,

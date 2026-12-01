@@ -188,9 +188,11 @@ const places: ReadonlySet<string> = new Set([
 
 const withoutRepeatedItemText: ReadonlySet<string> = new Set([
   "30-60-90",
+  "business-model-canvas",
   "callout-box",
   "customer-quote",
   "definition",
+  "five-forces",
   "flowchart",
   "gauge",
   "hero-picture",

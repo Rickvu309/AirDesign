@@ -1,0 +1,134 @@
+{
+  "name": "business-model-canvas",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Lay one business model out across the nine named Strategyzer areas. Use the canvas for an operating hypothesis that ties value, delivery and economics together.",
+  "references": [
+    {
+      "title": "Alexander Osterwalder and Yves Pigneur, Business Model Generation, Canvas section and worked canvases",
+      "url": "https://www.strategyzer.com/books/business-model-generation",
+      "page": 70,
+      "what was measured": "Apple iPod/iTunes worked canvas. Nine cells, five main bay slots and two bottom financial cells. Raster 550 × 359; measured canvas frame in the raster is 546 × 334 ignoring overhanging notes (estimated)."
+    },
+    {
+      "title": "Alexander Osterwalder and Yves Pigneur, Business Model Generation, Canvas section and worked canvases",
+      "url": "https://www.strategyzer.com/books/business-model-generation",
+      "page": 86,
+      "what was measured": "Private banking worked canvas. Nine cells. Measured the canvas frame only, excluding heading and the colour key below it, at about 544 × 335 px of the 550 × 431 figure."
+    },
+    {
+      "title": "Alexander Osterwalder and Yves Pigneur, Business Model Generation, Canvas section and worked canvases",
+      "url": "https://www.strategyzer.com/books/business-model-generation",
+      "page": 99,
+      "what was measured": "Lulu.com worked canvas. Nine cells including both bottom financial cells. Frame about 450 × 275 px inside a 452 × 281 raster."
+    },
+    {
+      "title": "Alexander Osterwalder and Yves Pigneur, Business Model Generation, Canvas section and worked canvases",
+      "url": "https://www.strategyzer.com/books/business-model-generation",
+      "page": 103,
+      "what was measured": "LEGO Factory worked canvas. Nine cells, five main bay slots, the cost/revenue band below. Frame about 546 × 331 px inside a 550 × 355 raster, excluding descriptive title in the figure."
+    }
+  ],
+  "rules": [
+    {
+      "id": "business-model-canvas-structure",
+      "rule": "Can the reader find the nine named areas exactly once, with Value Propositions central, customer areas to the right, infrastructure to the left and costs and revenues across the bottom?",
+      "source": {
+        "id": "W3-EP-STRATEGYZER-OFFICIAL-CANVAS",
+        "section": "Why use the Business Model Canvas (\"The right side is the market. The left side is what it takes to serve that market, with value propositions sitting between them\"; cost structure and revenue streams sit below \"the seven blocks above them\"). The nine names come from the book's \"The 9 Building Blocks\"."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "business-model-canvas-value-customer",
+      "rule": "Do the propositions state value for identifiable customer segments?",
+      "source": {
+        "id": "W3-EP-OSTERWALDER-CANVAS",
+        "section": "Canvas / Customer Segments and Value Propositions"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "business-model-canvas-customer-side",
+      "rule": "Do the customer-facing cells distinguish how customers are reached from the relationship maintained with them?",
+      "source": {
+        "id": "W3-EP-OSTERWALDER-CANVAS",
+        "section": "Canvas / Channels and Customer Relationships"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "business-model-canvas-operating-side",
+      "rule": "Do the operating-side cells distinguish what the business relies on, what it does and who it works with?",
+      "source": {
+        "id": "W3-EP-OSTERWALDER-CANVAS",
+        "section": "Canvas / Key Resources, Key Activities, Key Partnerships"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "business-model-canvas-financials",
+      "rule": "Can the reader distinguish how the model earns revenue from the costs of running it?",
+      "source": {
+        "id": "W3-EP-OSTERWALDER-CANVAS",
+        "section": "Canvas / Revenue Streams and Cost Structure"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "business-model-canvas-scope",
+      "rule": "Does the canvas hold one business model, with each entry a single element in a few words, and with areas still to validate or left empty visibly marked?",
+      "source": {
+        "id": "W3-EP-OSTERWALDER-CANVAS",
+        "section": "Visualizing with Post-it Notes (\"write only one element per Post-it note, and (3) write only a few words per note\"); Strategyzer's canvas page (W3-EP-STRATEGYZER-OFFICIAL-CANVAS) adds \"Fill it once for one business model, not for the whole company.\" The three-entry cap per area is a slide-fit convention kept in the range."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1180 × 640 px (estimate)",
+      "expected": "Declare 1180 × 640 px. Five 228 px bays fit the widest bay header, “Relationships” at 28 px bold (192 px in Geist), with 18 px insets; “Customer Relationships” wraps to two lines. Two 212 px half-bay rows each hold a two-line header and four 24 px entry lines; a 160 px cost and revenue strip (27% of the 584 px frame, inside the measured range) holds a header and two lines of entries set side by side; 56 px of outer and title room. Text-fit estimate, not yet rendered. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two populated cells",
+      "expected": "Keep the full nine-area frame visible and explicitly mark the other areas unfilled. Use a value proposition or comparison for a narrower message."
+    },
+    {
+      "case": "Nine populated areas, up to three entries each (the most)",
+      "expected": "Fit terse entries. In the two stacked halves allow a two-line heading and three entries with at most one wrapping to a second line."
+    },
+    {
+      "case": "Long key partnership or value proposition",
+      "expected": "Use a familiar concise label or wrap to two lines, with supporting detail outside the canvas."
+    },
+    {
+      "case": "Missing revenue model, cost or other area",
+      "expected": "Mark that area “To validate” or “To define”. A confirmed absence can be marked as such."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse and ask for one model per canvas and shorter entries. Put alternatives on paired canvases."
+    }
+  ],
+  "measures": [
+    {
+      "id": "business-model-canvas-cells",
+      "what": "Drawn business model cells",
+      "how": "Count distinct named compartments. Exclude the figure heading and legend.",
+      "min": 9,
+      "max": 9,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 9, 9, 9, 9. Canonical structure in the published exhibits."
+    },
+    {
+      "id": "business-model-canvas-strip-share",
+      "what": "Height of the cost and revenue strip as a share of the canvas frame",
+      "how": "Divide the height of the bottom band that holds Cost Structure and Revenue Streams by the height of the whole canvas frame, excluding title, key and overhanging notes. Multiply by 100.",
+      "min": 25,
+      "max": 29,
+      "unit": "%",
+      "basis": "Measured, no published source. Read from page renders of the four worked canvases (pp. 70, 86, 99, 103): 26.2, 26.6, 26.6 and 27.3%. Edges read by eye to about 2 px, so the range is widened by one point each side. Replaces a frame-aspect measure (60-62%) that no canvas filling the 1680 × 680 slide body (40%) or the declared minimum (54%) could meet."
+    }
+  ]
+}

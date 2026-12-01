@@ -1,0 +1,172 @@
+import { BlockPropertyError, blockRules, choice, filled, text } from "../block-props.js"
+import { defineBlock } from "./define-block.js"
+
+const singlePoint = blockRules({ w: 1157, h: 666 })
+const twoPoints = blockRules({ w: 1580, h: 580 })
+const limits = blockRules({ evidence: 2 })
+const ratings = ["unassessed", "weak", "strong"] as const
+const pressureRating = (sample: (typeof ratings)[number]) => ({
+  ...choice(ratings, sample),
+  type: "strong, weak, or unassessed. Decide strong or weak from the driver, or choose unassessed if it still needs assessment",
+})
+const advice =
+  "On a 4:3 slide keep one point per force and move the rest to a supporting slide. Split several industries by industry or use a one-force evidence slide."
+
+const forces = [
+  { field: "entrants", rating: "entrantsRating", title: "Threat of new entrants", row: 0, col: 1, direction: "down" },
+  { field: "suppliers", rating: "suppliersRating", title: "Supplier power", row: 1, col: 0, direction: "right" },
+  { field: "rivalry", rating: "rivalryRating", title: "Industry rivalry", row: 1, col: 1 },
+  { field: "buyers", rating: "buyersRating", title: "Buyer power", row: 1, col: 2, direction: "left" },
+  {
+    field: "substitutes",
+    rating: "substitutesRating",
+    title: "Threat of substitutes",
+    row: 2,
+    col: 1,
+    direction: "up",
+  },
+] as const
+
+const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+const fill = { w: "fill", h: "fill" } as const
+const share = { fr: 1 }
+const evidence = (sample: string) =>
+  text(
+    sample,
+    "one short driver on the first line and optional supporting evidence on the second, or empty if unassessed",
+  )
+const linesOf = (written: string) =>
+  written
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+const hasSecondPoint = (props: Readonly<Record<(typeof forces)[number]["field"], string>>) =>
+  forces.some(({ field }) => linesOf(props[field]).length > 1)
+
+export const fiveForces = defineBlock({
+  name: "five-forces",
+  need: "explain",
+  layout: "graph",
+  purpose: "Show which competitive forces put the most pressure on one industry's profits.",
+  guidance: `Scope the diagram to one industry and its geography or product boundary. Rate each force strong or weak and name its driver. Set strongest to single out one of the highest-rated forces. Clear the driver or choose unassessed for a force you still need to assess. Use a comparison if the point is just to compare two pressures. ${advice}`,
+  minimum: (props) => (hasSecondPoint(props) ? twoPoints : singlePoint),
+  advice,
+  variants: [],
+  props: {
+    heading: filled("Buyers have the upper hand on short UK flights", "the conclusion about competitive pressure"),
+    scope: filled(
+      "Scheduled passenger airlines · UK domestic routes",
+      `one industry's name and its geographic or product boundary. ${advice}`,
+    ),
+    entrants: evidence("Scarce airport slots"),
+    entrantsRating: pressureRating("weak"),
+    suppliers: evidence("Two aircraft makers"),
+    suppliersRating: pressureRating("strong"),
+    rivalry: evidence("Overlapping routes"),
+    rivalryRating: pressureRating("strong"),
+    buyers: evidence("Low switching costs"),
+    buyersRating: pressureRating("strong"),
+    substitutes: evidence("Few direct rail routes"),
+    substitutesRating: pressureRating("weak"),
+    strongest: choice(["", ...forces.map(({ field }) => field)], "buyers"),
+  },
+  build: (props, kit) => {
+    const assessments = forces.map((force) => {
+      const points = linesOf(props[force.field])
+      if (points.length > limits.evidence)
+        throw new BlockPropertyError(
+          force.field,
+          `five-forces: keep at most ${limits.evidence} points per force. ${advice}`,
+        )
+      const rating = points.length === 0 ? "unassessed" : props[force.rating]
+      return { ...force, points, rating }
+    })
+    const detailed = hasSecondPoint(props)
+    const highest = Math.max(...assessments.map(({ rating }) => ratings.indexOf(rating)))
+    const focus = assessments.find(
+      ({ field, rating }) => field === props.strongest && ratings.indexOf(rating) === highest,
+    )
+    return {
+      type: "frame",
+      name: "Five forces",
+      props: {
+        box: {
+          x: 0,
+          y: 0,
+          w: "{layout.region.body.w}",
+          h: "{layout.region.body.h}",
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "fixed" },
+        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+      },
+      children: [
+        kit.part("header", { name: "Heading", text: props.heading, size: "small" }),
+        kit.part("caption", { name: "Scope", text: props.scope }),
+        {
+          type: "frame",
+          name: "Competitive pressures",
+          props: {
+            sizing: fill,
+            layout: {
+              mode: "grid",
+              columns: [share, share, share],
+              rows: [share, share, share],
+              gap: "{gap.section}",
+              padding: flat,
+            },
+          },
+          children: [
+            ...assessments.map(({ field, title, row, col, rating, points }) => {
+              const assessed = rating !== "unassessed"
+              const strongest =
+                assessed && ratings.indexOf(rating) === highest && (focus === undefined || focus.field === field)
+              const level = `${rating[0]?.toUpperCase()}${rating.slice(1)}`
+              const ratingText = strongest ? `${level} (highest)` : level
+              const word = strongest ? `**${ratingText}**` : ratingText
+              const [driver, ...support] = points
+              const titleHasRating = detailed && assessed
+              const evidence = titleHasRating ? points : [`${word}: ${driver}`, ...support]
+              return kit.part(
+                "panel",
+                {
+                  name: title,
+                  title: titleHasRating ? `${title} · ${ratingText}` : title,
+                  density: "compact",
+                  emphasis: strongest ? "emphasised" : "default",
+                },
+                {
+                  sizing: fill,
+                  cell: { row, col },
+                  children: [
+                    kit.part("label", {
+                      name: `${title} rating`,
+                      text: assessed ? evidence.join("\n") : "To be assessed",
+                      size: "caption",
+                      emphasis: assessed ? "default" : "muted",
+                    }),
+                  ],
+                },
+              )
+            }),
+            ...forces.flatMap((force) =>
+              "direction" in force
+                ? [
+                    kit.part("arrow", {
+                      name: `Pressure from ${force.title}`,
+                      from: force.title,
+                      to: "Industry rivalry",
+                      direction: force.direction,
+                      ends: "clear",
+                    }),
+                  ]
+                : [],
+            ),
+          ],
+        },
+      ],
+    }
+  },
+})
