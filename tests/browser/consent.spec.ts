@@ -188,7 +188,10 @@ for (const refusal of ["client", "redirect", "resource", "field"]) {
 
 test("a signed-out account goes to sign-in with the intact authorization address", async ({ page }) => {
   await answerClient(page, { ok: false, refusal: "session" }, 401)
-  await page.route("**/sign-in**", (route) => route.fulfill({ contentType: "text/html", body: "<p>sign in</p>" }))
+  await page.route(
+    (url) => url.pathname === new URL(process.env.VITE_SIGN_IN_URL ?? "/sign-in", url.origin).pathname,
+    (route) => route.fulfill({ contentType: "text/html", body: "<p>sign in</p>" }),
+  )
   await page.goto(authorizePath({ resource: "https://api.example/resource" }))
 
   await expect(page).toHaveURL((url) => {
@@ -459,7 +462,10 @@ test("Switch signs out and returns to this consent request after sign-in", async
     signOuts += 1
     await route.fulfill({ json: { ok: true } })
   })
-  await page.route("**/sign-in**", (route) => route.fulfill({ contentType: "text/html", body: "<p>sign in</p>" }))
+  await page.route(
+    (url) => url.pathname === new URL(process.env.VITE_SIGN_IN_URL ?? "/sign-in", url.origin).pathname,
+    (route) => route.fulfill({ contentType: "text/html", body: "<p>sign in</p>" }),
+  )
 
   await page.getByRole("button", { name: "Switch", exact: true }).click()
 

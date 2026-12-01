@@ -29,22 +29,24 @@ function DropdownMenu({ actionsRef, onOpenChange, ...props }: MenuPrimitive.Root
   )
 }
 
+const triggerLook = {
+  default: undefined,
+  "field-end":
+    "flex w-6 shrink-0 items-center justify-center rounded-r-[var(--shape-control)] border-l border-background text-foreground outline-none",
+  "account-avatar":
+    "flex size-11 touch-manipulation items-center justify-center rounded-full select-none [-webkit-tap-highlight-color:transparent] active:bg-line",
+}
+
 function DropdownMenuTrigger({
   variant = "default",
   className,
   ...props
-}: MenuPrimitive.Trigger.Props & { variant?: "default" | "field-end" }) {
+}: MenuPrimitive.Trigger.Props & { variant?: keyof typeof triggerLook }) {
+  const look = triggerLook[variant]
   return (
     <MenuPrimitive.Trigger
       data-slot="dropdown-menu-trigger"
-      className={
-        variant === "field-end"
-          ? cn(
-              "flex w-6 shrink-0 items-center justify-center rounded-r-[var(--shape-control)] border-l border-background text-foreground outline-none",
-              className,
-            )
-          : className
-      }
+      className={look ? cn(look, className) : className}
       {...props}
     />
   )

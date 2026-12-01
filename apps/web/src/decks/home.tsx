@@ -7,6 +7,7 @@ import {
   showStatus,
   type ToastId,
 } from "@/components/ui/page-notice"
+import { MobileHome } from "@/decks/mobile-home"
 import { moveDeck } from "@/decks/move-deck"
 import { deckRoutes } from "@airdesign/catalog"
 import { dropDeck, sendQueued, starDeck } from "@airdesign/live"
@@ -57,12 +58,16 @@ function starredIn(listing: Listing, deck: string, starred: boolean): Listing {
   return { ...listing, decks: shown(listing.decks), trash: shown(listing.trash) }
 }
 
-function DeckGridSkeleton({ section }: { section: HomeSection }) {
+function DeckGridSkeleton({ section, mobile }: { section: HomeSection; mobile: boolean }) {
   const trash = section === "trash"
   return (
-    <DeckGrid className={gridLayout(section)} data-loading="true" aria-busy="true">
+    <DeckGrid className={gridLayout(section, mobile)} data-loading="true" aria-busy="true">
       {(trash ? [0, 1, 2] : [0, 1, 2, 3]).map((key) => (
-        <article key={key} className="rounded-[var(--shape-dialog)] bg-canvas p-1.5" aria-hidden="true">
+        <article
+          key={key}
+          className={cn("rounded-[var(--shape-dialog)] bg-canvas p-1.5", mobile && "flex flex-col")}
+          aria-hidden="true"
+        >
           <div className="px-2.5 pt-2 pb-2.5">
             <div className="flex h-5 items-center">
               <Skeleton tone="line" className="h-4 w-3/5" />
@@ -71,18 +76,23 @@ function DeckGridSkeleton({ section }: { section: HomeSection }) {
               <Skeleton tone="line" className="h-3.5 w-2/5" />
             </div>
           </div>
-          <Skeleton tone="line" className={cn("h-37.5 w-full rounded-[var(--shape-card)]", previewHeight(section))} />
+          <Skeleton
+            tone="line"
+            className={cn("h-37.5 w-full rounded-[var(--shape-card)]", previewHeight(section, mobile))}
+          />
         </article>
       ))}
     </DeckGrid>
   )
 }
 
-function gridLayout(section: HomeSection) {
+function gridLayout(section: HomeSection, mobile: boolean) {
+  if (mobile) return "mt-4 grid-cols-1 gap-3"
   return section === "trash" ? "mt-6 max-w-none grid-cols-3" : undefined
 }
 
-function previewHeight(section: HomeSection) {
+function previewHeight(section: HomeSection, mobile: boolean) {
+  if (mobile) return "order-first aspect-video h-auto"
   return section === "trash" ? "h-34" : undefined
 }
 
@@ -99,10 +109,12 @@ export function homeSection(path: string): HomeSection {
 export function Home({
   section = "recents",
   now = Date.now,
+  mobile = false,
   navigate,
 }: {
   section?: HomeSection
   now?: () => number
+  mobile?: boolean
   navigate: (path: string) => void
 }) {
   const trash = section === "trash"
@@ -116,7 +128,7 @@ export function Home({
   const listFailed = useRef(false)
   const [query, setQuery] = useState(() => addressRead(window.location.search).query)
   const [typed, setTyped] = useState<string | null>(() => (query.trim() === "" ? null : query))
-  const listView = addressRead(window.location.search).list
+  const listView = !mobile && addressRead(window.location.search).list
   const grid = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -133,7 +145,7 @@ export function Home({
       const result = await post(deckRoutes.list.path, {})
       if (result.ok) {
         const noted = openingDeck()
-        if (noted !== undefined) await discardOpening(noted)
+        if (!mobile && noted !== undefined) await discardOpening(noted)
         const visible =
           noted === undefined
             ? result
@@ -142,7 +154,7 @@ export function Home({
                 decks: result.decks.filter((deck: Deck) => deck.deck !== noted),
                 trash: result.trash.filter((deck: Deck) => deck.deck !== noted),
               }
-        const next = await withDevice(visible)
+        const next = mobile ? visible : await withDevice(visible)
         const change = () => setListing(next)
         if (shiftAt === window.location.href && (!listView || trash)) gridShift(() => grid.current, change)
         else {
@@ -249,26 +261,8 @@ export function Home({
     const timer = window.setTimeout(() => setSaid(result.current), 300)
     return () => window.clearTimeout(timer)
   }, [typed, loaded, unavailable])
-  return (
-    <DeckBrowser
-      title={sectionTitles[section]}
-      active={section}
-      account={listing?.account ?? { email: "" }}
-      firstVisit={firstVisit}
-      view={listView ? "list" : "grid"}
-      links={{
-        grid: addressOf(sectionPaths[section], { list: false, query }),
-        list: addressOf(sectionPaths[section], { list: true, query }),
-      }}
-      search={{ value: query, onChange: search }}
-      starred={listing?.decks.filter((deck) => deck.starred === true)}
-      newDeck={{ onBlank: () => navigate("/s") }}
-      onSignOut={() => void signOut()}
-      onNavigate={navigate}
-      trailing={
-        trash ? <EmptyTrashButton disabled={decks.length === 0} onClick={() => setDeleting([...decks])} /> : undefined
-      }
-    >
+  const content = (
+    <>
       {trash && <TrashNote />}
       {unavailable && (
         <div className="mt-8" role="alert">
@@ -284,15 +278,19 @@ export function Home({
           />
         </div>
       )}
-      {loading && (!listView || trash) && <DeckGridSkeleton section={section} />}
+      {loading && (!listView || trash) && <DeckGridSkeleton section={section} mobile={mobile} />}
       {loading && listView && !trash && <DeckTableSkeleton />}
       {noDecks && (
         <div className="mt-8">
-          <Card className="w-full" title={productCopy.noDecksTitle} description={productCopy.noDecksBody} />
+          <Card
+            className="w-full"
+            title={productCopy.noDecksTitle}
+            description={mobile ? undefined : productCopy.noDecksBody}
+          />
         </div>
       )}
       {listing !== null && showGrid && !noDecks && !noMatch && (
-        <DeckGrid ref={grid} className={gridLayout(section)}>
+        <DeckGrid ref={grid} className={gridLayout(section, mobile)}>
           {!listView || trash
             ? decks.map((deck) => (
                 <DeckCard
@@ -303,10 +301,23 @@ export function Home({
                     trash ? deckTime(deck.trashed ?? deck.edited, now()).trash : deckTime(deck.edited, now()).card
                   }
                   href={trash ? undefined : deckPath(deck)}
-                  previewClassName={previewHeight(section)}
-                  preview={<DeckThumbnail deck={deck.deck} rev={deck.doom.rev} name={deck.name} />}
+                  className={
+                    mobile
+                      ? "flex flex-col [&_a]:touch-manipulation [&_a]:select-none [&_a]:[-webkit-tap-highlight-color:transparent] [&_a]:active:bg-black/4"
+                      : undefined
+                  }
+                  titleClassName={mobile ? "h-6 text-base leading-6 font-semibold" : undefined}
+                  previewClassName={previewHeight(section, mobile)}
+                  preview={
+                    <DeckThumbnail
+                      deck={deck.deck}
+                      rev={deck.doom.rev}
+                      name={deck.name}
+                      inset={mobile ? 0 : undefined}
+                    />
+                  }
                   action={
-                    trash ? (
+                    mobile ? undefined : trash ? (
                       <RestoreButton onClick={(pointer) => void restore(deck, pointer)} />
                     ) : (
                       <DeckActions
@@ -398,6 +409,41 @@ export function Home({
         {said}
       </p>
       <PageToaster />
+    </>
+  )
+  if (mobile)
+    return (
+      <MobileHome
+        section={section}
+        email={listing?.account.email ?? ""}
+        query={query}
+        onSearch={search}
+        onSignOut={() => void signOut()}
+      >
+        {content}
+      </MobileHome>
+    )
+  return (
+    <DeckBrowser
+      title={sectionTitles[section]}
+      active={section}
+      account={listing?.account ?? { email: "" }}
+      firstVisit={firstVisit}
+      view={listView ? "list" : "grid"}
+      links={{
+        grid: addressOf(sectionPaths[section], { list: false, query }),
+        list: addressOf(sectionPaths[section], { list: true, query }),
+      }}
+      search={{ value: query, onChange: search }}
+      starred={listing?.decks.filter((deck) => deck.starred === true)}
+      newDeck={{ onBlank: () => navigate("/s") }}
+      onSignOut={() => void signOut()}
+      onNavigate={navigate}
+      trailing={
+        trash ? <EmptyTrashButton disabled={decks.length === 0} onClick={() => setDeleting([...decks])} /> : undefined
+      }
+    >
+      {content}
     </DeckBrowser>
   )
 }

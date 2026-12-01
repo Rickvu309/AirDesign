@@ -23,6 +23,7 @@ export function DeckCard({
   editedClassName,
   previewClassName,
   href,
+  className,
 }: {
   name: string
   deck?: string
@@ -33,10 +34,11 @@ export function DeckCard({
   editedClassName?: string
   previewClassName?: string
   href?: string
+  className?: string
 }) {
   const title = useId()
   return (
-    <article data-deck={deck} className="relative rounded-[var(--shape-dialog)] bg-canvas p-1.5">
+    <article data-deck={deck} className={cn("relative rounded-[var(--shape-dialog)] bg-canvas p-1.5", className)}>
       {href ? (
         <a href={href} aria-labelledby={title} className="absolute inset-0 rounded-[var(--shape-dialog)]"></a>
       ) : null}

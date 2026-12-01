@@ -56,3 +56,5 @@ export const { editorCopy } = createRequire(import.meta.url)("../../../../apps/w
 
 export const { exportCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/export-copy.ts")
 export const { settingsCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/settings-copy.ts")
+
+export const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")
