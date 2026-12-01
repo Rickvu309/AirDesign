@@ -1,0 +1,143 @@
+{
+  "name": "sequence-diagram",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Explain the exchanges in one scenario. Participants occupy vertical lifelines, and message events are read down each lifeline. Use a dependency map for durable prerequisites and an architecture diagram for the static system.",
+  "references": [
+    {
+      "title": "Object Management Group, UML 2.5.1, chapter 17: Interactions (PDF pp. 608–653)",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF#page=608",
+      "page": 612,
+      "what was measured": "Figure 17.3, upper interaction (excluding the annotated inset). Two participant heads and four asynchronous messages, including the outgoing message to a gate. The boxed diagram is an embedded raster on the standard page."
+    },
+    {
+      "title": "Object Management Group, UML 2.5.1, chapter 17: Interactions (PDF pp. 608–653)",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF#page=608",
+      "page": 623,
+      "what was measured": "Figure 17.10, GeneralOrdering. Four participant heads, two Messages. Exclude the dotted ordering relation between occurrences, which is a different UML mark."
+    },
+    {
+      "title": "Object Management Group, UML 2.5.1, chapter 17: Interactions (PDF pp. 608–653)",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF#page=608",
+      "page": 629,
+      "what was measured": "Figure 17.12, Critical Region. Four lifeline heads, four messages in the outer parallel operands and two inside the critical region. Counted at their arrowheads."
+    },
+    {
+      "title": "Object Management Group, UML 2.5.1, chapter 17: Interactions (PDF pp. 608–653)",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF#page=608",
+      "page": 630,
+      "what was measured": "Figure 17.13, upper loop example. Two lifeline heads. Five message arrows, counting messages inside loop frames once as drawn."
+    }
+  ],
+  "rules": [
+    {
+      "id": "sequence-diagram-lifelines",
+      "rule": "Does each participant have one identifiable lifeline, with its head above the events for that participant unless it is created during the interaction?",
+      "source": {
+        "id": "W3-EP-OMG-UML-INTERACTIONS",
+        "section": "§§17.3.4.1 and 17.8, Lifeline and Sequence Diagrams"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sequence-diagram-time-order",
+      "rule": "Do events read top to bottom along each lifeline, with any duration stated as a label rather than implied by the vertical gap between messages?",
+      "source": {
+        "id": "W3-EP-OMG-UML-INTERACTIONS",
+        "section": "§17.1.3, Partial ordering constraints (\"time increases down the page. The distance between two events on a time-line does not represent any literal measurement of time\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sequence-diagram-message-ends",
+      "rule": "Does every message run as a horizontal or downward line from its sender's lifeline to its receiver's, or end at a gate or a small black circle (lost or found message) where the other party is outside the interaction?",
+      "source": {
+        "id": "W3-EP-OMG-UML-INTERACTIONS",
+        "section": "§17.4.4.1, Message notation (\"every line fragment is either horizontal or downwards when traversed from send event to receive event\"; lost and found Messages)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sequence-diagram-message-types",
+      "rule": "When the diagram distinguishes message kinds, do synchronous messages carry filled arrowheads, asynchronous messages open arrowheads, and replies dashed lines?",
+      "source": {
+        "id": "W3-EP-OMG-UML-INTERACTIONS",
+        "section": "§17.4.4.1, Message notation"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sequence-diagram-fragments",
+      "rule": "When alternatives, optional behavior or repeats are drawn, does the interaction frame name the operator and show the conditions that govern its operands where supplied?",
+      "source": {
+        "id": "W3-EP-OMG-UML-INTERACTIONS",
+        "section": "§§17.6.4.1–17.6.4.5, CombinedFragments and guards"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "sequence-diagram-scope",
+      "rule": "Can the reader identify a single interaction from the title and follow it in at most five participants and ten drawn messages?",
+      "source": {
+        "id": "W3-EP-OMG-UML-INTERACTIONS",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1164 × 468 px",
+      "expected": "The permit payment sample fits in all styles. For five participants and ten messages, allow up to 680 px of height. A long participant name can wrap across two lines, and message labels sit above their arrows. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two participants",
+      "expected": "Use two lifelines at a comfortable pitch. Show a request and the material reply or acknowledgment if present."
+    },
+    {
+      "case": "Five participants and ten messages (the most)",
+      "expected": "Keep one horizontal position per participant. Each message gets a 42 px band. If guards or fragment rows use more space, split at a named interaction boundary."
+    },
+    {
+      "case": "Long participant or message name",
+      "expected": "Wrap a participant to two lines. Use a familiar role name or concise message verb and object if the full payload would crowd the link."
+    },
+    {
+      "case": "Missing actor, time or response",
+      "expected": "Refuse a missing local endpoint and ask for the actor or an explicit external endpoint. Leave duration unspecified when it is unknown. Draw a response only if supplied."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse and ask for a smaller scenario or a second sequence with the same actor names. For static relations use an architecture or dependency map."
+    }
+  ],
+  "measures": [
+    {
+      "id": "sequence-diagram-participants",
+      "what": "Drawn lifeline heads",
+      "how": "Count participant heads, including a participant created inside the interaction. Exclude the frame heading and gates.",
+      "min": 2,
+      "max": 4,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 2, 4, 4, 2. Descriptive. The five-participant slide limit is a fit convention."
+    },
+    {
+      "id": "sequence-diagram-messages",
+      "what": "Drawn message arrows",
+      "how": "Count one per message event pair, including reply, self and gate messages. Exclude annotation leaders and GeneralOrdering marks.",
+      "min": 2,
+      "max": 6,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 4, 2, 6, 5. Descriptive examples from the notation standard."
+    },
+    {
+      "id": "sequence-diagram-horizontal-messages",
+      "what": "Share of message arrows that are horizontal",
+      "how": "Count arrows with zero vertical span and positive horizontal span, divided by all message arrows. Exclude key swatches.",
+      "min": 100,
+      "max": 100,
+      "unit": "percent",
+      "basis": "UML 2.5.1 §17.4.4.1 permits horizontal or downward segments. The horizontal messages in Figure 17.12 furnish the target for the same-row exchanges this slide shows."
+    }
+  ]
+}

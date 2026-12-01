@@ -1,0 +1,552 @@
+{
+  "block": "sequence-diagram",
+  "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+  "checklist": "sha256:7fa4ab44864bf25fed4f417e19d937ad79f35ab6413ccfb91fc62939e6fae495",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Resident, Portal and Card service each have a grey head box at the top with one dashed lifeline below it."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Four messages step down the lifelines in order; no durations are drawn or implied."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Every arrow is horizontal and starts and ends exactly on the dashed lifelines of sender and receiver."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Pay permit fee and Charge card have filled heads, Email receipt an open head, Payment cleared is dashed; the legend matches."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "No alt, opt or loop is drawn, so the rule does not apply."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Title and subtitle name one payment interaction; 3 participants and 4 messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each message label sits directly above its own arrow and each head names its participant."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title says portal, receipt, payment; labels say Portal, Email receipt, Payment cleared, the same words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and head names are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Longest name is Card service; nothing is truncated or very long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars in this diagram, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear; every label is spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate text on white; the grey subtitle still reads clearly well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'The portal emails the receipt once payment clears' sits above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the outcome the diagram shows: receipt emailed after payment clears."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the portal and the receipt, the key subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Online permit payment' names the process; no measure, place or period applies to a flow diagram."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the title and subtitle still identify one interaction."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and mid-grey subtitle on white are well above AA."
+      }
+    },
+    "consulting": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Three grey head boxes at the top, each with a single dashed lifeline below."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Messages run top to bottom in sequence; no duration is implied by gaps or drawn."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "All four arrows are level and meet the lifelines of their sender and receiver."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Filled heads on Pay permit fee and Charge card, open head on Email receipt, dashed line on Payment cleared; legend agrees."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "No fragment frame is drawn; the rule does not apply."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "One permit-payment interaction with 3 participants and 4 messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each message label sits over its own arrow; heads name the participants."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title words portal, receipt, payment match Portal, Email receipt, Payment cleared."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Card service is the longest name and is shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations anywhere."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black label text on white; grey legend and subtitle remain clearly readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top left names the interaction."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the diagram shows, the portal emails the receipt once payment clears."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title begins with the portal and the receipt."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Online permit payment' names the process; no statistic needs a period or place."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; title and subtitle still scope one interaction."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark title and grey subtitle on white pass AA."
+      }
+    },
+    "editorial": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Three tan head boxes on the cream slide, each with one dashed lifeline beneath."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Events step downward in order; no durations are implied or drawn."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Every arrow is horizontal and runs from one lifeline to another."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Filled heads for the two calls, open head for Email receipt, dashed Payment cleared; legend matches."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "No fragment drawn, so not applicable."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Single interaction, 3 participants, 4 messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit directly above the arrows they name; heads name the participants."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels share the words portal, receipt, payment."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long category names; Card service shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars, so not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All diagram text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on cream is high contrast; the warm grey subtitle is still above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title sits above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the result shown, receipt emailed once payment clears."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the portal and receipt."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the process; no measure or period applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; one interaction is still named."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and mid-brown subtitle on cream pass AA."
+      }
+    },
+    "midnight": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Three dark rounded head boxes at the top, each with a dashed lifeline below."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Messages read top to bottom; no durations shown or implied."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "All arrows are horizontal and start and end on the lifelines."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Filled heads on the two calls, open head on Email receipt, dashed Payment cleared; legend agrees."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "No fragment frame drawn, not applicable."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "One interaction, 3 participants, 4 messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits above its own arrow; heads name participants."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels use the same words portal, receipt, payment."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Card service fits in full; nothing truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on dark navy; the lighter grey subtitle and legend are still clearly above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says the portal emails the receipt once payment clears, which the diagram shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title starts with the portal and receipt."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the process; no statistic to scope."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; the interaction is still named."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on navy pass AA."
+      }
+    },
+    "neutral": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Three pale grey rounded heads on top, one dashed lifeline each."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Messages step down in order; no durations implied."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "All four arrows are horizontal and end on the right lifelines."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Filled heads on calls, open head on Email receipt, dashed Payment cleared; legend shown."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "No fragments drawn, not applicable."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "One interaction, 3 participants, 4 messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit above the arrows they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same words used in title and labels: portal, receipt, payment."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names; Card service whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white; grey subtitle and legend pass 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the outcome the diagram shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with portal and receipt."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the process; no measure or period needed."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; interaction is named."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey subtitle on white pass AA."
+      }
+    },
+    "technical": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Three light head boxes on the pale blue-white slide, each with a dashed lifeline."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Messages run top to bottom in sequence; no durations drawn."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Arrows are horizontal and meet the correct lifelines at both ends."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Filled heads on Pay permit fee and Charge card, open on Email receipt, dashed Payment cleared; legend matches."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "No fragment frame drawn, not applicable."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "One interaction, 3 participants, 4 messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits above its arrow; heads name participants."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels share portal, receipt, payment."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Card service is shown whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations used."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white; slate subtitle passes 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the result shown by the sequence."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title starts with portal and receipt."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle names the process; no statistic to scope."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram; interaction is named."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, not applicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on near-white pass AA."
+      }
+    }
+  }
+}

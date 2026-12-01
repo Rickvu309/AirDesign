@@ -46,6 +46,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       "0",
       "025",
       "050",
+      "075",
       100,
       125,
       150,

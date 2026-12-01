@@ -13,6 +13,7 @@ export type Layer = {
   readonly sizes?: readonly number[]
   readonly chars?: string
   readonly lineTops?: readonly number[]
+  readonly italicRuns?: readonly string[]
   readonly lines?: number
   readonly ends?: readonly [string, string]
   readonly dash?: string
@@ -44,6 +45,10 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
     nodes.flatMap((node) => {
       const box = { x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h }
       const stored = grown.doom.nodes.get(node.id as doom.NodeId)
+      const text = doom.propOf(stored, "text")
+      const italicRuns = text?.spans.flatMap(({ end, italic }, at, spans) =>
+        italic === true ? [text.chars.slice(spans[at - 1]?.end ?? 0, end)] : [],
+      )
       const sizes = (node.text?.lines ?? []).flatMap((line) =>
         line.runs.flatMap((run) => (run.text.trim() === "" ? [] : [run.size])),
       )
@@ -54,7 +59,8 @@ export function layersOf(name: string, theme: doom.Theme, format: Format): reado
           : {
               fontSize,
               sizes,
-              chars: doom.propOf(stored, "text")?.chars ?? "",
+              chars: text?.chars ?? "",
+              ...(italicRuns?.length ? { italicRuns } : {}),
               lines: node.text.lines.length,
               right:
                 box.x +

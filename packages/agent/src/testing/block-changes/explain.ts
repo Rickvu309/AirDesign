@@ -52,6 +52,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
     strongest: "substitutes",
     suppliers: "",
   },
+  "formula-breakdown": { conditions: "Use monthly totals at one fee rate." },
   framework: {
     model: "Digital strategy: three pillars and their enablers",
     elements: [
@@ -133,6 +134,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
     ],
     order: "Effectiveness rises to the top",
   },
+  "sequence-diagram": { subtitle: "Card payment for a building permit" },
   "stage-gate": {
     stages: [
       { name: "Plan", activities: "Agree the scope" },

@@ -1,0 +1,576 @@
+{
+  "block": "formula-breakdown",
+  "definition": "sha256:960cc3bbe8e9d06107fc118fb473d33e12fa137f8cdd3298f2d244f62cb7dc02",
+  "checklist": "sha256:e4d1e0791cd178a9721e5f8fc33ab1a5af295ff07e6f372d05ed98b513cdaf98",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "The where section defines R as net fee revenue, n as permits paid, p as fee per permit and c as refunds issued, with a unit for each."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "R is isolated to the left of the equals sign and the multiplication and subtraction appear together on one line."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "The note at the foot of the formula block says to use one fee rate and include only refunds for the same permits."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "The equation line itself ends with (amounts in USD)."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Each definition begins with exactly one repeated symbol from the equation, R, n, p or c."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "R, n, p and c are italic, the USD note is upright, and multiplication uses ×."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "There are three inputs on the right, n, p and c."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold Fee revenue is what remains after refunds line titles the formula."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading states what the equation shows by subtracting refunds from collected fees."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading uses eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Fee revenue and ends with the deduction that determines it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Monthly permit reconciliation introduces a calculation and no statistical series is shown."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is an equation and definition list with no C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide explains a calculation and shows no IBCS reporting figures, period comparison or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark heading and slate subtitle appear on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Net fee revenue, Permits paid, Fee per permit and Refunds issued each sit next to a unique equation symbol."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels Net fee revenue and Refunds issued use the same terms as the heading and closing note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The symbol labels, terms and unit lines all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The labels name four quantities and there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The terms are arranged as definitions and no bars appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The exhibit is a formula and the term names are set in sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "USD already appears in the equation's currency note before it recurs in the definitions, and the quantity symbols are defined."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black term names and darker slate units and condition text all sit on white."
+      }
+    },
+    "consulting": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "The two-column key defines R and p at left and n and c at right, each with its own unit line."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "The serif equation runs unbroken from R through the equals, multiplication and subtraction operators to c."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "The sentence beneath the definitions restricts the calculation to a single fee rate and refunds for the same permits."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "The parenthetical amounts in USD sits directly after c on the equation baseline."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "The two columns repeat R, n, p and c individually so each label can be located in the main line."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "The serif quantity letters lean, the words and USD stand upright, and the product uses the × glyph."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Permits paid, fee per permit and refunds issued are the three inputs named by the right-hand side."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "One bold title about fee revenue appears above the formula and its subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes subtracting refunds, seen in the final minus c term."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There are eight words in the main heading."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Fee revenue appears at the start of the headline, followed by how it is determined."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the use case for a formula rather than introducing observed statistics."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The content is a revenue equation with a term key and no C4 architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide gives a general calculation in USD for monthly permit reconciliation and shows no IBCS reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and darker gray subtitle have a white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Refunds issued is aligned with c and its USD unit, and the other three terms each have equivalent symbol and unit groupings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The term names use fee revenue, fee, permits and refunds, all familiar from the title, subtitle or note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both columns of the key and their units are set on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four definition names fit on one line each and there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels belong to an equation key and no bars are drawn."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The definition names are sans serif even though the formula is serif, and the slide contains no government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "USD is used consistently in the equation note and the currency labels, with each variable spelled out in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black symbols and names and the dark gray unit lines contrast with the white background."
+      }
+    },
+    "editorial": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "The key names net fee revenue, permits paid, fee per permit and refunds issued and shows USD, permits, USD per permit and USD respectively."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "R = n × p − c is legible as one equation with R on its own before the equals sign."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "The sentence beneath the unit lines explicitly calls for one fee rate and only refunds for the same permits."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "Amounts in USD is printed in parentheses beside the equation."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "The where key repeats the equation's four distinct symbols, each next to one definition."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "The serif quantity letters are italic, the parenthetical words and USD are upright, and the multiplication sign is ×."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Only n, p and c are required to calculate the result."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Fee revenue is what remains after refunds is set as a bold title above the equation."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title describes the result after refunds and the equation visibly subtracts the refund term c."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Fee revenue is the first phrase, before the explanation of refunds."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Monthly permit reconciliation is a use-case subtitle for an equation and no statistical chart is shown."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide holds a formula with term definitions and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide presents a general fee calculation rather than reporting financial values for a unit or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heading is near-black and the subtitle is dark brown-gray on cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Fee per permit and USD per permit are visibly paired with p, as the other definitions are with their corresponding symbols."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The definition terms fee revenue, permit and refunds retain the wording of the heading, subtitle and closing note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The terms and units in both definition columns are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are four brief equation term names and no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars beside the two columns of term labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The labels under where are sans serif and belong to a formula."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The standard currency code USD is introduced on the formula line and retained in the labels, while the variables are defined by name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark terms and brown-gray unit lines stand out on the cream background."
+      }
+    },
+    "midnight": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "The four key entries give a name and unit for each of R, n, p and c, including the permit count and the USD-per-permit rate."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "The main white equation keeps the result, equality and both operations on one baseline."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "The blue-gray sentence under the key specifies one fee rate and refunds covering only the same permits."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "The equation includes an inline amounts in USD note."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Each detached definition starts with the same symbol as its term in the main equation."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "The four variable symbols slant, the parenthetical text stands upright, and the product is written with ×."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Three variables appear on the input side of the equation."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The white fee-revenue headline at the top of the block gives it a title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes what remains after refunds, which is shown by subtracting c from n × p."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title takes eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with the subject Fee revenue before stating the effect of refunds."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives a monthly reconciliation use case for a formula with no observed series or sample."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The content is an equation, a where key and a condition note, with no architecture view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit gives a formula in USD and does not report results by unit, period or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white heading and light blue-gray subtitle are both clearly legible against navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each white term name lines up with a single italic symbol and has its own subordinate unit line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The definition names repeat the title and note's vocabulary for fee revenue, refunds and permits."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The four definitions and their unit labels retain horizontal reading direction."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each quantity name fits in a single line and no chart categories appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The text is a two-column symbol key and there are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The four term names are sans serif and serve an equation rather than a government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "USD appears with the equation first and the symbols are expanded directly in the where key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White term labels and light blue-gray unit lines sit on the same dark navy surface."
+      }
+    },
+    "neutral": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "R, n, p and c are defined in the where section and each definition includes a measurement unit on the line below."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "The line presents R as the result and keeps n × p − c together after the equals sign."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "The line directly below the definitions says to use one fee rate and to count only refunds for the same permits."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "The amounts in USD annotation appears on the formula line after the subtraction term."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Each of the four bold names is keyed to one repeated italic variable symbol."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "The variable letters lean, the note and currency code stand upright, and multiplication uses ×."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "The right side uses just a count, a fee rate and a refund amount."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold fee-revenue sentence is positioned above the subtitle and equation as the title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The final subtraction term matches the title's statement that fee revenue is what remains after refunds."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening words give the measure, Fee revenue, and the rest explains it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle is Monthly permit reconciliation and the content is a formula without statistical observations."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The main line is an equation followed by definitions and no C4 architecture appears."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The formula defines a measure and contains no actual reporting unit or observed financial results."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large black title and dark gray subtitle stand against white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Permits paid is beside n with permits directly beneath it, and the other terms have equally distinct symbol and unit pairings."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Refunds issued, Net fee revenue and Fee per permit use the same words for those ideas as the title and note."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both definition columns and their subordinate unit lines read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four quantity labels are short and no chart categories are present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The two columns contain only text definitions, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The formula's definition labels use a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The equation establishes USD as the currency code used in the key, and the key names each single-letter symbol."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black term labels and dark gray units and condition text sit directly on white."
+      }
+    },
+    "technical": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "The two columns define all four variables and list USD, permits and USD per permit where each applies."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "The equation shows R to the left of the equals sign and the full product-minus-refunds expression to the right."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "A visible sentence at the bottom of the block gives both conditions, one fee rate and refunds for the same permits."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "The currency basis (amounts in USD) is printed on the equation itself."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "R, n, p and c recur beside exactly one definition each in the where list."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "The letters R, n, p and c slant, the note and USD are upright, and the product is marked with ×."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "The main equation has three inputs, n for permits, p for the fee and c for refunds."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold sentence at the top names the relation between fee revenue and refunds."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The minus c expression shows the same refund deduction described by the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Fee revenue leads the title and the explanation of refunds follows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Monthly permit reconciliation captions the formula and the slide includes no statistical plot or series."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows a mathematical relation and definitions with no C4 architecture view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit explains how to calculate net fees and shows no IBCS results for a reporting unit or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark slate subtitle sit on pale blue-gray."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each symbol aligns on the same row as its bold definition, with the corresponding unit immediately below the definition."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Net fee revenue and Refunds issued use the same fee revenue and refunds wording as the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The symbol and unit text is horizontal in both columns."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The four short term names fit on their own rows and no chart categories appear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit includes only an equation and its text key, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The definitions use sans-serif text and there is no government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The equation note introduces USD before it is repeated in the units, and each variable is defined in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy term names and slate unit lines contrast against the pale blue-gray field."
+      }
+    }
+  }
+}

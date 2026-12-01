@@ -1,0 +1,552 @@
+{
+  "block": "sequence-diagram",
+  "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+  "checklist": "sha256:7fa4ab44864bf25fed4f417e19d937ad79f35ab6413ccfb91fc62939e6fae495",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Resident, Portal and Card service each have one dashed lifeline beneath their head box."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Pay permit fee, Charge card, Payment cleared and Email receipt descend in that order with regular spacing and no duration claim."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "All four arrows are horizontal and meet the appropriate dashed lifelines at both ends."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "The payment and charge calls have filled tips, Email receipt has an open tip, and Payment cleared is dashed."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "The slide draws one straight path with no alternative, option or loop."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The title names the receipt-after-payment interaction, drawn with three participants and four messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Charge card sits over its arrow, participant names sit inside their boxes, and legend labels flank their samples."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Payment cleared and Email receipt use the same payment and receipt wording as the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The participant, message and legend text all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Resident, Portal and Card service are short participant names, and the slide has no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The horizontal lines are message arrows and there are no bars with category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slide depicts a permit-payment sequence with sans-serif participant labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Card service, Synchronous call and Asynchronous message are all spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black labels sit on white or very pale gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title above the diagram identifies when the portal emails the receipt."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline matches the visible order of Payment cleared followed by Email receipt."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the portal emailing the receipt, then gives the payment condition."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Online permit payment introduces a process diagram with no statistical measure, geography or period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows chronological messages about permit payment, with no C4 architecture view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title describes when a receipt is emailed and the exhibit reports no financial measure or period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and slate subtitle both sit on white."
+      }
+    },
+    "consulting": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Three gray head boxes sit directly above three separate dashed lifelines."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "The fee request is at the top and the receipt email at the bottom, with evenly spaced message rows and no elapsed-time scale."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Charge card meets the Portal and Card service lines, and the other three horizontal arrows also touch their respective lifelines."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Pay permit fee and Charge card end in solid triangles, Email receipt ends in an open chevron, and Payment cleared uses a dashed stroke."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "Only the successful payment path is drawn, with no alternative, optional or repeated operand."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The headline identifies the portal receipt interaction and the arrows show four exchanges among three parties."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each message name is centered above its line, and each participant name is centered in its own head box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Portal, Payment cleared and Email receipt echo the words in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The text over the message arrows and beside the legend samples reads left to right."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The exhibit names three participants and has no long chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit uses arrows between lifelines and has no category labels beside bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The participant names are set in sans serif in a sequence diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All three legend terms and all participant names are fully spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark blue-black text sits on white in the messages and on very light gray in the participant boxes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold line above Online permit payment gives the interaction title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the same outcome as the last two arrows, clearance followed by a receipt email."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single-line title runs to eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening clause states the receipt action before the final clause supplies its trigger."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the online permit payment process and the diagram presents no statistical series."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The named actors and time-ordered arrows form a sequence view rather than a C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit shows card-payment events and contains no financial reporting unit, figures or scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep blue-black heading and dark gray subtitle stand out on white."
+      }
+    },
+    "editorial": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Resident, Portal and Card service appear in beige rectangles above individual dashed lines."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Fee, charge, clearance and receipt are on successive rows with no markings that turn the gaps into durations."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "The two rightward calls and two leftward messages each run horizontally between the relevant dashed lines."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "The first two tips are solid triangles, the receipt tip is open, and the clearance return is dashed."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "The four messages are unbranched and there is no combined fragment."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The title gives one receipt-after-clearance interaction, and the diagram has three participants and four arrows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Payment cleared is directly above the dashed return and the legend names each of its three samples directly to the right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The diagram uses payment, cleared and receipt as the title does."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Names in the boxes and text above the arrows use horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no chart categories and the three participant names fit on single lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The horizontal marks are sequence arrows with no bar categories."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The payment diagram's participant labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The exhibit spells out participant names, message names and all three message kinds."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black label text is clearly separated from the cream slide and beige participant boxes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold portal-receipt title is immediately above the subtitle and diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Payment cleared is visibly one row above Email receipt, as the title describes."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The heading has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The receipt action comes first and the clearance condition follows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Online permit payment describes the interaction shown and there is no statistical subtitle or data series."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit depicts messages in time between three actors and has no C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit diagrams a single payment workflow and contains no financial reporting measures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heading and brown-gray subtitle contrast with the light cream field."
+      }
+    },
+    "midnight": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Three named navy boxes each anchor a single pale dashed line that begins above the first event."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Pay permit fee is the highest arrow and Email receipt the lowest, with evenly separated rows and no time scale."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Each of the four flat arrows starts and finishes on a participant's dashed line."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "The right-pointing calls use filled triangles, the receipt uses an open arrowhead, and the clearance reply uses dashes."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "There are no drawn choices, optional paths or repeats among the four messages."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The title names the receipt email after clearance, traced by four messages among Resident, Portal and Card service."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Email receipt sits directly above the lowest arrow and Reply is adjacent to its dashed legend sample."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The portal, payment clearance and receipt in the heading appear under the same names in the diagram."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All three types of label, participant, message and legend, read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Only brief participant names appear at the heads and there are no chart categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The marks are message arrows and the slide contains no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The names in the rounded participant boxes are sans serif in this process diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Synchronous call and Asynchronous message are written out and the participant names use whole words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white labels stand against the dark navy field and the dark rounded boxes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold white headline above the subtitle is the identifiable title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's receipt-after-clearance claim is visible in the order of the last two messages."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is an eight-word line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The portal emailing the receipt appears before the phrase about payment clearing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Online permit payment captions a message exchange with no statistical coverage or time period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The three lifelines and descending messages identify a sequence diagram, and no C4 view is shown."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Payment appears as a process event and there is no reporting table, measure or period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white headline and light blue-gray subtitle both stand out against the dark navy background."
+      }
+    },
+    "neutral": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "The three rounded heads cap distinct dashed lifelines, one per participant."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "The diagram descends from Pay permit fee to Email receipt in evenly separated rows without assigning durations to those gaps."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Each arrow connects two dashed lifelines on the same row, including both leftward arrows."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "The two calls have filled tips, the bottom email has an open tip, and the reply above it is dashed."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "The arrows show one path and no conditional or repeating frame."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The heading identifies the one portal-receipt flow shown by three lifelines and four messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Pay permit fee sits over the top arrow and each of the other labels is similarly adjacent to its target."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's portal, payment clearing and receipt match the actor and message labels."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No participant, message or legend word is rotated."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The diagram contains no chart category names, and Card service fits easily in its head box."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The diagram has no bars or associated label boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The rounded-box actor labels are sans serif and the exhibit is a sequence diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The head boxes and legend use full terms such as Card service and Synchronous call."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The black participant names stand against pale gray boxes and the dark message and legend words against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold receipt headline identifies the exhibit immediately above its subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading describes Email receipt following Payment cleared, as drawn from top to bottom."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline fits in eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The heading first gives the receipt outcome, then when it occurs."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The Online permit payment subtitle introduces a flow without statistical units, coverage or dates."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows an exchange of messages on lifelines and has no C4 architecture content."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The diagram deals with processing a payment and does not report financial quantities or periods."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black title and dark gray subtitle are both on white."
+      }
+    },
+    "technical": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Each of the three pale blue participant heads anchors one vertical dashed line."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "The rows descend from the fee request through charge and clearance to email, without using row height as a clock."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "All four message lines are level and end on the dashed line of the intended recipient."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "The two call tips are filled, the email tip is open, and the clearance reply is drawn with a dashed shaft."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "yes",
+        "evidence": "There are four successive messages and no alternatives, options or loops."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The title identifies the portal's receipt after clearance, shown with three participants and four messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each arrow label is centered above its shaft and the actor names are contained by their own boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Portal name and the Email receipt and Payment cleared labels match the words in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The participant names, arrow labels and legend all sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Resident, Portal and Card service fit on one line each and there are no data categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The lifelines are connected by arrows and the exhibit contains no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The participant names appear in sans serif on a payment process diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The diagram writes out Card service, Synchronous call, Asynchronous message and Reply."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black label lettering contrasts with the pale blue-gray background and head boxes."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold heading identifies the outcome above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The receipt-after-payment heading agrees with the two return arrows in descending order."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the portal's receipt action and finishes with its trigger."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Online permit payment identifies the workflow and there are no statistical figures, coverage or time series."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The picture is organized around timed message order on lifelines and includes no C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The card charge is a message in a process and there is no financial reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy heading and dark slate subtitle sit on a very light blue-gray background."
+      }
+    }
+  }
+}

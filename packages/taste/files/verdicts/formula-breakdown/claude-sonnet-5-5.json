@@ -1,0 +1,576 @@
+{
+  "block": "formula-breakdown",
+  "definition": "sha256:960cc3bbe8e9d06107fc118fb473d33e12fa137f8cdd3298f2d244f62cb7dc02",
+  "checklist": "sha256:e4d1e0791cd178a9721e5f8fc33ab1a5af295ff07e6f372d05ed98b513cdaf98",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "R, n, p, c each defined below with a name and unit; USD defined in the equation note."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "R = n × p − c is on one line, R is the result and the operators are intact."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "Note 'Use one fee rate and include only refunds for the same permits.' sits under the definitions."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "'(amounts in USD)' is written on the equation line itself."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Each definition starts with the same italic symbol as in the equation, one per term."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "R, n, p, c are italic; USD, permits and words are upright; × used for multiplication."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Only four inputs: R, n, p, c."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Fee revenue is what remains after refunds' at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the relationship the formula shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title begins with Fee revenue, the key subject."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Monthly permit reconciliation' gives period and subject; no geography applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; the unit USD and monthly period are anyway stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each term label sits beside its own symbol, so the named quantity is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'fee revenue' and 'refunds' match 'Net fee revenue' and 'Refunds issued'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short; none truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only USD, a standard unit; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey unit lines remain above 4.5:1."
+      }
+    },
+    "consulting": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "R, n, p, c all defined with names and units below the equation."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "Single line R = n × p − c with R as the result."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "The condition on one fee rate and matching refunds is printed under the definitions."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "'(amounts in USD)' sits on the equation line."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Each definition leads with the same italic symbol used in the equation."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "Serif italic quantity symbols, upright USD and words, × sign used."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Four named quantities only."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states that revenue is what remains after refunds, matching the formula."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with Fee revenue."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives subject and period (monthly); no geography applies."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; USD and monthly period are visible anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is beside its own symbol."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels share fee revenue and refunds."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels short and whole."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are sans serif (the equation alone is serif)."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only USD, standard; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on white; grey unit text passes 4.5:1."
+      }
+    },
+    "editorial": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "R, n, p, c each defined with a name and unit; USD stated."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "R = n × p − c is one intact line with R as the result."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "The one-rate and matching-refunds condition is shown beneath."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "'(amounts in USD)' follows the equation on the same line."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Definitions repeat the equation's italic symbols, one per term."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "Italic serif symbols, upright units and words, × used."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Four quantities."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the formula's meaning."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with Fee revenue."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives subject and monthly period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; USD is visible anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and brown-grey subtitle on cream pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits beside its symbol."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels use fee revenue and refunds consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only USD; no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream; the warm grey unit lines still pass 4.5:1."
+      }
+    },
+    "midnight": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "R, n, p, c defined with names and units; USD in the equation note."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "R = n × p − c on one line, R is the result."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "Condition about one fee rate and matching refunds is printed under the list."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "'(amounts in USD)' appears right after the equation."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Each definition leads with the same italic symbol as the equation."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "Italic symbols, upright USD and words, × used."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Four quantities only."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states what the formula says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with Fee revenue."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives subject and monthly period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; USD visible anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on navy pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits beside its symbol."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels agree on fee revenue and refunds."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only USD; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light grey on dark navy, comfortably above 4.5:1."
+      }
+    },
+    "neutral": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "R, n, p, c each defined with name and unit."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "R = n × p − c as one line, R the result."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "Use-one-fee-rate condition shown below the definitions."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "'(amounts in USD)' sits on the equation line."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Definitions repeat the equation's italic symbols."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "Italic symbols, upright units and words, × sign."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Four quantities."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the relationship shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with Fee revenue."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives subject and monthly period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; USD visible anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and grey subtitle on white pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit beside their symbols."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels share fee revenue and refunds."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only USD; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white; grey unit text passes."
+      }
+    },
+    "technical": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "R, n, p, c all defined with name and unit."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "R = n × p − c as one line, R the result."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "The one-rate, matching-refunds condition is stated under the list."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "'(amounts in USD)' next to the equation."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Each definition begins with the same italic symbol as in the equation."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "Italic symbols, upright USD and words, × used."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Four quantities."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the formula's meaning."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Title is 7 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with Fee revenue."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives subject and monthly period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, not applicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit; USD visible anyway."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white pass AA."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit beside their symbols."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title and labels agree on fee revenue and refunds."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars, not applicable."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only USD; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white; slate unit text passes."
+      }
+    }
+  }
+}
