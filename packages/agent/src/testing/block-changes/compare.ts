@@ -7,6 +7,9 @@ export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>
     ],
     focus: "Buy",
   },
+  "gap-analysis": { better: "higher" },
+  "positioning-map": { focal: "Hazel" },
+  "risk-matrix": { period: "five years", zones: "none" },
   "two-by-two": {
     yAxis: "Impact",
     xAxis: "Ease",

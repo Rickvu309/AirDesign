@@ -1,0 +1,247 @@
+import { BlockPropertyError, blockRules, choice, filled, keysOf, text } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import { plotted } from "../plotted-property.js"
+import { rampFill, rampSteps } from "../ramps.js"
+import { chartFrame, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({
+  most: 12,
+  perCell: 3,
+  review: 8,
+  act: 15,
+  minWidth: 1176,
+  minHeight: 480,
+  baseRows: 6,
+  extraRow: 32,
+})
+const impacts = ["Catastrophic", "Significant", "Moderate", "Limited", "Minor"]
+const bands = [...rampSteps].reverse()
+const flat = { t: 0, r: 0, b: 0, l: 0 }
+const [lightest, , middle, , strongest] = rampSteps
+const zoneSteps = { Monitor: lightest, Review: middle, Act: strongest }
+const zones = ["Monitor", "Review", "Act"] as const
+const score = (value: number | null) => value === null || rampSteps.some((band) => band === value)
+
+export const riskMatrix = defineBlock({
+  name: "risk-matrix",
+  need: "compare",
+  purpose: "Rank named risks by likelihood and impact to see which to act on first.",
+  guidance:
+    "Give 1 to 12 risks as [name, likelihood, impact], both scores from 1 (lowest) to 5 (highest). State the period for at least one occurrence. Use null for an unassessed score. Use the priority zones only when your method treats products below 8 as Monitor, 8 to 14 as Review, and 15 and above as Act.",
+  layout: "grid",
+  minimum: ({ risks }) => ({
+    w: rules.minWidth,
+    h: rules.minHeight + Math.max(0, risks.length - rules.baseRows) * rules.extraRow,
+  }),
+  props: {
+    title: text("Three supply risks need action before peak season", titleMeaning),
+    subtitle: text("Grocery distribution", subtitleMeaning),
+    period: filled("the next 12 months", "the time window for at least one occurrence"),
+    zones: choice(["product", "none"], "product"),
+    risks: {
+      ...plotted(
+        [
+          ["Cold-store outage", 3, 5],
+          ["Carrier capacity loss", 4, 4],
+          ["Supplier shortfall", 4, 4],
+          ["Depot congestion", 4, 2],
+          ["Stock record error", 3, 3],
+          ["Weather closure", 2, 1],
+        ],
+        { min: 1, max: rules.most },
+      ),
+      type: "a list of 1 to 12 [name, likelihood, impact] risks with different names, scores from 1 to 5 or null. Use a risk register for more than 12",
+    },
+  },
+  variants: [],
+  build: ({ title, subtitle, period, zones: method, risks }, kit) => {
+    const window = `at least one event in ${period}`
+    const context = [subtitle, window].filter(Boolean).join(" · ")
+    const cells = new Map<string, string[]>()
+    const key: Child[] = []
+    const keys = keysOf(risks.map(([name]) => name))
+    for (const [index, [name, likelihood, impact]] of risks.entries()) {
+      if (!score(likelihood) || !score(impact))
+        throw new BlockPropertyError(
+          "risks",
+          "Give likelihood and impact scores from 1 to 5, or null for unassessed. Use a risk register for another scale.",
+        )
+      const id = `R${String(index + 1)}`
+      const assessed = likelihood !== null && impact !== null
+      key.push(
+        kit.part("label", {
+          name: `Risk: ${keys[index]!}`,
+          text: assessed ? `${id}  ${name}` : `${id}  ${name} (Unassessed)`,
+          size: "caption",
+          emphasis: assessed ? "default" : "muted",
+        }),
+      )
+      if (!assessed) continue
+      const at = `${String(likelihood)} / ${String(impact)}`
+      const there = cells.get(at) ?? []
+      there.push(id)
+      if (there.length > rules.perCell)
+        throw new BlockPropertyError(
+          "risks",
+          `Cell ${at} holds more than three risks. Use a risk register to list them together.`,
+        )
+      cells.set(at, there)
+    }
+    const grid: LayoutFrame = {
+      type: "frame",
+      name: "Risk grid",
+      props: {
+        sizing: { w: "fill", h: "fill" },
+        layout: {
+          mode: "grid",
+          columns: ["hug", ...rampSteps.map(() => ({ fr: 1 }))],
+          rows: [...rampSteps.map(() => ({ fr: 1 })), "hug"],
+          gap: "{space.050}",
+          padding: flat,
+        },
+      },
+      children: [
+        ...bands.flatMap((impact, row) => [
+          {
+            type: "frame",
+            name: `Impact band: ${String(impact)}`,
+            props: {
+              cell: { row, col: 0 },
+              box: {
+                x: 0,
+                y: 0,
+                w: "{layout.region.riskMatrix.impact.w}",
+                h: 0,
+                rotation: 0,
+                flipH: false,
+                flipV: false,
+              },
+              sizing: { w: "fixed", h: "fill" },
+              layout: { mode: "row", gap: 0, padding: { ...flat, r: "{space.100}" }, align: "center-right" },
+            },
+            children: [
+              kit.part("label", {
+                name: `Impact: ${String(impact)}`,
+                text: `${impacts[row]} ${String(impact)}`,
+                align: "right",
+                size: "caption",
+                emphasis: "muted",
+                fit: "hug",
+              }),
+            ],
+          } satisfies LayoutFrame,
+          ...rampSteps.map((likelihood) => {
+            const at = `${String(likelihood)} / ${String(impact)}`
+            const priority = likelihood * impact
+            const zone = priority >= rules.act ? "Act" : priority >= rules.review ? "Review" : "Monitor"
+            const ids = cells.get(at) ?? []
+            const value = ids.length === rules.perCell ? `${ids.slice(0, -1).join(" ")}\n${ids.at(-1)}` : ids.join(" ")
+            return kit.part(
+              "heat-cell",
+              {
+                name: `Cell: ${at}`,
+                value,
+                fill: method === "none" ? "empty" : rampFill("sequential", zoneSteps[zone]),
+              },
+              { cell: { row, col: likelihood } },
+            )
+          }),
+        ]),
+        ...rampSteps.map((likelihood) =>
+          kit.part(
+            "label",
+            {
+              name: `Likelihood: ${String(likelihood)}`,
+              text: String(likelihood),
+              align: "center",
+              size: "caption",
+              emphasis: "muted",
+            },
+            { cell: { row: bands.length, col: likelihood }, sizing: { w: "fill", h: "hug" } },
+          ),
+        ),
+      ],
+    }
+    return chartFrame(
+      "Risk matrix",
+      "{layout.region.riskMatrix.w}",
+      { title, subtitle: context },
+      {
+        type: "frame",
+        name: "Matrix and risk key",
+        props: {
+          sizing: { w: "fill", h: "fill" },
+          layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
+        },
+        children: [
+          {
+            type: "frame",
+            name: "Matrix",
+            props: {
+              box: {
+                x: 0,
+                y: 0,
+                w: "{layout.region.riskMatrix.grid.w}",
+                h: 0,
+                rotation: 0,
+                flipH: false,
+                flipV: false,
+              },
+              sizing: { w: "fixed", h: "fill" },
+              layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
+            },
+            children: [
+              kit.part("label", {
+                name: "Impact axis",
+                text: "Impact (1 lowest, 5 highest)",
+                size: "caption",
+                emphasis: "muted",
+              }),
+              grid,
+              kit.part("label", {
+                name: "Likelihood axis",
+                text: "Likelihood (1 lowest, 5 highest)",
+                size: "caption",
+                emphasis: "muted",
+              }),
+            ],
+          },
+          {
+            type: "frame",
+            name: "Risk key",
+            props: {
+              sizing: { w: "fill", h: "hug" },
+              layout: { mode: "column", gap: "{space.025}", padding: flat, align: "top-left" },
+            },
+            children: [
+              kit.part("label", { name: "Key heading", text: "**Risks**", size: "caption" }),
+              ...key,
+              ...(method === "none"
+                ? []
+                : [
+                    kit.part("label", {
+                      name: "Priority heading",
+                      text: "**Priority by likelihood × impact**",
+                      size: "caption",
+                    }),
+                    swatchKey(
+                      zones.map((zone) => ({
+                        key: zone,
+                        name: `Priority: ${zone}`,
+                        words: zone === "Monitor" ? "Monitor <8" : zone === "Review" ? "Review 8–14" : "Act ≥15",
+                        swatch: { fill: rampFill("sequential", zoneSteps[zone]) },
+                        mark: "heat-cell",
+                      })),
+                      kit,
+                    ),
+                  ]),
+            ],
+          },
+        ],
+      },
+      kit,
+    )
+  },
+  advice: "Use a risk register when you need to include more risks, owners or mitigations.",
+})

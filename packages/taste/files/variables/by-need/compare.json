@@ -4,14 +4,28 @@
   },
   "wide": {
     "layout.region.equation.h": 360,
+    "layout.region.gapAnalysis.name.w": 238,
+    "layout.region.gapAnalysis.w": 1120,
     "layout.region.matrix.w": 760,
+    "layout.region.positioningMap.key.w": 328,
+    "layout.region.positioningMap.w": 1104,
     "layout.region.rating.w": 200,
+    "layout.region.riskMatrix.grid.w": 736,
+    "layout.region.riskMatrix.impact.w": 216,
+    "layout.region.riskMatrix.w": 1200,
     "layout.region.scorecard.w": 1200
   },
   "standard": {
     "layout.region.equation.h": 320,
+    "layout.region.gapAnalysis.name.w": 238,
+    "layout.region.gapAnalysis.w": 1120,
     "layout.region.matrix.w": 760,
+    "layout.region.positioningMap.key.w": 328,
+    "layout.region.positioningMap.w": 1104,
     "layout.region.rating.w": 200,
+    "layout.region.riskMatrix.grid.w": 736,
+    "layout.region.riskMatrix.impact.w": 216,
+    "layout.region.riskMatrix.w": 1200,
     "layout.region.scorecard.w": 1104
   }
 }

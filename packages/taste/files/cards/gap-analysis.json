@@ -1,0 +1,125 @@
+{
+  "name": "gap-analysis",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Compare current and target values on a shared scale and mark the remaining gap.",
+  "references": [
+    {
+      "title": "New Jersey QIP-NJ introductory webinar",
+      "url": "https://qip-nj.nj.gov/Documents/QIP-NJ%20Introductory%20Webinar%202021.04.15_Website.pdf",
+      "page": 22,
+      "what was measured": "Example Target Setting — Met Target. Measure the plotted annual actuals, target columns and labels. It communicates gap closure with actual and target bars but does not draw a difference arrow. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=192–1786, y=205–940 px. Median selectable text size inside the envelope is 24.0 px after fitting."
+    },
+    {
+      "title": "Central West Catchment Management Authority, 2010–11 Annual Report, Part 2",
+      "url": "https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact/2010-11%20Central%20West%20CMA%20AR%20Part%202.pdf?serverRelativeUrl=%2Ftp%2Ffiles%2F3497%2F2010-11+Central+West+CMA+AR+Part+2.pdf",
+      "page": 15,
+      "what was measured": "Annual report performance exhibit with green actual bars and target comparisons. Measure the labelled exhibit. Close analogue using target markers and status. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=624–1151, y=313–626 px. Median selectable text size inside the envelope is 8.2 px after fitting."
+    },
+    {
+      "title": "Ashford and St Peter's Hospitals NHS Foundation Trust, Integrated Performance Report, September 2026",
+      "url": "https://www.ashfordstpeters.info/images/members-meetings/2026-09-08/Paper6-2-Integrated-Performance-Report-Sep-2026.pdf",
+      "page": 37,
+      "what was measured": "Lower NHS referral-to-treatment performance chart with monthly bars, target trajectory and direct annotations. Close analogue for gap comparison, not paired bars. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=274–1646, y=572–972 px. Median selectable text size inside the envelope is 13.9 px after fitting."
+    },
+    {
+      "title": "NIST SP 1301, CSF Organizational Profiles",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1301.pdf",
+      "page": 7,
+      "what was measured": "NIST’s Current, Target and Improvements figure. Measure the labelled panel groups. Qualitative analogue for the order of the reasoning only. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=461–1459, y=432–950 px. Median selectable text size inside the envelope is 28.1 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "gap-analysis-01",
+      "rule": "Is each current value shown beside the target for the same outcome?",
+      "source": {
+        "id": "W3-CS-GAP-NIST",
+        "section": "Analyze gaps and create an action plan, Part 1 (p. 7: \"Identifying and analyzing the differences between the Current and Target Profiles enables an organization to find gaps\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gap-analysis-02",
+      "rule": "Is the gap on each row marked as the difference between its current and target values?",
+      "source": {
+        "id": "W3-CS-GAP-NIST",
+        "section": "Glossary, p. 10 (\"Gap Analysis – determining the differences between the Current and Target Profiles\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gap-analysis-03",
+      "rule": "Do the current and target bars start at one zero and share one scale, so their lengths can be compared?",
+      "source": {
+        "id": "IBCS-V12",
+        "section": "CH 4.1 Use identical scale for the same unit (\"Proper visual comparison requires the usage of identical scales for identical measure units\"); AF-C, Bar charts > Formatting bar charts > Do not break the numerical axis on bar charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gap-analysis-04",
+      "rule": "Is each gap coloured by whether it is good or bad for the goal, not by its sign, so a shortfall reads apart from a met target even when lower is better?",
+      "source": {
+        "id": "IBCS-V12",
+        "section": "UN 4.1 Absolute variances (\"Variance bars and columns representing a positive impact on business issues ... are colored green, those representing a negative impact red\"; grey replacements when no colour is available)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "gap-analysis-05",
+      "rule": "Is a value that is not available marked as such (a symbol explained on the slide), never drawn or printed as a zero gap?",
+      "source": {
+        "id": "AF-SYM",
+        "section": "Missing data (\"x = not available\"; \"A zero or '0' should only be used when a data point is a true zero\"; explain every shorthand used)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 960 × 270 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Average processing time” 315 px, “Current 187 days” 211 px, “Target 90 days” 190 px, “97 days above target” 266 px. Use a shared measure gutter, 404 px for plotted values, difference annotation and spacing. Two paired rows are 90 px each plus 90 px for axis and headings. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two rows of paired measurements or one pair of bars for one measure."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "6 comparable rows with paired values and a difference label. Use a table for mixed units across dense rows."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap a measure name in a shared gutter. Keep its two bars and difference associated with that row."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Mark the operand unavailable and leave its difference blank with an explicit status."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use target against actual when only a reference marker is needed. Use variance chart when the gaps themselves form the series."
+    }
+  ],
+  "measures": [
+    {
+      "id": "gap-analysis-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Divide the exhibit width by its height, including the plot, scale, labels and key. Exclude the title and subtitle.",
+      "min": 1.68,
+      "max": 3.44,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Public actual-versus-target exhibits use bars or a target marker, and the NIST figure is qualitative. No measured exhibit has the complete paired-bar and difference-arrow layout."
+    },
+    {
+      "id": "gap-analysis-bar-height-share",
+      "what": "Share of each full comparison row occupied by its two bars",
+      "how": "For each row with two visible bars, add their thicknesses and divide by row pitch. A row with zero or an unavailable operand has no paired thickness.",
+      "min": 0.38,
+      "max": 0.46,
+      "unit": "ratio",
+      "basis": "QIP-NJ introductory webinar, p. 22: at a 1440 × 810 px raster, an actual or target column is about 52 px wide and the pitch is 131 px, or 0.40. Two adjacent marks therefore fill about 104 px of a 262 px pair. The range allows air around the marked difference."
+    }
+  ]
+}

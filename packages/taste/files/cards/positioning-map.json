@@ -1,0 +1,124 @@
+{
+  "name": "positioning-map",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Plot named players against two attributes customers use to distinguish offerings. Use it when relative position is the takeaway.",
+  "references": [
+    {
+      "title": "OpenStax Principles of Marketing, Product Positioning, figure 1",
+      "url": "https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2613fe65ff74271cdcd873553cb18d4cf1909189",
+      "what was measured": "OpenStax Figure 5.14, sample nutritional-drink positioning. Board, axis labels and named marks measured, easel excluded. Teaching example with synthetic brands. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=443–1477, y=130–745 px."
+    },
+    {
+      "title": "Adaptive Multidimensional Scaling: Brand Positioning Based on Decision Sets and Dissimilarity Judgments",
+      "url": "https://link.springer.com/content/pdf/10.1007/s40547-020-00112-7.pdf",
+      "page": 4,
+      "what was measured": "Figure 1, named midsize car brands projected onto two latent dimensions. Plot frame, labels and points measured. Latent dimensions differ from a two-attribute marketing map. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=944–1301, y=432–648 px. Median selectable text size inside the envelope is 7.3 px after fitting."
+    },
+    {
+      "title": "Adaptive Multidimensional Scaling: Brand Positioning Based on Decision Sets and Dissimilarity Judgments",
+      "url": "https://link.springer.com/content/pdf/10.1007/s40547-020-00112-7.pdf",
+      "page": 4,
+      "what was measured": "Figure 1, second projection of the same perceptual map from the same empirical study. Plot and annotations measured. Same underlying brand study as Figure 1. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=944–1301, y=680–896 px. Median selectable text size inside the envelope is 7.3 px after fitting."
+    },
+    {
+      "title": "Rekettye and Liu, Segmenting the Hungarian Automobile Market",
+      "url": "https://link.springer.com/content/pdf/10.1057/palgrave.jt.5740019.pdf",
+      "page": 3,
+      "what was measured": "Figure 1, brand-images map showing qualitative groupings. Measure the named quadrants and labels. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=741–1270, y=119–670 px. Median selectable text size inside the envelope is 12.7 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "positioning-map-01",
+      "rule": "Are the two axes two attributes customers use to choose between the offerings (such as price and quality)?",
+      "source": {
+        "id": "W3-CS-POSITION",
+        "section": "Perceptual Positioning Maps and How They Are Used (\"A perceptual map uses two determinant attributes on a graph\"; \"Determinant attributes are those attributes that a customer uses in making their purchase decision\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "positioning-map-02",
+      "rule": "Is each player placed by its two scores, one on each axis, so its position can be read on both?",
+      "source": {
+        "id": "W3-CS-POSITION",
+        "section": "Perceptual Positioning Maps and How They Are Used (\"The simple combination of these two scores places the product offering onto the map\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "positioning-map-03",
+      "rule": "Does the map place the focal offering among its competitors in the same market, so the reader sees which brands occupy the same space?",
+      "source": {
+        "id": "W3-CS-POSITION",
+        "section": "Perceptual Positioning Maps and How They Are Used (shows \"how the average target market consumer perceives your product versus those of your competitors\"; look at \"which brands occupy the same space as your offering\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "positioning-map-04",
+      "rule": "Does the slide say where the positions come from: a customer survey, measured product attributes or expert judgment?",
+      "source": {
+        "id": "W3-CS-POSITION",
+        "section": "AirDesign convention. OpenStax frames the map as consumer perception but does not say where the scores come from."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "positioning-map-05",
+      "rule": "If players coincide, can all their names be recovered at the shared position?",
+      "source": {
+        "id": "W3-CS-POSITION",
+        "section": "AirDesign convention informed by the perceptual map examples"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1000 × 600 px (estimate)",
+      "expected": "Ten named players at our 24 px chart labels need about the room the bubble block measured for 11 named bubbles (1000 × 560 px). Add a 45 px gutter for the vertical axis end labels and a 32 px row for the horizontal ones (“Lower purchase price” 242 px, “Higher ongoing costs” 237 px at 24 px Geist). Point names run to about 320 px (“Regional distribution partner”). Not rendered. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Refuse the map for fewer than four players: OpenStax asks for at least 5 to 10 competitors on a positioning map. Use head to head for two rivals or a comparison for three."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "The focal player and up to 10 competitors, the top of OpenStax’s 5 to 10. Use numbered marks with a key for close clusters. Past that, keep the nearest competitors and list the rest in a note, or split by segment."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap names in a key with one-to-one identifiers when all labels cannot fit beside the marks."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Keep players without either dimension in a named unplotted note. A partial coordinate cannot place them."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Split by market or use a table for more dimensions. Use a scatter plot when the relationship, rather than player positions, is the question."
+    }
+  ],
+  "measures": [
+    {
+      "id": "positioning-map-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Divide the chart width by its height, including both axes and labels. Exclude the player key, headline and source note.",
+      "min": 0.96,
+      "max": 1.69,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. The car maps use study-derived latent dimensions or qualitative quadrants. The OpenStax exhibit is instructional and uses synthetic offerings."
+    },
+    {
+      "id": "positioning-map-axis-width-share",
+      "what": "Share of the map width spanned by the horizontal axis",
+      "how": "Divide the scale width by the width of the chart including both axes and their labels. Exclude the player key.",
+      "min": 0.8,
+      "max": 0.97,
+      "unit": "ratio",
+      "basis": "OpenStax Figure 5.14: the horizontal scale and its two labels span approximately x=61 to 903 of a 958 px board, or 0.88. The range allows for one numeric tick gutter or labels set closer to the ends of the board."
+    }
+  ]
+}

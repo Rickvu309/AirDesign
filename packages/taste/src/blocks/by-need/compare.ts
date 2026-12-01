@@ -5,11 +5,14 @@ import { competitorGrid } from "../competitor-grid.js"
 import { costBenefit } from "../cost-benefit.js"
 import { doAndDont } from "../do-and-dont.js"
 import { featureMatrix } from "../feature-matrix.js"
+import { gapAnalysis } from "../gap-analysis.js"
 import { mythAndFact } from "../myth-and-fact.js"
 import { optionsTable } from "../options-table.js"
+import { positioningMap } from "../positioning-map.js"
 import { priorityBuckets } from "../priority-buckets.js"
 import { prosAndCons } from "../pros-and-cons.js"
 import { rankingTable } from "../ranking-table.js"
+import { riskMatrix } from "../risk-matrix.js"
 import { scenarioComparison } from "../scenario-comparison.js"
 import { scorecard } from "../scorecard.js"
 import { spectrum } from "../spectrum.js"
@@ -26,11 +29,14 @@ export const compare = [
   costBenefit,
   doAndDont,
   featureMatrix,
+  gapAnalysis,
   mythAndFact,
   optionsTable,
+  positioningMap,
   priorityBuckets,
   prosAndCons,
   rankingTable,
+  riskMatrix,
   scenarioComparison,
   scorecard,
   spectrum,
