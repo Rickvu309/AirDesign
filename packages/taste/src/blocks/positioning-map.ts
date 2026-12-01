@@ -86,7 +86,7 @@ export const positioningMap = defineBlock({
   minimum: blockRules({ w: 1000, h: 600 }),
   props: {
     title: text("Cedar costs least among e-bikes that reach 80 km", titleMeaning),
-    subtitle: text("Commuter e-bikes with a step-through frame, UK", subtitleMeaning),
+    subtitle: text("List price and tested range, UK step-through e-bikes, Q3 2026", subtitleMeaning),
     across: filled("List price (£)", "the attribute across, with its unit"),
     up: filled("Tested range (km)", "the attribute up, with its unit"),
     source: filled("Illustrative list prices and range tests", "where the two scores come from"),

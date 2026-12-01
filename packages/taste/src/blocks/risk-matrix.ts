@@ -35,8 +35,8 @@ export const riskMatrix = defineBlock({
     h: rules.minHeight + Math.max(0, risks.length - rules.baseRows) * rules.extraRow,
   }),
   props: {
-    title: text("Three supply risks need action before peak season", titleMeaning),
-    subtitle: text("Grocery distribution", subtitleMeaning),
+    title: text("Three grocery supply risks need action", titleMeaning),
+    subtitle: text("Supply risk ratings", subtitleMeaning),
     period: filled("the next 12 months", "the time window for at least one occurrence"),
     zones: choice(["product", "none"], "product"),
     risks: {
