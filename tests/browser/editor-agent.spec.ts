@@ -104,7 +104,7 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
   )
   await ask(page, asked)
   await limited
-  await expect(side.locator("[data-aira-working]")).toBeVisible()
+  await expect(side.locator("[data-aira-activity]")).toBeVisible()
   await expect(side.getByRole("button", { name: "Stop" })).toBeVisible()
   await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(1)
   const tasks = side.locator("[data-aira-tasks]")
