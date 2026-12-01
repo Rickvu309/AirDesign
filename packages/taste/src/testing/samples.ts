@@ -1,6 +1,37 @@
 import { samplePictures } from "./sample-pictures.js"
 
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "card-grid": {
+    cards: [
+      {
+        picture: samplePictures["ship-to-shore-crane.jpg"],
+        title: "Ship-to-shore crane",
+        line: "Lifts each box between the ship and the quay.",
+      },
+      {
+        picture: samplePictures["straddle-carrier.jpg"],
+        title: "Straddle carrier",
+        line: "Carries the box from the quay to the stack.",
+      },
+      {
+        picture: samplePictures["reach-stacker.jpg"],
+        title: "Reach stacker",
+        line: "Stacks the box up to five high in the yard.",
+      },
+      {
+        picture: samplePictures["yard-tractor.jpg"],
+        title: "Yard tractor",
+        line: "Pulls the box from the stack to the gate.",
+      },
+    ],
+  },
+  "device-showcase": {
+    screens: [
+      { picture: samplePictures["airdesign-home.png"], label: "Find the deck" },
+      { picture: samplePictures["airdesign-editor.png"], label: "Edit the slides" },
+      { picture: samplePictures["airdesign-present.jpg"], label: "Present the deck" },
+    ],
+  },
   "hero-picture": { picture: samplePictures["hamburg-terminal-at-night.jpg"] },
   "icon-grid": {
     items: [
@@ -56,6 +87,11 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   },
   "picture-with-caption": { picture: samplePictures["rotterdam-ship-at-night.jpg"] },
   profile: { picture: samplePictures["artemis-ii-koch.jpg"] },
+  video: {
+    poster: samplePictures["artemis-ii-clip.jpg"],
+    video:
+      "https://images.nasa.gov/details/Artemis%20II%20Launches%20Astronauts%20to%20the%20Moon%20(Official%20NASA%20Recap)",
+  },
   screenshot: {
     picture: samplePictures["airdesign-agent-at-work.png"],
     callouts: [{ text: "Agent's slide named", x: 0.511, y: 0.065 }],

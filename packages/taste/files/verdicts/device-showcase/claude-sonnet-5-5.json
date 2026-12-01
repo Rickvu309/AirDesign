@@ -1,0 +1,384 @@
+{
+  "block": "device-showcase",
+  "definition": "sha256:0c1ec61961f856df7aaca11d45dab6c740bc014e029d6f8eb602b1edb79404fb",
+  "checklist": "sha256:25e4a7eb07a24a76e652b09a5c63e75e99972b2186173db4a14ab7ea53e9df09",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Three browser windows show a deck Recents list with deck cards, an editor with filmstrip, slide and Aira panel, and a full-bleed night-port slide; none blank, no placeholder lorem or personal data."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three browser frames are flat rectangles with square edges, no tilt, rotation or 3D perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three browser windows are identical in width (about 485 px) and height (about 347 px), all the same kind of device."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window spans roughly y=281 to y=628, about 347 px tall, well above 200 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All three use the same light grey browser chrome with three dots and a rounded address bar, and the same product look inside."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "'Find the deck', 'Edit the slides' and 'Present the deck' sit under each window, left-aligned to the window edge at the same height."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Left to right the screens go Find the deck (list), Edit the slides (editor), Present the deck (full-screen slide), which is the flow order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits directly under its window with a consistent gap, so it is clear which screen it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain verbs and nouns (deck, slides) and there is no other exhibit text that uses a different term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All three labels are set on a horizontal baseline."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are only three or four words and none is truncated or too long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars in this image, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are in a sans serif typeface anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use full words with no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate label text on a white background, a very high contrast far above 4.5:1."
+      }
+    },
+    "consulting": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The windows show a deck Recents list, the editor with filmstrip, canvas and Aira panel, and a presented night-port slide; all are real product screens with product content and no blank or placeholder-filled one."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "The three frames are flat, axis-aligned rectangles with no rotation or perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three browser windows have the same width and height (about 485 by 341 px)."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window runs from about y=281 to y=621, about 340 px tall, more than 200 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "Same grey browser chrome with traffic-light dots and address pill on every window, and the same product UI style inside."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "'Find the deck', 'Edit the slides' and 'Present the deck' are placed under each window, left-aligned at the same baseline."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right gives find, then edit, then present, which is the order of the flow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is set directly below and aligned to the left edge of its own window, so the match is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words (deck, slides) and no competing exhibit text exists."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short phrases and none is cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the label typeface is sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy label text on a white background gives very high contrast, well over 4.5:1."
+      }
+    },
+    "editorial": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Windows show the real deck list with Recents cards, the editor with slide and Aira panel, and the full-bleed night-port title slide; none blank or filled with lorem text."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three frames are drawn flat and level, with no tilt, rotation or 3D."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three browser windows are the same size, about 485 by 345 px each."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window spans about y=281 to y=625, roughly 345 px tall, above the 200 px minimum."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "Every window has the same warm beige browser chrome with dots and address pill, and the same product UI."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Each window has a short label directly below it ('Find the deck', 'Edit the slides', 'Present the deck') at the same height and left edge."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The screens read find, edit, present from left to right, matching the flow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is placed right under its own window and starts at that window's left edge, so it clearly names that screen."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms (deck, slides) are used and there is no other exhibit text to conflict."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All three labels run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short and none is truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are set in a sans serif face anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels contain no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black label text on a cream background, contrast far above 4.5:1."
+      }
+    },
+    "midnight": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The windows show the deck Recents list, the editor with filmstrip and Aira panel, and the presented night-port slide; all are real product screens, none blank or placeholder."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three frames are flat rounded rectangles, level and not in perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three windows have the same width and height (about 485 by 346 px)."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window runs about y=281 to y=626, about 345 px tall, above 200 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All three share the same dark navy browser chrome with dots and address pill, and the same product UI inside."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "'Find the deck', 'Edit the slides' and 'Present the deck' appear below each window in the same position."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Left to right: find the deck, edit the slides, present the deck, which is the flow order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits directly under and left-aligned with its own window, so the target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words and no other exhibit text uses different terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short and none is shortened or cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are in sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-white label text on a very dark navy background, contrast well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The three windows show the deck list with Recents cards, the editor with slide, notes and Aira panel, and the presented night-port slide; real product content, none blank."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three frames are flat and level, with no tilt or 3D effect."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three browser windows are identical in size, about 485 by 348 px."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window spans about y=281 to y=629, roughly 348 px tall, over the 200 px minimum."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "Every window has the same light grey browser chrome with dots and address pill, and the same UI style inside."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Each window has a short label below it at the same height and left edge: Find the deck, Edit the slides, Present the deck."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The order left to right is find, edit, present, matching the flow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit immediately under their own windows and align to each window's left edge, so each names its screen clearly."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words (deck, slides) are used and there is no other exhibit text to disagree with."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All three labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short and none is truncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use whole words, no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal label text on white, contrast far above 4.5:1."
+      }
+    },
+    "technical": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The windows show a Recents deck list, the editor with filmstrip, canvas and Aira panel, and the presented night-port slide; all real product screens, none blank or placeholder."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three frames are flat, level rectangles with no rotation or perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three windows are the same width and height, about 485 by 350 px."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window runs about y=281 to y=630, roughly 350 px tall, above 200 px."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All windows share the same pale blue-grey browser chrome with dots and address pill and the same product look inside."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "'Find the deck', 'Edit the slides' and 'Present the deck' sit below each window at the same height and left edge."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Left to right: find, edit, present, which follows the flow order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is directly beneath, and left-aligned to, its own window, so the reader can tell what it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain terms (deck, slides) and no other exhibit text exists to conflict."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels are short and none is cut off."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the labels are sans serif regardless."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels contain no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy label text on a near-white background, contrast far above 4.5:1."
+      }
+    }
+  }
+}

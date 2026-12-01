@@ -1,0 +1,384 @@
+{
+  "block": "device-showcase",
+  "definition": "sha256:0c1ec61961f856df7aaca11d45dab6c740bc014e029d6f8eb602b1edb79404fb",
+  "checklist": "sha256:25e4a7eb07a24a76e652b09a5c63e75e99972b2186173db4a14ab7ea53e9df09",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "All three windows show actual product UI: a Recents deck grid, a slide editor with thumbnails and an Aira panel, and a presented night-terminal slide; none is blank or placeholder text."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "Each browser window is a flat, axis-aligned rectangle with no tilt, rotation or 3D perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three devices are browser windows drawn at the same width and height, so no device of one kind is scaled differently."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window is roughly 480 px wide and about 350 px tall on the 1920 × 1080 slide, well above the 200 px minimum."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All three share the same macOS-style browser chrome: three grey traffic-light dots and a blank address bar on identical window frames."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Short labels 'Find the deck', 'Edit the slides' and 'Present the deck' sit directly below each window at the same height."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Left to right the steps read Find the deck → Edit the slides → Present the deck, the natural order of the workflow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is placed immediately under the specific window it names, so its target is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no exhibit text besides the labels; the plain terms 'deck' and 'slides' agree with the deck grid, editor and presentation shown."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart appears in the slide; the only label text is the horizontal captions beneath the windows."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no chart category names in the slide to shorten or obscure."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars or bar-side label boxes appear in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart and has no chart category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "This is not a technical figure; the labels use only plain words and invent no abbreviation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy labels read clearly on the white background, and the white slide title on its dark navy panel has strong contrast."
+      }
+    },
+    "consulting": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The three windows show the live-looking Recents grid, the slide editor with an Aira panel, and a presented terminal-visit deck; nothing is blank or mocked with placeholder copy."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "Every window is a flat rectangle facing the viewer squarely, with no tilt, rotation or perspective rendering."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three devices are all browser windows drawn at one identical size, so their relative scale is correct."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window spans about 480 × 350 px on the 1920 × 1080 slide, comfortably above 200 px tall."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All windows use the same browser frame with three grey dots and a rounded address bar, giving one consistent device and OS look."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Each window has a short caption directly below it — 'Find the deck', 'Edit the slides', 'Present the deck' — all on the same baseline."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The flow runs left to right from finding the deck, to editing slides, to presenting the deck."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every label is centred beneath the window it describes, so the reader can tell what it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No other exhibit copy is present, and the labels' words match the deck list, editor and presentation depicted."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The slide contains no chart, and its three captions are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart with long category names appears on the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or adjacent category labels in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slide is not a UK government chart, so no chart category label font applies."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure is present and the captions contain no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark captions on the near-white background are high contrast, and the white headline on the dark slide panel is easy to read."
+      }
+    },
+    "editorial": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Each window shows a genuine-looking product screen — Recents with deck thumbnails, an editor with four image tiles, and a finished presentation slide — with no blank or dummy content."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three windows are drawn flat and square to the viewer; none is tilted or shown in 3D."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three browser windows are drawn at the same size, matching one device kind at one scale."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window is about 350 px tall on the 1920 × 1080 slide, far above the 200 px threshold."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "The same browser window design with grey traffic-light dots and a pale address bar is used for all three screens."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "All three windows carry a brief label below them in the same position: 'Find the deck', 'Edit the slides', 'Present the deck'."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The steps read Find → Edit → Present from left to right, following the flow in sequence."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each caption sits immediately under its own window, making the named target clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The slide has no separate exhibit text; the labels use the same plain terms as the deck browser, editor and slide viewer shown."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "There is no chart in the slide; all label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names appear in this slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide has no horizontal bars, so there are no bar-side labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart and contains no chart labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels introduce no abbreviations and this is not a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the cream background and white text on the navy slide panel both read clearly against their immediate backgrounds."
+      }
+    },
+    "midnight": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "The three dark-chrome windows contain the product's Recents view, slide editor and presented terminal slide; none is blank or placeholder mockery."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "Every window is shown head-on as a flat rounded rectangle, with no tilt, rotation or 3D effect."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "All three devices are identical browser windows at the same size, with no scale mismatch between them."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window is roughly 480 px wide and 350 px tall, well over 200 px on the 1920 × 1080 slide."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "The same dark browser chrome with three grey dots and a rounded address bar appears on all three windows, giving one consistent look."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Each window has a short white label below it — 'Find the deck', 'Edit the slides', 'Present the deck' — all at the same position."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right gives Find the deck → Edit the slides → Present the deck, the correct flow order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each white caption is directly beneath the window it names, so its target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "No exhibit text besides the captions exists; 'deck' and 'slides' match the screens shown in plain language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart is present; the only labels are the horizontal captions below the windows."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no chart categories, long or otherwise, in the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars or bar labels are shown in the slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The slide is not a UK government chart, so this chart-label rule does not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure or invented abbreviation appears in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on the dark navy slide background are high contrast, as is the white title on the navy presentation panel."
+      }
+    },
+    "neutral": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "All three windows display real-looking app screens — the Recents deck list, the slide editor and a presented slide — with no empty or fake placeholder screens."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "Each rounded browser window is drawn flat and square-on, with no tilt, rotation or perspective."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three devices are the same kind of browser window drawn at one uniform size."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window stands about 350 px tall on the 1920 × 1080 slide, exceeding the 200 px minimum."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "All three share the same rounded browser frame with grey dots and a light address bar, so the OS and device style are consistent."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "Short labels 'Find the deck', 'Edit the slides' and 'Present the deck' sit beneath each window in the same position."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The left-to-right order Find → Edit → Present follows the flow of the product story."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is positioned directly under its corresponding window, so the reader knows which screen it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "There is no accompanying exhibit copy to clash with the captions, whose plain terms match the screens shown."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The slide has no chart; all captions are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names exist in the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present, so no bar-side label boxes need to share an edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart and has no chart category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure is shown and the labels introduce no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy captions on the white background are strongly contrasting, and the white presentation title on navy is clearly legible."
+      }
+    },
+    "technical": {
+      "device-showcase-real-screens": {
+        "answer": "yes",
+        "evidence": "Each window shows the working product UI: Recents with deck cards, an editor with a four-image slide, and a presented terminal slide; none is blank or filled with placeholders."
+      },
+      "device-showcase-straight-on": {
+        "answer": "yes",
+        "evidence": "All three windows are flat rectangles facing the viewer directly, without tilt or 3D rendering."
+      },
+      "device-showcase-relative-scale": {
+        "answer": "yes",
+        "evidence": "The three browser windows are drawn at the same size, so devices of one kind stay at one scale."
+      },
+      "device-showcase-legible-size": {
+        "answer": "yes",
+        "evidence": "Each window is around 480 × 350 px on the 1920 × 1080 slide, well above the 200 px height requirement."
+      },
+      "device-showcase-one-look": {
+        "answer": "yes",
+        "evidence": "Every window uses the same pale browser chrome with three grey dots and a rounded address bar, giving one device and OS look."
+      },
+      "device-showcase-labelled": {
+        "answer": "yes",
+        "evidence": "All three windows have a short caption beneath them — 'Find the deck', 'Edit the slides', 'Present the deck' — aligned at the same height."
+      },
+      "device-showcase-order": {
+        "answer": "yes",
+        "evidence": "The screens follow the flow left to right: find the deck, edit the slides, then present the deck."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each caption sits right under its own window, making the named target obvious."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Only the captions appear as exhibit text, and their plain-language terms match the deck list, editor and presentation displayed."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "There is no chart in this slide, and the captions are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category labels appear anywhere in the slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The slide has no horizontal bars or associated category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart, so there are no chart category labels to check."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No technical figure is present and the captions contain no invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on the light grey-white background have clear contrast, and the white title over the navy panel remains legible."
+      }
+    }
+  }
+}

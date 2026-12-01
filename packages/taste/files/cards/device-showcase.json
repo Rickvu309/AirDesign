@@ -1,0 +1,176 @@
+{
+  "name": "device-showcase",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show a product across devices or across the steps of one flow, as two to four real screens in device outlines, each with a short label. Use it when seeing the screens side by side is the point.",
+  "references": [
+    {
+      "title": "Uber, Investor Day 2022 presentation (10 February 2022)",
+      "url": "https://s23.q4cdn.com/407969754/files/doc_presentations/2022/Uber-Investor-Day-2022.pdf",
+      "page": 67,
+      "what was measured": "Delivery features: four phones in one row, 379 × 732 px each, 79 px apart, each under a one- or two-line bold label at about 37 px (cap height 26 px). Raster page fitted at k=1. Measured device-showcase-items=4, device-showcase-height-share=86.4 (732 / 847 block height), device-showcase-same-scale=100, device-showcase-gutter-share=20.8 (79 / 379), device-showcase-caption-size=37. Block box [84, 99, 1837, 946]."
+    },
+    {
+      "title": "Uber, Investor Day 2022 presentation (10 February 2022)",
+      "url": "https://s23.q4cdn.com/407969754/files/doc_presentations/2022/Uber-Investor-Day-2022.pdf",
+      "page": 59,
+      "what was measured": "Delivery cost savings: two phones 360 × 696 px, 116 px apart, beside a headline at left, each under a two-line bold label at about 37 px. Raster page, k=1. Measured device-showcase-items=2, device-showcase-height-share=85.7 (696 / 812), device-showcase-same-scale=100, device-showcase-gutter-share=32.2 (116 / 360), device-showcase-caption-size=37. Block box [902, 109, 1738, 921]."
+    },
+    {
+      "title": "Uber, Investor Day 2022 presentation (10 February 2022)",
+      "url": "https://s23.q4cdn.com/407969754/files/doc_presentations/2022/Uber-Investor-Day-2022.pdf",
+      "page": 35,
+      "what was measured": "Reserve: three overlapping phones, the middle one in front at 368 × 726 px and the side ones at 84.7% of its height, each with a bold label at about 29 px and a one- to three-line description below. Raster page, k=1. Measured device-showcase-items=3, device-showcase-height-share=89.3 (726 / 813), device-showcase-same-scale=84.7, device-showcase-gutter-share=-2.2 (overlap), device-showcase-caption-size=28.6. Block box [893, 146, 1868, 959]."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023 presentation",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 32,
+      "what was measured": "How the product works: three grey cards 581 × 718 px (Discover, Decide, Do) joined by red arrows, each with a step title at 48 px and a two-line description at 24 px above a phone screen 320 px wide that runs off the card's bottom edge. Page 1920 × 1080 pt, k=1. Measured device-showcase-items=3, device-showcase-height-share=74.4 (534 visible / 718), device-showcase-same-scale=96.4, device-showcase-gutter-share=96.6 (phone gap 309 / 320; cards 48 px apart), device-showcase-caption-size=48. Block box [40, 202, 1879, 920]."
+    },
+    {
+      "title": "Intuit, Investor Day 2023 presentation",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 117,
+      "what was measured": "Better Together, Credit Karma and TurboTax: three overlapping phones beside text, the middle one in front (screen 352 × 696 px) and the side ones smaller (646 and 625 px), with one callout tag laid over the left phone; no per-screen labels. Page 960 × 540 pt, k=2. Measured device-showcase-items=3, device-showcase-height-share=95.7 (696 / 727), device-showcase-same-scale=89.8, device-showcase-gutter-share=-5.3 (overlap), device-showcase-caption-size=null. Block box [804, 260, 1881, 987]."
+    }
+  ],
+  "rules": [
+    {
+      "id": "device-showcase-real-screens",
+      "rule": "Does every device show a real product screen as it appears in use, none blank, mocked with placeholder text or showing a real person's data?",
+      "source": {
+        "id": "APPLEMKT",
+        "section": "Screen Content: display your app on the screen as it appears when running; don't display a blank screen; display fictional account information instead of data from a real person"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "device-showcase-straight-on",
+      "rule": "Is every device shown straight on, not tilted, rotated or rendered in 3D?",
+      "source": {
+        "id": "APPLEMKT",
+        "section": "Custom Photography: straight-on product shots preferred; don't use extreme angles"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "device-showcase-relative-scale",
+      "rule": "Are devices of one kind drawn at one size, and devices of different kinds at their correct relative sizes?",
+      "source": {
+        "id": "APPLEMKT",
+        "section": "Product Images: maintain the correct relative product scale whenever multiple products are shown"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "device-showcase-legible-size",
+      "rule": "Is every device at least 200 px tall on a 1920 × 1080 slide?",
+      "source": {
+        "id": "APPLEMKT",
+        "section": "Minimum Size and Legibility: the minimum device size is no smaller than 200 px onscreen"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "device-showcase-one-look",
+      "rule": "Do all screens share one operating system look and one device style?",
+      "source": {
+        "id": "GDS",
+        "section": "Screenshots: one operating system and visual style across a set"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "device-showcase-labelled",
+      "rule": "Does each screen carry a short label (or a step name) in the same place for every device, saying what it shows?",
+      "source": {
+        "id": "GDS",
+        "section": "Figures: introduce a figure with a complete sentence"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "device-showcase-order",
+      "rule": "When the screens are steps of one flow, do they read left to right in the order of the flow?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups read left to right in order of importance"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 560 × 600 px: two phones 240 px wide and 480 px tall (above Apple's 200 px floor), 56 px apart, each under a label at 28 px on up to two lines (the smallest measured label, Uber Investor Day 2022 p. 35). A laptop or desktop with a phone needs 960 × 600 px. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "One device and four devices",
+      "expected": "One device is refused: use screenshot. Two to four sit in one row at one scale. More than four is refused: pick the four steps that make the point, or use picture grid."
+    },
+    {
+      "case": "Devices of different kinds",
+      "expected": "Draw a laptop, tablet and phone at their correct relative sizes, bottoms aligned; the phone may overlap the larger device's lower corner."
+    },
+    {
+      "case": "A long label",
+      "expected": "Wrap the label to two lines at the shared size; a third line is cut to its noun phrase."
+    },
+    {
+      "case": "A missing screen image",
+      "expected": "Keep the device outline with a neutral screen and report the missing image; never show a blank or lorem screen in a finished deck."
+    },
+    {
+      "case": "Overlapping for depth",
+      "expected": "Allowed only for three devices of one kind with the middle one in front and the side ones at no less than 84% of its height; labels then sit under each device, never on a screen."
+    }
+  ],
+  "measures": [
+    {
+      "id": "device-showcase-items",
+      "what": "Devices shown",
+      "how": "Count the device frame layers.",
+      "min": 2,
+      "max": 4,
+      "unit": "devices",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "device-showcase-height-share",
+      "what": "Tallest device relative to the block",
+      "how": "Divide the tallest device frame layer's height by the block's height. Multiply by 100.",
+      "min": 74.4,
+      "max": 95.7,
+      "unit": "%",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "device-showcase-same-scale",
+      "what": "Smallest device of a kind relative to the largest",
+      "how": "For devices of one kind, divide the smallest frame height by the largest. Multiply by 100.",
+      "min": 84.7,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. Below 100 only in the overlapping depth form (Uber p. 35, Intuit p. 117) and the slightly smaller third screen of Pinterest p. 32."
+    },
+    {
+      "id": "device-showcase-gutter-share",
+      "what": "Gap between devices relative to device width (side-by-side form)",
+      "how": "Subtract one device frame's right edge from the next one's left edge. Divide by the device width. Multiply by 100. Not computed for the overlapping form.",
+      "min": 20.8,
+      "max": 96.6,
+      "unit": "%",
+      "basis": "Observed min–max from the 3 side-by-side references (Uber pp. 67 and 59, Pinterest p. 32), min rounded down and max rounded up."
+    },
+    {
+      "id": "device-showcase-caption-size",
+      "what": "Device label size",
+      "how": "Read the label text layer's font size on a 1920 × 1080 slide.",
+      "min": 28.6,
+      "max": 48.0,
+      "unit": "px",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Uber raster pages estimated from cap height / 0.70 (about ±10%). Intuit p. 117 has no per-screen labels."
+    }
+  ]
+}

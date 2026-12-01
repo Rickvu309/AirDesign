@@ -13,6 +13,10 @@ export const samplePictures = {
   "artemis-ii-glover.jpg": "8b273f9b3bbbea9b88316933a1db9a5f640522ca7bd8255e8a54eb86c9440ac5",
   "artemis-ii-koch.jpg": "d8cbc50cc5dd90df6db421fb16be0c95b621f82cda3b882805dd6b619416a529",
   "artemis-ii-hansen.jpg": "788d60aeb7998f14b05c7f6361aecae88a7533acac4902c7b8176f0eeb4d65db",
+  "airdesign-home.png": "d838da3375738a7a4d25c0a75b68496766727c7447c79e903f520f4e779eb24b",
+  "airdesign-editor.png": "87a47fa7e08bdc481401518b42a78e2da316035cc63b8ab7a3c6d8616a04c0aa",
+  "airdesign-present.jpg": "9f749d5435c43789e8da7c48127f614ff3c32710258530a284a343c063177791",
+  "artemis-ii-clip.jpg": "dc7cfd27aa1ee7fcd4ff6b84cafe646e1f276a31ac6e89d129b63693d826d1c4",
 } as const
 
 const files: ReadonlyMap<string, string> = new Map(Object.entries(samplePictures).map(([file, asset]) => [asset, file]))

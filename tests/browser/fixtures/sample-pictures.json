@@ -70,5 +70,29 @@
     "source": "https://images.nasa.gov/details/jsc2023e0016436_alt2",
     "author": "Josh Valcarcel, NASA Johnson Space Center",
     "licence": "Public domain (US Government work, NASA)"
+  },
+  {
+    "file": "artemis-ii-clip.jpg",
+    "source": "https://images.nasa.gov/details/Artemis%20II%20Launches%20Astronauts%20to%20the%20Moon%20(Official%20NASA%20Recap)",
+    "author": "NASA, frame at 0:43.5 of “Artemis II Launches Astronauts to the Moon (Official NASA Recap)”",
+    "licence": "Public domain (US Government work, NASA)"
+  },
+  {
+    "file": "airdesign-home.png",
+    "source": "AirDesign, captured from the verify stack, own work",
+    "author": "AirDesign",
+    "licence": "Own work: AirDesign's the deck list showing fictional test decks, no real person's data"
+  },
+  {
+    "file": "airdesign-editor.png",
+    "source": "AirDesign, captured from the verify stack, own work",
+    "author": "AirDesign",
+    "licence": "Own work: AirDesign's the editor showing fictional test decks, no real person's data"
+  },
+  {
+    "file": "airdesign-present.jpg",
+    "source": "AirDesign, captured from the verify stack, own work",
+    "author": "AirDesign",
+    "licence": "Own work: AirDesign's present mode showing fictional test decks, no real person's data"
   }
 ]

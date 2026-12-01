@@ -1,0 +1,146 @@
+{
+  "name": "video",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show a clip as the evidence: a poster frame with one play mark, its title and length beside it. Use it when watching the clip makes the point better than a still.",
+  "references": [
+    {
+      "title": "ReCor Medical, sponsor presentation to the FDA Circulatory System Devices Panel, 22 August 2023 (Paradise ultrasound renal denervation)",
+      "url": "https://www.fda.gov/media/171684/download",
+      "page": 9,
+      "what was measured": "Procedure Overview: one full-bleed frame from the procedure animation covers the slide, over the slide title (Arial Bold 67.9 px, hidden under the frame); no play mark, no caption. Page 960 × 540 pt, k=2. Frame [0, 0, 1920, 1080]. That the frame is a clip is inferred from the slide (a full-bleed animation still under a section title), not confirmed by the PDF or the transcript. Measured video-width-share=100, video-aspect=1.78, video-play-share=null (none), video-caption-size=null."
+    },
+    {
+      "title": "Abbott, sponsor presentation to the FDA Circulatory System Devices Panel, 13 February 2024 (TriClip)",
+      "url": "https://www.fda.gov/media/176377/download",
+      "page": 6,
+      "what was measured": "TriClip Delivery System Designed for Tricuspid Valve: one frame from a 3D procedure animation, 1398 × 789 px (ink-trimmed on a render; the image box is 1810 × 807 with white margins), centred under the title band (Arial Bold 67.9 px); no play mark, no caption. Page 960 × 540 pt, k=2. Inferred to be a clip from the rendered animation still; not confirmed. Measured video-width-share=72.8, video-aspect=1.77, video-play-share=null, video-caption-size=null (the slide title, 67.9 px, names it). Block box [268, 252, 1666, 1041]."
+    },
+    {
+      "title": "Balance Ophthalmics, presentation to the FDA Ophthalmic Devices Panel, 21 March 2024 (combined core deck)",
+      "url": "https://www.fda.gov/media/177277/download",
+      "page": 13,
+      "what was measured": "CONFIRM Study, Direct Cannulation of Eye: one camera frame of the study set-up (laptop recording pressure traces), 1492 × 839 px, centred under the title (Calibri 72 px); no play mark, no caption. Page 960 × 540 pt, k=2. Inferred to be a video still from its motion blur and framing; not confirmed. Measured video-width-share=77.7, video-aspect=1.78, video-play-share=null, video-caption-size=null (the slide title names it). Block box [214, 204, 1706, 1044]."
+    }
+  ],
+  "rules": [
+    {
+      "id": "video-titled",
+      "rule": "Does a title or caption say what the clip shows or why it matters, as live text outside the frame?",
+      "source": {
+        "id": "GOVVIDEO",
+        "section": "Accessibility: make sure the video title describes the topic or purpose"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "video-holds-without-playing",
+      "rule": "Would the slide still make its point if the clip cannot play (in a PDF or offline): the title, a telling poster frame and the length are all visible?",
+      "source": {
+        "id": "GOVVIDEO",
+        "section": "Embedding: the title is used for the embed and will also show if the video cannot load"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "video-poster-is-evidence",
+      "rule": "Is the poster frame a moment from the clip that shows its subject, not a black, blank or title-card frame?",
+      "source": {
+        "id": "APPLEMKT",
+        "section": "Screen Content: don't display a blank screen"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "video-one-play-mark",
+      "rule": "Is there at most one play mark, centred on the frame and clear of the subject's face or the detail that matters?",
+      "source": {
+        "id": "GOVVIDEO",
+        "section": "Embedding: an embedded video shows as a player; the mark itself rests on no published rule, and 3 of 3 references show none (D-SHOW-2)"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "video-own-aspect",
+      "rule": "Is the frame drawn at the clip's own aspect (usually 16:9), never stretched or squashed?",
+      "source": {
+        "id": "REF-FDA-CSDP-2024-02-13-ABBOTT",
+        "section": "p. 6, frame 1398 × 789 px (1.77). Observed in 3 of 3 references (1.77-1.78)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "video-captioned",
+      "rule": "If the clip has speech, does the caption or a note say it carries captions, or a transcript is offered?",
+      "source": {
+        "id": "WCAG-CAPTIONS",
+        "section": "SC 1.2.2 Captions (Prerecorded), Level A: captions are provided for all prerecorded audio content in synchronized media"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 480 × 330 px: a 16:9 frame 480 × 270 px with a play mark of at least 48 px and one caption line at 22 px (the smallest caption on the picture with caption card). Convention: the references fill 73-100% of the slide width and show no smaller frame. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "A clip with no poster frame",
+      "expected": "Take a frame from the clip at the moment named in the caption; a black or title-card frame is refused."
+    },
+    {
+      "case": "A long caption",
+      "expected": "Keep the caption to two lines with the length (such as \"0:42\") at its end; a longer caption is cut to its claim."
+    },
+    {
+      "case": "Export to PDF",
+      "expected": "Draw the poster frame, play mark, title and length unchanged, so the page reads without playback."
+    },
+    {
+      "case": "Several clips",
+      "expected": "Refuse and point to picture grid with each clip's poster as a picture; one block holds one clip."
+    },
+    {
+      "case": "A portrait clip",
+      "expected": "Draw the frame at the clip's own portrait aspect, height-limited to the box, and set the caption beside it."
+    }
+  ],
+  "measures": [
+    {
+      "id": "video-aspect",
+      "what": "Frame aspect",
+      "how": "Divide the poster frame layer's width by its height.",
+      "min": 1.77,
+      "max": 1.78,
+      "unit": "ratio",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up (16:9)."
+    },
+    {
+      "id": "video-width-share",
+      "what": "Frame width relative to the slide",
+      "how": "Divide the poster frame layer's width by the slide width. Multiply by 100.",
+      "min": 72.8,
+      "max": 100.0,
+      "unit": "%",
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up: the clip is the slide."
+    },
+    {
+      "id": "video-caption-size",
+      "what": "Caption size",
+      "how": "Read the caption text layer's font size on a 1920 × 1080 slide.",
+      "min": 22.1,
+      "max": 43.9,
+      "unit": "px",
+      "basis": "Borrowed from the picture with caption card (5 measured references): a poster frame is a picture with its caption. The 3 video references name the clip in the slide title and carry no caption."
+    },
+    {
+      "id": "video-play-share",
+      "what": "Play mark size relative to the frame",
+      "how": "Divide the play mark layer's diameter by the frame height. Multiply by 100.",
+      "min": 12.0,
+      "max": 20.0,
+      "unit": "%",
+      "basis": "Convention, no published source: large enough to read as a control, small enough to leave the subject clear."
+    }
+  ]
+}
