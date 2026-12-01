@@ -144,7 +144,8 @@
     "color.ramp.diverging.5": "accent1",
     "part.logo.plate.fill": "{color.text.default}",
     "part.logo.plate.ink": "{color.text.onEmphasis}",
-    "part.logo.plate.inkMuted": "{color.series.muted}"
+    "part.logo.plate.inkMuted": "{color.series.muted}",
+    "color.ramp.empty": "text-45"
   },
   "variants": {
     "briefing": {

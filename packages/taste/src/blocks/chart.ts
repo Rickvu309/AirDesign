@@ -131,6 +131,7 @@ export type KeyEntry = {
   readonly words: string
   readonly name: string
   readonly swatch: Readonly<Record<string, unknown>>
+  readonly mark?: "segment" | "heat-cell"
 }
 
 export function swatchKey(entries: readonly KeyEntry[], kit: Kit): LayoutFrame {
@@ -147,7 +148,7 @@ export function swatchKey(entries: readonly KeyEntry[], kit: Kit): LayoutFrame {
         wrap: true,
       },
     },
-    children: entries.map(({ key, words, name, swatch }) => ({
+    children: entries.map(({ key, words, name, swatch, mark = "segment" }) => ({
       type: "frame",
       name: `Key: ${key}`,
       props: {
@@ -155,11 +156,7 @@ export function swatchKey(entries: readonly KeyEntry[], kit: Kit): LayoutFrame {
         layout: { mode: "row", gap: "{space.100}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
       },
       children: [
-        kit.part(
-          "segment",
-          { ...swatch, name: `Swatch: ${key}` },
-          { box: swatchBox, sizing: { w: "fixed", h: "fixed" } },
-        ),
+        kit.part(mark, { ...swatch, name: `Swatch: ${key}` }, { box: swatchBox, sizing: { w: "fixed", h: "fixed" } }),
         kit.part("label", { name, text: words, size: "caption" }, { sizing: { w: "hug", h: "hug" } }),
       ],
     })),

@@ -1,0 +1,153 @@
+{
+  "name": "heat map",
+  "kind": "block",
+  "layout": "grid",
+  "job": "A grid of cells coloured by one measure across two sets of categories, rows and columns. Use it when the reader should find a pattern, cluster or outlier across many cells; use a table or a bar chart when the point is an exact comparison of a few values.",
+  "references": [
+    {
+      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
+      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "page": 13,
+      "what was measured": "Printed slide 12. Page [960, 540] pt fitted at 2 px/pt to 1920 x 1080. Four statements (rows) by seven countries (columns), share agreeing printed in every cell. Cells are circles 77.7 px across on a column pitch of 113.9 px and a row pitch of 141.2 px; values 32.0 px, 0.41 of the cell; row statements 26 px. Three colour steps, green below, grey near and red above the Total True-Luxury column, which stands apart uncoloured at 36 px. Columns grouped by outlook under tinted bands that carry the takeaway (China and Middle East optimistic; US, Japan and EU pessimistic)."
+    },
+    {
+      "title": "McKinsey & Company, SDG Guide for Business Leaders (Denmark, 2019)",
+      "url": "https://vl.dk/wp-content/uploads/2019/06/McKinsey-SDG-Practical-Guide.pdf",
+      "page": 13,
+      "what was measured": "Page [720, 405] pt fitted at 2.667 px/pt to 1920 x 1080. Initiatives counted by value lever (13 rows in 4 named groups) and SDG (17 numbered columns, each with a named colour tag). Cells 59.8 x 45.1 px on a column pitch of 70.7 px and a row pitch of 50.2 px; counts 21.4 px in every cell, 0.47 of the cell height; a dash for zero. One grey sequential scale for the whole grid with a key \"Greatest potential ... Least potential\"; the Total row and column are set apart by a gap and a darker fill with white figures."
+    },
+    {
+      "title": "McKinsey & Company, SDG Guide for Business Leaders (Denmark, 2019), focus version",
+      "url": "https://vl.dk/wp-content/uploads/2019/06/McKinsey-SDG-Practical-Guide.pdf",
+      "page": 46,
+      "what was measured": "Same grid and geometry as page 13 (cells 59.8 x 45.1 px, counts 21.4 px). The two rows the title names (Innovation and new products, Talent management) keep their scale; the other eleven rows are faded to near white, so the eye lands on the two. Shows focus by muting the rest of one heat map."
+    },
+    {
+      "title": "McKinsey & Company, keynote at Singapore International Energy Week 2025 (McKinsey Global Energy Perspective 2025)",
+      "url": "https://www.siew.gov.sg/content/dam/siew-web/docs/default-source/presentations/mckinsey-x-siew-keynote-presentation_rahul-gupta1e594846-0399-4ff2-a65c-ee705dc6d2e6.pdf",
+      "page": 5,
+      "what was measured": "Page [960, 540] pt fitted at 2 px/pt to 1920 x 1080. Seven regions by five sectors, electricity demand growth to 2050. Cells 228 x 41 px on a column pitch of 270.6 px and a row pitch of 73.1 px; no values in the cells; a five-step key with a range per step (<10%, 10-20%, 20-30%, 30-40%, >40%) on 27 px swatches; row labels 31.9 px. Light means high on the dark background. The CAGR column stands apart, uncoloured. Fault seen: some cells are grey, a tint the key does not name."
+    },
+    {
+      "title": "J.P. Morgan Asset Management, Guide to the Markets, U.S., 4Q 2026 (data as of September 30, 2026)",
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/market-insights/guide-to-the-markets/mi-guide-to-the-markets-us.pdf",
+      "page": 50,
+      "what was measured": "Printed page 50, Global economic activity momentum. Page [720, 540] pt fitted at 2 px/pt to 1440 x 1080. Composite PMI for 16 rows (Global, sectors, DM/EM, eight developed and three emerging economies) in four groups, by about 79 quarters from 2007. Cells abut with no gap: rows 39 px tall on a 38 px pitch, quarter columns 14.4 px wide; groups separated by 12 px. Diverging scale whose middle the note states: colours are based on PMI relative to the 50 level. Latest two months printed in a separate boxed column at 12.3 px; a dash where a reading is missing. Fault seen: red-green pairing."
+    }
+  ],
+  "rules": [
+    {
+      "id": "heat-pattern-job",
+      "rule": "Does the slide ask the reader to see a pattern, cluster or outlier across the grid, rather than to compare a few exact values that a table or bar chart would show more precisely?",
+      "source": {
+        "id": "FT",
+        "section": "Correlation: XY heatmap (\"A good way of showing the patterns between 2 categories of data, less effective at showing fine differences in amounts.\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "heat-one-scale",
+      "rule": "Is the whole grid coloured on one scale for one measure, so a colour means the same value in every row and column, with no row or column scaled on its own?",
+      "source": {
+        "id": "DW-HEATMAP-TABLES",
+        "section": "Introducing heatmaps for Datawrapper tables (the gradient spans the table's minimum to maximum unless a custom minimum, centre and maximum is set). Observed in 5 of 5 references."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "heat-midpoint",
+      "rule": "If the colours run two ways from a middle, is that middle a meaningful value stated on the slide (zero, 50, an average, a target, or a total shown beside the grid) and drawn in the most neutral tint?",
+      "source": {
+        "id": "WILKE-FDV-COLOR",
+        "section": "4.2 Color to represent data values (use a diverging scale only around a meaningful midpoint such as zero or 50%, shown in a light colour; diverging scales need to be balanced)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "heat-values-readable",
+      "rule": "Can the reader get each cell's value from the slide, either printed in the cell or read off a key with a few labelled steps, rather than guessed from a continuous gradient alone?",
+      "source": {
+        "id": "EU-DVG-COLOUR-GUIDE",
+        "section": "Colour: guidelines (\"colour is a weak channel for decoding data. If you want readers to get access to the data values, provide other or additional encodings\"). Settles the sources' split for slides: a static slide has no tooltip (DW-HEATMAP-TABLES, academy), so values are printed or binned with a labelled key. 4 of 5 references comply."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "heat-order",
+      "rule": "Are rows and columns in a visible order: a natural order (time, a numbered list, a scale) kept as it is, otherwise sorted by value or grouped under named headings so similar rows sit together?",
+      "source": {
+        "id": "ATL-HEATMAP",
+        "section": "Best practices: Sort levels by similarity or value (with no inherent order, order the categories to show the pattern, commonly by average value)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "heat-totals-apart",
+      "rule": "If the grid shows a total row or column or a latest-value column, is it set apart from the coloured cells (left uncoloured, boxed or separated by a gap) so it does not take part in the scale?",
+      "source": {
+        "id": "REF-BCG-ALTAGAMMA-2023",
+        "section": "PDF p. 13, the Total True-Luxury column printed apart and uncoloured. Observed in 5 of 5 references (SDG Guide totals behind a gap, the SIEW CAGR column, the Guide to the Markets latest-value box)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "heat-focus",
+      "rule": "When the title names some rows, columns or cells, are those set apart (outlined, banded, or the rest muted) so the eye lands on them first?",
+      "source": {
+        "id": "REF-MCK-SDG-GUIDE-2019",
+        "section": "PDF p. 46, the two rows the title names keep their colours and the other eleven are faded; PDF p. 13 is the same grid with no focus. Observed in 2 of 5 references (also the Altagamma column bands); the rest carry no named subset."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "heat-size-limit",
+      "rule": "Does the grid hold at most about 16 rows and 20 named columns (a time axis may run longer), with larger sets split into named groups or across slides?",
+      "source": {
+        "id": "REF-JPM-GTM-US-2026Q4",
+        "section": "Printed page 50, 16 rows in four groups by about 79 quarters, the largest grid in the references; the SDG Guide grid is 13 rows by 17 columns."
+      },
+      "basis": "measured, no published source"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box, 860 x 360 px",
+      "expected": "Declare a minimum of 860 x 360 px for a 4 x 4 grid, the smallest grid where a heat map beats a table. Width: a row label column for a 14-character name at 20 px (14 x 0.55 x 20 = 154 px, plus 48 px for real fonts, so 200 px), a 16 px gutter, and four columns on a 160 px pitch, each sized to its header word (10 characters x 11 px = 110 px, plus 48 px), which also holds a 20 px value such as \"100%\" (44 px). Height: a 40 px key, two header lines of 24 px, four rows of a 44 px cell (a 20 px value at 0.45 of the cell) plus a 6 px gap, and a 30 px source line, about 330 px. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Two items, or fewer than about 3 x 3 cells",
+      "expected": "Refuse the heat map. A handful of values reads better as a table, or as a grouped bar chart when the values must be compared exactly."
+    },
+    {
+      "case": "The most items",
+      "expected": "Up to about 16 rows by 20 named columns with values printed, as in the SDG Guide (13 x 17). A time axis may run to about 80 periods as thin abutting cells with no values, as in the Guide to the Markets PMI grid. Beyond that, group the rows under named headings, split across slides, or use a calendar heat map or small multiples."
+    },
+    {
+      "case": "Long row or column names",
+      "expected": "Wrap row names on word boundaries inside the label column, up to two lines, and let the row grow. Wrap column headers to at most three lines; when they are still too long, number the columns and name each number in a header tag or note, as the SDG Guide does. Never shrink names below the chart label size or rotate them."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Draw the cell in a tint that is not on the scale (white or hatched) and write a dash or \"n/a\", explained in a note, as the Guide to the Markets does. Never give a missing cell the lowest colour of the scale."
+    },
+    {
+      "case": "Columns in different units (shares, miles, counts)",
+      "expected": "Refuse one heat map: one colour cannot mean the same value across units. Use a table with the values printed, or one heat map per measure."
+    },
+    {
+      "case": "Values with no ranking, such as yes, no and partly",
+      "expected": "Refuse the heat map; categories without an order are status marks. Use a scorecard or plan table with a labelled mark per cell."
+    }
+  ],
+  "measures": [
+    {
+      "id": "heat-value-size",
+      "what": "Printed value size against the cell height",
+      "how": "Divide the font size of a cell's value text layer by the height of its heat cell layer, at 1920 x 1080.",
+      "min": 0.41,
+      "max": 0.48,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Observed range in the references that print values in the cells: Altagamma 32.0 / 77.7 = 0.41, SDG Guide 21.4 / 45.1 = 0.47 (pages 13 and 46), min rounded down and max rounded up. Thin: two decks; the SIEW and Guide to the Markets grids print no values in their cells, and cell gaps ran from 0 (Guide to the Markets) to 0.82 of the cell height (Altagamma), too wide a spread to set a range."
+    }
+  ]
+}

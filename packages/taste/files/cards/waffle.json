@@ -1,0 +1,150 @@
+{
+  "name": "waffle",
+  "kind": "block",
+  "layout": "grid",
+  "job": "A ten-by-ten grid of equal cells, some filled, so one whole-number percentage is easy to feel: each cell is one point. Use it for a key share the slide is built around, alone or as a few waffles side by side on the same grid; use a bar or a table for many shares or for precise ones.",
+  "references": [
+    {
+      "title": "Urban Institute Data Visualization Style Guide, Unit and Waffle Charts example: State of Business Ownership, by Race and Ethnicity",
+      "url": "https://urbaninstitute.github.io/graphics-styleguide/img/waffle-chart.png",
+      "page": 1,
+      "what was measured": "Published exemplar figure, not a slide (image 1890 x 1348 px). Four 10 x 10 waffles side by side (Adults, Employer firms, Employees, Sales), each 381 px wide, 75 px apart, on one grid, with one colour per group in the same order in every waffle and one key below. Cells 35.5 x 50.5 px (width over height 0.70), gaps 3 px across and 2-3 px down, 0.085 of the cell width. Filled row by row from the top left. Shares written under each waffle in a sentence. Six categories in each waffle, more than the card allows."
+    },
+    {
+      "title": "Arnold Platon, National beats European (turnout, Eurostat data), the waffle example chosen by the data.europa.eu Data Visualisation Guide (Alternatives to pie charts)",
+      "url": "https://data.europa.eu/apps/data-visualisation-guide/alternatives-to-pie-charts",
+      "page": 1,
+      "what was measured": "Published exemplar figure chosen by the EU Publications Office guide, not a slide (image 2570 x 2805 px). 27 small 10 x 10 waffles, one per member state, each about 300 px wide on one grid and one colour code. Cells 29 x 29 px, square, gaps 1-2 px, 0.03-0.07 of the cell width. Each waffle labelled with its country and both shares in figures. Three filled categories plus the empty remainder."
+    },
+    {
+      "title": "Urban Institute Data Visualization Style Guide, Unit and Waffle Charts example: State/Territory Priority Policies (2022)",
+      "url": "https://urbaninstitute.github.io/graphics-styleguide/img/unit-chart.png",
+      "page": 1,
+      "what was measured": "Published exemplar unit chart, not a waffle and not a slide (image 1956 x 1316 px). Six columns of unit squares, one square per state or territory, stacked from the bottom, with the count printed above each column and a note giving the whole (56). Square cells about 58 px with 4 px gaps, 0.07 of the cell width. Three shades of one hue for three ordered categories, keyed above. Shows the unit cousin of the waffle: when a cell is one item, not one point, say so."
+    }
+  ],
+  "rules": [
+    {
+      "id": "waf-one-share",
+      "rule": "Does each waffle show a share of one whole, a whole-number percentage between 0 and 100, never a value above 100% or a fraction of a point?",
+      "source": {
+        "id": "CDC-COVE-WAFFLE",
+        "section": "Best Practices: Do use \"To visualize whole number percentages\"; Don't use \"For visualizing precise percentages with fractions of a percent\" or \"For values that exceed 100%\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "waf-hundred-cells",
+      "rule": "Is the grid ten by ten, so each cell is one percentage point, with every cell the same size and shape?",
+      "source": {
+        "id": "URB",
+        "section": "Unit and Waffle Charts (a waffle chart is a unit chart \"arranged in a 10x10 grid, so each object represents a single percentage point\"; units are small and equal-sized)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "waf-whole-cells",
+      "rule": "Is every cell either filled or empty, with no cell partly filled?",
+      "source": {
+        "id": "FT",
+        "section": "Magnitude: Isotype (pictogram) (\"use only with whole numbers (do not slice off an arm to represent a decimal)\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "waf-fill-order",
+      "rule": "Do the filled cells run in one reading order from one corner, row by row or column by column, so each category forms one unbroken block?",
+      "source": {
+        "id": "URB",
+        "section": "Unit and Waffle Charts / Style tips (fill in a natural reading order, \"typically left-to-right or top-to-bottom\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "waf-few-categories",
+      "rule": "Does one waffle show at most four categories, counting the empty remainder?",
+      "source": {
+        "id": "NHSBSA-CHART-TYPES",
+        "section": "How many categories to compare (do not compare more than 4 categories). Urban's Style tips ask to limit categories with no number; Urban's own example has six."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "waf-same-grid",
+      "rule": "When waffles sit side by side, do they share one grid size, one cell size and one colour per category, in the same order in each?",
+      "source": {
+        "id": "CDC-COVE-WAFFLE",
+        "section": "Additional Guidance (grouped waffles invite comparison, so all in a group are the same chart type with the same denominator). Observed in 3 of 3 references."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "waf-share-written",
+      "rule": "Is each share also written as a number beside or under its grid, so no one has to count cells?",
+      "source": {
+        "id": "URB",
+        "section": "Unit and Waffle Charts / Style tips (labels go inside or to the side of the shapes). Observed in 3 of 3 references."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "waf-key-figure",
+      "rule": "Is the waffle kept for a key figure the title or caption names, rather than drawn for a minor number or for every number on the slide?",
+      "source": {
+        "id": "CDC-COVE-WAFFLE",
+        "section": "Additional Guidance (\"Reserve waffles and gauges for key data points.\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box, 560 x 400 px",
+      "expected": "Declare a minimum of 560 x 400 px, or half the 4:3 body box if that is larger, for one or two waffles. A grid needs cells no smaller than the 22 px label scale so it reads as cells, not texture: 10 x 22 + 9 x 2 = 238 px. Two grids and a 48 px gap take 524 px. Under each, a caption at 20 px wraps inside 238 px on word boundaries (the longest word, 12 characters, is 132 px, plus 48 px for real fonts, 180 px). Height: the grid 238 px, a share in figures at 48 px, two caption lines of 24 px and a 30 px key, about 380 px. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Two waffles",
+      "expected": "Set them side by side on one grid size with the same colours and category order, each with its share written under it and one key for both."
+    },
+    {
+      "case": "The most items",
+      "expected": "Up to four waffles in a row at the minimum cell size; the references set four side by side, or many small ones as a reference grid. For more shares, or for shares that must be compared closely, use a bar chart; a large grid of small waffles turns into texture."
+    },
+    {
+      "case": "Long category names or captions",
+      "expected": "Put category names in one key and wrap each waffle's caption under it on word boundaries, at most three lines (the CDC's older template caps supporting text at three lines). Never shrink the grid to make room for text."
+    },
+    {
+      "case": "A missing value",
+      "expected": "Draw the empty grid with \"No data\" in place of the share and say why in a note; never show an empty grid that reads as 0%."
+    },
+    {
+      "case": "A share that is not a whole number, or above 100%",
+      "expected": "Round to whole points and say so in a note when the rounding does not change the message; refuse a value above 100% or one whose point is a fraction of a percent, and use a KPI or a bar instead."
+    },
+    {
+      "case": "A count of items rather than a percentage (1 in 5, 56 states)",
+      "expected": "Refuse the 10 x 10 waffle and use a pictogram, where one cell or icon is one item and a note states the whole."
+    }
+  ],
+  "measures": [
+    {
+      "id": "waf-gap-share",
+      "what": "Gap between neighbouring cells as a share of the cell width",
+      "how": "Divide the gap between two adjacent heat cell layers in a row by the cell layer's width.",
+      "min": 0.03,
+      "max": 0.09,
+      "unit": "ratio",
+      "basis": "Measured, no published source. data.europa.eu example 1-2 / 29 = 0.03-0.07, Urban unit chart 4 / 58 = 0.07, Urban waffle 3 / 35.5 = 0.085; min rounded down, max rounded up. Thin: three published exemplar figures, no slide; no consulting, investor or statistics-office slide with a waffle was found in about 650 scanned decks."
+    },
+    {
+      "id": "waf-cell-shape",
+      "what": "Cell width over cell height",
+      "how": "Divide a heat cell layer's width by its height.",
+      "min": 0.7,
+      "max": 1.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Urban waffle 35.5 / 50.5 = 0.70; data.europa.eu example and Urban unit chart 1.0 (square, as the data.europa.eu guide says cells usually are). Thin: three exemplar figures."
+    }
+  ]
+}

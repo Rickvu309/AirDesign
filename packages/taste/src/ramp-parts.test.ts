@@ -51,6 +51,29 @@ describe("the heat cell", () => {
           }
     })
 
+  it("leaves a missing cell blank, outlined and unfilled, when asked for no dash", () => {
+    const drawn = drawnPart(
+      (kit) => kit.part("heat-cell", { name: "Cell", fill: "missing", missing: "blank" }, cellBox),
+      looks[0]!,
+    )
+    const cell = drawn.layer("Cell")
+    expect(drawn.problems).toEqual([])
+    expect(doom.propOf(cell.stored, "text")).toBeUndefined()
+    expect(fillOf(cell.stored)).toMatchObject({ color: { var: "background" } })
+    expect(doom.propOf(cell.stored, "strokes")).toHaveLength(1)
+  })
+
+  it("draws an empty cell on the surface with an outline readable against it", () => {
+    for (const look of looks) {
+      const drawn = drawnPart((kit) => kit.part("heat-cell", { name: "Cell", fill: "empty" }, cellBox), look)
+      const cell = drawn.layer("Cell")
+      expect(drawn.problems, look.label).toEqual([])
+      expect(doom.propOf(cell.stored, "text"), look.label).toBeUndefined()
+      expect(fillOf(cell.stored), look.label).toMatchObject({ color: { var: "background" } })
+      expect(doom.propOf(cell.stored, "bound")?.["strokes.0.color"], look.label).toBe("part.heat-cell.empty")
+    }
+  })
+
   it("refuses a fill off the ramps, naming the field", () => {
     expect(refusal("heat-cell", { fill: "sequential 6" })).toMatchObject({ field: "fill" })
     expect(refusal("heat-cell", { fill: "rainbow 1" })).toMatchObject({ field: "fill" })
@@ -58,6 +81,23 @@ describe("the heat cell", () => {
 })
 
 describe("the color scale", () => {
+  it("writes the range each step stands for in its step, on wider steps, with no end words", () => {
+    const ranges = ["0–19%", "20–39%", "40–59%", "60–79%", "80–100%"]
+    for (const look of looks) {
+      const drawn = drawnPart(
+        (kit) => kit.part("color-scale", { name: "Scale", ramp: "sequential", labels: "steps", ranges }),
+        look,
+      )
+      expect(drawn.problems, look.label).toEqual([])
+      expect(rampSteps.map((n) => doom.propOf(drawn.layer(`Scale step ${String(n)}`).stored, "text")?.chars)).toEqual(
+        ranges,
+      )
+      const plain = drawnPart((kit) => kit.part("color-scale", { name: "Scale", ramp: "sequential" }), look)
+      expect(drawn.layer("Scale steps").box.w, look.label).toBeGreaterThan(plain.layer("Scale steps").box.w)
+      expect(() => drawn.layer("Scale low"), look.label).toThrow()
+    }
+  })
+
   for (const look of looks)
     it(`keys a ramp's five steps with its end words under its ends, alone in ${look.label} with no problems`, () => {
       for (const ramp of ramps)
