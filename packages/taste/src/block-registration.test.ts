@@ -43,6 +43,14 @@ describe("block registration", () => {
     expect(unlisted).toEqual([])
   })
 
+  it("gives every need its own style switch test", () => {
+    expect(readdirSync(new URL("./block-style-switch/", import.meta.url)).toSorted()).toEqual(
+      Object.keys(listedBlocks)
+        .map((need) => `${need}.test.ts`)
+        .toSorted(),
+    )
+  })
+
   it.each(Object.entries(listedBlocks))("lists only %s blocks, in name order", (need, listed) => {
     const names = listed.map(({ name }) => name)
     expect(listed.filter((block) => block.need !== need).map(({ name }) => name)).toEqual([])

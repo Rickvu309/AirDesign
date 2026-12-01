@@ -1,11 +1,12 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, blocks, formats, placementRules, rebuildOf, startRules, styles, variablesOf } from "./index.js"
+import { blocksByNeed } from "../blocks/block-list.js"
+import type { Need } from "../blocks/needs.js"
+import { block, formats, placementRules, rebuildOf, startRules, styles, variablesOf } from "../index.js"
 
 const [wide, standard] = formats.map(({ size }) => size) as [doom.Props["size"], doom.Props["size"]]
 const measure = doom.measureWith({})
-const names = blocks().map(({ name }) => name)
 let edits = 0
 
 const by = () => {
@@ -110,37 +111,38 @@ function expectFresh(fold: doom.Doom, fresh: Placed, name: string, label: string
   expect(treeOf(fold, rootOf(fold, name)), `${name} ${label}`).toEqual(treeOf(fresh.fold, rootOf(fresh.fold, name)))
 }
 
-describe.each(names)("%s after a style or format switch", (name) => {
-  const placements = new Map<string, Placed>()
-  const rebuilds = new Map<string, Rebuild>()
+export const testStyleSwitches = (need: Need) =>
+  describe.each(blocksByNeed[need].map(({ name }) => name))("%s after a style or format switch", (name) => {
+    const placements = new Map<string, Placed>()
+    const rebuilds = new Map<string, Rebuild>()
 
-  const placed = ({ id, theme }: Style, size: doom.Props["size"]) =>
-    remembered(placements, `${id} ${String(size.w)}x${String(size.h)}`, () => {
-      const fold = doom.doomFromTree({
-        theme,
-        size,
-        slides: [{ name, children: [block(name, {}, { theme, size })] }],
-      }).doom
-      return { fold, painted: paintedOf(fold, name) }
-    })
+    const placed = ({ id, theme }: Style, size: doom.Props["size"]) =>
+      remembered(placements, `${id} ${String(size.w)}x${String(size.h)}`, () => {
+        const fold = doom.doomFromTree({
+          theme,
+          size,
+          slides: [{ name, children: [block(name, {}, { theme, size })] }],
+        }).doom
+        return { fold, painted: paintedOf(fold, name) }
+      })
 
-  const expectSwitched = (from: Placed, prop: "theme" | "size", value: unknown, fresh: Placed, label: string) => {
-    const after = switched(from.fold, prop, value)
-    expectPainted(after, fresh, from, name, label)
-    expectFresh(after, fresh, name, label)
-    expectFresh(rebuilt(after, name, rebuilds), fresh, name, `${label}, rebuilt`)
-  }
+    const expectSwitched = (from: Placed, prop: "theme" | "size", value: unknown, fresh: Placed, label: string) => {
+      const after = switched(from.fold, prop, value)
+      expectPainted(after, fresh, from, name, label)
+      expectFresh(after, fresh, name, label)
+      expectFresh(rebuilt(after, name, rebuilds), fresh, name, `${label}, rebuilt`)
+    }
 
-  it.each(styles)(
-    "paints and holds what a fresh placement does, also rebuilt, after $id switches to every other style",
-    (from) => {
-      for (const to of styles.filter((each) => each !== from))
-        expectSwitched(placed(from, wide), "theme", to.theme, placed(to, wide), `${from.id} to ${to.id}`)
-    },
-  )
+    it.each(styles)(
+      "paints and holds what a fresh placement does, also rebuilt, after $id switches to every other style",
+      (from) => {
+        for (const to of styles.filter((each) => each !== from))
+          expectSwitched(placed(from, wide), "theme", to.theme, placed(to, wide), `${from.id} to ${to.id}`)
+      },
+    )
 
-  it.each(styles)(
-    "paints and holds what a fresh placement does, also rebuilt, after $id switches from wide to 4:3",
-    (from) => expectSwitched(placed(from, wide), "size", standard, placed(from, standard), `${from.id} wide to 4:3`),
-  )
-})
+    it.each(styles)(
+      "paints and holds what a fresh placement does, also rebuilt, after $id switches from wide to 4:3",
+      (from) => expectSwitched(placed(from, wide), "size", standard, placed(from, standard), `${from.id} wide to 4:3`),
+    )
+  })
