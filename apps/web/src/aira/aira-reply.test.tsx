@@ -2,7 +2,8 @@ import { airaFontRequest } from "@/copy/aira-copy"
 import { catalog, projectTools } from "@airdesign/catalog"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import type { AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
+import { readSavedChat, restoredChat, savedChat } from "@/aira/aira-history"
+import { airaChat, airaStep, type AiraEnd, type AiraExchange, type AiraStep, type ToolState } from "@/aira/aira-loop"
 import { ExchangeView } from "@/aira/aira-reply"
 import { stepLine } from "@/aira/aira-steps"
 import { airaCopy } from "@/copy/aira-copy"
@@ -270,4 +271,169 @@ it("names the text Aira cannot shape and offers the Design panel", () => {
   expect(markup).toContain("None of the changes in this edit were applied.")
   expect(markup).toContain("You can remove auto layout in the Design panel.")
   expect(markup).not.toContain(airaCopy.retry)
+})
+
+describe("a reply Aira writes in Markdown", () => {
+  const element = (tag: string, text: string) => new RegExp(`<${tag}(?:\\s[^>]*)?>${text}</${tag}>`, "u")
+  const said = (text: string) => view(exchange([{ kind: "text", text }]))
+
+  it("shows emphasis, headings, lists, quotes and code as formatting instead of marks", () => {
+    const markup = said(
+      [
+        "## What changed",
+        "",
+        "The title is **shorter** and the subtitle is *quieter*.",
+        "",
+        "- Slide one",
+        "- Slide two",
+        "",
+        "1. Open the deck",
+        "2. Present it",
+        "",
+        "> Keep each title to one line.",
+        "",
+        "Set `fontSize` to 40.",
+        "",
+        "```",
+        "title.fontSize = 40",
+        "```",
+      ].join("\n"),
+    )
+    expect(markup).toMatch(element("h2", "What changed"))
+    expect(markup).toMatch(element("strong", "shorter"))
+    expect(markup).toMatch(element("em", "quieter"))
+    expect(markup).toMatch(/<ul[^>]*>\s*<li[^>]*>Slide one<\/li>\s*<li[^>]*>Slide two<\/li>\s*<\/ul>/u)
+    expect(markup).toMatch(/<ol[^>]*>\s*<li[^>]*>Open the deck<\/li>\s*<li[^>]*>Present it<\/li>\s*<\/ol>/u)
+    expect(markup).toMatch(/<blockquote[^>]*>\s*<p[^>]*>Keep each title to one line\.<\/p>\s*<\/blockquote>/u)
+    expect(markup).toMatch(element("code", "fontSize"))
+    expect(markup).toMatch(/<pre[^>]*><code[^>]*>title\.fontSize = 40\n?<\/code><\/pre>/u)
+    expect(markup).not.toMatch(/\*\*|## |```/u)
+  })
+
+  it("shows tables, struck words and checklists", () => {
+    const markup = said(
+      [
+        "| Slide | Change |",
+        "| --- | --- |",
+        "| 1 | Title |",
+        "",
+        "~~Draft~~ Final",
+        "",
+        "- [x] Title",
+        "- [ ] Chart",
+      ].join("\n"),
+    )
+    expect(markup).toMatch(/<table[^>]*>/u)
+    expect(markup).toMatch(element("th", "Slide"))
+    expect(markup).toMatch(element("td", "Title"))
+    expect(markup).toMatch(element("del", "Draft"))
+    const boxes = markup.match(/<input[^>]*type="checkbox"[^>]*>/gu) ?? []
+    expect(boxes).toHaveLength(2)
+    expect(boxes.filter((box) => box.includes('checked=""'))).toHaveLength(1)
+    expect(boxes.every((box) => box.includes('disabled=""'))).toBe(true)
+  })
+
+  it("opens a link in a new tab, written or bare", () => {
+    const markup = said("Read [the guide](https://airdesign.app/guide) or https://airdesign.app/help.")
+    expect(markup).toMatch(
+      /<a(?=[^>]*href="https:\/\/airdesign\.app\/guide")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>the guide<\/a>/u,
+    )
+    expect(markup).toMatch(
+      /<a(?=[^>]*href="https:\/\/airdesign\.app\/help")(?=[^>]*target="_blank")[^>]*>https:\/\/airdesign\.app\/help<\/a>/u,
+    )
+  })
+
+  it("keeps a footnote link on the reply instead of opening a new tab", () => {
+    const links = said("Revenue grew[^1].\n\n[^1]: Q3 report").match(/<a\b[^>]*href="#[^"]*"[^>]*>/gu) ?? []
+    expect(links).toHaveLength(2)
+    expect(links.filter((link) => link.includes("target="))).toEqual([])
+  })
+
+  it("links each footnote and its description to the reply that owns it", () => {
+    const markup = view(
+      exchange([
+        { kind: "text", text: "Revenue grew[^1].\n\n[^1]: Q3 report" },
+        { kind: "added", text: "And the quarter before?" },
+        { kind: "text", text: "Revenue was steady[^1].\n\n[^1]: Q2 report" },
+      ]),
+    )
+    const replies = markup.split('data-role="assistant"').slice(1)
+    expect(replies).toHaveLength(2)
+    const ids = [...markup.matchAll(/\sid="([^"]+)"/gu)].map((match) => match[1])
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const reply of replies) {
+      const targets = [...reply.matchAll(/href="#([^"]+)"/gu)].map((match) => match[1])
+      const description = reply.match(/aria-describedby="([^"]+)"/u)?.[1]
+      expect(targets).toHaveLength(2)
+      expect(description).toBeDefined()
+      for (const target of [...targets, description]) expect(reply).toContain(`id="${target}"`)
+    }
+  })
+
+  it("gives repeated references and notes with suffixed labels distinct targets", () => {
+    const markup = said("First[^source], second[^source], third[^source-2].\n\n[^source]: A\n[^source-2]: B")
+    const ids = [...markup.matchAll(/<a\b[^>]*\sid="([^"]+)"/gu)].map((match) => match[1])
+    const backLinks = [...markup.matchAll(/<a\b(?=[^>]*data-footnote-backref)[^>]*href="#([^"]+)"/gu)].map(
+      (match) => match[1],
+    )
+    expect(ids).toHaveLength(3)
+    expect(new Set(ids).size).toBe(3)
+    expect(backLinks).toEqual(ids)
+  })
+
+  it("keeps a line Aira breaks on its own line", () => {
+    expect(said("Title: Q3 results\nSubtitle: Revenue grew")).toMatch(
+      /Title: Q3 results<br\/>\s*Subtitle: Revenue grew/u,
+    )
+  })
+
+  it("runs no HTML, fetches no image and follows no script link from a reply", () => {
+    const markup = said(
+      [
+        "<script>alert(1)</script>",
+        "",
+        '<img src="https://tracker.example/pixel.png" onerror="alert(1)">',
+        "",
+        "![Revenue chart](https://tracker.example/chart.png)",
+        "",
+        "[Open](javascript:alert(1))",
+      ].join("\n"),
+    )
+    expect(markup).not.toMatch(/<(?:script|img|iframe)/u)
+    expect(markup).not.toMatch(/<[a-z][^>]*\son[a-z]+=/u)
+    expect(markup).not.toMatch(/="[^"]*tracker\.example/u)
+    expect(markup).not.toMatch(/="javascript:/u)
+    expect(markup).not.toMatch(/<a\b[^>]*>Open<\/a>/u)
+    expect(markup).toContain("Open")
+    expect(markup).toContain("Revenue chart")
+  })
+
+  it("formats a reply as it arrives, when it ends, and when the chat is restored", () => {
+    let chat = airaStep(airaChat("d1"), { type: "ask", text: "Shorten the title" })
+    for (const text of ["The title is **sh", "orter** now.\n\n- Slide", " one"])
+      chat = airaStep(chat, { type: "text", text })
+    const finished = airaStep(chat, { type: "end", end: "done" })
+    const read = readSavedChat(JSON.parse(JSON.stringify(savedChat(chat, { id: "c1", started: 1, updated: 2 }))), "d1")
+    const shown = [chat, finished, read && restoredChat(read)].map((each) => each?.exchanges.at(-1))
+    expect(shown.map((each) => each?.end)).toEqual(["working", "done", "stopped"])
+    for (const each of shown) {
+      const markup = each === undefined ? "" : view(each)
+      expect(markup).toMatch(element("strong", "shorter"))
+      expect(markup).toMatch(element("li", "Slide one"))
+    }
+  })
+
+  it("leaves the person's own words and step summaries as they were typed", () => {
+    const markup = view({
+      ...exchange([
+        { kind: "tool", id: "t1", name: "airdesign_execute", state: "done", summary: "made **Title** bold" },
+        { kind: "added", text: "Also *the* subtitle" },
+      ]),
+      asked: "Make **Title** bold",
+    })
+    expect(markup).toContain("Make **Title** bold")
+    expect(markup).toContain("Also *the* subtitle")
+    expect(markup).toContain("Made **Title** bold")
+    expect(markup).not.toMatch(/<(?:strong|em)\b/u)
+  })
 })

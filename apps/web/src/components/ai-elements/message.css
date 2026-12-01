@@ -1,0 +1,132 @@
+.message-response > * + *,
+.message-response blockquote > * + * {
+  margin-top: var(--space-8);
+}
+
+.message-response :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--type-dense);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.message-response :is(h1, h2) {
+  font-size: var(--type-section);
+}
+
+.message-response > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
+  margin-top: var(--space-16);
+}
+
+.message-response strong {
+  font-weight: 600;
+}
+
+.message-response del {
+  color: var(--muted-foreground);
+}
+
+.message-response a {
+  color: var(--primary-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--primary-35);
+  text-underline-offset: 2px;
+}
+
+.message-response a:hover {
+  text-decoration-color: currentColor;
+}
+
+.message-response :is(ul, ol) {
+  padding-inline-start: var(--space-16);
+}
+
+.message-response ul {
+  list-style: disc;
+}
+
+.message-response ul ul {
+  list-style: circle;
+}
+
+.message-response ol {
+  list-style: decimal;
+}
+
+.message-response li::marker {
+  color: var(--muted-foreground);
+}
+
+.message-response li + li,
+.message-response li > * + *,
+.message-response li > :is(ul, ol) {
+  margin-top: var(--space-4);
+}
+
+.message-response .task-list-item {
+  list-style: none;
+}
+
+.message-response .task-list-item input {
+  margin-inline-end: var(--space-8);
+  vertical-align: -2px;
+  accent-color: var(--primary);
+}
+
+.message-response blockquote {
+  padding-inline-start: var(--space-12);
+  border-inline-start: 2px solid var(--line);
+  color: var(--quiet);
+}
+
+.message-response code {
+  padding: 1px var(--space-4);
+  border-radius: var(--shape-segment);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+}
+
+.message-response pre {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--shape-control);
+  background: var(--muted);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-response pre code {
+  padding: 0;
+  background: none;
+}
+
+.message-response .message-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.message-response table {
+  border-collapse: collapse;
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+.message-response :is(th, td) {
+  padding: var(--space-4) var(--space-8);
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.message-response :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.message-response th {
+  font-weight: 600;
+}
+
+.message-response hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
