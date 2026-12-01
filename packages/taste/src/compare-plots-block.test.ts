@@ -154,10 +154,26 @@ describe("gap analysis", () => {
     }
   })
 
+  it("centres depot names and leaves more space between depots than between paired bars", () => {
+    const layers = layersOf("gap-analysis", theme, formats[0]!)
+    const box = (name: string) => layers.find((layer) => layer.name === name)!.box
+    const harborCurrent = box("Current bar: Harbor")
+    const harborTarget = box("Target bar: Harbor")
+    const northCurrent = box("Current bar: North")
+    const inside = harborTarget.y - harborCurrent.y - harborCurrent.h
+    const between = northCurrent.y - harborTarget.y - harborTarget.h
+    expect(between).toBeGreaterThan(inside)
+    for (const depot of ["Harbor", "North", "Central", "East"]) {
+      const name = box(`Outcome: ${depot}`)
+      const gap = box(`Gap: ${depot}`)
+      expect(name.y + name.h / 2).toBeCloseTo(gap.y + gap.h / 2)
+    }
+  })
+
   it("fits two paired outcomes at the smallest box and six in the slide body", () => {
     const rows = Array.from({ length: 6 }, (_, i) => [`Depot ${String(i + 1)}`, 25 + i, 40])
-    expect(() => placed("gap-analysis", { rows: rows.slice(0, 2) }, { w: 960, h: 344 })).not.toThrow()
-    expect(() => placed("gap-analysis", { rows }, { w: 960, h: 672 })).not.toThrow()
+    expect(() => placed("gap-analysis", { rows: rows.slice(0, 2) }, { w: 960, h: 400 })).not.toThrow()
+    expect(() => placed("gap-analysis", { rows }, { w: 960, h: 680 })).not.toThrow()
   })
 
   it("directs seven rows to the table block", () => {

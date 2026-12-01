@@ -78,8 +78,8 @@
   ],
   "range": [
     {
-      "case": "Smallest box, 960 × 344 px",
-      "expected": "Measured example text advances in 28 px shipped Geist: “Average processing time” 315 px, “Current 187 days” 211 px, “Target 90 days” 190 px, “97 days above target” 266 px. Use a shared measure gutter, 404 px for plotted values, difference annotation and spacing. The minimum leaves room for a difference label between the bars. Add 82 px of height for each row beyond two. Refuse a smaller box and name the minimum."
+      "case": "Smallest box, 960 × 400 px",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Average processing time” 315 px, “Current 187 days” 211 px, “Target 90 days” 190 px, “97 days above target” 266 px. Use a shared measure gutter, 404 px for plotted values, difference annotation and spacing. The minimum leaves room for a difference label between the bars. Add 70 px of height for each row beyond two. Refuse a smaller box and name the minimum."
     },
     {
       "case": "Two items",
