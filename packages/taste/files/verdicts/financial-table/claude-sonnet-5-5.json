@@ -1,0 +1,528 @@
+{
+  "block": "financial-table",
+  "definition": "sha256:4a405661bde5788315997eada487a1477e6bb08d0fb87f2f3bbb8704885429d1",
+  "checklist": "sha256:b3d7512b4fe907048461f30ee18368e2bc3345ae0c72bd2b2d0b780780648e4e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Net sales, cost of sales, gross profit, opex, operating profit, tax, net income; each subtotal below its lines."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Gross profit, operating profit and net income are bold; net income has a rule above."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "FY23, FY24, FY25 in parallel columns with headers."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' stated once in the header; no exceptions."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Detail lines are indented and subtotals flush left in bold."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "All deductions in parentheses."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Numbers share a right edge in each column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "All values to one decimal."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal below one appears."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No empty spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Operating profit nearly doubled in two years'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Operating profit goes 3.9 to 7.6, nearly double."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with operating profit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives company, statement, actual and fiscal years to 31 March."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Northwind Tools plc, USD millions and FY23 to FY25 actual are all shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on white."
+      }
+    },
+    "consulting": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Standard income statement order with subtotals below their lines."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Subtotals bold; net income ruled."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "FY23 to FY25 parallel columns."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' once at top left."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Indented detail lines under bold subtotals."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "Deductions consistently in brackets."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right-aligned columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Labels left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "One decimal everywhere."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No sub-one decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Operating profit 3.9 to 7.6."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Operating profit first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives company, statement, actual, fiscal years."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Entity, USD millions, FY23-FY25 actual shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark title, grey subtitle on white."
+      }
+    },
+    "editorial": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Statement order with subtotals under lines."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Bold subtotals and ruled net income."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "FY23 to FY25 parallel columns."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' once."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Indented detail lines."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "Brackets for all deductions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Shared right edges."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Labels left-aligned."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "One decimal throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No sub-one decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Operating profit 3.9 to 7.6."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Operating profit first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Company, statement, actual, fiscal years in subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Entity, unit and periods all identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey subtitle on cream."
+      }
+    },
+    "midnight": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Statement order with subtotals under lines."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Bold subtotals and light rule above net income."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "FY23 to FY25 parallel columns."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' once."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Indented details under bold subtotals."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "Brackets for deductions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right-aligned numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned labels."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "One decimal throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No sub-one decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White text on near-black navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Operating profit 3.9 to 7.6."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Operating profit first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has company, statement, actual, years."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Entity, unit, periods all shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey subtitle on dark."
+      }
+    },
+    "neutral": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Statement order with subtotals under lines."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Bold subtotals and ruled net income."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "FY23 to FY25 parallel columns."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' once."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Indented detail lines."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "Brackets for all deductions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Shared right edges."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned labels."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "One decimal throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No sub-one decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Operating profit 3.9 to 7.6."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Operating profit first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Company, statement, actual, years given."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Entity, unit, periods identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey subtitle on white."
+      }
+    },
+    "technical": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Statement order with subtotals under lines."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Bold subtotals and ruled net income."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "FY23 to FY25 parallel columns."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' once."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Indented details under bold subtotals."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "Brackets for deductions."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Right-aligned columns."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Left-aligned labels."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "One decimal throughout."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No sub-one decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "No spacer rows."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No missing values."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Operating profit 3.9 to 7.6."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Operating profit first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Company, statement, actual, years given."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Entity, unit, periods identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title, slate subtitle on near-white."
+      }
+    }
+  }
+}

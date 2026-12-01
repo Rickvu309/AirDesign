@@ -1,0 +1,255 @@
+import { BlockPropertyError, blockRules, filled, list, reference, text, whole, type Property } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import { rampFill } from "../ramps.js"
+import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+import { heatScale } from "./heat-scale.js"
+import { monthOf } from "./month-periods.js"
+import { fitTableWidth, none, ruledGrid, stacked, type RuledRow } from "./table.js"
+
+const rules = blockRules({
+  rows: 8,
+  months: 12,
+  standardMonths: 9,
+  mostSize: 999_999,
+  percent: 100,
+  digits: 1,
+  wideW: 1540,
+})
+const minimum = blockRules({ w: 1140, h: 550 })
+const advice = "Group cohorts by quarter or split the table across slides with the same elapsed periods."
+const blockName = "cohort-table"
+const missing = "—"
+const firstPaid = "First paid"
+const values = list(reference(null), [], rules.months)
+const date = filled("")
+const count = whole(1, rules.mostSize)
+
+type Cohort = { readonly start: string; readonly size: number; readonly rates: readonly (number | null)[] }
+
+const cohort: Property<Cohort> = {
+  type: "{ start: YYYY-MM, size: positive count, rates: one percentage per elapsed month, null for a missing reading }",
+  default: { start: "", size: 1, rates: [] },
+  accepts(value): value is Cohort {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return false
+    if (!("start" in value) || !("size" in value) || !("rates" in value)) return false
+    return (
+      Object.keys(value).every((key) => key === "start" || key === "size" || key === "rates") &&
+      date.accepts(value.start) &&
+      count.accepts(value.size) &&
+      value.size > 0 &&
+      values.accepts(value.rates)
+    )
+  },
+}
+
+const box = { x: 0, y: 0, rotation: 0, flipH: false, flipV: false } as const
+const scale = heatScale([0, rules.percent - 1], null, rules.digits)
+const number = new Intl.NumberFormat("en-US")
+
+function holder(
+  name: string,
+  row: number,
+  col: number,
+  width: `{${string}}`,
+  children: readonly Child[],
+  band: boolean,
+): LayoutFrame {
+  return {
+    type: "frame",
+    name,
+    props: {
+      box: { ...box, w: width, h: band ? "{sizing.cohortTable.row.h}" : 0 },
+      sizing: { w: "fixed", h: band ? "fixed" : "hug" },
+      cell: { row, col },
+      layout: {
+        ...stacked,
+        align: "center-left",
+        padding: { t: band ? 0 : "{space.025}", r: "{space.025}", b: "{space.025}", l: "{space.025}" },
+      },
+    },
+    children,
+  }
+}
+
+const columns = ["{sizing.cohortTable.start.w}", "{sizing.cohortTable.size.w}"] as const
+const monthWidth = "{sizing.cohortTable.month.w}"
+
+export const cohortTable = defineBlock({
+  name: blockName,
+  need: "prove",
+  purpose: "Compare retention by starting cohort and month since entry.",
+  guidance:
+    "Use one entry event and one retention definition for the whole table. Each cohort gives its start month, original size and a rate for each elapsed month, beginning the month after entry. Use null for a missing reading within an elapsed month. Leave future months out of the rate list. Use up to nine months on 4:3 or twelve on 16:9.",
+  layout: "grid",
+  minimum: ({ months }) => (months > rules.standardMonths ? { ...minimum, w: rules.wideW } : minimum),
+  props: {
+    title: text("Subscribers still active at month 3 rose from 62% to 77%", titleMeaning),
+    subtitle: text("", subtitleMeaning),
+    entry: filled(firstPaid, "header naming the shared event that starts a cohort"),
+    metric: filled("Subscribers still active", "what remains active, expressed as a share of the starting cohort"),
+    through: filled("2025-09", "last completed measurement month as YYYY-MM"),
+    months: whole(8, rules.months),
+    cohorts: list(
+      cohort,
+      [
+        { start: "2025-01", size: 428, rates: [79, 68, 62, 57, 52, 48, 46, 43] },
+        { start: "2025-02", size: 451, rates: [81, 71, 64, 59, 55, 51, 48] },
+        { start: "2025-03", size: 469, rates: [82, 72, 67, 63, 59, 55] },
+        { start: "2025-04", size: 512, rates: [86, 77, 70, 66, 64] },
+        { start: "2025-05", size: 536, rates: [88, 80, 74, 70] },
+        { start: "2025-06", size: 584, rates: [89, 82, 77] },
+      ],
+      rules.rows,
+      `a list of up to eight cohorts, each ${cohort.type}. ${advice}`,
+    ),
+  },
+  variants: [],
+  advice,
+  fit: (laid) => fitTableWidth(laid, advice),
+  build: ({ title, subtitle, entry, metric, through, months, cohorts }, kit) => {
+    if (cohorts.length === 0) throw new BlockPropertyError("cohorts", "Cohort table: give at least one cohort.")
+    const last = monthOf(blockName, "through", through)
+    const dated = cohorts
+      .map((cohort) => ({ ...cohort, at: monthOf(blockName, "cohorts", cohort.start) }))
+      .toSorted((a, b) => a.at - b.at)
+    if (new Set(dated.map(({ at }) => at)).size !== dated.length)
+      throw new BlockPropertyError(
+        "cohorts",
+        "Cohort table: combine cohorts that start in the same month or show them on separate slides.",
+      )
+    for (const { start, at, rates } of dated) {
+      const elapsed = Math.min(months, last - at)
+      if (elapsed < 0 || rates.length !== elapsed)
+        throw new BlockPropertyError(
+          "cohorts",
+          `Cohort table: give ${start} one rate per elapsed month through ${through}, up to ${String(months)}. Use null for a missing reading and omit months that have yet to elapse.`,
+        )
+      if (rates.some((rate) => rate !== null && (rate < 0 || rate > rules.percent)))
+        throw new BlockPropertyError(
+          "cohorts",
+          "Cohort table: use percentages between 0 and 100, with one starting denominator per cohort.",
+        )
+    }
+    const digits = Math.min(rules.digits, digitsOf(dated.flatMap(({ rates }) => rates)))
+    const headers = [entry, "Count", ...Array.from({ length: months }, (_, at) => `M${String(at + 1)}`)]
+    const widths = headers.map((_, at) => columns[at] ?? monthWidth)
+    const rows: readonly RuledRow[] = [
+      {
+        key: "Header",
+        kind: "head",
+        cells: (row) =>
+          headers.map((text, col) =>
+            holder(
+              `Heading: ${String(col)}`,
+              row,
+              col,
+              widths[col]!,
+              [
+                kit.part("label", {
+                  name: `Column: ${String(col)}`,
+                  text: `**${text}**`,
+                  size: "caption",
+                  emphasis: "muted",
+                  align: col === 0 ? "left" : "center",
+                }),
+              ],
+              false,
+            ),
+          ),
+      },
+      ...dated.map(({ start, size, rates }): RuledRow => ({
+        key: start,
+        kind: "body",
+        cells: (row) => [
+          holder(
+            `Cohort: ${start}`,
+            row,
+            0,
+            columns[0],
+            [kit.part("label", { name: `Start: ${start}`, text: start.trim(), size: "caption" })],
+            true,
+          ),
+          holder(
+            `Size: ${start}`,
+            row,
+            1,
+            columns[1],
+            [
+              kit.part("label", {
+                name: `Starting count: ${start}`,
+                text: number.format(size),
+                size: "caption",
+                align: "center",
+              }),
+            ],
+            true,
+          ),
+          ...rates.map((rate, at) => {
+            const key = `${start} · ${String(at + 1)}`
+            return holder(
+              `Month: ${key}`,
+              row,
+              at + columns.length,
+              monthWidth,
+              [
+                kit.part("heat-cell", {
+                  name: rate === null ? `Missing: ${key}` : `Rate: ${key}`,
+                  value: rate === null ? "" : `${rate.toFixed(digits)}%`,
+                  fill: rate === null ? "missing" : rampFill(scale.ramp, scale.stepOf(rate)),
+                }),
+              ],
+              true,
+            )
+          }),
+        ],
+      })),
+    ]
+    const grid = ruledGrid(
+      kit,
+      "Cohorts",
+      widths.map(() => "hug"),
+      rows,
+    )
+    const key: LayoutFrame = {
+      type: "frame",
+      name: "Retention key",
+      props: {
+        sizing: { w: "fill", h: "hug" },
+        layout: { mode: "row", gap: "{space.150}", padding: none, align: "center-left" },
+      },
+      children: [
+        kit.part("color-scale", { low: "0%", high: "100%" }),
+        {
+          type: "frame",
+          name: "Retention notes",
+          props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
+          children: [
+            kit.part("label", { name: "Retention measure", text: metric, size: "caption" }),
+            kit.part("label", {
+              name: "Cohort timing",
+              text: `M1 = first month after ${entry === firstPaid ? "first payment" : "cohort start"} · Blank = future · ${missing} = no reading`,
+              size: "caption",
+              emphasis: "muted",
+            }),
+          ],
+        },
+      ],
+    }
+    return {
+      type: "frame",
+      name: "Cohort table",
+      props: {
+        box: { ...box, w: "{layout.region.body.w}", h: "{sizing.cohortTable.minimum.h}" },
+        sizing: { w: "fixed", h: "hug" },
+        layout: { ...stacked, gap: "{space.050}" },
+      },
+      children: [
+        ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "smaller" })]),
+        ...(subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: subtitle })]),
+        { ...grid, props: { ...grid.props, sizing: { w: "hug", h: "hug" } } },
+        key,
+      ],
+    }
+  },
+})

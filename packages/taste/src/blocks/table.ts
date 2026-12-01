@@ -1,8 +1,9 @@
+import { nodeId, propOf } from "@airdesign/doom"
 import { BlockPropertyError, blockRules, gridMost, list, share, text, type Values, keysOf } from "../block-props.js"
 import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { states } from "../parts/status-mark.js"
-import { defineBlock, type Minimum } from "./define-block.js"
+import { defineBlock, type Laid, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
 
@@ -18,6 +19,12 @@ const tableProps = (
 
 type TableProps = Values<ReturnType<typeof tableProps>>
 export type Grid = (kind: "head" | "body" | "last") => LayoutProps
+
+export function fitTableWidth({ doom, drawn, variables }: Laid, advice: string): void {
+  const minimum = propOf(doom.nodes.get(nodeId(drawn.id)), "sizing")?.minW ?? 0
+  if (minimum > Number(variables["layout.region.body.w"]))
+    throw new BlockPropertyError("box", `Use a wider slide for these periods. ${advice}`)
+}
 
 function sharesOf(columns: readonly (readonly string[])[], aligns: readonly ("start" | "end")[]): readonly number[] {
   const texts = columns.map(isTextColumn)

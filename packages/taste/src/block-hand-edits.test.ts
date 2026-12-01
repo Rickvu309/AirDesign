@@ -213,9 +213,11 @@ describe("every block's rebuild keeps a hand edit with the item it was made on",
       for (const [key, { type, default: value }] of Object.entries(props)) {
         if (!Array.isArray(value) || places.has(`${name} ${key}`)) continue
         const header = type.includes("the header first") ? 1 : 0
-        if (value.length - header < 2) continue
-        for (const change of changesOf(value, header)) {
-          const drawn = seen(name, key, value, change)
+        const sample = value.length - header < 2 ? sampleOf(name)[key] : undefined
+        const items = Array.isArray(sample) ? sample : value
+        if (items.length - header < 2) continue
+        for (const change of changesOf(items, header)) {
+          const drawn = seen(name, key, items, change)
           if (drawn === undefined) continue
           checked += 1
           expect(drawn.rebuilt, drawn.change).toEqual(drawn.fresh)

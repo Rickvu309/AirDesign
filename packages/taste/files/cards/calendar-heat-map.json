@@ -1,0 +1,117 @@
+{
+  "name": "calendar-heat-map",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show a daily or seasonal pattern in the familiar rhythm of weekday rows and week columns.",
+  "references": [
+    {
+      "title": "Chinese Journal of Evidence-Based Medicine, Calendar heat maps for dynamic monitoring data",
+      "url": "https://www.jebm.cn/fileXZYX/journal/article/xzyx/html/2016/1671-5144-16-5-310/thumbnail/img_2.png",
+      "what was measured": "Fig. 2 upper strip, 2013 daily PM₂.₅ in Guangzhou. Measured spans 21 / 194 px on the proportional page render or source image. Share 10.8%."
+    },
+    {
+      "title": "Chinese Journal of Evidence-Based Medicine, Calendar heat maps for dynamic monitoring data",
+      "url": "https://www.jebm.cn/fileXZYX/journal/article/xzyx/html/2016/1671-5144-16-5-310/thumbnail/img_3.png",
+      "what was measured": "Fig. 3, 2014 daily systolic blood pressure. Measured spans 24 / 194 px on the proportional page render or source image. Share 12.4%."
+    },
+    {
+      "title": "Anik and colleagues, A Comprehensive Indoor Environment Dataset from Single-Family Houses in the US",
+      "url": "https://people.cs.vt.edu/nm8247/publications/Anik-Data-2025.pdf",
+      "what was measured": "Fig. 2 upper strip, indoor sensing device #30 valid daily entry counts. Measured spans 19 / 143 px on the proportional page render or source image. Share 13.3%.",
+      "page": 4
+    }
+  ],
+  "rules": [
+    {
+      "id": "calendar-heat-map-dates",
+      "rule": "Does each occupied slot represent one dated daily observation, laid out in consecutive weeks?",
+      "source": {
+        "id": "W3-PROVE-CAL5",
+        "section": "§1.1 (\"各区中的每一列表示某一周的情况\" each column is one week; \"各列中每1个小方块表示1天\" each square is one day)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "calendar-heat-map-year",
+      "rule": "Are the month and year identifiable without counting week columns from the beginning?",
+      "source": {
+        "id": "W3-PROVE-CAL5",
+        "section": "Measured, no published source. Figures 2–3 use month headings and a year identifier."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "calendar-heat-map-missing",
+      "rule": "Can the reader distinguish a date with no recorded observation from the low end of the scale?",
+      "source": {
+        "id": "W3-PROVE-CAL5",
+        "section": "AirDesign absent-observation convention"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "calendar-heat-map-consistent",
+      "rule": "When strips are compared, does a labelled value map to the same colour in each strip?",
+      "source": {
+        "id": "W3-PROVE-CAL5",
+        "section": "Measured, no published source. Figure 2 compares 2013 and 2014 under one key; the text compares the years by colour but never states a shared scale. Observed in both two-strip references."
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "calendar-heat-map-purpose",
+      "rule": "Does the slide ask the reader to see a pattern by day, week or month (a season, a weekday effect, dated clusters), rather than read exact values?",
+      "source": {
+        "id": "W3R-FT-VV-README",
+        "section": "Change over Time / Calendar heatmap (\"A great way of showing temporal patterns (daily, weekly, monthly) – at the expense of showing precision in quantity\")"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1160 × 340 px for up to 53 weeks. Allow a 104 px weekday gutter, 53 × 18 px for cells and spacing, and 102 px for edges. Put the 28 px key below the grid. The example label “Wed.” measures 68 px at 28 px in the wider of Inter and Geist before wrapping. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Two observed dates keep their true calendar positions. For a two-date comparison with no calendar pattern use a table."
+    },
+    {
+      "case": "Most items",
+      "expected": "Use up to 53 weeks per strip and two aligned seven-row strips per slide if keys and names fit inside 680 px. Show one year on each strip."
+    },
+    {
+      "case": "Long names",
+      "expected": "Wrap the measure name above the grid. Use conventional month and weekday abbreviations when needed."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Keep days that belong to the calendar but lack observations. Mark them differently from genuine zero and from slots outside the selected dates."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse weekly or monthly aggregates disguised as daily marks, or an over-dense calendar. Use regular heat map rows or split by year with a common key."
+    }
+  ],
+  "measures": [
+    {
+      "id": "calendar-heat-map-geometry",
+      "what": "Day grid height as a share of one strip width",
+      "how": "For a single seven-day strip take the height of its cell envelope and divide by its complete width, excluding weekday labels and the scale key.",
+      "min": 10,
+      "max": 14,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed bounds rounded outward to whole percentages. Ratios are unchanged when the entire page or figure is fitted proportionally inside 1920 × 1080. Pixel spans are approximate. Three real exhibits from two papers. The sensing figure includes partial-year coverage."
+    },
+    {
+      "id": "calendar-heat-map-day-square",
+      "what": "Day cell height as a share of its width",
+      "how": "Divide each painted day mark’s height by its width. Exclude the key and slots outside the year.",
+      "min": 99,
+      "max": 101,
+      "unit": "%",
+      "basis": "W3-PROVE-CAL5 §1.1 specifies one small square per day. Figures 2 and 3 use square marks. The one-point tolerance allows layout rounding."
+    }
+  ]
+}

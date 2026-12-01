@@ -1,10 +1,24 @@
 {
   "base": {
+    "layout.region.calendarHeatMap.fri.y": 82,
+    "layout.region.calendarHeatMap.mon.y": 10,
+    "layout.region.calendarHeatMap.wed.y": 46,
+    "sizing.calendarHeatMap.day.w": 16,
+    "sizing.calendarHeatMap.grid.h": 124,
+    "sizing.calendarHeatMap.gutter": 88,
+    "sizing.calendarHeatMap.paired.h": 500,
+    "sizing.calendarHeatMap.single.h": 340,
+    "sizing.cohortTable.minimum.h": 550,
+    "sizing.cohortTable.month.w": 92,
+    "sizing.cohortTable.row.h": 66,
+    "sizing.cohortTable.size.w": 120,
+    "sizing.cohortTable.start.w": 172,
     "sizing.controlGutter": 184,
     "sizing.controlSignal": 28,
     "sizing.dotRow": "{space.800}",
     "sizing.dotRow.compact": "{space.500}",
     "sizing.fanKey": 220,
+    "sizing.financialTable.minimum.h": 510,
     "sizing.gauge": 480,
     "sizing.gauge.h": 240,
     "sizing.gauge.small": 320,
@@ -21,6 +35,9 @@
     "layout.region.bar.w": 686,
     "layout.region.barNames.w": 274,
     "layout.region.bubble.w": 1104,
+    "layout.region.calendarHeatMap.regular.fri.y": 148,
+    "layout.region.calendarHeatMap.regular.mon.y": 28,
+    "layout.region.calendarHeatMap.regular.wed.y": 88,
     "layout.region.figurePicture.h": 560,
     "layout.region.gauge.w": 640,
     "layout.region.kpi.w": 480,
@@ -28,12 +45,18 @@
     "layout.region.plot.w": 1254,
     "layout.region.slope.w": 880,
     "layout.region.sparklineTable.w": 1200,
-    "layout.region.stack.w": 1254
+    "layout.region.stack.w": 1254,
+    "sizing.calendarHeatMap.regular.day.w": "{space.350}",
+    "sizing.calendarHeatMap.regular.grid.h": 208,
+    "sizing.calendarHeatMap.regular.gutter": 80
   },
   "standard": {
     "layout.region.bar.w": 588,
     "layout.region.barNames.w": 235,
     "layout.region.bubble.w": 1104,
+    "layout.region.calendarHeatMap.regular.fri.y": 104,
+    "layout.region.calendarHeatMap.regular.mon.y": 16,
+    "layout.region.calendarHeatMap.regular.wed.y": 60,
     "layout.region.figurePicture.h": 560,
     "layout.region.gauge.w": 640,
     "layout.region.kpi.w": 400,
@@ -41,6 +64,9 @@
     "layout.region.plot.w": 1248,
     "layout.region.slope.w": 880,
     "layout.region.sparklineTable.w": 1248,
-    "layout.region.stack.w": 1248
+    "layout.region.stack.w": 1248,
+    "sizing.calendarHeatMap.regular.day.w": "{sizing.marker.small}",
+    "sizing.calendarHeatMap.regular.grid.h": 152,
+    "sizing.calendarHeatMap.regular.gutter": "{space.900}"
   }
 }

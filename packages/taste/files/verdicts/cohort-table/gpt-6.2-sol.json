@@ -1,0 +1,552 @@
+{
+  "block": "cohort-table",
+  "definition": "sha256:afd53961a3947dbab646f56b74f9b8200c8eb2180861e34bcf23e01fa858c9b7",
+  "checklist": "sha256:d571b09aa1fc25cfc709ca33bd7ddaa695bf1050685f1106c8b1d36b147f4edb",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "cohort-table-start": {
+        "answer": "yes",
+        "evidence": "The First paid column assigns subscribers to separate rows for each month from 2025-01 to 2025-06."
+      },
+      "cohort-table-age": {
+        "answer": "yes",
+        "evidence": "M1 through M8 follow a common month clock, with M1 defined as the first month after first payment."
+      },
+      "cohort-table-metric": {
+        "answer": "yes",
+        "evidence": "The subtitle names the share of paying subscribers still active, and the observations are printed as percentages."
+      },
+      "cohort-table-denom": {
+        "answer": "yes",
+        "evidence": "The Count column prints the size next to each cohort, including 428 for January and 584 for June."
+      },
+      "cohort-table-future": {
+        "answer": "yes",
+        "evidence": "The populated rows end at successively earlier months, from M8 for January to M3 for June, and the note says blank means future."
+      },
+      "cohort-table-shared-ramp": {
+        "answer": "yes",
+        "evidence": "One 0% to 100% blue key serves the table, and 48% has the same fill at January M6 and February M7."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "First paid and Count sit above their respective columns, while M1 through M8 each head an age column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The color key says Subscribers still active, echoing the title and the subtitle's description of the measure."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The column headings, month labels, percentages, and legend text all read left to right horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Cohort labels such as 2025-01 are short and preserve both month and year."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit uses a matrix of cells and has no horizontal bars with category labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The First paid labels and dates are set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The note expands M1 as first month after first payment, explaining the M-number convention used across the columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark numbers on lighter blue, such as January M4 at 4.54:1, and the white numbers on deeper blue meet 4.5:1, as do the labels on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold sentence about subscribers still active at month 3 sits above the subtitle and table."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title gives the 62% to 77% rise shown by the January and June endpoints in M3."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains 11 words, including the month number and the two percentages."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with subscribers still active at month 3 and then gives the size of the rise."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the active share of paying subscribers by first-paid month for January to September 2025, with no geographic comparison in the exhibit."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visual is a subscriber cohort table, so the C4 diagram title rule is inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header describes subscriber retention on a cohort table with no IBCS reporting unit or scenario shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and blue-gray subtitle both clear 4.5:1 on white, at about 14.4:1 and 6.4:1 respectively."
+      }
+    },
+    "consulting": {
+      "cohort-table-start": {
+        "answer": "yes",
+        "evidence": "The subtitle groups subscribers by first-paid month, and the table gives each of the six first-payment months its own row."
+      },
+      "cohort-table-age": {
+        "answer": "yes",
+        "evidence": "The columns advance from M1 to M8, and the note anchors M1 to the month after first payment."
+      },
+      "cohort-table-metric": {
+        "answer": "yes",
+        "evidence": "The exhibit identifies paying subscribers as the unit and reports the share still active as percentages."
+      },
+      "cohort-table-denom": {
+        "answer": "yes",
+        "evidence": "Each first-paid month has a printed Count, such as 451 for February and 469 for March."
+      },
+      "cohort-table-future": {
+        "answer": "yes",
+        "evidence": "February has a blank at M8, March has blanks at M7 and M8, and later cohorts continue the staircase identified as future."
+      },
+      "cohort-table-shared-ramp": {
+        "answer": "yes",
+        "evidence": "The table has one blue legend, and the two 59% cells at February M4 and March M5 share their fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Count sits over the cohort sizes, First paid over the dates, and the age headings appear directly above their percentages."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label Subscribers still active preserves the same wording for the retained subscribers described in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The date and age labels, percentages, and scale labels are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category names are compact year-month dates such as 2025-02."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The colored regions are table cells, so there are no horizontal bar category boxes to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The cohort dates and column labels have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The note defines M1 using first payment, which supplies the meaning of M2 through M8 as successive months."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White figures on saturated blue and dark figures on periwinkle each measure about 5.7:1, and the gray column labels on white measure about 5.8:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold first line, above the smaller gray line, is an identifiable title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline reports the rise in month-3 retention from 62% to 77%, with the intervening M3 values also increasing."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline about the month-3 rise is 11 words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first phrase names subscribers still active at month 3 before stating the change."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the paying-subscriber retention share, first-paid grouping, and January to September 2025 period, with no geographic breakdown in the table."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The header belongs to a cohort table with month columns, making C4 scope inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit shows retention percentages by cohort, with no IBCS financial reporting context indicated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title on white is about 17.4:1 and the gray subtitle on white is about 5.8:1."
+      }
+    },
+    "editorial": {
+      "cohort-table-start": {
+        "answer": "yes",
+        "evidence": "First paid heads distinct rows for the January through June 2025 payment-entry cohorts."
+      },
+      "cohort-table-age": {
+        "answer": "yes",
+        "evidence": "The footer defines M1 as the first month after first payment, and M2 through M8 carry that elapsed-month clock across all rows."
+      },
+      "cohort-table-metric": {
+        "answer": "yes",
+        "evidence": "The subtitle calls the measure the share of paying subscribers still active and the table prints those shares as percentages."
+      },
+      "cohort-table-denom": {
+        "answer": "yes",
+        "evidence": "The Count column supplies six starting sizes, including 512 for April and 536 for May."
+      },
+      "cohort-table-future": {
+        "answer": "yes",
+        "evidence": "April stops at M5, May at M4, and June at M3, leaving the rest empty as specified by the future-cell note."
+      },
+      "cohort-table-shared-ramp": {
+        "answer": "yes",
+        "evidence": "One rust-toned ramp covers 0% to 100%, and 77% is the same rust shade at April M2 and June M3."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The left headers identify the dates and counts, while the month numbers label the columns of colored cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend uses Subscribers still active, the same phrase that opens the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The table text and both lines beside and below the swatches are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each row name is a short year-month string, such as 2025-03."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The table has colored data cells and no labeled horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The First paid header and its date labels use sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The explanatory line directly defines M1 and establishes the meaning of the numbered month labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark figures on tan are about 5.2:1 and light figures on rust are about 5.3:1, with the muted headers and note at about 6.0:1 on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent bold line above the measure and period identifies the table's title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's 62% and 77% match the earliest and latest values in the M3 column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words from Subscribers through 77%."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with the population and month-3 retention measure before the two endpoint rates."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the active share of paying subscribers by first-paid month and dates the observations January to September 2025, with no geographic dimension depicted."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a statistical cohort matrix rather than a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subject is cohorts of paying subscribers and their retention, with no IBCS exhibit identified."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and subtitle are about 15.4:1 and 6.0:1 against the cream page."
+      }
+    },
+    "midnight": {
+      "cohort-table-start": {
+        "answer": "yes",
+        "evidence": "The First paid dates 2025-01 through 2025-06 establish entry by payment and appear on six distinct rows."
+      },
+      "cohort-table-age": {
+        "answer": "yes",
+        "evidence": "A single run of M1 to M8 headings serves all six rows, with the note pegging M1 to the first month after first payment."
+      },
+      "cohort-table-metric": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies paying subscribers and their share still active, with percentage signs in the matrix."
+      },
+      "cohort-table-denom": {
+        "answer": "yes",
+        "evidence": "Light text in the Count column gives each starting cohort size, from 428 at the top to 584 at the bottom."
+      },
+      "cohort-table-future": {
+        "answer": "yes",
+        "evidence": "The dark empty lower-right area forms a staircase along the observations, and the legend note explicitly labels blank as future."
+      },
+      "cohort-table-shared-ramp": {
+        "answer": "yes",
+        "evidence": "One dark-to-light blue ramp runs from 0% to 100%, and 82% has the same pale blue fill at March M1 and June M2."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The age labels sit above the matching matrix columns, and the swatches have endpoints and a measure label beside them."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Subscribers still active appears beside the color scale and at the start of the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The row dates, month headings, and legend all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "A date such as 2025-06 identifies the cohort in a short label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The colored matrix and the color key have no horizontal bars with associated categories."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The cohort labels and headings are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The bottom note explains M1 in full, so the numbered M labels have an explicit month reference."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The light figures on muted blue measure about 5.2:1, the dark figures on brighter blue about 6.7:1 or more, and the muted labels on navy about 7.4:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold light headline is visible above the smaller blue-gray subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title identifies the month-3 rise that can be read down M3 from 62% to 77%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The single headline line contains 11 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words identify subscribers still active and tie the finding to month 3 before giving the rates."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle reports the active share of paying subscribers by first-paid month for January to September 2025, with no geography represented."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This table displays subscriber retention by elapsed month, outside the C4 diagram rule."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The image presents a subscriber retention matrix with no IBCS reporting context visible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white headline is about 16.7:1 and the muted subtitle about 7.4:1 against navy."
+      }
+    },
+    "neutral": {
+      "cohort-table-start": {
+        "answer": "yes",
+        "evidence": "The table places subscribers in one distinct row per first-paid month, as indicated by its subtitle and First paid column."
+      },
+      "cohort-table-age": {
+        "answer": "yes",
+        "evidence": "The shared M1–M8 headings represent months after first payment, with M1 explained below the matrix."
+      },
+      "cohort-table-metric": {
+        "answer": "yes",
+        "evidence": "The subtitle names paying subscribers and the share still active, and the legend shows the measure on a percentage scale."
+      },
+      "cohort-table-denom": {
+        "answer": "yes",
+        "evidence": "The printed Count column gives initial sizes for all six rows, including 469 for March and 512 for April."
+      },
+      "cohort-table-future": {
+        "answer": "yes",
+        "evidence": "The June row is populated through M3 and empty from M4 through M8, at the bottom of the triangular pattern explained by Blank = future."
+      },
+      "cohort-table-shared-ramp": {
+        "answer": "yes",
+        "evidence": "One 0% to 100% key covers the whole matrix, and 70% has the same blue fill at April M3 and May M4."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "First paid names the dates, Count names the adjacent totals, and each M label heads its own column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The scale's Subscribers still active matches the headline's wording for the retained subscribers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The dates, counts, time headings and legend sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Year and month remain explicit in the compact date labels such as 2025-05."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The exhibit uses a table and has no horizontal bars or bar label boxes."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The table's First paid text and dates are in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The bottom note spells out M1 and establishes that the M-number headings denote months after payment."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Both white on saturated blue and dark text on lighter blue measure about 5.9:1, and the gray table labels on white are about 6.0:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold line above the subtitle identifies the table as an exhibit about month-3 retention."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the 62% to 77% increase visible from the top to the bottom of the M3 column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding fits in an 11-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first phrase identifies subscribers still active at month 3 before specifying the increase."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle includes the paying-subscriber active share, the first-paid grouping and January to September 2025, with no geographic grouping visible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The first-paid rows and retention percentages identify a cohort table, for which C4 scope is inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title gives a subscriber retention finding and the exhibit shows no IBCS scenario or reporting unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline measures about 17.6:1 on white and the gray subtitle measures about 6.0:1."
+      }
+    },
+    "technical": {
+      "cohort-table-start": {
+        "answer": "yes",
+        "evidence": "The subtitle says the data are grouped by first-paid month and the six dated rows show each month separately."
+      },
+      "cohort-table-age": {
+        "answer": "yes",
+        "evidence": "M1–M8 advance in monthly steps, and the note identifies M1 as the first month after each cohort's first payment."
+      },
+      "cohort-table-metric": {
+        "answer": "yes",
+        "evidence": "The measure is labeled as the share of paying subscribers still active, with each observed value expressed as a percentage."
+      },
+      "cohort-table-denom": {
+        "answer": "yes",
+        "evidence": "Every row has a printed Count, including 536 for May and 584 for June."
+      },
+      "cohort-table-future": {
+        "answer": "yes",
+        "evidence": "The filled cells go from eight in the first cohort to three in the last, and the empty trailing cells are identified as future in the note."
+      },
+      "cohort-table-shared-ramp": {
+        "answer": "yes",
+        "evidence": "A single 0%–100% ramp appears beneath the matrix, and 64% uses the same blue at February M3 and April M5."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The first two labels head their date and count columns, and the M labels line up with the centers of their age columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The ramp label reproduces Subscribers still active from the headline, and the subtitle uses that same wording with paying as a qualifier."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The column headers and explanatory note, like the cell labels, are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The categories are brief, explicit date labels from 2025-01 to 2025-06."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The marks are colored table cells with no horizontal bar categories to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The dates and the First paid and Count headers use sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The on-image note expands M1 to first month after first payment and explains the month shorthand in the headers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark figures on muted blue measure about 4.8:1, the light figures on deeper blue at least 7.4:1, and column headers on the page about 7.2:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold text above the subtitle is visibly the title of the retention table."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's month-3 increase is borne out by the 62% in the first M3 cell and the 77% in the last."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline uses 11 words to state the month-3 increase."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening words specify subscribers still active at month 3, followed by the direction and magnitude of change."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the measure, grouping by first-paid month and calendar period January to September 2025, with no geographic dimension visible."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Cohort dates and elapsed-month columns establish a table rather than a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit reports subscriber retention without visible IBCS financial reporting context."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline and subtitle measure about 15.9:1 and 7.2:1 against the light page."
+      }
+    }
+  }
+}
