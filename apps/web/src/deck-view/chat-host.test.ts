@@ -222,6 +222,24 @@ describe("the deck view's line to the chat that shows it", () => {
     ])
   })
 
+  it("leaves sizing to the chat when its frame resizes before the fullscreen reply", async () => {
+    const host = fakeHost(({ method, params }) =>
+      method === "ui/request-display-mode"
+        ? params
+        : { hostContext: { displayMode: "inline", availableDisplayModes: ["inline", "fullscreen"] } },
+    )
+    const chat = await connectChatHost(host.line)
+    const inline = { width: 736, height: 454 }
+    chat.sizeTo(inline)
+    const fullscreen = chat.requestDisplayMode("fullscreen")
+    chat.sizeTo({ width: 1470, height: 867 })
+    expect(await fullscreen).toBe("fullscreen")
+    expect(await chat.requestDisplayMode("inline")).toBe("inline")
+    expect(
+      host.sent.filter(({ method }) => method === "ui/notifications/size-changed").map(({ params }) => params),
+    ).toEqual([inline, inline])
+  })
+
   it("follows the deck field in streaming input regardless of argument order", async () => {
     const host = fakeHost(() => ({}))
     const chat = await connectChatHost(host.line)

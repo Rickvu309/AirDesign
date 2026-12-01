@@ -179,6 +179,7 @@ export async function connectChatHost(line: HostLine): Promise<ChatHost> {
   let state: HostState = { shown: undefined, context: {} }
   let named: string | undefined
   let asked: Size | undefined
+  let modeRequest: { fit: boolean } | undefined
   const change = (to: Partial<HostState>) => {
     state = { ...state, ...to }
     for (const watcher of watchers) watcher()
@@ -186,6 +187,10 @@ export async function connectChatHost(line: HostLine): Promise<ChatHost> {
   const show = (shown: Shown | null) => change({ shown })
   const fit = () => {
     if (closing.signal.aborted || asked === undefined || hostSized(state.context)) return
+    if (modeRequest !== undefined) {
+      modeRequest.fit = true
+      return
+    }
     const limit = state.context.containerDimensions?.maxHeight ?? asked.height
     line.post({
       jsonrpc: "2.0",
@@ -292,10 +297,17 @@ export async function connectChatHost(line: HostLine): Promise<ChatHost> {
     },
     ...(takesContext ? { tellModel } : {}),
     requestDisplayMode: async (mode) => {
-      if (state.context.availableDisplayModes?.includes(mode) !== true) return state.context.displayMode
+      if (modeRequest !== undefined || state.context.availableDisplayModes?.includes(mode) !== true)
+        return state.context.displayMode
+      const priorSize = asked
+      const pending = { fit: false }
+      modeRequest = pending
       const answered = await request("ui/request-display-mode", { mode }).catch(() => undefined)
       const displayMode = oneOf(displayModes, recordOf(answered)?.mode)
       if (displayMode !== undefined) contextChanged({ displayMode })
+      modeRequest = undefined
+      if (hostSized(state.context)) asked = priorSize
+      if (pending.fit) fit()
       return state.context.displayMode
     },
     state: () => state,

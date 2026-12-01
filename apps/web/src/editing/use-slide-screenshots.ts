@@ -23,7 +23,8 @@ export function SlideScreenshots(props: {
 }
 
 export function useSlideScreenshots(
-  client: Pick<DoomDeck, "server" | "pending" | "reportScreenshots" | "subscribe" | "screenshotsWanted">,
+  client: Pick<DoomDeck, "server" | "reportScreenshots" | "subscribe" | "screenshotsWanted"> &
+    Partial<Pick<DoomDeck, "pending">>,
   assetUrl: (asset: string) => string | undefined,
 ): void {
   const urls = useRef(assetUrl)
@@ -38,7 +39,7 @@ export function useSlideScreenshots(
     let running = false
     let timer: ReturnType<typeof setTimeout> | undefined
     const run = async () => {
-      if (running || client.pending().length > 0 || !client.screenshotsWanted()) return
+      if (running || (client.pending?.().length ?? 0) > 0 || !client.screenshotsWanted()) return
       running = true
       const fold = client.server()
       let reached = false

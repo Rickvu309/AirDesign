@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { httpDoomRemote, type DoomDeck } from "@airdesign/live"
+import { httpDoomRemote, type DoomView } from "@airdesign/live"
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -34,7 +34,7 @@ function Reading({
   chosen,
   onChoose,
 }: {
-  readonly client: Pick<DoomDeck, "deck" | "view" | "subscribe">
+  readonly client: DoomView
   readonly focusOnOpen: boolean
   readonly chosen: string | null
   readonly onChoose: (slide: doom.NodeId) => void

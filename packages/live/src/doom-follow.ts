@@ -1,23 +1,25 @@
 import { screenshotsWantedMilliseconds, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import type { Followed } from "./doom-deck-types.js"
+import type { DoomView, Followed } from "./doom-deck-types.js"
 import type { DoomRemote } from "./doom-remote.js"
 
 type Following = {
   readonly deck: DeckId
-  readonly since: DoomRemote["since"]
+  readonly remote: Pick<DoomRemote, "since" | "screenshots">
   readonly revision: () => doom.Rev
   readonly leave: () => Promise<Followed>
   readonly resync: () => Promise<boolean>
   readonly apply: (edits: readonly unknown[]) => boolean
   readonly tell: () => void
-  readonly send: () => void
-  readonly pause: (ms: number) => Promise<void>
+  readonly send?: () => void
+  readonly pause?: ((ms: number) => Promise<void>) | undefined
 }
 
 const retryMilliseconds = 2_000
 
-export function followDoom({ deck, since, revision, leave, resync, apply, tell, send, pause }: Following) {
+const waitFor = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+
+export function followDoom({ deck, remote, revision, leave, resync, apply, tell, send, pause = waitFor }: Following) {
   let held: AbortController | undefined
   const selectionChanged = Symbol()
   let selection: Parameters<DoomRemote["since"]>[0]["selection"]
@@ -38,7 +40,7 @@ export function followDoom({ deck, since, revision, leave, resync, apply, tell, 
       const request = new AbortController()
       held = request
       try {
-        const answer = await since(
+        const answer = await remote.since(
           {
             deck,
             rev: revision(),
@@ -61,7 +63,7 @@ export function followDoom({ deck, since, revision, leave, resync, apply, tell, 
           screenshotsUntil = Date.now() + screenshotsWantedMilliseconds
           tell()
         }
-        send()
+        send?.()
       } catch {
         if (signal.aborted) return "stopped"
         if (request.signal.reason === selectionChanged) continue
@@ -72,13 +74,19 @@ export function followDoom({ deck, since, revision, leave, resync, apply, tell, 
     return "stopped"
   }
 
-  return { shown: { follow, reportSelection, screenshotsWanted, caught: () => caught }, wake: () => held?.abort() }
+  const reportScreenshots: DoomView["reportScreenshots"] = async (rev, screenshots) =>
+    remote.screenshots === undefined ? { ok: false, refusal: "server" } : remote.screenshots({ deck, rev, screenshots })
+
+  return {
+    shown: { follow, reportSelection, screenshotsWanted, reportScreenshots, caught: () => caught },
+    wake: () => held?.abort(),
+  }
 }
 
 export function foldCaught(
   first: doom.Doom,
   edits: readonly unknown[],
-  watch: (run: string | undefined, read: doom.Landed, before: doom.Doom) => void,
+  watch?: (run: string | undefined, read: doom.Landed, before: doom.Doom) => void,
 ): doom.Doom | undefined {
   let next = first
   for (const raw of edits) {
@@ -88,7 +96,7 @@ export function foldCaught(
     if (read.rev !== next.rev + 1) return undefined
     const result = doom.applyEdit(next, read)
     if (doom.isRefusal(result)) return undefined
-    watch(read.author.run, read, next)
+    watch?.(read.author.run, read, next)
     next = result
   }
   return next
@@ -100,7 +108,9 @@ export async function catchDoom({
   revision,
   apply,
   resync,
-}: Pick<Following, "deck" | "since" | "revision" | "apply" | "resync">): Promise<{ readonly ok: boolean }> {
+}: Pick<Following, "deck" | "revision" | "apply" | "resync"> & {
+  readonly since: DoomRemote["since"]
+}): Promise<{ readonly ok: boolean }> {
   const answer = await since({ deck, rev: revision() })
   if (!answer.ok) return { ok: answer.refusal === "cursor" && (await resync()) }
   if (!apply(answer.edits)) return { ok: await resync() }
