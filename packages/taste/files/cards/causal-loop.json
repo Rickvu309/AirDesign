@@ -1,0 +1,152 @@
+{
+  "name": "causal-loop",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Show how changes in variables feed back on the system through closed reinforcing or balancing paths. Use cause and effect for a chain with no feedback.",
+  "references": [
+    {
+      "title": "MIT Partnership for Systems Approaches to Safety and Security, Accident Analysis and Hazard Analysis, system dynamics examples, pp. 27–31",
+      "url": "https://psas.mit.edu/uploads/2010_Accident_Analysis_and_Hazard_Analysis_fo.pdf#page=27",
+      "page": 28,
+      "what was measured": "Figure 1, left reinforcing exemplar only: two named variable labels and one positive feedback loop; two causal arrows close the cycle."
+    },
+    {
+      "title": "MIT Partnership for Systems Approaches to Safety and Security, Accident Analysis and Hazard Analysis, system dynamics examples, pp. 27–31",
+      "url": "https://psas.mit.edu/uploads/2010_Accident_Analysis_and_Hazard_Analysis_fo.pdf#page=27",
+      "page": 28,
+      "what was measured": "Figure 2, balancing loop with a delay. Four named variable labels, including goal input and the gap, and one closed balancing loop. Delay is a mark on a link, not a node."
+    },
+    {
+      "title": "MIT Partnership for Systems Approaches to Safety and Security, Accident Analysis and Hazard Analysis, system dynamics examples, pp. 27–31",
+      "url": "https://psas.mit.edu/uploads/2010_Accident_Analysis_and_Hazard_Analysis_fo.pdf#page=27",
+      "page": 29,
+      "what was measured": "Figure 3, Burning the Midnight Oil. Nine named variables and four marked loops. Count the loop markers by the curves, not all possible graph cycles."
+    },
+    {
+      "title": "MIT Partnership for Systems Approaches to Safety and Security, Accident Analysis and Hazard Analysis, system dynamics examples, pp. 27–31",
+      "url": "https://psas.mit.edu/uploads/2010_Accident_Analysis_and_Hazard_Analysis_fo.pdf#page=27",
+      "page": 31,
+      "what was measured": "Figure 5, Ineffective Reward System for Safety. Eight named variable labels and three marked loops, two marked balancing and one reinforcing. Classify by polarity rather than copying the source’s icons."
+    }
+  ],
+  "rules": [
+    {
+      "id": "causal-loop-variables",
+      "rule": "Are the factors named as variables that can change, and are arrows presented as claimed causal influences with any uncertain relationships visibly qualified?",
+      "source": {
+        "id": "W3-EP-HESAM-CAUSAL-LOOPS",
+        "section": "§IV, Step 1, guidelines 1 and 6"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "causal-loop-link-polarity",
+      "rule": "Does every drawn causal link show whether more of the source, all else equal, causes more or less of the target?",
+      "source": {
+        "id": "W3-EP-HESAM-CAUSAL-LOOPS",
+        "section": "§IV, Step 1, guidelines 2–3; Table 1"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "causal-loop-loop-polarity",
+      "rule": "Is each marked loop labelled as reinforcing or balancing and given a short name, and can the reader trace it back to where it starts?",
+      "source": {
+        "id": "W3-EP-HESAM-CAUSAL-LOOPS",
+        "section": "§IV, Step 1, Sterman's guidelines 2 (\"Label the polarity of important feedback loops\"), 3 (\"Determine the loop polarity\") and 4 (\"Name your loops\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "causal-loop-delays-goals",
+      "rule": "Does the map identify material delays and show the target or gap when a balancing loop acts toward a goal?",
+      "source": {
+        "id": "W3-EP-HESAM-CAUSAL-LOOPS",
+        "section": "§IV, Step 1, guidelines 5 and 14"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "causal-loop-focus",
+      "rule": "Can the reader follow the main loops without untangling a mass of crossing lines?",
+      "source": {
+        "id": "W3-EP-HESAM-CAUSAL-LOOPS",
+        "section": "§IV, Step 1, Sterman's guidelines 9 (\"Organize your diagrams to minimize crossed lines\") and 13"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "causal-loop-notation",
+      "rule": "Are the variables written as plain names with no boxes or circles around them, and do the important loops run along curved, roughly circular paths?",
+      "source": {
+        "id": "W3-EP-HESAM-CAUSAL-LOOPS",
+        "section": "§IV, Step 1, Sterman's guidelines 7 (\"Use curved lines for information feedbacks\"), 8 (\"Make important loops follow circular or oval paths\") and 10 (\"Don't put circles, hexagons, or other symbols around the variables\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "causal-loop-scope",
+      "rule": "Does the slide make one feedback story visible with at most nine variables and three labelled loops?",
+      "source": {
+        "id": "W3-EP-MIT-CAUSAL-LOOPS",
+        "section": "AirDesign convention for the counts. Sterman's guideline 13 (W3-EP-HESAM-CAUSAL-LOOPS, \"Don't put all the loops into one large diagram\") supports splitting; the reference figures hold up to nine variables and four loops."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1040 × 584 px",
+      "expected": "Place the sample at 1040 × 584 px. Refuse a smaller width or height and name the minimum."
+    },
+    {
+      "case": "Two variables",
+      "expected": "Show two distinct influences forming one closed cycle. Give each link a sign and the cycle a loop mark."
+    },
+    {
+      "case": "Nine variables and three marked cycles (the most)",
+      "expected": "Keep the main ring traceable. If useful, repeat a variable only with a visible cross-reference to the same name and split into another slide."
+    },
+    {
+      "case": "Long variable name",
+      "expected": "Use a short, directionally neutral quantity name and wrap it to two lines if needed."
+    },
+    {
+      "case": "Unknown sign or missing feedback link",
+      "expected": "Ask for the missing sign before labelling loop polarity. A hypothesis may be shown as such, without an unsupported reinforcing or balancing claim."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse and ask for the dominant feedback mechanism. Use a cause-and-effect block if all influences run downstream."
+    }
+  ],
+  "measures": [
+    {
+      "id": "causal-loop-variable-count",
+      "what": "Named variable occurrences",
+      "how": "Count distinct drawn variable labels, including outside drivers that feed a closed loop. Exclude link signs and loop labels.",
+      "min": 2,
+      "max": 9,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 2, 4, 9, 8. Descriptive of the specific figures."
+    },
+    {
+      "id": "causal-loop-loop-marks",
+      "what": "Loops explicitly identified",
+      "how": "Count reinforcing, balancing, positive or negative cycle annotations. Exclude unlabelled cycles inferred from multiple routes.",
+      "min": 1,
+      "max": 4,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 1, 1, 4, 3. The fourth loop in the archetype is dense at deck type sizes; split if it cannot fit."
+    },
+    {
+      "id": "causal-loop-signed-links",
+      "what": "Causal links marked with polarity",
+      "how": "Divide drawn causal arrows labelled + or − by all causal arrows, then multiply by 100.",
+      "min": 100,
+      "max": 100,
+      "unit": "%",
+      "basis": "Hesam et al., §IV Step 1, Sterman guidelines 2–3 and Table 1, link polarity."
+    }
+  ]
+}

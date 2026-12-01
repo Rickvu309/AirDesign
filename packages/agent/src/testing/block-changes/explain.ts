@@ -1,8 +1,10 @@
 export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "causal-loop": { topic: "What sustains demand?" },
   "concentric-circles": {
     rings: [{ name: "Health system" }, { name: "Trust" }, { name: "Hospital" }, { name: "Ward" }],
     focus: "Ward",
   },
+  "concept-map": { question: "How do flood defences work together?" },
   "decision-tree": {
     question: "Is the item faulty?",
     answers: [
@@ -17,6 +19,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
       { answer: "No" },
     ],
   },
+  "dependency-map": { focus: "Booking service" },
   "driver-equation": {
     drivers: [
       { name: "Users", note: "2.1M a month" },

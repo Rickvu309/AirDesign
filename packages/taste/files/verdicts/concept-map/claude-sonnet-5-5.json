@@ -1,0 +1,768 @@
+{
+  "block": "concept-map",
+  "definition": "sha256:a883dd5d64157f9019808e94941af3cbc379df91618dfebc253076db87818c74",
+  "checklist": "sha256:55ef23235f00da89ff22cf7e66a92075d73bd8f2cdd39ff76863c6a1b7280909",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "concept-map-focus": {
+        "answer": "yes",
+        "evidence": "Title asks 'How does a town lower flood risk?' and the three branches (storage, defences, warnings) each answer it."
+      },
+      "concept-map-propositions": {
+        "answer": "yes",
+        "evidence": "Every line has a verb phrase (is reduced by, uses, absorb, use, protect, prompt, slow flow to) so each pair reads as a sentence."
+      },
+      "concept-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Flood risk at top leads to three branches, then to more specific items such as Wetlands and Storm runoff."
+      },
+      "concept-map-cross-links": {
+        "answer": "yes",
+        "evidence": "Wetlands to Flood barriers is linked by 'slow flow to', a specific relation between two branches."
+      },
+      "concept-map-examples": {
+        "answer": "yes",
+        "evidence": "'e.g. runoff from car parks' is unboxed grey text below the Storm runoff box."
+      },
+      "concept-map-short-labels": {
+        "answer": "yes",
+        "evidence": "All boxes hold one or two words."
+      },
+      "concept-map-single-view": {
+        "answer": "yes",
+        "evidence": "Nine concepts, under the twelve limit."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box has a visible bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no C4 meaning; all boxes are plain rectangles."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Only the root is blue and the rest pale grey; no C4 colour meaning, and the grey is consistent."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold text on pale grey or light blue boxes, far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each link phrase sits on its own line, directly above the box it points at."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms, and names such as Wetlands are used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names; the example wraps onto two lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'e.g.', which is standard; nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate example text on white is above 4.5:1; link phrases are dark."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold question title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; the title is the focus question."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; the title is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white."
+      }
+    },
+    "consulting": {
+      "concept-map-focus": {
+        "answer": "yes",
+        "evidence": "Serif title is the focus question and the three branches answer it."
+      },
+      "concept-map-propositions": {
+        "answer": "yes",
+        "evidence": "All lines carry linking words, including 'slow flow to' between Wetlands and Flood barriers."
+      },
+      "concept-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Flood risk leads to broad branches, then to narrower items beneath."
+      },
+      "concept-map-cross-links": {
+        "answer": "yes",
+        "evidence": "'slow flow to' is a specific relation between the storage and defences branches."
+      },
+      "concept-map-examples": {
+        "answer": "yes",
+        "evidence": "'e.g. runoff from car parks' is unboxed grey text under Storm runoff."
+      },
+      "concept-map-short-labels": {
+        "answer": "yes",
+        "evidence": "Every box is one or two words."
+      },
+      "concept-map-single-view": {
+        "answer": "yes",
+        "evidence": "Nine concepts."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All boxes are named in bold."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "No shape meaning; plain rectangles only."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Root in periwinkle, rest in light grey; no C4 colour meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold on light grey and on periwinkle, well over 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Link phrases sit directly above the target box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consistent plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Box and link labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'e.g.'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The grey example text (around #767676) on white is about 4.5:1 or better and looks readable; the rest is dark."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif question title at top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; the title is the focus question."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on white."
+      }
+    },
+    "editorial": {
+      "concept-map-focus": {
+        "answer": "yes",
+        "evidence": "Serif title is the focus question; every branch addresses flood risk."
+      },
+      "concept-map-propositions": {
+        "answer": "yes",
+        "evidence": "Every connector has a linking phrase, so each pair reads as a sentence."
+      },
+      "concept-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "The terracotta Flood risk root sits above three branches and their narrower children."
+      },
+      "concept-map-cross-links": {
+        "answer": "yes",
+        "evidence": "'slow flow to' links Wetlands and Flood barriers across branches."
+      },
+      "concept-map-examples": {
+        "answer": "yes",
+        "evidence": "The e.g. example is unboxed brown-grey text."
+      },
+      "concept-map-short-labels": {
+        "answer": "yes",
+        "evidence": "Boxes hold one or two words."
+      },
+      "concept-map-single-view": {
+        "answer": "yes",
+        "evidence": "Nine concepts."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each box carries a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no meaning; plain rectangles."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Terracotta root and beige others, with no C4 meaning and consistent use."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on beige and on terracotta, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Link phrases sit right above the box they lead to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'e.g.'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey example text on cream is about 5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Serif title present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; the title is the focus question."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on cream."
+      }
+    },
+    "midnight": {
+      "concept-map-focus": {
+        "answer": "yes",
+        "evidence": "White title is the focus question; all branches answer it."
+      },
+      "concept-map-propositions": {
+        "answer": "yes",
+        "evidence": "Each line has linking words such as 'is reduced by' and 'slow flow to'."
+      },
+      "concept-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Blue Flood risk root leads to branches, then to narrower items."
+      },
+      "concept-map-cross-links": {
+        "answer": "yes",
+        "evidence": "'slow flow to' ties Wetlands to Flood barriers."
+      },
+      "concept-map-examples": {
+        "answer": "yes",
+        "evidence": "The e.g. example is unboxed muted text."
+      },
+      "concept-map-short-labels": {
+        "answer": "yes",
+        "evidence": "One or two words per box."
+      },
+      "concept-map-single-view": {
+        "answer": "yes",
+        "evidence": "Nine concepts."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All boxes have bold white names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Shape carries no meaning; all rectangles."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue root, dark navy others; no C4 colour meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy and on mid blue is far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Link phrases sit above the target boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'e.g.'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Link phrases are white; muted grey-blue example text is still well over 4.5:1 on navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White title present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; the title is the focus question."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White on near-black navy."
+      }
+    },
+    "neutral": {
+      "concept-map-focus": {
+        "answer": "yes",
+        "evidence": "Title is the focus question and the three branches answer it."
+      },
+      "concept-map-propositions": {
+        "answer": "yes",
+        "evidence": "All lines carry linking phrases."
+      },
+      "concept-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Root Flood risk leads to broader then narrower concepts."
+      },
+      "concept-map-cross-links": {
+        "answer": "yes",
+        "evidence": "'slow flow to' links Wetlands with Flood barriers."
+      },
+      "concept-map-examples": {
+        "answer": "yes",
+        "evidence": "Example is unboxed grey text."
+      },
+      "concept-map-short-labels": {
+        "answer": "yes",
+        "evidence": "Short one or two word boxes."
+      },
+      "concept-map-single-view": {
+        "answer": "yes",
+        "evidence": "Nine concepts."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box has a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Plain rectangles, no shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Periwinkle root, light grey others; no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light grey and periwinkle."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Link phrases sit above their target boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain and consistent."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif throughout."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'e.g.'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey example text on white is around 5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; title is the focus question."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white."
+      }
+    },
+    "technical": {
+      "concept-map-focus": {
+        "answer": "yes",
+        "evidence": "Title is the focus question and all branches address flood risk."
+      },
+      "concept-map-propositions": {
+        "answer": "yes",
+        "evidence": "Every connector carries linking words."
+      },
+      "concept-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Steel-blue root leads to three branches then specifics."
+      },
+      "concept-map-cross-links": {
+        "answer": "yes",
+        "evidence": "'slow flow to' states the Wetlands to Flood barriers relation."
+      },
+      "concept-map-examples": {
+        "answer": "yes",
+        "evidence": "The e.g. example is unboxed slate text."
+      },
+      "concept-map-short-labels": {
+        "answer": "yes",
+        "evidence": "One or two words per box."
+      },
+      "concept-map-single-view": {
+        "answer": "yes",
+        "evidence": "Nine concepts."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box has a bold name."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Plain rectangles; no shape meaning."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Not a BPMN diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Blue root, pale boxes elsewhere; no C4 meaning."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale and steel-blue fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Link phrases sit above their targets."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain, consistent terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only 'e.g.'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate example text on near-white is above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a statistical chart; title is the focus question."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart; 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on near-white."
+      }
+    }
+  }
+}

@@ -1,8 +1,11 @@
 import { architecture } from "../architecture.js"
+import { causalLoop } from "../causal-loop.js"
 import { causeAndEffect } from "../cause-and-effect.js"
 import { concentricCircles } from "../concentric-circles.js"
+import { conceptMap } from "../concept-map.js"
 import { cycle } from "../cycle.js"
 import { decisionTree } from "../decision-tree.js"
+import { dependencyMap } from "../dependency-map.js"
 import { driverEquation } from "../driver-equation.js"
 import { fishbone } from "../fishbone.js"
 import { flowchart } from "../flowchart.js"
@@ -28,10 +31,13 @@ import { venn } from "../venn.js"
 
 export const explain = {
   architecture,
+  "causal-loop": causalLoop,
   "cause-and-effect": causeAndEffect,
   "concentric-circles": concentricCircles,
+  "concept-map": conceptMap,
   cycle,
   "decision-tree": decisionTree,
+  "dependency-map": dependencyMap,
   "driver-equation": driverEquation,
   fishbone,
   flowchart,

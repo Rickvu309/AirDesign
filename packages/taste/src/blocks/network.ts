@@ -1,0 +1,51 @@
+import { BlockPropertyError, filled, keysOf } from "../block-props.js"
+
+export const rankNames = ["1", "2", "3", "4"] as const
+export const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+
+export function networkRules(block: string, advice: string) {
+  const refuse = (field: string, reason: string): never => {
+    throw new BlockPropertyError(field, `${block}: ${field}: ${reason}. ${advice}`)
+  }
+
+  const named = <T extends { readonly name: string }>(field: string, items: readonly T[]) => {
+    const names = items.map(({ name }) => name.trim())
+    if (names.some((name) => !filled("").accepts(name))) refuse(field, "give each item a name on one line")
+    if (new Set(names).size !== names.length) refuse(field, "give each item a different name")
+    const keys = keysOf(names, (at) => `Item ${String(at + 1)}`, ["Focus question", "Dependency focus", "Arrow key"])
+    return new Map(items.map((item, at) => [names[at]!, { ...item, name: names[at]!, key: keys[at]! }]))
+  }
+
+  const joined = <T extends { readonly from: string; readonly to: string }>(
+    links: readonly T[],
+    nodes: ReadonlyMap<string, { readonly key: string }>,
+  ) => {
+    const seen = new Set<string>()
+    return links.map((link) => {
+      const from = link.from.trim()
+      const to = link.to.trim()
+      const start = nodes.get(from) ?? refuse("links", `name a listed source for "${link.from}"`)
+      const end = nodes.get(to) ?? refuse("links", `name a listed target or prerequisite for "${link.to}"`)
+      if (start === end) refuse("links", `"${from}" must link to a different item`)
+      const pair = JSON.stringify([from, to])
+      if (seen.has(pair)) refuse("links", `"${from}" to "${to}" is listed twice`)
+      seen.add(pair)
+      return { ...link, from, to, name: `${start.key} → ${end.key}`, start: start.key, end: end.key }
+    })
+  }
+
+  const ranked = <T extends { readonly rank: string }>(
+    field: string,
+    items: ReadonlyMap<string, T>,
+    across: number,
+  ) => {
+    const listed = [...new Set([...items.values()].map(({ rank }) => rank))].sort()
+    if (listed.some((rank, at) => rank !== rankNames[at]))
+      refuse(field, "number occupied ranks consecutively from 1 to 4")
+    const rows = listed.map((rank) => [...items.values()].filter((item) => item.rank === rank))
+    if (rows.some((row) => row.length > across)) refuse(field, `use at most ${String(across)} items in a rank`)
+    return rows
+  }
+
+  return { refuse, named, joined, ranked }
+}

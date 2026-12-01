@@ -16,6 +16,10 @@ export const directions = [
   "up-right",
   "down-left",
   "down-right",
+  "left-left",
+  "right-right",
+  "up-up",
+  "down-down",
 ] as const
 
 const sites = {
@@ -31,7 +35,13 @@ const sites = {
   "up-right": ["t", "l"],
   "down-left": ["b", "r"],
   "down-right": ["b", "l"],
+  "left-left": ["l", "l"],
+  "right-right": ["r", "r"],
+  "up-up": ["t", "t"],
+  "down-down": ["b", "b"],
 } as const
+
+export const landings = ["middle", "first-third", "last-third"] as const
 
 export const lineEnds = ["touch", "clear"] as const
 
@@ -42,6 +52,10 @@ type Joins = {
   readonly direction: (typeof directions)[number]
   readonly emphasis: Emphasis
   readonly label?: string
+  readonly labelPosition?: "middle" | "near-head"
+  readonly departure?: (typeof landings)[number]
+  readonly landing?: (typeof landings)[number]
+  readonly heads?: "one" | "both"
   readonly ends?: (typeof lineEnds)[number]
 }
 
@@ -51,14 +65,28 @@ export type LineLook = {
   readonly head: "none" | "triangle"
   readonly route?: "elbow" | "curve"
   readonly gap?: `{${string}}`
+  readonly nearHead?: number
+  readonly landing?: Readonly<Record<Exclude<(typeof landings)[number], "middle">, number>>
 }
 
 const layerNamed = (name: string) => name as NodeId
 const centred = { align: "center" } as const
 
 export function lineLayer(
-  { name, from, to, direction, emphasis, label = "", ends = "touch" }: Joins,
-  { colors, weights, head, route = "elbow", gap }: LineLook,
+  {
+    name,
+    from,
+    to,
+    direction,
+    emphasis,
+    label = "",
+    labelPosition = "middle",
+    departure = "middle",
+    landing = "middle",
+    heads = "one",
+    ends = "touch",
+  }: Joins,
+  { colors, weights, head, route = "elbow", gap, nearHead, landing: ports }: LineLook,
 ): TemplateNode {
   const [out, into] = sites[direction]
   const words = textFromMarkdown(label, "caption")
@@ -71,10 +99,19 @@ export function lineLayer(
       stroke: { weight: weights[emphasis], align: "center", dash: "solid" },
       geometry: {
         kind: "line",
-        start: { node: layerNamed(from), site: out },
-        end: { node: layerNamed(to), site: into },
+        start: {
+          node: layerNamed(from),
+          site: out,
+          ...(departure === "middle" || ports === undefined ? {} : { along: ports[departure] }),
+        },
+        end: {
+          node: layerNamed(to),
+          site: into,
+          ...(landing === "middle" || ports === undefined ? {} : { along: ports[landing] }),
+        },
         route,
-        arrows: ["none", head],
+        arrows: [heads === "both" ? head : "none", head],
+        ...(labelPosition === "near-head" && nearHead !== undefined ? { labelAt: nearHead } : {}),
         ...(ends === "clear" && gap !== undefined ? { gap } : {}),
       },
     },

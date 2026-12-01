@@ -1,0 +1,152 @@
+{
+  "name": "concept-map",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Explain how ideas relate by joining named concepts into readable propositions. Organize a selected topic around a question. Use a dependency map if the links all express prerequisites.",
+  "references": [
+    {
+      "title": "Joseph D. Novak and Alberto J. Cañas, The Theory Underlying Concept Maps and How to Construct and Use Them, revised 2008 (Technical Report IHMC CmapTools 2006-01 Rev 01-2008)",
+      "url": "https://fenix.iseg.ulisboa.pt/downloadFile/1407508027550561/Novak_Canas_2008.pdf",
+      "page": 10,
+      "what was measured": "Figure 5, the seasons. Counted 12 rounded concept boxes including the root and the bottom explanation boxes. Embedded map image 516 × 452, 387 × 339 PDF pt."
+    },
+    {
+      "title": "Joseph D. Novak and Alberto J. Cañas, The Theory Underlying Concept Maps and How to Construct and Use Them, revised 2008 (Technical Report IHMC CmapTools 2006-01 Rev 01-2008)",
+      "url": "https://fenix.iseg.ulisboa.pt/downloadFile/1407508027550561/Novak_Canas_2008.pdf",
+      "page": 21,
+      "what was measured": "Figure 11, expert skeleton of the universe. Counted nine connected concept boxes; exclude the focus question and unconnected parking lot. The whole placed raster includes the parking lot; use the linked graph only, visually bounded at about x=114–487, y=50–250 in the 513 × 531 embedded image."
+    },
+    {
+      "title": "Joseph D. Novak and Alberto J. Cañas, The Theory Underlying Concept Maps and How to Construct and Use Them, revised 2008 (Technical Report IHMC CmapTools 2006-01 Rev 01-2008)",
+      "url": "https://fenix.iseg.ulisboa.pt/downloadFile/1407508027550561/Novak_Canas_2008.pdf",
+      "page": 27,
+      "what was measured": "Figure 15, Cornell veterinary curriculum. Counted 30 drawn concept boxes including four boxes along the lowest two levels. Placed raster is 685 × 783 for this portrait curriculum example."
+    },
+    {
+      "title": "Joseph D. Novak and Alberto J. Cañas, The Theory Underlying Concept Maps and How to Construct and Use Them, revised 2008 (Technical Report IHMC CmapTools 2006-01 Rev 01-2008)",
+      "url": "https://fenix.iseg.ulisboa.pt/downloadFile/1407508027550561/Novak_Canas_2008.pdf",
+      "page": 30,
+      "what was measured": "Figure 16, NASA Mars Exploration knowledge portfolio, upper figure. Counted 24 drawn labelled concept boxes in the upper figure; exclude file and link badges. Raster 564 × 273. This is a navigation map from the domain experts, included for professional density, which exceeds slide fit."
+    }
+  ],
+  "rules": [
+    {
+      "id": "concept-map-focus",
+      "rule": "Is the focus question or topic visible, and does each branch address it?",
+      "source": {
+        "id": "W3-EP-NOVAK-CANAS",
+        "section": "Introduction and Constructing Good Concept Maps / Focus Question"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "concept-map-propositions",
+      "rule": "Does every connecting line carry linking words, so each connected pair reads as a proposition?",
+      "source": {
+        "id": "W3-EP-NOVAK-CANAS",
+        "section": "Introduction (\"Words on the line, referred to as linking words or linking phrases, specify the relationship between the two concepts\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "concept-map-hierarchy",
+      "rule": "Where the concepts have a hierarchy, do general ideas lead into more specific ones?",
+      "source": {
+        "id": "W3-EP-NOVAK-CANAS",
+        "section": "Introduction, hierarchical organization; Constructing Good Concept Maps"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "concept-map-cross-links",
+      "rule": "When branches are linked, does the connection express a specific relation between ideas in those branches?",
+      "source": {
+        "id": "W3-EP-NOVAK-CANAS",
+        "section": "Introduction, cross-links; Constructing Good Concept Maps"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "concept-map-examples",
+      "rule": "If specific examples are shown, are they set apart from the concept boxes (for instance unboxed), so the reader can tell an instance from a concept?",
+      "source": {
+        "id": "W3-EP-NOVAK-CANAS",
+        "section": "Introduction (\"specific examples of events or objects ... Normally these are not included in ovals or boxes, since they are specific events or objects and do not represent concepts\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "concept-map-short-labels",
+      "rule": "Does each concept box hold a short label rather than a full sentence?",
+      "source": {
+        "id": "W3-EP-NOVAK-CANAS",
+        "section": "Constructing Good Concept Maps (\"one should avoid 'sentences in the boxes', that is, full sentences used as concepts\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "concept-map-single-view",
+      "rule": "Can the reader follow the main propositions through at most twelve concepts, with any deeper branch presented as a separate map?",
+      "source": {
+        "id": "W3-EP-NOVAK-CANAS",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1120 × 640 px",
+      "expected": "Place the sample at 1120 × 640 px. Refuse a smaller width or height and name the minimum."
+    },
+    {
+      "case": "Two concepts",
+      "expected": "Show one proposition. If the explanation is just a one-line definition, use the definition block."
+    },
+    {
+      "case": "Twelve concepts (the most)",
+      "expected": "Start with a named general idea. Reserve corridors for short predicates and emphasize the main chain. Split if in-branch and cross-branch labels compete for the same corridor."
+    },
+    {
+      "case": "Long concept or predicate",
+      "expected": "Wrap a node at word boundaries. Use the shortest true predicate and add a note if its qualification matters."
+    },
+    {
+      "case": "Missing linking phrase",
+      "expected": "Refuse the unlabelled connection and ask what proposition it expresses. Keep unknown relationships off the map or explicitly label them as hypotheses."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse and ask for one focus question and a smaller graph. Place the overview and branch maps on separate slides."
+    }
+  ],
+  "measures": [
+    {
+      "id": "concept-map-concepts",
+      "what": "Drawn concept nodes",
+      "how": "Count labelled boxes representing concepts. Exclude parking-lot entries, focus headings, ordinary link labels, example captions and resource icons.",
+      "min": 9,
+      "max": 30,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 12, 9, 30, 24. Descriptive. Report density is above the slide limit."
+    },
+    {
+      "id": "concept-map-aspect",
+      "what": "Height as a percentage of the linked graph width",
+      "how": "Take the bounding box of visible concept nodes and connectors, excluding captions and parking-lot boxes. Divide height by width, multiply by 100.",
+      "min": 48,
+      "max": 115,
+      "unit": "%",
+      "basis": "Measured, no published source. Observations in reference order: 87.59689922480621, 53.61930294906166, 114.30656934306569, 48.40425531914894. Approximate from the placed figure crops; descriptive of compact and portrait report layouts."
+    },
+    {
+      "id": "concept-map-labelled-links",
+      "what": "Connecting lines carrying linking words",
+      "how": "Divide lines with visible linking words by all connecting lines, then multiply by 100.",
+      "min": 100,
+      "max": 100,
+      "unit": "%",
+      "basis": "Novak and Cañas, The Theory Underlying Concept Maps, Introduction: linking words specify the relationship in each proposition."
+    }
+  ]
+}
