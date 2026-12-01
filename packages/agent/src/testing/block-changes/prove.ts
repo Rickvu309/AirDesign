@@ -31,6 +31,17 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     note: "West: headcount not yet counted",
     title: "",
   },
+  "bump-chart": {
+    periods: ["Q1", "Q2", "Q3", "Q4"],
+    rows: [
+      ["North", [1, 2, 2, 3]],
+      ["South", [2, 1, 1, 1]],
+      ["East", [3, 3, null, 2]],
+      ["West", [3, 4, 3, 4]],
+    ],
+    focus: ["South"],
+    note: "East: no survey in Q3",
+  },
   butterfly: {
     groups: ["Online", "In store"],
     rows: [
