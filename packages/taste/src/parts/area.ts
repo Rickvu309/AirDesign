@@ -1,5 +1,6 @@
 import { type AreaPoint, areaPoints, choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { fillSettings, rampFills } from "../ramps.js"
 import { shades } from "./segment.js"
 
 function runsOf(track: readonly (AreaPoint | null)[]): readonly (readonly AreaPoint[])[] {
@@ -26,6 +27,7 @@ export const area = definePart({
     name: text("Area"),
     points: areaPoints(),
     emphasis,
+    ramp: choice(["none", ...rampFills], "none"),
     shade: choice(["solid", ...shades], "solid"),
     on: choice(["zero", "area"], "zero"),
   },
@@ -39,17 +41,20 @@ export const area = definePart({
       light: "{part.area.shade.light}",
       lightest: "{part.area.shade.lightest}",
     },
+    ramps: fillSettings("area"),
     gap: { weight: "{part.area.gap}", color: "background" },
   },
-  build: ({ name, points, emphasis, shade, on }, { lit, rest, shades, gap }) => ({
+  build: ({ name, points, emphasis, shade, ramp, on }, { lit, rest, shades, ramps, gap }) => ({
     type: "shape",
     name,
     props: {
       geometry: { kind: "path", d: runsOf(points).map(outlineOf).join(" ") },
-      fills: [{ kind: "solid", color: { var: emphasis === "emphasised" ? lit : rest } }],
+      fills: [
+        { kind: "solid", color: ramp === "none" ? { var: emphasis === "emphasised" ? lit : rest } : ramps[ramp] },
+      ],
       strokes: on === "area" ? [{ kind: "solid", color: { var: gap.color } }] : [],
       ...(on === "area" ? { stroke: { weight: gap.weight, align: "center", dash: "solid" } } : {}),
-      ...(shade === "solid" ? {} : { opacity: shades[shade] }),
+      ...(ramp !== "none" || shade === "solid" ? {} : { opacity: shades[shade] }),
     },
   }),
 })

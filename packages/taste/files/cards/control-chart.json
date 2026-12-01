@@ -1,0 +1,109 @@
+{
+  "name": "control-chart",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Monitor a process in time or sample order and show variation relative to its process limits.",
+  "references": [
+    {
+      "title": "Environment Agency, Monitoring discharges to water: analytical quality control charts",
+      "url": "https://assets.publishing.service.gov.uk/media/5e209050e5274a6c43d73c36/s960_M18_AQC_image_1_960x640.png",
+      "what was measured": "Environment Agency analytical quality control example, ±3SD lines compared with the full visible plotting height. Measured spans 110 / 211 px on the proportional page render or source image. Share 52.1%."
+    },
+    {
+      "title": "Spiegelhalter and colleagues, Statistical Process Control, Cambridge University Press",
+      "url": "https://www.qi.elft.nhs.uk/wp-content/uploads/2024/03/statistical-process-control.pdf",
+      "what was measured": "Fig. 9 left panel, individual systolic blood pressure between clinic visits; upper and lower dotted control lines. Measured spans 48 / 70 px on the proportional page render or source image. Share 68.6%.",
+      "page": 23
+    },
+    {
+      "title": "Spiegelhalter and colleagues, Statistical Process Control, Cambridge University Press",
+      "url": "https://www.qi.elft.nhs.uk/wp-content/uploads/2024/03/statistical-process-control.pdf",
+      "what was measured": "Fig. 24 hybrid Shewhart chart; terminal phase control band, measured at the right edge before any labels. Measured spans 17 / 96 px on the proportional page render or source image. Share 17.7%.",
+      "page": 46
+    }
+  ],
+  "rules": [
+    {
+      "id": "control-chart-time",
+      "rule": "Are the points shown in sample or time order against a named process measure?",
+      "source": {
+        "id": "W3-PROVE-CC",
+        "section": "Characteristics of control charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "control-chart-centre",
+      "rule": "Does the chart identify a process centre line and upper and lower control limits, or explain a one-sided method?",
+      "source": {
+        "id": "W3-PROVE-CC",
+        "section": "Characteristics of control charts"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "control-chart-limits",
+      "rule": "Where warning limits are drawn as well as control (action) limits, are the two kinds visibly different and named?",
+      "source": {
+        "id": "W3-PROVE-CONTROL",
+        "section": "Warning and action limits (“On a Shewhart chart these are called the warning and action limits”, at ±2 SD and ±3 SD of the mean)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "control-chart-signal",
+      "rule": "Are points that trigger a stated rule (special cause variation) highlighted, so they stand out from common cause variation without the reader counting points against the rules?",
+      "source": {
+        "id": "NHS-MDC",
+        "section": "Getting the most from SPC / Tip 1: Highlight any special cause variation (orange for concern, blue for improvement, grey for no significant change)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "control-chart-method",
+      "rule": "When the limits were recalculated after a change, does the chart show where the new limits start, with the old and new limits drawn as separate segments?",
+      "source": {
+        "id": "NHS-MDC",
+        "section": "Increasing your familiarity with process limits / Recalculating limits and The Measured approach (limits recalculated “from the point of the implementation of the new pathway”); the Environment Agency AQC guidance agrees (“draw new control lines on control charts”)"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Estimate 1080 × 460 px. A 96 px value scale, a 164 px right gutter for limit names at the 24 px label size on up to two lines (“Upper control” / “limit”; the one-line “Upper control limit” is 208 px at 24 px in Geist), and about 820 px for the point field (40 points at about 20 px pitch). Height: about 360 px of plot plus dates and the measure name. Below this box, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Draw two observations only against an already established reference phase. If the two points are all the data available, use a run chart and request a baseline."
+    },
+    {
+      "case": "Most items",
+      "expected": "Up to 40 points per panel at about 20 px minimum pitch. Print a subset of the dates and retain all observations. Use additional panels or a wider box for a longer series."
+    },
+    {
+      "case": "Long names",
+      "expected": "Place the process measure above the plot. Give changed phase names space in a separate strip or keyed note."
+    },
+    {
+      "case": "Missing value",
+      "expected": "Retain the sample or date position and leave the series interrupted at a missing observation. Do not infer a new control limit from that gap."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse a chart with unsupported limits. Ask for limits from the stated method or show a run chart until there is an appropriate baseline."
+    }
+  ],
+  "measures": [
+    {
+      "id": "control-chart-geometry",
+      "what": "Limit band height as a share of plotted value axis",
+      "how": "Measure the vertical distance from the lower to upper three-sigma or equivalent control limit during the selected phase. Divide by the visible plot height.",
+      "min": 17,
+      "max": 69,
+      "unit": "%",
+      "basis": "Measured, no published source. Observed bounds rounded outward to whole percentages. Ratios are unchanged when the entire page or figure is fitted proportionally inside 1920 × 1080. Pixel spans are approximate. Three applied figures across two publications. Includes variable limits in a hybrid chart and warning limits in an analytical chart."
+    }
+  ]
+}

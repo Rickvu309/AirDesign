@@ -1,0 +1,528 @@
+{
+  "block": "pareto",
+  "definition": "sha256:9ed94ded14c01994154ad4f58026ac9449546305a56a303025c7192ef15895a0",
+  "checklist": "sha256:f95f6c10d0bec06935cf9003ddf070dfb1f34ad05b0392cee70aab8931489865",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "Bars step down from Stock shortage on the left to one Other bar on the right."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "The dark line rises across the six bars with progressively smaller gains."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The line starts on the zero baseline at left and meets the 100% tick at right."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Late dispatches labels the left scale, and Cumulative percentage runs from 0% to 100%, with 100% across from 200 total dispatches."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "The first three blue bars end at a guide to the marked 74% point just under the 75% gridline."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each cause is centred under its column, and the percentage callout sits above its dot and guide."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The left scale repeats the headline's term late dispatches."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The axis headings, tick values, causes and 74% annotation all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Stock shortage and the other cause names fit on single lines as written."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The bars are vertical with the names placed below them."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Stock shortage and the other category labels use sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Cumulative percentage and the cause names are written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The scale labels, cause names and 74% annotation are dark charcoal on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline sits above the subtitle at the upper left of the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that three causes account for 74% of late dispatches, matching the marked cumulative point."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the finding that three causes account for 74%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the primary cause of each late dispatch, Leeds distribution centre and July 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a statistical bar and line chart."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The chart counts operational dispatch delays."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The charcoal headline and slate subtitle both have strong contrast against white."
+      }
+    },
+    "consulting": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "All six columns decrease in height across the plot, ending with the small Other column."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "A navy line accumulates the share across the columns from Stock shortage through Other."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The navy trace runs from the lower-left baseline to the upper-right 100% label."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Late dispatches is on the left and Cumulative percentage is on the right, with right-side ticks from 0% to 100% and the top tick shared with 200."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "The three vivid blue columns are followed by a guide to the blue dot labelled 74% · First 3."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Cause names line up under individual columns and the 74% annotation aligns with its blue dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The chart calls the count Late dispatches, the same wording the title uses."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both scales and all six names beneath the plot are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Carrier handoff and the other compact cause names fit fully under the columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart uses upright columns with labels below the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Labels such as Label reprint use a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axis headings and all the cause names use full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy axes, cause names and cumulative callout have strong contrast on the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold line about the three causes is prominent above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's 74% share for three causes matches the dot at the end of the blue group."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title runs to eight words from Three through dispatches."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Three causes and their 74% contribution lead the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle specifies the primary cause per late dispatch, the Leeds distribution centre and July 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit plots dispatch counts and a cumulative share."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The measure shown is a count of late dispatches."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and medium-dark grey subtitle both stand clearly against white."
+      }
+    },
+    "editorial": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "The rust and grey columns descend in height from Stock shortage to the single Other column."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "The dark trace gains cumulative share from the first rust column through the last grey one."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The line connects the lower-left zero baseline to the top gridline at 100% on the right."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Late dispatches titles the left count scale and Cumulative percentage titles the 0% to 100% right scale, with 200 and 100% on the same gridline."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "A rust dot just after Carrier handoff marks the boundary of the rust group and is annotated 74% · First 3."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each cause sits directly below its column and the guide under the rust dot marks the first-three cutoff."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Both the headline and the count scale call the events late dispatches."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The chart's cause names, scale headings, ticks and cutoff text all sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names such as Address check and Carrier handoff fit at full length."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The cause names sit below vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Late packing and its neighbouring categories use sans-serif letters."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The cause labels and both scale names are written as full terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category names, ticks and cutoff text are near-black against the cream slide."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold line about three causes appears above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline reports the 74% share highlighted at the first three rust columns."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline uses eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening phrase gives the three causes and the 74% they account for."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies primary cause per late dispatch in Leeds distribution centre in July 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visual is a chart of causes with a cumulative line."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subject is the number of late dispatches by cause."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline and dark brown-grey subtitle stand out against cream."
+      }
+    },
+    "midnight": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "The bar heights decrease from the tall light-blue Stock shortage column to the dark grey Other column."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "The white line rises cumulatively across the blue and grey columns in their displayed order."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The white trace starts at zero at the bottom left and finishes at 100% at the top right."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Late dispatches identifies the count scale and Cumulative percentage heads a 0% to 100% scale, with 100% level with 200 dispatches."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "The light-blue dot and vertical guide after the three highlighted columns carry the 74% · First 3 callout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The names are centred beneath the corresponding columns and the 74% text aligns with the highlighted dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The left axis uses late dispatches just as the headline does."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The light text for the two scales and all six cause names runs left to right horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Every cause, including Stock shortage, fits on one line with its meaning intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The plot has vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The light cause labels below the baseline have sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Cumulative percentage, Late dispatches and the category terms are written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The off-white scale labels, cause names and annotation sit on dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The upper-left heading is large, light and bold above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title identifies the first three causes as 74% of late dispatches, as marked in blue on the line."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The displayed title contains eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with the contribution of the three causes before naming the overall count."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the primary cause of each late dispatch, Leeds distribution centre and July 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visual is a Pareto chart of dispatch delays."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The bars represent dispatch counts."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The off-white headline and pale slate subtitle have strong contrast against the navy surface."
+      }
+    },
+    "neutral": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "Six columns decline left to right, with the shortest column carrying the Other label."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "The black line builds up the share as it passes the bars in descending contribution order."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The line begins at the left edge on the baseline and reaches the right edge at 100%."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "The left reads Late dispatches and the right reads Cumulative percentage with 0% and 100% endpoints, the latter across from the 200 total."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "The blue dot just beneath the 75% gridline is captioned 74% · First 3 and sits after the three blue bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The cause names are positioned below their columns and the cutoff has a vertical guide to its dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The count scale and heading share the term late dispatches."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All scale text and labels under the columns read horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Names such as Carrier handoff are short enough to fit below the bar in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels are beneath vertical columns."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category labels use sans-serif lettering, visible in Address check and Other."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The axes use Late dispatches and Cumulative percentage in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Plot text is nearly black on the near-white canvas."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "There is a bold top-left title above the lighter subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the same 74% for three causes that the blue annotation and bars highlight."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title fits within the limit at eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Three causes account for 74% is the opening of the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies primary cause per late dispatch, Leeds distribution centre and July 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows a statistical distribution of dispatch causes."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The chart presents an operational count of late dispatches."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black title and dark grey subtitle have strong contrast on near-white."
+      }
+    },
+    "technical": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "The blue and grey bars successively get shorter from Stock shortage to the grouped Other bar."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "The navy cumulative trace gains most at the first category, then continues rising in smaller steps."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The initial point is at zero at the lower left and the last point aligns with 100% at the upper right."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Late dispatches labels the left count scale and Cumulative percentage the right 0% to 100% scale, with 200 aligned to 100%."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "The first three dark-blue columns are picked out and the line is marked at their 74% total."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The cause text sits beneath the corresponding bars, and a guide ties the 74% annotation to the blue cumulative point."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Late dispatches is the same measure name in the title and above the left scale."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The cause names, tick text and scale headings are shown in horizontal type."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All six category names fit on a line without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The category labels are centred under vertical bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Stock shortage and Label reprint are visibly sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Both scale headings and every category name use unabbreviated terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy axis text and annotations have strong contrast against the pale cool background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold navy sentence above the plot functions as the title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that the first three causes account for 74%, the value called out at the blue dot."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is eight words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The phrase about three causes accounting for 74% comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the breakdown by primary cause, the Leeds distribution centre and July 2026."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The plot displays ranked causes and their cumulative percentage."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit measures the frequency of late dispatches."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy headline and slate subtitle stand clearly against the pale blue-grey background."
+      }
+    }
+  }
+}

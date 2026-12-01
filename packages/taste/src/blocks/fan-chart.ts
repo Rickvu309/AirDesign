@@ -1,0 +1,285 @@
+import {
+  type AreaPoint,
+  BlockPropertyError,
+  blockRules,
+  choice,
+  list,
+  names,
+  type Property,
+  series,
+  text,
+} from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import { niceTicks } from "../nice-ticks.js"
+import { rampFill, rampSteps } from "../ramps.js"
+import type { Kit } from "../parts/define-part.js"
+import { chartFrame, periodLabels, subtitleMeaning, titleMeaning, valueTicks } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+
+const rules = blockRules({ history: 40, horizons: 24, levels: 4, bandFields: 3, coverage: 90 })
+const bandRamp = (count: number, index: number) => rampFill("sequential", rampSteps[count - index - 1]!)
+const padding = { t: 0, r: 0, b: 0, l: 0 } as const
+type Values = readonly (number | null)[]
+type Band = readonly [coverage: string, lower: Values, upper: Values]
+
+const track = series([], { min: 1, max: 1 })
+const isTrack = (value: unknown): value is Values => track.accepts([["Bounds", value]])
+const band: Property<Band> = {
+  type: "[coverage as text from 1 to 90, lower values, upper values], one value per horizon and null for missing bounds",
+  default: ["90", [], []],
+  accepts: (value): value is Band =>
+    Array.isArray(value) &&
+    value.length === rules.bandFields &&
+    typeof value[0] === "string" &&
+    /^[1-9]\d?$/u.test(value[0]) &&
+    Number(value[0]) <= rules.coverage &&
+    isTrack(value[1]) &&
+    isTrack(value[2]),
+}
+
+function keyOf(bands: readonly Band[], kit: Kit): LayoutFrame {
+  return {
+    type: "frame",
+    name: "Prediction key",
+    props: {
+      box: { x: 0, y: 0, w: "{sizing.fanKey}", h: 0, rotation: 0, flipH: false, flipV: false },
+      sizing: { w: "fixed", h: "hug" },
+      layout: { mode: "column", gap: "{gap.related}", padding, align: "top-left" },
+    },
+    children: bands.map(([coverage], i) => ({
+      type: "frame",
+      name: `Key: ${coverage}%`,
+      props: {
+        sizing: { w: "fill", h: "hug" },
+        layout: { mode: "row", gap: "{space.100}", padding, align: "center-left" },
+      },
+      children: [
+        kit.part(
+          "area",
+          {
+            name: `Swatch: ${coverage}%`,
+            ramp: bandRamp(bands.length, i),
+            points: [
+              [0, 0, 1],
+              [1, 0, 1],
+            ],
+          },
+          {
+            box: {
+              x: 0,
+              y: 0,
+              w: "{sizing.marker.small}",
+              h: "{sizing.marker.small}",
+              rotation: 0,
+              flipH: false,
+              flipV: false,
+            },
+            sizing: { w: "fixed", h: "fixed" },
+          },
+        ),
+        kit.part("label", { name: `Key label: ${coverage}%`, text: `${coverage}% prediction\nband`, size: "caption" }),
+      ],
+    })),
+  }
+}
+
+export const fanChart = defineBlock({
+  name: "fan-chart",
+  need: "prove",
+  purpose: "Show a projection and the range of future outcomes it allows for.",
+  guidance:
+    "Use consecutive, equally spaced periods with at least two forecast horizons. Give 2 to 4 nested prediction bands up to 90%, with a lower and upper value per horizon. Use an error bar for one horizon, additional panels for more than 24, and scenario comparison for discrete scenarios.",
+  layout: "plot",
+  minimum: blockRules({ w: 1140, h: 470 }),
+  props: {
+    title: text("The median forecast puts April demand at 51 GWh", titleMeaning),
+    subtitle: text(
+      "Monthly data centre electricity demand, North district, Jan 2026 to Apr 2027, GWh",
+      subtitleMeaning,
+    ),
+    periods: names(
+      ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+      { min: 2, max: rules.history },
+      "observed periods in time order",
+    ),
+    horizons: names(
+      ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+      { min: 2, max: rules.horizons },
+      "forecast horizons in time order; use an error bar for one horizon or additional panels above 24",
+    ),
+    history: series([["Metered demand", [40, 39, 41, 40, 42, 43, 42, 44, 43, 45]]], { min: 1, max: 1 }),
+    projection: series(
+      [["Median", [46, 47, 48, 49, 50, 51]]],
+      { min: 1, max: 1 },
+      "one [centre statistic, values] series, with a value per horizon",
+    ),
+    bands: list<Band>(
+      band,
+      [
+        ["30", [44, 44, 44, 44, 44, 44], [49, 51, 53, 55, 57, 59]],
+        ["60", [42, 41, 40, 39, 38, 37], [51, 54, 57, 60, 63, 66]],
+        ["90", [39, 37, 35, 33, 31, 29], [54, 58, 62, 66, 70, 74]],
+      ],
+      rules.levels,
+    ),
+    central: choice(["show", "hide"], "show"),
+    note: text("", "forecast assumptions or the reason for any missing observation or bound"),
+  },
+  variants: [],
+  build: ({ title, subtitle, periods, horizons, history, projection, bands, central, note }, kit) => {
+    const [, observed] = history[0]!
+    const [statistic, forecast] = projection[0]!
+    const origin = observed.at(-1)
+    if (observed.length !== periods.length || origin == null)
+      throw new BlockPropertyError(
+        "history",
+        "fan-chart: give one value per observed period, including the last observation.",
+      )
+    if (forecast.length !== horizons.length || forecast.every((value) => value === null))
+      throw new BlockPropertyError(
+        "projection",
+        "fan-chart: give one projection value per horizon, with at least one known value.",
+      )
+    const nested = bands.toSorted(([a], [b]) => Number(a) - Number(b))
+    if (
+      nested.length < 2 ||
+      Number(nested.at(-1)?.[0]) !== rules.coverage ||
+      new Set(nested.map(([coverage]) => coverage)).size !== nested.length ||
+      nested.some(([, lower, upper]) => lower.length !== horizons.length || upper.length !== horizons.length)
+    )
+      throw new BlockPropertyError(
+        "bands",
+        "fan-chart: give 2 to 4 different prediction levels up to 90% and one pair of bounds per horizon. Use scenario comparison for discrete scenarios.",
+      )
+
+    const pairs = nested.map(([, lower, upper]) =>
+      lower.map((lo, i) => {
+        const hi = upper[i]
+        if (lo === null || hi == null) return null
+        return { lo, hi }
+      }),
+    )
+    for (const [i, centre] of forecast.entries()) {
+      let inner = centre === null ? null : { lo: centre, hi: centre }
+      for (const pair of pairs) {
+        const outer = pair[i]
+        if (outer == null) continue
+        if (outer.lo > outer.hi || (inner !== null && (outer.lo > inner.lo || outer.hi < inner.hi)))
+          throw new BlockPropertyError(
+            "bands",
+            "fan-chart: nest the bounds around the central projection. Use scenario comparison for discrete scenarios.",
+          )
+        inner = outer
+      }
+    }
+    if (
+      note.trim() === "" &&
+      (observed.includes(null) || forecast.includes(null) || pairs.some((pair) => pair.includes(null)))
+    )
+      throw new BlockPropertyError("note", "fan-chart: say where the history or forecast is incomplete in note.")
+
+    const allValues = [
+      ...observed,
+      ...forecast,
+      ...pairs.flatMap((pair) => pair.flatMap((span) => (span === null ? [] : [span.lo, span.hi]))),
+    ].flatMap((value) => (value === null ? [] : [value]))
+    const ticks = niceTicks(allValues, false)
+    const boundary = periods.length - 1
+    const last = boundary + horizons.length
+    const down = (value: number) => (ticks.high - value) / (ticks.high - ticks.low)
+    const apex: AreaPoint = [boundary / last, down(origin), down(origin)]
+    const strips = pairs.flatMap((pair, i): readonly Child[] => {
+      const coverage = nested[i]![0]
+      const area = (
+        name: string,
+        span: (lo: number, hi: number, index: number) => readonly [number, number] | null,
+      ) => {
+        const points = pair.map((bounds, index): AreaPoint | null => {
+          if (bounds === null) return null
+          const extent = span(bounds.lo, bounds.hi, index)
+          if (extent === null) return null
+          const [lo, hi] = extent
+          return [(boundary + index + 1) / last, down(hi), down(lo)]
+        })
+        return points.every((point) => point === null)
+          ? []
+          : [kit.part("area", { name, ramp: bandRamp(nested.length, i), points: [apex, ...points] })]
+      }
+      const inner = pairs[i - 1]
+      if (inner === undefined) return area(`Band: ${coverage}%`, (lo, hi) => [lo, hi])
+      return [
+        ...area(`Upper band: ${coverage}%`, (lo, hi, index) => [inner[index]?.hi ?? lo, hi]),
+        ...area(`Lower band: ${coverage}%`, (lo, _hi, index) => (inner[index] == null ? null : [lo, inner[index].lo])),
+      ]
+    })
+    const plot: LayoutFrame = {
+      type: "frame",
+      name: "Plot",
+      props: {
+        sizing: { w: "fill", h: "fill" },
+        layout: {
+          mode: "plot",
+          x: { kind: "linear", min: 0, max: last },
+          y: { kind: "linear", min: ticks.low, max: ticks.high },
+          padding,
+        },
+      },
+      children: [
+        ...valueTicks(ticks, kit),
+        ...periodLabels([...periods, ...horizons], ticks.low, kit),
+        ...strips,
+        kit.part("reference-line", { name: "Forecast boundary", orientation: "vertical" }, { plot: { x: boundary } }),
+        kit.part(
+          "label",
+          {
+            name: "Forecast starts",
+            text: `Forecast from ${horizons[0]!}`,
+            size: "caption",
+            side: "above",
+            fit: "hug",
+          },
+          { plot: { x: boundary, y: ticks.high } },
+        ),
+        kit.part("line", {
+          name: "Observed history",
+          emphasis: "emphasised",
+          points: observed.map((value, i) => (value === null ? null : [i / last, down(value)])),
+        }),
+        ...(central === "hide"
+          ? []
+          : [
+              kit.part("line", {
+                name: "Central projection",
+                on: nested.length === rules.levels ? "emphasis" : "columns",
+                points: [
+                  [apex[0], apex[1]],
+                  ...forecast.map((value, i) => (value === null ? null : [(boundary + i + 1) / last, down(value)])),
+                ],
+              }),
+            ]),
+      ],
+    }
+    const figure: LayoutFrame = {
+      type: "frame",
+      name: "Forecast with key",
+      props: {
+        sizing: { w: "fill", h: "fill" },
+        layout: { mode: "row", gap: "{gap.group}", padding, align: "center-left" },
+      },
+      children: [plot, keyOf(nested, kit)],
+    }
+    const centreNote =
+      central === "show"
+        ? `Centre line shows the ${statistic.toLocaleLowerCase("en")}`
+        : `Central band contains the ${statistic.toLocaleLowerCase("en")}`
+    return chartFrame(
+      "Fan chart",
+      "{layout.region.body.w}",
+      { title, subtitle },
+      figure,
+      kit,
+      [centreNote, "Outcomes can fall outside the 90% band", note].filter((line) => line !== "").join(" · "),
+    )
+  },
+  advice: "Use short time labels and split a longer forecast into panels.",
+})
