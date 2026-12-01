@@ -1,11 +1,13 @@
 import { cardGrid } from "../card-grid.js"
 import { caseCard } from "../case-card.js"
 import { contact } from "../contact.js"
+import { conversation } from "../conversation.js"
 import { customerQuote } from "../customer-quote.js"
 import { deviceShowcase } from "../device-showcase.js"
 import { heroPicture } from "../hero-picture.js"
 import { iconGrid } from "../icon-grid.js"
 import { logoWall } from "../logo-wall.js"
+import { persona } from "../persona.js"
 import { pictureAndText } from "../picture-and-text.js"
 import { pictureGrid } from "../picture-grid.js"
 import { pictureWithCaption } from "../picture-with-caption.js"
@@ -20,11 +22,13 @@ export const show = [
   cardGrid,
   caseCard,
   contact,
+  conversation,
   customerQuote,
   deviceShowcase,
   heroPicture,
   iconGrid,
   logoWall,
+  persona,
   pictureAndText,
   pictureGrid,
   pictureWithCaption,

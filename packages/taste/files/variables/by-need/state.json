@@ -1,5 +1,11 @@
 {
-  "base": {},
+  "base": {
+    "layout.region.glossary.h": 380,
+    "layout.region.glossary.w": 1216,
+    "layout.region.summary.h": 380,
+    "layout.region.summary.w": 920,
+    "layout.region.summaryContent.w": 644
+  },
   "wide": {
     "layout.region.reading.w": 1040
   },

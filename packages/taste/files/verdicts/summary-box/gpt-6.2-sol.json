@@ -1,0 +1,336 @@
+{
+  "block": "summary-box",
+  "definition": "sha256:539882557f7fbf908e6910ffe3f6a6633e7d7d767009437814ce2e7e759ee443",
+  "checklist": "sha256:27d0c36c3b02881747634a1410e8ddce6e2ee51b1664a955ae1c09fafa17a9a5",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "summary-box-01": {
+        "answer": "yes",
+        "evidence": "The box names depot-to-store transfers, the five-day wait and the manager sign-off delay."
+      },
+      "summary-box-02": {
+        "answer": "yes",
+        "evidence": "The shaded headline foregrounds approvals, and three bullets give the wait, sign-off evidence and proposed trial."
+      },
+      "summary-box-03": {
+        "answer": "yes",
+        "evidence": "The header and three bullets contain the full summary without footnotes, drafting notes or slide references."
+      },
+      "summary-box-04": {
+        "answer": "yes",
+        "evidence": "There are three bullets and each is a short sentence under 20 words."
+      },
+      "summary-box-05": {
+        "answer": "yes",
+        "evidence": "The final bullet seeks approval to trial one approver per depot for two weeks."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Stores now wait, Manager sign-off stalled and We need each open a subject-first declarative sentence."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The bullets give context, evidence and a request without laying out ranked options or procedural steps."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A plain dot marks each of the three summary points."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading Approvals delay stock transfers introduces the bullets below."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet has one period ending its only sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Depot, transfers and weeks each end in a period."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All list markers are the same small dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text and bullets are conspicuous against the white box body."
+      }
+    },
+    "consulting": {
+      "summary-box-01": {
+        "answer": "yes",
+        "evidence": "The title and list identify what is delayed, who waits, how long they wait and what causes the delay."
+      },
+      "summary-box-02": {
+        "answer": "yes",
+        "evidence": "The title states the approvals problem, and two supporting facts lead directly to the request for a limited trial."
+      },
+      "summary-box-03": {
+        "answer": "yes",
+        "evidence": "Only the headline and three short points are visible, with no footnotes or pointers to other slides."
+      },
+      "summary-box-04": {
+        "answer": "yes",
+        "evidence": "The box has three points, all fewer than 20 words."
+      },
+      "summary-box-05": {
+        "answer": "yes",
+        "evidence": "The last point specifies the decision sought, approval for one approver per depot for two weeks."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three bullets are complete statements that begin with a subject and then give its action."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The items report a wait, its cause and a request, with no numbered steps or ranking implied."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "All three points are introduced by dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The light gray heading band names the transfer problem addressed in the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet wraps once but contains exactly one sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each list item closes with a full stop."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The three bullets use matching dark dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark list text and markers stand out against the white interior."
+      }
+    },
+    "editorial": {
+      "summary-box-01": {
+        "answer": "yes",
+        "evidence": "The box supplies the depot-to-store context, a wait of five days and the number of late transfers stalled by sign-off."
+      },
+      "summary-box-02": {
+        "answer": "yes",
+        "evidence": "The beige title band gives the main finding, and the short list supports it and states the trial request."
+      },
+      "summary-box-03": {
+        "answer": "yes",
+        "evidence": "No drafting detail, footnote marker or cross-reference interrupts the three summary bullets."
+      },
+      "summary-box-04": {
+        "answer": "yes",
+        "evidence": "There are three points, each a single sentence of under 20 words."
+      },
+      "summary-box-05": {
+        "answer": "yes",
+        "evidence": "The final point asks for approval for a two-week trial of one approver per depot."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each point is a declarative sentence with an explicit subject before the verb."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The points explain the problem and its proposed response without presenting a ranked list or process."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The three points use round bullets, with no ordinal markings."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold title in the beige band sets up the transfer-delay bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each entry is a single punctuated sentence even where it wraps."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "All three entries end in periods, after depot, transfers and weeks."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "There is one consistent black dot style for all three points."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark bullets and words stand out clearly against the warm off-white body."
+      }
+    },
+    "midnight": {
+      "summary-box-01": {
+        "answer": "yes",
+        "evidence": "The title and white text identify delayed stock transfers from the depot to stores, the wait and the sign-off bottleneck."
+      },
+      "summary-box-02": {
+        "answer": "yes",
+        "evidence": "The bold headline states the cause and the body gives just the delay, evidence and recommended trial."
+      },
+      "summary-box-03": {
+        "answer": "yes",
+        "evidence": "There are no note markers, drafting annotations or references outside the box."
+      },
+      "summary-box-04": {
+        "answer": "yes",
+        "evidence": "The dark card contains three short bullets of under 20 words each."
+      },
+      "summary-box-05": {
+        "answer": "yes",
+        "evidence": "The last line of the list completes the specific approval request for a two-week trial."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Stores, Manager sign-off and We are the explicit subjects of three declarative statements."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The three items give findings and a proposed decision without designating steps or priorities."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each item has a plain white dot marker."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Approvals delay stock transfers sits immediately above the bullets in the darker blue card header."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item has a single sentence ending on its second printed line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The entries end in full stops without any hanging punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No marker changes shape or color across the three entries."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The white text and dots stand out strongly on the deep navy body."
+      }
+    },
+    "neutral": {
+      "summary-box-01": {
+        "answer": "yes",
+        "evidence": "The card states the transfer route, the current five-day wait and the evidence linking late transfers to sign-off."
+      },
+      "summary-box-02": {
+        "answer": "yes",
+        "evidence": "The title states the issue, the bullets give two directly related facts and the last bullet states the trial."
+      },
+      "summary-box-03": {
+        "answer": "yes",
+        "evidence": "The short box has no references, footnotes or detailed draft language."
+      },
+      "summary-box-04": {
+        "answer": "yes",
+        "evidence": "Three bullets are visible, and none exceeds 20 words."
+      },
+      "summary-box-05": {
+        "answer": "yes",
+        "evidence": "The decision is to approve one approver per depot as a two-week trial."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The entries all use subject-led complete sentences, starting Stores, Manager sign-off and We."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The three entries express context, cause and the request without assigning rank or step numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dots mark the three summary statements."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The gray title band introduces the shared subject of the three bullets."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "The text for each dot contains one full sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every bullet ends in a period after its last word."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The bullets are consistently marked with matching circles."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black copy is clearly visible against the white fill."
+      }
+    },
+    "technical": {
+      "summary-box-01": {
+        "answer": "yes",
+        "evidence": "The card supplies who waits, what they wait for, a delay of five days and the sign-off evidence."
+      },
+      "summary-box-02": {
+        "answer": "yes",
+        "evidence": "The title highlights the cause, and the list keeps to the delay, sign-off count and proposed trial."
+      },
+      "summary-box-03": {
+        "answer": "yes",
+        "evidence": "The box presents only the summary text, with no footnotes, references or draft detail."
+      },
+      "summary-box-04": {
+        "answer": "yes",
+        "evidence": "The three wrapped points are each shorter than 20 words."
+      },
+      "summary-box-05": {
+        "answer": "yes",
+        "evidence": "The last bullet explicitly requests approval for one approver per depot for two weeks."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three bullets use the same basic subject-verb statement structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The list gives evidence and an action request without a ranked or procedural sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "A small dot appears to the left of every summary item."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The pale blue header names the approvals issue explained below."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item has one complete sentence across two lines."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The three item endings use periods."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "All entries use the same small navy dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The navy list copy has strong visible contrast against the very pale blue body."
+      }
+    }
+  }
+}

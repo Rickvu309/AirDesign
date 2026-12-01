@@ -1,0 +1,125 @@
+{
+  "name": "glossary",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Help a reader look up the deck’s specialist terms and the meanings used in it.",
+  "references": [
+    {
+      "title": "Bain, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
+      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "page": 205,
+      "what was measured": "Glossary of abbreviations. Measure three repeated term-and-expansion tables. Dense abbreviation analogue. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=289–1631, y=205–1026 px. Median selectable text size inside the envelope is 17.8 px after fitting."
+    },
+    {
+      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
+      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "page": 147,
+      "what was measured": "Glossary of terms. Measure named definitions and the spaces between them, excluding the running page furniture. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=643–1285, y=119–1015 px. Median selectable text size inside the envelope is 15.1 px after fitting."
+    },
+    {
+      "title": "Macquarie Group, Americas Investor Tour presentation",
+      "url": "https://www.macquarie.com/assets/macq/investor/results-and-presentations/2023/mgl-2023-americas-investor-tour-day1-philadelphia-presentation.pdf",
+      "page": 62,
+      "what was measured": "Glossary, opening terms page. Measure the two repeated columns of abbreviations and expansions. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=58–1862, y=162–994 px. Median selectable text size inside the envelope is 18.0 px after fitting."
+    },
+    {
+      "title": "KPMG, Our Impact Plan 2023",
+      "url": "https://assets.kpmg.com/content/dam/kpmg/xx/pdf/2023/04/our-impact-plan.pdf",
+      "page": 91,
+      "what was measured": "KPMG Our Impact Plan glossary, measure the two-column term / description table. Examples range from abbreviation lookups to full definitions. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=423–1705, y=162–961 px. Median selectable text size inside the envelope is 17.2 px after fitting."
+    }
+  ],
+  "rules": [
+    {
+      "id": "glossary-01",
+      "rule": "Does each entry pair a preferred term with its own definition?",
+      "source": {
+        "id": "W3-CS-GLOSS",
+        "section": "Using this glossary (\"The entries in this glossary all contain a preferred term (the term to use) and a definition (what the term means).\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "glossary-02",
+      "rule": "If synonyms or related terms are included, is their relationship to the preferred term apparent?",
+      "source": {
+        "id": "W3-CS-GLOSS",
+        "section": "Using this glossary (synonyms, non-preferred terms and related terms sit inside the entry of the preferred term)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "glossary-03",
+      "rule": "Can readers scan terms in alphabetical order within an explicitly named group or across the whole glossary?",
+      "source": {
+        "id": "W3-CS-GLOSS",
+        "section": "Convention. The GOV.UK page sets no order, acronym or sense rule."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "glossary-04",
+      "rule": "If an acronym is defined, does the entry make the expansion available in addition to any needed explanation?",
+      "source": {
+        "id": "W3-CS-GLOSS",
+        "section": "Convention. The GOV.UK page sets no order, acronym or sense rule."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "glossary-05",
+      "rule": "Do distinct meanings have separate entries or clearly named senses?",
+      "source": {
+        "id": "W3-CS-GLOSS",
+        "section": "Convention. The GOV.UK page sets no order, acronym or sense rule."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1216 × 380 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Customer acceptance window” 389 px, “The period for reporting a defect after delivery.” 591 px, “Service-level agreement” 312 px. Term and definition columns share the row with 230 px reserved for padding, gutter and variable-length rows. At the minimum height there is space for a heading and several two-line entries. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show two terms in the same lookup structure, each with its own definition."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "8 entries in one column when definitions fit one line, 6 when they run to two lines (6 × 76 px plus gaps, label and padding is about 590 px of the 680 px body). An abbreviation-only list may use two term-and-expansion column pairs, as Macquarie p. 62 and Bain p. 205 do, up to 16 short entries. Split longer lists at alphabetical boundaries onto further slides."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap a term in its own column without severing its association with the definition."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "Mark an unapproved definition Pending definition or omit the entry if its term is unused."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use a definition block when one term is the point. Move a longer glossary to an appendix divided by letter or topic."
+    }
+  ],
+  "measures": [
+    {
+      "id": "glossary-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 0.71,
+      "max": 2.18,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Glossary examples use appendix density. Counts and type sizes are not used as slide limits."
+    },
+    {
+      "id": "glossary-term-share",
+      "what": "Share of an entry row taken by the term column",
+      "how": "For each term-and-definition column pair, take the definition text’s left edge minus the term text’s left edge, divided by the rightmost definition text edge minus the term text’s left edge. Multiply by 100. Skip run-in layouts where the term opens the definition line.",
+      "min": 17,
+      "max": 41,
+      "unit": "%",
+      "basis": "Measured, no published source. PDF text boxes: KPMG Impact Plan p. 91 17.2%; Macquarie p. 62 21.7% and 30.4%; Bain UC Berkeley p. 205 40.3% and 40.7%. BCG Dallas p. 147 is run-in and not counted. Abbreviation lists sit at the top of the range, full definitions at the bottom."
+    }
+  ]
+}

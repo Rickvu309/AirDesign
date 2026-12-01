@@ -172,5 +172,11 @@
     "source": "https://pnpm.io/logos",
     "author": "pnpm",
     "licence": "pnpm.io repo MIT; no separate brand terms on the logos page."
+  },
+  {
+    "file": "warehouse-dispatcher.jpg",
+    "source": "Generated for the fictional warehouse dispatcher persona",
+    "author": "OpenAI ImageGen",
+    "licence": "AirDesign sample fixture"
   }
 ]

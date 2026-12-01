@@ -1,0 +1,504 @@
+{
+  "block": "glossary",
+  "definition": "sha256:9b21561336889790c54f9725bd5ddf5ed17a4838514d331c0adef1b63f4a2711",
+  "checklist": "sha256:1f8631abfb18d71779e91aa339a37ff52bfd1972845ba360adb8894520191e96",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "glossary-01": {
+        "answer": "yes",
+        "evidence": "Each of the eight bold terms has one definition in the same ruled row."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "The Missed slot definition explains that the arrival falls after the window and grace period, and no synonyms are listed."
+      },
+      "glossary-03": {
+        "answer": "yes",
+        "evidence": "The Term column runs alphabetically from Arrival scan through Missed slot."
+      },
+      "glossary-04": {
+        "answer": "yes",
+        "evidence": "ETA expands to Estimated time of arrival and specifies the destination in the same row."
+      },
+      "glossary-05": {
+        "answer": "yes",
+        "evidence": "Each term has a single stated delivery meaning, with Booking window and Grace period on separate rows."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Delivery terms used in this review heads a glossary table without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rows define words and contain no general-audience finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The glossary title is above a term-and-definition table with no ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Term and Definition are column headers, and no statistical chart subtitle appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The table contains delivery vocabulary and no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The glossary does not present financial measures or an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heading is dark blue-black against nearly white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Both columns contain text and no numeric values are visible."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Terms and definitions each start at a consistent left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "There is no numeric series whose precision can differ by row."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The table contains no decimal values."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin rules and padding separate filled rows, and there are only the two populated text columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "All eight rows have content in both columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark data text and muted blue-gray column headings stand out on white."
+      }
+    },
+    "consulting": {
+      "glossary-01": {
+        "answer": "yes",
+        "evidence": "The Term and Definition columns pair each of the eight bold labels with a sentence beside it."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "Missed slot describes its timing relative to the window and grace period, and the table lists no aliases."
+      },
+      "glossary-03": {
+        "answer": "yes",
+        "evidence": "The terms follow A, B, C, D, E, G, H and M in the left column."
+      },
+      "glossary-04": {
+        "answer": "yes",
+        "evidence": "The ETA row spells out Estimated time of arrival and adds at the destination."
+      },
+      "glossary-05": {
+        "answer": "yes",
+        "evidence": "No entry combines different senses, and terms such as Cutoff time and Booking window each have their own definition."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large heading introduces delivery terminology and no statistics are charted."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit contains definitions without a general-audience statistical chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS-style chart to headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The line above the table is a glossary title, and the slide shows no ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The two labels below the title start the table and no statistical subtitle appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 architecture or system scope is depicted."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "All body rows define delivery terms and no IBCS financial exhibit appears."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark title stands out plainly against white."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "There are no numeric cells in the glossary."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Both the bold term text and the regular definition text align to the left of their respective columns."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "Neither column has comparable numeric entries."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "No decimal numbers appear in any row."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light rules mark contiguous rows, with no blank cell columns between the two text columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every term has a filled definition cell."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black entries and darker gray column labels are easy to distinguish on white."
+      }
+    },
+    "editorial": {
+      "glossary-01": {
+        "answer": "yes",
+        "evidence": "Each bold term lines up across the row with its own plain-weight definition."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "The Missed slot row explains how the booking window and grace period determine the term; there are no synonym listings."
+      },
+      "glossary-03": {
+        "answer": "yes",
+        "evidence": "The entries scan alphabetically from Arrival scan to Missed slot, with ETA between Delivery exception and Grace period."
+      },
+      "glossary-04": {
+        "answer": "yes",
+        "evidence": "Estimated time of arrival at the destination appears beside ETA."
+      },
+      "glossary-05": {
+        "answer": "yes",
+        "evidence": "Each of the eight rows gives one meaning, with separate definitions for the related timing terms."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Delivery terms used in this review heads a text glossary without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The exhibit lists definitions rather than statistics or plotted findings."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart headline appears above the cream table."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The heading introduces a glossary and there is no ONS chart to title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The two labels below the title are column names and there is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There are no C4 elements or connectors on the slide."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title describes delivery vocabulary and no financial exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black title is distinct from the warm off-white background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "All visible cells contain words and no numbers."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All terms share one left edge, and every definition starts at the same left edge in its own column."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "No numeric values are available to compare for precision."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "The glossary has no decimals."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The rows are evenly padded and ruled, with no intentionally empty spacer row or column visible."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "No term or definition cell is empty."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black row text and brown-gray column headers are distinct against the light warm background."
+      }
+    },
+    "midnight": {
+      "glossary-01": {
+        "answer": "yes",
+        "evidence": "The dark table pairs each white bold term with one white definition on the same line."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "The Missed slot definition relates it to arrival after the window and grace period, with no unlabeled synonym shown."
+      },
+      "glossary-03": {
+        "answer": "yes",
+        "evidence": "The left column reads Arrival scan, Booking window, Cutoff time, Delivery exception, ETA, Grace period, Handoff and Missed slot in order."
+      },
+      "glossary-04": {
+        "answer": "yes",
+        "evidence": "The ETA row provides the words Estimated time of arrival and names the destination."
+      },
+      "glossary-05": {
+        "answer": "yes",
+        "evidence": "Every term has a single named row and no definition bundles two distinct senses."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A white title labels the glossary and the exhibit has no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The dark slide displays a vocabulary table without a plotted finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "No ONS chart headline appears."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title names a glossary rather than an ONS chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The blue-gray lines below the title are table headers, with no subtitle for a statistical chart."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No architecture diagram appears beneath the heading."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The table defines delivery terms with no financial exhibit or reporting title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white glossary title has clear contrast on deep navy."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "No numeric cells appear in either column."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "The terms and definitions are each flush left on a consistent column edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "The two columns have no numeric data."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "None of the displayed cells contains a decimal."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Subtle rules separate adjacent filled rows, with no empty row or column used as a divider."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "From Arrival scan through Missed slot, every row shows both its term and its definition."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The white definitions and the light blue-gray column headings stand out on navy."
+      }
+    },
+    "neutral": {
+      "glossary-01": {
+        "answer": "yes",
+        "evidence": "The two-column layout consistently places a separate definition across from every term."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "The final row explains the relation of a missed slot to the window and grace period, and no alternate term is introduced."
+      },
+      "glossary-03": {
+        "answer": "yes",
+        "evidence": "The entire left column is in alphabetical order, beginning Arrival scan and ending Missed slot."
+      },
+      "glossary-04": {
+        "answer": "yes",
+        "evidence": "ETA is followed on the same row by Estimated time of arrival at the destination."
+      },
+      "glossary-05": {
+        "answer": "yes",
+        "evidence": "Each row gives one sense of its term and there are no visibly mixed meanings."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The visible heading introduces a glossary and no statistical chart is shown."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The block explains terminology in a table without a finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "There is no ONS chart headline above the term list."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS-style chart title appears in this text-only exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Term and Definition label table columns, and there is no statistical chart subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a glossary and no C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The table shows no financial reporting unit, measure or period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title is strongly separated from the white background."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "The Term and Definition columns contain no numeric cells."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Each column's text aligns to its own consistent left edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "None of the eight rows shows numeric values requiring comparable precision."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "There are no decimals in the glossary rows."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin lines and regular padding separate each filled row, and both visible columns carry their own text."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Both cells are filled in all eight glossary rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black row text and dark gray column headers are distinct from white."
+      }
+    },
+    "technical": {
+      "glossary-01": {
+        "answer": "yes",
+        "evidence": "Every dark bold term has its own definition directly across the pale blue row."
+      },
+      "glossary-02": {
+        "answer": "yes",
+        "evidence": "The last definition explicitly places a missed slot after the window and grace period, and no synonyms are displayed."
+      },
+      "glossary-03": {
+        "answer": "yes",
+        "evidence": "The displayed sequence from Arrival scan, Booking window and Cutoff time down to Missed slot is alphabetical throughout."
+      },
+      "glossary-04": {
+        "answer": "yes",
+        "evidence": "ETA is expanded as Estimated time of arrival with the added destination context."
+      },
+      "glossary-05": {
+        "answer": "yes",
+        "evidence": "The table treats the booking window, grace period and missed slot as separate entries with separate meanings."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark title names the delivery glossary and there is no statistical chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rows define delivery vocabulary and no chart presents a finding."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The block contains no ONS chart headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "No ONS chart title appears in the glossary."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The header row names Term and Definition, with no statistical subtitle present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit has no C4 system diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The image does not show a financial reporting exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title stands out against the pale blue canvas."
+      },
+      "cell-numeric-alignment": {
+        "answer": "yes",
+        "evidence": "Both columns are textual, with no numeric cells to align."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "All terms start along the left column edge and all definitions start flush left at the second column edge."
+      },
+      "cell-precision": {
+        "answer": "yes",
+        "evidence": "There is no numeric data column in the table."
+      },
+      "cell-leading-zero": {
+        "answer": "yes",
+        "evidence": "There are no decimal numbers in the cells."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Filled rows are separated by light rules and padding with no empty rows or columns."
+      },
+      "cell-missing": {
+        "answer": "yes",
+        "evidence": "Every term and definition cell is populated."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy entries and blue-gray column headers stand out on the very pale blue background."
+      }
+    }
+  }
+}

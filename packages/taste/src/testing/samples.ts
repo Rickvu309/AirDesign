@@ -108,6 +108,7 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
     ],
   },
   "picture-with-caption": { picture: samplePictures["rotterdam-ship-at-night.jpg"] },
+  persona: { picture: samplePictures["warehouse-dispatcher.jpg"] },
   profile: { picture: samplePictures["artemis-ii-koch.jpg"] },
   video: {
     poster: samplePictures["artemis-ii-clip.jpg"],

@@ -1,5 +1,12 @@
 {
-  "base": {},
+  "base": {
+    "layout.region.conversation.h": 400,
+    "layout.region.conversation.w": 856,
+    "layout.region.persona.h": 400,
+    "layout.region.persona.w": 904,
+    "layout.region.transcript.w": 500,
+    "layout.region.turn.w": 392
+  },
   "wide": {
     "layout.region.cardPicture.h": 240,
     "layout.region.cardPictureSmall.h": 140,

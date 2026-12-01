@@ -28,6 +28,13 @@ export const state: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
       },
     ],
   },
+  glossary: {
+    entries: [
+      { term: "Flare", meaning: "A signal marking a safe landing point." },
+      { term: "Landing zone", meaning: "The area cleared for an aircraft to land." },
+    ],
+    title: "What marks a safe landing",
+  },
   hypothesis: {
     hypotheses: [{ hypothesis: "Loyalty members spend more after a price cut", test: "", status: "testing" }],
     basis: "Tests run by the pricing team",
@@ -88,6 +95,13 @@ export const state: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     resolution: "Open delivery hubs in 12 cities\nClose the 5 weakest stores",
   },
   statement: { kicker: "", statement: "Close the Leeds plant by June", support: "Saves $3.1M a year" },
+  "summary-box": {
+    title: "One depot can test later dispatch",
+    points: [
+      "Late orders account for 20% of calls at the Leeds depot.",
+      "The depot needs approval to trial a later dispatch.",
+    ],
+  },
   takeaways: {
     points: [
       { lead: "Margins held at 41% in every region", support: "Two points above the plan" },

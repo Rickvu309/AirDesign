@@ -17,6 +17,7 @@ export const samplePictures = {
   "airdesign-editor.png": "87a47fa7e08bdc481401518b42a78e2da316035cc63b8ab7a3c6d8616a04c0aa",
   "airdesign-present.jpg": "9f749d5435c43789e8da7c48127f614ff3c32710258530a284a343c063177791",
   "artemis-ii-clip.jpg": "dc7cfd27aa1ee7fcd4ff6b84cafe646e1f276a31ac6e89d129b63693d826d1c4",
+  "warehouse-dispatcher.jpg": "df6bfe74bedef6c756bb64c069eef1de4a6567249bca77a8884b062291afb870",
   "logo-react.png": "6569153d639828fbda81b2dc9b3635b08dcf99bd8b87e42c94b516668e646c5d",
   "logo-node-js.png": "3b4f27b93cbb4cb09a87459221940b9130f16677bad157d2d432b576466d955a",
   "logo-astro.png": "69b4d8e5001c4790d028e8a0afc2f5f7a3f0294d77069c969392e56362215121",
