@@ -1,6 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { testTheme } from "@airdesign/doom/testing"
-import { blocks, formats, styles } from "@airdesign/taste"
+import { blocks, formats, newDeckTheme, styles } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
@@ -13,7 +12,7 @@ const ignoringEmptyPictures = (problems: readonly { readonly code: string }[]) =
 
 function agent(size: doom.Props["size"]) {
   const decks = memoryDecks(
-    () => doom.doomFromTree({ theme: testTheme, size, slides: [{ name: "Title", children: [] }] }).doom,
+    () => doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ name: "Title", children: [] }] }).doom,
   )
   const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
   let minted = 0

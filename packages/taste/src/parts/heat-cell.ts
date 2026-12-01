@@ -10,12 +10,15 @@ export const heatCell = definePart({
   props: {
     name: text("Cell"),
     value: text("", "the value printed in the cell, or empty for none"),
-    fill: choice([...rampFills, "missing"], "sequential 3"),
+    fill: choice([...rampFills, "missing", "empty"], "sequential 3"),
+    missing: choice(["dash", "blank"], "dash"),
+    size: choice(["regular", "large"], "regular"),
     emphasis,
   },
   variants: emphases,
   settings: {
     fills: fillSettings("heat-cell"),
+    styles: { regular: "caption", large: "body" },
     faded: "{part.heat-cell.faded}",
     onStrong: { var: "background" },
     focus: { color: { var: "text" }, weight: "{part.heat-cell.focus}" },
@@ -25,16 +28,21 @@ export const heatCell = definePart({
       color: "{part.heat-cell.edge}",
       weight: "{part.heat-cell.edge.weight}",
     },
+    empty: { fill: { var: "background" }, color: "{part.heat-cell.empty}", weight: "{part.heat-cell.empty.weight}" },
   },
-  build: ({ name, value, fill, emphasis }, { fills, faded, onStrong, focus, missing }) => {
+  build: (
+    { name, value, fill, missing: marked, size, emphasis },
+    { fills, styles, faded, onStrong, focus, missing, empty },
+  ) => {
     const muted = emphasis === "muted"
-    const onRamp = fill !== "missing"
-    const edge = emphasis === "emphasised" ? focus : onRamp ? undefined : missing
+    const ramp = fill === "missing" || fill === "empty" ? undefined : fill
+    const offRamp = fill === "missing" ? missing : empty
+    const edge = emphasis === "emphasised" ? focus : ramp === undefined ? offRamp : undefined
     const paint = {
       fills: [
-        fill === "missing"
-          ? { kind: "solid" as const, color: missing.fill }
-          : { kind: "solid" as const, color: fills[fill], ...(muted ? { opacity: faded } : {}) },
+        ramp === undefined
+          ? { kind: "solid" as const, color: offRamp.fill }
+          : { kind: "solid" as const, color: fills[ramp], ...(muted ? { opacity: faded } : {}) },
       ],
       ...(edge === undefined
         ? {}
@@ -43,13 +51,13 @@ export const heatCell = definePart({
             stroke: { weight: edge.weight, align: "inside" as const, dash: "solid" as const },
           }),
     }
-    const written = onRamp || value.trim() !== "" ? value : missing.text
+    const written = fill === "missing" && value.trim() === "" && marked === "dash" ? missing.text : value
     if (written === "")
       return { type: "shape", name, props: { geometry: { kind: "rect" }, sizing: { w: "fill", h: "fill" }, ...paint } }
-    const strong = fill !== "missing" && !muted && isStrong(fill)
+    const strong = ramp !== undefined && !muted && isStrong(ramp)
     const words = textLayer(
-      { name, text: written, emphasis: onRamp ? "default" : "muted", align: "center" },
-      { style: "caption", alignV: "center", fill: true, figures: "tabular", ...(strong ? { color: onStrong } : {}) },
+      { name, text: written, emphasis: ramp === undefined ? "muted" : "default", align: "center" },
+      { style: styles[size], alignV: "center", fill: true, figures: "tabular", ...(strong ? { color: onStrong } : {}) },
     )
     const said = words.props?.text
     return {

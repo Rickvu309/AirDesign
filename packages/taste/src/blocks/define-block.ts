@@ -26,7 +26,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"
   readonly fills?: "slide"
-  readonly minimum: Minimum | Readonly<Record<F, Minimum>> | ((props: Values<S>) => Minimum)
+  readonly minimum: Minimum | Readonly<Record<F, Minimum>> | ((props: Values<S>, form: F) => Minimum)
   readonly props: S
   readonly renamed?: Readonly<Record<string, keyof S & string>>
   readonly variants: readonly string[]
@@ -38,7 +38,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   const forms: readonly string[] = definition.forms ?? ["default"]
   const minimumFor = (form: string, props: Values<S>): Minimum => {
     const { minimum } = definition
-    if (typeof minimum === "function") return minimum(props)
+    if (typeof minimum === "function") return minimum(props, form as F)
     return "w" in minimum ? minimum : (minimum as Readonly<Record<string, Minimum>>)[form]!
   }
   const defaults = readProps(definition.name, definition.props, {})

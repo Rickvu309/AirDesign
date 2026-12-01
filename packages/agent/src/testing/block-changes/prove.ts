@@ -104,6 +104,20 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     title: "",
   },
   gauge: { value: 7.4, minimum: 0, maximum: 10, target: 8, targetName: "Standard", suffix: "", title: "" },
+  "heat-map": {
+    columns: ["Q1", "Q2", "Q3", "Q4"],
+    rows: [
+      ["Services", [52, 54, 56, 58]],
+      ["Retail", [48, null, 51, 53]],
+      ["Factories", [44, 46, 49, 50]],
+    ],
+    apart: "",
+    midpoint: 50,
+    focus: ["Retail"],
+    suffix: "",
+    note: "Retail, Q2: survey paused",
+    title: "",
+  },
   histogram: {
     from: 20,
     width: 10,
@@ -262,6 +276,17 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     better: "lower",
     order: "given",
     subtitle: "Operating cost against budget by line, FY26, $M",
+  },
+  waffle: {
+    categories: ["Card", "Phone"],
+    rest: "Other",
+    waffles: [
+      ["Supermarkets", [58.4, 27]],
+      ["Corner shops", [null, null]],
+    ],
+    focus: "Supermarkets",
+    note: "Corner shops: not surveyed",
+    title: "",
   },
   waterfall: {
     start: ["FY25", 200],

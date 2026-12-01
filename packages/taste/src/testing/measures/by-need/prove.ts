@@ -9,6 +9,7 @@ import { compositionBar } from "../composition-bar.js"
 import { divergingBar } from "../diverging-bar.js"
 import { dotPlot } from "../dot-plot.js"
 import { gauge } from "../gauge.js"
+import { heatMap } from "../heat-map.js"
 import { histogram } from "../histogram.js"
 import { kpi } from "../kpi.js"
 import { kpiDashboard } from "../kpi-dashboard.js"
@@ -29,6 +30,7 @@ import { table } from "../table.js"
 import { targetAgainstActual } from "../target-against-actual.js"
 import { treemap } from "../treemap.js"
 import { varianceChart } from "../variance-chart.js"
+import { waffle } from "../waffle.js"
 import { waterfall } from "../waterfall.js"
 
 export const prove = {
@@ -43,6 +45,7 @@ export const prove = {
   "diverging-bar": divergingBar,
   "dot-plot": dotPlot,
   gauge,
+  "heat-map": heatMap,
   histogram,
   kpi,
   "kpi-dashboard": kpiDashboard,
@@ -63,5 +66,6 @@ export const prove = {
   "target-against-actual": targetAgainstActual,
   treemap,
   "variance-chart": varianceChart,
+  waffle,
   waterfall,
 }

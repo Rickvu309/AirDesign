@@ -1,0 +1,768 @@
+{
+  "block": "heat-map",
+  "definition": "sha256:f18648d44bf61337a13f9077ee1bf54511d9895448ddec1c5c1de89891819657",
+  "checklist": "sha256:0b96b3e4965544fcbf9e70b3417459f3252308347710c14e86ee1448ce7800a2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "Title says uptake rises with age in every region; the 5 age rows by 6 regions in blue steps from pale at top to navy at the bottom-left, so the reader sees a gradient pattern across the grid, not a few exact values."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "One 5-step blue key (0-19% to 80-100%) sits above the grid and equal values share a shade across rows and columns, e.g. 46% South West and 55% London are the same mid-blue, 70% London and 72% South West the same strong blue."
+      },
+      "heat-midpoint": {
+        "answer": "yes",
+        "evidence": "The colours run one way only, pale blue to navy, with no diverging middle, so a midpoint rule does not apply."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Every coloured cell prints its percentage (16%, 15% ... 83%) and the key has five labelled ranges, so no value is guessed from colour."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Rows run 18 to 34 down to 75 and over in natural age order, and regions run left to right from highest to lowest uptake (16, 15, 14, 13, 12, 9 in the first row), so the order is visible."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall column (13%, 20%, 40%, 66%, 79%) is bold text on white with a clear gap to the last coloured column, so it stays out of the colour scale."
+      },
+      "heat-focus": {
+        "answer": "yes",
+        "evidence": "The title names no particular row, column or cell, only the whole age trend, so there is nothing to set apart."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "The grid has 5 rows and 6 named region columns plus Overall, far under the 16-row and 20-column limit."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels are age bands (18 to 34 ... 75 and over), column labels are regions plus Overall, and the subtitle says by age and region, so each label's target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words: age bands, South West / London, Overall, and the subtitle uses the same terms (age, region) as the headers."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All row and column labels and the legend text are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest label is 75 and over or South West, short and unabbreviated, so no very long category name appears."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars; row labels are in a left-aligned column beside a heat grid, so the right-edge bar rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are in a clean sans serif typeface, so a sans serif requirement is met either way."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviation is GP in the source line, which is well established; no label has an invented short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the 40-59% mid-blue cells is the weakest pairing at about 4.5:1 and white on the deeper blues is 6 to 12:1; black and slate text on white is 6 to 14:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are drawn, so exterior bar labels do not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns are drawn, so exterior column labels do not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear on this heat grid, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "There is no line chart in the image, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive percentages from 9% to 83%, so there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Every value is a whole percentage of at most two digits (9% to 83%), with no long numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Cell values are dark on the three light blues (4.5 to 8.6:1) and white on the two deep blues (6.4 to 11.7:1), and the bold Overall figures are near black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title, Flu vaccine uptake rises with age in every region, sits top left above a subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding that uptake rises with age in every region, which the darkening blue down every column and the printed values show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is nine words long, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the subject, Flu vaccine uptake, and then the trend, so the key information comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle reads Adults in England vaccinated against flu, by age and region, winter 2025-26, %, giving the measure, geography and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a heat map, not a C4 diagram, so the diagram scope rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit; it is a vaccination heat grid, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black on white (about 14:1) and the slate subtitle on white is about 6.4:1."
+      }
+    },
+    "consulting": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "The title asks the reader to see uptake rising with age; the grid shifts from pale periwinkle in the top rows to royal blue and dark indigo in the bottom rows, a pattern read at a glance."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "A single five-step blue key sits above the grid and the same value always has the same shade, e.g. 46% South West and 55% London match, as do 70% London and 72% South West."
+      },
+      "heat-midpoint": {
+        "answer": "yes",
+        "evidence": "The scale runs one way from light periwinkle to dark indigo, with no two-way middle, so the midpoint rule does not apply."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Every cell prints its percentage in large type and a labelled five-step key (0-19% to 80-100%) sits above the grid."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Age bands run in natural order from 18 to 34 down to 75 and over, and the region columns are sorted from highest to lowest uptake in each row (e.g. 83, 82, 81, 79, 78, 70)."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall column is bold black figures on white, set off by a wider gap from the six coloured region columns."
+      },
+      "heat-focus": {
+        "answer": "yes",
+        "evidence": "The title names no specific rows, columns or cells, only the overall age trend, so no focus highlight is needed."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "Only 5 rows and 6 region columns plus Overall, well under the size limit."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age bands at the left, region names above and the Overall column are plain and tied to the subtitle's by age and region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain words (18 to 34, Midlands, Overall) that match the subtitle's wording on age and region."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row labels, column labels and legend text are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long; 75 and over and South East are the longest and fit in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear in this image, only a heat grid, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif face, so this passes even if the rule applied."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only GP in the source line is abbreviated and it is a standard term; no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on the mid periwinkle cells is about 5.7:1, white on the saturated blue is about 5.7:1, and labels are near-black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "There are no vertical columns, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance mark appears, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart is shown, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive percentages (9% to 83%), so no negatives need formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are whole percentages with at most two digits, so no long numbers need rounding."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Cell values are dark on the light and mid blues (5.7 to 10.5:1) and white on the strong blue and deep indigo (5.7 to 10.9:1)."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title, Flu vaccine uptake rises with age in every region, stands at top left with a subtitle beneath."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding that uptake rises with age in every region, visible as the darker blue in lower rows of every column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words, within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the subject, flu vaccine uptake, followed by the trend."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle names the measure (adults vaccinated against flu, %), the geography (England) and the period (winter 2025-26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The image is a heat map, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is a vaccination uptake grid, not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black on white (about 17:1) and the grey subtitle on white is about 5.8:1."
+      }
+    },
+    "editorial": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "On the cream page the grid goes from pale blush in the top rows to dark chocolate in the bottom-left, so the reader sees the age gradient and the lighter London and North cells as a pattern."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "One five-step terracotta key (0-19% to 80-100%) is used for all cells and equal values share a shade, e.g. 46% South West and 55% London are the same mid clay colour."
+      },
+      "heat-midpoint": {
+        "answer": "yes",
+        "evidence": "The scale is a single sequence from blush to dark brown with no two-way middle, so the midpoint rule does not apply."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Every cell prints its value in large type and the key above has five labelled ranges."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Age rows go in natural order from 18 to 34 to 75 and over and regions run in descending uptake order left to right in every row."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall column (13%, 20%, 40%, 66%, 79%) is bold dark text on cream, uncoloured and separated by a gap from the shaded cells."
+      },
+      "heat-focus": {
+        "answer": "yes",
+        "evidence": "The title names no particular rows, columns or cells, so there is nothing to highlight."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "The grid is 5 rows by 6 region columns plus a total column, inside the limit."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age bands in the left column and region names above the cells make each label's target clear, and the subtitle says by age and region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words (age bands, region names, Overall) consistent with the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row labels, column labels and legend text are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category label is long; the longest is 75 and over, shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars in this slide, only coloured cells, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels, headings and values are set in a sans serif face, so the rule is met."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "GP in the source line is the only abbreviation and it is standard, with no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on the clay 40-59% cells is about 5.2:1, cream text on the rust cells is about 5.3:1, and text on cream is 6 to 15:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so this does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns appear, so this does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear, so this does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears, so this does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive percentages, so there are no negative values to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All values are whole percentages of one or two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale and clay cells is 5.2 to 7.1:1 and cream text on rust and dark brown is 5.3 to 10.2:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title, Flu vaccine uptake rises with age in every region, sits at top left with a subtitle beneath."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding, that uptake rises with age in every region, which the darker brown down each column confirms."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title is nine words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the subject (flu vaccine uptake) before the trend."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The brown-grey subtitle gives the measure (adults vaccinated against flu, %), the place (England) and the period (winter 2025-26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a heat map, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title on cream is about 15:1 and the warm grey subtitle on cream is about 6:1."
+      }
+    },
+    "midnight": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "On the near-black navy page the grid brightens from dark slate blue in the top rows to pale blue in the 75 and over row, so the reader sees uptake rising with age as a pattern, not a few exact figures."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "One five-step key runs from dark slate to pale blue and equal values share a shade across the grid, e.g. 46% South West and 55% London are the same mid slate-blue and 70% London and 72% South West the same bright blue."
+      },
+      "heat-midpoint": {
+        "answer": "yes",
+        "evidence": "The scale is a single sequence from dark to light blue with no two-way middle, so the midpoint rule does not apply."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Every cell prints its percentage and the labelled five-step key (0-19% to 80-100%) sits above the grid."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Rows are age bands in natural order from 18 to 34 to 75 and over, and regions run in descending uptake order across every row."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall column is bold white text directly on the dark page, uncoloured and separated by a gap from the shaded cells."
+      },
+      "heat-focus": {
+        "answer": "yes",
+        "evidence": "The title does not name any specific rows, columns or cells, so no highlight is needed."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "There are 5 rows and 6 region columns plus Overall, well under the limits."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age bands at the left and region names above the grid are clear and match the subtitle's by age and region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain words (age bands, region names, Overall) consistent with the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All row, column and legend labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long; the longest, 75 and over, is shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear in this heat grid, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All labels are set in a sans serif typeface, so the rule is met."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "GP in the source line is a standard abbreviation and no new ones appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white labels on the dark page are about 16:1, white on the slate cells is 5.2 to 10.7:1 and dark text on the pale-blue cells is 6.7 to 10.8:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No columns appear, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive percentages, so no negatives need formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values are whole percentages with at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Light text on the dark slate cells and dark text on the bright and pale blue cells both measure above 5:1, with the weakest being the mid slate-blue 40-59% cells at about 5.2:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title, Flu vaccine uptake rises with age in every region, is at top left above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that uptake rises with age in every region, which is visible as brighter cells down each column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with the subject, flu vaccine uptake, then the trend."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey-blue subtitle gives the measure (adults vaccinated against flu, %), geography (England) and period (winter 2025-26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a heat map, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is a vaccination grid, not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-white title on the dark navy page is about 16.7:1 and the grey-blue subtitle is about 7.4:1."
+      }
+    },
+    "neutral": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "The title points to uptake rising with age and the grid shades from pale periwinkle in the top rows to deep navy in the bottom-left, so the reader reads the age gradient and the lighter London cells as a pattern."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "A single five-step blue key (0-19% to 80-100%) colours the whole grid and equal values match, e.g. 46% South West and 55% London are the same mid cornflower, 70% London and 72% South West the same strong blue."
+      },
+      "heat-midpoint": {
+        "answer": "yes",
+        "evidence": "The scale is one sequence from light to dark blue with no two-way middle, so the midpoint rule does not apply."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Every cell prints its percentage in large type and the key lists five labelled ranges."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Age rows run in natural order from 18 to 34 to 75 and over, and region columns are sorted by uptake from highest to lowest in every row."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall column is bold black text on white with a gap before it, uncoloured and apart from the shaded cells."
+      },
+      "heat-focus": {
+        "answer": "yes",
+        "evidence": "The title names no specific rows, columns or cells, so there is nothing to emphasise."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "The grid has 5 rows and 6 region columns plus Overall, within the limits."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age band row labels and region column labels are plain, and the subtitle says by age and region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain terms (age bands, region names, Overall) that match the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, including the column headers and legend, are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No category label is long; the longest, 75 and over, is written out."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars in the image, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif typeface, so the rule is met."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "GP in the source line is a standard abbreviation, and none is invented to fit a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on the cornflower 40-59% cells is about 5.9:1, white on the strong blue is about 5.9:1, and labels on white are 6 to 17:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns appear, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All numbers are positive percentages, so no negatives need formatting."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All values are whole percentages of at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale and mid blue cells is 7.9 to 10.9:1 and 5.9:1, and white on strong blue and navy is 5.9 to 11:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title, Flu vaccine uptake rises with age in every region, sits top left with a subtitle below."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that uptake rises with age in every region, which the darker blue lower in each column shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words, under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the subject, flu vaccine uptake, then the trend."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle identifies the measure (adults vaccinated against flu, %), the geography (England) and the period (winter 2025-26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a heat map, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is a vaccination grid, not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title on white is about 17.6:1 and the grey subtitle on white is about 6:1."
+      }
+    },
+    "technical": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white page the grid goes from light steel blue in the top rows to dark navy in the bottom-left, so the reader sees uptake rising with age and the paler London column as a pattern across the grid."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "One five-step steel-to-navy key (0-19% to 80-100%) colours every cell, and equal values share a shade, e.g. 46% South West and 55% London are the same mid steel blue, 70% London and 72% South West the same royal blue."
+      },
+      "heat-midpoint": {
+        "answer": "yes",
+        "evidence": "The scale is a single light-to-dark sequence with no diverging middle, so the midpoint rule does not apply."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Each cell prints its percentage and the key above the grid has five labelled ranges."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Age rows run in natural order from 18 to 34 to 75 and over, and regions are in descending uptake order left to right in every row (e.g. 72, 70, 69, 66, 65, 55)."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The Overall column (13%, 20%, 40%, 66%, 79%) is bold dark text with no fill, set off by a gap from the shaded cells."
+      },
+      "heat-focus": {
+        "answer": "yes",
+        "evidence": "The title names no specific rows, columns or cells, so no highlighting is required."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "The grid is 5 rows by 6 region columns plus Overall, far under the limits."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age band row labels and region column labels are plain and match the subtitle's by age and region."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words (age bands, region names, Overall) consistent with the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All row labels, column labels and legend labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long; 75 and over and South West are shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars in this heat map, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif typeface, so the rule is met."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "GP in the source line is a standard abbreviation, and no new abbreviation is invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy on the steel-blue 40-59% cells is about 4.8:1, white on the royal blue and navy is 7.5 to 12.5:1, and text on the pale page is 7 to 16:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "No vertical columns appear, so the rule does not apply."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "No variance marks appear, so the rule does not apply."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "No line chart appears, so the rule does not apply."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All values are positive percentages, so there are no negatives to format."
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "All values are whole percentages with at most two digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the three light-to-mid steel blue steps is 4.8 to 9.7:1 and white on royal blue and navy is 7.5 to 12.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title, Flu vaccine uptake rises with age in every region, sits top left above a subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that uptake rises with age in every region, which the darkening cells down each column show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words, within 15 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts the subject, flu vaccine uptake, first and then the trend."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle gives the measure (adults vaccinated against flu, %), the geography (England) and the period (winter 2025-26)."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a heat map, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is a vaccination grid, not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy title on the pale page is about 15.9:1 and the slate subtitle is about 7.2:1."
+      }
+    }
+  }
+}
