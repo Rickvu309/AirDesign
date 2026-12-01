@@ -51,7 +51,6 @@ export type AiraExchange = {
   readonly steps: readonly AiraStep[]
   readonly end: AiraEnd
   readonly runs: readonly string[]
-  readonly waitingForTurn?: true
   readonly undoRefused?: true
   readonly undoFailed?: true | "size"
   readonly kept?: readonly string[]
@@ -72,7 +71,6 @@ export type AiraChat = {
 export type AiraEvent =
   | { readonly type: "ask"; readonly text: string }
   | { readonly type: "retry" }
-  | { readonly type: "wait-for-turn"; readonly waiting: boolean }
   | { readonly type: "add"; readonly text: string }
   | { readonly type: "text"; readonly text: string }
   | { readonly type: "tool"; readonly id: string; readonly name: string }
@@ -195,10 +193,6 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       }
     case "retry":
       return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "retry" }], end: "working" }))
-    case "wait-for-turn":
-      return changeLast(chat, ({ waitingForTurn: _, ...last }) =>
-        event.waiting ? { ...last, waitingForTurn: true } : last,
-      )
     case "add":
       return changeLast(chat, (last) => ({ ...last, steps: [...last.steps, { kind: "added", text: event.text }] }))
     case "text":
@@ -434,9 +428,7 @@ async function converse(
     }
     const turned = await takeTurn(send, ask, chat.deck, context.messages, signal, update)
     if (turned.kind === "wait") {
-      update({ type: "wait-for-turn", waiting: true })
       await waitForTurn(turned.ms, signal)
-      update({ type: "wait-for-turn", waiting: false })
       if (!signal.aborted) continue
       update({ type: "end", end: "stopped" })
       break

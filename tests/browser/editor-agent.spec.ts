@@ -99,8 +99,12 @@ test("Aira resumes the same request after the turn limit resets", async ({ page,
     },
   )
   await page.clock.install()
+  const limited = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === airaRoutes.turn.path && response.status() === 429,
+  )
   await ask(page, asked)
-  await expect(side.getByText(airaCopy.waitingForTurn)).toBeVisible()
+  await limited
+  await expect(side.locator("[data-aira-working]")).toBeVisible()
   await expect(side.getByRole("button", { name: "Stop" })).toBeVisible()
   await expect(canvas.getByText("$4.2M", { exact: true })).toHaveCount(1)
   await page.clock.fastForward(30_000)
