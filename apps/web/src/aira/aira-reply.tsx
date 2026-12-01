@@ -125,7 +125,7 @@ function StepsLine({ row }: { row: Extract<ReplyPiece, { kind: "steps" }> }) {
 
 function PieceView({ piece }: { piece: ReplyPiece }) {
   if (piece.kind === "steps") return <StepsRow row={piece} />
-  return <MessageResponse className="break-words whitespace-pre-wrap">{piece.text}</MessageResponse>
+  return <MessageResponse>{piece.text}</MessageResponse>
 }
 
 function Working() {
