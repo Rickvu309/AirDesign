@@ -19,7 +19,7 @@ function membersOf(people: readonly Entry[]): readonly Member[] {
     refuse("give two people or more. One person, with room for facts, goes in a profile.")
   if (people.length > teamRules.most)
     refuse(
-      `${String(people.length)} people are too many to recognise. Show the ${String(teamRules.most)} who lead, and list the rest by name in a table or the speaker notes.`,
+      `${String(people.length)} people are too many to recognise. Show the ${String(teamRules.most)} who lead, and list the rest by name in a table or the presenter notes.`,
     )
   return people.map(({ name = "", role = "", detail = "", picture = "" }, at) => {
     if (role.trim() === "")

@@ -1,0 +1,139 @@
+{
+  "name": "press-mentions",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show outside recognition as publication or rater marks, each with the line it printed or the award it gave. Use it when what others say about the subject is the evidence.",
+  "references": [
+    {
+      "title": "Intuit, Investor Day 2023",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 8,
+      "what was measured": "'Award-winning culture': seven publication mastheads (Fortune, Glassdoor, WSJ, Newsweek, USA Today, Forbes, JUST Capital) each with the award it gave on the line(s) below, in two columns on a pale panel, under a 40 px blue lead line. Page 960x540 pt, k=2.0. Logo image boxes trimmed to ink: heights 27.5-42.5 px (median 30), all black. Award lines 20 px AvenirNext. Item boxes (logo + lines) 168-338 px wide; columns start at x 77 and 461; widest left item ends at 415. Measured press-items=7, press-logo-height=30 (median; 27.5-42.5), press-logo-area-balance=30.1, press-line-size=20, press-words min 4 max 13 per item (Fortune lists three awards; max 5 per line), press-gutter-share=13.6 (column gap 46 / widest item 338), press-balance=34.3. No quotation marks; each line is attributed by the masthead above it."
+    },
+    {
+      "title": "Infineon, Q3 FY26 Investor Presentation",
+      "url": "https://www.infineon.com/row/public/documents/corporate/investors/presentations/2026/2026-08-05-q3-fy26-investor-presentation-v01-00-en.pdf",
+      "page": 28,
+      "what was measured": "'External recognitions': a table of seven ESG raters, each row a framed arrow tile holding the rater's logo and name (MSCI ESG, CDP, Ecovadis, Dow Jones Best-in-Class Index, ISS ESG, FTSE4Good, Sustainalytics) followed by rating, scale and date columns. Page 960x540 pt, k=2.0. Logo ink heights 25.5-54.5 px (median 34); the Dow Jones image carries the tile frame inside it, so its ink was read from the render as [66,624,203,651]. Name 28.1 px Arial, rating text 24 px. Row tiles about 95-103 px tall at a pitch of about 108. Measured press-items=7, press-logo-height=34 (median; 25.5-54.5), press-logo-area-balance=65.4, press-line-size=28.1 (name; values 24), press-words min 1 max 4 (name line), press-gutter-share=12.5 (vertical gap 12 / row height 96: one column), press-balance=91. No quotation marks; attribution is the logo plus the rater name; rating and date given per row. Colour: all seven logos in brand colour."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 109,
+      "what was measured": "'It's never been harder to be a CMO': eight raster headline clippings on white rounded cards scattered and overlapping on a grey field. Page 1920x1080 pt, k=1.0. Each clipping keeps its publication's typeface; only one shows a masthead (Harvard Business Review, ink 180.5x100.5 px) and one a Forbes breadcrumb. Headline glyph extent per line 25-59.5 px (most 37-50). Card areas from the render 44.7k-179k px2. Measured press-items=8, press-logo-height=100.5 (1 of 8 items has a logo), press-logo-area-balance=null (one logo), press-line-size=25-59.5 (raster, per-line glyph extent), press-words min 4 max 23, press-gutter-share=null (cards overlap), press-balance=25. No quotation marks; 2 of 8 attributed (masthead, breadcrumb), the rest only by typeface."
+    },
+    {
+      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2018",
+      "url": "https://www.rolandberger.com/publications/publication_pdf/roland_berger_global_automotive_supplier_study_2018.pdf",
+      "page": 6,
+      "what was measured": "'Recent notable automotive headlines': 17 raster headline clippings in three columns of 6/6/5 separated by thin vertical rules over a faint world map, each with the publication as right-aligned italic text below ('- The New York Times', '- Reuters'...). Page 780x540 pt, k=2.0 (canvas 1560x1080). Attribution 22.1 px Arial Narrow Italic; headline glyph extent per line 18-37 px. Columns at x 116-523, 592-1007, 1063-1466. Measured press-items=17, press-logo-height=null (publication names set as text, no logos), press-logo-area-balance=null, press-line-size=22.1 (attribution; headlines 18-37 raster), press-words min 6 max 16, press-gutter-share=15.4 (column gaps 69 and 56 / item width 407), press-balance=35. No quotation marks; every headline attributed."
+    }
+  ],
+  "rules": [
+    {
+      "id": "press-mentions-attributed",
+      "rule": "Is every line attributed to a named publication or rater, by its masthead or its name, in the same place for every item?",
+      "source": {
+        "id": "BRCQUOTE",
+        "section": "Attribution: include it where possible, the person's name and role, plus their organisation if relevant"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "press-mentions-exact",
+      "rule": "Is every line the publication's own words (its headline, or a passage in quotation marks) or the name of the award it gave, never a paraphrase presented as theirs?",
+      "source": {
+        "id": "FTC-ENDORSE",
+        "section": "§ 255.1(b): quotation marks represent the endorser's exact words; an endorsement may not be presented out of context or reworded so as to distort it"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "press-mentions-on-point",
+      "rule": "Does every item support the claim the header makes about its subject, with no mention included only for the name of the outlet?",
+      "source": {
+        "id": "ECQUOTE",
+        "section": "When to use; Do not use blockquotes purely for styling or visual emphasis"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "press-mentions-equal-marks",
+      "rule": "Do the publication marks carry about the same visual weight, none larger to suggest a bigger endorsement?",
+      "source": {
+        "id": "RH-COBRAND",
+        "section": "Using 3 or more logos / Logo wall: \"use all of the logos independently but with equal weight\""
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "press-mentions-brief",
+      "rule": "Is each line short enough to read at a glance: an award name, a headline, or one sentence?",
+      "source": {
+        "id": "ECQUOTE",
+        "section": "Do's: keep blockquotes brief"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "press-mentions-one-style",
+      "rule": "Do all items share one layout (mark, then line) and one text style, aligned on one grid?",
+      "source": {
+        "id": "CTILE",
+        "section": "Do not mix tile variants in one group"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 680 × 360 px: seven items in two columns, each a masthead about 30 px tall over a line at 20 px on up to two lines (Intuit Investor Day 2023 p. 8 fits seven in 678 × 366 px). A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Three items and seventeen items",
+      "expected": "Fewer than three is refused: quote the one or two in the text or use customer quote. Three to eight sit in one or two columns with a masthead each; nine to seventeen drop to headlines with the publication named as small text beneath, in three columns, as Roland Berger and Lazard do. More than seventeen is refused."
+    },
+    {
+      "case": "A long headline",
+      "expected": "Wrap to three lines at the shared size; a longer passage is cut to its claim with an ellipsis for the gap, never reworded."
+    },
+    {
+      "case": "A missing masthead",
+      "expected": "Set the publication's name as text in the masthead's place, for that item only, at the shared weight."
+    },
+    {
+      "case": "An old mention",
+      "expected": "Add the year after the publication's name, for every item, when any item is more than a year old."
+    }
+  ],
+  "measures": [
+    {
+      "id": "press-mentions-items",
+      "what": "Items shown",
+      "how": "Count the publication mark or name layers.",
+      "min": 7,
+      "max": 17,
+      "unit": "items",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "press-mentions-line-size",
+      "what": "Line size",
+      "how": "Read the item line text layer's font size on a 1920 × 1080 slide.",
+      "min": 20.0,
+      "max": 28.1,
+      "unit": "px",
+      "basis": "Observed min–max from the 2 measured references with live text (Intuit p. 8, Infineon p. 28), min rounded down and max rounded up. Pinterest p. 109 and Roland Berger p. 6 set headlines as raster clippings (glyph extent 18-59.5 px), so their sizes are not comparable."
+    },
+    {
+      "id": "press-mentions-words",
+      "what": "Words in each line",
+      "how": "Count the words in every item line, excluding the publication name; every count must fall in the range.",
+      "min": 1,
+      "max": 23,
+      "unit": "words",
+      "basis": "Observed min–max over every item in 4 measured references, min rounded down and max rounded up: award and rating lines 1-13 words, headlines 4-23."
+    }
+  ]
+}

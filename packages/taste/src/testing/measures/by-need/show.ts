@@ -5,9 +5,11 @@ import { customerQuote } from "../customer-quote.js"
 import { deviceShowcase } from "../device-showcase.js"
 import { heroPicture } from "../hero-picture.js"
 import { iconGrid } from "../icon-grid.js"
+import { logoWall } from "../logo-wall.js"
 import { pictureAndText } from "../picture-and-text.js"
 import { pictureGrid } from "../picture-grid.js"
 import { pictureWithCaption } from "../picture-with-caption.js"
+import { pressMentions } from "../press-mentions.js"
 import { profile } from "../profile.js"
 import { quoteWall } from "../quote-wall.js"
 import { screenshot } from "../screenshot.js"
@@ -22,9 +24,11 @@ export const show = {
   "device-showcase": deviceShowcase,
   "hero-picture": heroPicture,
   "icon-grid": iconGrid,
+  "logo-wall": logoWall,
   "picture-and-text": pictureAndText,
   "picture-grid": pictureGrid,
   "picture-with-caption": pictureWithCaption,
+  "press-mentions": pressMentions,
   profile,
   "quote-wall": quoteWall,
   screenshot,

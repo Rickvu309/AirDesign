@@ -39,7 +39,7 @@ const imageReasons = {
   store: "the file could not be stored. Try again later.",
 } as const satisfies Record<ImageRefusal, string>
 
-const storedAsset = /^[0-9a-f]{64}$/
+export const storedAsset = /^[0-9a-f]{64}$/
 
 const usable = (name: string) => webImage(name) || storedAsset.test(name)
 

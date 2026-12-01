@@ -115,7 +115,7 @@ export const competitorGrid = defineBlock({
       const logo = pictureOf.get(said.trim()) ?? ""
       return logo === ""
         ? kit.part("cell", { name: "Name", text: said, weight: "bold" })
-        : kit.part("logo", { name: "Name", company: said, picture: logo, align: "left" })
+        : kit.part("logo", { name: "Name", company: said, picture: logo, align: "left", on: "slide" })
     }
     const heads = header.map((said, column) =>
       holder(column, "head", [

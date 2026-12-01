@@ -20,6 +20,21 @@ const loaded = (box) =>
     }),
   ).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
 
+const picturesPerCall = 10
+
+const addressesIn = (value) => {
+  if (typeof value === "string") return value.startsWith("https://") ? [value] : []
+  if (typeof value !== "object" || value === null) return []
+  return Object.values(value).flatMap(addressesIn)
+}
+
+const swapped = (value, assets) => {
+  if (typeof value === "string") return assets.get(value) ?? value
+  if (Array.isArray(value)) return value.map((each) => swapped(each, assets))
+  if (typeof value !== "object" || value === null) return value
+  return Object.fromEntries(Object.entries(value).map(([key, each]) => [key, swapped(each, assets)]))
+}
+
 const placing = ({ block, props, whole, companion }) =>
   [
     `const S = insert({ kind: "slide" })`,
@@ -47,9 +62,34 @@ export default async function drive(kit) {
     const { deck } = await call("execute", {
       script: `createDeck({ name: "Judge ${style}", style: "${style}", format: "${format}" })`,
     })
+    const stored = async (props) => {
+      const addresses = [...new Set(addressesIn(props))]
+      if (addresses.length <= picturesPerCall) return props
+      const assets = new Map()
+      for (let at = 0; at < addresses.length; at += picturesPerCall) {
+        const chunk = addresses.slice(at, at + picturesPerCall)
+        const script = [
+          `const S = insert({ kind: "slide" })`,
+          ...chunk.map(
+            (image, index) =>
+              `insert({ kind: "picture", parent: S, fill: { image: ${JSON.stringify(image)} }, box: { x: ${String(index * 100)}, y: 0, w: 80, h: 40 } })`,
+          ),
+          "S",
+        ].join("\n")
+        const loaded = await call("execute", { deck, script })
+        expect(loaded.ok, `pictures for ${style}: ${JSON.stringify(loaded).slice(0, 500)}`).toBe(true)
+        const fold = doom.readFold((await post(doomRoutes.open, { deck }, cookie)).json.fold)
+        doom.childrenOf(fold, loaded.result).forEach((shape, index) => {
+          const paint = (doom.propOf(shape, "fills") ?? []).find((each) => each.kind === "image")
+          if (paint !== undefined) assets.set(chunk[index], paint.asset)
+        })
+        await call("execute", { deck, script: `remove({ target: ${JSON.stringify(loaded.result)} })` })
+      }
+      return swapped(props, assets)
+    }
     const slides = []
     for (const placed of blocks) {
-      const landed = await call("execute", { deck, script: placing(placed) })
+      const landed = await call("execute", { deck, script: placing({ ...placed, props: await stored(placed.props) }) })
       expect(landed.ok, `${placed.block} in ${style}: ${JSON.stringify(landed).slice(0, 500)}`).toBe(true)
       slides.push({ slide: landed.result, image: `${placed.block}-${style}.png` })
     }

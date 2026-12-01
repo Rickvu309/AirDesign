@@ -24,19 +24,44 @@ export const logo = definePart({
     picture: picture(),
     ratio: aspect(1),
     align: choice(["center", "left"], "center"),
+    on: choice(["plate", "slide"], "plate"),
+    size: choice(["regular", "large"], "regular"),
     emphasis,
   },
   variants: emphases,
-  settings: { size: "{part.logo.size}", width: "{part.logo.width}" },
-  build: ({ name, company, picture, ratio, align, emphasis }, { size, width }) => {
+  settings: {
+    boxes: {
+      regular: { w: "{part.logo.width}", h: "{part.logo.size}" },
+      large: { w: "{part.logo.large.w}", h: "{part.logo.large.h}" },
+    },
+    plate: "{part.logo.plate.fill}",
+    plateRadius: "{part.logo.plate.radius}",
+    plateInset: "{part.logo.plate.inset}",
+    plateInks: {
+      default: "{part.logo.plate.ink}",
+      emphasised: "{part.logo.plate.ink}",
+      muted: "{part.logo.plate.inkMuted}",
+    },
+  },
+  build: (
+    { name, company, picture, ratio, align, on, size, emphasis },
+    { boxes, plate, plateRadius, plateInset, plateInks },
+  ) => {
+    const plated = on === "plate"
     const share = markShare(ratio)
     const left = align === "left" ? 0 : (1 - share.w) / 2
     const top = (1 - share.h) / 2
     const mark: TemplateNode =
       picture === ""
         ? textLayer(
-            { name: `${name} name`, text: company, emphasis, align },
-            { style: "label", bold: true, alignV: "center", fill: true },
+            { name: `${name} name`, text: company, emphasis: plated ? "default" : emphasis, align },
+            {
+              style: "label",
+              bold: true,
+              alignV: "center",
+              fill: true,
+              ...(plated ? { color: plateInks[emphasis] } : {}),
+            },
           )
         : {
             type: "shape",
@@ -51,13 +76,14 @@ export const logo = definePart({
       type: "frame",
       name,
       props: {
-        box: { x: 0, y: 0, w: width, h: size, rotation: 0, flipH: false, flipV: false },
+        box: { x: 0, y: 0, w: boxes[size].w, h: boxes[size].h, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },
+        ...(plated ? { radius: plateRadius, fills: [{ kind: "solid", color: plate }] } : {}),
         layout: {
           mode: "plot",
           x: { kind: "linear", min: 0, max: 1 },
           y: { kind: "linear", min: 0, max: 1 },
-          padding: { t: 0, r: 0, b: 0, l: 0 },
+          padding: plated ? { t: plateInset, r: plateInset, b: plateInset, l: plateInset } : { t: 0, r: 0, b: 0, l: 0 },
         },
       },
       children: [mark],

@@ -22,7 +22,15 @@ import { leavingMeasure } from "./leaving-measure.js"
 import { listed } from "./problems-answer.js"
 import { pasteBox, readPaste } from "./kit-paste.js"
 import { laidOnce, readNodes } from "./read-nodes.js"
-import { imageName, imageProblem, pictureProblem, pictureSizes, storedAssets, withAsset } from "./named-image.js"
+import {
+  imageName,
+  imageProblem,
+  pictureProblem,
+  pictureSizes,
+  storedAsset,
+  storedAssets,
+  withAsset,
+} from "./named-image.js"
 import { onceIds } from "./once-ids.js"
 import { styleChoice } from "./style-choice.js"
 
@@ -229,14 +237,15 @@ async function blockPictures(plan: Plan, op: number, verb: Verb, name: unknown, 
   const { images } = plan.host
   const { named } = picturesOf(name, raw)
   if (images === undefined || named.length === 0) return raw
-  plan.images += named.length
+  const fetched = named.filter(({ name: picture }) => !storedAsset.test(picture))
+  plan.images += new Set(fetched.map(({ name: picture }) => picture)).size
   if (plan.images > imagesPerCall)
     stop(
       plan,
       op,
       verb,
       refused("limit", {
-        field: named[0]!.field,
+        field: (fetched[0] ?? named[0]!).field,
         note: `One call fetches at most ${String(imagesPerCall)} images. Add the rest in another call.`,
       }),
     )

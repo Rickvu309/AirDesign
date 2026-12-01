@@ -75,7 +75,16 @@ export const customerQuote = defineBlock({
       },
       children: [
         ...(brand
-          ? [kit.part("logo", { name: "Company", company: firm, picture: logo, ratio: logoRatio, align: "left" })]
+          ? [
+              kit.part("logo", {
+                name: "Company",
+                company: firm,
+                picture: logo,
+                ratio: logoRatio,
+                align: "left",
+                on: "slide",
+              }),
+            ]
           : []),
         voice,
       ],

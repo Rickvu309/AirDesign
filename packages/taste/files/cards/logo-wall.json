@@ -1,0 +1,152 @@
+{
+  "name": "logo-wall",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show customers, partners or investors as logos on an even grid, each given equal weight, under a header that says what links them. Use it when the names themselves are the proof.",
+  "references": [
+    {
+      "title": "SSAB, Capital Markets Day 2025",
+      "url": "https://mb.cision.com/Public/980/4261157/965abf8f2340da67.pdf",
+      "page": 66,
+      "what was measured": "Customer/partner logo wall: two framed panels with a navy header bar each ('Biggest interest from Mobility segment', 'Partners in Construction, Industrial & Energy segments'), 15 raster logos per panel on an invisible 5x3 grid, no per-logo tiles. Page 960x540 pt, fit k=2.0. Panel rects from get_drawings: [70,260,948,839] and [972,260,1850,839]. Each grid cell (173 x 163 px) trimmed to ink (cells.py). 30 logos; ink heights 17-96.5 px (median 48), widths 70-154 px; within-panel column pitch 173.2/174.6 px; mean ink gap between row neighbours 53.1 (left) and 68.5 (right). Measured logos-items=30, logos-columns=5 per panel (10 across), logos-area-balance=14.4 (24.3 left, 20.1 right), logos-height-balance=17.6, logos-fill=65.3, logos-gutter-share=53.6, logos-balance=14.4, colour: mixed, 25 of 30 in brand colour, 5 black/grey marks, none recoloured."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 93,
+      "what was measured": "Partner logos grouped in rounded grey panels by category (cross-channel, incrementality, conversion data, clean room), each with a bold category header. Page 1920x1080 pt, k=1.0. Measured the 'Privacy-centric conversion data' panel (the clean logo-wall part): 13 raster logos in staggered rows of 5 and 6 plus 2 clean-room logos, each image box trimmed to ink (logos.py). Ink heights 26-63.5 px (median 37.5), mean ink width 160.6 px, mean centre distance of row neighbours 220.8 px, mean ink gap 61.5 px. The upper category panels hold another ~17 smaller logos packed 2-4 per sub-card (some repeated), not measured. Measured logos-items=13 (about 30 on the slide), logos-columns=6, logos-area-balance=33.9, logos-height-balance=40.9, logos-fill=72.7, logos-gutter-share=38.3, logos-balance=33.9, colour: mixed, 10 of 13 in brand colour."
+    },
+    {
+      "title": "Agree Realty, Investor Presentation Q1 2026",
+      "url": "https://s206.q4cdn.com/455732330/files/doc_financials/2026/q1/V3/ADC-Investor-Presentation-Q1-2026.pdf",
+      "page": 19,
+      "what was measured": "Tenant logo wall beside a donut chart, split into two labelled tiers ('88% NATIONAL', '10% SUPER-REGIONAL') with a thin rule under each row of logos. Page 756x612 pt, fit k=1.7647 (canvas 1334x1080). 33 raster logos trimmed to ink (logos.py; two non-logo images, a rule and a chart arc, excluded by width >300 px). Rows of 5,4,4,4,5,4 then 4,3, no column grid. Ink heights 22.5-63.5 px (median 40), mean ink width 115.5, mean neighbour centre distance 149.3, mean ink gap 35.2 (range -4.5 to 62.5: two logos touch). Measured logos-items=33, logos-columns=5 (max per row, flowing rows), logos-area-balance=17.0, logos-height-balance=35.4, logos-fill=77.4, logos-gutter-share=30.4, logos-balance=17.0, colour: 31 of 33 brand colour."
+    },
+    {
+      "title": "Agree Realty, Investor Presentation Q1 2026",
+      "url": "https://s206.q4cdn.com/455732330/files/doc_financials/2026/q1/V3/ADC-Investor-Presentation-Q1-2026.pdf",
+      "page": 24,
+      "what was measured": "Full-width logo band under a strategy diagram: three rows of tenant logos separated by thin rules, packed edge to edge. Page 756x612 pt, k=1.7647 (canvas 1334x1080). 31 raster logos trimmed to ink (footer company logo excluded). Rows of 10, 11, 10; ink heights 16.5-55 px (median 35.5), mean ink width 101.1, mean neighbour centre distance 116.6, mean ink gap 16.1 (6.5-27.5). Measured logos-items=31, logos-columns=11 (max per row, flowing), logos-area-balance=29.7, logos-height-balance=30.0, logos-fill=86.7, logos-gutter-share=15.9, logos-balance=29.7, colour: 29 of 31 brand colour."
+    }
+  ],
+  "rules": [
+    {
+      "id": "logo-wall-equal-weight",
+      "rule": "Does every logo carry about the same visual weight, sized to a shared area rather than a shared height, so no brand looks more important than another?",
+      "source": {
+        "id": "RH-COBRAND",
+        "section": "Using 3 or more logos / Logo wall: \"use all of the logos independently but with equal weight\"; Things to avoid: a format that makes the logos appear unequal in size or weight"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logo-wall-even-grid",
+      "rule": "Is each logo centred in an equal slot, on rows and columns that are evenly spaced?",
+      "source": {
+        "id": "RH-LOGOWALL",
+        "section": "Guidelines / Alignment: logos are centred vertically and horizontally within the container; Style / Space: logos are evenly spaced"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logo-wall-row-limit",
+      "rule": "Are there at most six logos in a row?",
+      "source": {
+        "id": "RH-LOGOWALL",
+        "section": "Guidelines / Number of logos: on desktop, a maximum of 6 logos in a row"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logo-wall-legible",
+      "rule": "Is every logo clearly readable and in clear contrast with what sits behind it, none faint or lost on its background?",
+      "source": {
+        "id": "RH-LOGOWALL",
+        "section": "Guidelines / Sizing: all logos at a size in which they are clearly legible; Accessibility: colour contrast between each logo and the background"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logo-wall-one-treatment",
+      "rule": "Are the logos all in their own brand colours or all in one shared tone, with no single logo recoloured or boxed differently from the rest?",
+      "source": {
+        "id": "REF-AGREE-REALTY-INVESTOR-PRESENTATION-Q1-2026",
+        "section": "p. 19, 31 of 33 logos in brand colours, none tiled. Observed in 4 of 4 references (brand colours kept, no per-logo tile)."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "logo-wall-says-why",
+      "rule": "Does the header or a group label say what the logos are (customers, partners, investors) and, where there are groups, what each group means?",
+      "source": {
+        "id": "REF-SSAB-CMD-2025",
+        "section": "p. 66, each panel headed by its segment. Observed in 3 of 4 references (segment, category or tier labels); the fourth sits under a header that names them."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "logo-wall-unaltered",
+      "rule": "Is every logo shown whole and undistorted, never stretched, cropped or redrawn?",
+      "source": {
+        "id": "FIELD-azure-architecture-icons",
+        "section": "Icons: do not crop, flip, rotate or distort"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 800 × 240 px: two rows of four logo slots of 160 × 80 px (the logo part's equal-area box) with gaps about 30% of a logo's width (inside the references' 16-54%). A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Four logos and thirty logos",
+      "expected": "Fewer than four is refused: name two or three in the text or use a case card. Four to six sit in one row; up to thirty go in rows of at most six, centred. More than thirty is refused: group them under labelled tiers or keep the thirty that matter, as SSAB and Agree Realty split theirs."
+    },
+    {
+      "case": "A wide wordmark beside a round badge",
+      "expected": "Fit each logo to the same ink area inside its slot, so the badge stands taller and the wordmark wider while both weigh the same."
+    },
+    {
+      "case": "A missing logo file",
+      "expected": "Set the company name as text in the slot at the shared weight and report it; never leave a gap or a broken image."
+    },
+    {
+      "case": "A logo that disappears on the background",
+      "expected": "Use the brand's own reversed or one-colour version; if none is given, refuse that logo with the reason rather than draw it faint."
+    },
+    {
+      "case": "Logos of different groups",
+      "expected": "Split into up to three labelled groups, each its own grid with the same slot size."
+    }
+  ],
+  "measures": [
+    {
+      "id": "logo-wall-items",
+      "what": "Logos on the wall",
+      "how": "Count the logo layers.",
+      "min": 13,
+      "max": 33,
+      "unit": "logos",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Pinterest p. 93 counts its measured panel only."
+    },
+    {
+      "id": "logo-wall-fill",
+      "what": "Logo width relative to its slot",
+      "how": "Divide the mean logo layer width (trimmed to ink) by the column pitch. Multiply by 100.",
+      "min": 65.3,
+      "max": 86.7,
+      "unit": "%",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "logo-wall-gutter-share",
+      "what": "Clear gap between logos relative to logo width",
+      "how": "Take the mean clear gap between neighbouring logo layers (trimmed to ink) in a row and divide it by the mean logo width. Multiply by 100.",
+      "min": 15.9,
+      "max": 53.6,
+      "unit": "%",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    }
+  ]
+}

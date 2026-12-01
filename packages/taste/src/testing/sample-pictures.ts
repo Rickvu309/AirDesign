@@ -17,6 +17,19 @@ export const samplePictures = {
   "airdesign-editor.png": "87a47fa7e08bdc481401518b42a78e2da316035cc63b8ab7a3c6d8616a04c0aa",
   "airdesign-present.jpg": "9f749d5435c43789e8da7c48127f614ff3c32710258530a284a343c063177791",
   "artemis-ii-clip.jpg": "dc7cfd27aa1ee7fcd4ff6b84cafe646e1f276a31ac6e89d129b63693d826d1c4",
+  "logo-react.png": "6569153d639828fbda81b2dc9b3635b08dcf99bd8b87e42c94b516668e646c5d",
+  "logo-node-js.png": "3b4f27b93cbb4cb09a87459221940b9130f16677bad157d2d432b576466d955a",
+  "logo-astro.png": "69b4d8e5001c4790d028e8a0afc2f5f7a3f0294d77069c969392e56362215121",
+  "logo-lucide.png": "e8c9ab7206d0845ac02d30a192a587257e822b23937135187d27a837280f37f4",
+  "logo-typescript.png": "bfc345e6fbc8b00fcb49d7291f85e63925a16e59c26436415550561681f569b0",
+  "logo-fast-check.png": "b7dafbb6a94b598efc33c845349813235985ee54e65032c07908872a87693ae3",
+  "logo-pnpm.png": "ff7119c65b3788f87a401674a236e3543819f8d1238ea620a9271dbc5737c323",
+  "logo-github.png": "79e158098ab0642290a89f772a9411ea8f4bbd2b1d7a4dcb5480b9f44bf85156",
+  "logo-vite.png": "0a94f28f89e395db53f7b812c16c45c29f90aba0b131f1f2c42c1a064ab4fc0b",
+  "logo-vitest.png": "886c0300e0fa6b6ee04eff5fc0617ee1cd80ef100e1c66669bc6ad963dd16996",
+  "logo-fontsource.png": "32382d536873f2574eabcdaee990697606918e3485f3348aae6f3ab37953e157",
+  "logo-terrazzo.png": "bfdb5e33a1cdd4d8dc408e986448ca427acb718844c881e16dd24cc66fd6da97",
+  "logo-json-schema.png": "c13dba5403bb322cab56917caff9e699882315f80b39256fa32d022d00005f5c",
 } as const
 
 const files: ReadonlyMap<string, string> = new Map(Object.entries(samplePictures).map(([file, asset]) => [asset, file]))

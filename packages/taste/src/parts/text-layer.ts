@@ -16,7 +16,7 @@ type Words = {
 
 export type TextLook = {
   readonly style: TextStyleName
-  readonly color?: Span["color"]
+  readonly color?: Span["color"] | `{${string}}`
   readonly figures?: Span["figures"]
   readonly bold?: boolean
   readonly size?: `{${string}}`

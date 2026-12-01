@@ -1,0 +1,384 @@
+{
+  "block": "logo-wall",
+  "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
+  "checklist": "sha256:ff04de17dabd05f49a2fb8881eacee41282df59aaaaccbec8fdfe040b0a665d6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "Thirteen marks all fill roughly the same bounding area (square TS about 80x80, wordmarks about 150x45); the solid TS square is a little heavier but no brand dominates."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Column centres sit about 244px apart (x 472, 715, 960, 1204, 1448) and row centres about 147px apart (y 440, 587, 735); every logo is centred on its column and the last row of three is centred under columns 2 to 4."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "Rows hold 5, 5 and 3 logos, never more than six."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "Every logo is dark or saturated on a plain white background; even the small pnpm lettering and the thin green JS hexagon read clearly."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "All logos appear in their own brand colours (React teal, TS blue, Vite purple, pnpm orange and grey) with no box, tint or recolour on any single one."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "Heading 'AirDesign is built with these thirteen tools and standards' says what the logos are, and there are no groups needing labels."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "All thirteen marks look whole with natural proportions (React atom, Node hexagon, GitHub cat, Vite bolt); none is stretched, cropped or redrawn."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title sits at the top left of the content area, clearly identifiable as the slide title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen logos are shown (5+5+3), so it states what the exhibit shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words, under the fifteen-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with its subject, 'AirDesign is built with', and puts the count and the kind of thing up front."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used, so there is nothing that needs a measure, place or period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a logo wall, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-grey heading text on white is far above 4.5:1."
+      }
+    },
+    "consulting": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "Logos share about the same bounding area throughout; the solid TS square and pnpm block are slightly heavier but no brand looks more important."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Same grid as the other styles: five columns about 244px apart and three rows about 147px apart, each logo centred on its column, last row of three centred under the middle columns."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "Rows hold 5, 5 and 3 logos."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "All marks are dark or saturated on white with strong contrast; none is faint."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "Every logo is shown in its own brand colours with no tile, box or tint on any one logo."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "Heading 'AirDesign is built with these thirteen tools and standards' says what the logos are; no groups are shown."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "All thirteen logos appear complete and in natural proportion, none cropped or squeezed."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold navy title sits above the logos."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart; the headline names thirteen tools and standards and thirteen logos are on the slide."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with the subject and the count of tools and standards."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle, so nothing is missing."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy heading on white gives a ratio well above 4.5:1."
+      }
+    },
+    "editorial": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "Marks are sized to near-equal bounding areas across all thirteen; the solid TS square reads a touch heavier but no brand stands out as bigger."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Five columns at about 244px pitch and three rows at about 147px pitch; every logo is centred on its column and the final three sit centred under columns 2 to 4."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "Rows of 5, 5 and 3 logos."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "Dark and saturated marks stand out on the warm off-white background; none is faint."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "All logos keep their own brand colours; none is boxed or recoloured differently."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The heading reads 'AirDesign is built with these thirteen tools and standards', saying what the logos are."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "Every logo is whole and undistorted, with no cropping or redrawing visible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark title is placed at top left above the logo grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart; the headline says thirteen tools and standards, matching the thirteen logos shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words, within fifteen."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with its subject and the count of tools and standards."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle appears, so no context is missing."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This slide is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black heading on off-white is far above 4.5:1."
+      }
+    },
+    "midnight": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "Every logo sits in an identical light tile and marks fill similar areas inside them; TS and pnpm are slightly solid but no brand looks more important."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Thirteen equal 200x96 tiles with 44px gaps across and 52px gaps down; each logo is centred in its tile and the last row of three is centred under the middle three columns."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "Rows of 5, 5 and 3 tiles."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "The black and coloured logos sit on near-white tiles, so each has strong contrast against the dark navy slide; none is lost."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "All thirteen logos are in their own brand colours and each sits in the same white rounded tile, so none is boxed differently."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "White heading 'AirDesign is built with these thirteen tools and standards' says what the wall shows."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "All logos fit fully inside their tiles with margin, none clipped or stretched."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title sits at top left above the tiles."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen tiles are shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with its subject and the count."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White heading on dark navy is far above 4.5:1."
+      }
+    },
+    "neutral": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "Logos fill about the same bounding area across the wall; the solid TS square is marginally heavier but no brand is made to look more important."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Five evenly spaced columns (about 244px) and three evenly spaced rows (about 147px), each logo centred on its column and the last three centred under the middle columns."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "Rows of 5, 5 and 3."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "All marks are dark or saturated on white; none is faint or lost."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "All logos appear in their own brand colours without any box or recolour on one of them."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "The heading 'AirDesign is built with these thirteen tools and standards' says what the logos are."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "Every logo is whole with natural proportions; nothing cropped, stretched or redrawn."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black title is at the top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart; the headline says thirteen tools and standards and thirteen logos appear."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the subject and the count."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black heading on white is far above 4.5:1."
+      }
+    },
+    "technical": {
+      "logo-wall-equal-weight": {
+        "answer": "yes",
+        "evidence": "Logos are sized to similar bounding areas across all thirteen; TS and pnpm are solid blocks but no brand looks clearly bigger than the rest."
+      },
+      "logo-wall-even-grid": {
+        "answer": "yes",
+        "evidence": "Columns at about 244px pitch and rows at about 147px pitch, each logo centred on its column, and the three-logo last row is centred under columns 2 to 4."
+      },
+      "logo-wall-row-limit": {
+        "answer": "yes",
+        "evidence": "Rows of 5, 5 and 3."
+      },
+      "logo-wall-legible": {
+        "answer": "yes",
+        "evidence": "Dark and saturated logos stand clearly on the pale blue-white background; none is faint."
+      },
+      "logo-wall-one-treatment": {
+        "answer": "yes",
+        "evidence": "All logos are in their own brand colours with no boxes or recolouring."
+      },
+      "logo-wall-says-why": {
+        "answer": "yes",
+        "evidence": "Heading 'AirDesign is built with these thirteen tools and standards' says what the logos are."
+      },
+      "logo-wall-unaltered": {
+        "answer": "yes",
+        "evidence": "All logos look whole and undistorted; none is cropped or redrawn."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark navy title sits at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart; the headline names thirteen tools and standards and thirteen logos are shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with its subject and the count."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy heading on a near-white background is far above 4.5:1."
+      }
+    }
+  }
+}

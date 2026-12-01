@@ -142,4 +142,28 @@ describe("a picture an agent gives a block", () => {
       note: expect.stringContaining("this deck holds no picture with that hash"),
     })
   })
+
+  it("counts only the addresses it must fetch toward a call's limit, so a wall of stored logos lands in one call", async () => {
+    const by = agent()
+    const { deck, slides } = (await by.execute("createDeck()")).fields as { deck: string; slides: string[] }
+    const wall = (logos: object) =>
+      by.execute(
+        `insert({ kind: "block", block: "logo-wall", parent: "${slides[0]}", logos: ${JSON.stringify(logos)} })`,
+        deck,
+      )
+    const stored = Array.from({ length: 12 }, (_, at) => ({
+      company: `Firm ${String(at + 1)}`,
+      picture: kept,
+      ratio: "3",
+    }))
+    const placed = await wall([...stored, { company: "Harbour", picture: harbour, ratio: "1.3" }])
+    expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
+    expect(by.asked.at(-1)).toEqual([kept, harbour])
+    const fresh = Array.from({ length: 11 }, (_, at) => ({
+      company: `New ${String(at + 1)}`,
+      picture: `https://images.example.com/logo-${String(at + 1)}.png`,
+      ratio: "3",
+    }))
+    expect((await wall(fresh)).fields).toMatchObject({ refusal: "limit", note: expect.stringContaining("at most 10") })
+  })
 })

@@ -1,0 +1,552 @@
+{
+  "block": "press-mentions",
+  "definition": "sha256:06a0431a5a2e177879cd4d4b433b93c8069be36867522a9f16f28feebd785be9",
+  "checklist": "sha256:399cc5776132f5217fbe8a6bb920ae8b762dd1534913707c4497a6cc21e16b92",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "All seven outlets are named in bold in the same position to the left of each quoted line."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Every line is enclosed in quotation marks as the outlet's own headline, with no unmarked paraphrase."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Each quoted headline refers to the historic distance record or firsts of the Artemis II mission claimed in the header."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "All outlet names use the same bold size and weight, so none suggests a larger endorsement."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each item is a single headline-like sentence that can be read at a glance."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "Every item follows name then quoted line, aligned across two even columns in one text style."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold headline sits above the list of mentions."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart; the headline states the claim the quoted mentions illustrate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the headline is ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle with statistical context is present."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white has ample contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold outlet name clearly identifies which publication the adjacent quote belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The outlet names are used directly and match the names quoted in the exhibit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All names and quoted lines are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Scientific American' wraps onto two lines without obscuring the publication's name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars in this exhibit."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the names are set in a sans serif face in any case."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented; Artemis II, NASA and Apollo 13 are familiar references."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Names and quoted lines are dark against white with strong contrast."
+      }
+    },
+    "consulting": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "Every one of the seven quotes has its outlet named in bold at the same left-side position."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Each item is a quoted headline, not a paraphrase presented as the outlet's words."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "All seven quotes describe the mission as historic, a distance record or a first, matching the header."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "Outlet names are uniformly bold and the same size, with no enlarged mark."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is one concise sentence or headline."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "The same mark-then-line arrangement and type style is repeated on a tidy two-column grid."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The headline at the top is clearly identifiable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart, so the chart finding rule is inapplicable."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the headline is short."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle is shown."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the white slide has high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each outlet name unmistakably labels the quote next to it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use the plain publication names also present in the quotes' context."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longer 'Scientific American' name wraps but remains fully legible."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars need category alignment here."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No unfamiliar abbreviation appears in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Label and quote text are dark on white with ample contrast."
+      }
+    },
+    "editorial": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "All seven outlet names appear in the same bold left-hand slot beside their lines."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Every line is shown in quotation marks as the publication's headline, with no paraphrase attributed to it."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Each quote supports the header, from the historic flyby to distance records and a first astronaut milestone."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "The outlet names share one bold size; even the two-word names are not visually enlarged."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Every item is a single short headline sentence."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "The layout is one mark followed by one quoted line for all items, aligned on two columns."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent bold headline heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "This is not a general-audience finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on the pale cream background has strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each publication name identifies the source of the quote beside it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels are the outlets' plain names with no substitute terminology."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All names and lines are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Scientific American' is wrapped to two lines and its meaning stays clear."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is invented in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and quotes on cream are comfortably above the contrast threshold."
+      }
+    },
+    "midnight": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "Each of the seven quotes is attributed to a named outlet in the same position, inside its white card."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "All lines are quoted headlines presented as the outlets' own words."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Every quote concerns the historic or record-setting Artemis II mission described in the headline."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "Outlet marks are the same bold size in identical white cards, with none made larger."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each item is one short headline sentence."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "All items use the same white-card mark followed by a quote, aligned on two columns."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold white headline is clearly present."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart; no chart finding is at issue."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; headline is ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle is used."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline on the dark navy field has strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each outlet name on its white card identifies the quote immediately to its right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the plain outlet names consistent with the exhibit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label and quote text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The two-line 'Scientific American' label remains clear and unshortened."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars in this layout."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is introduced in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark names on white cards and light quotes on navy both have good contrast."
+      }
+    },
+    "neutral": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "Every quote is paired with its outlet's bold name in the same left-hand position."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Each line appears as a quoted headline, never as an unquoted paraphrase."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "The quotes all back the header's historic and record-breaking characterization of the flight."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "Outlet names are uniformly bold and similarly sized, with no mark dominating."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each item is a single glanceable headline sentence."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "A consistent name-then-quote structure is used across the two aligned columns."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The headline above the quotes is clearly identifiable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a chart, so the finding-led chart rule does not apply."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No statistical subtitle appears."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the white background has ample contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold name tells the reader which outlet supplied the adjacent quote."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the outlets' plain names, matching the surrounding text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The long 'Scientific American' name wraps to two lines without losing meaning."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are shown."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No unfamiliar abbreviation is invented in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and quotes on white have strong contrast."
+      }
+    },
+    "technical": {
+      "press-mentions-attributed": {
+        "answer": "yes",
+        "evidence": "All seven outlets are named in bold in the same place before their quoted lines."
+      },
+      "press-mentions-exact": {
+        "answer": "yes",
+        "evidence": "Every line is a headline in quotation marks, not a paraphrase presented as the outlet's words."
+      },
+      "press-mentions-on-point": {
+        "answer": "yes",
+        "evidence": "Each quote supports the header, citing historic flybys, distance records or a first aboard the mission."
+      },
+      "press-mentions-equal-marks": {
+        "answer": "yes",
+        "evidence": "The outlet marks are all the same bold weight and size, none emphasised."
+      },
+      "press-mentions-brief": {
+        "answer": "yes",
+        "evidence": "Each item is one compact headline sentence."
+      },
+      "press-mentions-one-style": {
+        "answer": "yes",
+        "evidence": "All items share one layout of mark then quoted line on a regular two-column grid."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title introduces the mentions."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Not a general-audience finding-led chart."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart; the headline is ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy text on the very pale background has high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each outlet name clearly labels the quote that follows it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels are the plain publication names used in the exhibit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Scientific American' wraps onto two lines but stays fully understandable."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars appear in this slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; labels are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviation is created for a label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels and quotes are dark on a light background with ample contrast."
+      }
+    }
+  }
+}
