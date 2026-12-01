@@ -3,6 +3,8 @@ import { bar } from "../bar.js"
 import { bubble } from "../bubble.js"
 import { bumpChart } from "../bump-chart.js"
 import { butterfly } from "../butterfly.js"
+import { calendarHeatMap } from "../calendar-heat-map.js"
+import { cohortTable } from "../cohort-table.js"
 import { column } from "../column.js"
 import { columnWithLine } from "../column-with-line.js"
 import { compositionBar } from "../composition-bar.js"
@@ -10,6 +12,7 @@ import { controlChart } from "../control-chart.js"
 import { divergingBar } from "../diverging-bar.js"
 import { dotPlot } from "../dot-plot.js"
 import { fanChart } from "../fan-chart.js"
+import { financialTable } from "../financial-table.js"
 import { gauge } from "../gauge.js"
 import { heatMap } from "../heat-map.js"
 import { histogram } from "../histogram.js"
@@ -42,6 +45,8 @@ export const prove = [
   bubble,
   bumpChart,
   butterfly,
+  calendarHeatMap,
+  cohortTable,
   column,
   columnWithLine,
   compositionBar,
@@ -49,6 +54,7 @@ export const prove = [
   divergingBar,
   dotPlot,
   fanChart,
+  financialTable,
   gauge,
   heatMap,
   histogram,

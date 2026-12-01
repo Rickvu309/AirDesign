@@ -1,0 +1,206 @@
+import {
+  BlockPropertyError,
+  blockRules,
+  choice,
+  filled,
+  keysOf,
+  list,
+  names,
+  reference,
+  text,
+  level,
+  type Property,
+} from "../block-props.js"
+import type { Child } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
+import { chartHeader, subtitleMeaning, titleMeaning } from "./chart.js"
+import { defineBlock } from "./define-block.js"
+import { fitTableWidth, gridOf, none, ruledRows, shared, stacked } from "./table.js"
+
+const rules = blockRules({
+  lines: 12,
+  periods: 6,
+  standardPeriods: 4,
+  labelShare: 0.43,
+  precision: 8,
+  fiveWide: 1320,
+  sixWide: 1480,
+})
+const minimum = blockRules({ w: 1140, h: 510 })
+const advice = "Split a longer statement after a subtotal and repeat the period headers."
+const roles = choice(["line", "detail", "subtotal"], "line")
+const words = filled("")
+const values = list(reference(null), [], rules.periods)
+const band = "{space.050}"
+const box = {
+  x: 0,
+  y: 0,
+  w: "{layout.region.body.w}",
+  h: "{sizing.financialTable.minimum.h}",
+  rotation: 0,
+  flipH: false,
+  flipV: false,
+} as const
+
+type Line = {
+  readonly label: string
+  readonly role: (typeof roles)["default"]
+  readonly values: readonly (number | null)[]
+  readonly unit?: string
+}
+
+const line: Property<Line> = {
+  type: '{ label, role: "line", "detail" or "subtotal", values: one number per period or null when unavailable, unit?: per-line unit for an exception }',
+  default: { label: "", role: "line", values: [] },
+  accepts(value): value is Line {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return false
+    if (!("label" in value) || !("role" in value) || !("values" in value)) return false
+    return (
+      Object.keys(value).every((key) => key === "label" || key === "role" || key === "values" || key === "unit") &&
+      words.accepts(value.label) &&
+      roles.accepts(value.role) &&
+      values.accepts(value.values) &&
+      (!("unit" in value) || words.accepts(value.unit))
+    )
+  },
+}
+
+function lineLabel({ label, role, unit }: Line, key: string, kit: Kit): Child {
+  const said = kit.part("cell", {
+    name: `Line: ${key}`,
+    text: unit === undefined ? label : `${label} (${unit})`,
+    weight: role === "subtotal" ? "bold" : "regular",
+  })
+  return role === "detail"
+    ? {
+        type: "frame",
+        name: `Detail: ${key}`,
+        props: { sizing: { w: "fill", h: "hug" }, layout: { ...stacked, padding: { ...none, l: "{space.400}" } } },
+        children: [said],
+      }
+    : said
+}
+
+export const financialTable = defineBlock({
+  name: "financial-table",
+  need: "prove",
+  purpose: "Read exact financial figures by period in statement order.",
+  guidance:
+    "Give comparable periods and one currency and scale. List statement lines in order, with subtotals below their components. Mark details for indentation and give any row with an exceptional unit its own label. Deductions entered as negative numbers print in brackets. Use null when unavailable. Use up to four periods on 4:3 or six on 16:9.",
+  layout: "grid",
+  minimum: ({ periods }) => {
+    if (periods.length === rules.periods) return { ...minimum, w: rules.sixWide }
+    return periods.length > rules.standardPeriods ? { ...minimum, w: rules.fiveWide } : minimum
+  },
+  props: {
+    title: text("Operating profit nearly doubled in two years", titleMeaning),
+    subtitle: text("Northwind Tools plc, income statement, actual, fiscal years to 31 March", subtitleMeaning),
+    units: filled("USD millions", "currency and scale shared by the figures, such as USD millions"),
+    periods: names(
+      ["FY23", "FY24", "FY25"],
+      { min: 1, max: rules.periods },
+      `comparable period headers in statement order. ${advice}`,
+    ),
+    decimals: level(1, rules.precision),
+    lines: list(
+      line,
+      [
+        { label: "Net sales", role: "line", values: [51.5, 56.4, 61.2] },
+        { label: "Cost of sales", role: "detail", values: [-24.6, -26.1, -26.8] },
+        { label: "Gross profit", role: "subtotal", values: [26.9, 30.3, 34.4] },
+        { label: "Selling and administration", role: "detail", values: [-15.8, -17, -18.4] },
+        { label: "Research and development", role: "detail", values: [-7.2, -7.9, -8.4] },
+        { label: "Operating profit", role: "subtotal", values: [3.9, 5.4, 7.6] },
+        { label: "Income tax", role: "detail", values: [-1, -1.3, -1.8] },
+        { label: "Net income", role: "subtotal", values: [2.9, 4.1, 5.8] },
+      ],
+      rules.lines,
+      `a list of up to twelve statement lines, each ${line.type}. ${advice}`,
+    ),
+  },
+  variants: [],
+  advice,
+  fit: (laid) => fitTableWidth(laid, advice),
+  build: ({ title, subtitle, units, periods, decimals, lines }, kit) => {
+    if (lines.length === 0) throw new BlockPropertyError("lines", "Financial table: give at least one statement line.")
+    const keys = keysOf(
+      lines.map(({ label }) => label),
+      undefined,
+      ["Header"],
+    )
+    const headers = keysOf(periods, undefined, ["Units"])
+    const numeric = new Intl.NumberFormat("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+    const amount = (value: number | null) => {
+      if (value === null) return "—"
+      const shown = numeric.format(Math.abs(value))
+      if (Number(shown.replaceAll(",", "")) !== Math.abs(value))
+        throw new BlockPropertyError(
+          "decimals",
+          "Financial table: increase decimals to preserve the precision of the figures.",
+        )
+      return value < 0 ? `(${shown})` : shown
+    }
+    const body = lines.map((line, at) => {
+      if (line.values.length !== periods.length)
+        throw new BlockPropertyError(
+          "lines",
+          `Financial table: give ${JSON.stringify(line.label)} one value per period. Use null when a value is unavailable.`,
+        )
+      const key = keys[at]!
+      return [
+        lineLabel(line, key, kit),
+        ...line.values.map((value, col) =>
+          kit.part("cell", {
+            name: `${periods[col]!}: ${key}`,
+            text: amount(value),
+            align: "end",
+            weight: line.role === "subtotal" ? "bold" : "regular",
+            emphasis: value === null ? "muted" : "default",
+          }),
+        ),
+      ]
+    })
+    const labelFr = (periods.length * rules.labelShare) / (1 - rules.labelShare)
+    return {
+      type: "frame",
+      name: "Financial table",
+      props: { box, sizing: { w: "fixed", h: "hug" }, layout: { ...stacked, gap: "{space.100}" } },
+      children: [
+        chartHeader({ title, subtitle }, kit),
+        {
+          type: "frame",
+          name: "Statement",
+          props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
+          children: ruledRows(kit, {
+            header: [units, ...periods].map((text, at) =>
+              kit.part("cell", {
+                name: `Header: ${headers[at - 1] ?? "Units"}`,
+                text,
+                role: "head",
+                align: at === 0 ? "start" : "end",
+              }),
+            ),
+            body,
+            rowNames: keys,
+            total: lines.at(-1)?.role === "subtotal",
+            grid: gridOf(shared([labelFr, ...periods.map(() => 1)]), "{space.200}", (kind) => ({
+              ...none,
+              t: kind === "head" ? 0 : "{space.025}",
+              b: band,
+            })),
+          }),
+        },
+        ...(lines.some(({ values }) => values.includes(null))
+          ? [
+              kit.part("label", {
+                name: "Unavailable amounts",
+                text: "— = unavailable. A subtotal with no reported value is shown as unavailable.",
+                size: "caption",
+                emphasis: "muted",
+              }),
+            ]
+          : []),
+      ],
+    }
+  },
+})

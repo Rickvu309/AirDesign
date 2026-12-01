@@ -1,6 +1,8 @@
+import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
 import { samplePictures } from "./sample-pictures.js"
 
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "calendar-heat-map": pairedCalendarSample,
   "card-grid": {
     cards: [
       {
@@ -24,6 +26,9 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
         line: "Pulls the box from the stack to the gate.",
       },
     ],
+  },
+  "cohort-table": {
+    subtitle: "Share of paying subscribers still active, by first-paid month, January to September 2025",
   },
   "device-showcase": {
     screens: [

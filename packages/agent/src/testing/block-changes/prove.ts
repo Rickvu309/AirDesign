@@ -51,6 +51,8 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     ],
     subtitle: "Customers by age band, % of each channel, FY26",
   },
+  "calendar-heat-map": { title: "Summer weekends bring the highest rentals" },
+  "cohort-table": { metric: "Share of paid subscriptions still active" },
   column: {
     rows: [
       ["2024", 12.5],
@@ -124,6 +126,7 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     ],
     title: "",
   },
+  "financial-table": { units: "US dollars, millions" },
   gauge: { value: 7.4, minimum: 0, maximum: 10, target: 8, targetName: "Standard", suffix: "", title: "" },
   "heat-map": {
     columns: ["Q1", "Q2", "Q3", "Q4"],

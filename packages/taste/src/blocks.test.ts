@@ -35,13 +35,16 @@ describe.each([...new Set(blockCases.map(({ need }) => need))])("%s blocks", (ne
     "holds $name's root at the minimum of the layout it draws, no larger than its own box",
     ({ name, forms }) => {
       for (const { name: format, size } of formats) {
-        const { box, sizing, origin } = block(name, {}, { theme, size }).props as Props
+        const { box, bound, sizing, origin } = block(name, {}, { theme, size }).props as Props
         const { minimum } = forms.find(({ form }) => form === (origin.form ?? forms[0]!.form))!
+        const widthBinding = bound?.["sizing.minW"]
+        const width = widthBinding === undefined ? minimum.w : Number(variablesOf(theme, size)[widthBinding])
+        expect(width, `${name} ${format} width floor`).toBeGreaterThanOrEqual(minimum.w)
         expect(sizing, `${name} ${format}`).toMatchObject({
-          minW: minimum.w,
+          minW: width,
           ...(minimum.h === undefined ? {} : { minH: minimum.h }),
         })
-        expect(box.w >= minimum.w && box.h >= (minimum.h ?? 0), `${name} ${format}`).toBe(true)
+        expect(box.w >= width && box.h >= (minimum.h ?? 0), `${name} ${format}`).toBe(true)
       }
     },
   )

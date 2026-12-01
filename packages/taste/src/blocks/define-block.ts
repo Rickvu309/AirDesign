@@ -57,7 +57,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       const { sizing } = placed
       if (typeof sizing !== "object") throw new Error(`${definition.name}: a block's root sets its sizing`)
       const { w, h } = minimumFor(form, props)
-      const least = { minW: w, ...(h === undefined ? {} : { minH: h }) }
+      const least = { minW: sizing.minW ?? w, ...(h === undefined ? {} : { minH: h }) }
       const frame: TemplateNode = { ...drawn, props: { ...placed, sizing: { ...sizing, ...least } } }
       return { frame, props }
     },

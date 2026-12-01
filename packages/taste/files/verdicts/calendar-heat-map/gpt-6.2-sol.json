@@ -1,0 +1,528 @@
+{
+  "block": "calendar-heat-map",
+  "definition": "sha256:68d7d83f1b734b7ebb0f89db2e3ae53404e90feb0d1fd8d4ac2e34e9ffd8d4ec",
+  "checklist": "sha256:4ee59192e0eeacc1bac58b0578b3a018e3395d86496206d45f11d2a6b688c0fa",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "calendar-heat-map-dates": {
+        "answer": "yes",
+        "evidence": "The 2024 strip starts on the Mon row, then continues in seven-day columns of individual squares."
+      },
+      "calendar-heat-map-year": {
+        "answer": "yes",
+        "evidence": "Bold 2024 and 2025 labels sit beside their respective strips, and both strips have Jan through Dec along the top."
+      },
+      "calendar-heat-map-missing": {
+        "answer": "yes",
+        "evidence": "The gray-outlined white squares near the end of April 2024 match No record, and the low end of the scale is filled pale blue."
+      },
+      "calendar-heat-map-consistent": {
+        "answer": "yes",
+        "evidence": "A single 0 to 100 legend runs from pale blue to navy and serves both years."
+      },
+      "calendar-heat-map-purpose": {
+        "answer": "yes",
+        "evidence": "Dark blue clusters along the upper and lower rows in summer show when daily rentals peak."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold line above the subtitle reads Bike rentals peak on summer weekends."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes the concentration of dark cells on the weekend rows in summer."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding appears in a six-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with Bike rentals peak and then specifies when."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names daily bike rentals, Riverside station, and the years 2024 and 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows daily rental observations in two calendar strips."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The legend measures bike rentals per day at a station."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and slate subtitle on white measure 14.42:1 and 6.37:1 respectively."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Year labels identify the strips, month labels sit over week columns, and Mon, Wed and Fri align with their rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend's rentals a day expresses the same daily rental measure named in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The calendar and legend labels all read left to right on level baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Calendar categories use familiar short forms such as Jan and Wed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The weekday labels sit beside rows of equal-size daily squares."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The year, month and weekday labels use sans-serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The shortened labels use familiar calendar forms such as Jun and Fri."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate label color used for No record measures 6.37:1 on white, and the year labels use darker ink."
+      }
+    },
+    "consulting": {
+      "calendar-heat-map-dates": {
+        "answer": "yes",
+        "evidence": "Daily squares are arranged seven high in adjacent weeks, with 2025 beginning partway down the first column on Wed."
+      },
+      "calendar-heat-map-year": {
+        "answer": "yes",
+        "evidence": "The first grid is marked 2024, the second 2025, and each has its own row of month names."
+      },
+      "calendar-heat-map-missing": {
+        "answer": "yes",
+        "evidence": "A vertical run of outlined blanks in 2024 matches the No record key, while low values use solid lavender."
+      },
+      "calendar-heat-map-consistent": {
+        "answer": "yes",
+        "evidence": "Both strips use the same lavender-to-deep-blue steps shown on the shared 0 to 100 scale."
+      },
+      "calendar-heat-map-purpose": {
+        "answer": "yes",
+        "evidence": "Deep blue cells gather on the weekend rows across summer, making the timing visible across both years."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold title about bike rental peaks sits directly above the station subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title says rentals peak on summer weekends, where clusters of the deepest blue appear."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Bike rentals peak on summer weekends is six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Bike rentals peak leads the title, followed by the summer-weekend timing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the daily bike-rental measure, specifies Riverside station and covers 2024 and 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The main display consists of two years of daily rentals arranged on calendars."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The display counts rentals a day, as stated beside the color key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline measures 17.37:1 and the gray subtitle 5.83:1 against white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month names over each grid locate weeks, while the outlined legend square sits directly beside No record."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle and legend both use rentals and express the count on a daily basis."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Years, weekdays, months and the scale key have unrotated text."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Labels such as Sep and Mon are short and fit in their allocated space."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The calendar rows use a sequence of square tiles for the days."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The weekday and month categories are drawn in a sans-serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Visible short forms such as Feb and Mon are standard calendar labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray used for calendar labels and No record measures 5.83:1 on white."
+      }
+    },
+    "editorial": {
+      "calendar-heat-map-dates": {
+        "answer": "yes",
+        "evidence": "Each week forms a column of seven daily positions, with partial weeks at the ends of the year strips."
+      },
+      "calendar-heat-map-year": {
+        "answer": "yes",
+        "evidence": "2024 and 2025 appear in bold at the left, and each year has Jan to Dec written immediately above its grid."
+      },
+      "calendar-heat-map-missing": {
+        "answer": "yes",
+        "evidence": "The first strip's empty outlined squares match the No record symbol, distinct from the solid pale peach of low recorded totals."
+      },
+      "calendar-heat-map-consistent": {
+        "answer": "yes",
+        "evidence": "The top and bottom strips share the legend that assigns the peach end to 0 and the deep brown end to 100."
+      },
+      "calendar-heat-map-purpose": {
+        "answer": "yes",
+        "evidence": "The brown shading forms a summer band with the strongest cells concentrated on weekend rows."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold top line states that bike rentals peak on summer weekends."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline matches the deep brown weekend cells concentrated around summer in both strips."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline takes six words to state the rental peak and its timing."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening Bike rentals peak names the activity and finding immediately."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle lists daily bike rentals, Riverside station, and 2024 and 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The two bands plot bike rental observations on a calendar."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The scale quantifies daily rental counts."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "On cream, the nearly black headline measures 15.44:1 and the brown-gray subtitle measures 5.98:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The year is printed beside the start of each strip, and Mon, Wed and Fri are level with their respective rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rentals a day in the key uses the same everyday language as Daily bike rentals in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Month names, weekday names, and legend text all sit horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The visible category labels are concise year numbers and recognizable date forms such as Nov and Fri."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels along the left correspond to rows of calendar tiles."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The visible month and weekday glyphs have plain sans-serif strokes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Calendar shorthand such as Aug and Wed is immediately recognizable."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray text used for calendar labels and No record measures 5.98:1 on cream."
+      }
+    },
+    "midnight": {
+      "calendar-heat-map-dates": {
+        "answer": "yes",
+        "evidence": "The two years unfold left to right in daily squares stacked by weekday, with different starting rows for Jan 1."
+      },
+      "calendar-heat-map-year": {
+        "answer": "yes",
+        "evidence": "Bright 2024 and 2025 labels anchor the two strips, each with months written above the relevant weeks."
+      },
+      "calendar-heat-map-missing": {
+        "answer": "yes",
+        "evidence": "The gray-bordered squares with dark background interiors match No record, and low recorded values are filled solid blue."
+      },
+      "calendar-heat-map-consistent": {
+        "answer": "yes",
+        "evidence": "The shared legend gives both strips the same dark blue at 0 and pale blue at 100."
+      },
+      "calendar-heat-map-purpose": {
+        "answer": "yes",
+        "evidence": "Light blue squares cluster around the summer weekends and make the seasonal and weekly pattern visible by position."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent white headline sits above the subtitle and both grids."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline points to summer weekends, where the highest-value light blue squares cluster."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title about the timing of rental peaks is six words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Bike rentals peak is the first phrase, with summer weekends giving the timing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out the daily rental count, Riverside station, and the two years."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The display plots daily bike rental counts by date."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit's unit is bike rentals a day."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The light headline measures 16.71:1 and the blue-gray subtitle 7.35:1 on the navy background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each month sits above its part of the year, and the No record text is adjacent to its outlined marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key says rentals a day, matching the subtitle's description of daily bike rentals."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The month names above the grids and the weekday names to their left are set horizontally, as is the key."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Short names such as Nov and Wed fit at readable size."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The day names label tile rows in a calendar grid."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Month and weekday names use sans-serif glyphs."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels use ordinary date abbreviations such as Jul and Fri."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light blue-gray text such as No record measures 7.35:1 against the navy background."
+      }
+    },
+    "neutral": {
+      "calendar-heat-map-dates": {
+        "answer": "yes",
+        "evidence": "The week columns mark daily positions on seven rows and show the first and last weeks partially filled where appropriate."
+      },
+      "calendar-heat-map-year": {
+        "answer": "yes",
+        "evidence": "Both calendar strips give the year at left and enumerate the months above the squares."
+      },
+      "calendar-heat-map-missing": {
+        "answer": "yes",
+        "evidence": "The hollow gray squares in the 2024 grid match the No record sample, while lowest values are filled pale periwinkle."
+      },
+      "calendar-heat-map-consistent": {
+        "answer": "yes",
+        "evidence": "The 0 to 100 key provides one set of five periwinkle-to-navy shades for both strips."
+      },
+      "calendar-heat-map-purpose": {
+        "answer": "yes",
+        "evidence": "The most saturated tiles gather on weekend rows toward the middle of the year, making the peak easy to locate."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bike rentals peak on summer weekends is the bold line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The upper and lower weekend rows show dark summer clusters that match the finding in the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The chart's headline is six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first three words, Bike rentals peak, put the measure and finding first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the measure as daily bike rentals, the location as Riverside station and the period as 2024 and 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Daily rental counts fill two year-by-year calendar strips."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The legend explicitly uses rentals a day as the unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Against white, the near-black headline measures 17.63:1 and the gray subtitle measures 5.96:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Weekday labels line up with their rows, and 0 and 100 sit at opposite ends of the color scale."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Both the legend and subtitle describe rentals using a daily count."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Numbers and text read horizontally in the calendar and scale."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Month and weekday categories are legibly shortened to familiar forms such as Dec and Mon."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The categories at left mark weekday rows of equal-size tiles."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Jan through Dec and the weekday names appear in a sans-serif style."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The short text forms are familiar month and weekday names such as Oct and Fri."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray calendar text and No record label measure 5.96:1 on white."
+      }
+    },
+    "technical": {
+      "calendar-heat-map-dates": {
+        "answer": "yes",
+        "evidence": "One square marks each observation in the week-by-week grid, with 2025 beginning on the Wed row and ending on the same row."
+      },
+      "calendar-heat-map-year": {
+        "answer": "yes",
+        "evidence": "Each strip has a bold year number at left and its own sequence of month labels along the top."
+      },
+      "calendar-heat-map-missing": {
+        "answer": "yes",
+        "evidence": "The outlined empty tiles in 2024 match the No record key beside the scale, and the 0 endpoint has a blue-gray fill."
+      },
+      "calendar-heat-map-consistent": {
+        "answer": "yes",
+        "evidence": "A single five-step key uses light gray-blue through navy for the colors in both years."
+      },
+      "calendar-heat-map-purpose": {
+        "answer": "yes",
+        "evidence": "The calendar positions show summer clusters of navy squares on the first and last rows of each week."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold title at the upper left names bike rentals and their peak period."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The highest-color cells cluster on weekends in the middle of both years, matching the headline."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains six words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with Bike rentals peak, then gives the seasonal and weekday timing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Daily bike rentals, Riverside station, 2024 and 2025 supplies the measure, coverage and period."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows the timing of station rentals on two annual calendars."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The key describes a daily count of bike rentals."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy headline measures 15.91:1 and the slate subtitle 7.22:1 on the pale background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Years identify the strips, months mark their positions above the cells, and the text beside the hollow box identifies missing records."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The unit rentals a day in the key restates the subtitle's daily bike rentals in familiar terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The weekday and month text has horizontal baselines, as do the key and its numbers."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The categories use compact standard month and weekday forms such as Apr and Wed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The labels on the left identify rows of daily squares."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Weekday and month labels use clean sans-serif letter shapes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Mon and the other shortened date labels are standard calendar forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate weekday and No record text measures 7.22:1 on the pale background."
+      }
+    }
+  }
+}
