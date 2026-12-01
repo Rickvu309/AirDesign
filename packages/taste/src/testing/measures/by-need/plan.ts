@@ -18,6 +18,7 @@ import { progressTracker } from "../progress-tracker.js"
 import { resourcePlan } from "../resource-plan.js"
 import { riskRegister } from "../risk-register.js"
 import { roadmap } from "../roadmap.js"
+import { rolloutMap } from "../rollout-map.js"
 import { timeline } from "../timeline.js"
 import { workstreams } from "../workstreams.js"
 
@@ -42,6 +43,7 @@ export const plan = {
   "resource-plan": resourcePlan,
   "risk-register": riskRegister,
   roadmap,
+  "rollout-map": rolloutMap,
   timeline,
   workstreams,
 }

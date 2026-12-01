@@ -89,7 +89,9 @@ export function mapFrame(
   geography: Geography,
   source: string,
   kit: Kit,
+  keySide: "left" | "right" = "right",
 ): LayoutFrame {
+  const keyFirst = keySide === "left"
   const cited = source
     .trim()
     .replace(/^source:\s*/iu, "")
@@ -119,9 +121,27 @@ export function mapFrame(
         name: "Map and key",
         props: {
           sizing: { w: "fill", h: "fill" },
-          layout: { mode: "row", gap: "{space.200}", padding: flat, align: "center-center" },
+          layout: {
+            mode: "row",
+            gap: keyFirst ? "{space.350}" : "{space.200}",
+            padding: flat,
+            align: keyFirst ? "center-left" : "center-center",
+          },
         },
-        children: [map, key],
+        children: keyFirst
+          ? [
+              key,
+              {
+                type: "frame",
+                name: "Map column",
+                props: {
+                  sizing: { w: "fill", h: "fill" },
+                  layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
+                },
+                children: [map],
+              },
+            ]
+          : [map, key],
       },
       kit.part("label", {
         name: "Source",

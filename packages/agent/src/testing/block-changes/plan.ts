@@ -24,6 +24,14 @@ export const plan: Readonly<Record<string, Readonly<Record<string, unknown>>>> =
     period: "quarter",
     focus: "New app",
   },
+  "rollout-map": {
+    phases: [
+      { id: "pilot", date: "Mar 2027" },
+      { id: "central", date: "Jul 2027" },
+      { id: "north", date: "Oct 2027" },
+      { id: "west", date: "Dec 2027" },
+    ],
+  },
   timeline: {
     steps: [
       { date: "May", label: "Sign the lease", note: "Two sites" },
