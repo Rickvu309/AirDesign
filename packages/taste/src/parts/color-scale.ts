@@ -1,9 +1,12 @@
-import { choice, emphasis, emphases, list, text } from "../block-props.js"
+import { blockRules, choice, emphasis, emphases, list, text } from "../block-props.js"
 import { rampFill, ramps, rampSteps } from "../ramps.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
+
+const limits = blockRules({ bands: 6 })
+const swatchOutline = "M0 0L1 0 1 1 0 1Z"
 
 export const colorScale = definePart({
   name: "color-scale",
@@ -19,9 +22,11 @@ export const colorScale = definePart({
     ranges: list(
       text(""),
       [],
-      rampSteps.length,
+      limits.bands,
       "a list of the value range each step stands for from low to high, written in the steps when labels is steps",
     ),
+    direction: choice(["across", "down"], "across"),
+    coverage: choice(["complete", "missing"], "complete"),
     emphasis,
   },
   variants: emphases,
@@ -39,7 +44,55 @@ export const colorScale = definePart({
     gap: "{part.color-scale.gap}",
     near: "{part.color-scale.near}",
   },
-  build: ({ name, ramp, low, middle, high, labels, ranges, emphasis }, { steps, labelled, gap, near }, kit) => {
+  build: (
+    { name, ramp, low, middle, high, labels, ranges, direction, coverage, emphasis },
+    { steps, labelled, gap, near },
+    kit,
+  ) => {
+    if (direction === "down") {
+      const fills = rampSteps.map((step) => rampFill(ramp, step))
+      const bands =
+        ranges.length === limits.bands && ramp === "diverging"
+          ? [fills[0], "diverging lower", ...fills.slice(1)]
+          : fills
+      const entries = [
+        ...bands.map((fill, at) => ({ fill, words: ranges[at] ?? "" })),
+        ...(coverage === "missing" ? [{ fill: "missing", words: "No data" }] : []),
+      ]
+      return {
+        type: "frame",
+        name,
+        props: {
+          sizing: { w: "hug", h: "hug" },
+          layout: { mode: "column", gap: near, padding: flat, align: "top-left" },
+        },
+        children: entries.map(({ fill, words }, at) => ({
+          type: "frame",
+          name: `${name} row ${String(at + 1)}`,
+          props: {
+            sizing: { w: "hug", h: "hug" },
+            layout: { mode: "row", gap: near, padding: flat, align: "center-left" },
+          },
+          children: [
+            kit.part(
+              "region",
+              { name: `${name} swatch ${String(at + 1)}`, outline: swatchOutline, fill, edge: "map" },
+              {
+                box: { ...steps, w: steps.h },
+                sizing: { w: "fixed", h: "fixed" },
+              },
+            ),
+            kit.part("label", {
+              name: fill === "missing" ? `${name} coverage` : `${name} range ${String(at + 1)}`,
+              text: words,
+              size: "caption",
+              fit: "hug",
+            }),
+          ],
+        })),
+      }
+    }
+
     const ends = [
       { at: "low", words: low, align: "left" },
       ...(middle.trim() === "" ? [] : [{ at: "middle", words: middle, align: "center" }]),

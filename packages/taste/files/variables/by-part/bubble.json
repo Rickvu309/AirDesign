@@ -3,5 +3,8 @@
   "part.bubble.largest": "{sizing.bubble.largest}",
   "part.bubble.smallest": "{sizing.bubble.smallest}",
   "part.bubble.outline": "{stroke.thin}",
-  "part.bubble.hollow": "{stroke.regular}"
+  "part.bubble.hollow": "{stroke.regular}",
+  "part.bubble.map.fill": "{color.series.1}",
+  "part.bubble.map.opacity": "{opacity.400}",
+  "part.bubble.map.edge": "{color.text.default}"
 }

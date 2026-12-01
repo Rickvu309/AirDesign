@@ -39,6 +39,15 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     note: "West: headcount not yet counted",
     title: "",
   },
+  "bubble-map": {
+    sites: [
+      ["Hull", -0.34, 53.745, 120],
+      ["Bristol", -2.59, 51.45, 30],
+      ["Belfast", -5.93, 54.6, null],
+    ],
+    named: ["Hull"],
+    title: "",
+  },
   "bump-chart": {
     periods: ["Q1", "Q2", "Q3", "Q4"],
     rows: [
@@ -340,6 +349,20 @@ export const prove: Readonly<Record<string, Readonly<Record<string, unknown>>>> 
     focus: "Rent",
     suffix: "%",
     note: "Software: billed next quarter",
+  },
+  "value-map": {
+    rates: [
+      ["TLC", -6],
+      ["TLD", -1],
+      ["TLE", 3],
+      ["TLF", 4],
+      ["TLM", 0],
+    ],
+    quantity: "change",
+    measure: "share working from home",
+    suffix: " percentage points",
+    midpoint: 0,
+    title: "",
   },
   "variance-chart": {
     rows: [

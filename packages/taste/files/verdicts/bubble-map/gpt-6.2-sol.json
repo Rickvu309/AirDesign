@@ -1,0 +1,528 @@
+{
+  "block": "bubble-map",
+  "definition": "sha256:60e8bf376c10c38d0602c8f21e084ee9b92eb99557b16b1340dc8ee1e044543b",
+  "checklist": "sha256:60ae2d28b0987e5a5527308ae38212285ab8e7d2dcf4e60940d25374be2b7089",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "bubble-map-size": {
+        "answer": "yes",
+        "evidence": "The light-blue key has three sample circles with values of 80, 20 and 5 million parcels."
+      },
+      "bubble-map-anchor": {
+        "answer": "yes",
+        "evidence": "Five leader lines link the blue circles on the map to Glasgow, Belfast, Bristol, Hull and London."
+      },
+      "bubble-map-map-job": {
+        "answer": "yes",
+        "evidence": "The headline locates the concentration of parcel volume at Hull and London, whose circles sit on the right side of the map."
+      },
+      "bubble-map-overlap": {
+        "answer": "yes",
+        "evidence": "All five city circles are separated by visible gaps."
+      },
+      "bubble-map-secondary": {
+        "answer": "yes",
+        "evidence": "The markers share one blue hue and the key varies circle size alone."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each city name has a leader line to its own marker, and each key value sits alongside its sample circle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key says ‘Parcels, millions’ using the same measure and unit as the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The city names, key heading and key values all read left to right on level baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The category names are short city names and fit in full, including Glasgow and London."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The horizontal lines connect city names to circles. There are no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The Glasgow, Belfast and other city labels use sans serif letters."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All five city names are written in full and the key spells out ‘millions’."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled dark city and size-key text achieves 14.42:1 on the nearly white slide background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold parcel-volume headline appears at the upper left, above the subtitle and map."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title says Hull and London handle 60% of parcels, consistent with their combined share of the visible bubble area."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is nine words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with ‘Eastern hubs Hull and London’ before giving their share of parcels."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies parcels handled, United Kingdom hubs, 2025 and millions."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The map depicts parcel volumes by city and contains no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit presents counts of parcels handled by hubs, so the IBCS title condition does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy headline measures 14.42:1 and the blue-gray subtitle 6.37:1 on the nearly white background."
+      }
+    },
+    "consulting": {
+      "bubble-map-size": {
+        "answer": "yes",
+        "evidence": "The violet-blue size key on the right pairs three differently sized circles with 80, 20 and 5."
+      },
+      "bubble-map-anchor": {
+        "answer": "yes",
+        "evidence": "Each named city connects by a line to a circle on the UK outline, including Belfast on Northern Ireland."
+      },
+      "bubble-map-map-job": {
+        "answer": "yes",
+        "evidence": "The finding names two eastern hubs as the sites that together account for most parcels."
+      },
+      "bubble-map-overlap": {
+        "answer": "yes",
+        "evidence": "The outlines of the five plotted circles are individually visible and none of the circles touch."
+      },
+      "bubble-map-secondary": {
+        "answer": "yes",
+        "evidence": "Every data circle uses the same violet-blue fill, with only parcel volume shown in the key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The text beside the map points to individual circles, and 80, 20 and 5 each align with a different sample."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key labels the measure ‘Parcels, millions’, matching the words used in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Glasgow through London and all text beside the sample circles are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Each category is a single city name and appears in full without truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The graphic uses circles and has no horizontal bar categories to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The city names have the unadorned letter strokes of a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The chart labels show full city names and spell out both ‘Parcels’ and ‘millions’."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled dark navy city and legend text achieves 17.37:1 against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold line above the map identifies the exhibit as a finding about Hull and London parcel volumes."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the two eastern hubs’ combined 60% share, consistent with the areas of their two circles."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "‘Eastern hubs Hull and London handle 60% of parcels’ contains nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The lead phrase identifies the two eastern hubs immediately, followed by the 60% share."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the count of parcels handled in millions, the United Kingdom hubs and the year 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a statistical map of hubs, with no software diagram elements."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The headline and key concern parcel volumes at hubs. The IBCS financial-title rule is inapplicable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline measures 17.37:1 and the gray subtitle 5.83:1 on white."
+      }
+    },
+    "editorial": {
+      "bubble-map-size": {
+        "answer": "yes",
+        "evidence": "Three tan reference bubbles appear at right and are labeled 80, 20 and 5 under ‘Parcels, millions’."
+      },
+      "bubble-map-anchor": {
+        "answer": "yes",
+        "evidence": "The tan markers are over the map and individual lines trace back from each of the five city names."
+      },
+      "bubble-map-map-job": {
+        "answer": "yes",
+        "evidence": "The headline identifies the eastern sites Hull and London as handling the majority of parcels."
+      },
+      "bubble-map-overlap": {
+        "answer": "yes",
+        "evidence": "The tan markers are spaced apart, including the neighboring Bristol and London circles."
+      },
+      "bubble-map-secondary": {
+        "answer": "yes",
+        "evidence": "The map uses a single tan bubble fill, and the key shows only a size scale."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each city has its own line to its circle, and each number in the legend is alongside one sample."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The warm-toned key uses the same plain terms ‘parcels’ and ‘millions’ as the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The type in the legend and in all five place names is upright and on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "Glasgow, Belfast, Bristol, Hull and London all fit as full names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The only horizontal marks beside city labels are leaders to bubbles."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The category names are in sans serif type, visible in the clean stroke ends of ‘Bristol’ and ‘Hull’."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The city names and the parcel unit in the size key are written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled near-black city and key text achieves 15.44:1 against the light cream background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold headline is clearly visible above the subtitle at upper left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline identifies Hull and London’s 60% share, consistent with their combined area among the five tan circles."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has nine words, including the percentage."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first words are ‘Eastern hubs Hull and London’, placing the geographic subject before the share."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle provides what was counted, the unit in millions, the United Kingdom geography and 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The figure is a UK bubble map of parcel counts, so C4 scope is inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The graphic reports parcel volumes by geographic site and does not use an IBCS title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black headline measures 15.44:1 and the brown-gray subtitle 5.98:1 against cream."
+      }
+    },
+    "midnight": {
+      "bubble-map-size": {
+        "answer": "yes",
+        "evidence": "The three white-outlined blue sample circles are labeled 80, 20 and 5 million parcels."
+      },
+      "bubble-map-anchor": {
+        "answer": "yes",
+        "evidence": "The pale leader lines connect five city names to their respective circles on the dark map."
+      },
+      "bubble-map-map-job": {
+        "answer": "yes",
+        "evidence": "The title names the eastern hubs that together handle 60% of parcel volume, and both appear on the east side of the map."
+      },
+      "bubble-map-overlap": {
+        "answer": "yes",
+        "evidence": "Each plotted bubble has a fully visible white rim and a gap between it and every other bubble."
+      },
+      "bubble-map-secondary": {
+        "answer": "yes",
+        "evidence": "The bubbles have the same blue treatment and the legend uses three diameters to express volume."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Thin light lines identify the circle for each city, and the size-key numerals sit to the right of their circles."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Parcels, millions’ in the key repeats the subtitle's measure and unit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The white Glasgow, Belfast, Bristol, Hull and London labels and the key text all run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The five short place names fit on single lines and are spelled out."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The chart is made of circles attached to city leaders and has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The bright city labels are sans serif, including the tall plain strokes in ‘Hull’."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The five city labels use full names and the legend spells out ‘Parcels, millions’."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled white city and size-key text achieves 16.71:1 against the dark navy background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold white headline above the map is distinct from the smaller blue-gray subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states that Hull and London handle 60% of parcels, consistent with the two circles' combined area."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title contains nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the eastern location and the names Hull and London, then gives their share."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states parcels handled in millions by United Kingdom hubs in 2025."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The UK outline and plotted cities depict parcel volumes, so the C4 title rule is inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide's measure is parcel count by hub, with no IBCS financial presentation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline measures 16.71:1 and the blue-gray subtitle 7.35:1 against the dark navy background."
+      }
+    },
+    "neutral": {
+      "bubble-map-size": {
+        "answer": "yes",
+        "evidence": "The key to the right of Hull gives three blue circle sizes and labels them 80, 20 and 5."
+      },
+      "bubble-map-anchor": {
+        "answer": "yes",
+        "evidence": "The five city names connect by horizontal leaders to five distinct positions on the UK map."
+      },
+      "bubble-map-map-job": {
+        "answer": "yes",
+        "evidence": "The title connects the majority of parcels to two eastern sites whose locations are visible on the map."
+      },
+      "bubble-map-overlap": {
+        "answer": "yes",
+        "evidence": "The five plotted circles are fully distinguishable and separated from one another."
+      },
+      "bubble-map-secondary": {
+        "answer": "yes",
+        "evidence": "The circles share one blue treatment and only circle size is keyed to parcel volume."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The leader from each city ends at one marker, and the key places each number beside one reference bubble."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key and subtitle both call the measure parcels and give its unit as millions."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every city name and the entire size key are set on level baselines."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "All five city names appear in full on single lines, with no very long category name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The map depicts a circle for each city and has no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The place names have plain stroke endings, as seen in the lettering of ‘London’ and ‘Bristol’."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The plot labels spell out the city names and the parcel unit in the legend."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled dark city and size-key lettering achieves 17.63:1 on the light background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold upper-left line names Hull and London and states their share above the map."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title reports 60% for Hull and London, consistent with their share of the plotted circle area."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title fits in nine words, counting 60% as one word."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with the eastern hubs Hull and London and gives the key statistic in the same line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the measure, the United Kingdom hubs, the year 2025 and the unit ‘millions’."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The visible map and parcel-volume key identify a statistical chart, with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The graphic shows counts of parcels handled at geographic sites and has no IBCS exhibit title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title measures 17.63:1 and the subtitle 5.96:1 against the light slide background."
+      }
+    },
+    "technical": {
+      "bubble-map-size": {
+        "answer": "yes",
+        "evidence": "The muted-blue size key shows three graduated circles labeled 80, 20 and 5 million parcels."
+      },
+      "bubble-map-anchor": {
+        "answer": "yes",
+        "evidence": "Five leader lines associate the mapped circles with Glasgow, Belfast, Bristol, Hull and London."
+      },
+      "bubble-map-map-job": {
+        "answer": "yes",
+        "evidence": "The headline makes a geographic finding about high combined parcel volume at two eastern hubs."
+      },
+      "bubble-map-overlap": {
+        "answer": "yes",
+        "evidence": "Each blue bubble has a clear outline and none overlaps another, even where map borders run beneath them."
+      },
+      "bubble-map-secondary": {
+        "answer": "yes",
+        "evidence": "A single muted blue is used for all plotted circles and the only key varies their size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The lines from the five city names terminate at their circles, and the three key values align with their samples."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The size key's words ‘Parcels, millions’ match the subtitle's parcel measure and unit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The city labels and legend type all read horizontally, including the three size values."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The city labels are short and each is shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The named categories correspond to circles on a map, with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The place names use sans serif letterforms, visible in the strokes of ‘Belfast’ and ‘Hull’."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The category labels use full city names and the size key uses the unabbreviated words ‘Parcels, millions’."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled deep navy lettering for the city and size-key text achieves 15.91:1 on the pale blue-gray background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A heavy navy headline occupies the upper left above the statistical subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline reports the combined 60% share for Hull and London, consistent with their combined bubble area."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline about Hull and London is nine words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title names the eastern hubs Hull and London at its start, directly before the statistic."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states that the exhibit measures parcels handled by United Kingdom hubs in 2025, in millions."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The boundaries and city bubbles form a geographic map, making the C4 diagram title rule inapplicable."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The content is a geographic parcel count and the IBCS-specific title rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The sampled headline and subtitle contrast ratios are 15.91:1 and 7.22:1 against the pale blue-gray background."
+      }
+    }
+  }
+}

@@ -16,5 +16,6 @@
   "part.region.diverging.2": "{color.ramp.diverging.2}",
   "part.region.diverging.3": "{color.ramp.diverging.3}",
   "part.region.diverging.4": "{color.ramp.diverging.4}",
-  "part.region.diverging.5": "{color.ramp.diverging.5}"
+  "part.region.diverging.5": "{color.ramp.diverging.5}",
+  "part.region.diverging.lower": "{color.ramp.diverging.lower}"
 }
