@@ -1,0 +1,6 @@
+{
+  "part.rule.weight.default": "{stroke.thin}",
+  "part.rule.weight.emphasised": "{stroke.heavy}",
+  "part.rule.weight.muted": "{stroke.thin}",
+  "part.rule.faded": "{opacity.200}"
+}

@@ -1,0 +1,8 @@
+{
+  "part.swimlane.band": "{sizing.lane}",
+  "part.swimlane.band.wide": "{layout.region.laneNames.w}",
+  "part.swimlane.inset": "{space.150}",
+  "part.swimlane.gap": "{gap.related}",
+  "part.swimlane.rule": "{color.rule}",
+  "part.swimlane.weight": "{stroke.thin}"
+}

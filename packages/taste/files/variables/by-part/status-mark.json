@@ -1,0 +1,16 @@
+{
+  "part.status-mark.size": "{space.400}",
+  "part.status-mark.size.large": "{space.500}",
+  "part.status-mark.positive": "{color.status.positive}",
+  "part.status-mark.caution": "{color.status.caution}",
+  "part.status-mark.negative": "{color.status.negative}",
+  "part.status-mark.neutral": "{color.status.neutral}",
+  "part.status-mark.glyph": "{color.text.onEmphasis}",
+  "part.status-mark.length": "{space.250}",
+  "part.status-mark.weight": "{stroke.heavy}",
+  "part.status-mark.arm": "{space.100}",
+  "part.status-mark.tall": "{space.150}",
+  "part.status-mark.gap": "{space.050}",
+  "part.status-mark.radius": "{radius.full}",
+  "part.status-mark.faded": "{opacity.300}"
+}

@@ -1,0 +1,6 @@
+{
+  "part.keycap.size": "{space.600}",
+  "part.keycap.inset": "{space.150}",
+  "part.keycap.radius": "{radius.medium}",
+  "part.keycap.edge": "{stroke.thin}"
+}

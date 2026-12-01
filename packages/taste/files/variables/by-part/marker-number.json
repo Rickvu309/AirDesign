@@ -1,0 +1,5 @@
+{
+  "part.marker-number.size": "{space.500}",
+  "part.marker-number.size.large": "{sizing.marker}",
+  "part.marker-number.radius": "{radius.full}"
+}

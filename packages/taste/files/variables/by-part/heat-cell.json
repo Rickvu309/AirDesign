@@ -1,0 +1,18 @@
+{
+  "part.heat-cell.edge": "{color.rule}",
+  "part.heat-cell.edge.weight": "{stroke.thin}",
+  "part.heat-cell.focus": "{stroke.regular}",
+  "part.heat-cell.empty": "{color.ramp.empty}",
+  "part.heat-cell.empty.weight": "{stroke.thin}",
+  "part.heat-cell.faded": "{opacity.300}",
+  "part.heat-cell.sequential.1": "{color.ramp.sequential.1}",
+  "part.heat-cell.sequential.2": "{color.ramp.sequential.2}",
+  "part.heat-cell.sequential.3": "{color.ramp.sequential.3}",
+  "part.heat-cell.sequential.4": "{color.ramp.sequential.4}",
+  "part.heat-cell.sequential.5": "{color.ramp.sequential.5}",
+  "part.heat-cell.diverging.1": "{color.ramp.diverging.1}",
+  "part.heat-cell.diverging.2": "{color.ramp.diverging.2}",
+  "part.heat-cell.diverging.3": "{color.ramp.diverging.3}",
+  "part.heat-cell.diverging.4": "{color.ramp.diverging.4}",
+  "part.heat-cell.diverging.5": "{color.ramp.diverging.5}"
+}

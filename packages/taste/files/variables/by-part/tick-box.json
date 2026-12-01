@@ -1,0 +1,10 @@
+{
+  "part.tick-box.size": "{space.250}",
+  "part.tick-box.radius": "{radius.small}",
+  "part.tick-box.weight": "{stroke.thin}",
+  "part.tick-box.lift": "{space.100}",
+  "part.tick-box.glyph": "{space.150}",
+  "part.tick-box.open": "{color.text.default}",
+  "part.tick-box.marked": "{color.text.muted}",
+  "part.tick-box.lit": "{color.emphasis}"
+}

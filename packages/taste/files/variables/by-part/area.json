@@ -1,0 +1,7 @@
+{
+  "part.area.shade.darkest": "{opacity.400}",
+  "part.area.shade.dark": "{opacity.300}",
+  "part.area.shade.light": "{opacity.200}",
+  "part.area.shade.lightest": "{opacity.100}",
+  "part.area.gap": "{stroke.thin}"
+}

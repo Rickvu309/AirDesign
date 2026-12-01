@@ -1,0 +1,9 @@
+{
+  "part.set.size": "{sizing.set}",
+  "part.set.radius": "{radius.full}",
+  "part.set.tint": "{opacity.200}",
+  "part.set.tint.emphasised": "{opacity.300}",
+  "part.set.tint.muted": "{opacity.100}",
+  "part.set.weight": "{stroke.thin}",
+  "part.set.weight.emphasised": "{stroke.heavy}"
+}

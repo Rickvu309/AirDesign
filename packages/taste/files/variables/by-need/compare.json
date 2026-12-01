@@ -1,0 +1,17 @@
+{
+  "base": {
+    "sizing.rank": 96
+  },
+  "wide": {
+    "layout.region.equation.h": 360,
+    "layout.region.matrix.w": 760,
+    "layout.region.rating.w": 200,
+    "layout.region.scorecard.w": 1200
+  },
+  "standard": {
+    "layout.region.equation.h": 320,
+    "layout.region.matrix.w": 760,
+    "layout.region.rating.w": 200,
+    "layout.region.scorecard.w": 1104
+  }
+}

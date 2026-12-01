@@ -1,0 +1,9 @@
+{
+  "base": {},
+  "wide": {
+    "layout.region.reading.w": 1040
+  },
+  "standard": {
+    "layout.region.reading.w": 832
+  }
+}

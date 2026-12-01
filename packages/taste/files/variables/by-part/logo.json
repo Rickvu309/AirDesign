@@ -1,0 +1,11 @@
+{
+  "part.logo.size": "{sizing.logo}",
+  "part.logo.width": "{space.2000}",
+  "part.logo.large.h": "{sizing.logoLarge}",
+  "part.logo.large.w": "{sizing.logoWide}",
+  "part.logo.plate.ink": "{color.text.default}",
+  "part.logo.plate.inkMuted": "{color.text.muted}",
+  "part.logo.plate.fill": "{color.surface.default}",
+  "part.logo.plate.radius": "{radius.card}",
+  "part.logo.plate.inset": "{space.100}"
+}

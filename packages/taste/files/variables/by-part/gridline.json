@@ -1,0 +1,4 @@
+{
+  "part.gridline.weight": "{sizing.rule}",
+  "part.gridline.faded": "{opacity.100}"
+}

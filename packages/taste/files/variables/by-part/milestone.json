@@ -1,0 +1,5 @@
+{
+  "part.milestone.size": "{sizing.marker.small}",
+  "part.milestone.large": "{sizing.marker}",
+  "part.milestone.weight": "{stroke.regular}"
+}

@@ -1,0 +1,17 @@
+{
+  "base": {
+    "sizing.percent": 72
+  },
+  "wide": {
+    "layout.region.checklist.w": 1120,
+    "layout.region.owners.w": 944,
+    "layout.region.roadmapNames.w": 320,
+    "layout.region.steps.w": 1254
+  },
+  "standard": {
+    "layout.region.checklist.w": 1248,
+    "layout.region.owners.w": 944,
+    "layout.region.roadmapNames.w": 280,
+    "layout.region.steps.w": 1248
+  }
+}

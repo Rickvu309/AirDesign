@@ -1,0 +1,5 @@
+{
+  "part.delta.good": "{color.status.positive}",
+  "part.delta.bad": "{color.status.negative}",
+  "part.delta.neutral": "{color.text.muted}"
+}

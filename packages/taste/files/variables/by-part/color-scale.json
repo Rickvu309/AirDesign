@@ -1,0 +1,8 @@
+{
+  "part.color-scale.gap": "{space.025}",
+  "part.color-scale.width": "{sizing.scale.w}",
+  "part.color-scale.height": "{sizing.marker.small}",
+  "part.color-scale.width.labelled": "{sizing.scale.labelled.w}",
+  "part.color-scale.height.labelled": "{space.500}",
+  "part.color-scale.near": "{space.100}"
+}

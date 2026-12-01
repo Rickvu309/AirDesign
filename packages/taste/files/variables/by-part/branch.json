@@ -1,0 +1,5 @@
+{
+  "part.branch.weight.default": "{stroke.thin}",
+  "part.branch.weight.emphasised": "{stroke.regular}",
+  "part.branch.weight.muted": "{stroke.hairline}"
+}

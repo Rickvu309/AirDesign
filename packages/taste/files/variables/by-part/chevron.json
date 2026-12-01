@@ -1,0 +1,6 @@
+{
+  "part.chevron.behind": "{opacity.400}",
+  "part.chevron.height": "{sizing.step.small}",
+  "part.chevron.height.short": "{space.900}",
+  "part.chevron.inset": "{space.100}"
+}

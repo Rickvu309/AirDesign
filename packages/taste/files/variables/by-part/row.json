@@ -1,0 +1,5 @@
+{
+  "part.row.weight": "{stroke.hairline}",
+  "part.row.color": "{color.rule}",
+  "part.row.faded": "{opacity.200}"
+}

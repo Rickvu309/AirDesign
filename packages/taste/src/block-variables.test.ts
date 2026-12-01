@@ -1,0 +1,70 @@
+import { readdirSync, readFileSync } from "node:fs"
+import { describe, expect, it } from "vitest"
+
+import core from "../files/variables/core.json" with { type: "json" }
+import standard from "../files/variables/formats/standard.json" with { type: "json" }
+import wide from "../files/variables/formats/wide.json" with { type: "json" }
+import { definitions } from "./blocks/block-list.js"
+import { blockVariablesByNeed } from "./variables.js"
+
+const blockNeeds = new Map<string, string>(definitions.map(({ name, need }) => [`${name}.ts`, need]))
+const readers = new Map<string, Set<string>>()
+
+const needFolder = "../files/variables/by-need/"
+for (const [folder, suffix] of [
+  ["./blocks/", ".ts"],
+  ["./parts/", ".ts"],
+  ["./", ".ts"],
+  ["../files/kit/", ".json"],
+  ["../files/variables/", ".json"],
+  ["../files/variables/by-part/", ".json"],
+  [needFolder, ".json"],
+] as const) {
+  const dir = new URL(folder, import.meta.url)
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith(suffix) || file.endsWith(".test.ts")) continue
+    const owner = (folder === "./blocks/" ? blockNeeds.get(file) : undefined) ?? "shared"
+    const source = readFileSync(new URL(file, dir), "utf8").replace(/"[^"\n]+":/g, "")
+    for (const [name] of source.matchAll(/\b(?:sizing|layout\.region)\.[\w.-]+/g)) {
+      const known = readers.get(name) ?? new Set<string>()
+      known.add(owner)
+      readers.set(name, known)
+    }
+  }
+}
+
+const needOf = (name: string) => {
+  const owners = readers.get(name)
+  return owners?.size === 1 && !owners.has("shared") ? [...owners][0] : undefined
+}
+
+describe("block variables", () => {
+  it("registers every need file", () => {
+    expect(readdirSync(new URL(needFolder, import.meta.url)).toSorted()).toEqual(
+      Object.keys(blockVariablesByNeed)
+        .map((need) => `${need}.json`)
+        .toSorted(),
+    )
+  })
+
+  it("keeps each block variable in the file for its need", () => {
+    const misplaced = Object.entries(blockVariablesByNeed).flatMap(([need, layers]) => {
+      const names = new Set(Object.values(layers).flatMap((layer) => Object.keys(layer)))
+      return [...names].flatMap((name) => {
+        const owner = needOf(name)
+        return owner === need ? [] : [`${need}.json: ${name} belongs in ${owner ?? "shared variables"}`]
+      })
+    })
+    expect(misplaced).toEqual([])
+  })
+
+  it("keeps variables used by only one need out of the shared files", () => {
+    const misplaced = Object.entries({ core, standard, wide }).flatMap(([file, layer]) =>
+      Object.keys(layer).flatMap((name) => {
+        const need = needOf(name)
+        return need === undefined ? [] : [`${file}.json: ${name} belongs in by-need/${need}.json`]
+      }),
+    )
+    expect(misplaced).toEqual([])
+  })
+})

@@ -1,0 +1,16 @@
+{
+  "part.device-frame.radius": "{radius.card}",
+  "part.device-frame.weight": "{stroke.hairline}",
+  "part.device-frame.outline": "{color.rule}",
+  "part.device-frame.bar": "{space.600}",
+  "part.device-frame.dot": "{space.150}",
+  "part.device-frame.gap": "{space.100}",
+  "part.device-frame.inset": "{space.250}",
+  "part.device-frame.address": "{space.350}",
+  "part.device-frame.pill": "{radius.full}",
+  "part.device-frame.bezel": "{space.200}",
+  "part.device-frame.base": "{space.300}",
+  "part.device-frame.overhang": "{space.600}",
+  "part.device-frame.corner": "{space.800}",
+  "part.device-frame.glass": "{space.600}"
+}
