@@ -8,8 +8,17 @@ export const compare: Readonly<Record<string, Readonly<Record<string, unknown>>>
     focus: "Buy",
   },
   "gap-analysis": { better: "higher" },
+  "maturity-assessment": {
+    period: "Q4 2026 assessment · Q1 2027 targets",
+  },
+  "peer-strip": {
+    benchmark: 94,
+  },
   "positioning-map": { focal: "Hazel" },
   "risk-matrix": { period: "five years", zones: "none" },
+  "trade-off-scale": {
+    position: 4,
+  },
   "two-by-two": {
     yAxis: "Impact",
     xAxis: "Ease",

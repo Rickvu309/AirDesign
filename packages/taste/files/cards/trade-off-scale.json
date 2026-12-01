@@ -1,0 +1,125 @@
+{
+  "name": "trade-off-scale",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Locate one choice between two competing priorities on a single continuous or ordered scale.",
+  "references": [
+    {
+      "title": "California Water Boards, Multi-indicator and integrated assessments",
+      "url": "https://www.waterboards.ca.gov/water_issues/programs/swamp/docs/cabw2014/five_bernstein_busse_multi_integr.pdf",
+      "page": 15,
+      "what was measured": "Unavoidable Tradeoffs, row 1. Measure the horizontal bar, selected indicator and both opposing labels. Six rows are individually usable scales from the same talk. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=254–1205, y=270–367 px. At 850 px across the source slide, the marker is about 22 px wide over a track about 343 px wide."
+    },
+    {
+      "title": "California Water Boards, Multi-indicator and integrated assessments",
+      "url": "https://www.waterboards.ca.gov/water_issues/programs/swamp/docs/cabw2014/five_bernstein_busse_multi_integr.pdf",
+      "page": 15,
+      "what was measured": "Unavoidable Tradeoffs, row 3. Measure the horizontal bar, indicator and both labels. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=254–1205, y=508–594 px. At 850 px across the source slide, the marker is about 21 px wide over a track about 343 px wide."
+    },
+    {
+      "title": "California Water Boards, Multi-indicator and integrated assessments",
+      "url": "https://www.waterboards.ca.gov/water_issues/programs/swamp/docs/cabw2014/five_bernstein_busse_multi_integr.pdf",
+      "page": 15,
+      "what was measured": "Unavoidable Tradeoffs, row 4. Measure the horizontal bar, indicator and both labels. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=254–1205, y=605–702 px. At 850 px across the source slide, the marker is about 22 px wide over a track about 343 px wide."
+    },
+    {
+      "title": "RIMS Canada, Risk Appetite and Risk Tolerance",
+      "url": "https://higherlogicdownload.s3.amazonaws.com/RIMS/c51064d1-23e9-485b-9e4c-2525f1315095/UploadedImages/Saskatoon%202012%20Presentations/1D%20Risk%20Appetite%20and%20Risk%20Tolerance%20RIMS%20Canada%202012.pdf",
+      "page": 19,
+      "what was measured": "Risk Appetite Continuum. Measure the selected marker, track and level labels. Adjacent use for one current position against named anchors. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=283–1637, y=248–497 px. Median selectable text size inside the envelope is 36.0 px after fitting. At 850 px across the source slide, the marker is about 65 px wide over a track about 794 px wide."
+    }
+  ],
+  "rules": [
+    {
+      "id": "trade-off-scale-01",
+      "rule": "Are the two ends labelled with the two competing priorities, as true opposites on one dimension, so moving toward one gives up the other?",
+      "source": {
+        "id": "NNRS",
+        "section": "Semantic differential (\"The two ends of the scale host antonym adjectives\"; \"The pair of adjectives are truly bipolar\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "trade-off-scale-02",
+      "rule": "Are both ends labelled in words, with any points between them left unlabelled, numbered or given a few named levels?",
+      "source": {
+        "id": "NNRS",
+        "section": "Semantic differential table (\"The two polar sides are labeled, but the options are typically not labeled, or are labeled only with numbers\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "trade-off-scale-03",
+      "rule": "Is one selected position singled out and named?",
+      "source": {
+        "id": "W3-CS-TRADE-RISK",
+        "section": "AirDesign convention. The RIMS Risk Appetite Continuum marks one selected level on its track."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "trade-off-scale-04",
+      "rule": "If positions are qualitative, does the exhibit read as an ordering without claiming a numerical difference?",
+      "source": {
+        "id": "W3-CS-TRADE-RISK",
+        "section": "AirDesign convention. NN/g notes intermediate points are hard to name; an ordering of named levels claims no numeric distance."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "trade-off-scale-05",
+      "rule": "If the text explains the choice, does it state what is traded away as well as what is favored?",
+      "source": {
+        "id": "W3-CS-TRADE-RISK",
+        "section": "AirDesign convention."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 904 × 330 px (estimate)",
+      "expected": "Measured example text advances in 28 px shipped Geist: “Minimize upfront investment” 365 px, “Maximize operational flexibility” 393 px, “Shared service with dedicated support” 491 px. Two independent endpoint boxes need 144 px for separation and padding. The choice is on another line. Height includes the marker band and up to two lines per label. Geometry and fit across styles are estimates. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Show the two poles and one choice between them. Two alternatives with equal importance need a comparison."
+    },
+    {
+      "case": "Largest supported set",
+      "expected": "One selected choice, with the two ends labelled and up to five named levels including the ends, or up to seven unlabelled points (NN/g: semantic differential scales typically have 7). Five named levels need the spectrum block’s measured 984 px."
+    },
+    {
+      "case": "Long names or labels",
+      "expected": "Wrap the two endpoint labels into separate edge-aligned boxes and put the choice on a separate line from the poles."
+    },
+    {
+      "case": "Missing value or asset",
+      "expected": "If the choice has no position yet, show the labelled continuum with a pending note and omit the marker."
+    },
+    {
+      "case": "Outside the supported range",
+      "expected": "Use a positioning map for independent dimensions and an options table for several choices with distinct criteria."
+    }
+  ],
+  "measures": [
+    {
+      "id": "trade-off-scale-exhibit-proportion",
+      "what": "Aspect ratio of the visible exhibit envelope",
+      "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
+      "min": 5.44,
+      "max": 11.0,
+      "unit": "ratio",
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Three measurements are scales from one water-quality presentation. Risk appetite is a neighboring use of the same one-marker grammar."
+    },
+    {
+      "id": "trade-off-scale-marker-width-share",
+      "what": "Selected mark diameter relative to track width",
+      "how": "Divide the diameter of the selected circle by the marked track width, excluding the labels, and multiply by 100.",
+      "min": 6.12,
+      "max": 8.19,
+      "unit": "%",
+      "basis": "Measured, no published source. Three triangles in one water-quality talk and one disk in a risk-appetite talk. The observed range supports the selected marker being visible relative to the track. It does not prescribe marker shape or color."
+    }
+  ]
+}
