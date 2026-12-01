@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { designScans, editorSpeedSpec } from "./browser-change-map.mjs"
 import { smallLaneCommand } from "./machine-lock.mjs"
 import { readSpecSeconds, specFiles, specFolder, weightedShares } from "./spec-seconds.mjs"
-import { testFilesByProject } from "./unit-test-files.mjs"
+import { unitTestsIn } from "./unit-test-files.mjs"
 
 export const specCache = path.join(os.homedir(), ".cache", "airdesign", "spec-results")
 export { designScans }
@@ -73,9 +73,6 @@ export const changesFrom = (env) => ({
 })
 
 export const everyChange = { unitTests: "all", modelCheck: true, browserSpecs: "all" }
-
-export const unitTestsIn = (folders, files = Object.values(testFilesByProject(root)).flat().sort()) =>
-  folders === "all" ? files : files.filter((file) => folders.some((folder) => file.startsWith(folder)))
 
 const changedUnitTests = ({ unitTests }, step) => {
   if (unitTests === "all") return step

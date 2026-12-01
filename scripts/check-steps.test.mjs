@@ -3,8 +3,9 @@ import fs from "node:fs"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { stepsOf } from "./check.mjs"
-import { changesFrom, checkSteps, defineCheckSteps, everyChange, unitTestsIn } from "./check-steps.mjs"
+import { changesFrom, checkSteps, defineCheckSteps, everyChange } from "./check-steps.mjs"
 import { ruleFiles } from "./rules.mjs"
+import { unitTestsIn } from "./unit-test-files.mjs"
 
 const row = { name: "planted", kind: "rule", command: "node" }
 const planted = defineCheckSteps([row])

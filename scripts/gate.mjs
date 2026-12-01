@@ -8,10 +8,10 @@ import { fileURLToPath } from "node:url"
 import { requirePinnedNode } from "./node-version.cjs"
 import { changeMap, readChangeGraph } from "./change-map.mjs"
 import { keepSteps, run, runCheck, spawnGroup, stopEveryGroup } from "./check.mjs"
-import { checkSteps, unitTestsIn } from "./check-steps.mjs"
+import { checkSteps } from "./check-steps.mjs"
 import { stampChecked, workingTree } from "./checked.mjs"
 import { timeMetric } from "./metrics.mjs"
-import { testFilesByProject } from "./unit-test-files.mjs"
+import { unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -229,7 +229,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         fs.writeFileSync(reads, JSON.stringify(graph.reads))
         const plan = JSON.parse(await node([prove, "prove", "--plan", "--base", against, "--reads", reads]))
         const map = changeMap(plan.changed, graph)
-        const inventory = Object.values(testFilesByProject(root)).flat().sort()
+        const inventory = unitTestFiles(root)
         const related = map.unitTests === "all" || map.unitTests.length === 0 ? [] : await relatedTests(base, ownTemp)
         const workspace = await loadWorkspace(root)
         const distances = affectedDistances(workspace, plan.changed)

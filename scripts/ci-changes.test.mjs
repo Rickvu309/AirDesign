@@ -6,6 +6,8 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { ciParts } from "./change-map.mjs"
+import { weightedShares } from "./spec-seconds.mjs"
+import { readUnitSeconds, unitTestsIn } from "./unit-test-files.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const same = (name, actual, expected) => assert.deepEqual(actual, expected, name)
@@ -96,6 +98,37 @@ try {
     "reopening that docs pull request runs every part so the fresh run can test the original failure",
     [partsOn(step("pull_request", "reopened")), jobsOf(step("pull_request", "reopened"))],
     [ciParts, everyJob],
+  )
+
+  const taste = pullRequest(["packages/taste/src/index.ts"])
+  const selected = unitTestsIn(JSON.parse(taste["unit-tests"]))
+  const source = JSON.parse(taste.check).filter((job) => job.part === "source")
+  const shards = source.length - 1
+  const seconds = readUnitSeconds(root)
+  const bound = 900
+  assert.ok(weightedShares({ keys: selected, seconds, total: 1 }).loads[0] > bound)
+  assert.ok(shards > 1, "a taste-wide pull request splits the selected unit tests into source shards")
+  same("the source job runs the other source checks once", source[0], {
+    part: "source",
+    specCache: true,
+    unitTests: "[]",
+  })
+  same(
+    "each source shard inherits the change map's unit selection",
+    source.slice(1),
+    Array.from({ length: shards }, (_, index) => ({ part: "source", shard: `${index + 1}/${shards}` })),
+  )
+  const { loads } = weightedShares({ keys: selected, seconds, total: shards })
+  assert.ok(
+    loads.every((load) => load <= bound),
+    `every source shard fits in ${bound} estimated seconds: ${loads}`,
+  )
+
+  const small = pullRequest(["packages/oauth/src/index.test.ts"])
+  same(
+    "a small selection runs its unit tests in one source job",
+    [JSON.parse(small.check).filter((job) => job.part === "source"), JSON.parse(small["unit-tests"])],
+    [[{ part: "source", specCache: true }], ["packages/oauth/"]],
   )
 
   const spec = pullRequest(["tests/browser/editor-presenting.spec.ts"])

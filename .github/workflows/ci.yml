@@ -41,6 +41,9 @@ jobs:
         uses: ./.github/actions/queued
         with:
           part: source
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
       - id: map
         uses: ./.github/actions/ci-changes
         with:

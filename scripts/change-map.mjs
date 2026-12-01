@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf } from "../tests/journeys/journey-shards.mjs"
 import { browserJobs, browserReach, browserSpec, designScans, inBrowser } from "./browser-change-map.mjs"
 import { readersOf, testReads } from "./test-reads.mjs"
-import { readSpecSeconds } from "./spec-seconds.mjs"
+import { readSpecSeconds, weightedShares } from "./spec-seconds.mjs"
+import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 
 export const ciParts = ["source", "scripts", "design", "browser", "journeys", "pdf", "model-check"]
 
@@ -361,18 +362,38 @@ export const jobsReachedBy = (files) => {
 const wholeSourceJob = (job) =>
   Object.fromEntries(Object.entries(job).filter(([key]) => key !== "shard" && key !== "unitTests"))
 
-const oneSourceJob = (active, result) => {
-  if (result.unitTests === "all") return active
-  const firstSource = active.findIndex((job) => job.part === "source")
-  return active.flatMap((job, index) =>
-    job.part === "source" ? (index === firstSource ? [wholeSourceJob(job)] : []) : [job],
-  )
+const unitShardBudget = 900
+
+const unitShardCount = (keys, seconds) => {
+  for (let total = 1; total < keys.length; total += 1) {
+    const { loads, shares } = weightedShares({ keys, seconds, total })
+    if (loads.every((load, index) => load <= unitShardBudget || shares[index].length === 1)) return total
+  }
+  return Math.max(1, keys.length)
 }
 
-export const checkJobsFor = (result, jobs) => {
-  const active = oneSourceJob(
+const narrowedSourceJobs = (active, unitTests, root) => {
+  if (unitTests === "all") return active
+  const firstSource = active.findIndex((job) => job.part === "source")
+  if (firstSource === -1) return active
+  const source = wholeSourceJob(active[firstSource])
+  const total =
+    unitTests.length === 0 ? 1 : unitShardCount(unitTestsIn(unitTests, unitTestFiles(root)), readUnitSeconds(root))
+  const narrowed =
+    total === 1
+      ? [source]
+      : [
+          { ...source, unitTests: "[]" },
+          ...Array.from({ length: total }, (_, index) => ({ part: "source", shard: `${index + 1}/${total}` })),
+        ]
+  return active.flatMap((job, index) => (job.part === "source" ? (index === firstSource ? narrowed : []) : [job]))
+}
+
+export const checkJobsFor = (result, jobs, root = path.resolve(import.meta.dirname, "..")) => {
+  const active = narrowedSourceJobs(
     jobs.filter((job) => result.parts[job.part] === true),
-    result,
+    result.unitTests,
+    root,
   )
   if (result.browserSpecs === "all" || result.browserSpecs.length === 0) return active
   const firstBrowser = active.findIndex((job) => job.part === "browser")
@@ -382,11 +403,11 @@ export const checkJobsFor = (result, jobs) => {
   return active.flatMap((job, index) => (job.part === "browser" ? (index === firstBrowser ? narrowed : []) : [job]))
 }
 
-export const githubOutput = (result, jobs) => [
+export const githubOutput = (result, jobs, root) => [
   ...ciParts.map((part) => `${part}=${String(result.parts[part])}`),
   `journey-names=${result.journeyNames === "all" || result.journeyNames.length === 0 ? "" : JSON.stringify(result.journeyNames)}`,
   `unit-tests=${result.unitTests === "all" ? "all" : JSON.stringify(result.unitTests)}`,
-  `check=${JSON.stringify(checkJobsFor(result, jobs))}`,
+  `check=${JSON.stringify(checkJobsFor(result, jobs, root))}`,
 ]
 
 export const decisionLines = (result) =>
@@ -422,7 +443,7 @@ export const decide = (argv, root) => {
   } catch (error) {
     result = runEverything(`the map failed: ${error.message}`)
   }
-  return { lines: githubOutput(result, jobs), said: decisionLines(result) }
+  return { lines: githubOutput(result, jobs, root), said: decisionLines(result) }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
