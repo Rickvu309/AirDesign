@@ -5,6 +5,7 @@ import area from "../files/variables/by-part/area.json" with { type: "json" }
 import arrow from "../files/variables/by-part/arrow.json" with { type: "json" }
 import avatar from "../files/variables/by-part/avatar.json" with { type: "json" }
 import axis from "../files/variables/by-part/axis.json" with { type: "json" }
+import axisBreak from "../files/variables/by-part/axis-break.json" with { type: "json" }
 import bar from "../files/variables/by-part/bar.json" with { type: "json" }
 import bigNumber from "../files/variables/by-part/big-number.json" with { type: "json" }
 import boundary from "../files/variables/by-part/boundary.json" with { type: "json" }
@@ -38,6 +39,7 @@ import markerNumber from "../files/variables/by-part/marker-number.json" with { 
 import milestone from "../files/variables/by-part/milestone.json" with { type: "json" }
 import node from "../files/variables/by-part/node.json" with { type: "json" }
 import operator from "../files/variables/by-part/operator.json" with { type: "json" }
+import pictogramUnit from "../files/variables/by-part/pictogram-unit.json" with { type: "json" }
 import pictureMask from "../files/variables/by-part/picture-mask.json" with { type: "json" }
 import pictureWithCaption from "../files/variables/by-part/picture-with-caption.json" with { type: "json" }
 import point from "../files/variables/by-part/point.json" with { type: "json" }
@@ -46,12 +48,14 @@ import quote from "../files/variables/by-part/quote.json" with { type: "json" }
 import rangeBar from "../files/variables/by-part/range-bar.json" with { type: "json" }
 import rating from "../files/variables/by-part/rating.json" with { type: "json" }
 import referenceLine from "../files/variables/by-part/reference-line.json" with { type: "json" }
+import ribbon from "../files/variables/by-part/ribbon.json" with { type: "json" }
 import row from "../files/variables/by-part/row.json" with { type: "json" }
 import rule from "../files/variables/by-part/rule.json" with { type: "json" }
 import segment from "../files/variables/by-part/segment.json" with { type: "json" }
 import set from "../files/variables/by-part/set.json" with { type: "json" }
 import slice from "../files/variables/by-part/slice.json" with { type: "json" }
 import sparkline from "../files/variables/by-part/sparkline.json" with { type: "json" }
+import spokeAxis from "../files/variables/by-part/spoke-axis.json" with { type: "json" }
 import statusMark from "../files/variables/by-part/status-mark.json" with { type: "json" }
 import stepIndicator from "../files/variables/by-part/step-indicator.json" with { type: "json" }
 import stepLine from "../files/variables/by-part/step-line.json" with { type: "json" }
@@ -66,6 +70,7 @@ import titledBox from "../files/variables/by-part/titled-box.json" with { type: 
 import track from "../files/variables/by-part/track.json" with { type: "json" }
 import valueLabel from "../files/variables/by-part/value-label.json" with { type: "json" }
 import videoPlaceholder from "../files/variables/by-part/video-placeholder.json" with { type: "json" }
+import whisker from "../files/variables/by-part/whisker.json" with { type: "json" }
 
 export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "agenda-item": agendaItem,
@@ -73,6 +78,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   arrow,
   avatar,
   axis,
+  "axis-break": axisBreak,
   bar,
   "big-number": bigNumber,
   boundary,
@@ -106,6 +112,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   milestone,
   node,
   operator,
+  "pictogram-unit": pictogramUnit,
   "picture-mask": pictureMask,
   "picture-with-caption": pictureWithCaption,
   point,
@@ -114,12 +121,14 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "range-bar": rangeBar,
   rating,
   "reference-line": referenceLine,
+  ribbon,
   row,
   rule,
   segment,
   set,
   slice,
   sparkline,
+  "spoke-axis": spokeAxis,
   "status-mark": statusMark,
   "step-indicator": stepIndicator,
   "step-line": stepLine,
@@ -134,4 +143,5 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   track,
   "value-label": valueLabel,
   "video-placeholder": videoPlaceholder,
+  whisker,
 }

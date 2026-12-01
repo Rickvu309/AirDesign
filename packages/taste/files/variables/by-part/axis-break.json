@@ -1,0 +1,5 @@
+{
+  "part.axis-break.length": "{sizing.marker.small}",
+  "part.axis-break.span": "{sizing.dot}",
+  "part.axis-break.weight": "{stroke.thin}"
+}
