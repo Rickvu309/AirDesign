@@ -12,12 +12,16 @@ export const videoPlaceholder = definePart({
     name: text("Video"),
     poster: picture(),
     video: address(),
-    size: choice(["small", "regular"], "regular"),
+    size: choice(["small", "regular", "large"], "regular"),
     emphasis,
   },
   variants: emphases,
   settings: {
-    plays: { small: "{part.video-placeholder.play.small}", regular: "{part.video-placeholder.play.regular}" },
+    plays: {
+      small: "{part.video-placeholder.play.small}",
+      regular: "{part.video-placeholder.play.regular}",
+      large: "{part.video-placeholder.play.large}",
+    },
     radius: "{part.video-placeholder.radius}",
     discs: {
       default: "{part.video-placeholder.disc.default}",

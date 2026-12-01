@@ -258,6 +258,6 @@ describe("the video placeholder", () => {
     expect(refusal("video-placeholder", { poster: "https://example.com/poster.jpg" })).toMatchObject({
       field: "poster",
     })
-    expect(refusal("video-placeholder", { size: "large" })).toMatchObject({ field: "size" })
+    expect(refusal("video-placeholder", { size: "huge" })).toMatchObject({ field: "size" })
   })
 })

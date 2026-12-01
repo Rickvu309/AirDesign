@@ -9,6 +9,7 @@ import { benchmarkTable } from "./benchmark-table.js"
 import { beforeAndAfter } from "./before-and-after.js"
 import { bubble } from "./bubble.js"
 import { calloutBox } from "./callout-box.js"
+import { cardGrid } from "./card-grid.js"
 import { caseCard } from "./case-card.js"
 import { causeAndEffect } from "./cause-and-effect.js"
 import { checklist } from "./checklist.js"
@@ -25,6 +26,7 @@ import { cycle } from "./cycle.js"
 import { decisionTree } from "./decision-tree.js"
 import { decisionsNeeded } from "./decisions-needed.js"
 import { definition } from "./definition.js"
+import { deviceShowcase } from "./device-showcase.js"
 import { divergingBar } from "./diverging-bar.js"
 import { doAndDont } from "./do-and-dont.js"
 import { dotPlot } from "./dot-plot.js"
@@ -113,6 +115,7 @@ import { twoByTwo } from "./two-by-two.js"
 import { valueChain } from "./value-chain.js"
 import { varianceChart } from "./variance-chart.js"
 import { venn } from "./venn.js"
+import { video } from "./video.js"
 import { waterfall } from "./waterfall.js"
 import { weightedScoring } from "./weighted-scoring.js"
 import { workstreams } from "./workstreams.js"
@@ -137,6 +140,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "before-and-after": beforeAndAfter,
   bubble,
   "callout-box": calloutBox,
+  "card-grid": cardGrid,
   "case-card": caseCard,
   "cause-and-effect": causeAndEffect,
   checklist,
@@ -153,6 +157,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "decision-tree": decisionTree,
   "decisions-needed": decisionsNeeded,
   definition,
+  "device-showcase": deviceShowcase,
   "diverging-bar": divergingBar,
   "do-and-dont": doAndDont,
   "dot-plot": dotPlot,
@@ -241,6 +246,7 @@ export const measures: Readonly<Record<string, Readonly<Record<string, MeasureOf
   "value-chain": valueChain,
   "variance-chart": varianceChart,
   venn,
+  video,
   waterfall,
   "weighted-scoring": weightedScoring,
   workstreams,

@@ -202,6 +202,7 @@ const withoutRepeatedItems: ReadonlySet<string> = new Set([
   "statement",
   "swot",
   "two-by-two",
+  "video",
 ])
 
 describe("every block's rebuild keeps a hand edit with the item it was made on", () => {

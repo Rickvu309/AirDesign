@@ -1,0 +1,166 @@
+{
+  "name": "card-grid",
+  "kind": "block",
+  "layout": "grid",
+  "job": "Show a set of products or examples as equal cards, each a picture with a title and a line under it. Use it when each example needs a name and one sentence, not only a picture.",
+  "references": [
+    {
+      "title": "SSAB, Capital Markets Day 2025 presentations",
+      "url": "https://mb.cision.com/Public/980/4261157/965abf8f2340da67.pdf",
+      "page": 20,
+      "what was measured": "Advanced steel grades: four product cards without frames, each a photo 414 × 363 px (one 406 px), a two-line title (category at 31.9 px over the product name at 36 px) and two short lines at 24 px. Page 960 × 540 pt, k=2. Gaps 41-50 px. Measured card-grid-items=4, card-grid-picture-share=57.3 (363 / 634 card height), card-grid-title-size=36, card-grid-line-ratio=0.67, card-grid-gutter-share=9.9 (41 / 414), card-grid-balance=98.1. Block box [70, 309, 1856, 943]."
+    },
+    {
+      "title": "TKH Group, Capital Markets Day 2025 presentations",
+      "url": "https://storage.tkhgroup.com/cms/assets/Presentations_TKH_Capital_Markets_Day_2025_092510d3ab.pdf",
+      "page": 47,
+      "what was measured": "What does Machine Vision achieve: four grey cards 420 × 624 px, each a photo (280 px visible), a navy band with the title at 31.9 px in lime, and a three-line description at 24 px. Page 960 × 540 pt, k=2. Gaps 25 px. Measured card-grid-items=4, card-grid-picture-share=44.9 (280 / 624), card-grid-title-size=31.9, card-grid-line-ratio=0.75, card-grid-gutter-share=6.0 (25 / 420), card-grid-balance=100. Block box [81, 338, 1835, 962]."
+    },
+    {
+      "title": "Intuit, Investor Day 2023 presentation",
+      "url": "https://investors.intuit.com/files/doc_events/2023/09/1/Intuit-Investor-Day-2023_E2E-PRINT-Deck_092723-1.pdf",
+      "page": 147,
+      "what was measured": "Momentum across businesses: three white cards 585 × 671 px on a pale band, each a title at 32 px, a framed slide picture 528 × 304 px and three bullets at 22 px. Page 960 × 540 pt, k=2. Gaps 10 px. Measured card-grid-items=3, card-grid-picture-share=45.3 (304 / 671), card-grid-title-size=32, card-grid-line-ratio=0.69, card-grid-gutter-share=1.7 (10 / 585), card-grid-balance=100. Block box [72, 272, 1848, 943]."
+    },
+    {
+      "title": "Pinterest, Investor Day 2023 presentation",
+      "url": "https://s204.q4cdn.com/369458543/files/doc_events/2023/09/1/Pinterest-Investor-Day-2023.pdf",
+      "page": 53,
+      "what was measured": "Actionable content: six grey rounded cards 345 × 400 px in three columns and two rows, each a title at 30 px, an optional line at 20 px (3 of 6) and an example picture 188-296 px tall. Page 1920 × 1080 pt, k=1. Gaps 22 px across, 21 px down. Measured card-grid-items=6, card-grid-picture-share=67.4 (median picture 269.5 / 400), card-grid-title-size=30, card-grid-line-ratio=0.67, card-grid-gutter-share=6.4 (22 / 345), card-grid-balance=100 (cards; pictures inside differ). Block box [801, 99, 1881, 920]."
+    }
+  ],
+  "rules": [
+    {
+      "id": "card-grid-equal-cards",
+      "rule": "Are all cards the same width and height, with matching heights across each row?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups: tiles in a group share height and width"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "card-grid-same-parts",
+      "rule": "Does every card have the same parts in the same places (picture, then title, then line), with no card styled differently?",
+      "source": {
+        "id": "CTILE",
+        "section": "Do not mix tile variants in one group"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "card-grid-one-concept",
+      "rule": "Does each card hold one example with a few short, related pieces of information about it?",
+      "source": {
+        "id": "NNCD",
+        "section": "When Cards Are Useful: a card holds a few short, related pieces of information about one concept"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "card-grid-picture-is-example",
+      "rule": "Does every picture show the example its title names, with none there only to fill the card?",
+      "source": {
+        "id": "GOVIMG",
+        "section": "Images: avoid images used only for decoration"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "card-grid-one-crop",
+      "rule": "Are all pictures cropped to one shared aspect and drawn at one size?",
+      "source": {
+        "id": "CTILE",
+        "section": "Do not mix tile variants in one group"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "card-grid-parallel",
+      "rule": "Are titles in one grammatical form, and lines about the same length across cards?",
+      "source": {
+        "id": "MSL",
+        "section": "Format lists: parallel structure"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "card-grid-order",
+      "rule": "Do the cards read left to right, top to bottom, in the order the header implies?",
+      "source": {
+        "id": "CTILE",
+        "section": "Tile groups read left to right in order of importance"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 720 × 380 px: two cards of 345 px (the smallest measured card, Pinterest Investor Day 2023 p. 53) with a 22 px gap, each a picture about 45% of the card's height, a title at 30 px on one line and a line at 24 px on two lines. A smaller box is refused with the minimum named."
+    },
+    {
+      "case": "Two cards and six cards",
+      "expected": "Two to four cards sit in one row; five or six go in three columns of two rows. More than six is refused: choose the strongest six, or use picture grid when titles alone suffice."
+    },
+    {
+      "case": "A long title or line",
+      "expected": "Titles wrap to two lines and lines to three at the shared size; longer text is cut to its claim. Every card keeps the height of the fullest card."
+    },
+    {
+      "case": "One picture missing",
+      "expected": "Keep its picture area at full size with a neutral fill and report the missing picture; the grid never reflows around a gap."
+    },
+    {
+      "case": "Pictures of different shapes",
+      "expected": "Crop every picture to one aspect centred on its subject, or fit each whole inside the same frame when cropping would lose the subject."
+    }
+  ],
+  "measures": [
+    {
+      "id": "card-grid-items",
+      "what": "Cards in the grid",
+      "how": "Count the card layers.",
+      "min": 3,
+      "max": 6,
+      "unit": "cards",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "card-grid-picture-share",
+      "what": "Picture height relative to the card",
+      "how": "Divide one card's picture layer height by the card layer height. Multiply by 100.",
+      "min": 44.9,
+      "max": 67.4,
+      "unit": "%",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up (median card where pictures differ)."
+    },
+    {
+      "id": "card-grid-title-size",
+      "what": "Card title size",
+      "how": "Read the card title text layer's font size on a 1920 × 1080 slide.",
+      "min": 30.0,
+      "max": 36.0,
+      "unit": "px",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "card-grid-line-ratio",
+      "what": "Line size relative to the title",
+      "how": "Divide the line text size by the title text size.",
+      "min": 0.66,
+      "max": 0.75,
+      "unit": "ratio",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    },
+    {
+      "id": "card-grid-gutter-share",
+      "what": "Gap between cards relative to card width",
+      "how": "Subtract one card's right edge from the next card's left edge in the same row. Divide by the card width. Multiply by 100. Where no card is drawn, the card is the union of the picture and its text.",
+      "min": 1.7,
+      "max": 9.9,
+      "unit": "%",
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
+    }
+  ]
+}

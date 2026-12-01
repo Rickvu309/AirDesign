@@ -1,0 +1,168 @@
+{
+  "block": "video",
+  "definition": "sha256:1aaadf67dbbac0fe75518b362ae07e394c79fbae5c88b483634c4624a859da85",
+  "checklist": "sha256:a386cefad9aa1b38a6aae41a94b41af094bfadf14b88df40292d61e873ca7599",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "video-titled": {
+        "answer": "yes",
+        "evidence": "Live caption text below the frame says it is NASA's recap of the Artemis II launch."
+      },
+      "video-holds-without-playing": {
+        "answer": "yes",
+        "evidence": "The caption, a telling poster of the crew walking out and the 2:06 runtime are all visible."
+      },
+      "video-poster-is-evidence": {
+        "answer": "yes",
+        "evidence": "The poster shows astronauts in orange suits at the crew walkout, a real moment from the clip."
+      },
+      "video-one-play-mark": {
+        "answer": "yes",
+        "evidence": "One dark circular play button is centred on the frame and clear of the astronauts' faces."
+      },
+      "video-own-aspect": {
+        "answer": "yes",
+        "evidence": "The frame is a 1440×810 16:9 rectangle, with no stretching."
+      },
+      "video-captioned": {
+        "answer": "yes",
+        "evidence": "The caption states the clip comes 'with English captions'."
+      }
+    },
+    "consulting": {
+      "video-titled": {
+        "answer": "yes",
+        "evidence": "The caption outside the frame names the clip and its subject as a NASA Artemis II recap."
+      },
+      "video-holds-without-playing": {
+        "answer": "yes",
+        "evidence": "Title, crew-walkout poster frame and 2:06 length remain visible without playback."
+      },
+      "video-poster-is-evidence": {
+        "answer": "yes",
+        "evidence": "The poster frame shows the astronauts walking out, not a blank or title card."
+      },
+      "video-one-play-mark": {
+        "answer": "yes",
+        "evidence": "There is a single centred play button, positioned below the subjects' faces."
+      },
+      "video-own-aspect": {
+        "answer": "yes",
+        "evidence": "The frame keeps a 16:9 aspect with no distortion."
+      },
+      "video-captioned": {
+        "answer": "yes",
+        "evidence": "The caption explicitly notes English captions are available."
+      }
+    },
+    "editorial": {
+      "video-titled": {
+        "answer": "yes",
+        "evidence": "A caption beneath the frame describes the Artemis II recap and why it matters."
+      },
+      "video-holds-without-playing": {
+        "answer": "yes",
+        "evidence": "Caption, poster image of the crew and 2:06 duration are all present outside the frame."
+      },
+      "video-poster-is-evidence": {
+        "answer": "yes",
+        "evidence": "The poster shows the crew in orange flight suits, an actual clip moment."
+      },
+      "video-one-play-mark": {
+        "answer": "yes",
+        "evidence": "Only one centred play button appears, clear of the faces and the waving hand."
+      },
+      "video-own-aspect": {
+        "answer": "yes",
+        "evidence": "The frame is drawn at its native 16:9 proportions."
+      },
+      "video-captioned": {
+        "answer": "yes",
+        "evidence": "The caption says the clip has English captions."
+      }
+    },
+    "midnight": {
+      "video-titled": {
+        "answer": "yes",
+        "evidence": "A light caption on the dark slide names the NASA Artemis II recap clip."
+      },
+      "video-holds-without-playing": {
+        "answer": "yes",
+        "evidence": "The caption, the crew poster frame and the 2:06 runtime are visible even without playback."
+      },
+      "video-poster-is-evidence": {
+        "answer": "yes",
+        "evidence": "The poster shows the astronauts at the walkout, a real evidence-bearing frame."
+      },
+      "video-one-play-mark": {
+        "answer": "yes",
+        "evidence": "A single white play circle sits centred on the frame, below the faces."
+      },
+      "video-own-aspect": {
+        "answer": "yes",
+        "evidence": "The frame retains 16:9 proportions with no stretching."
+      },
+      "video-captioned": {
+        "answer": "yes",
+        "evidence": "The caption notes 'with English captions'."
+      }
+    },
+    "neutral": {
+      "video-titled": {
+        "answer": "yes",
+        "evidence": "The live caption below the frame describes the Artemis II launch recap."
+      },
+      "video-holds-without-playing": {
+        "answer": "yes",
+        "evidence": "Caption, crew-walkout poster and 2:06 length are all visible outside the video."
+      },
+      "video-poster-is-evidence": {
+        "answer": "yes",
+        "evidence": "The poster shows the astronauts walking out, so the clip's subject is evident."
+      },
+      "video-one-play-mark": {
+        "answer": "yes",
+        "evidence": "One play button is centred and does not cover any face."
+      },
+      "video-own-aspect": {
+        "answer": "yes",
+        "evidence": "The frame is drawn at 16:9 with no distortion."
+      },
+      "video-captioned": {
+        "answer": "yes",
+        "evidence": "The caption states the clip is 'with English captions'."
+      }
+    },
+    "technical": {
+      "video-titled": {
+        "answer": "yes",
+        "evidence": "The caption below the frame names the clip and its scope, from walkout to liftoff."
+      },
+      "video-holds-without-playing": {
+        "answer": "yes",
+        "evidence": "Title, informative poster frame and 2:06 duration are all shown."
+      },
+      "video-poster-is-evidence": {
+        "answer": "yes",
+        "evidence": "The poster shows the flight-suited crew, a real moment from the clip."
+      },
+      "video-one-play-mark": {
+        "answer": "yes",
+        "evidence": "There is exactly one centred play mark, clear of the faces and key detail."
+      },
+      "video-own-aspect": {
+        "answer": "yes",
+        "evidence": "The video frame is a 16:9 rectangle, unstretched."
+      },
+      "video-captioned": {
+        "answer": "yes",
+        "evidence": "The caption says the clip carries English captions."
+      }
+    }
+  }
+}

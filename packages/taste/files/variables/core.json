@@ -351,6 +351,7 @@
   "part.icon-with-text.near": "{space.100}",
   "part.video-placeholder.play.small": "{space.600}",
   "part.video-placeholder.play.regular": "{space.1200}",
+  "part.video-placeholder.play.large": "{space.1600}",
   "part.video-placeholder.radius": "{radius.full}",
   "part.video-placeholder.disc.default": "{color.text.default}",
   "part.video-placeholder.disc.emphasised": "{color.emphasis}",

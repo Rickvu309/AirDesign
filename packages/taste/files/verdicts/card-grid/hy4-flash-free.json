@@ -1,0 +1,576 @@
+{
+  "block": "card-grid",
+  "definition": "sha256:102d95c245aa895e9b5fbe593d9f39d4e8625fdc178482a1941da1401f1528cc",
+  "checklist": "sha256:5805b4af07345a0d58884384aee5a5e81b28c45444a4df7f6dec624398c475b8",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "Four cards in a single row share identical width and height with aligned top and bottom edges."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Every card places the photo on top, the machine title beneath it and one descriptive line at the bottom; none differs."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card presents one machine with a single short sentence about what it does."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The photos show exactly the named machines: a port crane, a straddle carrier, a reach stacker and a yellow yard tractor."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four photos use the same landscape crop and are drawn at the same size."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "All titles are noun phrases and all lines begin with a verb of similar length (Lifts, Carries, Stacks, Pulls)."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Cards run from the ship crane through quay carrier and stacker to the yard tractor at the gate, following the header."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A clear headline sits above the cards: 'Four machines carry each box from the ship to the gate'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the exhibit's point about moving boxes from ship to gate; no finding-led chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words, well under 15, and this is not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key information ('Four machines carry each box') comes first in the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle or statistical measure here, so the rule cannot apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a card grid, not a C4 diagram, so the scope rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No financial exhibit or IBCS title appears, so this rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy headline on the white slide has very high contrast, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each card title names the machine in the photo directly above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and lines use the same plain terms throughout: box, ship, quay, stack and gate."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All card titles are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Ship-to-shore crane' is shown in full without hiding its meaning."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so this rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart; the card text is set in a sans serif face anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations or invented acronyms appear in any card title."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the pale card panels is comfortably above WCAG AA contrast."
+      }
+    },
+    "consulting": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "The four cards are identical in width and height and line up across the row."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card has the same picture, title and single line in the same positions, with no outlier."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card covers one machine and one short line describing its job."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "Each photo depicts the machine its title names, from the ship crane to the yard tractor."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four images share one landscape aspect ratio and equal display size."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "The titles are all noun phrases and the lines are near-equal short verb phrases."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The sequence follows the header's journey from ship to gate."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "An identifiable headline reads 'Four machines carry each box from the ship to the gate'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline conveys the exhibit's main point; no finding-led chart is shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 11 words and no ONS chart styling is present."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with the subject, 'Four machines carry each box'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical context is needed for this card grid."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "There is no C4 diagram here, so this rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial title is present, so the rule cannot apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the light background gives strong contrast for the headline."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every card title clearly identifies the machine pictured above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The same plain words for box, ship, quay, stack and gate are used in titles and lines."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All card labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest title, 'Ship-to-shore crane', is fully visible and unobscured."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bar labels exist because there are no bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; labels are sans serif in any case."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new or unexplained abbreviation appears in the card text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy card text on the light panels meets AA contrast."
+      }
+    },
+    "editorial": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "All four cards match in width and height with even spacing."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Every card uses photo, then title, then one line, with no card styled differently."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card is about one machine and gives a single related sentence."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The four photos show the four named machines and are not filler images."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "The pictures share a single landscape crop and are drawn at one size."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are noun phrases and the descriptive lines are similar short lengths."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right follows the ship-to-gate sequence in the header."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The headline is clearly visible above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the point of the exhibit rather than omitting it."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words, within the 15-word limit, and this is not ONS style."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts 'Four machines' first, leading with the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle or statistical measure to assess here."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram appears, so this rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline on the warm off-white slide reads clearly with high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Card titles sit directly beneath the pictures they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms such as box, ship, quay, stack and gate are used consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All card titles are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Ship-to-shore crane' appears in full with no truncation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar labels in this card grid."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart, so the rule does not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are invented in the card labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the beige card panels has plenty of contrast."
+      }
+    },
+    "midnight": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "The four cards have equal width and matching heights across the single row."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card shows the same sequence of photo, title and one line, identically styled."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card holds one machine example with one short explanatory line."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "Every photo shows the machine named above its text, with no filler picture."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All images use the same landscape crop and identical size."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are parallel noun phrases and lines are similarly short verb phrases."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The left-to-right order matches the header's ship-to-gate flow."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bright white headline is clearly identifiable on the dark slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline communicates the exhibit's main point; no finding-led chart is involved."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words and this is not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline begins with the key subject, 'Four machines'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical measure is present for this card grid."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "There is no IBCS title or financial exhibit here."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline on the very dark navy slide background far exceeds 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each white card title names the machine in the photo above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and lines consistently use the plain terms box, ship, quay, stack and gate."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest title is shown in full without obscuring meaning."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars exist, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the labels are sans serif in any case."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations or invented acronyms appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the dark navy card panels is strongly above AA contrast."
+      }
+    },
+    "neutral": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "All four cards are the same width and height."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card uses picture, title and one line in the same places with identical styling."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Every card contains one machine example and one short sentence about it."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The photos match their titles: crane, straddle carrier, reach stacker and yard tractor."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four photos share one landscape crop and one display size."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are noun phrases and lines are parallel short verb phrases of similar length."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Cards follow the header's progression from ship to gate."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The headline above the cards is clearly identifiable."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the exhibit's point; no finding-led chart is shown."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 11 words, under 15, and is not ONS style."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline leads with the key information 'Four machines carry each box'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle and no statistical chart to which this could apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS financial title is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on near-white background has high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each title names the machine shown in the picture above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain language terms are consistent across titles and descriptive lines."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All card text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "'Ship-to-shore crane' is fully visible and not abbreviated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars are present, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart; labels are sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation is invented in the card labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the pale gray card panels exceeds AA contrast."
+      }
+    },
+    "technical": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "The four cards have matching widths and heights in the row."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card places the photo, title and one line in the same spots, with no different styling."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card focuses on one machine with one short descriptive sentence."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The pictures depict the named machines, from crane through straddle carrier and stacker to tractor."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All photos use one landscape crop and equal display dimensions."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are noun phrases and the lines are similarly sized verb phrases."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The cards read in the ship-to-gate order implied by the header."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The headline is visible above the four cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the point of the exhibit; no finding-led chart is present."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The 11-word headline is under 15 words and not styled as an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with 'Four machines', the key information."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle or statistical context exists to check."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a card grid, not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "No IBCS exhibit is present."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headline on the very light slide has strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Card titles identify the machines in the photos above them."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Card titles and lines use the same plain-language terms consistently."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All titles and lines are horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "The longest title is written out in full with meaning intact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no bars, so the rule cannot apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; card text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No new abbreviations are used in the card labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on the pale blue-gray cards meets AA contrast."
+      }
+    }
+  }
+}

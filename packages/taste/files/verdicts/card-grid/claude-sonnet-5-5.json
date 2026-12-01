@@ -1,0 +1,576 @@
+{
+  "block": "card-grid",
+  "definition": "sha256:102d95c245aa895e9b5fbe593d9f39d4e8625fdc178482a1941da1401f1528cc",
+  "checklist": "sha256:5805b4af07345a0d58884384aee5a5e81b28c45444a4df7f6dec624398c475b8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "Four cards sit at x=120, 546, 972 and 1398, each about 402 px wide, with pictures ending at y=587 and panels ending at y=757 in one row, so heights match."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Every card stacks a photo, then a bold title, then a two-line description on the same pale grey-blue panel, with no card styled differently."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card holds one machine with its name and a single short sentence about what it does with the box."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "Red gantry cranes with a ship under Ship-to-shore crane, a yellow straddle carrier holding a container, a blue reach stacker among stacked boxes, and an orange Terberg yard tractor each match their titles."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four photos are the same roughly 402 by 240 px landscape rectangle, top at y=347 and bottom at y=587."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are all noun phrases (Ship-to-shore crane, Straddle carrier, Reach stacker, Yard tractor) and the lines all start with a third-person verb (Lifts, Carries, Stacks, Pulls) and run two lines of similar length."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Left to right the cards follow the ship-to-gate journey in the headline: crane at the ship, straddle carrier quay to stack, reach stacker in the yard, yard tractor stack to gate."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold headline 'Four machines carry each box from the ship to the gate' sits above the cards and is clearly identifiable as the title."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states a full-sentence finding that the four cards show: four machines move a box from ship to gate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 11 words, within the 15 word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the key information, 'Four machines carry each box', before the route."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle on the slide and no statistical measure, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a card grid, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate headline text on a white background is far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold title sits directly under its own photo and names the machine in that photo."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles use plain machine names and the description lines use the same plain words (box, quay, stack, yard, gate) as the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All titles and descriptions are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No title is long; the longest, Ship-to-shore crane, fits on one line, so nothing needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars on this slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All headline, title and description text is set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear in any title or line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate titles and body text on the pale grey-blue card panels are well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "Four cards at x=120, 546, 972 and 1398 are each about 402 px wide, with panels ending together at y=770 in one row."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card has photo, bold navy title and two-line description on an identical light grey panel; none differs in styling."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "One machine per card, with its name and one short sentence about its job."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The gantry cranes with a ship, the yellow straddle carrier lifting a container, the blue reach stacker in the yard and the orange yard tractor each show the machine their title names."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four photos share one landscape crop of about 402 by 240 px, from y=354 to y=594."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Four noun-phrase titles, and four two-line descriptions that each open with a verb (Lifts, Carries, Stacks, Pulls) at near-equal length."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Cards run ship crane, straddle carrier, reach stacker, yard tractor, matching the ship-to-gate order of the headline."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark navy headline above the grid reads 'Four machines carry each box from the ship to the gate'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the takeaway the four cards illustrate rather than a topic label."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words, under the 15 word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key information, four machines carrying each box, comes at the start of the headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used and there is no statistic, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is a card grid, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The slide is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline text on a white background gives very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each title is placed directly beneath its photo and names the machine pictured."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and lines use the same plain nouns (box, quay, stack, yard, gate) as the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the slide runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long; each title fits on one line without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars appear, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headline, titles and descriptions are all in a sans serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used in any label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy titles and body text on light grey card panels clear 4.5:1 easily."
+      }
+    },
+    "editorial": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "Four beige cards, each about 402 px wide, start at x=120, 546, 972 and 1398 and all end at y=766, so widths and heights match."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Every card has photo above bold title above a two-line description on the same beige panel."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card gives one machine and one short line about what it does with the box."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "Photos show quay cranes with a ship, a yellow straddle carrier, a blue reach stacker amid containers and a yellow yard tractor, matching their four titles."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four pictures are drawn at the same landscape size of about 402 by 240 px (y=350 to y=590)."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are parallel noun phrases and the lines are parallel verb-led sentences of about the same length, two lines each."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The cards read crane, straddle carrier, reach stacker, yard tractor, the same order as the ship-to-gate headline."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold near-black headline 'Four machines carry each box from the ship to the gate' heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline is a sentence stating what the exhibit shows, not just a topic."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "It is 11 words long, within the 15 word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Four machines carry each box' leads the headline, ahead of the route detail."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle and no statistic appear, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a photo card grid, not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline text on the cream page background has very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each title sits under its photo and plainly names the machine shown."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and descriptions share plain words such as box, quay, stack, yard and gate with the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every piece of text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No title is long; Ship-to-shore crane is the longest and fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All headline, title and description text is in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear anywhere in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black titles and dark body text on the light beige panels are well above 4.5:1."
+      }
+    },
+    "midnight": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "Four dark navy cards at x=120, 546, 972 and 1398 are all about 402 px wide and share top y=349 and bottom y=762."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card has photo, white bold title and two-line description on an identical slightly lighter navy panel."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "One machine per card with a short one-sentence description."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The cranes with a ship, yellow straddle carrier with a box, blue reach stacker and yellow Terberg yard tractor each match the title under them."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All photos share the same landscape crop of about 402 by 240 px at one size."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are all noun phrases and the lines all begin with Lifts, Carries, Stacks or Pulls, each two lines long."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Cards run crane, straddle carrier, reach stacker, yard tractor, following ship to gate as the headline says."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline reading 'Four machines carry each box from the ship to the gate' sits above the cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline is a finding-style sentence that the cards support, not a bare topic."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words, under the 15 word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key information 'Four machines carry each box' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "There is no subtitle and no statistic, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline text on a near-black navy background is far above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each white title is directly under its photo and names the pictured machine."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words (box, quay, stack, yard, gate) that match the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No title is long; each sits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars exist on the slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headline, titles and lines are set in a sans serif typeface."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear in any label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and near-white text on the dark navy card panels gives contrast well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "Four cards at x=120, 546, 972 and 1398 each measure about 402 px wide and share top y=347 and bottom y=757."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "All four cards carry photo, bold title and two-line description on the same pale panel, in the same positions."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Each card names one machine and adds one short sentence."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "Gantry cranes beside a ship, a yellow straddle carrier, a blue reach stacker and a yellow yard tractor each show what their title names."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "The four photos are all the same landscape rectangle, about 402 by 240 px."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles share noun-phrase form and lines share a verb-first form at near-equal length, two lines each."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "Left to right: ship crane, straddle carrier, reach stacker, yard tractor, which tracks ship to gate."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide carries the bold headline 'Four machines carry each box from the ship to the gate' above the grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the point the exhibit shows in a full sentence."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words, within 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the key information, 'Four machines carry each box'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle is used and no statistic is shown, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline on white has very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each title is directly below its photo and names the machine in it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same plain terms (box, quay, stack, yard, gate) as the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels run horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No label is long, so none was shortened or needed to be."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "All text is in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are present."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black titles and dark body text on the very light grey-blue panels are far above 4.5:1."
+      }
+    },
+    "technical": {
+      "card-grid-equal-cards": {
+        "answer": "yes",
+        "evidence": "Four panels of about 402 px each at x=120, 546, 972 and 1398, all with top y=345 and bottom y=749, so size and row height match."
+      },
+      "card-grid-same-parts": {
+        "answer": "yes",
+        "evidence": "Each card stacks photo, bold title and a two-line description on the same pale panel with no variation."
+      },
+      "card-grid-one-concept": {
+        "answer": "yes",
+        "evidence": "Every card shows one machine and one short sentence about its job."
+      },
+      "card-grid-picture-is-example": {
+        "answer": "yes",
+        "evidence": "The cranes with a ship, straddle carrier with a container, reach stacker in the yard and yellow yard tractor each match their titles."
+      },
+      "card-grid-one-crop": {
+        "answer": "yes",
+        "evidence": "All four pictures use one landscape crop of about 402 by 240 px."
+      },
+      "card-grid-parallel": {
+        "answer": "yes",
+        "evidence": "Titles are parallel noun phrases; the four lines are verb-first sentences of near-equal length, each wrapping to two lines."
+      },
+      "card-grid-order": {
+        "answer": "yes",
+        "evidence": "The cards read crane, straddle carrier, reach stacker, yard tractor, in line with the ship-to-gate headline."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline 'Four machines carry each box from the ship to the gate' labels the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the takeaway visible in the cards as a sentence."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 11 words, below the 15 word cap."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline starts with the key information, four machines carrying each box."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "No subtitle appears and nothing is a statistic, so the rule does not apply."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "This is a photo card grid and not a C4 diagram, so the rule does not apply."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "This is not an IBCS financial exhibit, so the rule does not apply."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline on an almost white background gives very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each title sits right under its picture and names the machine shown."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Titles and lines use plain shared words (box, quay, stack, yard, gate) consistent with the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No title is long; all fit on a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No horizontal bars on the slide, so the rule does not apply."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Headline, titles and lines are all set in a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy titles and body text on the light grey-lilac panels clear 4.5:1 comfortably."
+      }
+    }
+  }
+}
