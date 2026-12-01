@@ -34,18 +34,19 @@ const definitions: ReadonlySet<unknown> = new Set(parts)
 const drawingCode = (value: unknown) => typeof value === "function" || definitions.has(value)
 
 describe("only parts draw layers", () => {
-  it("never builds a shape or text layer in a block file, nor reaches the code a part draws with", async () => {
-    const reached: string[] = []
-    for (const { file, source } of sourcesIn("blocks").filter(({ file }) => file !== "blocks/index.ts")) {
+  it.each(sourcesIn("blocks").filter(({ file }) => file !== "blocks/index.ts"))(
+    "keeps drawing code out of $file",
+    async ({ file, source }) => {
+      const reached: string[] = []
       if (/type: "shape"/.test(source)) reached.push(`${file} builds a shape`)
       for (const { name, from } of importedValues(source)) {
         const parted = from.startsWith("../parts/") && drawingCode(await valueIn(file, from, name))
         const marked = from === "../block-tree.js" && name !== "checkLayout"
         if (parted || marked) reached.push(`${file} imports ${name} from ${from}`)
       }
-    }
-    expect(reached).toEqual([])
-  })
+      expect(reached).toEqual([])
+    },
+  )
 
   it("never builds one part from another part's definition", async () => {
     const reached: string[] = []
