@@ -1,0 +1,552 @@
+{
+  "block": "pipeline",
+  "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+  "checklist": "sha256:de825989c8fc379d9fc0427bc019fdaac3f0b0e7211654c7786f4e2968f8b6fb",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-01",
+  "answers": {
+    "clinical": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "Claims enter at Claims portal, pass through sorting, review and posting, and reach Claims ledger."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Both lanes start at Sort claims and lead through Post decisions to Claims ledger."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "Routine claims go to Check receipts, flagged claims go to Review exceptions, and both feed Post decisions."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "Each arrowhead faces right, including those at the ends of the bent branch connectors."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "Either route has five boxes including the two endpoints, with one action per processing box."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "The blue Check receipts box says Match receipts to policy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent headline above the boxes reads One ledger records routine and flagged claims."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline describes the shared ledger that receives both routes in the drawing."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The full headline contains seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "One ledger opens the headline and names the shared destination immediately."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide shows a claims flow without a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The labeled source and destination frame a claims workflow with no C4 diagram notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The claims ledger is a destination in the flow without any financial measure on display."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-black headline sits on a nearly white background."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every rectangle has a bold name, from Claims portal through Claims ledger."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The rectangles depict a claims workflow with Source and Destination tags."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "This workflow names its actions directly, including Sort claims and Post decisions."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The flow shows claim-processing steps rather than C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The boxes share the same rectangular shape and size in this workflow."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The branches leave a Sort claims action box in a plain pipeline diagram."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The blue fill highlights receipt checking within the claims workflow."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark node text stands out on both the light gray cards and the light blue focus card."
+      }
+    },
+    "consulting": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "The Source card names Claims portal and the Destination card names Claims ledger, with processing boxes connected between them."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "The two lanes share Sort claims upstream and both run via Post decisions into the same ledger."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "The upper path names routine claims, the lower names flagged claims, and both arrows enter Post decisions."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "The arrows carry the reader rightward through sorting, the workload split, posting and the ledger."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "Each path traverses five boxes including endpoints, and its middle branch box describes a single check or review."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "The periwinkle card calls out checking receipts by matching them to policy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large serif title about one ledger is isolated above the workflow."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states that one ledger records both classes of claims, as the two routes demonstrate."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline about the ledger is seven words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with One ledger before naming the two classes it records."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "A workflow headline appears above the cards with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit is a claims process with action boxes and no C4 notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The ledger box names the endpoint and carries no financial quantities."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif headline contrasts strongly with the white slide."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All six rectangles carry bold names, including each of the two branch actions."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The boxes name workflow actions and tag the source and destination."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Labels such as Review exceptions describe actions in a process diagram."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The cards describe work on claims, with no C4 container or component shown."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "All six cards use rectangles, with an outline drawing attention to Check receipts."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The workload split is shown as two outgoing arrows from a process step."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Vivid blue marks the receipt-checking focus in this workflow."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels contrast with the pale gray and periwinkle fills beneath them."
+      }
+    },
+    "editorial": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "The leftmost Claims portal passes claims through Sort claims and the branch actions to Post decisions and Claims ledger."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Both branches leave the same Sort claims box and reach the Claims ledger through Post decisions."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "Routine claims enter the receipt check and flagged claims enter exception review, then the connectors converge at posting."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "Brown arrowheads always point to the next column on the right."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "The three action columns between source and destination show sorting, one branch action and posting."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "The terracotta focus card explains its receipt check with Match receipts to policy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The upper-left serif headline is visibly distinct from the labels inside the boxes."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The one-ledger headline agrees with the single destination downstream of both claim types."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "One ledger records routine and flagged claims contains seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "One ledger comes first and conveys that the two routes share a destination."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slide contains a process headline with no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Claims enter a sequence of process actions rather than a C4 architecture view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The exhibit shows where decisions are posted without tabulating financial figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black headline is prominent against the warm off-white canvas."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a readable bold name, including both source and destination."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The visible tags and action names belong to a process flow."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The process boxes name activities like Check receipts and Post decisions."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The diagram contains claims steps and endpoints without C4 components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The flow uses similarly sized rectangles, with a border drawing attention to one step."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The sorting step has two branch arrows and the diagram uses plain workflow notation."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "A warm tinted card marks the one step with an explanatory note."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The dark names and receipt annotation remain clear on the beige and peach card fills."
+      }
+    },
+    "midnight": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "The flow connects the Claims portal source to sorting, checking or review, posting and the Claims ledger destination."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "The upper and lower lanes share the Sort claims input and rejoin on their way to Claims ledger."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "The branch cards explicitly name Routine claims and Flagged claims and converge on Post decisions."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "The light gray connectors always terminate at a box to their right."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "Either lane has a sorting action, its own processing action and a posting action between the endpoints."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "The outlined blue card explains receipt checking as matching receipts to policy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A single prominent white headline sits above the diagram."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline highlights the single ledger visible to the right of the join."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The visible title is seven words long."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening words One ledger give the important shared-destination detail."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The text above the nodes is a process headline without a statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The exhibit shows the movement of claims through work steps without a C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Claims ledger labels a destination, with no balances or reporting period shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large white headline sits against a dark navy canvas."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White bold names identify all six boxes, including Review exceptions on the lower lane."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Source and Destination label endpoints in a workflow of named actions."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The receipt check and exception review are visibly named workflow actions."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The cards describe an operational flow, without C4 container or component symbols."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The process uses the same rectangular geometry throughout."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Two arrows leave Sort claims in a straight process diagram with no BPMN symbols."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The lighter blue card singles out the annotated receipt-checking action."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White text remains distinct on the dark slate and lighter dark blue cards."
+      }
+    },
+    "neutral": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "The Claims portal and Claims ledger boxes explicitly name the source and destination around the connected claim-processing stages."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "Both branches share the sorted claims input and feed the same posting stage and ledger."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "Routine and flagged claims are labeled on their respective check and review boxes, which both feed Post decisions."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "Gray arrows carry the flow rightward from Claims portal to Claims ledger without doubling back."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "Each five-box route has one sort, one check or review and one posting action between its endpoints."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "Inside the violet-blue focus box, Match receipts to policy explains Check receipts."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large bold headline stands above the group of six cards."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the shared ledger outcome shown by the converging routine and flagged routes."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title contains seven words on one line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The phrase One ledger is the first thing the headline presents."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The claim process has a single headline and no statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide is a claims handoff flow with no C4 architecture labels."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The diagram ends in a ledger without displaying financial measures or scenarios."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-black title is set on a white canvas."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every box has a bold text name, including the source, both routes and the destination."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The cards show actions and endpoints in a pipeline."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The boxes describe processing actions such as sorting claims and reviewing exceptions."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "No card is presented as a C4 container or component."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The workflow uses uniformly sized rectangles with one outlined focus card."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "Sort claims splits into two routes using ordinary directional connectors."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The sole saturated card corresponds to the receipt-checking annotation."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark node text is distinct on pale gray and light bluish-purple card backgrounds."
+      }
+    },
+    "technical": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "Claims portal feeds sorting and branch processing, followed by Post decisions into Claims ledger."
+      },
+      "pipeline-parallel": {
+        "answer": "yes",
+        "evidence": "The two arrows from Sort claims are traceable to one ledger through the common posting box."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "The upper box labels routine claims, the lower labels flagged claims, and both outputs go to Post decisions."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "All arrowheads point to the right toward the next handoff."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "The routes each comprise five boxes including endpoints, with one action in each of the three processing boxes."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "The bordered receipt-checking card includes the explanatory line Match receipts to policy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The prominent top line identifies that one ledger records both claim types."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline captures both claim types reaching the one visible destination."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The one-line ledger headline contains seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title leads with One ledger and then names what it records."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The claims diagram has no statistical subtitle accompanying the headline."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The slide shows actions and routing with no C4 diagram notation."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The ledger is shown as the endpoint of decision posting without any measured amount."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark navy title sits on a very light blue-gray canvas."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold labels name all six nodes, from Claims portal to Claims ledger."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Source and Destination flank a set of workflow action boxes."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Each processing card gives its action, including Review exceptions on the flagged route."
+      },
+      "node-technology": {
+        "answer": "yes",
+        "evidence": "The boxes depict process steps and endpoints without C4 containers or components."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The same rectangle is used for every step, with a border emphasizing receipt checking."
+      },
+      "node-gateway": {
+        "answer": "yes",
+        "evidence": "The branching stage is a sorting action in a plain pipeline, with no BPMN gateway notation."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The darker fill highlights the receipt check with its extra explanatory line."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text is clear on both the pale blue-gray cards and the muted blue focus card."
+      }
+    }
+  }
+}

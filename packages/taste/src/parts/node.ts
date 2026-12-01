@@ -6,6 +6,8 @@ export const tones = ["quiet", "light"] as const
 export const kinds = ["step", "decision", "start", "end"] as const
 export const outlines = ["solid", "dashed"] as const
 
+export const lightNode = { color: "accent1", opacity: "{part.node.done}", weight: "{part.node.weight}" } as const
+
 export const node = definePart({
   name: "node",
   group: "container",
@@ -18,17 +20,19 @@ export const node = definePart({
     kind: choice(kinds, "step"),
     outline: choice(outlines, "solid"),
     size: choice(["regular", "small", "detail"], "regular"),
+    inset: choice(["default", "compact"], "default"),
     align: choice(aligns, "left"),
+    context: text(""),
     type: text(""),
     technology: text(""),
     does: text(""),
   },
   variants: [...emphases, ...kinds],
   settings: {
-    fills: { quiet: "background2", light: "accent1", plain: "background" },
-    light: "{part.node.done}",
-    outline: "accent1",
-    weight: "{part.node.weight}",
+    fills: { quiet: "background2", light: lightNode.color, plain: "background" },
+    light: lightNode.opacity,
+    outline: lightNode.color,
+    weight: lightNode.weight,
     border: "text2",
     borders: {
       decision: "{part.node.border.decision}",
@@ -42,19 +46,28 @@ export const node = definePart({
       end: { kind: "ellipse" },
     },
     insets: { regular: "{part.node.inset}", small: "{part.node.inset}", detail: "{part.node.inset.detail}" },
+    compactInset: "{part.node.inset.compact}",
     styles: { regular: "body", small: "body2", detail: "caption" },
   },
   build: (
-    { size, tone, kind, outline: line, emphasis, type, technology, does, ...words },
-    { fills, light, outline, weight, border, borders, shapes, insets, styles },
+    { size, inset, tone, kind, outline: line, emphasis, context, type, technology, does, ...words },
+    { fills, light, outline, weight, border, borders, shapes, insets, compactInset, styles },
   ) => {
     const kindOf = [type, technology].filter((each) => each !== "").join(": ")
     const detail = [kindOf === "" ? "" : `[${kindOf}]`, does].filter((each) => each !== "")
-    const said = detail.length === 0 ? words : { ...words, text: [`**${words.text}**`, ...detail].join("\n") }
+    const plain = context === "" && detail.length === 0
+    const said = plain
+      ? words
+      : { ...words, text: [context, `**${words.text}**`, ...detail].filter((each) => each !== "").join("\n") }
     const step = kind === "step"
     const layer = textLayer(
       { ...said, emphasis: emphasis === "muted" ? "muted" : "default" },
-      { style: styles[size], bold: detail.length === 0, alignV: "center", ...(step ? { inset: insets[size] } : {}) },
+      {
+        style: styles[size],
+        bold: plain,
+        alignV: "center",
+        ...(step ? { inset: inset === "compact" ? compactInset : insets[size] } : {}),
+      },
     )
     const dashed = line === "dashed"
     const ringed =

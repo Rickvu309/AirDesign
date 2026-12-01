@@ -1,0 +1,132 @@
+{
+  "name": "critical-path",
+  "kind": "block",
+  "layout": "graph",
+  "job": "Show which connected activities govern the finish of a scheduled milestone. Give task durations and visually identify the driving route through the network. For undated prerequisites, use a dependency map.",
+  "references": [
+    {
+      "title": "Federal Acquisition Institute, Project Managers Guidebook, Schedule Analysis and Critical Path Method, pp. 127–129",
+      "url": "https://www.fai.gov/sites/fai/files/FAI-Project-Managers-Guidebook_Logo_Updated_2.6.22%20%284%29%20%2817NOV250.pdf#page=127",
+      "page": 128,
+      "what was measured": "Figure 57, worked critical-path network. Nine lettered task nodes, five on the 26-unit path. Start diamond and end label excluded from counts."
+    },
+    {
+      "title": "US Government Accountability Office, Schedule Assessment Guide, Best Practice 6: Confirming That the Critical Path Is Valid",
+      "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=88",
+      "page": 90,
+      "what was measured": "Printed p. 76, Figure 28, The Critical Path and Total Float. Four linked activity bars with three on the driving path, ending at the Interior finishes complete milestone. Calendar network rather than node-box form. Count the four work-bearing bars and exclude the milestone."
+    },
+    {
+      "title": "Naval Postgraduate School, Acquisition Research Program, schedule-network figures",
+      "url": "https://dair.nps.edu/bitstream/123456789/2673/1/NPS-AM-17-003.pdf",
+      "page": 31,
+      "what was measured": "Printed p. 19, Figure 6. Fourteen nodes in the applied acquisition scheduling software diagram. Six selected critical-path nodes identified by the worked scenario narrative (tasks 1, 3, 8, 10, 13, 14); the highlight is less distinct in the monochrome reproduction."
+    }
+  ],
+  "rules": [
+    {
+      "id": "critical-path-continuous",
+      "rule": "Can the reader trace a continuous driving path from the current start or status boundary to the named completion milestone?",
+      "source": {
+        "id": "W3-EP-GAO-CRITICAL-PATH",
+        "section": "Best Practice 6 / Establishing a Valid Critical Path"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "critical-path-durations",
+      "rule": "Can each task be identified uniquely, and does each duration use a visible common basis such as working days?",
+      "source": {
+        "id": "W3-EP-FAI-CRITICAL-PATH",
+        "section": "Schedule Analysis, Figure 57 (\"Label each task with its unique identifier … Below the label on each node, make a note of the task's duration\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "critical-path-drivers",
+      "rule": "Is the marked path made of the tasks that drive the named finish (the longest path, whose durations add up to the finish), not tasks marked because they are important or long?",
+      "source": {
+        "id": "W3-EP-GAO-CRITICAL-PATH",
+        "section": "Best Practice 6 (\"an important activity is not necessarily 'critical'\"; \"an activity of long duration should not be referred to as a 'critical path activity' simply because it will take a long time\") and The Critical Path and the Longest Path (\"The longest path is also referred to as the driving path because it determines the date of the key milestone\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "critical-path-schedule-basis",
+      "rule": "If the model uses lags or differences in work calendars that affect what finishes first, does the diagram acknowledge them?",
+      "source": {
+        "id": "W3-EP-GAO-CRITICAL-PATH",
+        "section": "Best Practice 6 / Common Barriers to a Valid Critical Path"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "critical-path-visible-focus",
+      "rule": "Are the tasks on the critical path drawn apart from the other tasks, in a distinct colour or weight named in a key, so the path can be traced through the other branches?",
+      "source": {
+        "id": "W3-EP-GAO-CRITICAL-PATH",
+        "section": "Best Practice 6 / The Critical Path and the Longest Path, Figure 29 (\"critical activities (in red) and noncritical activities (in blue)\"); FAI Figure 57 marks the 26-day path the same way"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "critical-path-scope",
+      "rule": "Does the diagram show at most twelve tasks for one finish milestone, with every displayed driving route reaching that finish?",
+      "source": {
+        "id": "W3-EP-FAI-CRITICAL-PATH",
+        "section": "AirDesign convention for the twelve-task cap. FAI Schedule Analysis notes that for a large project \"a diagram in this format can quickly become hard to use\"."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1088 × 600 px",
+      "expected": "Use 1088 × 600 px for a four-rank network. At the 1030 px estimate, “Commissioning” broke at 24 px in Editorial, Midnight and Technical. At 1088 px, it stays whole in all six styles and both formats. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two tasks",
+      "expected": "Connect the two real activities to the endpoint. If both drive the finish, mark both and give their durations."
+    },
+    {
+      "case": "Twelve tasks (the most)",
+      "expected": "Fit twelve tasks in up to six ranks by three lanes: six ranks need about 1544 px (16:9 only); the 4:3 body holds five ranks with 40 px gaps. A fourth lane does not fit the 680 px body height. Show co-critical routes if two genuinely drive the same milestone."
+    },
+    {
+      "case": "Long task name",
+      "expected": "Use a unique short verb–noun task label, wrapping it within the box. Retain a stable task identifier."
+    },
+    {
+      "case": "Missing duration, predecessor or calendar",
+      "expected": "Refuse to claim a critical path. Ask for the missing input, or draw a dependency map marked as duration unknown."
+    },
+    {
+      "case": "A near-critical path",
+      "expected": "When a second path is within a stated float threshold of the critical one, mark it near-critical in a quieter treatment than the critical path and name the threshold in the key; GAO asks managers to watch \"all near-critical and critical paths\"."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse an oversized network. Summarize a documented path to one finish milestone and show the detailed schedule separately. Use a Gantt to compare planned dates."
+    }
+  ],
+  "measures": [
+    {
+      "id": "critical-path-tasks",
+      "what": "Drawn task nodes",
+      "how": "Count named or numbered task nodes (activity bars in a calendar network reference), excluding start and finish milestones if they only mark events.",
+      "min": 4,
+      "max": 14,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 9, 4, 14. Descriptive. The software reference is denser than the standard slide cap."
+    },
+    {
+      "id": "critical-path-critical-share",
+      "what": "Share of activities on the highlighted driving path",
+      "how": "Divide the union of highlighted activities on the driving route by the total drawn activities and multiply by 100. Exclude zero-length start and finish milestones from both counts.",
+      "min": 42,
+      "max": 75,
+      "unit": "%",
+      "basis": "Measured, no published source. Observations in reference order: 55.56, 75, 42.86. Descriptive of the worked figures, not grounds for dropping a real driving task. The grayscale software example is corroborated by the source narrative."
+    }
+  ]
+}

@@ -13,15 +13,21 @@ export const titledBox = definePart({
     title: filled("Financial impact"),
     emphasis,
     size: choice(["regular", "small"], "regular"),
+    spacing: choice(["regular", "compact"], "regular"),
   },
   variants: emphases,
   settings: {
     styles: { regular: "body", small: "body2" },
     radius: "{part.titled-box.radius}",
     weight: "{part.titled-box.weight}",
-    inset: "{part.titled-box.inset}",
-    strip: "{part.titled-box.strip}",
-    gap: "{part.titled-box.gap}",
+    spacing: {
+      regular: { inset: "{part.titled-box.inset}", strip: "{part.titled-box.strip}", gap: "{part.titled-box.gap}" },
+      compact: {
+        inset: "{part.titled-box.compact.inset}",
+        strip: "{part.titled-box.compact.strip}",
+        gap: "{part.titled-box.compact.gap}",
+      },
+    },
     outlines: {
       default: "{part.titled-box.outline}",
       emphasised: { var: "accent1" },
@@ -31,10 +37,11 @@ export const titledBox = definePart({
     inks: { default: "text", emphasised: "background", muted: "text2" },
   },
   build: (
-    { name, title, emphasis, size },
-    { styles, radius, weight, inset, strip, gap, outlines, strips, inks },
+    { name, title, emphasis, size, spacing },
+    { styles, radius, weight, spacing: spaces, outlines, strips, inks },
     content,
   ) => {
+    const { inset, strip, gap } = spaces[spacing]
     const heading = textLayer(
       { name: `${name} title`, text: title, emphasis: "default" },
       { style: styles[size], bold: true, color: { var: inks[emphasis] }, alignV: "center" },

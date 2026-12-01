@@ -89,6 +89,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
       },
     ],
   },
+  "logic-model": { impact: [], assumptions: "", outcomes: [] },
   "maturity-ladder": {
     levels: [
       { name: "Initial", description: "Work depends on a few people", next: "write each process down" },
@@ -98,6 +99,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
     current: "Managed",
     target: "",
   },
+  pipeline: { focus: "", split: [], from: "", to: "", workload: "", parallelWorkload: "" },
   "process-flow": {
     steps: [
       { name: "Take the order", how: "One queue for every channel" },

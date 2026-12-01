@@ -1,0 +1,134 @@
+{
+  "name": "logic-model",
+  "kind": "block",
+  "layout": "sequence",
+  "job": "Explain a programme’s theory of change in columns, from resources through activities and outputs to outcomes, with impact when useful. Use a pipeline when the steps describe work moving through an operation.",
+  "references": [
+    {
+      "title": "W.K. Kellogg Foundation, Logic Model Development Guide, chapters 1–2",
+      "url": "https://users.nber.org/~rdehejia/%21%40%24DRM/Lecture%2002/extra/kellogg%20logic%20models.pdf#page=9",
+      "page": 9,
+      "what was measured": "Printed p. 1, Figure 1, basic model. Five headed columns. First-to-last box span 383.7 pt; each category box about 60.2 pt across. Inputs and activities occupy two of five slots."
+    },
+    {
+      "title": "W.K. Kellogg Foundation, Logic Model Development Guide, chapters 1–2",
+      "url": "https://users.nber.org/~rdehejia/%21%40%24DRM/Lecture%2002/extra/kellogg%20logic%20models.pdf#page=9",
+      "page": 12,
+      "what was measured": "Printed p. 4, travel-plan worked model. Five headed columns, two under Planned Work and three under Intended Results. Category box pitch 80.9 pt, from input through impact."
+    },
+    {
+      "title": "W.K. Kellogg Foundation, Logic Model Development Guide, chapters 1–2",
+      "url": "https://users.nber.org/~rdehejia/%21%40%24DRM/Lecture%2002/extra/kellogg%20logic%20models.pdf#page=9",
+      "page": 19,
+      "what was measured": "Printed p. 11, outcome approach. Five programme columns from Inputs to Impact plus a left assumption panel. Exclude assumptions from the chain. Planned Work under two of the five chained column headers."
+    },
+    {
+      "title": "W.K. Kellogg Foundation, Logic Model Development Guide, chapters 1–2",
+      "url": "https://users.nber.org/~rdehejia/%21%40%24DRM/Lecture%2002/extra/kellogg%20logic%20models.pdf#page=9",
+      "page": 20,
+      "what was measured": "Printed p. 12, Calhoun County activities approach. Five chain columns (Inputs, Activities, Outputs, Outcomes, Impacts), including three stacked input boxes and five outcome boxes. Planned work uses two of those slots."
+    }
+  ],
+  "rules": [
+    {
+      "id": "logic-model-chain",
+      "rule": "Does the chain read from resources or inputs through activities and outputs to outcomes, with longer-term impact after outcomes when supplied?",
+      "source": {
+        "id": "W3-EP-KELLOGG-LOGIC",
+        "section": "Chapter 1 / The Basic Logic Model"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logic-model-planned-results",
+      "rule": "Can the reader distinguish the resources and work the programme uses from the results it intends to produce?",
+      "source": {
+        "id": "W3-EP-KELLOGG-LOGIC",
+        "section": "Chapter 1 / Your Planned Work and Your Intended Results"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logic-model-output-outcome",
+      "rule": "Are direct products or services of the work placed with outputs, and changes for participants or communities placed with outcomes?",
+      "source": {
+        "id": "W3-EP-KELLOGG-LOGIC",
+        "section": "Chapter 1 / Outputs and Outcomes"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logic-model-connections",
+      "rule": "Read left to right, can the reader follow the chain from one stage to the next as a sequence of if–then statements?",
+      "source": {
+        "id": "W3-EP-KELLOGG-LOGIC",
+        "section": "Chapter 1 / The What: How to “Read” a Logic Model (\"When 'read' from left to right ... following the chain of reasoning or 'If...then...' statements\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logic-model-assumptions",
+      "rule": "When assumptions are shown, do they sit in their own box apart from the stage columns, so the reader can tell what the model assumes from what it delivers?",
+      "source": {
+        "id": "W3-EP-KELLOGG-LOGIC",
+        "section": "Chapter 1, Developing and Reading a Basic Logic Model, printed p. 7 (\"The gray box in the left column defines the assumptions stated in 'If...then...' terms\")"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "logic-model-capacity",
+      "rule": "Can each stage be understood from no more than four short entries, with matched headings or connectors where the distinction between branches matters?",
+      "source": {
+        "id": "W3-EP-KELLOGG-LOGIC",
+        "section": "AirDesign convention. The reference supplies context for this block."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1210 × 560 px",
+      "expected": "Estimate (not rendered). Five stages of 214 px: the longest single word in the tested entries, “infrastructure”, is 182 px at 28 px in Geist, plus 16 px insets. Four 24 px link gaps and 44 px outer room give 1210 px. Height: a 52 px heading, a 40 px planned-work / intended-results band, four two-line 28 px entries at 94 px each (376 px) and a 48 px assumptions line give 516 px, with routing room to 560 px. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two entries total",
+      "expected": "Keep the four core stage roles visible, with missing material marked where it is relevant. If only two concepts are needed, show them as cause and effect."
+    },
+    {
+      "case": "Five stages, four entries per stage (the most)",
+      "expected": "Keep boxes at a common heading baseline and reserve room for one succinct assumptions or time-horizon note. Break distinct outcome chains into separate slides."
+    },
+    {
+      "case": "Long outcome or activity",
+      "expected": "Wrap in its own column, short enough that the causal relationship stays in view."
+    },
+    {
+      "case": "Missing outcome",
+      "expected": "Show “Outcome to define” and keep the gap visible. Distinguish anticipated effects from observed results."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse and ask for a shorter theory-of-change chain or one model per programme. Use a pipeline for recurring work stages."
+    }
+  ],
+  "measures": [
+    {
+      "id": "logic-model-stages",
+      "what": "Chained stage columns",
+      "how": "Count programme stages connected by the reading order. Exclude side notes, assumptions and section headings.",
+      "min": 4,
+      "max": 5,
+      "unit": "count",
+      "basis": "Measured, no published source. Observations in reference order: 5, 5, 5, 5. Five is the observed reference format. The four-column form folds a separately unspecified impact into outcomes. The floor of 4 is the card's own chain rule (impact only when supplied), not a reference; the references all draw 5."
+    },
+    {
+      "id": "logic-model-planned-slots",
+      "what": "Planned-work share of programme stage slots",
+      "how": "Divide the number of chained columns for inputs and activities by all chained stage columns, multiply by 100.",
+      "min": 40,
+      "max": 50,
+      "unit": "%",
+      "basis": "Measured, no published source. Observations in reference order: 40, 40, 40, 40. The guide’s separate impact format measures 40%. The supported four-column form yields 50% by construction. The ceiling of 50% is the four-column form the chain rule allows, by construction."
+    }
+  ]
+}

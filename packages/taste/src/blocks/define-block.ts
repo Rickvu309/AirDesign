@@ -33,6 +33,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly forms?: readonly [F, ...F[]]
   readonly build: (props: Values<S>, kit: Kit, form: F) => LayoutFrame | PartNode
   readonly advice?: string
+  readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
   readonly fit?: (laid: Laid) => void
 }) {
   const forms: readonly string[] = definition.forms ?? ["default"]
