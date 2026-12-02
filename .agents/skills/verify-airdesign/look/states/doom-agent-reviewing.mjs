@@ -1,1 +1,1 @@
-export default { name: "doom-agent-reviewing", journey: "aira-review", at: "reviewing", aira: true }
+export default { name: "doom-agent-reviewing", design: null, journey: "aira-review", at: "reviewing", aira: true }
