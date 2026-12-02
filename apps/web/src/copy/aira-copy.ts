@@ -142,7 +142,7 @@ export const airaCopy = {
   reviewingSlides: (count: number) =>
     englishPlural.select(count) === "one" ? "Reviewing 1 slide" : `Reviewing ${englishNumber.format(count)} slides`,
   reviewFixes: (count: number) =>
-    englishPlural.select(count) === "one" ? "1 fix" : `${englishNumber.format(count)} fixes`,
+    englishPlural.select(count) === "one" ? "Review found 1 fix" : `Review found ${englishNumber.format(count)} fixes`,
   reviewClear: "Slides reviewed",
   reviewUnavailable: "Unable to review slides",
   reviewStopped: "Review stopped",
