@@ -1,11 +1,13 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { definitions } from "./blocks/block-list.js"
-import { resolvedTree } from "./blocks/index.js"
-import { formats, styles } from "./index.js"
-import { kitFor } from "./parts/index.js"
-import coverage from "./testing/block-font-coverage.js"
-import { sampleOf } from "./testing/samples.js"
+import type { TemplateNode } from "../block-tree.js"
+import { blocksByNeed } from "../blocks/block-list.js"
+import type { Need } from "../blocks/needs.js"
+import { resolvedTree } from "../blocks/index.js"
+import { formats, styles } from "../index.js"
+import { kitFor } from "../parts/index.js"
+import coverage from "./block-font-coverage.js"
+import { sampleOf } from "./samples.js"
 
 type Faces = Readonly<Record<string, Readonly<Record<number, { normal: number; italic: number }>>>>
 
@@ -25,6 +27,15 @@ const themes = styles.flatMap(({ id, theme, variants }) => [
   { style: id, theme },
   ...variants.map(({ name, theme }) => ({ style: `${id}/${name}`, theme })),
 ])
+
+function textTrees(nodes: readonly TemplateNode[]): TemplateNode[] {
+  return nodes.flatMap(({ type, name, props, children = [] }) => {
+    const layers = textTrees(children)
+    const text = props?.text
+    if (text === undefined && layers.length === 0) return []
+    return [{ type, name, ...(text === undefined ? {} : { props: { text } }), children: layers }]
+  })
+}
 
 function* paintedRuns(fold: doom.Doom, theme: doom.Theme): Generator<{ role: string; run: doom.ResolvedRun }> {
   for (const node of fold.nodes.values()) {
@@ -59,17 +70,20 @@ const cases = themes.flatMap(({ style, theme }) =>
   formats.map(({ name: format, size }) => ({ style, theme, format, size })),
 )
 
-it.each(cases)(
-  "$style / $format draws the default text of every block with covered glyphs",
-  ({ style, theme, format, size }) => {
+export function testBlockGlyphs(need: Need) {
+  const blocks: readonly (typeof blocksByNeed)[Need][number][] = blocksByNeed[need]
+  it.each(blocks)("$name draws default and sample text with covered glyphs", (definition) => {
+    const { name, forms } = definition
+    const kit = kitFor(definition)
+    const sample = sampleOf(name)
+    const inputs = Object.keys(sample).length === 0 ? [{}] : [{}, sample]
+    const frames = inputs.flatMap((props) =>
+      forms.flatMap((form) => textTrees([definition.build(props, kit, form).frame])),
+    )
     const missing = new Set<string>()
-    for (const definition of definitions) {
-      const { name, forms } = definition
-      const kit = kitFor(definition)
-      const sample = sampleOf(name)
-      const inputs = Object.keys(sample).length === 0 ? [{}] : [{}, sample]
-      for (const { props, form } of inputs.flatMap((props) => forms.map((form) => ({ props, form })))) {
-        const { frame } = definition.build(props, kit, form)
+    for (const deck of cases) {
+      const { style, theme, format, size } = deck
+      for (const frame of frames) {
         const child = resolvedTree(name, frame, { theme, size })
         const { doom: fold } = doom.doomFromTree({ theme, size, slides: [{ children: [child] }] })
         for (const { role, run } of paintedRuns(fold, theme)) {
@@ -78,5 +92,5 @@ it.each(cases)(
       }
     }
     expect([...missing]).toEqual([])
-  },
-)
+  })
+}
