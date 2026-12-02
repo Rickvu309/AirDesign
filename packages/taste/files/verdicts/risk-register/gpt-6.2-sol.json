@@ -1,7 +1,7 @@
 {
   "block": "risk-register",
   "definition": "sha256:8953d500267c41f6d84df7cf2f311b41960c6f015f90ed710af10f0080deb59e",
-  "checklist": "sha256:2696c7c01f439dcfb87ef49c232ee6cf8b0f33e66f3825269da88f715e356278",
+  "checklist": "sha256:0ccbdd179046061bfeaea1402c3a61100b6d202fdae7b3fa0f1f236968214993",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"

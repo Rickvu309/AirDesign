@@ -53,6 +53,7 @@ export const movesInFamilyPr: Readonly<Record<string, readonly DebtEntry[]>> = {
   "flow-arrow": ["logic-model", "participant-flow", "pipeline", "process-flow", "swimlane-flow"],
   gridline: ["radar"],
   header: [
+    "30-60-90",
     "framework",
     { block: "share-box", reason: "Class B. Add the title required by header-present and re-judge." },
     "summary-box",

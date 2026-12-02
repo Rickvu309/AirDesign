@@ -1,0 +1,552 @@
+{
+  "block": "30-60-90",
+  "definition": "sha256:675807ecdeae82a7627c9ad5ae170745b12be64005583a0e107720afd9767c6d",
+  "checklist": "sha256:f36a7ea96c4b36d535f89b07613ea939a47def09cb81440fc9414ceadfdfaea4",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-11-30",
+  "answers": {
+    "clinical": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Three headers show Days 1–30, Days 31–60 and Days 61–90, contiguous and in time order."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Each header names one distinct verb focus: Learn, Decide, Deliver."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "All twelve bullets are verb-first imperatives such as Meet, Review, Choose and Report."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each window ends with a Result line: baseline agreed, plan approved, delivery live."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Each of the three windows contains four action bullets."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "The dated day ranges show the first 90 days, not undated phases or now/next/later."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet is an imperative verb phrase with matching structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The bullets are an unordered to-do list rather than a sequence or ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Items use plain round bullets with no numbers or ranks."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each window header introduces its list of actions."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is one short clause with no second sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "There are no icons in the lists, so no icon change needs to signal meaning."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bullets and headings on the white and pale gray panels meet AA contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each header names the exact day window and focus it labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Learn, Decide, Deliver and Result are plain terms matching the plan text."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels are present and all text reads horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category names occur in this slide."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar-side labels to align."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the typeface is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear anywhere in the plan."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark header and body text against the light panels is strongly contrasted."
+      }
+    },
+    "consulting": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Days 1–30, Days 31–60 and Days 61–90 appear side by side with no gap or overlap."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "The focuses Learn, Decide and Deliver are one per window and all different."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "Every item is an imperative action starting with a verb, worded consistently."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each window closes with a Result: agreed baseline, approved plan, live delivery."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four bullets sit in each of the three windows."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Explicit day numbers show a first 90 days, not programme phases."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets share the same imperative verb-first grammatical form."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The items are a flat list of actions, not a numbered sequence or ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets mark the items, with no ordering numerals."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The 'Days … : Focus' header leads into each bullet list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single clause with no full stop or extra sentence."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets carry no trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons appear in these lists."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white panels is well above AA contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers identify the precise window they introduce."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The plain terms Learn, Decide, Deliver and Result match the exhibit's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text is horizontal and no chart labels exist."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "There are no chart categories to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars and no bar labels appear."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart; text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used in any label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headers and bullets contrast strongly with the light background."
+      }
+    },
+    "editorial": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "The cream-styled slide still shows Days 1–30, 31–60 and 61–90 in order."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Learn, Decide and Deliver each head one window as a verb focus."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "All items are imperative actions beginning with verbs like Meet and Launch."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Every window has a Result line naming an agreed, approved or live outcome."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "There are four action bullets in each window."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Numbered day ranges fix this as the first 90 days rather than loose phases."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are parallel verb-first imperatives throughout."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The bullets are an unranked action list, so numbers are not called for."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Entries use round bullets without numeric ordering."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each window's header leads into its listed actions."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each item is one concise clause on a single line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends in a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The list is bullet-only with no icons to vary."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown text on the cream panels is clearly readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each header names the day window it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use plain words Learn, Decide, Deliver and Result."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart label text exists; all text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No long chart category is present."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars or bar labels appear in this image."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart, and the type is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations occur in the editorial-styled slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text against the beige header strips and cream panels meets AA."
+      }
+    },
+    "midnight": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Days 1–30, Days 31–60 and Days 61–90 run left to right without gap or overlap."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "The three rounded headers carry the distinct verb focuses Learn, Decide, Deliver."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "Every white bullet is a verb-led imperative, from Meet through Report."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each dark window ends with a named Result such as the approved pilot plan."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four bullets appear in each window."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "The explicit day bands describe a first 90 days, not undated horizons."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All list items use the same imperative grammatical pattern."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The actions are unnumbered because they are not a sequence or ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets mark each item, with no numerals."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each window header introduces the actions below it."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single sentence-length clause."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet has a trailing semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "There are no icons in the lists."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White body text on the dark navy panels is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers name the specific day window each panel covers."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms Learn, Decide, Deliver and Result are used."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels are shown and text runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart categories exist to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "There are no horizontal bars or bar labels."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; the dark-mode text is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear in the midnight-styled slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White headings and Result text on the dark panels exceed AA contrast."
+      }
+    },
+    "neutral": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "The rounded panels show Days 1–30, 31–60 and 61–90 consecutively."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Each panel has one of the verb focuses Learn, Decide, Deliver."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "All bullets are actions starting with verbs and phrased alike."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "A Result line closes each window with an agreed, approved or live deliverable."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four actions sit in each of the three windows."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Dated 1–30, 31–60, 61–90 windows mark the first 90 days, not phases."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets share a parallel imperative structure."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The items are a simple unordered action list, not a ranked sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets are used with no numbering."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each rounded panel's header leads its bullet list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is a single clause."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions appear."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "No icons are present in the lists."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale gray rounded panels meets AA contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each header identifies the window beneath it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The plain terms Learn, Decide, Deliver and Result match the exhibit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Text is horizontal and no chart labels appear."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category needs shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars or bar labels are shown."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "Not a UK government chart; type is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are introduced."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark headings and body copy on light panels are clearly contrasted."
+      }
+    },
+    "technical": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Days 1–30, Days 31–60 and Days 61–90 appear in order with adjacent boundaries."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "The compact headers still name Learn, Decide and Deliver as separate focuses."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "Every item is a verb-first imperative, worded the same across all three windows."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each window has a Result line; the third wraps but still names the live delivery."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Four bullets are present in each window."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "The first 90 days are dated, so these are not open-ended phases."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets use parallel imperative verb phrases."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The bullets are unnumbered because they are a flat action list."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets are used rather than numbers or ranks."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each header introduces its window's action list."
+      },
+      "list-item-one-sentence": {
+        "answer": "yes",
+        "evidence": "Each bullet is one clause on one line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No bullet ends with punctuation like a semicolon or comma."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "There are no icons among the list items."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Compact dark text on the pale background remains legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Headers name the exact day window they label."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms Learn, Decide, Deliver and Result are retained."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No chart labels exist; the technical-style text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "yes",
+        "evidence": "No chart category is present to shorten."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "No bars or bar labels appear in this technical-style slide."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "This is not a UK government chart and the type is sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations are used despite the technical styling."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text against the light gray header strips and white panels meets AA."
+      }
+    }
+  }
+}

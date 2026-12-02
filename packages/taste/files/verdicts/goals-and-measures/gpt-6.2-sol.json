@@ -1,7 +1,7 @@
 {
   "block": "goals-and-measures",
   "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
-  "checklist": "sha256:1faf204185ba28046bd453e32c53da79ae0a5a110221e1b9a414a375ee80d2ad",
+  "checklist": "sha256:6892e12eb3d1af0239959ad5a3fcab2096e6d5f439040f206eb62b38ccb90e00",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
