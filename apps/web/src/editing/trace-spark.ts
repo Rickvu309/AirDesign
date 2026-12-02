@@ -37,6 +37,8 @@ export const traceSpark = {
 } as const
 
 type Box = { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
+type Point = { readonly x: number; readonly y: number }
+type CreationStroke = { readonly points: readonly Point[]; readonly duration: number }
 
 const frac = (value: number) => value - Math.floor(value)
 
@@ -175,7 +177,12 @@ export function playArrival(
   arrival: Arrival,
   order: number,
   screenScale = 1,
-): Playing & { box: Box; round: boolean; meet: (at: number) => void } {
+): Playing & {
+  box: Box
+  round: boolean
+  strokeFrom: (point: Point, bounds: { clientWidth: number; clientHeight: number }) => CreationStroke | undefined
+  meet: (at: number, stroke?: CreationStroke) => void
+} {
   const delay = Math.min(order * traceSpark.stagger, traceSpark.staggerCap)
   const round = element.dataset.geometry === "ellipse"
   const rect = arrival === "slide" || arrival === "thumb" ? element.getBoundingClientRect() : paintedBox(element)
@@ -235,9 +242,90 @@ export function playArrival(
   }
   const settled = reveal === null ? marks : [...marks, reveal]
   const ended = Promise.all(settled.map((mark) => mark.finished)).then(stop, stop)
-  const meet = (at: number) => {
+  const strokeFrom = (point: Point, { clientWidth, clientHeight }: { clientWidth: number; clientHeight: number }) => {
+    if (arrival !== "made") return
+    const line = outline.firstElementChild
+    if (!(line instanceof SVGGeometryElement)) return
+    const length = line.getTotalLength()
+    if (!Number.isFinite(length) || length < 24) return
+    const at = (distance: number) => {
+      const onLine = line.getPointAtLength(((distance % length) + length) % length)
+      return { x: onLine.x + box.left - glow, y: onLine.y + box.top - glow }
+    }
+    let distance = 0
+    let gap = Infinity
+    const step = length / 64
+    for (let index = 0; index < 64; index++) {
+      const candidate = at(index * step)
+      const miss = Math.hypot(candidate.x - point.x, candidate.y - point.y)
+      if (miss < gap) {
+        gap = miss
+        distance = index * step
+      }
+    }
+    for (let offset = step / 2; offset >= 0.5; offset /= 2) {
+      const edge = distance
+      for (const next of [edge - offset, edge + offset]) {
+        const candidate = at(next)
+        const miss = Math.hypot(candidate.x - point.x, candidate.y - point.y)
+        if (miss < gap) {
+          gap = miss
+          distance = next
+        }
+      }
+    }
+    const reach = Math.min(112, length / 4)
+    const along = (direction: number) => {
+      const points: Point[] = []
+      for (let index = 0; index <= 16; index++) {
+        const next = at(distance + (direction * reach * index) / 16)
+        if (next.x < 0 || next.y < 0 || next.x > clientWidth || next.y > clientHeight) break
+        points.push(next)
+      }
+      return points
+    }
+    const forward = along(1)
+    const backward = along(-1)
+    const span = (points: readonly Point[]) => Math.abs((points.at(-1)?.x ?? point.x) - point.x)
+    const points =
+      forward.length === backward.length
+        ? span(forward) >= span(backward)
+          ? forward
+          : backward
+        : forward.length > backward.length
+          ? forward
+          : backward
+    if (points.length < 5) return
+    return { points, duration: 120 + (100 * (points.length - 1)) / 16 }
+  }
+  const meet = (at: number, stroke?: CreationStroke) => {
     if (arrival !== "made" || reveal === null) return
     reveal.effect?.updateTiming({ delay: Math.min(at, delay + traceSpark.focus.at) })
+    if (stroke === undefined) return
+    const line = outline.firstElementChild
+    line?.setAttribute("visibility", "hidden")
+    const ink = document.createElementNS(svgSpace, "polyline")
+    ink.dataset.creationStroke = ""
+    ink.setAttribute(
+      "points",
+      stroke.points.map(({ x, y }) => `${x - box.left + glow},${y - box.top + glow}`).join(" "),
+    )
+    ink.setAttribute("fill", "none")
+    ink.setAttribute("stroke", "var(--arrival-trace)")
+    ink.setAttribute("stroke-width", "2")
+    ink.setAttribute("stroke-linecap", "round")
+    ink.setAttribute("stroke-linejoin", "round")
+    ink.setAttribute("pathLength", "1")
+    ink.setAttribute("stroke-dasharray", "1")
+    outline.append(ink)
+    marks.push(
+      ink.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+        delay: at,
+        duration: stroke.duration,
+        easing: out,
+        fill: "both",
+      }),
+    )
   }
-  return { stop, ended, box, round, meet }
+  return { stop, ended, box, round, strokeFrom, meet }
 }

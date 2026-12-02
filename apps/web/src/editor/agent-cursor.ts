@@ -126,6 +126,7 @@ export function pointAgentCursor(
   name: string,
   { x, y, above }: Landing,
   size: CanvasSize,
+  stroke?: ReturnType<ReturnType<typeof playArrival>["strokeFrom"]>,
 ) {
   const { clientWidth, clientHeight } = size
   const style = getComputedStyle(cursor)
@@ -137,16 +138,18 @@ export function pointAgentCursor(
           y: Math.min(clientHeight, Math.max(0, y + (above ? -30 : 30))),
         }
       : { x: matrix.e, y: matrix.f }
-  const prior = cursor.getAnimations().find((animation) => animation.id === "travel")
-  const velocity = directionOf(prior)
-  prior?.cancel()
-  cursor.style.transform = translated({ x, y })
+  const movement = cursor.getAnimations().filter((animation) => animation.id === "travel" || animation.id === "draw")
+  const velocity = movement.map(directionOf).find((direction) => direction !== undefined)
+  for (const animation of movement) animation.cancel()
+  const contact = stroke?.points[0] ?? { x, y }
+  const finish = stroke?.points.at(-1) ?? contact
+  cursor.style.transform = translated(finish)
   cursor.dataset.target = target
   cursor.dataset.vertical = above ? "above" : "below"
-  cursor.dataset.side = x + labelWidth > clientWidth && x > labelWidth ? "left" : "right"
+  cursor.dataset.side = finish.x + labelWidth > clientWidth && finish.x > labelWidth ? "left" : "right"
   const label = cursor.lastElementChild
   if (label !== null) label.textContent = name
-  const flight = cursorFlight(from, { x, y }, size, velocity)
+  const flight = cursorFlight(from, contact, size, velocity)
   const travel = cursor.animate(
     flight.points.map((point) => ({ transform: translated(point) })),
     {
@@ -154,6 +157,17 @@ export function pointAgentCursor(
     },
   )
   travel.id = "travel"
+  if (stroke !== undefined) {
+    const drawing = cursor.animate(
+      stroke.points.map((point) => ({ transform: translated(point) })),
+      {
+        delay: flight.duration,
+        duration: stroke.duration,
+        easing: easeOut,
+      },
+    )
+    drawing.id = "draw"
+  }
   const tip = cursor.querySelector("svg")
   if (tip !== null) {
     const rotation = Number.parseFloat(getComputedStyle(tip).rotate) || 0
@@ -169,7 +183,7 @@ export function pointAgentCursor(
     label.style.removeProperty("opacity")
     for (const animation of label.getAnimations()) animation.cancel()
     label.animate([{ opacity: 0 }, { opacity: 1 }], {
-      delay: flight.duration - 40,
+      delay: flight.duration + (stroke?.duration ?? 0) - 40,
       duration: 125,
       fill: "backwards",
       easing: easeOut,
@@ -178,6 +192,7 @@ export function pointAgentCursor(
   const landing = cursor.querySelector("[data-agent-landing]")
   if (landing === null) return flight.duration
   for (const animation of landing.getAnimations()) animation.cancel()
+  if (stroke !== undefined) return flight.duration
   landing.animate(
     [
       { opacity: 0.55, scale: 0.65 },
