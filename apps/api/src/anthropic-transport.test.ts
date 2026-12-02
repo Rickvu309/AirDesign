@@ -102,7 +102,12 @@ it("streams a recorded turn through the SDK with the request id, the pinned call
   expect(events).toEqual(streamEvents("turn.sse").filter((event) => (event as { type?: string }).type !== "ping"))
   const last = seen.at(-1)
   expect(last?.headers.authorization).toBe(`Bearer ${fakeKey}`)
-  expect(last?.body).toEqual({ ...call, stream: true })
+  expect(last?.body).toEqual({
+    ...call,
+    system: [{ type: "text", text: call.system, cache_control: { type: "ephemeral" } }],
+    cache_control: { type: "ephemeral" },
+    stream: true,
+  })
 })
 
 it("answers 429, 529 and a usage-limit 400 as failures with their type, status and request id", async () => {
