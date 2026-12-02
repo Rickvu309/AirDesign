@@ -7,7 +7,7 @@ import type { Kit } from "../parts/define-part.js"
 import { kitFor } from "../parts/index.js"
 import { problemRules } from "../problem-rules.js"
 import { styles } from "../styles.js"
-import { type Format, formats } from "../variables.js"
+import { type Format, formats, variablesOf } from "../variables.js"
 
 export type Look = { readonly label: string; readonly id: string; readonly theme: doom.Theme; readonly format: Format }
 
@@ -41,7 +41,7 @@ export function drawnPart(build: (kit: Kit) => Child, { theme, format }: Look) {
       sizing: { w: "fixed", h: "fixed" },
       layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
     },
-    children: [build(kitFor({ name: "Sample" }))],
+    children: [build(kitFor({ name: "Sample" }, { variables: variablesOf(theme, format.size) }))],
   } as const
   const tree = resolvedTree("Sample", sample, { theme, size: format.size })
   const grown = doom.doomFromTree({ theme, size: format.size, slides: [{ children: [tree] }] })

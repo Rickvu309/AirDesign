@@ -13,6 +13,7 @@ type PartSchema = Schema & { readonly emphasis: typeof emphasis }
 export type Group = "text" | "container" | "mark" | "scale" | "connector" | "annotation" | "wayfinding" | "media"
 
 export type Kit = {
+  readonly number: (reference: `{${string}}`) => number
   readonly part: (name: string, props?: Readonly<Record<string, unknown>>, place?: Place) => PartNode
 }
 
@@ -26,7 +27,12 @@ type Details<S extends PartSchema, Settings> = {
 
 type Simple<S extends PartSchema, Settings> = Details<S, Settings> & {
   readonly tier: "simple"
-  readonly build: (props: Values<S>, settings: Settings, content: readonly Child[]) => TemplateNode
+  readonly build: (
+    props: Values<S>,
+    settings: Settings,
+    content: readonly Child[],
+    kit: Pick<Kit, "number">,
+  ) => TemplateNode
 }
 
 type Compound<S extends PartSchema, Settings> = Details<S, Settings> & {
@@ -41,7 +47,7 @@ export function definePart<const S extends PartSchema, const Settings>(
     ...definition,
     build(raw: unknown, kit: Kit, content: readonly Child[] = []) {
       const props = readProps(definition.name, definition.props, raw)
-      if (definition.tier === "simple") return definition.build(props, definition.settings, content)
+      if (definition.tier === "simple") return definition.build(props, definition.settings, content, kit)
       const tree = definition.build(props, definition.settings, kit)
       checkLayout(tree)
       return tree

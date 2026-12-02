@@ -137,6 +137,19 @@ const partSettingsDebt = [
 ]
 
 describe("only parts draw layers", () => {
+  it("keeps variable data imports out of blocks and parts", () => {
+    const folder = fileURLToPath(new URL("../files/variables/", import.meta.url))
+    const offenders = [...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(({ file, source }) => {
+      const from = fileURLToPath(new URL(file, import.meta.url))
+      return ts
+        .preProcessFile(source, true)
+        .importedFiles.flatMap(({ fileName }) =>
+          relative(folder, resolve(dirname(from), fileName)).startsWith("..") ? [] : [file],
+        )
+    })
+    expect(offenders.sort()).toEqual([])
+  })
+
   it.each(sourcesIn("blocks").filter(({ file }) => file !== "blocks/index.ts"))(
     "keeps drawing code out of $file",
     async ({ file, source }) => {

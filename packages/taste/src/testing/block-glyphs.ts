@@ -4,7 +4,7 @@ import type { TemplateNode } from "../block-tree.js"
 import { blocksByNeed } from "../blocks/block-list.js"
 import type { Need } from "../blocks/needs.js"
 import { resolvedTree } from "../blocks/index.js"
-import { formats, styles } from "../index.js"
+import { formats, styles, variablesOf } from "../index.js"
 import { kitFor } from "../parts/index.js"
 import coverage from "./block-font-coverage.js"
 import { sampleOf } from "./samples.js"
@@ -74,15 +74,15 @@ export function testBlockGlyphs(need: Need) {
   const blocks: readonly (typeof blocksByNeed)[Need][number][] = blocksByNeed[need]
   it.each(blocks)("$name draws default and sample text with covered glyphs", (definition) => {
     const { name, forms } = definition
-    const kit = kitFor(definition)
     const sample = sampleOf(name)
     const inputs = Object.keys(sample).length === 0 ? [{}] : [{}, sample]
-    const frames = inputs.flatMap((props) =>
-      forms.flatMap((form) => textTrees([definition.build(props, kit, form).frame])),
-    )
     const missing = new Set<string>()
     for (const deck of cases) {
       const { style, theme, format, size } = deck
+      const kit = kitFor(definition, { variables: variablesOf(theme, size) })
+      const frames = inputs.flatMap((props) =>
+        forms.flatMap((form) => textTrees([definition.build(props, kit, form).frame])),
+      )
       for (const frame of frames) {
         const child = resolvedTree(name, frame, { theme, size })
         const { doom: fold } = doom.doomFromTree({ theme, size, slides: [{ children: [child] }] })

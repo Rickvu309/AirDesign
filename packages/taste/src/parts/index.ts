@@ -1,4 +1,7 @@
+import { numberVariable, type Variables } from "@airdesign/doom"
 import { type Child, checkLayout, markPart, type TemplateNode } from "../block-tree.js"
+import { newDeckTheme } from "../styles.js"
+import { formats, variablesOf } from "../variables.js"
 import { agendaItem } from "./agenda-item.js"
 import { area } from "./area.js"
 import { arrow } from "./arrow.js"
@@ -197,9 +200,13 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 
 export function kitFor(
   owner: { readonly name: string; readonly tier?: Part["tier"] },
-  used: (part: string, owner: string) => void = () => {},
+  {
+    variables = variablesOf(newDeckTheme, formats[0]!.size),
+    used = () => {},
+  }: { readonly variables?: Variables; readonly used?: (part: string, owner: string) => void } = {},
 ): Kit {
   return {
+    number: (reference) => numberVariable(variables, reference.slice(1, -1)),
     part(name, props = {}, { children, layout, ...at } = {}) {
       const part = registered.get(name)
       if (part === undefined) throw new Error(`${owner.name}: unknown part ${name}`)
@@ -211,7 +218,7 @@ export function kitFor(
       const placed = { ...at, ...(layout === undefined ? {} : { layout }) }
       checkLayout({ type: "frame", name, props: placed, children: children ?? [] })
       used(name, owner.name)
-      const node = part.build(props, kitFor(part, used), children)
+      const node = part.build(props, kitFor(part, { variables, used }), children)
       if (layout !== undefined && node.props?.layout !== undefined)
         throw new Error(`${owner.name}: ${name} lays out its own content`)
       const own = node.props?.plot

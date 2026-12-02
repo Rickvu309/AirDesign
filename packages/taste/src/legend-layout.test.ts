@@ -159,6 +159,7 @@ it("lays out a key with the legend part, up to the listed debt", () => {
   for (const block of definitions) {
     const kit = kitFor(block)
     const tracked: Kit = {
+      ...kit,
       part(name, props, place) {
         return { ...kit.part(name, props, place), [placedPart]: name }
       },
