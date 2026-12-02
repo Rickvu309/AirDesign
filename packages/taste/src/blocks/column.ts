@@ -55,7 +55,7 @@ export const column = defineBlock({
           suffix,
           orientation: "vertical",
           mode: "grouped",
-          groupShare: kit.number("{layout.region.seriesBars.groupShare}"),
+          groupShare: kit.number("{part.bar.columnGroupShare}"),
           gapShare: kit.number(
             series.length === 2
               ? "{layout.region.seriesBars.scenarioGapShare}"

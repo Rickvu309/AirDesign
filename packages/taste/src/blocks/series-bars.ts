@@ -33,15 +33,16 @@ type Input = {
   readonly groupShare: number
   readonly gapShare: number
   readonly labelledShare?: number
-  readonly maxNameWidth?: `{${string}}`
+  readonly preferredPlot?: { readonly width: number; readonly minMarkWidth: number }
 }
 
 export function seriesBars(
-  { categories, series, suffix, orientation, mode, groupShare, gapShare, labelledShare = 0, maxNameWidth }: Input,
+  { categories, series, suffix, orientation, mode, groupShare, gapShare, labelledShare = 0, preferredPlot }: Input,
   kit: Kit,
 ) {
   const vertical = orientation === "vertical"
   const stacked = mode === "stacked"
+  const maxNameWidth = vertical ? undefined : "{layout.region.barNames.w}"
   const comparison = vertical && series.length === 2
   if (series.some(([, values]) => values.length !== categories.length))
     throw new BlockPropertyError("series", "Give each series one value per category. Use null for a missing value.")
@@ -68,7 +69,24 @@ export function seriesBars(
     stacked ? i : i - groupShare * half + (width + gapShare) * at + width * half
   const bodyW = kit.number("{layout.region.body.w}")
   const bodyH = kit.number("{layout.region.body.h}")
-  const plotW = vertical ? bodyW : bodyW - kit.number("{layout.region.barNames.w}")
+  const labelWidth = (text: string) => kit.labelSize(text).w
+  const namesWidth =
+    maxNameWidth === undefined
+      ? 0
+      : Math.min(kit.number(maxNameWidth), Math.max(...categories.map(labelWidth)) + kit.number("{part.label.gap}"))
+  const valuesWidth = vertical
+    ? 0
+    : Math.max(
+        ...rows.flatMap(({ values, total }) => {
+          if (stacked) return [labelWidth(values.includes(null) ? "Incomplete" : shown(total, digits, suffix))]
+          return values.map((value) => labelWidth(value === null ? "No data" : shown(value, digits, suffix)))
+        }),
+      ) + kit.number("{part.value-label.gap}")
+  const plotWidth =
+    preferredPlot === undefined
+      ? bodyW
+      : Math.min(bodyW, Math.max(preferredPlot.width, namesWidth + valuesWidth + preferredPlot.minMarkWidth))
+  const plotW = Math.max(0, plotWidth - namesWidth - valuesWidth)
   const seriesHeight = (plotLabelHeight(kit) * groupShare) / rows.length / (stacked ? 1 : series.length)
   const segments = series.map(([words], at) => ({
     part: "segment" as const,
@@ -176,7 +194,7 @@ export function seriesBars(
       type: "frame",
       name: "Plot",
       props: {
-        sizing: { w: "fill", h: "fill" },
+        sizing: { w: "fill", h: "fill", ...(preferredPlot === undefined ? {} : { maxW: plotWidth }) },
         layout: { mode: "plot", x: vertical ? band : scale, y: vertical ? scale : band, padding: flat },
       },
       children: [...children, zeroAxis(kit, vertical ? "horizontal" : "vertical"), ...labels],

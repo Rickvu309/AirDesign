@@ -158,6 +158,7 @@
     },
     {
       "id": "pie-donut-hole",
+      "applicability": ["donut"],
       "what": "Donut hole relative to the outer diameter",
       "how": "Divide the hole’s diameter by the ring’s outer diameter. Applies to the donut variant only.",
       "min": 0.37,

@@ -20,6 +20,7 @@ export type Layer = {
   readonly dash?: string
   readonly stroke?: number
   readonly shape?: string
+  readonly filled?: boolean
   readonly path?: string
   readonly hasArrowhead?: boolean
 }
@@ -30,11 +31,37 @@ export type TextLayer = Layer & {
   readonly lineTops: readonly number[]
   readonly lines: number
   readonly right: number
+  readonly ink: Layer["box"]
+  readonly lineHeight: number
+  readonly listEntries: readonly { readonly top: number; readonly indent: number; readonly fontSize: number }[]
 }
 
 const estimate = doom.measureWith({})
 
 export const isText = (layer: Layer): layer is TextLayer => layer.fontSize !== undefined
+
+function textGeometry(box: Layer["box"], lines: readonly doom.ResolvedLine[]) {
+  const bounds = lines.map(({ x, y, w, h, ink, align }) => {
+    const free = Math.max(0, w - ink)
+    const shift = align === "center" ? free / 2 : align === "right" ? free : 0
+    return { x: x + shift, y, w: align === "justify" ? w : ink, h }
+  })
+  const left = Math.min(...bounds.map(({ x }) => x))
+  const right = Math.max(...bounds.map(({ x, w }) => x + w))
+  const top = Math.min(...bounds.map(({ y }) => y))
+  const bottom = Math.max(...bounds.map(({ y, h }) => y + h))
+  return {
+    right: box.x + right,
+    ink: { x: box.x + left, y: box.y + top, w: right - left, h: bottom - top },
+    lineHeight: lines[0]?.h ?? 0,
+    listEntries: lines.flatMap(({ x, y, label, runs }) => {
+      const first = runs.find(({ text }) => text.trim() !== "")
+      return label === undefined || first === undefined
+        ? []
+        : [{ top: box.y + y, indent: x - label.x, fontSize: first.size }]
+    }),
+  }
+}
 
 export function layersOf(name: string, theme: doom.Theme, format: Format, variant?: string): readonly Layer[] {
   const grown = doom.doomFromTree({
@@ -63,15 +90,7 @@ export function layersOf(name: string, theme: doom.Theme, format: Format, varian
               chars: text?.chars ?? "",
               ...(italicRuns?.length ? { italicRuns } : {}),
               lines: node.text.lines.length,
-              right:
-                box.x +
-                Math.max(
-                  ...node.text.lines.map(({ x, w, ink, align }) => {
-                    const free = Math.max(0, w - ink)
-                    const shift = align === "center" ? free / 2 : align === "right" ? free : 0
-                    return x + shift + (align === "justify" ? w : ink)
-                  }),
-                ),
+              ...textGeometry(box, node.text.lines),
               lineTops: node.text.lines.map(({ y }) => y),
               listIndents: node.text.lines.flatMap(({ x, label }) => (label === undefined ? [] : [x - label.x])),
             }
@@ -95,6 +114,7 @@ export function layersOf(name: string, theme: doom.Theme, format: Format, varian
         ...stroke,
         ...(ends === undefined ? {} : { ends }),
         ...shape,
+        ...(node.fills.length > 0 ? { filled: true } : {}),
         ...path,
         ...arrowhead,
       }

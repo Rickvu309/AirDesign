@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { blocksByNeed } from "../blocks/block-list.js"
 import type { Need } from "../blocks/needs.js"
 import { formats, style, styles, type Style } from "../index.js"
-import { cards } from "./cards.js"
+import { cards, sheetVariantsOf } from "./cards.js"
 import { layersOf } from "./layers.js"
 import { measures } from "./measures/index.js"
 import { variantsOf } from "./samples.js"
@@ -19,27 +19,32 @@ function testMeasures(name: string, all: ReturnType<typeof cards>, look?: Style)
     expect(card, `${name} has no card`).toBeDefined()
     const code = measures[name] ?? {}
     const onCard = new Set(card?.measures.map(({ id }) => id))
+    const variants = sheetVariantsOf(name)
     const examples = () =>
       looks.flatMap(({ id: style, theme }) =>
-        formats.map((format) => ({ style, format, layers: layersOf(name, theme, format) })),
+        formats.flatMap((format) =>
+          variants.map((variant) => ({ style, format, variant, layers: layersOf(name, theme, format, variant) })),
+        ),
       )
     let drawn: ReturnType<typeof examples> | undefined
     const faults = [
       ...Object.keys(code)
         .filter((id) => !onCard.has(id))
         .map((id) => `${id} is measured in src/testing/measures/${name}.ts but is not on the card`),
-      ...(card?.measures ?? []).flatMap(({ id, how, min, max, unit }) => {
+      ...(card?.measures ?? []).flatMap(({ id, how, min, max, unit, applicability }) => {
         const measure = code[id]
         if (measure === undefined)
           return [`${id} has no code in src/testing/measures/${name}.ts. Write it from its how, or fix the how: ${how}`]
-        return (drawn ??= examples()).flatMap(({ style, format, layers }) => {
+        return (drawn ??= examples()).flatMap(({ style, format, variant, layers }) => {
+          if (applicability !== undefined && (variant === undefined || !applicability.includes(variant))) return []
+          const sheet = [style, format.name, variant].filter(Boolean).join(" ")
           const values = measure(layers, format.size)
-          if (values.length === 0) return [`${id} measured nothing in ${style} ${format.name}`]
+          if (values.length === 0) return [`${id} measured nothing in ${sheet}`]
           return values
             .filter((value) => !(value >= min && value <= max))
             .map(
               (value) =>
-                `${id} is ${String(round(value))} ${unit} in ${style} ${format.name}, outside ${String(min)} to ${String(max)}`,
+                `${id} is ${String(round(value))} ${unit} in ${sheet}, outside ${String(min)} to ${String(max)}`,
             )
         })
       }),
