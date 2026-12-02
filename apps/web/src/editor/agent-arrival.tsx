@@ -81,12 +81,12 @@ export function AgentArrival({
     }
     if (pointer === null || target === undefined) return
     const { element, name, trace, landing } = target
-    pointAgentCursor(pointer, idOf(element), agentShownName(name), landing, clientWidth)
+    pointAgentCursor(pointer, idOf(element), agentShownName(name), landing, { clientWidth, clientHeight })
     pointed.current = target
     void trace.ended.then(() => {
       if (pointed.current !== target) return
       pointed.current = null
-      delete pointer.dataset.target
+      hideAgentCursor(pointer)
     })
   }, [view, slide, caught])
 
@@ -144,6 +144,10 @@ function AgentCursor({ cursor }: { readonly cursor: RefObject<HTMLDivElement | n
       aria-hidden="true"
       className="group pointer-events-none invisible absolute top-0 left-0 opacity-0 text-ink [transition:opacity_var(--ease-micro),visibility_var(--ease-micro)] data-[target]:visible data-[target]:opacity-100 motion-reduce:invisible print:hidden"
     >
+      <span
+        data-agent-landing=""
+        className="absolute top-0 left-0 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--arrival-trace)] opacity-0"
+      />
       <svg
         viewBox="0 0 16 19"
         className="absolute -top-px -left-px h-4.75 w-4 origin-[1px_1px] overflow-visible drop-shadow-sm group-data-[vertical=above]:[transform:rotate(-90deg)] group-data-[side=left]:-scale-x-100"
