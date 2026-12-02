@@ -212,13 +212,9 @@ describe("part settings", () => {
     if (typeof value !== "object" || value === null) return []
     return Object.entries(value).flatMap(([key, each]) => namedIn(each, field === "" ? key : `${field}.${key}`))
   }
-  const namedBy = (node: TemplateNode, owner: string): readonly string[] => [
-    ...namedIn(node.props ?? {}, ""),
-    ...(node.children ?? []).flatMap((child) =>
-      isPart(child)
-        ? namedIn(child.props ?? {}, "").filter((name) => name.startsWith(`part.${owner}.`))
-        : namedBy(child, owner),
-    ),
+  const namedBy = (node: TemplateNode, owner: string, insidePart = false): readonly string[] => [
+    ...namedIn(node.props ?? {}, "").filter((key) => !insidePart || key.startsWith(`part.${owner}.`)),
+    ...(node.children ?? []).flatMap((child) => namedBy(child, owner, insidePart || isPart(child))),
   ]
   const choices = (props: (typeof parts)[number]["props"]) =>
     Object.entries(props).flatMap(([key, { options = [] }]) => options.map((option) => ({ [key]: option })))

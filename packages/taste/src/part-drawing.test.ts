@@ -129,6 +129,118 @@ function partSettingsOffenders(sources: readonly Source[]) {
     .sort()
 }
 
+const legacyAxisHelpers = new Map([
+  ["./chart.js", new Set(["valueTicks", "valueLabels", "acrossLabels"])],
+  ["./group-plot.js", new Set(["groupPlot"])],
+  ["./interval-plot.js", new Set(["intervalPlot"])],
+  ["./two-measures.js", new Set(["measuresPlot"])],
+])
+
+const nonValueGridlines: Readonly<Record<string, string>> = {
+  "blocks/box-plot.ts": "Median: ",
+  "blocks/diverging-bar.ts": "Total rule",
+  "blocks/forest-plot.ts": "Pooled separator",
+  "blocks/gantt.ts": "Gridline ",
+  "blocks/positioning-map.ts": "Range guide: ",
+  "blocks/roadmap.ts": "Gridline ",
+}
+
+function placedName(props: ts.Expression | undefined, file: ts.SourceFile): string {
+  if (props === undefined || !ts.isObjectLiteralExpression(props)) return ""
+  for (const property of props.properties) {
+    if (!ts.isPropertyAssignment(property) || property.name.getText(file) !== "name") continue
+    const value = property.initializer
+    if (ts.isStringLiteralLike(value)) return value.text
+    if (ts.isTemplateExpression(value)) return value.head.text
+  }
+  return ""
+}
+
+function axisOffenders({ file, source }: Source): string[] {
+  if (file === "parts/value-axis.ts") return []
+  const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)
+  const helpers = new Map<string, string>()
+  const found: string[] = []
+  let guide = nonValueGridlines[file]
+  for (const node of parsed.statements) {
+    if (!ts.isImportDeclaration(node) || !ts.isStringLiteral(node.moduleSpecifier)) continue
+    const names = node.importClause?.namedBindings
+    const legacy = legacyAxisHelpers.get(node.moduleSpecifier.text)
+    if (legacy === undefined || names === undefined || !ts.isNamedImports(names)) continue
+    for (const { propertyName, name } of names.elements) {
+      const original = (propertyName ?? name).text
+      if (legacy.has(original)) helpers.set(name.text, original)
+    }
+  }
+  function visit(node: ts.Node) {
+    if (ts.isCallExpression(node)) {
+      const {
+        expression,
+        arguments: [part, props],
+      } = node
+      if (ts.isIdentifier(expression)) {
+        const helper = helpers.get(expression.text)
+        if (helper !== undefined) found.push(helper)
+      }
+      if (
+        ts.isPropertyAccessExpression(expression) &&
+        expression.name.text === "part" &&
+        part !== undefined &&
+        ts.isStringLiteralLike(part)
+      ) {
+        const prefix = placedName(props, parsed)
+        if (part.text === "gridline") {
+          if (prefix === guide) guide = undefined
+          else found.push("gridline")
+        }
+        if (
+          part.text === "tick" ||
+          (part.text === "label" && /\btick\b/i.test(prefix)) ||
+          (part.text === "value-label" && file === "blocks/forest-plot.ts" && prefix === "Ratio: ")
+        )
+          found.push("tick")
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(parsed)
+  return found.map((offender) => `${file}: ${offender}`)
+}
+
+const valueAxisDebt = [
+  "blocks/area.ts: valueTicks",
+  "blocks/box-plot.ts: groupPlot",
+  "blocks/bubble.ts: measuresPlot",
+  "blocks/candlestick.ts: valueTicks",
+  "blocks/chart.ts: gridline",
+  "blocks/chart.ts: tick",
+  "blocks/chart.ts: tick",
+  "blocks/control-chart.ts: valueTicks",
+  "blocks/error-bar-chart.ts: groupPlot",
+  "blocks/fan-chart.ts: valueTicks",
+  "blocks/forest-plot.ts: tick",
+  "blocks/gap-analysis.ts: acrossLabels",
+  "blocks/group-plot.ts: gridline",
+  "blocks/group-plot.ts: valueLabels",
+  "blocks/interval-plot.ts: tick",
+  "blocks/line.ts: valueTicks",
+  "blocks/mekko.ts: tick",
+  "blocks/mekko.ts: valueLabels",
+  "blocks/pareto.ts: gridline",
+  "blocks/pareto.ts: tick",
+  "blocks/pareto.ts: tick",
+  "blocks/positioning-map.ts: measuresPlot",
+  "blocks/range-chart.ts: intervalPlot",
+  "blocks/scatter.ts: measuresPlot",
+  "blocks/small-multiples.ts: gridline",
+  "blocks/small-multiples.ts: tick",
+  "blocks/survival-curve.ts: gridline",
+  "blocks/survival-curve.ts: valueLabels",
+  "blocks/tornado.ts: intervalPlot",
+  "blocks/two-measures.ts: acrossLabels",
+  "blocks/two-measures.ts: valueLabels",
+]
+
 const partSettingsDebt = [
   "blocks/dot-plot.ts: legend",
   "blocks/icon-grid.ts: icon-with-text",
@@ -163,6 +275,21 @@ describe("only parts draw layers", () => {
       expect(reached).toEqual([])
     },
   )
+
+  it("assembles numeric ticks and gridlines through value-axis, up to the listed debt", () => {
+    expect([...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(axisOffenders).toSorted()).toEqual(valueAxisDebt)
+  })
+
+  it("rejects separate scale layers and allows the existing positioning guide", () => {
+    const guide = 'kit.part("gridline", { name: `Range guide: ${y}` }, { plot: { y } })'
+    const file = "blocks/positioning-map.ts"
+    expect(axisOffenders({ file, source: guide })).toEqual([])
+    expect(axisOffenders({ file, source: `${guide}; ${guide}; kit.part("tick")` })).toEqual([
+      `${file}: gridline`,
+      `${file}: tick`,
+    ])
+    expect(axisOffenders({ file: "blocks/new.ts", source: guide })).toEqual(["blocks/new.ts: gridline"])
+  })
 
   it("only reads settings for parts the block places, up to the listed debt", () => {
     expect(blockSettingsOffenders(sourcesIn("blocks"))).toEqual(partSettingsDebt)

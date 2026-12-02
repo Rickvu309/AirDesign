@@ -83,12 +83,14 @@ import { tag } from "./tag.js"
 import { takeaway } from "./takeaway.js"
 import { targetMark } from "./target-mark.js"
 import { thresholdLabel } from "./threshold-label.js"
+import { tick } from "./tick.js"
 import { tickBox } from "./tick-box.js"
 import { tier } from "./tier.js"
 import { tile } from "./tile.js"
 import { timeAxis } from "./time-axis.js"
 import { titledBox } from "./titled-box.js"
 import { track } from "./track.js"
+import { valueAxis } from "./value-axis.js"
 import { valueLabel } from "./value-label.js"
 import { videoPlaceholder } from "./video-placeholder.js"
 import { whisker } from "./whisker.js"
@@ -182,12 +184,14 @@ export const parts: readonly Part[] = [
   takeaway,
   targetMark,
   thresholdLabel,
+  tick,
   tickBox,
   tier,
   tile,
   timeAxis,
   titledBox,
   track,
+  valueAxis,
   valueLabel,
   videoPlaceholder,
   whisker,

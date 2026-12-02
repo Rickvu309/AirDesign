@@ -16,7 +16,7 @@ import {
   resolveVariables,
 } from "@airdesign/doom"
 import { BlockPropertyError, type Schema, type Swap } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import { childrenOf, type TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
@@ -158,7 +158,7 @@ function joining(props: Settable): NonNullable<TreeNode["props"]> {
 }
 
 function resolved(node: TemplateNode, bind: (name: string, field: readonly string[]) => unknown): TreeNode {
-  const children = node.children ?? []
+  const children = childrenOf(node)
   const names = new Set(children.map((child) => child.name))
   if (names.has("") || names.size !== children.length) throw new Error(`${node.name}: give each child a unique name`)
   return {
@@ -173,7 +173,7 @@ function checkJoins(frame: TemplateNode): void {
   const all: TemplateNode[] = []
   const walk = (each: TemplateNode) => {
     all.push(each)
-    each.children?.forEach(walk)
+    childrenOf(each).forEach(walk)
   }
   walk(frame)
   const counts = new Map<string, number>()
