@@ -1,17 +1,19 @@
 import * as doom from "@airdesign/doom"
 
-export type Arrivals = { readonly made: ReadonlySet<doom.NodeId>; readonly changed: ReadonlySet<doom.NodeId> }
+type ArrivalRun = Pick<ReturnType<typeof doom.liveRuns>[number], "name" | "wrote">
+
+type Arrival = { readonly kind: "made" | "changed"; readonly run: ArrivalRun }
 
 const layerTypes: ReadonlySet<doom.NodeType> = new Set(["frame", "shape"])
 
-export const noArrivals: Arrivals = { made: new Set(), changed: new Set() }
+const noArrivals: ReadonlyMap<doom.NodeId, Arrival> = new Map()
 
 const noSlides: ReadonlySet<doom.NodeId> = new Set()
 
-function freshAgentRevs(before: doom.Doom, after: doom.Doom, caught: doom.Rev): ReadonlySet<doom.Rev> {
-  const moved = new Set<doom.Rev>()
+function freshAgentRevs(before: doom.Doom, after: doom.Doom, caught: doom.Rev): ReadonlyMap<doom.Rev, ArrivalRun> {
+  const moved = new Map<doom.Rev, ArrivalRun>()
   for (const [id, run] of after.runs)
-    if (run.wrote > caught && before.runs.get(id)?.wrote !== run.wrote) moved.add(run.wrote)
+    if (run.wrote > caught && before.runs.get(id)?.wrote !== run.wrote) moved.set(run.wrote, run)
   if (moved.size === 0) return moved
   for (const [once, at] of after.onces) if (moved.has(at) && before.onces.has(once)) moved.delete(at)
   return moved
@@ -23,17 +25,30 @@ function madeAncestor(view: doom.Doom, id: doom.NodeId, made: ReadonlySet<doom.N
   return false
 }
 
-export function agentArrivals(before: doom.Doom, after: doom.Doom, caught: doom.Rev): Arrivals {
+export function agentArrivals(
+  before: doom.Doom,
+  after: doom.Doom,
+  caught: doom.Rev,
+): ReadonlyMap<doom.NodeId, Arrival> {
   if (before === after) return noArrivals
   const fresh = freshAgentRevs(before, after, caught)
   if (fresh.size === 0) return noArrivals
-  const written = [...after.revs]
-    .filter(([id, revs]) => [...revs.values()].some((at) => fresh.has(at)) && isLayer(after, id))
-    .map(([id]) => id)
-  const isNew = (id: doom.NodeId) => !isLayer(before, id)
-  const made = new Set(written.filter(isNew))
-  const top = written.filter((id) => !madeAncestor(after, id, made))
-  return { made: new Set(top.filter(isNew)), changed: new Set(top.filter((id) => !isNew(id))) }
+  const written = new Map<doom.NodeId, Arrival>()
+  const made = new Set<doom.NodeId>()
+  for (const [id, revs] of after.revs) {
+    if (!isLayer(after, id)) continue
+    let latest: ArrivalRun | undefined
+    for (const at of revs.values()) {
+      const run = fresh.get(at)
+      if (run !== undefined && (latest === undefined || run.wrote > latest.wrote)) latest = run
+    }
+    if (latest === undefined) continue
+    const kind = isLayer(before, id) ? "changed" : "made"
+    written.set(id, { kind, run: latest })
+    if (kind === "made") made.add(id)
+  }
+  for (const id of written.keys()) if (madeAncestor(after, id, made)) written.delete(id)
+  return written
 }
 
 export function agentSlides(before: doom.Doom, after: doom.Doom, caught: doom.Rev): ReadonlySet<doom.NodeId> {
