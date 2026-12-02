@@ -14,7 +14,7 @@ export const valueLabel = definePart({
     emphasis,
     side: choice(["none", ...sides], "right"),
     on: choice(["page", "accent"], "page"),
-    size: choice(["regular", "large"], "regular"),
+    size: choice(["regular", "large", "headline"], "regular"),
     ink: choice(["text", "accent"], "text"),
     fit: choice(["hug", "wrap"], "hug"),
     from: choice(["edge", "centre", "bubble", "series"], "edge"),
@@ -33,7 +33,7 @@ export const valueLabel = definePart({
       "node-detail": "{part.value-label.nodeInset}",
       "compact-node-detail": "{part.value-label.compactNodeInset}",
     },
-    styles: { regular: "caption", large: "body" },
+    styles: { regular: "caption", large: "body", headline: "heading" },
     gaps: {
       edge: "{part.value-label.gap}",
       series: "{part.value-label.gap.series}",
@@ -82,11 +82,12 @@ export const valueLabel = definePart({
       name,
       text,
       align,
-      emphasis: ink === "accent" && emphasis === "emphasised" ? emphasis : emphasis === "muted" ? "muted" : "default",
+      emphasis: size === "headline" || emphasis === "muted" || ink === "accent" ? emphasis : "default",
     } as const
     const look = {
       style: styles[size],
-      bold: emphasis === "emphasised",
+      bold: size !== "headline" && emphasis === "emphasised",
+      ...(size === "headline" ? { figures: "tabular" as const } : {}),
       ...(on === "accent" ? { color: onAccent } : {}),
     }
     return side === "none"

@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, keysOf, rows, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
-import { chartFrame, digitsOf, order, ordered, signed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
+import { chartFrame, zeroAxis, digitsOf, order, signed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -48,7 +48,8 @@ export const varianceChart = defineBlock({
         "rows",
         `variance chart: you gave ${String(given.length)} items and a variance chart reads with at most ${String(rules.most)}. Group them, or show them in a table.`,
       )
-    const shown = ordered(given, order)
+    const magnitude = (value: number | null) => (value === null ? -Infinity : Math.abs(value))
+    const shown = order === "given" ? given : given.toSorted(([, a], [, b]) => magnitude(b) - magnitude(a))
     const keys = keysOf(given.map(([name]) => name))
     const keyOf = (at: number) => keys[given.indexOf(shown[at]!)]!
     const digits = digitsOf(given.map(([, value]) => value))
@@ -127,14 +128,7 @@ export const varianceChart = defineBlock({
                 padding: none,
               },
             },
-            children: [
-              ...marks,
-              kit.part(
-                "reference-line",
-                { name: "Zero line", orientation: "vertical" },
-                { plot: { x: 0, align: "center-right" } },
-              ),
-            ],
+            children: [...marks, zeroAxis(kit, "vertical")],
           },
         ],
       },

@@ -1,6 +1,8 @@
 import { BlockPropertyError, choice, emphasis, emphases, fraction, portion, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 
+export const flowTones = ["accent1", "accent2", "accent3", "accent4", "accent5", "accent6"] as const
+
 const middle = 1 / 2
 
 export const ribbon = definePart({
@@ -12,7 +14,7 @@ export const ribbon = definePart({
     from: fraction(0),
     to: fraction(middle),
     share: portion(0.25, "the flow thickness as a fraction of the part's height"),
-    tone: choice(["accent1", "accent2", "accent3", "accent4", "accent5", "accent6"], "accent1"),
+    tone: choice(flowTones, "accent1"),
     emphasis,
   },
   variants: emphases,

@@ -133,9 +133,15 @@ function drawnOnceAlone(fold: doom.Doom, words: string, others: ReadonlySet<stri
 
 export const typedWords = "Typed by hand"
 
-function checkHandEdit(name: string, key: string, list: readonly unknown[], { change, base, next, moved }: Change) {
+function checkHandEdit(
+  name: string,
+  key: string,
+  list: readonly unknown[],
+  { change, base, next, moved }: Change,
+  fixture: Readonly<Record<string, unknown>>,
+) {
   if (moved.length === 0) return false
-  const props = (items: readonly unknown[]) => ({ ...sampleOf(name), [key]: items })
+  const props = (items: readonly unknown[]) => ({ ...fixture, [key]: items })
   const before = refusedOr(() => placed(name, props(base)))
   if (before === undefined) return false
   const { w, h } = doom.propOf(rootOf(before), "box")!
@@ -263,15 +269,18 @@ const coordinatedGrids: Readonly<Record<string, () => void>> = {
 export function testHandEdits(need: Need) {
   describe("every block's rebuild keeps a hand edit with the item it was made on", () => {
     for (const { name, props } of blocks().filter((each) => each.need === need && each.name !== "calendar-heat-map")) {
+      const sample = sampleOf(name)
       const lists = Object.entries(props).flatMap(([key, { type, default: value }]) => {
         if (!Array.isArray(value) || places.has(`${name} ${key}`)) return []
         const header = type.includes("the header first") ? 1 : 0
-        const sample = value.length - header < 2 ? sampleOf(name)[key] : undefined
-        const items = Array.isArray(sample) ? sample : value
-        return items.length - header < 2 ? [] : [{ key, items, header }]
+        const sampled = sample[key]
+        const useSample = value.length - header < 2 && Array.isArray(sampled)
+        const items = useSample ? sampled : value
+        const fixture = Array.isArray(sampled) && !useSample ? {} : sample
+        return items.length - header < 2 ? [] : [{ key, items, header, fixture }]
       })
-      const checksIn = ({ key, items, header }: (typeof lists)[number]) =>
-        changesOf(items, header).filter((change) => checkHandEdit(name, key, items, change)).length
+      const checksIn = ({ key, items, header, fixture }: (typeof lists)[number]) =>
+        changesOf(items, header).filter((change) => checkHandEdit(name, key, items, change, fixture)).length
 
       if (name === "roadmap") {
         it.each(lists)("roadmap keeps hand edits to its $key after insertions, deletions and reordering", (list) => {

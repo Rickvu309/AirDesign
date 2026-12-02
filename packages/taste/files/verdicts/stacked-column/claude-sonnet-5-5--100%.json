@@ -1,0 +1,913 @@
+{
+  "block": "stacked-column",
+  "variant": "100%",
+  "definition": "sha256:3094e070a3192e108bc85a67263e999af85dff16a93e974f08fa772e48759398",
+  "checklist": "sha256:0e9d35ccd6297eddb5744311f9ea37656fc2d788e2ce1be685178a955fc9ba5e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected are distinct, mutually exclusive outcomes of each department's applicants (A 64 + 36, E 25 + 75), not rates that overlap"
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns, departments A to F, are compared"
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column, Admitted and Rejected"
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted, the part the title is about, is the blue segment on the baseline in every column and the order is the same in all six"
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "This is the 100% variant, not the varying-totals variant (100% is printed above anyway)"
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted are named to the right of column F, level with its grey and blue segments, no separate key"
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments"
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All six stacks top out at the same height (y=424) with 100% printed over each, and pairs sum to 100 (64+36, 63+37, 35+65, 34+66, 25+75, 6+94)"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to F sit under columns and the title and subtitle say they are departments"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected match the title's admitted and the subtitle's outcome"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category labels are single letters"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns, not horizontal bars"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (US data)"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; the letters are dataset department codes, not abbreviations made to fit"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on strong blue and dark on mid grey inside segments, slate letters on white, all above 4.5:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The only outside labels, 100% totals, sit above their columns; no negative columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages of at most three digits"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 64% on blue and dark 36% on grey, near-black 100% on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title Only two departments admitted a majority of applicants"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title is a finding the chart shows: only A (64%) and B (63%) admit over half"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (title is 8 words)"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives institution (UC Berkeley graduate), breakdown by department and outcome, and period autumn 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and slate subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white about 7:1"
+      }
+    },
+    "consulting": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected are exclusive outcomes summing to 100 per department"
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns A to F"
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column"
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Bright blue Admitted sits on the baseline in every column, same order throughout"
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "100% variant, not varying totals"
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted named right of column F, level with its segments"
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments"
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All six stacks reach the same top at y=432, each labelled 100%"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to F under columns, described as departments by the title"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected match the title and subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Single-letter categories"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; letters are dataset codes"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on bright blue about 6:1, dark on grey, grey letters on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "100% totals sit above their columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue, dark on grey, black on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A (64%) and B (63%) pass half admitted, as the title says"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives UC Berkeley graduate admissions by department and outcome, autumn 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title, grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
+      }
+    },
+    "editorial": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected are exclusive outcomes summing to 100 per department"
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns A to F"
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column"
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Rust Admitted on the baseline in every column, same order throughout"
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "100% variant, not varying totals"
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted named right of column F, level with its segments"
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments"
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All six stacks reach the same top at y=430, each labelled 100%"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to F under columns, departments per the title"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected match the title and subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Single-letter categories"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; letters are dataset codes"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust about 6:1, dark on warm grey about 5.7:1, grey letters on cream"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "100% totals sit above their columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on rust, dark on grey, dark on cream"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A (64%) and B (63%) pass half admitted"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives UC Berkeley graduate admissions by department and outcome, autumn 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and warm grey subtitle on cream"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5.5:1"
+      }
+    },
+    "midnight": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected are exclusive outcomes summing to 100 per department"
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns A to F"
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column"
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Light blue Admitted on the baseline in every column, same order throughout"
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "100% variant, not varying totals"
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted named right of column F, level with its segments"
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments"
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All six stacks reach the same top at y=428, each labelled 100%"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to F under columns, departments per the title"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected match the title and subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Single-letter categories"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; letters are dataset codes"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on light blue, white on slate grey about 5:1, light letters on dark navy"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "100% totals sit above their columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark on light blue, white on slate grey, white on navy"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A (64%) and B (63%) pass half admitted"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives UC Berkeley graduate admissions by department and outcome, autumn 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light blue-grey subtitle on dark navy"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark navy about 8:1"
+      }
+    },
+    "neutral": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected are exclusive outcomes summing to 100 per department"
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns A to F"
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column"
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Blue Admitted on the baseline in every column, same order throughout"
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "100% variant, not varying totals"
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted named right of column F, level with its segments"
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments"
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All six stacks reach the same top at y=424, each labelled 100%"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to F under columns, departments per the title"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected match the title and subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Single-letter categories"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; letters are dataset codes"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue about 6:1, dark on grey, grey letters on white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "100% totals sit above their columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue, dark on grey, black on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A (64%) and B (63%) pass half admitted"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives UC Berkeley graduate admissions by department and outcome, autumn 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
+      }
+    },
+    "technical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected are exclusive outcomes summing to 100 per department"
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns A to F"
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column"
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Dark blue Admitted on the baseline in every column, same order throughout"
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "100% variant, not varying totals"
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Rejected and Admitted named right of column F, level with its segments"
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments"
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All six stacks reach the same top at y=418, each labelled 100%"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Letters A to F under columns, departments per the title"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected match the title and subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Single-letter categories"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Vertical columns"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure in the rule's sense; letters are dataset codes"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue, dark on grey, slate letters on near-white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "100% totals sit above their columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Whole percentages"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue, dark on grey, near-black on near-white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A (64%) and B (63%) pass half admitted"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives UC Berkeley graduate admissions by department and outcome, autumn 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on near-white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 7:1"
+      }
+    }
+  }
+}

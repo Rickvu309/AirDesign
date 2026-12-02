@@ -36,6 +36,7 @@ export type Rule = {
   readonly basis: (typeof bases)[number]
   readonly variants?: readonly string[]
   readonly scope?: readonly [RuleScope, ...RuleScope[]]
+  readonly exceptVariants?: Readonly<Record<string, string>>
 }
 export type Measure = {
   readonly id: string
@@ -118,6 +119,21 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
       throw new CardError(
         `${name} ${rule.id}: scope on part rules needs at least one of categorical-key, ${exhibitKinds.join(", ")}`,
       )
+    const exceptions: unknown = rule.exceptVariants
+    if (
+      exceptions !== undefined &&
+      !(
+        card.kind === "block" &&
+        typeof exceptions === "object" &&
+        exceptions !== null &&
+        !Array.isArray(exceptions) &&
+        Object.keys(exceptions).length > 0 &&
+        Object.entries(exceptions).every(
+          ([variant, reason]) => variant.trim() !== "" && typeof reason === "string" && reason.trim() !== "",
+        )
+      )
+    )
+      throw new CardError(`${name} ${rule.id}: exceptVariants must name each excluded block variant and give a reason`)
   }
   const instead: unknown = card.instead
   if (instead !== undefined && !(Array.isArray(instead) && instead.every((id) => typeof id === "string")))
@@ -248,7 +264,9 @@ export function checklistOf(
       if (!partRules.some((rule) => rule.id === id))
         throw new CardError(`${name} instead: ${id} is no rule on a part card this block draws with`)
   return [
-    ...block.rules.map((rule) => ({ card: name, ...rule })),
+    ...block.rules
+      .filter(({ exceptVariants }) => variant === undefined || !Object.hasOwn(exceptVariants ?? {}, variant))
+      .map((rule) => ({ card: name, ...rule })),
     ...partRules.filter(
       ({ card, id, scope }) =>
         !instead.has(id) &&

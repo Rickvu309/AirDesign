@@ -1,791 +1,935 @@
 {
   "block": "butterfly",
-  "definition": "sha256:cae339ea02eb22db9f50a17eca755c42effbfea431fcb77130e0149adc878e59",
-  "checklist": "sha256:3c3f77c03abae4961448fd6916aa0027980f339b57ed5e0f5920e3ff7c8b8d24",
+  "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
+  "checklist": "sha256:a4f38384b94efe1061a2f242e61231c8eee1c5fba199f331b32373e145137cda",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "bfly-two-groups": {
         "answer": "yes",
-        "evidence": "Two halves headed Women (blue, left) and Men (green, right) over one shared list of nine age bands, 20–24 down to 60–64."
+        "evidence": "Female half left and Male half right, one shared list First/Second/Third class/Crew, halves named by bold Female and Male headings above the zero line"
       },
       "bfly-one-scale": {
         "answer": "yes",
-        "evidence": "Women's 14% bar (25–29) and men's 14% bars (40–44, 45–49) are the same length from the zero line, about 365 px, and 9% and 6% bars match across sides."
+        "evidence": "31% bar is 258px, 10% is 83px, 42% is 350px, 50% is 417px, all about 8.3px per point, so one scale on both sides"
       },
       "bfly-shared-zero": {
         "answer": "yes",
-        "evidence": "Blue and green bars meet at one thin vertical line in the centre, and the band names sit in a column at the far left outside the blue bars, none between the halves."
+        "evidence": "Both halves meet at one thin zero line at x=884 and class names sit at the outer left edge (right-aligned at x=378), not in a gap between halves"
       },
       "bfly-order": {
         "answer": "yes",
-        "evidence": "Age bands run in natural sequence from 20–24 at the top to 60–64 at the bottom."
+        "evidence": "Classes run First, Second, Third, Crew, the natural ticket order with crew last"
       },
       "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Every band is a five-year span (20–24, 25–29, ... 60–64) and every bar has the same thickness."
+        "answer": "n/a",
+        "evidence": "Categories are ticket classes and crew, not bands of a number such as age"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
-        "evidence": "Bar labels are percentages and the subtitle says % of women and of men, so each group is shown as its own shares, not headcounts."
+        "evidence": "Bars are percentages of each sex (subtitle says share of each sex) so unequal groups compare on shares, not counts"
       },
       "bfly-amounts-not-rates": {
         "answer": "yes",
-        "evidence": "Labels are shares of each group (each half adds to 100%); no per-1,000 or other rate appears."
+        "evidence": "Values are shares making up each sex, not per-1,000 rates"
       },
       "bfly-single-bars": {
         "answer": "yes",
-        "evidence": "One plain bar per band per half, solid blue for women and solid green for men, no stacked segments, only two colours."
+        "evidence": "One plain bar per category per side, no stacked segments, only blue (female) and green (male)"
       },
       "bfly-shape-not-gap": {
         "answer": "yes",
-        "evidence": "Title claims women are younger overall, 54% under 40 against 38% of men, which is about the whole age profile and not the gap in each band."
+        "evidence": "Title claims females are spread across classes while males cluster in crew and third class, an overall-shape claim not a per-category gap"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Women and Men headings sit above their halves and the age-band column is explained by the subtitle, so each label's target is clear."
+        "evidence": "Each category name sits level with its pair of bars; Female and Male headings name the halves"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings say Women and Men, matching 'women and of men' in the subtitle and title; bands match 'five-year age band'."
+        "evidence": "Labels First class, Second class, Third class, Crew match the subtitle wording ticket class or crew status"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All category names, group headings and value labels are set horizontally, none rotated."
+        "evidence": "All category, half and value labels are horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short ranges like 30–34; none is long or needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names; longest is Second class"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "All nine band labels end at the same right edge, about x=378, beside the bars."
+        "evidence": "Category labels all end at the same right edge, x=378"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Band labels are in a clean humanist sans serif with no serifs."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (Titanic data); labels are sans serif anyway"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is used beyond the percent sign; bands are plain number ranges and words are written in full."
+        "answer": "n/a",
+        "evidence": "Not a technical figure and no abbreviations are used in the labels"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black label text on a plain white background, far above 4.5:1."
+        "evidence": "Near-black labels on white, well above 4.5:1"
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Women's values sit left of the blue bar ends (for example 16% left of its bar) and men's right of the green bar ends (14% right), all outside the bars."
+        "evidence": "Left-half values 31%, 23%, 42%, 5% sit left of their bar ends and right-half values 10%, 10%, 29%, 50% sit right of theirs"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns appear in this horizontal butterfly, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No vertical columns in this block"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is drawn, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is present, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Every value label is a positive percentage in the same format, including the left half; nothing is shown as negative."
+        "answer": "n/a",
+        "evidence": "No negative values; the left half is a share drawn leftwards, labelled without a sign"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Values are whole percentages of at most two digits, such as 16% and 6%."
+        "evidence": "All labels are whole percentages of at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark value labels on white read clearly and are well above 4.5:1."
+        "evidence": "Dark value labels on white background, above 4.5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title at the top left reads 'Women on staff are younger: 54% are under 40, against 38% of men'."
+        "evidence": "Bold two-line title at the top, with a subtitle"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states the finding the bars show: the left bars 9+14+16+15 give 54% under 40 and the right bars 6+9+11+12 give 38%."
+        "evidence": "Title states the finding: females spread across passenger classes, males clustered in crew and third class, which the bars show (males 50% crew, 29% third)"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title has 13 words, within 15."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (title is 14 words anyway)"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with 'Women on staff are younger', the key message, before the figures."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure (% of women and of men by five-year age band) and the period (2026 headcount); no geography applies to a single staff headcount."
+        "evidence": "Subtitle names the measure (share of each sex) and the population (people aboard the Titanic by ticket class or crew status); no geography needed and the event fixes the period"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle gives the unit (staff aged 20 to 64), the measure with its unit (%) and the period (2026)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold title and slate-grey subtitle on white, both comfortably above 4.5:1."
+        "evidence": "Near-black title and slate subtitle on white, both above 4.5:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit (a source line is shown anyway below the chart)"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the British Board of Trade inquiry (1912) and the Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (source does sit below the chart)"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (text is left-aligned at x=120 anyway)"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey source text on white, about 7:1"
       }
     },
     "consulting": {
       "bfly-two-groups": {
         "answer": "yes",
-        "evidence": "Women (bright blue, left) and Men (navy, right) are named above their halves, with nine shared age bands from 20–24 to 60–64."
+        "evidence": "Female bars left, Male bars right over one list of four classes, halves named by bold Female and Male headings"
       },
       "bfly-one-scale": {
         "answer": "yes",
-        "evidence": "The 16% women bar (30–34) reaches about 417 px left and the 14% men bar about 363 px right, in step with the 14% women bar at 365 px; one scale on both sides."
+        "evidence": "31% is 258px, 10% is 83px, 42% is 350px, 50% is 417px, about 8.3px per point on both sides"
       },
       "bfly-shared-zero": {
         "answer": "yes",
-        "evidence": "Bars of both colours start at a single thin centre line, and the band names are in a left-hand column outside the blue bars, not in a gap between halves."
+        "evidence": "Halves meet at one zero line at x=884; class names are right-aligned at the outer left edge, not between halves"
       },
       "bfly-order": {
         "answer": "yes",
-        "evidence": "Bands read in age order from 20–24 at the top to 60–64 at the bottom."
+        "evidence": "First, Second, Third class then Crew, natural order"
       },
       "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "All nine bands are five-year spans and all bars are the same thickness."
+        "answer": "n/a",
+        "evidence": "Categories are classes, not numeric bands"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
-        "evidence": "Bars are labelled with percentages and the subtitle reads % of women and of men, so each group is shown by share."
+        "evidence": "Percent labels and subtitle say share of each sex, not counts"
       },
       "bfly-amounts-not-rates": {
         "answer": "yes",
-        "evidence": "The labels are shares that make up each group, with no per-1,000 or similar rate."
+        "evidence": "Shares of each sex, no per-1,000 rates"
       },
       "bfly-single-bars": {
         "answer": "yes",
-        "evidence": "One solid bar per band per half, bright blue for women and dark navy for men; no segments and just two colours."
+        "evidence": "One plain bar per category per side, two colours only (bright blue and navy), no stacks"
       },
       "bfly-shape-not-gap": {
         "answer": "yes",
-        "evidence": "The title says women are younger overall, 54% under 40 against 38% of men, a claim about each group's age profile rather than per-band gaps."
+        "evidence": "Title is about overall shape: females spread, males clustered in crew and third class"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold Women and Men headings top their halves and the subtitle names the age bands, so the reader knows what each label names."
+        "evidence": "Class names level with bar pairs; Female and Male headings name each half"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings use 'Women' and 'Men', the same words as the title and subtitle, and 'age band' in the subtitle matches the ranges."
+        "evidence": "Class labels match the subtitle terms ticket class and crew status"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Band names, group headings and value labels are all horizontal."
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names such as 55–59 are short; none is long enough to need shortening."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The nine band labels end on a common right edge near x=378."
+        "evidence": "Category labels share a right edge at x=378"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are set in a sans serif face with no serifs."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the percent sign is used as a symbol; no abbreviation is invented."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy-black label text on white, far above 4.5:1."
+        "evidence": "Black labels on white"
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Women's percentages are to the left of the blue bar ends and men's to the right of the navy bar ends, all outside the bars."
+        "evidence": "Left values sit left of the blue bar ends and right values sit right of the navy bar ends"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "There are no vertical columns, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No vertical columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is used, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is present, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All labels are positive percentages formatted alike, including the left half."
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Labels are whole percentages with at most two digits, for example 14% and 9%."
+        "evidence": "Whole percentages of at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark value labels on white background have strong contrast, well above 4.5:1."
+        "evidence": "Black value labels on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A large bold navy title at top left says 'Women on staff are younger: 54% are under 40, against 38% of men'."
+        "evidence": "Bold navy two-line title plus subtitle"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's 54% and 38% match the bars: the four youngest women bands sum to 54% and the men's to 38%."
+        "evidence": "Title states the finding that the bars show (males 50% crew, 29% third class; females spread 31/23/42/5)"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is 13 words long."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It starts with the key message 'Women on staff are younger' and then gives the numbers."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle names the measure (% of women and of men by five-year age band) and the period (2026 headcount); geography does not apply to this staff count."
+        "evidence": "Subtitle names the measure (share of each sex) and population (people aboard the Titanic by ticket class or crew status)"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is not a C4 diagram, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle identifies staff aged 20 to 64 as the unit, % as the measure and 2026 as the period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and mid-grey subtitle on white, both clearly above 4.5:1."
+        "evidence": "Dark navy title and mid-grey subtitle on white, grey about 5.7:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white at about 5.7:1"
       }
     },
     "editorial": {
       "bfly-two-groups": {
         "answer": "yes",
-        "evidence": "Women (rust, left) and Men (sage green, right) are headed above their halves and share one list of nine age bands."
+        "evidence": "Female (rust) left and Male (green) right over the same four categories, named by Female and Male headings"
       },
       "bfly-one-scale": {
         "answer": "yes",
-        "evidence": "The women's 9% bars (about 235 px) match the men's 9% bars (about 233 px) from the centre line, and 14% bars match too, so one scale applies on both sides."
+        "evidence": "31% is 258px, 10% 83px, 42% 350px, 50% 417px, one scale about 8.3px per point"
       },
       "bfly-shared-zero": {
         "answer": "yes",
-        "evidence": "Rust and green bars meet at a single thin centre line, with band names in a column at the far left outside the rust bars rather than between halves."
+        "evidence": "Halves meet at one zero line at x=884, category names right-aligned at the outer left edge"
       },
       "bfly-order": {
         "answer": "yes",
-        "evidence": "Age bands go in order from 20–24 at the top to 60–64 at the bottom."
+        "evidence": "First class, Second class, Third class, Crew in natural order"
       },
       "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "All bands span five years and bar thickness is uniform."
+        "answer": "n/a",
+        "evidence": "Classes are not bands of a number"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
-        "evidence": "Value labels carry percent signs and the subtitle says % of women and of men, so bars show each group's shares."
+        "evidence": "Percentages, subtitle says share of each sex"
       },
       "bfly-amounts-not-rates": {
         "answer": "yes",
-        "evidence": "Bars show shares of each group, with no per-1,000 rates."
+        "evidence": "Shares not rates"
       },
       "bfly-single-bars": {
         "answer": "yes",
-        "evidence": "One plain rust bar per band for women and one plain sage bar for men, no segments, two colours only."
+        "evidence": "One flat bar per category per side, only rust and green"
       },
       "bfly-shape-not-gap": {
         "answer": "yes",
-        "evidence": "The title makes a whole-profile claim: women skew younger, 54% under 40 against 38% of men, not a statement about the gap in one band."
+        "evidence": "Title describes overall shape of each group, not per-class gaps"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold Women and Men headings above each half and the subtitle's 'five-year age band' make clear what each label names."
+        "evidence": "Class names beside their bar pairs, halves named at top"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headings Women and Men repeat the wording of the title and subtitle, and the band ranges match 'age band'."
+        "evidence": "Class names match subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels run horizontally; nothing is rotated."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short ranges such as 45–49, so none needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Band labels share one right edge at about x=378."
+        "evidence": "Category labels end at the same right edge x=378"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Band labels use a clean grotesque sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation appears besides the percent sign."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black label text on a cream background, well above 4.5:1."
+        "evidence": "Near-black labels on cream background"
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Women's values stand left of the rust bar ends and men's right of the green bar ends, every one outside its bar."
+        "evidence": "Left values left of rust bar ends, right values right of green bar ends"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns are drawn, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No vertical columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is present, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is present, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All labels are positive whole percentages in one format; none is negative."
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Values like 16% and 6% have at most two digits."
+        "evidence": "Whole percentages, two digits at most"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark value labels on a cream background are far above 4.5:1."
+        "evidence": "Dark value labels on cream"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold dark title at top left reads 'Women on staff are younger: 54% are under 40, against 38% of men'."
+        "evidence": "Bold two-line title and subtitle"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states what the bars show: women's four youngest bands total 54% and men's total 38%."
+        "evidence": "Title states the finding visible in the bars"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title counts 13 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key information, 'Women on staff are younger', comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Warm-grey subtitle names the measure (% of women and of men by five-year age band) and the year 2026; no geography applies to this staff headcount."
+        "evidence": "Subtitle gives measure (share of each sex) and population (people aboard the Titanic by class or crew status)"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies staff aged 20 to 64, the % measure and 2026."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and warm-grey subtitle on cream both stay above 4.5:1."
+        "evidence": "Near-black title, warm grey subtitle (about 5.5:1) on cream"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the British Board of Trade inquiry (1912) and Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey source text on cream, about 5.5:1"
       }
     },
     "midnight": {
       "bfly-two-groups": {
         "answer": "yes",
-        "evidence": "Women (periwinkle, left) and Men (mint-teal, right) headings sit above their halves, with one shared list of nine age bands."
+        "evidence": "Female (periwinkle) left, Male (teal) right, same four categories, halves named by white headings"
       },
       "bfly-one-scale": {
         "answer": "yes",
-        "evidence": "Women's 6% bar (60–64) is about 157 px and men's 6% bar (20–24) about 155 px from the centre line; 14% bars also match at roughly 365 px."
+        "evidence": "31% is 258px, 10% 83px, 42% 350px, 50% 417px, one scale"
       },
       "bfly-shared-zero": {
         "answer": "yes",
-        "evidence": "Both colours meet at one thin light centre line on the dark slide, and the band names are in a column at the far left outside the blue bars."
+        "evidence": "Thin light zero line at x=884, labels right-aligned at the outer left edge"
       },
       "bfly-order": {
         "answer": "yes",
-        "evidence": "Bands appear in age order from 20–24 at the top to 60–64 at the bottom."
+        "evidence": "First, Second, Third class, Crew in natural order"
       },
       "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Each band covers five years and the bars are all equally thick."
+        "answer": "n/a",
+        "evidence": "Classes are not numeric bands"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
-        "evidence": "Value labels are percentages and the subtitle says % of women and of men, so each group is shown by share."
+        "evidence": "Percentages of each sex per subtitle"
       },
       "bfly-amounts-not-rates": {
         "answer": "yes",
-        "evidence": "The bars are each group's shares, not per-1,000 rates."
+        "evidence": "Shares, not rates"
       },
       "bfly-single-bars": {
         "answer": "yes",
-        "evidence": "One flat bar per band per half, periwinkle for women and mint for men, with no stacked segments and two colours."
+        "evidence": "One plain bar per category per side in two colours"
       },
       "bfly-shape-not-gap": {
         "answer": "yes",
-        "evidence": "The title says women are younger overall, 54% under 40 against 38% of men, a whole-shape claim, not a per-band gap."
+        "evidence": "Title makes a shape claim about each group's spread"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "White Women and Men headings top the halves and the subtitle explains the age bands, so labels name their target clearly."
+        "evidence": "Names level with bar pairs; halves named"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Women and Men match the wording of the title and subtitle, and bands match the 'age band' phrase."
+        "evidence": "Class labels match the subtitle terms"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Band names, group headings and values are all horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names like 35–39 are short and need no shortening."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "All band labels end at the same right edge near x=378."
+        "evidence": "Right edges aligned at x=378"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Band labels are in a modern sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing is abbreviated apart from the percent sign."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White label text on a very dark navy background gives very high contrast, well above 4.5:1."
+        "evidence": "White labels on dark navy, above 12:1"
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Women's values sit left of the periwinkle bar ends and men's right of the mint bar ends, all outside the bars."
+        "evidence": "Left values left of blue bar ends, right values right of teal bar ends"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns exist here, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No vertical columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is present, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is present, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Every label is a positive percentage in the same style; nothing is negative."
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Labels are whole percentages with at most two digits, such as 15% and 9%."
+        "evidence": "Whole percentages of at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White value labels on dark navy are far above 4.5:1."
+        "evidence": "White value labels on dark navy"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold white title at top left reads 'Women on staff are younger: 54% are under 40, against 38% of men'."
+        "evidence": "White bold two-line title plus subtitle"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The 54% and 38% in the title agree with the bars: 9+14+16+15 for women and 6+9+11+12 for men."
+        "evidence": "Title states the finding the bars show"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is 13 words, under the 15-word limit."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It begins with 'Women on staff are younger', the key finding."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Pale blue-grey subtitle names the measure (% of women and of men by five-year age band) and 2026; no geography applies to this staff headcount."
+        "evidence": "Subtitle names the measure (share of each sex) and the population (Titanic by ticket class or crew status)"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is not a C4 diagram, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle gives the unit (staff aged 20 to 64), measure with unit (%) and period (2026)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light blue-grey subtitle on dark navy both have strong contrast above 4.5:1."
+        "evidence": "White title and light blue-grey subtitle on dark navy, both well above 4.5:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue source text on dark navy, about 8:1"
       }
     },
     "neutral": {
       "bfly-two-groups": {
         "answer": "yes",
-        "evidence": "Women (royal blue, left) and Men (teal green, right) are each named above their half, over one shared list of nine age bands."
+        "evidence": "Female (blue) left and Male (teal) right over one category list with named halves"
       },
       "bfly-one-scale": {
         "answer": "yes",
-        "evidence": "The 10% women bar (45–49) is about 261 px and the 9% bars about 235 px; men's 14% and women's 14% bars are about 363 and 365 px, so one scale on both sides."
+        "evidence": "31% is 258px, 10% 83px, 42% 350px, 50% 417px, one scale"
       },
       "bfly-shared-zero": {
         "answer": "yes",
-        "evidence": "Blue and teal bars meet at a thin vertical centre line, and the band names are in a left-hand column outside the bars, not in a gap between halves."
+        "evidence": "One zero line at x=884; names right-aligned at outer left edge"
       },
       "bfly-order": {
         "answer": "yes",
-        "evidence": "Bands are in natural order from 20–24 at the top to 60–64 at the bottom."
+        "evidence": "First, Second, Third class, Crew in natural order"
       },
       "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "All bands are five-year ranges and all bars have equal thickness."
+        "answer": "n/a",
+        "evidence": "Classes are not numeric bands"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
-        "evidence": "Percent labels and the subtitle's % of women and of men show each group's own shares, not counts."
+        "evidence": "Percent shares of each sex"
       },
       "bfly-amounts-not-rates": {
         "answer": "yes",
-        "evidence": "Bars show shares of each group, with no per-1,000 rate."
+        "evidence": "Shares, not rates"
       },
       "bfly-single-bars": {
         "answer": "yes",
-        "evidence": "One solid blue bar per band for women and one solid teal bar for men, no stacking, two colours only."
+        "evidence": "One plain bar per category per side, two colours"
       },
       "bfly-shape-not-gap": {
         "answer": "yes",
-        "evidence": "The title makes an overall age-profile claim (54% of women under 40 against 38% of men), not a claim about a gap within each band."
+        "evidence": "Title is a shape claim about each group's distribution"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold Women and Men headings above the halves plus the 'five-year age band' subtitle make each label's target clear."
+        "evidence": "Names sit level with their bars; Female and Male headings name halves"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Women and Men match the title and subtitle wording, and the ranges match 'age band'."
+        "evidence": "Class labels match the subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal, none rotated."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short ranges such as 50–54; nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Band labels all end at one right edge, about x=378."
+        "evidence": "Right edges aligned at x=378"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Band labels are set in a plain sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the percent sign is used; no abbreviation is made up."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black label text on white has high contrast, above 4.5:1."
+        "evidence": "Near-black labels on white"
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Women's values appear left of the blue bar ends and men's right of the teal bar ends, all outside the bars."
+        "evidence": "Left values sit left of blue bar ends, right values right of teal bar ends"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns are in this block, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No vertical columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is in this block, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is in this block, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All labels are positive percentages written the same way; there are no negatives."
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Values are whole percentages up to two digits, for example 16% and 6%."
+        "evidence": "Whole percentages, at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark value labels on white are comfortably above 4.5:1."
+        "evidence": "Dark value labels on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold near-black title at top left: 'Women on staff are younger: 54% are under 40, against 38% of men'."
+        "evidence": "Bold two-line title and subtitle"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's finding is visible in the exhibit, since women's left bars for the four youngest bands sum to 54% and men's to 38%."
+        "evidence": "Title states the finding shown by the bars"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Thirteen words in the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Women on staff are younger' leads the title ahead of the percentages."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle states the measure (% of women and of men by five-year age band) and the period (2026 headcount); geography is not relevant for this staff headcount."
+        "evidence": "Subtitle names measure (share of each sex) and population (Titanic by ticket class or crew status)"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "There is no C4 diagram on the slide, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle names the unit (staff aged 20 to 64), the measure with unit (%) and the period (2026)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and mid-grey subtitle on white, both above 4.5:1."
+        "evidence": "Near-black title, mid-grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white about 5.7:1"
       }
     },
     "technical": {
       "bfly-two-groups": {
         "answer": "yes",
-        "evidence": "Women (navy blue, left) and Men (deep green, right) are named above their halves and share nine age bands from 20–24 to 60–64."
+        "evidence": "Female (blue) left and Male (dark teal) right with one list of four categories, halves named"
       },
       "bfly-one-scale": {
         "answer": "yes",
-        "evidence": "Women's 12% bar (40–44) at about 313 px and men's 12% bars (35–39, 55–59) at about 311 px have the same length from the zero line; 14% bars match too."
+        "evidence": "31% is 258px, 10% 83px, 42% 350px, 50% 417px, one scale"
       },
       "bfly-shared-zero": {
         "answer": "yes",
-        "evidence": "Navy and green bars meet at one thin centre line, and the band names stand in a column at the far left outside the navy bars, with nothing in a middle gap."
+        "evidence": "One zero line at x=884, names right-aligned at the outer left edge"
       },
       "bfly-order": {
         "answer": "yes",
-        "evidence": "Age bands descend in natural order from 20–24 to 60–64."
+        "evidence": "First, Second, Third class, Crew natural order"
       },
       "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Every band is a five-year span and all bars are the same height."
+        "answer": "n/a",
+        "evidence": "Classes are not numeric bands"
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
-        "evidence": "Bars carry percent labels and the subtitle states % of women and of men, so each group is shown by share."
+        "evidence": "Percent shares of each sex"
       },
       "bfly-amounts-not-rates": {
         "answer": "yes",
-        "evidence": "The values are shares making up each group, with no per-1,000 rates."
+        "evidence": "Shares, not rates"
       },
       "bfly-single-bars": {
         "answer": "yes",
-        "evidence": "One plain bar per band per half, navy for women and deep green for men, no segments and two colours."
+        "evidence": "One plain bar per category per side, two colours"
       },
       "bfly-shape-not-gap": {
         "answer": "yes",
-        "evidence": "The title claims women's overall profile is younger (54% under 40 against 38% of men), a shape claim and not a per-band gap."
+        "evidence": "Title is a shape claim about each group's distribution"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold Women and Men headings above their halves and the subtitle on age bands let the reader tell what each label names."
+        "evidence": "Names level with bars, halves named by headings"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Women and Men echo the wording of the title and subtitle, and the bands match 'five-year age band'."
+        "evidence": "Class labels match the subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text labels are horizontal."
+        "evidence": "All text horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names such as 60–64 are short, with no long category to shorten."
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Band labels end at the same right edge, about x=378."
+        "evidence": "Right edges aligned at x=378"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are in a clean sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There is no abbreviation apart from the percent sign; bands are plain ranges."
+        "answer": "n/a",
+        "evidence": "Not a technical figure in the rule's sense and no abbreviations in labels"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark label text on a near-white pale blue background, well above 4.5:1."
+        "evidence": "Near-black labels on near-white"
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "Women's values lie left of the navy bar ends and men's right of the green bar ends, all outside the bars."
+        "evidence": "Left values left of blue bar ends, right values right of teal bar ends"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical columns are drawn, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No vertical columns"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is drawn, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is drawn, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All labels are positive percentages in one format; none is negative."
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Labels are whole percentages of at most two digits, such as 13% and 9%."
+        "evidence": "Whole percentages, at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark value labels on the near-white background are far above 4.5:1."
+        "evidence": "Dark value labels on near-white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold dark-navy title at top left reads 'Women on staff are younger: 54% are under 40, against 38% of men'."
+        "evidence": "Bold two-line title and subtitle"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title's 54% and 38% can be verified from the bars: 9+14+16+15 on the women side and 6+9+11+12 on the men side."
+        "evidence": "Title states the finding the bars show"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is 13 words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title puts 'Women on staff are younger' first, then the supporting figures."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Slate subtitle gives the measure (% of women and of men by five-year age band) and the period (2026 headcount); no geography applies to this staff count."
+        "evidence": "Subtitle names measure (share of each sex) and population (Titanic by ticket class or crew status)"
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present, so the rule cannot apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the unit (staff aged 20 to 64), the measure and unit (%), and the period (2026)."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on a near-white background both clear 4.5:1."
+        "evidence": "Dark navy title and slate subtitle on near-white, above 4.5:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on near-white, above 7:1"
       }
     }
   }

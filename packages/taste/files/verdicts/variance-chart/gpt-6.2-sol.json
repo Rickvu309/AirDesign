@@ -1,0 +1,888 @@
+{
+  "block": "variance-chart",
+  "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+  "checklist": "sha256:f27a43ea9a29fffc9e8dc788b7052af6cc085c91cc74e3f2cbe433af65aa1142",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Title and subtitle identify the median state rate and the source specifies all 50 states."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "All seven bars touch the same vertical line, positives right and negatives left."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "The +178 label is right of its bar and −103 is left, with the other labels following those directions."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "Four values start with + and the three below-median values start with −."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Red denotes higher assault arrest rates and green lower rates."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "Gaps are differences in arrests per 100,000 residents."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Absolute gap sizes descend 178, 176, 141, 117, 103, 44, 39."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each state name shares a row with its bar and signed value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "North Carolina and Florida appear with exactly those names in the title and rows."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "State names and signed values read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Full state names fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All state names end on one right edge."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is an AirDesign analysis of US data."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The state names are spelled out in this public statistical chart."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark state names sit on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The bars depict a public arrest-rate comparison without an IBCS reporting scenario."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The bars are horizontal."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The variance compares public statistics against a median, with no IBCS report identified."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The plot contains no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The negatives are arrest-rate gaps in a public exhibit."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS reporting context for these state rates."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Signed values are dark on white outside the bars."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold North Carolina and Florida finding appears above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The named states have the two largest positive gaps, +178 and +176."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The USArrests analysis has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "This US state-rate chart has no ONS publication context."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the median-relative assault arrest rate per 100,000, selected US states and 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title describes state statistics without a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is public arrest rates without a business reporting scenario."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and dark slate subtitle are on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute style or credit is identified."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line names the AirDesign analysis, USArrests in R datasets and the 50-state median."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "No UK government publication context appears."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The USArrests exhibit has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "No ONS-style standalone chart is identified."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line uses dark slate on white."
+      }
+    },
+    "consulting": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "The subtitle says ‘median state rate’ and the source identifies the median of all 50 states."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "Red bars grow right and green bars left from one shared vertical line."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "The four plus values sit past right ends and the three minus values past left ends."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "+178, +176, +141, +117 and −103, −44, −39 all show explicit signs."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Above-median arrests are red and below-median arrests dark green."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "The unit is arrest-rate difference per 100,000, without percentages relative to the reference."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Bars shrink in absolute gap from 178 at the top to 39 at the bottom."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Florida and its +176 bar share their own row, as do the other six states."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The two states called out by the headline keep their full names in the chart."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The plot's state and number labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Even North Carolina comfortably fits one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The state name column has a flush right edge."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide is a US statistics analysis without UK government credit."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The state categories use their full names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black state labels are on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The horizontal bars show US state rates without an IBCS scenario."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns appear."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "This is a statistical median gap without an IBCS exhibit."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "A reference baseline appears without a line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The values belong to a general-audience public statistic."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The display is a public state-rate comparison without IBCS framing."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "All signed values appear in dark type on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold first line identifies the chart finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "North Carolina and Florida lead the positive bars with +178 and +176."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS context around the US arrest analysis."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS-style publication is indicated."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies assault arrests versus median, selected US states, 1973 and per 100,000 residents."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no architecture diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The headline compares public arrest rates."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black title and deep grey subtitle stand on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart credits AirDesign and does not identify an Urban Institute exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies USArrests (R datasets) and AirDesign's comparison with all 50 states."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "It is an analysis of US rates without UK government publication context."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS-style chart is indicated."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit identifies the USArrests analysis without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey attribution is dark enough against the white page."
+      }
+    },
+    "editorial": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "The median state rate is named in the subtitle and the 50-state base in the source."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "Four red and three olive bars meet one shared vertical zero."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "Plus labels extend beyond right tips and minus labels beyond left tips."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "All seven end labels have the correct explicit + or − sign."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Higher assault arrest rates are red and lower ones olive green."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "The gaps are expressed per 100,000 residents, without percent change."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "The displayed gap magnitudes descend from 178 through 176, 141, 117, 103 and 44 to 39."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name and value align with a single horizontal bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "North Carolina and Florida are named consistently in the rows and title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The state labels and signed values use horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No state label needs shortening to fit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The names share a right boundary at the left of the plot."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The exhibit is US arrest data with no UK government framing."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The state names are given in full in this public chart."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark state labels contrast strongly with cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "This horizontal exhibit reports public arrest rates without an IBCS reporting frame."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The marks are horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The rate differences are against a statistical median in a public exhibit."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The only line is the shared baseline."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The negative labels appear in a public statistical chart without an IBCS scenario."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The marks report public rate differences."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The signed values are near-black on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold state finding is the title above the plotting area."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "North Carolina's +178 and Florida's +176 are the largest increases over the median shown."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "This is a US rate exhibit with no ONS identity."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives measure versus median, selected US states, 1973 and per 100,000 residents."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title names a statistical finding without software structure."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The header is about arrest statistics with no IBCS report."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and brown-grey subtitle are on pale cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The AirDesign exhibit has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution names AirDesign's analysis of the R USArrests dataset and its 50-state reference."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "No UK government publication is indicated."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The US data slide has no ONS presentation identified."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit carries no ONS context."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark brown-grey source is on cream."
+      }
+    },
+    "midnight": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "‘Median state rate’ appears under the title and ‘all 50 states’ appears in the source."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "The pink-red and mint bars start at the same vertical line and grow in opposite directions."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "Each signed white value is clear of the tip, on the right for gains and left for shortfalls."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "Plus appears on 178, 176, 141 and 117 and minus on 103, 44 and 39."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "The worse above-median arrest rates are red and the lower rates mint green."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "The rate differences use events per 100,000 residents."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "The seven bars are sorted by descending absolute distance from the reference."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bright state name aligns with one colored bar and its value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's North Carolina and Florida names recur unchanged in the first two rows."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both names and signed values are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The state names fit comfortably."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The state names line up at their right ends."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government context is visible in this US exhibit."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "State rows use their full names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White state text appears on dark navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The horizontal bars are a public statistics exhibit."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The marks show gaps in public arrest rates without an IBCS report."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "One common reference line appears without a line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The negative gaps belong to a public statistics exhibit."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS report or scenario."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White signed values sit clear of the fills on navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The first bold white line states the finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "North Carolina and Florida have the longest above-median bars."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS framing appears on the US arrest chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS-style publication is identified on this exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies assault arrests relative to the median, selected US states, 1973 and per 100,000."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The chart does not depict C4 structure."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title covers US assault arrests without financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and light slate subtitle contrast with navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The slide does not identify an Urban Institute-style exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names AirDesign's analysis of USArrests in R datasets and the median of all 50 states."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This is a US statistic with no UK government publication named."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS chart framing is indicated."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution appears in an AirDesign US exhibit without ONS framing."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is light slate on dark navy."
+      }
+    },
+    "neutral": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Title and subtitle say median and the attribution gives the 50-state scope."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "All bars share the thin grey origin, with positive right and negative left."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "Each number sits beyond its colored bar tip on the indicated side."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "The four positives and three negatives use explicit leading signs."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Red encodes higher assault arrests and blue-green encodes lower."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "The unit is a difference in rates per 100,000 residents."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "The displayed sequence is descending by magnitude: 178, 176, 141, 117, 103, 44 and 39."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State, bar and number share a row for each category."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The top two labels repeat the same state names from the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All the labels read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No state name is too long for the name column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All names are right-aligned at the same x-position."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "It is a US arrest chart without government publishing context from the UK."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "State names appear in full in a general-audience chart."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black state names are on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The horizontal bars show public arrest-rate differences without an IBCS scenario."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no column marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The signed public rates compare with a statistical median outside IBCS reporting."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS context for the three negative rate gaps."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart uses nonfinancial rate differences."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "All seven numbers are dark against the white outside the bars."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold North Carolina and Florida headline is distinct at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The pictured +178 and +176 are higher than all other displayed gaps."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS framing accompanies this US state comparison."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS-specific presentation is identified."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the measure, selected US states, 1973 and per-100,000 unit."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no architecture exhibit."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title covers public safety statistics."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Headline and subtitle are dark ink on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The source identifies AirDesign without Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names USArrests, R datasets, the analysis author and reference."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "No UK government publication context is present."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "No ONS exhibit is indicated."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS context."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark grey attribution sits on white."
+      }
+    },
+    "technical": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "The title and subtitle name the median state rate and the source says all 50 states."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "Rightward red and leftward teal bars emanate from one line."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "All signed labels are just past the bar ends away from zero."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "Each positive value has + and each negative value has −."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Red identifies the four above-median rates and dark blue-green the three lower rates."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "These are per-100,000 rate differences instead of percentages of the median."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "The first gap magnitude is 178 and every subsequent magnitude decreases down to 39."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "A single state label and signed value align with each bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "North Carolina and Florida retain the full wording of the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "State names and values are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All seven state names fit without abbreviation."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The right ends of all seven state labels line up."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The measure covers US states without UK government context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The category labels use full names in a public statistics exhibit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy names sit on pale grey."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The horizontal bars compare public state rates without an IBCS scenario."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The plot has no vertical columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The marks show statistical median gaps without IBCS reporting."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line-series point labels appear."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains public arrest rates rather than an IBCS report."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The arrested-resident rates do not use IBCS framing."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy numbers appear on the pale grey plot background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The upper bold sentence names the chart finding."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The top two red bars, +178 and +176, support the named finding."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No ONS framing occurs in the US rate comparison."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS-style publication is evident."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies the assault arrest gap, selected US states, 1973 and per 100,000 residents."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "No C4 diagram is present."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title is about arrest rates outside financial reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy and slate text contrast with pale grey."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit identifies an AirDesign analysis without Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source cites USArrests (R datasets), the author and the 50-state median analysis."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The publication context is outside UK government."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The source belongs to a US exhibit without ONS context."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate source type is dark on pale grey."
+      }
+    }
+  }
+}

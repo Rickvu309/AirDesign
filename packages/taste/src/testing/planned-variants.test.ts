@@ -17,15 +17,8 @@ const planned: readonly (readonly [string, string])[] = [
   ["list", "number"],
 ]
 
-const unbuilt = [
-  ["bar", "grouped"],
-  ["bar", "stacked"],
-  ["column", "grouped"],
-  ["stacked-column", "100%"],
-]
-
-it("declares every planned variant outside the shrinking list of unbuilt variants", () => {
-  expect(planned.filter(([block, variant]) => !variantsOf(block).includes(variant))).toEqual(unbuilt)
+it("declares every planned variant", () => {
+  expect(planned.filter(([block, variant]) => !variantsOf(block).includes(variant))).toEqual([])
 })
 
 it("keeps the chevron steps and their details aligned within the process card's ranges", () => {

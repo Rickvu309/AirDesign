@@ -1,8 +1,8 @@
 {
   "block": "pie",
   "variant": "pie",
-  "definition": "sha256:5a74ef89ba0be226592ca69a690de0dc3905a5767604bc4579bb6c64dfa72169",
-  "checklist": "sha256:a56369a3c630b166f680e74d0632c0cbb0a3d374c4ef7f73a4abf4d766c061cd",
+  "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+  "checklist": "sha256:7436bbf5ebcbaa8d6b856514b8261ac2d434b002e53fd45a6242d08146b89e81",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -12,589 +12,709 @@
     "clinical": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Slices 54%, 21%, 15%, 10% sum to 100% of group revenue; all values are shares, none over 100%."
+        "evidence": "Died 67.7% + Survived 32.3% = 100.0% of the 2,201 people aboard, no rate and nothing left out"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices: Cloud, Licences, Services, Support; no tiny parts dropped."
+        "evidence": "Two slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Blue Cloud slice at 54% is far larger than the grey 21/15/10% slices."
+        "evidence": "Blue Died slice at 67.7% is more than double the 32.3% Survived slice"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Cloud starts at 12 o'clock and runs clockwise to Licences, Services, Support in descending size; no Other needed."
+        "evidence": "The larger Died slice starts at 12 o'clock and runs clockwise, then the smaller Survived slice, no Other needed"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Each slice has its name beside it on a leader line; there is no colour key."
+        "evidence": "Each slice named by a leader-line label (67.7% Died, 32.3% Survived), no key"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Bold 54%, 21%, 15% and 10% are printed beside each slice."
+        "evidence": "Both slices have their percentage printed"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "Subtitle reads 'Share of group revenue by product line, 2026, %' giving whole, unit and period."
+        "evidence": "Subtitle states the whole: all 2,201 people aboard the Titanic, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One pie only on the slide."
+        "evidence": "One pie only"
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels Cloud, Licences, Services, Support sit on leader lines touching their own slices."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use plain product-line terms consistent with the subtitle 'product line' and headline 'Cloud'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are set horizontally."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "All category names are single short words, none long."
+        "evidence": "No horizontal bars"
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "Pie chart, no horizontal bars."
+        "evidence": "No vertical columns"
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Not a UK government chart; labels are sans serif anyway."
+        "evidence": "No variance marks"
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "Not a technical figure and no abbreviations in the labels."
+        "evidence": "Not a line chart"
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Near-black label text on white, well above 4.5:1; no text sits on slices."
+        "evidence": "Values like 67.7% have three digits; 2,201 in the subtitle is a plain whole number"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black values on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Cloud is now over half of revenue' above the pie."
+        "evidence": "Bold title About two in three people aboard the Titanic died"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states Cloud is over half, matching the 54% slice."
+        "evidence": "67.7% died, which is about two in three, as the title says"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Headline has seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (title is 10 words)"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with the key subject 'Cloud'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (share of group revenue), breakdown, year 2026 and unit %."
+        "evidence": "Subtitle names the measure (survival outcomes), the population (all 2,201 people aboard the Titanic) and the period (April 1912)"
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "Not a C4 diagram."
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate-grey subtitle on white clear 4.5:1."
+        "evidence": "Near-black title and slate subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white about 7:1"
       }
     },
     "consulting": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "54+21+15+10 = 100% of group revenue, all shares."
+        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices only."
+        "evidence": "Two slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Bright blue Cloud slice covers over half; others are small greys."
+        "evidence": "Bright blue Died slice dominates at 67.7%"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Cloud begins at 12 o'clock and slices descend clockwise: Cloud, Licences, Services, Support."
+        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Names printed beside slices with leader lines, no legend."
+        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Each label carries its bold percentage."
+        "evidence": "Both percentages printed"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "Subtitle 'Share of group revenue by product line, 2026, %' names the whole, period and unit."
+        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "A single pie."
+        "evidence": "One pie only"
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leader lines connect each label to its slice."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms matching the subtitle and headline wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels are horizontal."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No long category names."
+        "evidence": "No horizontal bars"
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No horizontal bars."
+        "evidence": "No vertical columns"
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Not a UK government chart."
+        "evidence": "No variance marks"
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "Not technical; no abbreviations."
+        "evidence": "Not a line chart"
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Black text on white background, high contrast."
+        "evidence": "Three-digit values like 67.7%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top-left of the chart."
+        "evidence": "Bold navy title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "'Cloud is now over half of revenue' matches the 54% slice."
+        "evidence": "67.7% died, about two in three"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key subject Cloud comes first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle states measure, split, 2026 and %."
+        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "Not a C4 diagram."
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and mid-grey subtitle on white are above 4.5:1."
+        "evidence": "Dark title, grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
       }
     },
     "editorial": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Shares 54, 21, 15, 10 total 100% of group revenue."
+        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices."
+        "evidence": "Two slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Rust-red Cloud slice at 54% dominates three greys."
+        "evidence": "Rust Died slice dominates at 67.7%"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Cloud starts at 12 o'clock, then Licences, Services, Support clockwise in descending size."
+        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Slices named on leader lines; no key."
+        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "54%, 21%, 15%, 10% shown with each name."
+        "evidence": "Both percentages printed"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "Subtitle gives group revenue, product line, 2026, %."
+        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One pie."
+        "evidence": "One pie only"
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is joined to its slice by a leader line."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain product names matching the subtitle's 'product line'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "Only short single-word categories."
+        "evidence": "No horizontal bars"
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No bars."
+        "evidence": "No vertical columns"
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Not a UK government chart."
+        "evidence": "No variance marks"
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No abbreviations, not technical."
+        "evidence": "Not a line chart"
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Dark text on cream background, strong contrast."
+        "evidence": "Three-digit values like 67.7%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black on cream"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title above the subtitle."
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline says Cloud is over half, which the pie shows."
+        "evidence": "67.7% died, about two in three"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with 'Cloud'."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, product-line split, 2026 and unit."
+        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "Not a C4 diagram."
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title and brown-grey subtitle on cream stay above 4.5:1."
+        "evidence": "Near-black title, warm grey subtitle on cream"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5.5:1"
       }
     },
     "midnight": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "54, 21, 15 and 10 percent add to 100% of group revenue."
+        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices."
+        "evidence": "Two slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Light blue Cloud slice dominates over dark grey slices."
+        "evidence": "Light blue Died slice dominates at 67.7%"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Cloud from 12 o'clock clockwise, then Licences, Services, Support, largest to smallest."
+        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Names beside slices with leader lines; no legend."
+        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Each label has its bold percentage."
+        "evidence": "Both percentages printed"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "Subtitle 'Share of group revenue by product line, 2026, %'."
+        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One pie."
+        "evidence": "One pie only"
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leader lines tie each label to its slice."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use plain terms consistent with the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels horizontal."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "All names are short."
+        "evidence": "No horizontal bars"
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No bars."
+        "evidence": "No vertical columns"
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Not a UK government chart."
+        "evidence": "No variance marks"
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No abbreviations."
+        "evidence": "Not a line chart"
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "White labels on navy background, very high contrast."
+        "evidence": "Three-digit values like 67.7%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white on dark navy"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title at top-left."
+        "evidence": "White bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states Cloud is over half, as the 54% slice shows."
+        "evidence": "67.7% died, about two in three"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key subject 'Cloud' first."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, split, year and unit."
+        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "Not a C4 diagram."
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on dark navy exceed 4.5:1."
+        "evidence": "White title and light blue-grey subtitle on dark navy"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark navy about 8:1"
       }
     },
     "neutral": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Four shares sum to 100% of group revenue."
+        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices."
+        "evidence": "Two slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Blue Cloud slice is more than half; others grey and small."
+        "evidence": "Blue Died slice dominates at 67.7%"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Cloud at 12 o'clock then clockwise Licences, Services, Support in descending order."
+        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Names printed next to slices with leader lines."
+        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "54%, 21%, 15%, 10% printed."
+        "evidence": "Both percentages printed"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "Subtitle names group revenue, 2026 and %."
+        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "Single pie."
+        "evidence": "One pie only"
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label has a leader line to its slice."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain product terms matching the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No long names."
+        "evidence": "No horizontal bars"
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No bars."
+        "evidence": "No vertical columns"
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Not a UK government chart."
+        "evidence": "No variance marks"
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No abbreviations."
+        "evidence": "Not a line chart"
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Black text on white."
+        "evidence": "Three-digit values like 67.7%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black on white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title at top-left."
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline matches the visible 54% Cloud share."
+        "evidence": "67.7% died, about two in three"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "'Cloud' leads the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, split, period and unit."
+        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "Not a C4 diagram."
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title, grey subtitle on white, above 4.5:1."
+        "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
       }
     },
     "technical": {
       "pie-one-total": {
         "answer": "yes",
-        "evidence": "Shares 54, 21, 15, 10 add to 100% of group revenue."
+        "evidence": "67.7% + 32.3% = 100.0% of 2,201 people"
       },
       "pie-slice-count": {
         "answer": "yes",
-        "evidence": "Four slices."
+        "evidence": "Two slices"
       },
       "pie-dominant": {
         "answer": "yes",
-        "evidence": "Dark blue Cloud slice dominates the grey slices."
+        "evidence": "Dark blue Died slice dominates at 67.7%"
       },
       "pie-order": {
         "answer": "yes",
-        "evidence": "Cloud starts at 12 o'clock; clockwise Licences, Services, Support descending."
+        "evidence": "Larger Died slice from 12 o'clock clockwise, then Survived"
       },
       "pie-direct-names": {
         "answer": "yes",
-        "evidence": "Names on leader lines, no key."
+        "evidence": "Leader-line labels name both slices"
       },
       "pie-values": {
         "answer": "yes",
-        "evidence": "Every slice label includes its percentage."
+        "evidence": "Both percentages printed"
       },
       "pie-names-whole": {
         "answer": "yes",
-        "evidence": "Subtitle 'Share of group revenue by product line, 2026, %'."
+        "evidence": "Subtitle states all 2,201 people aboard the Titanic, April 1912"
       },
       "pie-single": {
         "answer": "yes",
-        "evidence": "One pie."
+        "evidence": "One pie only"
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Leader lines connect labels to slices."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms consistent with subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
+      "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No long names."
+        "evidence": "No horizontal bars"
       },
-      "label-bar-category-alignment": {
+      "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No bars."
+        "evidence": "No vertical columns"
       },
-      "label-sans-serif": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Not a UK government chart."
+        "evidence": "No variance marks"
       },
-      "label-new-abbreviations": {
+      "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No abbreviations."
+        "evidence": "Not a line chart"
       },
-      "label-contrast": {
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Dark navy text on near-white, high contrast."
+        "evidence": "Three-digit values like 67.7%"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black on near-white"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title above subtitle."
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline states Cloud over half, shown by 54% slice."
+        "evidence": "67.7% died, about two in three"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with Cloud."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, breakdown, 2026, %."
+        "evidence": "Subtitle gives measure, population of 2,201 and April 1912"
       },
       "header-scope": {
         "answer": "n/a",
-        "evidence": "Not a C4 diagram."
+        "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
         "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on near-white above 4.5:1."
+        "evidence": "Dark title and slate subtitle on near-white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 7:1"
       }
     }
   }

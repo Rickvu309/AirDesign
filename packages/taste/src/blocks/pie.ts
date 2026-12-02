@@ -102,11 +102,11 @@ export const pie = defineBlock({
       },
       children: side.map(({ name, printed, at }) =>
         kit.part(
-          "label",
+          "value-label",
           {
             name: `Name: ${keys[at]!}`,
             text: name === focus ? `**${printed} ${name}**` : `**${printed}** ${name}`,
-            size: "caption",
+            fit: "wrap",
             side: beside,
           },
           { plot: { x: [0, 1], y: heights.get(at)! } },
@@ -150,12 +150,12 @@ export const pie = defineBlock({
     return chartFrame(
       "Pie chart",
       "{layout.region.pie.w}",
-      { title, subtitle, source },
+      { title, subtitle, source, sourceBeforeNote: true },
       {
         type: "frame",
         name: "Plot",
         props: {
-          sizing: { w: "fill", h: "fill" },
+          sizing: { w: "fill", h: source.trim() === "" ? "fill" : "hug" },
           layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-center" },
         },
         children: [

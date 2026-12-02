@@ -1,0 +1,913 @@
+{
+  "block": "bar",
+  "variant": "grouped",
+  "definition": "sha256:7d594c730eebdbc84c4af6189b4ee2a13bfefa568107dbdeb2019281072fd98c",
+  "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run Nevada 46.0, California 40.6, Florida 31.9, North Carolina 16.1, largest to smallest by rape rate"
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat horizontal bars with square ends, no shadow or perspective"
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Dark navy marks Rape and pale blue marks Murder in every cluster, matching the title's rape-over-murder finding; no stray single-bar accent"
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Rape and Murder bars for the same state sit together in one cluster, which is the comparison the title makes"
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Gap inside a cluster is about 4px (448 to 452) and between clusters about 32px (499 to 531)"
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Bars are grouped, not stacked"
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars"
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stacked chart"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names sit level with each cluster; Rape and Murder are named inside the Nevada bars and the colours repeat"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "In-bar labels Rape and Murder match the subtitle's murder and rape arrests"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names; North Carolina is the longest and shown whole"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State labels all end at x=266, a shared right edge beside the axis"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (US data); labels are sans serif anyway"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no invented abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Rape on dark navy, dark Murder on light blue, slate state names on white, all above 4.5:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Every positive value (46.0, 12.2, 40.6 and so on) sits to the right of its bar end"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "Values have at most three digits, one decimal, such as 46.0 and 9.0"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black value labels on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title Rape arrest rates exceeded murder arrest rates in all four states"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states a finding the bars confirm: rape rate above murder rate in all four states (46.0 vs 12.2, 40.6 vs 9.0, 31.9 vs 15.4, 16.1 vs 13.0)"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (title is 11 words anyway)"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (arrests per 100,000 residents), coverage (four US states) and period (1973)"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and slate subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit (a source line is present anyway)"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names R datasets, USArrests (1973 state arrest rates)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white, about 7:1"
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Nevada 46.0, California 40.6, Florida 31.9, North Carolina 16.1, ranked largest to smallest"
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat square-ended bars, no shadow"
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Dark blue is Rape and light periwinkle is Murder throughout, consistent with the rape-over-murder title"
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Rape and Murder for each state are adjacent in one cluster"
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "About 4px inside a cluster (455 to 459) versus about 30px between clusters (506 to 536)"
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Grouped, not stacked"
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars"
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not 100% stacked"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names beside clusters; Rape and Murder named in the Nevada cluster"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder match the subtitle wording"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State labels share a right edge at x=266"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark blue, near-black on light periwinkle, grey state names on white about 5.7:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All positive values right of bar ends"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "At most three digits with one decimal"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title at the top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states rape rates exceeded murder rates in all four states, true in each cluster"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (per 100,000 residents), four US states, 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and grey subtitle on white, subtitle about 5.7:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names R datasets, USArrests (1973 state arrest rates)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Nevada, California, Florida, North Carolina descending from 46.0 to 16.1"
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat bars with square ends, no shadows"
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Dark brown is Rape and tan is Murder in every cluster, serving the title's comparison"
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Rape and Murder for each state sit in one cluster"
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "About 4px within a cluster versus about 30px between clusters"
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Grouped, not stacked"
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars"
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not 100% stacked"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names beside clusters, series named inside Nevada bars"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder match the subtitle terms"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State labels share a right edge at x=270"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark brown, dark on tan about 7:1, warm grey state names on cream about 5.5:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All positive values right of bar ends"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "At most three digits with one decimal"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on cream"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding the bars show"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, four US states and 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title, warm grey subtitle on cream above 4.5:1"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names R datasets, USArrests (1973 state arrest rates)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5.5:1"
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Nevada to North Carolina from 46.0 down to 16.1"
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat square-ended bars, no effects"
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Light periwinkle is Rape and dark slate blue is Murder throughout; the accent is on rape, as the title is"
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Rape and Murder per state paired in one cluster"
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "About 4px within a cluster versus about 30px between"
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Grouped, not stacked"
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars"
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not 100% stacked"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names beside clusters, series named in the Nevada bars"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder match the subtitle terms"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State labels share a right edge at x=273"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light periwinkle, white on dark slate blue, light grey state names on dark navy all above 4.5:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All positive values right of bar ends"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "At most three digits with one decimal"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding the bars show"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, four US states and 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light blue-grey subtitle on dark navy"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names R datasets, USArrests (1973 state arrest rates)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark navy about 8:1"
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Nevada to North Carolina descending 46.0 to 16.1"
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat square-ended bars"
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Dark navy is Rape and light periwinkle is Murder consistently, matching the title"
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Rape and Murder per state in one cluster"
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "About 4px within versus about 32px between clusters"
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Grouped, not stacked"
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars"
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not 100% stacked"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names by clusters, series named in Nevada bars"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder match the subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State labels share a right edge at x=270"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on navy, dark on light periwinkle, grey state names on white about 5.7:1"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All positive values right of bar ends"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "At most three digits with one decimal"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding the bars show"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, four US states and 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names R datasets, USArrests (1973 state arrest rates)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Nevada 46.0 down to North Carolina 16.1"
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat square-ended bars"
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Dark navy is Rape and muted blue is Murder throughout, matching the title"
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Rape and Murder per state in one cluster"
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "About 4px within versus about 32px between clusters"
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Grouped, not stacked"
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars"
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not 100% stacked"
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names by clusters, series named in Nevada bars"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder match the subtitle"
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal"
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names"
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State labels share a right edge at x=278"
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure in the rule's sense; no abbreviations"
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark navy, dark on muted blue about 6:1, slate state names on near-white"
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All positive values right of bar ends"
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns"
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks"
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart"
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values"
+      },
+      "value-label-number-precision": {
+        "answer": "yes",
+        "evidence": "At most three digits with one decimal"
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black on near-white"
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top"
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the finding the bars show"
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, four US states and 1973"
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram"
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on near-white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names R datasets, USArrests (1973 state arrest rates)"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 7:1"
+      }
+    }
+  }
+}

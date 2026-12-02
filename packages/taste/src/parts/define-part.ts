@@ -8,11 +8,15 @@ import {
   type TemplateNode,
 } from "../block-tree.js"
 
+import type { LegendEntry, LegendGroups, LegendPlacement } from "./legend.js"
+
 type PartSchema = Schema & { readonly emphasis: typeof emphasis }
 
 export type Group = "text" | "container" | "mark" | "scale" | "connector" | "annotation" | "wayfinding" | "media"
 
 export type Kit = {
+  readonly legendNames: (entries: readonly LegendEntry[], groups: LegendGroups) => LegendPlacement
+  readonly labelSize: (text: string) => { readonly w: number; readonly h: number }
   readonly number: (reference: `{${string}}`) => number
   readonly part: (name: string, props?: Readonly<Record<string, unknown>>, place?: Place) => PartNode
 }

@@ -1,17 +1,9 @@
+import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { isStrong, rampFill, rampSteps } from "../ramps.js"
-import {
-  chartFrame,
-  digitsOf,
-  shown,
-  subtitleMeaning,
-  suffixMeaning,
-  swatchKey,
-  titleMeaning,
-  valueLabels,
-} from "./chart.js"
+import { chartFrame, plotLabelHeight, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
@@ -24,6 +16,8 @@ const ticks = {
   at: fractions,
   printed: fractions.map((value) => `${String(value * fixedFacts.percentPerWhole)}%`),
 } as const
+const axisTicks = (prefix: string) =>
+  ticks.at.map((at, index) => ({ at, text: ticks.printed[index]!, name: `${prefix} ${String(index + 1)}` }))
 const advice = "Combine small groups or components as Other, or use stacked columns when only the shares matter."
 
 export const mekko = defineBlock({
@@ -93,15 +87,36 @@ export const mekko = defineBlock({
     const colors = components.map((_, at) =>
       rampFill("sequential", rampSteps[lastStep - Math.round((at * lastStep) / (components.length - 1))]!),
     )
-    const key = swatchKey(
-      components.map((words, at) => ({
-        words,
-        key: partKeys[at]!,
-        name: `Component: ${partKeys[at]!}`,
-        swatch: { ramp: colors[at]! },
-      })),
-      kit,
-    )
+    const entries = components.map((words, at) => ({
+      part: "segment" as const,
+      words,
+      key: partKeys[at]!,
+      label: `Component: ${partKeys[at]!}`,
+      props: { ramp: colors[at]! },
+    }))
+    const plotW = kit.number("{layout.region.stack.w}")
+    const plotH = plotLabelHeight(kit)
+    let edge = 0
+    const anchors = ordered.map(({ amounts, total: group }) => {
+      const width = group / total
+      const x = edge + width * half
+      edge += width
+      let y = 1
+      return amounts.map((value, at): LegendAnchor => {
+        const share = value / group
+        const centre = y - share * half
+        y -= share
+        return {
+          place: { plot: { x, y: centre } },
+          w: width * plotW,
+          h: share * plotH,
+          text: `${components[at]!}  ${String(Math.round(share * fixedFacts.percentPerWhole))}%`,
+          side: "inside",
+          on: isStrong(colors[at]!) ? "accent" : "page",
+        }
+      })
+    })
+    const { key, labels, group: namedGroup } = kit.legendNames(entries, anchors)
     let left = 0
     const plot = {
       type: "frame",
@@ -132,7 +147,7 @@ export const mekko = defineBlock({
               const ramp = colors[j]!
               return [
                 kit.part("segment", { name: `Segment: ${part}`, ramp, on: "segment" }, { plot: { x, y: [top, high] } }),
-                ...(share < labelHeight || left - from < labelWidth
+                ...(i === namedGroup || share < labelHeight || left - from < labelWidth
                   ? []
                   : [
                       kit.part(
@@ -169,21 +184,14 @@ export const mekko = defineBlock({
                 ]),
           ]
         }),
-        ...valueLabels(ticks, kit),
-        ...ticks.at.map((tick, i) =>
-          kit.part(
-            "label",
-            {
-              name: `Across tick ${String(i + 1)}`,
-              text: ticks.printed[i],
-              size: "caption",
-              emphasis: "muted",
-              side: "above",
-              fit: "hug",
-            },
-            { plot: { x: tick, y: 1 } },
-          ),
-        ),
+        ...labels,
+        kit.part("value-axis", { name: "Up", ticks: axisTicks("Tick"), side: "left", emphasis: "muted" }),
+        kit.part("value-axis", {
+          name: "Across",
+          ticks: axisTicks("Across tick"),
+          side: "top",
+          emphasis: "muted",
+        }),
       ],
     } satisfies LayoutFrame
     const frame = chartFrame("Mekko", "{layout.region.stack.w}", { title, subtitle, source }, plot, kit, "", key)

@@ -1,767 +1,911 @@
 {
   "block": "treemap",
-  "definition": "sha256:75eba34c6e78a1aefc34abf512d8a81f87671a483ca90e6474ddad23ae745f58",
-  "checklist": "sha256:f00135c5ca9deaaf1acbcc39471e1ef77362b5091fec34547727c9044053b797",
+  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "checklist": "sha256:03e3a092d46184045279cb48db97bc36fa58d62c7aae4ba2568ce48912d577ac",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "Seven boxes 126+78+62+48+36+30+26 add to the stated Total 406; subtitle names online sales by category, FY26, $M; no negatives."
+        "evidence": "Seven boxes are the seven largest states, named in the subtitle; 'Total 1,475' is stated and 566/1,475 = 38%; values 1,474 sum, rounding noted; no negatives."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "Title is about Clothing being 31% of sales, so the point is the largest part and its rough share, not a fine comparison of similar parts."
+        "evidence": "Headline is Alaska's 38% share, shown by the big blue box; the slide does not ask for exact ranking of similar boxes like Arizona 113 vs Nevada 110."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Top row runs Clothing 126, Shoes 78, Home 62, bottom row Beauty 48, Sport 36, Kids 30, Tech 26, so sizes fall from top left to bottom right."
+        "evidence": "Alaska 566 top left, then Texas 262 and California 156; bottom row Montana 146, New Mexico 121, Arizona 113, Nevada 110 falling to bottom right."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "Widest box is Beauty at about 424 by 175 px, roughly 2.4 to 1; every other box is closer to square."
+        "evidence": "Widest ratio is Montana about 367x149 (2.5:1) and Alaska 716x306 (2.3:1); none near 4:1."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "All seven boxes carry name and value at their top left, including the smallest Tech 26; nothing is too small to label so no Other box is needed."
+        "evidence": "Each of the seven boxes has its state name in bold and its value beneath, inside the box; no tiny parts so no Other box is needed."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "Only one level of boxes is drawn, with no nested groups, which is within the two-level limit."
+        "evidence": "Single flat level of seven states, no groups or nesting, so at most two levels holds."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Only Clothing is solid blue and the other six are the same pale grey-blue, so colour picks out the box the title names."
+        "evidence": "Only Alaska, the box the title names, is solid blue; the other six are the same pale grey, so colour has one job."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "Clothing, Shoes, Home, Beauty, Sport, Kids and Tech are product categories with no inherent sequence."
+        "evidence": "The parts are US states, which have no natural sequence a packed layout would scramble."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each box has its category name in bold with the value below it, so the reader knows which part each number belongs to."
+        "evidence": "State name sits at the top left inside its own box, so each label clearly names its box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use the category names the subtitle refers to, and the title says Clothing, matching the Clothing box label."
+        "evidence": "Labels use plain state names and the title and subtitle refer to the same 'states' and 'land area' in everyday terms."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All box labels and values are set in horizontal lines of text."
+        "evidence": "All box labels and values are set horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category name is Clothing; no long names appear, so nothing needs shortening."
+        "answer": "n/a",
+        "evidence": "Longest name is 'New Mexico'; no very long category names exist to shorten."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars; this is a treemap."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and the labels are in a humanist sans serif anyway."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; it is a US land-area treemap (labels are sans serif anyway)."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Box labels are full words; the only abbreviations are FY26 and $M in the subtitle, both standard, none invented to fit."
+        "answer": "n/a",
+        "evidence": "Not a technical figure and the labels contain no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White text on the blue Clothing box measures about 6.4 to 1 and dark slate on the pale boxes about 13 to 1."
+        "evidence": "White on the mid blue Alaska box (about 6:1) and near-black on pale grey boxes (well above 4.5:1)."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars here, so outside bar labels do not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars and not an IBCS exhibit."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns here, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No vertical columns and not an IBCS exhibit."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks on the slide, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "There is no line chart, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values appear, so there is no inconsistent negative formatting."
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit and there are no negative values."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are whole numbers of at most three digits, such as 126 and 26, and the total is 406."
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart; values are already three-digit numbers in thousands of square miles."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value numbers are white on blue at about 6.4 to 1 or dark slate on pale grey at about 13 to 1."
+        "evidence": "Values 566 in white on blue and the others in dark text on pale grey, all above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title reads Clothing alone brings in 31% of online sales above the chart."
+        "evidence": "Bold title 'Alaska accounts for 38% of the seven largest states' land area' sits above the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title states Clothing is 31% of sales, and the Clothing box is the largest and highlighted; 126 of 406 is 31%."
+        "evidence": "Headline states the finding the exhibit shows: Alaska's box is 38% of the total (566 of 1,475)."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The title is eight words long."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (the headline is 11 words in any case)."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with Clothing and the 31% figure, the key information, before the context words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (the title does lead with Alaska and 38%)."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure online sales by category, the unit $M and the period FY26; no place is named but none seems needed."
+        "evidence": "Subtitle gives the measure (land area, thousands of square miles) and coverage (seven largest US states); time period does not apply to land area."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the subtitle still names the measure online sales, unit $M and period FY26, with the online channel as the subject."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title is near-black slate on white at about 14 to 1 and the grey-blue subtitle is about 6.4 to 1."
+        "evidence": "Near-black bold title and slate-grey subtitle on white are well above 4.5:1."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit (a source line is visible anyway)."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names the Statistical Abstract of the United States and the dataset state.x77."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (the provider U.S. Department of Commerce is named anyway)."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (the source does sit directly under the treemap)."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (the source is left aligned anyway)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey source and total notes on white background are well above 4.5:1."
       }
     },
     "consulting": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The seven boxes sum to 406, which is printed as Total 406 under the chart, and the subtitle names online sales by category in $M for FY26."
+        "evidence": "The seven boxes are the seven largest states, named in the subtitle; 'Total 1,475' stated, 566/1,475 = 38%, rounding note covers 1,474 sum."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The headline asks the reader to see that Clothing is about a third of sales; it is a rough-share message, not an exact ranking of close parts."
+        "evidence": "The point is that Alaska is the largest part at 38%; no claim hangs on near-equal boxes such as 113 vs 110."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Clothing 126 sits at top left, then Shoes 78 and Home 62 across, then Beauty 48 down to Tech 26 on the lower row, shrinking toward bottom right."
+        "evidence": "Top row Alaska 566, Texas 262, California 156; bottom row 146, 121, 113, 110, shrinking toward bottom right."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "The most elongated box is Beauty, about 424 by 175 px (2.4 to 1), well under four to one."
+        "evidence": "Alaska about 716x301 (2.4:1), Montana about 367x147 (2.5:1); every labelled box is well under 4:1."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "Every box shows name and number inside at the top left, even the smallest, Tech 26, so no Other box is needed."
+        "evidence": "Every box shows state name and number inside at top left; no parts small enough to need an Other box."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "A single flat layer of boxes, no group headings, so well within two levels."
+        "evidence": "One flat level of states with no groups or nesting."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "One saturated blue marks Clothing, the box the title names, and the remaining six boxes are a uniform light grey."
+        "evidence": "Only Alaska, which the title names, is bright blue; the other six are uniform light grey."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "Product categories such as Shoes, Home and Beauty have no built-in order for the packing to scramble."
+        "evidence": "US states have no inherent order that packing would scramble."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold category names sit directly above their values inside each box, so each number is tied to one category."
+        "evidence": "Each state name is printed in its own box so the reader knows what the box is."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Box names such as Clothing match the word used in the title, and the subtitle says categories."
+        "evidence": "State names match the 'states' and 'land area' wording in the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text inside the boxes runs horizontally."
+        "evidence": "All labels and values run horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is long; the longest is Clothing."
+        "answer": "n/a",
+        "evidence": "No long category names; 'New Mexico' is the longest."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "There are no horizontal bars, so this rule is not in play."
+        "answer": "n/a",
+        "evidence": "No horizontal bars in a treemap."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The slide is not a UK government chart; the labels are in a clean sans serif regardless."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (labels are sans serif regardless)."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Labels are plain words; FY26 and $M in the subtitle are common conventions and nothing is abbreviated to make a label fit."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations in labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on the bright blue box measures about 5.7 to 1 and near-black navy on the light grey boxes about 15 to 1."
+        "evidence": "White on vivid blue Alaska box is about 5.7:1; near-black text on light grey boxes is far above 4.5:1."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bar chart on the slide, so not applicable."
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No column chart on the slide, so not applicable."
+        "answer": "n/a",
+        "evidence": "No columns; not IBCS."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks are drawn, so not applicable."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is shown, so not applicable."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All values are positive, so no negative formatting issue arises."
+        "answer": "n/a",
+        "evidence": "Not IBCS; all values positive."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are short whole numbers of three digits or fewer, in $M as the subtitle states."
+        "answer": "n/a",
+        "evidence": "Not IBCS; values are three-digit thousands anyway."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Numbers are white on the blue box at about 5.7 to 1 and dark navy on light grey at about 15 to 1."
+        "evidence": "Values are white on blue (about 5.7:1) or near-black on light grey, both pass 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold navy headline sits above the treemap."
+        "evidence": "Bold title 'Alaska accounts for 38% of the seven largest states' land area' above the boxes."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Clothing alone brings in 31% of online sales is visible as the large highlighted box, 126 of the 406 total."
+        "evidence": "Title states Alaska is 38% of the area, which the large blue box shows (566 of 1,475)."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has eight words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (11 words anyway)."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Clothing and 31% come in the first words of the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle states the measure, online sales by category, the unit $M and the period FY26; geography is not given but nothing suggests it is needed."
+        "evidence": "Subtitle gives measure and unit (land area, thousands of square miles) and coverage (seven largest US states); no period applies."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here, so the rule is not relevant."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit, and the subtitle still gives measure, unit $M and FY26 period for the online channel."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Navy title on white is about 17 to 1 and the mid-grey subtitle on white is about 5.8 to 1."
+        "evidence": "Black title and mid-grey subtitle on white, both above 4.5:1."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit (a source line appears anyway)."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Statistical Abstract of the United States and state.x77 dataset."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (U.S. Department of Commerce is named anyway)."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source and total lines on white background clear 4.5:1 (about 5.7:1)."
       }
     },
     "editorial": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The seven boxes add up to the printed Total 406, the subtitle names online sales by category, FY26, $M, and all values are positive."
+        "evidence": "Boxes are the seven largest states named in the subtitle; 'Total 1,475' is stated and 38% matches 566/1,475; rounding note explains the 1,474 sum."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The story is that one category, Clothing, takes about 31%, which is a largest-part, rough-share point."
+        "evidence": "Message is Alaska's dominant share, shown by the rust box about twice Texas; no fine comparison is required."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Reading from top left, 126, 78, 62 on the first row and 48, 36, 30, 26 on the second, each smaller than the last."
+        "evidence": "Alaska 566, Texas 262, California 156 across the top; 146, 121, 113, 110 below, falling toward bottom right."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "Beauty is the longest at roughly 2.4 times as wide as tall; no box nears four to one."
+        "evidence": "Largest aspect ratios are about 2.3:1 (Alaska) and 2.5:1 (Montana), under 4:1."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "Name and figure appear inside all seven boxes, down to Tech 26; no part is unlabelled so no Other box is needed."
+        "evidence": "Each box has bold state name and value inside; nothing too small to label."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "The treemap has one flat level with no group labels."
+        "evidence": "Flat single level, no groups."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Only Clothing is rust-coloured; the other six are one muted beige, so colour only singles out the box the title names."
+        "evidence": "Alaska alone in rust red, the box the headline names; the six others are one beige tone."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "The parts are retail categories with no inherent order such as years or steps."
+        "evidence": "States carry no natural order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each box names its category in bold with the value under it, so the reader can tell what each figure refers to."
+        "evidence": "Names sit inside their own boxes at the top left."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Clothing in the box and in the title is the same word, and the subtitle uses the plain word category."
+        "evidence": "Plain state names, consistent with 'states' and 'land area' in the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No rotated text; every label reads left to right."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short single words, so none needs shortening."
+        "answer": "n/a",
+        "evidence": "No long category names present."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide has no horizontal bars, so the rule does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; box labels are in a sans serif face."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (a sans serif is used anyway)."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No label is abbreviated; FY26 and $M are standard shorthand in the subtitle, not invented."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations in labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Cream text on the rust box is about 5.3 to 1 and near-black on beige about 13 to 1."
+        "evidence": "White on rust Alaska box about 5.7:1; near-black on beige boxes very high."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "There are no bars, so this does not apply."
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "There are no columns, so this does not apply."
+        "answer": "n/a",
+        "evidence": "No columns; not IBCS."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is drawn, so this does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart appears, so this does not apply."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Every value is positive, so negatives are not shown."
+        "answer": "n/a",
+        "evidence": "Not IBCS and no negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values like 126, 78 and 26 are at most three digits with no decimals."
+        "answer": "n/a",
+        "evidence": "Not IBCS; values are at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The Clothing value is cream on rust at about 5.3 to 1 and the others are near-black on beige at about 13 to 1."
+        "evidence": "White value on rust and dark values on beige both exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold headline Clothing alone brings in 31% of online sales sits above the treemap."
+        "evidence": "Bold title is clearly visible above the treemap."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline claim is shown by the big rust Clothing box, 126 of 406, about 31%."
+        "evidence": "Title says Alaska is 38% of the seven largest states' land area, which is what the big rust box shows."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words in the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key facts, Clothing and 31%, are at the start of the headline."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle supplies the measure online sales by category, the unit $M and FY26; no geography is stated and none seems required."
+        "evidence": "Subtitle names the measure and unit (land area, thousands of square miles) and the coverage (seven largest US states); no time period applies."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "This slide is not a C4 diagram, so the rule is moot."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, but the subtitle gives measure, unit and period for the online channel anyway."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on cream is about 15 to 1 and the brown-grey subtitle about 6.0 to 1."
+        "evidence": "Near-black title on cream and warm grey subtitle (about 5:1) on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit (a source line is shown anyway)."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the Statistical Abstract of the United States and state.x77."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart (provider named anyway)."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey source and total lines on cream measure about 5:1, above 4.5:1."
       }
     },
     "midnight": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The boxes sum to 406, which the slide states as Total 406; the subtitle names the whole as online sales by category in FY26, $M; no negatives."
+        "evidence": "Seven boxes are the seven largest states named in the subtitle; 'Total 1,475' stated and 38% = 566/1,475; rounding note covers 1,474 sum."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The title points at the single largest part, Clothing at 31%, so the message is a rough share rather than an exact comparison of similar parts."
+        "evidence": "The point is Alaska's large share; the light blue box dominates and no exact comparison of near-equal boxes is asked."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Clothing 126 is top left, the first row falls to Shoes 78 then Home 62, and the second row goes 48, 36, 30, 26."
+        "evidence": "Alaska 566 top left, Texas 262, California 156; bottom row 146 to 110 falling toward bottom right."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "Aspect ratios run from about 0.9 to 2.4; the longest, Beauty, is far from four to one."
+        "evidence": "Boxes run from about 1:1 to 2.5:1 (Montana, Alaska 2.3:1); none near 4:1."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "All seven boxes carry a name and number inside, including Tech 26; nothing needs merging into Other."
+        "evidence": "Name and value appear inside all seven boxes; no tiny parts."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "Only one level of boxes appears, with no groups drawn."
+        "evidence": "One flat level, no groups."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Clothing is a light blue on the dark slide and the other six boxes share one dark navy, so colour only emphasises the title's subject."
+        "evidence": "Only Alaska, which the title names, is light blue; the six others are one muted dark navy."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "Categories such as Shoes, Home and Kids carry no natural sequence."
+        "evidence": "US states have no natural order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each category name sits above its value inside its own box, so the target of each number is clear."
+        "evidence": "Each state name sits in its own box, top left."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Box names are plain category words, and Clothing matches the title's wording."
+        "evidence": "State names and 'land area' wording match the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are set horizontally."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is long, so no shortening is needed."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so this does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels use a sans serif face in any case."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Box labels have no abbreviations; FY26 and $M in the subtitle are ordinary conventions."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; labels have no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy on the light blue Clothing box is about 6.7 to 1 and near-white on the dark boxes about 14 to 1."
+        "evidence": "Dark navy text on light blue Alaska box about 6.5:1; white text on dark navy boxes about 14:1."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "There are no bars, so not applicable."
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "There are no columns, so not applicable."
+        "answer": "n/a",
+        "evidence": "No columns; not IBCS."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks, so not applicable."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart, so not applicable."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values are present."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "All values are whole numbers of three digits or fewer."
+        "answer": "n/a",
+        "evidence": "Not IBCS; values are three digits at most."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 126 is dark navy on light blue at about 6.7 to 1 and the other values are near-white on dark navy at about 14 to 1."
+        "evidence": "Values are dark on light blue and white on dark navy, both well above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A white bold title sits at the top left of the chart area."
+        "evidence": "Bold white title above the boxes."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline says Clothing alone is 31% of online sales, and the lit-up Clothing box at 126 of 406 shows exactly that."
+        "evidence": "Title says Alaska is 38% of the seven largest states' land area, matching the dominant box (566 of 1,475)."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words long."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Clothing and 31% come first in the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the measure online sales by category, unit $M and period FY26; geography is absent but not obviously needed."
+        "evidence": "Subtitle names measure and unit and the coverage of seven largest US states; time period not applicable."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule has nothing to judge."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, though the subtitle still carries the measure, unit $M and period FY26 for online sales."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-white title on dark navy is about 16.7 to 1 and the grey-blue subtitle about 7.4 to 1."
+        "evidence": "White title and light grey-blue subtitle on near-black navy exceed 4.5:1."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit (a source line is present anyway)."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Statistical Abstract of the United States and state.x77."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue source and total lines on dark navy are about 7:1."
       }
     },
     "neutral": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The seven box values add to 406, matching the Total 406 line, and the subtitle says online sales by category, FY26, $M; none is negative."
+        "evidence": "Seven boxes are the seven largest states per the subtitle; 'Total 1,475' stated and 566/1,475 = 38%; rounding noted; no negatives."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The slide is about one dominant part, Clothing, taking 31%, not about telling apart parts of similar size."
+        "evidence": "Headline is Alaska's rough share, clear from the large blue box; no exact ranking of close boxes is needed."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Biggest box Clothing is at top left, then 78 and 62 on the same row, then 48, 36, 30, 26 on the next row, getting smaller to the bottom right."
+        "evidence": "Top row 566, 262, 156 then bottom row 146, 121, 113, 110, descending to bottom right."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "No box is more than about 2.4 times as long as wide, the widest being Beauty."
+        "evidence": "Widest boxes are Alaska about 2.3:1 and Montana about 2.5:1, under the 4:1 limit."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "Each of the seven boxes holds its name and value, so no unlabelled sliver or Other box is needed."
+        "evidence": "Each of seven boxes carries name and value inside; no Other box needed."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "The chart is a single level of parts, no nested groups."
+        "evidence": "Only one level of states, no groups."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Clothing alone is mid blue while the six others are the same pale grey, so colour marks the box the title names."
+        "evidence": "Only Alaska, named in the title, is royal blue; the others are one pale grey."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "Retail categories are not a time or age sequence."
+        "evidence": "States have no natural sequence."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bold name over value in each box makes it clear which category each figure belongs to."
+        "evidence": "State names are inside their own boxes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The same plain word Clothing is used in the title and the box, and the subtitle speaks of categories."
+        "evidence": "Plain state names agree with 'states' and 'land area' in the title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label reads horizontally."
+        "evidence": "All text is set horizontally."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "All names are short; the longest is Clothing."
+        "answer": "n/a",
+        "evidence": "No long names; 'New Mexico' is the longest."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide has no bars with side labels, so the rule is not triggered."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; labels are sans serif anyway."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Labels are written out; FY26 and $M in the subtitle are standard shorthand and not invented for fit."
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on the mid blue box is about 5.9 to 1 and near-black on the pale boxes about 16 to 1."
+        "evidence": "White on royal blue about 5.8:1; near-black on pale grey far above 4.5:1."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars to place outside labels on."
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns to place outside labels on."
+        "answer": "n/a",
+        "evidence": "No columns; not IBCS."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is present."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is present."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values need formatting."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Numbers like 126 and 30 are at most three digits."
+        "answer": "n/a",
+        "evidence": "Not IBCS; values already at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White 126 on blue at about 5.9 to 1; dark values on pale grey at about 16 to 1."
+        "evidence": "White 566 on blue and dark values on pale grey pass 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold black title heads the chart."
+        "evidence": "Bold title above the treemap."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title says Clothing alone is 31% of online sales, which the large blue box at 126 of 406 shows."
+        "evidence": "Title states Alaska's 38% share, which the large blue box shows."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title is eight words."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with Clothing and 31%, the point of the chart."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle covers the measure, online sales by category, the unit $M and the period FY26; no geography shown and none apparently needed."
+        "evidence": "Subtitle gives measure (land area, thousands of square miles) and coverage (seven largest US states); no period applies."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram on this slide."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; the subtitle nonetheless names measure, $M unit and FY26 for the online channel."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title on white is about 17.6 to 1 and the grey subtitle about 6.0 to 1."
+        "evidence": "Near-black title and grey subtitle on white are above 4.5:1."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit (source line shown anyway)."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Statistical Abstract of the United States and state.x77."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source and total lines on white about 5.9:1."
       }
     },
     "technical": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The seven values add to 406, which the slide prints as Total 406; the subtitle names the whole as online sales by category in FY26, $M; no negative parts."
+        "evidence": "Seven boxes are the seven largest states named in the subtitle; total 1,475 stated, 38% = 566/1,475, rounding noted for the 1,474 sum."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The point made is that Clothing is the largest part at 31%, a rough-share story, not a precise ranking of near-equal parts."
+        "evidence": "The message is Alaska's big share; the deep blue box is about twice Texas, no fine comparison needed."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Clothing 126 starts top left, with 78 and 62 beside it, then 48, 36, 30 and 26 along the lower row, so sizes fall toward the bottom right."
+        "evidence": "Alaska 566, Texas 262, California 156 on top; 146, 121, 113, 110 below, falling to bottom right."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "Most elongated is Beauty at roughly 424 by 175 px, about 2.4 to 1, under the four to one limit."
+        "evidence": "Widest ratios about 2.3:1 (Alaska) and 2.5:1 (Montana), under 4:1."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "Name and value are inside every box, even the smallest Tech 26, so no Other box is required."
+        "evidence": "Every box shows name and value inside; no tiny parts."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "There is just one level of boxes and no nested groups."
+        "evidence": "Flat single level with no groups."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Clothing alone is deep blue and the remaining six boxes share one pale blue-grey, so colour picks out what the title names."
+        "evidence": "Alaska alone in dark blue as the title names it; the rest share one pale blue-grey."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "Product categories have no natural order that packing could scramble."
+        "evidence": "States have no natural order."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Category name in bold with value below, inside each box, makes the target of every number plain."
+        "evidence": "Each state name is inside its own box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Clothing in the box matches Clothing in the title, and the subtitle uses the plain word category."
+        "evidence": "Plain state names, consistent with 'states' and 'land area' in the headline and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All box text is horizontal."
+        "evidence": "All text is horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; all are one short word."
+        "answer": "n/a",
+        "evidence": "No long category names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on the slide, so it does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are in a sans serif regardless."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Names are spelled out; the only shorthand, FY26 and $M, is conventional and in the subtitle, not coined for a label."
+        "answer": "n/a",
+        "evidence": "Labels have no abbreviations; only the source cites the dataset name state.x77, which is not a label."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Off-white on the deep blue Clothing box is about 7.5 to 1 and dark navy on the pale boxes about 15 to 1."
+        "evidence": "White on deep blue Alaska box about 7.7:1; near-black on pale boxes far above 4.5:1."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No bars are drawn, so not applicable."
+        "answer": "n/a",
+        "evidence": "No bars; not IBCS."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No columns are drawn, so not applicable."
+        "answer": "n/a",
+        "evidence": "No columns; not IBCS."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks, so not applicable."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart, so not applicable."
+        "answer": "n/a",
+        "evidence": "No line chart."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Nothing negative on the slide."
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values are whole numbers of three digits at most."
+        "answer": "n/a",
+        "evidence": "Not IBCS; values already at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Value 126 is off-white on deep blue at about 7.5 to 1 and other values dark navy on pale at about 15 to 1."
+        "evidence": "White 566 on deep blue and dark values on pale blue-grey exceed 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold dark title is placed above the chart."
+        "evidence": "Bold dark title above the treemap."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The title claims Clothing is 31% of online sales and the dominant deep-blue box, 126 of 406, shows it."
+        "evidence": "Title states Alaska is 38% of the seven largest states' land area, visible in the big box."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words in the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Clothing and the 31% share lead the title."
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the measure online sales by category, the unit $M and the period FY26; geography not stated but not clearly needed."
+        "evidence": "Subtitle names measure, unit and coverage (land area of seven largest US states, thousands of square miles); no period applies."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown, so nothing to judge."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; subtitle still gives the online sales measure, $M unit and FY26 period."
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title on off-white is about 16 to 1 and the slate subtitle about 7.2 to 1."
+        "evidence": "Near-black navy title and slate subtitle on near-white are above 4.5:1."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit (a source line is shown anyway)."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Statistical Abstract of the United States and state.x77."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source and total lines on near-white are about 7:1."
       }
     }
   }

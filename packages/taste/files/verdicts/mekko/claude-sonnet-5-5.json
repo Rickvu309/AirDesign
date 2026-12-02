@@ -1,719 +1,863 @@
 {
   "block": "mekko",
-  "definition": "sha256:8630f67b9b560d9d6efabffe584b694443a39ea7f8d42b8effecfb8edd1df571",
-  "checklist": "sha256:bcbd9c6c47db8506e770115fbf5c1c65a9d857c2c7cb04d777a72eaf557ddb37",
+  "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+  "checklist": "sha256:f52a60ba742480b839b8606976686f6bcb3a7ca8a7c45bb0b1678fba090e20fb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "mekko-width": {
         "answer": "yes",
-        "evidence": "East 480, West 320, Central 200 printed under the region names, column widths 48/32/20 percent of the row, subtitle says $M"
+        "evidence": "Column widths follow class totals printed under each name (325, 285, 706); widths 284, 249, 617px match 24.7%, 21.7%, 53.6% of 1,316 people, and the subtitle gives the unit people"
       },
       "mekko-shares": {
         "answer": "yes",
-        "evidence": "All three columns run 0 to 100 percent and split 50/30/20, 40/35/25, 30/45/25"
+        "evidence": "Every column is 280px tall and split by share: Survived 62/41/25% on top, Died 38/59/75% below, heights match"
       },
       "mekko-area": {
         "answer": "yes",
-        "evidence": "Width is sales in $M and height is share of that region, so each tile is an amount; nothing else sizes tiles"
+        "evidence": "Width is people and height is share of the class, so each tile's area is the number of people in that outcome; nothing else sizes a tile"
       },
       "mekko-order": {
         "answer": "yes",
-        "evidence": "Home goods top, Apparel middle, Electronics bottom in every column, same as legend order"
+        "evidence": "Survived is on top and Died at the bottom in all three columns, with direct names Survived and Died in the first column"
       },
       "mekko-count": {
         "answer": "yes",
-        "evidence": "Three components in legend"
+        "evidence": "Two recurring components, Survived and Died"
       },
       "mekko-simple": {
         "answer": "yes",
-        "evidence": "One size-and-share picture with 3 regions and 3 categories, no extra split"
+        "evidence": "One size-and-share picture of three classes and two outcomes, no further split"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region names sit under their columns, legend names categories, percent labels sit in their tiles"
+        "evidence": "Class names with counts sit under their columns; Survived and Died are named in the first column"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels Home goods, Apparel, Electronics, region match the subtitle words region and category"
+        "evidence": "First, Second, Third class, Survived and Died match the title's survive and the subtitle's ticket class and survival outcome"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; all short"
+        "answer": "n/a",
+        "evidence": "No long category names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars with side labels, rule does not apply"
+        "answer": "n/a",
+        "evidence": "No horizontal bars; class names are centred under columns"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a sans serif face"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $M in subtitle, no invented abbreviation"
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white; white on dark blue and dark text on mid and light blue tiles read clearly"
+        "evidence": "White on dark navy, dark on pale blue, near-black class names and slate axis labels on white"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No IBCS bars, does not apply"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No IBCS columns, does not apply"
+        "answer": "n/a",
+        "evidence": "Value labels are inside the tiles, no outside column labels"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark"
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart"
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values shown"
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Values are 2-digit percents and 3-digit totals"
+        "evidence": "Whole percentages and counts of at most three digits"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tile percent labels contrast well with their fills"
+        "evidence": "White on dark navy and dark on pale blue, above 4.5:1"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title The East leads online sales, with half from home goods"
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states East leads and half is home goods, visible as East 50 percent and widest column"
+        "evidence": "Title states first class is most likely to survive, and 62% beats 41% and 25%"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 10 words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart (title is 9 words)"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with The East leads online sales"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure online sales, United States, fiscal 2026, $M"
+        "evidence": "Subtitle names the population (Titanic passengers by ticket class and survival outcome) and the unit people; the event fixes the period and the source gives 1912"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle names Harbor Home, online sales, $M, fiscal 2026"
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white"
+        "evidence": "Near-black title and slate subtitle on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white about 7:1"
       }
     },
     "consulting": {
       "mekko-width": {
         "answer": "yes",
-        "evidence": "Totals 480, 320, 200 printed under region names and widths follow them"
+        "evidence": "Widths follow the printed class totals 325, 285, 706 (284, 249, 617px), unit people in the subtitle"
       },
       "mekko-shares": {
         "answer": "yes",
-        "evidence": "All columns fill 0 to 100 percent with shares 50/30/20, 40/35/25, 30/45/25"
+        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
       },
       "mekko-area": {
         "answer": "yes",
-        "evidence": "Width in $M, height in share, tile area is the amount"
+        "evidence": "Width is people, height is share, so tile area is people"
       },
       "mekko-order": {
         "answer": "yes",
-        "evidence": "Dark blue Home goods top, Apparel middle, light Electronics bottom in all columns, matches legend"
+        "evidence": "Survived on top, Died below in every column; names shown in the first column"
       },
       "mekko-count": {
         "answer": "yes",
-        "evidence": "Three components"
+        "evidence": "Two components"
       },
       "mekko-simple": {
         "answer": "yes",
-        "evidence": "Single size-and-share view of 3 regions and 3 categories"
+        "evidence": "One size-and-share picture, no further split"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region labels under columns and legend names categories"
+        "evidence": "Class names with counts under columns; Survived and Died named in the first column"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same region and category words as the subtitle"
+        "evidence": "Labels match the title and subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, not applicable"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $M, no invented abbreviation"
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on dark navy, dark text on periwinkle and pale blue tiles, all readable"
+        "evidence": "White on deep blue, dark on pale periwinkle, grey axis labels on white about 5.7:1"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No IBCS bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No IBCS columns"
+        "answer": "n/a",
+        "evidence": "Value labels are inside tiles"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark"
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart"
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "At most three digits shown"
+        "evidence": "Whole percentages and counts"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tile labels have clear contrast on each blue"
+        "evidence": "White on deep blue, dark on pale periwinkle"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline at top"
+        "evidence": "Bold navy title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "East leads with half from home goods matches the 50 percent tile and widest column"
+        "evidence": "First class survival of 62% is the highest, as the title says"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "10 words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with The East leads online sales"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, United States, fiscal 2026, $M"
+        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Harbor Home online sales in $M for fiscal 2026"
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white"
+        "evidence": "Dark title, grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
       }
     },
     "editorial": {
       "mekko-width": {
         "answer": "yes",
-        "evidence": "480, 320, 200 printed under East, West, Central; widths match"
+        "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
       },
       "mekko-shares": {
         "answer": "yes",
-        "evidence": "Every column is full height split 50/30/20, 40/35/25, 30/45/25"
+        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
       },
       "mekko-area": {
         "answer": "yes",
-        "evidence": "Width is $M, height is share, so tile area is amount"
+        "evidence": "Width is people, height is share, so tile area is people"
       },
       "mekko-order": {
         "answer": "yes",
-        "evidence": "Brown Home goods, terracotta Apparel, pale Electronics in the same order in each column and legend"
+        "evidence": "Dark brown Survived on top, tan Died below in every column; names in the first column"
       },
       "mekko-count": {
         "answer": "yes",
-        "evidence": "Three components"
+        "evidence": "Two components"
       },
       "mekko-simple": {
         "answer": "yes",
-        "evidence": "One simple size-and-share chart"
+        "evidence": "One size-and-share picture, no further split"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region names under columns, categories in legend"
+        "evidence": "Class names with counts under columns; outcomes named in the first column"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Words match subtitle"
+        "evidence": "Labels match the title and subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short"
+        "answer": "n/a",
+        "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No side-labelled bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $M"
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on dark brown, dark text on terracotta and blush tiles, dark on cream"
+        "evidence": "White on dark brown, dark on tan about 9:1, warm grey axis labels on cream"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No IBCS bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No IBCS columns"
+        "answer": "n/a",
+        "evidence": "Value labels are inside tiles"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark"
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart"
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Short numbers only"
+        "evidence": "Whole percentages and counts"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tile labels readable on each brown tone"
+        "evidence": "White on dark brown, dark on tan"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title above chart"
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states East leads, half home goods, visible in the chart"
+        "evidence": "First class survival of 62% is the highest, as the title says"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "10 words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point East leads comes first"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names measure, United States, fiscal 2026, $M"
+        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Harbor Home, online sales, $M, fiscal 2026 stated"
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and grey-brown subtitle on cream"
+        "evidence": "Near-black title, warm grey subtitle on cream"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey on cream about 5.5:1"
       }
     },
     "midnight": {
       "mekko-width": {
         "answer": "yes",
-        "evidence": "Totals 480, 320, 200 printed under region names, widths proportional"
+        "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
       },
       "mekko-shares": {
         "answer": "yes",
-        "evidence": "Each column fills 0 to 100 percent with its own splits"
+        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
       },
       "mekko-area": {
         "answer": "yes",
-        "evidence": "Width $M by height share, area is amount"
+        "evidence": "Width is people, height is share, so tile area is people"
       },
       "mekko-order": {
         "answer": "yes",
-        "evidence": "Light Home goods top, mid-blue Apparel, dark Electronics bottom in every column, same as legend"
+        "evidence": "Light periwinkle Survived on top, dark slate Died below in every column; names in the first column"
       },
       "mekko-count": {
         "answer": "yes",
-        "evidence": "Three components"
+        "evidence": "Two components"
       },
       "mekko-simple": {
         "answer": "yes",
-        "evidence": "One simple chart, no sub-split"
+        "evidence": "One size-and-share picture, no further split"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region names under columns and legend for categories"
+        "evidence": "Class names with counts under columns; outcomes named in the first column"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same terms as subtitle"
+        "evidence": "Labels match the title and subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No side-labelled bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $M"
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White and light text on near-black; dark text on pale blue tiles; white on mid and dark blue tiles"
+        "evidence": "Dark on light periwinkle, white on dark slate, white and light grey on dark navy"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No IBCS bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No IBCS columns"
+        "answer": "n/a",
+        "evidence": "Value labels are inside tiles"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark"
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart"
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Short numbers"
+        "evidence": "Whole percentages and counts"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Percent labels clear on every tile"
+        "evidence": "Dark on light periwinkle, white on dark slate"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "White bold title on dark background"
+        "evidence": "White bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title states East leads with half from home goods, shown in chart"
+        "evidence": "First class survival of 62% is the highest, as the title says"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "10 words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with The East leads"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure, US, fiscal 2026, $M"
+        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Harbor Home online sales, $M, fiscal 2026"
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on near-black"
+        "evidence": "White title and light blue-grey subtitle on dark navy"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue on dark navy about 8:1"
       }
     },
     "neutral": {
       "mekko-width": {
         "answer": "yes",
-        "evidence": "480, 320, 200 printed under region names, widths follow them"
+        "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
       },
       "mekko-shares": {
         "answer": "yes",
-        "evidence": "All columns fill the same full height with proportional splits"
+        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
       },
       "mekko-area": {
         "answer": "yes",
-        "evidence": "Width $M and height share, tile area equals amount"
+        "evidence": "Width is people, height is share, so tile area is people"
       },
       "mekko-order": {
         "answer": "yes",
-        "evidence": "Navy, mid-blue, pale blue in same order in each column and legend"
+        "evidence": "Dark blue Survived on top, pale blue Died below in every column; names in the first column"
       },
       "mekko-count": {
         "answer": "yes",
-        "evidence": "Three components"
+        "evidence": "Two components"
       },
       "mekko-simple": {
         "answer": "yes",
-        "evidence": "One simple size-and-share picture"
+        "evidence": "One size-and-share picture, no further split"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region names and legend are clear"
+        "evidence": "Class names with counts under columns; outcomes named in the first column"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Matches subtitle words"
+        "evidence": "Labels match the title and subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No side-labelled bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $M"
+        "answer": "n/a",
+        "evidence": "Not a technical figure; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on navy, dark on mid and pale blue, dark on white"
+        "evidence": "White on dark blue, dark on pale blue, grey axis labels on white about 5.7:1"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No IBCS bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No IBCS columns"
+        "answer": "n/a",
+        "evidence": "Value labels are inside tiles"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark"
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart"
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Short numbers"
+        "evidence": "Whole percentages and counts"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tile labels readable"
+        "evidence": "White on dark blue, dark on pale blue"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title present"
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "East leads, half home goods, matches chart"
+        "evidence": "First class survival of 62% is the highest, as the title says"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "10 words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with The East leads"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle has measure, US, fiscal 2026, $M"
+        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Company, measure, unit and period all stated"
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and grey subtitle on white"
+        "evidence": "Near-black title, grey subtitle about 5.7:1 on white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white about 5.7:1"
       }
     },
     "technical": {
       "mekko-width": {
         "answer": "yes",
-        "evidence": "480, 320, 200 printed under region names; widths proportional"
+        "evidence": "Widths follow the printed class totals 325, 285, 706, unit people in the subtitle"
       },
       "mekko-shares": {
         "answer": "yes",
-        "evidence": "Every column is full height, split by share"
+        "evidence": "Every column is the same height, split 62/38, 41/59, 25/75"
       },
       "mekko-area": {
         "answer": "yes",
-        "evidence": "Width $M, height share, area is amount"
+        "evidence": "Width is people, height is share, so tile area is people"
       },
       "mekko-order": {
         "answer": "yes",
-        "evidence": "Dark navy, slate blue, pale blue stack order is the same in all columns and legend"
+        "evidence": "Navy Survived on top, pale blue-grey Died below in every column; names in the first column"
       },
       "mekko-count": {
         "answer": "yes",
-        "evidence": "Three components"
+        "evidence": "Two components"
       },
       "mekko-simple": {
         "answer": "yes",
-        "evidence": "One simple chart"
+        "evidence": "One size-and-share picture, no further split"
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Region and category names clear"
+        "evidence": "Class names with counts under columns; outcomes named in the first column"
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Same terms as subtitle"
+        "evidence": "Labels match the title and subtitle wording"
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text horizontal"
+        "evidence": "All labels horizontal"
       },
       "label-long-category": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "No long names"
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No side-labelled bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif"
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $M"
+        "answer": "n/a",
+        "evidence": "Not a technical figure in the rule's sense; no abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White on navy, dark on slate and pale tiles, dark on off-white"
+        "evidence": "White on navy, dark on pale blue-grey, slate axis labels on near-white"
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No IBCS bars"
+        "answer": "n/a",
+        "evidence": "No horizontal bars"
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No IBCS columns"
+        "answer": "n/a",
+        "evidence": "Value labels are inside tiles"
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark"
+        "answer": "n/a",
+        "evidence": "No variance marks"
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart"
+        "answer": "n/a",
+        "evidence": "Not a line chart"
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negatives"
+        "answer": "n/a",
+        "evidence": "No negative values"
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Short numbers"
+        "evidence": "Whole percentages and counts"
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tile labels readable"
+        "evidence": "White on navy, dark on pale blue-grey"
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title present"
+        "evidence": "Bold title at top"
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "East leads with half home goods is visible in chart"
+        "evidence": "First class survival of 62% is the highest, as the title says"
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "10 words"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point first"
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Measure, US, fiscal 2026, $M in subtitle"
+        "evidence": "Subtitle names population, breakdown and unit people; the event and source fix the period"
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram"
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Harbor Home online sales $M fiscal 2026"
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit"
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark title and slate subtitle on off-white"
+        "evidence": "Dark title and slate subtitle on near-white"
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Not an Urban Institute-style exhibit"
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names British Board of Trade inquiry (1912), Titanic table in R datasets"
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart"
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart"
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 7:1"
       }
     }
   }

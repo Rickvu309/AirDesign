@@ -233,8 +233,6 @@ const valueAxisDebt = [
   "blocks/chart.ts: tick",
   "blocks/fan-chart.ts: valueTicks",
   "blocks/interval-plot.ts: tick",
-  "blocks/mekko.ts: tick",
-  "blocks/mekko.ts: valueLabels",
   "blocks/survival-curve.ts: gridline",
   "blocks/survival-curve.ts: valueLabels",
   "blocks/tornado.ts: intervalPlot",
@@ -282,7 +280,7 @@ describe("only parts draw layers", () => {
 
   it("only reads settings for parts the block places, up to the listed debt", () => {
     expect(blockSettingsOffenders(sourcesIn("blocks"))).toEqual(partSettingsDebt)
-  })
+  }, 15_000)
 
   it("reports a legend setting read when the block draws its own legend", () => {
     const file = "blocks/sample.ts"

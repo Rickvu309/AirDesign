@@ -19,6 +19,7 @@
     "layout.region.compositionBar.insideShare": 0.08,
     "layout.region.controlChart.limitMargin": 0.35,
     "layout.region.divergingBar.compact.labelRoomShare": 0.12,
+    "layout.region.divergingBar.names.w": 274,
     "layout.region.divergingBar.neutralGapShare": 0.05,
     "layout.region.divergingBar.regular.labelRoomShare": 0.03,
     "layout.region.dotPlot.joinFromShare": 0.06,
@@ -312,11 +313,15 @@
     "sizing.waffle.minimum.w": 624,
     "sizing.waffle.small": 24,
     "sizing.waterfall.minimum.h": 396,
-    "sizing.waterfall.minimum.w": 624
+    "sizing.waterfall.minimum.w": 624,
+    "layout.region.seriesBars.groupShare": 0.76,
+    "layout.region.seriesBars.innerGapShare": 0.035,
+    "layout.region.seriesBars.scenarioGapShare": 0.018,
+    "layout.region.seriesBars.labelledShare": 0.1,
+    "layout.region.column.sourcedPlotWidth": 1648
   },
   "wide": {
     "layout.region.bar.w": 686,
-    "layout.region.barNames.w": 274,
     "layout.region.bubble.w": 1104,
     "layout.region.calendarHeatMap.regular.fri.y": 148,
     "layout.region.calendarHeatMap.regular.mon.y": 28,
@@ -335,7 +340,6 @@
   },
   "standard": {
     "layout.region.bar.w": 588,
-    "layout.region.barNames.w": 235,
     "layout.region.bubble.w": 1104,
     "layout.region.calendarHeatMap.regular.fri.y": 104,
     "layout.region.calendarHeatMap.regular.mon.y": 16,

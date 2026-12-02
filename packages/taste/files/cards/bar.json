@@ -100,7 +100,7 @@
     },
     {
       "id": "bar-stack-normalised-extent",
-      "variants": ["stacked"],
+      "variants": ["100%"],
       "rule": "For a chart presented as 100% stacked, do all stacks reach the same 100% endpoint?",
       "source": {
         "id": "ONS-STACK-BAR",

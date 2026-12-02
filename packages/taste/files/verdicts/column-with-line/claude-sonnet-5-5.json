@@ -1,767 +1,911 @@
 {
   "block": "column-with-line",
-  "definition": "sha256:1b44815104726761decaed1df18af79ca2d2ddd98555b0597f9d103dbfc6b108",
-  "checklist": "sha256:c61e4b5fc1c9d434a45bb6dd032c66a3e6b0d75f888c3e1653ba8f0ea14b229b",
+  "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
+  "checklist": "sha256:bd6325de9bdb8172bee7bed8b46f5c203ab9dccaf8ccebb51891e4aaec02dde3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "Blue columns show revenue in $M and the dark line shows operating margin in %, a related ratio on the same years."
+        "evidence": "Columns are passengers in millions, the line is annual growth in % of the same passenger series."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "Line vertices at x about 211, 392, 574 and so on sit exactly over the centres of the 2018, 2019, 2020 columns, with one year axis at the bottom."
+        "evidence": "Line vertices at x about 265, 557, 848, 1140, 1431 sit over the centres of the 1956 to 1960 columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "No second value axis is drawn; the % line has its own band and both series labels state their unit ('Operating margin, %' and 'Revenue, $M')."
+        "evidence": "Line has its own scale in a different unit (%, not millions), and right-hand series labels 'Annual growth, %' and 'Passengers, millions' name measure and unit."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "Columns rise from a flat baseline and heights are proportional (412 is about 143 px, 768 is about 267 px), so they start at zero with no break."
+        "evidence": "Columns rise from the baseline at zero with no axis break; 5.71 is about 1.45 times as tall as 3.94 (236px vs 162px)."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "One dark line for operating margin."
+        "evidence": "A single growth line crosses the chart."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "Right-hand labels 'Operating margin, %' beside the line and 'Revenue, $M' beside the columns name each measure with its unit."
+        "evidence": "Series labels 'Passengers, millions' and 'Annual growth, %' give measure and unit."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The line is labelled at its first point (14.2%), its low in 2020 (9.8%) and its last and highest point (18.9%)."
+        "evidence": "Line is labelled at first and highest (15.6%), lowest (3.4%) and last (11.2%) points."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "Categories are the years 2018 to 2025."
+        "evidence": "Categories are the years 1956 to 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear, so it does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Every column value (412 to 768) is printed just above its column top; there are no negatives."
+        "evidence": "All column values (3.94 to 5.71) sit above their column tops; none negative."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks in this exhibit, so it does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "Only three line points are labelled: start 14.2%, low 9.8% and end 18.9%; the other years carry no label."
+        "evidence": "Only the first, lowest and last growth points are labelled; 1957 and 1959 are left unlabelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All displayed values are positive, so there is no negative format to break."
+        "answer": "n/a",
+        "evidence": "No negative values."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Values are three digits at most (412, 768) and percentages one decimal (18.9%)."
+        "evidence": "Values are short: two decimals for millions, one decimal for percent."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark value labels sit on white, not on the blue columns, so they are above 4.5:1."
+        "evidence": "Near-black value labels on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Operating margin, % is level with the line's right end and Revenue, $M is level with the column group, so each names its own mark."
+        "evidence": "Year labels under columns and series names at right identify what each mark is."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Series labels use 'Revenue' and 'Operating margin', the same words as the title and subtitle."
+        "evidence": "'Passengers' and 'growth' match subtitle wording 'passengers and annual growth'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text, including year ticks and value labels, is horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Categories are four-digit years, nothing long."
+        "answer": "n/a",
+        "evidence": "Categories are four-digit years."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
+        "answer": "n/a",
+        "evidence": "Vertical columns, no horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; labels are sans serif anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard unit marks $M and % appear; no new abbreviation is invented."
+        "answer": "n/a",
+        "evidence": "No abbreviations in labels."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels and slate year ticks on white pass 4.5:1."
+        "evidence": "Slate year labels and near-black series labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Revenue grew 86% since 2018 as operating margin recovered to 18.9%' sits above the chart."
+        "evidence": "Bold headline 'Airline traffic rose every year, but growth slowed sharply in 1958'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline claims 86% revenue growth (412 to 768) and margin recovering to 18.9%, both visible in the columns and the line end label."
+        "evidence": "Columns rise each year and growth drops to 3.4% in 1958."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Title has 11 words."
+        "evidence": "Headline has 11 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Starts with the key result 'Revenue grew 86% since 2018'."
+        "evidence": "Opens with the subject and trend, 'Airline traffic rose every year'."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' gives the measures, entity and period."
+        "evidence": "Subtitle names measures (airline passengers, annual growth), international scope and period 1956-1960."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so it does not apply."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Reporting unit (Group), measures (revenue, operating margin) and period (2018–2025) are in the subtitle; units $M and % are on the series labels."
+        "evidence": "Subject (international airline passengers), measures with units (millions, % in series labels) and period 1956-1960."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and blue-grey subtitle on white are above 4.5:1."
+        "evidence": "Near-black title and slate subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names authors and the AirPassengers series."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Sits immediately under the year labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Starts at the title's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate grey on white above 4.5:1."
       }
     },
     "consulting": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "Bright blue columns are revenue in $M and the navy line is operating margin in %, a related ratio per year."
+        "evidence": "Columns are passengers in millions, line is annual growth % of that series."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "Each line vertex is centred over its column (for example 2018 at x about 211, 2020 at 574) with one year axis below."
+        "evidence": "Line vertices are centred over the 1956 to 1960 columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "No second value axis; the margin line has its own band and the labels 'Operating margin, %' and 'Revenue, $M' state the units."
+        "evidence": "Line uses its own % scale and both series labels at right name measure and unit."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "Blue columns start from the flat baseline and their heights scale with value (412 versus 768 is about 1:1.9), so no truncated axis."
+        "evidence": "Columns start at the zero baseline, heights proportional (5.71 about 1.45 times 3.94)."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "Only one line, the navy margin line."
+        "evidence": "One line."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "'Operating margin, %' and 'Revenue, $M' are written at the right beside their series."
+        "evidence": "'Passengers, millions' and 'Annual growth, %' at right."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "Labels 14.2% (first), 9.8% (lowest, 2020) and 18.9% (last and highest) sit on the line."
+        "evidence": "15.6% first and highest, 3.4% lowest, 11.2% last are labelled."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "The categories are years 2018 to 2025."
+        "evidence": "Years 1956 to 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Each column's value label is above the column top; no negative columns."
+        "evidence": "Column values sit above each column top."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark appears, so it does not apply."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "Only the start, the 2020 low and the 2025 end of the line are labelled."
+        "evidence": "Only first, lowest and last line points labelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values appear."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Revenue labels are three digits and margin labels one decimal."
+        "evidence": "Short numbers, one or two decimals."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels are on the white background above the columns, not on the blue fill."
+        "evidence": "Near-black labels on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The two series names at right align with the line end and the column group; value labels sit directly beside their own mark."
+        "evidence": "Year labels and right-hand series names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Revenue' and 'Operating margin' match the title and subtitle words."
+        "evidence": "Matches subtitle wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Categories are short year numbers."
+        "answer": "n/a",
+        "evidence": "Years only."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans serif anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard $M and % marks; nothing invented to fit."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels and mid-grey year ticks on white read above 4.5:1."
+        "evidence": "Grey years and dark series labels on white above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold navy title above the chart."
+        "evidence": "Bold headline."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Headline of 86% revenue growth and margin back to 18.9% matches the 412 to 768 columns and the 18.9% end label."
+        "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Title has 11 words."
+        "evidence": "11 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Opens with 'Revenue grew 86% since 2018'."
+        "evidence": "Opens with subject and trend."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Grey subtitle 'Group revenue and operating margin by year, 2018–2025' names measures, entity and period."
+        "evidence": "Subtitle gives measures, international scope and 1956-1960."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so not applicable."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Group, revenue and operating margin, and 2018–2025 are in the subtitle, with units $M and % on the series labels."
+        "evidence": "Subject, units in series labels and period stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and grey subtitle on white; the grey is lighter but still clearly readable."
+        "evidence": "Dark navy title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names authors and the AirPassengers series."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Immediately under the year labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge matches title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-dark grey on white above 4.5:1."
       }
     },
     "editorial": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "Rust columns show revenue ($M) and the dark line shows operating margin (%), related measures over the same years on a cream slide."
+        "evidence": "Rust columns are passengers in millions, black line is annual growth % of the same series."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "Line vertices at x about 211, 391, 572 sit over the centres of the first three columns, and all eight line points match their columns."
+        "evidence": "Line vertices sit over the centres of the five columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "No second value axis is drawn; the line has its own band, and both unit-bearing series labels sit at the right."
+        "evidence": "Separate % scale for the line; both series labels at right give measure and unit."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "Columns rise from a flat baseline with proportional heights (412 about 141 px, 768 about 263 px) so they start at zero."
+        "evidence": "Columns start at the zero baseline with proportional heights."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "A single dark line above the columns."
+        "evidence": "One line."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "'Operating margin, %' and 'Revenue, $M' are at the series ends on the right."
+        "evidence": "'Passengers, millions' and 'Annual growth, %' at right."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The line is labelled 14.2% (first), 9.8% (low) and 18.9% (last and high)."
+        "evidence": "15.6% first and highest, 3.4% lowest, 11.2% last labelled."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "Categories are the years 2018 to 2025."
+        "evidence": "Years 1956 to 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "All eight column values are printed above their column tops; there are no negative columns."
+        "evidence": "Values sit above column tops."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark appears."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "Only three points on the line carry a value, start, trough and end."
+        "evidence": "Only first, lowest and last line points labelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative numbers appear."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Numbers are at most three digits (768) and 18.9% is rounded to one decimal."
+        "evidence": "Short numbers."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels sit above the columns on cream, not on the rust fill."
+        "evidence": "Near-black labels on cream."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Series names at right are level with the line end and the columns, and each value is right beside its mark."
+        "evidence": "Year labels and series names at right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels say Revenue and Operating margin, as in the title and subtitle."
+        "evidence": "Matches subtitle wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label is horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The categories are short year numbers."
+        "answer": "n/a",
+        "evidence": "Years only."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels use a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans serif anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the conventional $M and % appear."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels and dark taupe ticks on cream are above 4.5:1."
+        "evidence": "Grey-brown years and dark series labels on cream above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold title sits at top left."
+        "evidence": "Bold headline."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title 'Revenue grew 86% since 2018 as operating margin recovered to 18.9%' is borne out by the 412 to 768 columns and the 18.9% end label."
+        "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Title is 11 words."
+        "evidence": "11 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The key result 'Revenue grew 86%' is first."
+        "evidence": "Opens with subject and trend."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' names the measures, entity and period."
+        "evidence": "Subtitle gives measures, international scope and 1956-1960."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Group, the two measures and 2018–2025 are in the subtitle; units $M and % are on the series labels."
+        "evidence": "Subject, units in series labels and period stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black title and warm grey subtitle on cream have enough contrast."
+        "evidence": "Near-black title and taupe subtitle on cream; subtitle is large text."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names authors and the AirPassengers series."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Immediately under the year labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge matches title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey-brown on cream about 5:1."
       }
     },
     "midnight": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "Light blue columns show revenue ($M) and the white line shows operating margin (%), related measures per year on a dark navy slide."
+        "evidence": "Light blue columns are passengers in millions, white line is annual growth % of that series."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "White line vertices at x about 210, 390, 571 are centred over each column, with a single year axis at the bottom."
+        "evidence": "Line vertices sit over the centres of the five columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "No second value axis; the line has its own band, and the right-hand labels name each measure with its unit."
+        "evidence": "Separate % scale for the line; right-hand series labels give measure and unit."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "Light blue columns start at the flat baseline and are proportional in height, so they are zero-based."
+        "evidence": "Columns start at the zero baseline with proportional heights."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "There is one white line."
+        "evidence": "One line."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "'Operating margin, %' and 'Revenue, $M' are written at the right in white."
+        "evidence": "'Passengers, millions' and 'Annual growth, %' at right."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "White labels 14.2%, 9.8% and 18.9% mark the first, lowest and last-highest points."
+        "evidence": "15.6% first and highest, 3.4% lowest, 11.2% last labelled."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "The columns are the years 2018 to 2025."
+        "evidence": "Years 1956 to 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "White value labels sit above each column top; there are no negative columns."
+        "evidence": "Values sit above column tops."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance mark is shown."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "Only start, trough and end points carry a label."
+        "evidence": "Only first, lowest and last line points labelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values appear."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Labels are at most three digits (412 to 768) and one decimal for percentages."
+        "evidence": "Short numbers."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "White value labels sit on the dark navy background above the columns, far above 4.5:1."
+        "evidence": "White labels on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Right-end series names sit level with the line end and the column group, and value labels are beside their marks."
+        "evidence": "Year labels and series names at right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Revenue' and 'Operating margin' match the title and subtitle."
+        "evidence": "Matches subtitle wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Categories are short years."
+        "answer": "n/a",
+        "evidence": "Years only."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans serif anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard $M and % appear."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White labels and light grey-blue year ticks on dark navy are well above 4.5:1."
+        "evidence": "Light grey-blue years and white series labels on dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A white bold title at the top left."
+        "evidence": "Bold white headline."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "'Revenue grew 86% since 2018 as operating margin recovered to 18.9%' is what the columns and the 18.9% end label show."
+        "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Title has 11 words."
+        "evidence": "11 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The key result 'Revenue grew 86%' leads."
+        "evidence": "Opens with subject and trend."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' names measures, entity and period."
+        "evidence": "Subtitle gives measures, international scope and 1956-1960."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Group, revenue and operating margin, and 2018–2025 are given, with units on the series labels."
+        "evidence": "Subject, units in series labels and period stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on dark navy have high contrast."
+        "evidence": "White title and light slate subtitle on dark navy."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names authors and the AirPassengers series."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Immediately under the year labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge matches title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate on dark navy well above 4.5:1."
       }
     },
     "neutral": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "Royal blue columns are revenue in $M and the black line is operating margin in %, related measures for the same years."
+        "evidence": "Blue columns are passengers in millions, black line is annual growth % of that series."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "Each line vertex is centred above its own column (2018 at x about 211, 2025 at about 1477), with one year axis."
+        "evidence": "Line vertices sit over the centres of the five columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "No second value axis is drawn; both series labels at right state their unit."
+        "evidence": "Separate % scale for the line; right-hand series labels give measure and unit."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "Columns rise from a flat baseline with proportional heights (412 about 143 px, 768 about 268 px), so zero-based."
+        "evidence": "Columns start at the zero baseline with proportional heights."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "Just one black line."
+        "evidence": "One line."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "'Operating margin, %' and 'Revenue, $M' name both measures with units."
+        "evidence": "'Passengers, millions' and 'Annual growth, %' at right."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The first (14.2%), low (9.8%) and last-high (18.9%) points of the line are labelled."
+        "evidence": "15.6% first and highest, 3.4% lowest, 11.2% last labelled."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "Categories are years 2018 to 2025."
+        "evidence": "Years 1956 to 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "All column values are printed above their column tops; no negatives."
+        "evidence": "Values sit above column tops."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks appear."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "Only three line points carry value labels."
+        "evidence": "Only first, lowest and last line points labelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All values are positive."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Numbers are three digits at most and percentages have one decimal."
+        "evidence": "Short numbers."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels sit on white, above the columns, not on the blue."
+        "evidence": "Near-black labels on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Series names at right line up with the line end and the column group; value labels hug their own marks."
+        "evidence": "Year labels and series names at right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels 'Revenue' and 'Operating margin' reuse the title and subtitle terms."
+        "evidence": "Matches subtitle wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels are horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Only short year categories."
+        "answer": "n/a",
+        "evidence": "Years only."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so it does not apply."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "A neutral sans serif is used throughout."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans serif anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard $M and % are used."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels and grey ticks on white pass 4.5:1."
+        "evidence": "Grey years and black series labels on white above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black title above the chart."
+        "evidence": "Bold headline."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline of 86% revenue growth and 18.9% margin matches the 412 to 768 columns and the 18.9% label."
+        "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Title is 11 words."
+        "evidence": "11 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Begins with the key result 'Revenue grew 86%'."
+        "evidence": "Opens with subject and trend."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' covers measures, entity and period."
+        "evidence": "Subtitle gives measures, international scope and 1956-1960."
       },
       "header-scope": {
-        "answer": "yes",
+        "answer": "n/a",
         "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Group, two measures and 2018–2025 are named, with units $M and % at the series."
+        "evidence": "Subject, units in series labels and period stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black title and grey subtitle on white clear 4.5:1."
+        "evidence": "Black title and grey subtitle on white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names authors and the AirPassengers series."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Immediately under the year labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge matches title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey on white above 4.5:1."
       }
     },
     "technical": {
       "combo-related-measures": {
         "answer": "yes",
-        "evidence": "Dark blue columns show revenue in $M and the navy line shows operating margin in %, related measures per year on a pale slide."
+        "evidence": "Dark blue columns are passengers in millions, navy line is annual growth % of that series."
       },
       "combo-shared-axis": {
         "answer": "yes",
-        "evidence": "Line vertices at x about 210, 390, 570 are centred over each column and one year axis runs along the bottom."
+        "evidence": "Line vertices sit over the centres of the five columns."
       },
       "combo-second-axis": {
         "answer": "yes",
-        "evidence": "No second value axis; the line has its own band and both series labels carry their units."
+        "evidence": "Separate % scale for the line; right-hand series labels give measure and unit."
       },
       "combo-zero": {
         "answer": "yes",
-        "evidence": "Dark blue columns start on a flat baseline and are proportional (412 about 145 px, 768 about 271 px), so zero-based."
+        "evidence": "Columns start at the zero baseline with proportional heights."
       },
       "combo-one-line": {
         "answer": "yes",
-        "evidence": "One navy line only."
+        "evidence": "One line."
       },
       "combo-names-units": {
         "answer": "yes",
-        "evidence": "'Operating margin, %' and 'Revenue, $M' sit at the right of the line and the columns."
+        "evidence": "'Passengers, millions' and 'Annual growth, %' at right."
       },
       "combo-line-labels": {
         "answer": "yes",
-        "evidence": "The line is labelled at 14.2% (first), 9.8% (low) and 18.9% (last and high)."
+        "evidence": "15.6% first and highest, 3.4% lowest, 11.2% last labelled."
       },
       "combo-time": {
         "answer": "yes",
-        "evidence": "Categories are years 2018 to 2025."
+        "evidence": "Years 1956 to 1960."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "No horizontal bars appear."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Every column value is printed above its column top; there are no negative columns."
+        "evidence": "Values sit above column tops."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No variance marks appear."
+        "answer": "n/a",
+        "evidence": "No variance marks."
       },
       "value-label-selective-line": {
         "answer": "yes",
-        "evidence": "Only start, trough and end of the line are labelled."
+        "evidence": "Only first, lowest and last line points labelled."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No negative values to format."
+        "answer": "n/a",
+        "evidence": "No negatives."
       },
       "value-label-number-precision": {
         "answer": "yes",
-        "evidence": "Values are at most three digits and percentages have one decimal."
+        "evidence": "Short numbers."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels on a near-white background above the columns are clearly readable."
+        "evidence": "Near-black labels on near-white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Series names at right align with the line end and the columns, and each value label is next to its own mark."
+        "evidence": "Year labels and series names at right."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Revenue' and 'Operating margin' match the title and subtitle wording."
+        "evidence": "Matches subtitle wording."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Only short year numbers are used as categories."
+        "answer": "n/a",
+        "evidence": "Years only."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars, so not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; sans serif anyway."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard $M and % marks appear."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels and slate year ticks on near-white are above 4.5:1."
+        "evidence": "Slate years and near-black series labels on near-white above 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold navy title is at the top left."
+        "evidence": "Bold headline."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Title 'Revenue grew 86% since 2018 as operating margin recovered to 18.9%' matches the columns rising from 412 to 768 and the 18.9% end label."
+        "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "Title has 11 words."
+        "evidence": "11 words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "Opens with 'Revenue grew 86% since 2018'."
+        "evidence": "Opens with subject and trend."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle 'Group revenue and operating margin by year, 2018–2025' names measures, entity and period."
+        "evidence": "Subtitle gives measures, international scope and 1956-1960."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram here."
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Group, revenue and operating margin, and 2018–2025 are in the subtitle; units are on the series labels."
+        "evidence": "Subject, units in series labels and period stated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy title and slate-blue subtitle on near-white pass 4.5:1."
+        "evidence": "Near-black title and slate subtitle on near-white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Source line under the chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names authors and the AirPassengers series."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Immediately under the year labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left edge matches title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate on near-white above 4.5:1."
       }
     }
   }

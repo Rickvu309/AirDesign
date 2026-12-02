@@ -1,0 +1,913 @@
+{
+  "block": "bar",
+  "variant": "grouped",
+  "definition": "sha256:7d594c730eebdbc84c4af6189b4ee2a13bfefa568107dbdeb2019281072fd98c",
+  "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run in descending rape arrest rate, 46.0, 40.6, 31.9 and 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight marks are flat horizontal rectangles with visible tips."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The stronger shade marks the rape series singled out in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Every state cluster pairs the rape and murder rates for that state."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The gap from one state to the next is much wider than the slit inside a state pair."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Each state's two rates have their own bars from zero."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "The marks are independent arrest-rate bars."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The chart compares separate rates per 100,000."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Nevada bars name both series and the state pairings and end labels locate each rate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder repeat the crime terms used in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The states, series names and values all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "North Carolina, the longest category name, fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four state names share a flush right edge beside the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide charts United States data from the R USArrests dataset."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The general-audience chart spells out the state and crime names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Rape on navy, dark Murder on light blue and slate state names on white are clear."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values appear just beyond their bars' right tips."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart consists of horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are arrest rates for each state and offense."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "These data are drawn as grouped bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The arrest rates on the slide are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The public arrest-rate chart is an historical comparison."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black rates are outside the filled bars on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The arrest-rate finding is the bold line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rape bar extends past the murder bar in every state pair."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The USArrests exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headline belongs to an unbranded US arrest-rate exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names arrests per 100,000, four US states and 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graphic charts historical arrest rates."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is crime arrests per 100,000 residents."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Both the near-black title and slate subtitle are on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "There is no Urban Institute framing on the USArrests exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer gives R datasets, USArrests and 1973 state arrest rates."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This is a US state chart based on R's USArrests table."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The US state graphic has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded US arrest-rate slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source uses slate lettering on white."
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run in descending rape arrest rate, 46.0, 40.6, 31.9 and 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight marks are flat horizontal rectangles with visible tips."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The stronger shade marks the rape series singled out in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Every state cluster pairs the rape and murder rates for that state."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The gap from one state to the next is much wider than the slit inside a state pair."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Each state's two rates have their own bars from zero."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "The marks are independent arrest-rate bars."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The chart compares separate rates per 100,000."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Nevada bars name both series and the state pairings and end labels locate each rate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder repeat the crime terms used in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The states, series names and values all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "North Carolina, the longest category name, fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four state names share a flush right edge beside the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide charts United States data from the R USArrests dataset."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The general-audience chart spells out the state and crime names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Rape on deep blue, dark Murder on periwinkle and gray state names on white are clear."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values appear just beyond their bars' right tips."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart consists of horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are arrest rates for each state and offense."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "These data are drawn as grouped bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The arrest rates on the slide are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The public arrest-rate chart is an historical comparison."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark arrest rates sit outside the colored bars on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The arrest-rate finding is the bold line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rape bar extends past the murder bar in every state pair."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The USArrests exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headline belongs to an unbranded US arrest-rate exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names arrests per 100,000, four US states and 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graphic charts historical arrest rates."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is crime arrests per 100,000 residents."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is blue-black and the subtitle dark gray on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "There is no Urban Institute framing on the USArrests exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer gives R datasets, USArrests and 1973 state arrest rates."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This is a US state chart based on R's USArrests table."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The US state graphic has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded US arrest-rate slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The attribution is dark gray on white."
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run in descending rape arrest rate, 46.0, 40.6, 31.9 and 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight marks are flat horizontal rectangles with visible tips."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The stronger shade marks the rape series singled out in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Every state cluster pairs the rape and murder rates for that state."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The gap from one state to the next is much wider than the slit inside a state pair."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Each state's two rates have their own bars from zero."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "The marks are independent arrest-rate bars."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The chart compares separate rates per 100,000."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Nevada bars name both series and the state pairings and end labels locate each rate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder repeat the crime terms used in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The states, series names and values all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "North Carolina, the longest category name, fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four state names share a flush right edge beside the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide charts United States data from the R USArrests dataset."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The general-audience chart spells out the state and crime names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Series names are white on dark brown and near-black on pale terracotta, with dark state names on cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values appear just beyond their bars' right tips."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart consists of horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are arrest rates for each state and offense."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "These data are drawn as grouped bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The arrest rates on the slide are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The public arrest-rate chart is an historical comparison."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers such as 46.0 and 12.2 are set outside their bars on cream."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The arrest-rate finding is the bold line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rape bar extends past the murder bar in every state pair."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The USArrests exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headline belongs to an unbranded US arrest-rate exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names arrests per 100,000, four US states and 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graphic charts historical arrest rates."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is crime arrests per 100,000 residents."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and dark brown-gray subtitle sit on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "There is no Urban Institute framing on the USArrests exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer gives R datasets, USArrests and 1973 state arrest rates."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This is a US state chart based on R's USArrests table."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The US state graphic has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded US arrest-rate slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray attribution sits against cream."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run in descending rape arrest rate, 46.0, 40.6, 31.9 and 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight marks are flat horizontal rectangles with visible tips."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The stronger shade marks the rape series singled out in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Every state cluster pairs the rape and murder rates for that state."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The gap from one state to the next is much wider than the slit inside a state pair."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Each state's two rates have their own bars from zero."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "The marks are independent arrest-rate bars."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The chart compares separate rates per 100,000."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Nevada bars name both series and the state pairings and end labels locate each rate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder repeat the crime terms used in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The states, series names and values all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "North Carolina, the longest category name, fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four state names share a flush right edge beside the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide charts United States data from the R USArrests dataset."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The general-audience chart spells out the state and crime names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Rape is dark on pale blue, Murder is white on muted navy, and states are light gray on near-black."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values appear just beyond their bars' right tips."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart consists of horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are arrest rates for each state and offense."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "These data are drawn as grouped bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The arrest rates on the slide are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The public arrest-rate chart is an historical comparison."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White rates sit beyond each bar on the dark navy field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The arrest-rate finding is the bold line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rape bar extends past the murder bar in every state pair."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The USArrests exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headline belongs to an unbranded US arrest-rate exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names arrests per 100,000, four US states and 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graphic charts historical arrest rates."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is crime arrests per 100,000 residents."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and light blue-gray subtitle stand out against the dark navy field."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "There is no Urban Institute framing on the USArrests exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer gives R datasets, USArrests and 1973 state arrest rates."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This is a US state chart based on R's USArrests table."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The US state graphic has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded US arrest-rate slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer is light blue-gray on dark navy."
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run in descending rape arrest rate, 46.0, 40.6, 31.9 and 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight marks are flat horizontal rectangles with visible tips."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The stronger shade marks the rape series singled out in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Every state cluster pairs the rape and murder rates for that state."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The gap from one state to the next is much wider than the slit inside a state pair."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Each state's two rates have their own bars from zero."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "The marks are independent arrest-rate bars."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The chart compares separate rates per 100,000."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Nevada bars name both series and the state pairings and end labels locate each rate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder repeat the crime terms used in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The states, series names and values all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "North Carolina, the longest category name, fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four state names share a flush right edge beside the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide charts United States data from the R USArrests dataset."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The general-audience chart spells out the state and crime names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "State labels use dark gray on white, with white on navy and near-black on pale blue for the series."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values appear just beyond their bars' right tips."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart consists of horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are arrest rates for each state and offense."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "These data are drawn as grouped bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The arrest rates on the slide are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The public arrest-rate chart is an historical comparison."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Each rate uses near-black lettering on the white field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The arrest-rate finding is the bold line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rape bar extends past the murder bar in every state pair."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The USArrests exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headline belongs to an unbranded US arrest-rate exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names arrests per 100,000, four US states and 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graphic charts historical arrest rates."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is crime arrests per 100,000 residents."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black and the subtitle dark gray against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "There is no Urban Institute framing on the USArrests exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer gives R datasets, USArrests and 1973 state arrest rates."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This is a US state chart based on R's USArrests table."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The US state graphic has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded US arrest-rate slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray source lettering sits against white."
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run in descending rape arrest rate, 46.0, 40.6, 31.9 and 16.1."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All eight marks are flat horizontal rectangles with visible tips."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The stronger shade marks the rape series singled out in the headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Every state cluster pairs the rape and murder rates for that state."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "The gap from one state to the next is much wider than the slit inside a state pair."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "Each state's two rates have their own bars from zero."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "The marks are independent arrest-rate bars."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The chart compares separate rates per 100,000."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Nevada bars name both series and the state pairings and end labels locate each rate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rape and Murder repeat the crime terms used in the title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The states, series names and values all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "North Carolina, the longest category name, fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four state names share a flush right edge beside the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The slide charts United States data from the R USArrests dataset."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The general-audience chart spells out the state and crime names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Rape, dark Murder and slate state names contrast with navy, mid-blue and pale backgrounds respectively."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All eight positive values appear just beyond their bars' right tips."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart consists of horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Labels are arrest rates for each state and offense."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "These data are drawn as grouped bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The arrest rates on the slide are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The public arrest-rate chart is an historical comparison."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue-black rates stand on the pale gray-blue field beyond the bars."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The arrest-rate finding is the bold line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The rape bar extends past the murder bar in every state pair."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The USArrests exhibit has no ONS framing."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The headline belongs to an unbranded US arrest-rate exhibit."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names arrests per 100,000, four US states and 1973."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The graphic charts historical arrest rates."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is crime arrests per 100,000 residents."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and slate subtitle stand against pale gray-blue."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "There is no Urban Institute framing on the USArrests exhibit."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer gives R datasets, USArrests and 1973 state arrest rates."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "This is a US state chart based on R's USArrests table."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The US state graphic has no ONS framing."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The attribution belongs to an unbranded US arrest-rate slide."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate citation text sits on a pale gray-blue field."
+      }
+    }
+  }
+}

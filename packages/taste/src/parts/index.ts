@@ -1,4 +1,4 @@
-import { numberVariable, type Variables } from "@airdesign/doom"
+import { measureWith, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
 import { type Child, checkLayout, markPart, type TemplateNode } from "../block-tree.js"
 import { newDeckTheme } from "../styles.js"
 import { formats, variablesOf } from "../variables.js"
@@ -46,7 +46,7 @@ import { keyValue } from "./key-value.js"
 import { kicker } from "./kicker.js"
 import { label } from "./label.js"
 import { leaderLine } from "./leader-line.js"
-import { legend } from "./legend.js"
+import { legend, legendNames } from "./legend.js"
 import { lifeline } from "./lifeline.js"
 import { line } from "./line.js"
 import { listItem } from "./list-item.js"
@@ -213,14 +213,25 @@ const registered = new Map(parts.map((part) => [part.name, part]))
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
 
+const estimateLabel = measureWith({})
+
 export function kitFor(
   owner: { readonly name: string; readonly tier?: Part["tier"] },
   {
-    variables = variablesOf(newDeckTheme, formats[0]!.size),
+    theme = newDeckTheme,
+    variables = variablesOf(theme, formats[0]!.size),
     used = () => {},
-  }: { readonly variables?: Variables; readonly used?: (part: string, owner: string, props: unknown) => void } = {},
+  }: {
+    readonly theme?: Theme
+    readonly variables?: Variables
+    readonly used?: (part: string, owner: string, props: unknown) => void
+  } = {},
 ): Kit {
   return {
+    legendNames(entries, groups) {
+      return legendNames(this, entries, groups)
+    },
+    labelSize: (text) => estimateLabel(textFromMarkdown(text, "caption"), theme, null),
     number: (reference) => numberVariable(variables, reference.slice(1, -1)),
     part(name, props = {}, { children, layout, ...at } = {}) {
       const part = registered.get(name)
@@ -234,7 +245,7 @@ export function kitFor(
       const placed = { ...at, ...(layout === undefined ? {} : { layout }) }
       checkLayout({ type: "frame", name, props: placed, children: children ?? [] })
       used(name, owner.name, props)
-      const node = part.build(props, kitFor(part, { variables, used }), children)
+      const node = part.build(props, kitFor(part, { theme, variables, used }), children)
       if (holds && part.holds === true && node.type !== "frame")
         throw new Error(`${owner.name}: ${name} holds no content in this treatment`)
       if (layout !== undefined && node.props?.layout !== undefined)

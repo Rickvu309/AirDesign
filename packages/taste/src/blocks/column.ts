@@ -1,6 +1,7 @@
-import { rows, text, keysOf } from "../block-props.js"
+import { choice, rows, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
+  zeroAxis,
   focusMeaning,
   lit,
   order,
@@ -12,6 +13,7 @@ import {
   valueScale,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
+import { barSeries, seriesBars, seriesCategories } from "./series-bars.js"
 import { sourceProperty } from "./source-line.js"
 
 const half = 1 / 2
@@ -39,9 +41,31 @@ export const column = defineBlock({
     order: order("given"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
+    variant: choice(["single", "grouped"], "single"),
+    categories: seriesCategories,
+    series: barSeries,
   },
-  variants: [],
-  build: ({ source, title, subtitle, rows: given, focus, order, suffix }, kit) => {
+  variants: ["single", "grouped"],
+  build: ({ source, title, subtitle, rows: given, focus, order, suffix, variant, categories, series }, kit) => {
+    if (variant !== "single") {
+      const { plot, key } = seriesBars(
+        {
+          categories,
+          series,
+          suffix,
+          orientation: "vertical",
+          mode: "grouped",
+          groupShare: kit.number("{layout.region.seriesBars.groupShare}"),
+          gapShare: kit.number(
+            series.length === 2
+              ? "{layout.region.seriesBars.scenarioGapShare}"
+              : "{layout.region.seriesBars.innerGapShare}",
+          ),
+        },
+        kit,
+      )
+      return chartFrame("Column chart", "{layout.region.body.w}", { title, subtitle, source }, plot, kit, "", key)
+    }
     const emphasis = lit("column", given, focus)
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
@@ -54,7 +78,11 @@ export const column = defineBlock({
         type: "frame",
         name: "Plot",
         props: {
-          sizing: { w: "fill", h: "fill" },
+          sizing: {
+            w: "fill",
+            h: "fill",
+            ...(source.trim() === "" ? {} : { maxW: "{layout.region.column.sourcedPlotWidth}" }),
+          },
           layout: {
             mode: "plot",
             x: { kind: "band", count: shown.length, share: "{chart.barShare}", max: "{chart.columnMax}" },
@@ -100,11 +128,7 @@ export const column = defineBlock({
               ),
             ]
           }),
-          kit.part(
-            "reference-line",
-            { name: "Zero line", orientation: "horizontal" },
-            { plot: { y: 0, align: "top-center" } },
-          ),
+          zeroAxis(kit, "horizontal"),
         ],
       },
       kit,

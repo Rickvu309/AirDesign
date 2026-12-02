@@ -24,7 +24,7 @@ describe("the variance chart block", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("sorts the items by gap, largest gain first, and keeps the given order when asked", () => {
+  it("sorts the items by gap, largest absolute gap first, and keeps the given order when asked", () => {
     const chart = drawn("variance-chart", {
       rows: [
         ["Italy", -4.3],
@@ -32,7 +32,7 @@ describe("the variance chart block", () => {
         ["Spain", -1.8],
       ],
     })
-    expect(downward(chart, ["Italy", "Germany", "Spain"])).toEqual(["Germany", "Spain", "Italy"])
+    expect(downward(chart, ["Italy", "Germany", "Spain"])).toEqual(["Germany", "Italy", "Spain"])
     const given = drawn("variance-chart", {
       rows: [
         ["Q1", -4.3],

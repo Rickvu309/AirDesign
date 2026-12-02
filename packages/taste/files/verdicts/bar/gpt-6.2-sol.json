@@ -1,767 +1,912 @@
 {
   "block": "bar",
-  "definition": "sha256:718bdf0614e74e447287d77b06d06cffcd819490a68c96958327b8dce68868fc",
-  "checklist": "sha256:967e6c952510e11aedebc263ec82e25618bf701d6fb43b14e73c0f914cd65906",
+  "variant": "single",
+  "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+  "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-11-29",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+        "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
       },
       "bar-focus": {
         "answer": "yes",
-        "evidence": "The blue accent singles out Germany, the revenue leader named in the headline."
+        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
-        "answer": "yes",
-        "evidence": "Each market has one bar, so there are no clusters to arrange."
+        "answer": "n/a",
+        "evidence": "One bar appears per state."
       },
       "bar-grouped-spacing": {
-        "answer": "yes",
-        "evidence": "The chart has one bar per row and no grouped bars."
+        "answer": "n/a",
+        "evidence": "There are separate single-state bars and no pairs or clusters."
       },
       "bar-stack-meaning": {
-        "answer": "yes",
-        "evidence": "Each market has one solid revenue bar with no segments."
+        "answer": "n/a",
+        "evidence": "Every bar is one solid assault rate."
       },
       "bar-stack-shared-edge": {
-        "answer": "yes",
-        "evidence": "The marks are individual bars with no stacked components."
+        "answer": "n/a",
+        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
-        "answer": "yes",
-        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+        "answer": "n/a",
+        "evidence": "These are arrest rates per 100,000, with no proportion stacks."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+        "evidence": "Each state name aligns with a single bar and its end label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Germany is spelled the same in the row label and the headline."
+        "evidence": "North Carolina and Florida are spelled out the same way in the heading and the rows."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The market names and the bar-end numbers all read horizontally."
+        "evidence": "State names and value labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is the longest category name and fits on one line."
+        "answer": "n/a",
+        "evidence": "The Carolina names fit unobstructed in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The market names share a right edge just to the left of the baseline."
+        "evidence": "All six state names terminate at the same edge beside the baseline."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The market names are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The U.S. state chart is credited to R datasets."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The market names are written out in full, including United Kingdom."
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit spells out each state name."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Sampled category text measures 14.42:1 against the white background."
+        "evidence": "State names appear in deep navy on white."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All six positive numbers sit just to the right of their bar ends."
+        "answer": "n/a",
+        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart uses horizontal bars throughout."
+        "answer": "n/a",
+        "evidence": "The states' rates appear as horizontal bars."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The marks show market revenue totals, with no variance marks."
+        "answer": "n/a",
+        "evidence": "The labels give absolute arrest rates without reference differences."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The exhibit is a horizontal bar chart with no line series."
+        "answer": "n/a",
+        "evidence": "There are no line points in the assault-rate plot."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All six displayed values are positive."
+        "answer": "n/a",
+        "evidence": "All the assault rates are positive."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+        "answer": "n/a",
+        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The sampled regular and bold values each measure 14.42:1 against the white background."
+        "evidence": "Dark rates sit on white beyond the blue and grey bars."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+        "evidence": "The large two-line heading is immediately above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+        "evidence": "North Carolina at 337 and Florida at 335 have the two longest bars."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline “Germany brings in the most revenue” has six words."
+        "evidence": "The assault-rate finding contains ten words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+        "evidence": "North Carolina and Florida, the two leaders, open the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+        "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+        "answer": "n/a",
+        "evidence": "This is a chart of state arrest rates."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+        "answer": "n/a",
+        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Against the white background, the headline measures 14.42:1 and the subtitle measures 6.37:1."
+        "evidence": "The dark heading and blue-grey subtitle use white as the background."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line identifies R's USArrests dataset for 1973."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart shows U.S. state data from R without a UK government source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution sits immediately below the last state bar."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-grey credit is on white."
       }
     },
     "consulting": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+        "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
       },
       "bar-focus": {
         "answer": "yes",
-        "evidence": "The vivid blue accent singles out Germany, the revenue leader named in the headline."
+        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
-        "answer": "yes",
-        "evidence": "Each market has one bar, so there are no clusters to arrange."
+        "answer": "n/a",
+        "evidence": "One bar appears per state."
       },
       "bar-grouped-spacing": {
-        "answer": "yes",
-        "evidence": "The chart has one bar per row and no grouped bars."
+        "answer": "n/a",
+        "evidence": "There are separate single-state bars and no pairs or clusters."
       },
       "bar-stack-meaning": {
-        "answer": "yes",
-        "evidence": "Each market has one solid revenue bar with no segments."
+        "answer": "n/a",
+        "evidence": "Every bar is one solid assault rate."
       },
       "bar-stack-shared-edge": {
-        "answer": "yes",
-        "evidence": "The marks are individual bars with no stacked components."
+        "answer": "n/a",
+        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
-        "answer": "yes",
-        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+        "answer": "n/a",
+        "evidence": "These are arrest rates per 100,000, with no proportion stacks."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+        "evidence": "Each state name aligns with a single bar and its end label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Germany is spelled the same in the row label and the headline."
+        "evidence": "North Carolina and Florida are spelled out the same way in the heading and the rows."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The market names and the bar-end numbers all read horizontally."
+        "evidence": "State names and value labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is the longest category name and fits on one line."
+        "answer": "n/a",
+        "evidence": "The Carolina names fit unobstructed in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The market names share a right edge just to the left of the baseline."
+        "evidence": "All six state names terminate at the same edge beside the baseline."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The market names are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The U.S. state chart is credited to R datasets."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The market names are written out in full, including United Kingdom."
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit spells out each state name."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Sampled category text measures 17.37:1 against the white background."
+        "evidence": "Dark navy state names face the white plot margin."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All six positive numbers sit just to the right of their bar ends."
+        "answer": "n/a",
+        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart uses horizontal bars throughout."
+        "answer": "n/a",
+        "evidence": "The states' rates appear as horizontal bars."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The marks show market revenue totals, with no variance marks."
+        "answer": "n/a",
+        "evidence": "The labels give absolute arrest rates without reference differences."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The exhibit is a horizontal bar chart with no line series."
+        "answer": "n/a",
+        "evidence": "There are no line points in the assault-rate plot."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All six displayed values are positive."
+        "answer": "n/a",
+        "evidence": "All the assault rates are positive."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+        "answer": "n/a",
+        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The sampled regular and bold values each measure 17.37:1 against the white background."
+        "evidence": "The 337 and five companion labels are near-black on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+        "evidence": "The large two-line heading is immediately above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+        "evidence": "North Carolina at 337 and Florida at 335 have the two longest bars."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline “Germany brings in the most revenue” has six words."
+        "evidence": "The assault-rate finding contains ten words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+        "evidence": "North Carolina and Florida, the two leaders, open the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+        "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+        "answer": "n/a",
+        "evidence": "This is a chart of state arrest rates."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+        "answer": "n/a",
+        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Against the white background, the headline measures 17.37:1 and the subtitle measures 5.83:1."
+        "evidence": "Dark navy headline and charcoal subtitle appear on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line identifies R's USArrests dataset for 1973."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart shows U.S. state data from R without a UK government source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution sits immediately below the last state bar."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dataset line sits in dark grey on white."
       }
     },
     "editorial": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+        "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
       },
       "bar-focus": {
         "answer": "yes",
-        "evidence": "The rust accent singles out Germany, the revenue leader named in the headline."
+        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
-        "answer": "yes",
-        "evidence": "Each market has one bar, so there are no clusters to arrange."
+        "answer": "n/a",
+        "evidence": "One bar appears per state."
       },
       "bar-grouped-spacing": {
-        "answer": "yes",
-        "evidence": "The chart has one bar per row and no grouped bars."
+        "answer": "n/a",
+        "evidence": "There are separate single-state bars and no pairs or clusters."
       },
       "bar-stack-meaning": {
-        "answer": "yes",
-        "evidence": "Each market has one solid revenue bar with no segments."
+        "answer": "n/a",
+        "evidence": "Every bar is one solid assault rate."
       },
       "bar-stack-shared-edge": {
-        "answer": "yes",
-        "evidence": "The marks are individual bars with no stacked components."
+        "answer": "n/a",
+        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
-        "answer": "yes",
-        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+        "answer": "n/a",
+        "evidence": "These are arrest rates per 100,000, with no proportion stacks."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+        "evidence": "Each state name aligns with a single bar and its end label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Germany is spelled the same in the row label and the headline."
+        "evidence": "North Carolina and Florida are spelled out the same way in the heading and the rows."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The market names and the bar-end numbers all read horizontally."
+        "evidence": "State names and value labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is the longest category name and fits on one line."
+        "answer": "n/a",
+        "evidence": "The Carolina names fit unobstructed in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The market names share a right edge just to the left of the baseline."
+        "evidence": "All six state names terminate at the same edge beside the baseline."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The market names are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The U.S. state chart is credited to R datasets."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The market names are written out in full, including United Kingdom."
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit spells out each state name."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Sampled category text measures 15.44:1 against the warm off-white background."
+        "evidence": "Near-black state labels sit on pale cream."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All six positive numbers sit just to the right of their bar ends."
+        "answer": "n/a",
+        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart uses horizontal bars throughout."
+        "answer": "n/a",
+        "evidence": "The states' rates appear as horizontal bars."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The marks show market revenue totals, with no variance marks."
+        "answer": "n/a",
+        "evidence": "The labels give absolute arrest rates without reference differences."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The exhibit is a horizontal bar chart with no line series."
+        "answer": "n/a",
+        "evidence": "There are no line points in the assault-rate plot."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All six displayed values are positive."
+        "answer": "n/a",
+        "evidence": "All the assault rates are positive."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+        "answer": "n/a",
+        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The sampled regular and bold values each measure 15.44:1 against the warm off-white background."
+        "evidence": "Black values appear on cream just outside the bar ends."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+        "evidence": "The large two-line heading is immediately above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+        "evidence": "North Carolina at 337 and Florida at 335 have the two longest bars."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline “Germany brings in the most revenue” has six words."
+        "evidence": "The assault-rate finding contains ten words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+        "evidence": "North Carolina and Florida, the two leaders, open the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+        "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+        "answer": "n/a",
+        "evidence": "This is a chart of state arrest rates."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+        "answer": "n/a",
+        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Against the warm off-white background, the headline measures 15.44:1 and the subtitle measures 5.98:1."
+        "evidence": "The bold black header and brown-grey context sit on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line identifies R's USArrests dataset for 1973."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart shows U.S. state data from R without a UK government source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution sits immediately below the last state bar."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey attribution sits against cream."
       }
     },
     "midnight": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+        "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
       },
       "bar-focus": {
         "answer": "yes",
-        "evidence": "The light blue accent singles out Germany, the revenue leader named in the headline."
+        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
-        "answer": "yes",
-        "evidence": "Each market has one bar, so there are no clusters to arrange."
+        "answer": "n/a",
+        "evidence": "One bar appears per state."
       },
       "bar-grouped-spacing": {
-        "answer": "yes",
-        "evidence": "The chart has one bar per row and no grouped bars."
+        "answer": "n/a",
+        "evidence": "There are separate single-state bars and no pairs or clusters."
       },
       "bar-stack-meaning": {
-        "answer": "yes",
-        "evidence": "Each market has one solid revenue bar with no segments."
+        "answer": "n/a",
+        "evidence": "Every bar is one solid assault rate."
       },
       "bar-stack-shared-edge": {
-        "answer": "yes",
-        "evidence": "The marks are individual bars with no stacked components."
+        "answer": "n/a",
+        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
-        "answer": "yes",
-        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+        "answer": "n/a",
+        "evidence": "These are arrest rates per 100,000, with no proportion stacks."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+        "evidence": "Each state name aligns with a single bar and its end label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Germany is spelled the same in the row label and the headline."
+        "evidence": "North Carolina and Florida are spelled out the same way in the heading and the rows."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The market names and the bar-end numbers all read horizontally."
+        "evidence": "State names and value labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is the longest category name and fits on one line."
+        "answer": "n/a",
+        "evidence": "The Carolina names fit unobstructed in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The market names share a right edge just to the left of the baseline."
+        "evidence": "All six state names terminate at the same edge beside the baseline."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The market names are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The U.S. state chart is credited to R datasets."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The market names are written out in full, including United Kingdom."
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit spells out each state name."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Sampled category text measures 16.71:1 against the dark navy background."
+        "evidence": "White state names show clearly against dark navy."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All six positive numbers sit just to the right of their bar ends."
+        "answer": "n/a",
+        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart uses horizontal bars throughout."
+        "answer": "n/a",
+        "evidence": "The states' rates appear as horizontal bars."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The marks show market revenue totals, with no variance marks."
+        "answer": "n/a",
+        "evidence": "The labels give absolute arrest rates without reference differences."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The exhibit is a horizontal bar chart with no line series."
+        "answer": "n/a",
+        "evidence": "There are no line points in the assault-rate plot."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All six displayed values are positive."
+        "answer": "n/a",
+        "evidence": "All the assault rates are positive."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+        "answer": "n/a",
+        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The sampled regular and bold values each measure 16.71:1 against the dark navy background."
+        "evidence": "White labels sit on dark blue beyond the bar tips."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+        "evidence": "The large two-line heading is immediately above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+        "evidence": "North Carolina at 337 and Florida at 335 have the two longest bars."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline “Germany brings in the most revenue” has six words."
+        "evidence": "The assault-rate finding contains ten words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+        "evidence": "North Carolina and Florida, the two leaders, open the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+        "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+        "answer": "n/a",
+        "evidence": "This is a chart of state arrest rates."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+        "answer": "n/a",
+        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Against the dark navy background, the headline measures 16.71:1 and the subtitle measures 7.35:1."
+        "evidence": "White title and pale blue-grey subtitle sit on dark navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line identifies R's USArrests dataset for 1973."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart shows U.S. state data from R without a UK government source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution sits immediately below the last state bar."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The pale blue-grey USArrests attribution is on dark navy."
       }
     },
     "neutral": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+        "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
       },
       "bar-focus": {
         "answer": "yes",
-        "evidence": "The blue accent singles out Germany, the revenue leader named in the headline."
+        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
-        "answer": "yes",
-        "evidence": "Each market has one bar, so there are no clusters to arrange."
+        "answer": "n/a",
+        "evidence": "One bar appears per state."
       },
       "bar-grouped-spacing": {
-        "answer": "yes",
-        "evidence": "The chart has one bar per row and no grouped bars."
+        "answer": "n/a",
+        "evidence": "There are separate single-state bars and no pairs or clusters."
       },
       "bar-stack-meaning": {
-        "answer": "yes",
-        "evidence": "Each market has one solid revenue bar with no segments."
+        "answer": "n/a",
+        "evidence": "Every bar is one solid assault rate."
       },
       "bar-stack-shared-edge": {
-        "answer": "yes",
-        "evidence": "The marks are individual bars with no stacked components."
+        "answer": "n/a",
+        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
-        "answer": "yes",
-        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+        "answer": "n/a",
+        "evidence": "These are arrest rates per 100,000, with no proportion stacks."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+        "evidence": "Each state name aligns with a single bar and its end label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Germany is spelled the same in the row label and the headline."
+        "evidence": "North Carolina and Florida are spelled out the same way in the heading and the rows."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The market names and the bar-end numbers all read horizontally."
+        "evidence": "State names and value labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is the longest category name and fits on one line."
+        "answer": "n/a",
+        "evidence": "The Carolina names fit unobstructed in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The market names share a right edge just to the left of the baseline."
+        "evidence": "All six state names terminate at the same edge beside the baseline."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The market names are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The U.S. state chart is credited to R datasets."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The market names are written out in full, including United Kingdom."
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit spells out each state name."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Sampled category text measures 17.63:1 against the white background."
+        "evidence": "The state names appear nearly black on white."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All six positive numbers sit just to the right of their bar ends."
+        "answer": "n/a",
+        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart uses horizontal bars throughout."
+        "answer": "n/a",
+        "evidence": "The states' rates appear as horizontal bars."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The marks show market revenue totals, with no variance marks."
+        "answer": "n/a",
+        "evidence": "The labels give absolute arrest rates without reference differences."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The exhibit is a horizontal bar chart with no line series."
+        "answer": "n/a",
+        "evidence": "There are no line points in the assault-rate plot."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All six displayed values are positive."
+        "answer": "n/a",
+        "evidence": "All the assault rates are positive."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+        "answer": "n/a",
+        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The sampled regular and bold values each measure 17.63:1 against the white background."
+        "evidence": "Every numeric annotation is dark on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+        "evidence": "The large two-line heading is immediately above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+        "evidence": "North Carolina at 337 and Florida at 335 have the two longest bars."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline “Germany brings in the most revenue” has six words."
+        "evidence": "The assault-rate finding contains ten words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+        "evidence": "North Carolina and Florida, the two leaders, open the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+        "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+        "answer": "n/a",
+        "evidence": "This is a chart of state arrest rates."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+        "answer": "n/a",
+        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Against the white background, the headline measures 17.63:1 and the subtitle measures 5.96:1."
+        "evidence": "Black headline and slate subtitle stand against white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line identifies R's USArrests dataset for 1973."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart shows U.S. state data from R without a UK government source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution sits immediately below the last state bar."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source lettering sits on white."
       }
     },
     "technical": {
       "bar-category-order": {
         "answer": "yes",
-        "evidence": "The rows descend from 412 to 268, 231, 164, 120 and 96."
+        "evidence": "The displayed rates descend 337, 335, 300, 294, 285, 279."
       },
       "bar-flat-marks": {
         "answer": "yes",
-        "evidence": "All six values use flat horizontal rectangles with visible square ends."
+        "evidence": "The six rectangles are horizontal and square-ended with all right tips visible."
       },
       "bar-focus": {
         "answer": "yes",
-        "evidence": "The deep blue accent singles out Germany, the revenue leader named in the headline."
+        "evidence": "Only North Carolina, the first state named and the leading rate, receives an accent."
       },
       "bar-grouped-comparison": {
-        "answer": "yes",
-        "evidence": "Each market has one bar, so there are no clusters to arrange."
+        "answer": "n/a",
+        "evidence": "One bar appears per state."
       },
       "bar-grouped-spacing": {
-        "answer": "yes",
-        "evidence": "The chart has one bar per row and no grouped bars."
+        "answer": "n/a",
+        "evidence": "There are separate single-state bars and no pairs or clusters."
       },
       "bar-stack-meaning": {
-        "answer": "yes",
-        "evidence": "Each market has one solid revenue bar with no segments."
+        "answer": "n/a",
+        "evidence": "Every bar is one solid assault rate."
       },
       "bar-stack-shared-edge": {
-        "answer": "yes",
-        "evidence": "The marks are individual bars with no stacked components."
+        "answer": "n/a",
+        "evidence": "The exhibit has one measure per row and no component segments."
       },
       "bar-stack-normalised-extent": {
-        "answer": "yes",
-        "evidence": "The chart shows revenue in millions, with no 100% stacks."
+        "answer": "n/a",
+        "evidence": "These are arrest rates per 100,000, with no proportion stacks."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each market name is level with its bar and each number is next to that bar’s end."
+        "evidence": "Each state name aligns with a single bar and its end label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Germany is spelled the same in the row label and the headline."
+        "evidence": "North Carolina and Florida are spelled out the same way in the heading and the rows."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The market names and the bar-end numbers all read horizontally."
+        "evidence": "State names and value labels are horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "United Kingdom is the longest category name and fits on one line."
+        "answer": "n/a",
+        "evidence": "The Carolina names fit unobstructed in full."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The market names share a right edge just to the left of the baseline."
+        "evidence": "All six state names terminate at the same edge beside the baseline."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The market names are set in sans serif."
+        "answer": "n/a",
+        "evidence": "The U.S. state chart is credited to R datasets."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The market names are written out in full, including United Kingdom."
+        "answer": "n/a",
+        "evidence": "This general-audience exhibit spells out each state name."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Sampled category text measures 15.91:1 against the pale blue-gray background."
+        "evidence": "Dark navy state names sit on very light blue-grey."
       },
       "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All six positive numbers sit just to the right of their bar ends."
+        "answer": "n/a",
+        "evidence": "Although all positive values sit past the right tips, this is a crime statistics chart with no IBCS context."
       },
       "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart uses horizontal bars throughout."
+        "answer": "n/a",
+        "evidence": "The states' rates appear as horizontal bars."
       },
       "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The marks show market revenue totals, with no variance marks."
+        "answer": "n/a",
+        "evidence": "The labels give absolute arrest rates without reference differences."
       },
       "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The exhibit is a horizontal bar chart with no line series."
+        "answer": "n/a",
+        "evidence": "There are no line points in the assault-rate plot."
       },
       "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All six displayed values are positive."
+        "answer": "n/a",
+        "evidence": "All the assault rates are positive."
       },
       "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The subtitle scales the measure to $M and the labels use two or three digits."
+        "answer": "n/a",
+        "evidence": "The public arrest-rate exhibit has no IBCS quantities."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The sampled regular and bold values each measure 15.91:1 against the pale blue-gray background."
+        "evidence": "Near-black values sit on pale blue-grey outside the marks."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline reading “Germany brings in the most revenue” appears above the plot."
+        "evidence": "The large two-line heading is immediately above the subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline names Germany as the leader and its 412 bar is the longest."
+        "evidence": "North Carolina at 337 and Florida at 335 have the two longest bars."
       },
       "header-length": {
         "answer": "yes",
-        "evidence": "The headline “Germany brings in the most revenue” has six words."
+        "evidence": "The assault-rate finding contains ten words."
       },
       "header-front-loaded": {
         "answer": "yes",
-        "evidence": "The headline starts with Germany and immediately states its revenue lead."
+        "evidence": "North Carolina and Florida, the two leaders, open the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives group revenue by market in $M, Europe, and FY26."
+        "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows market revenue bars, with no software diagram."
+        "answer": "n/a",
+        "evidence": "This is a chart of state arrest rates."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and subtitle identify group revenue by European market in $M for FY26."
+        "answer": "n/a",
+        "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Against the pale blue-gray background, the headline measures 15.91:1 and the subtitle measures 7.22:1."
+        "evidence": "The strong navy headline and slate subtitle sit on pale blue-grey."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line identifies R's USArrests dataset for 1973."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The chart shows U.S. state data from R without a UK government source."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution sits immediately below the last state bar."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The start of the source aligns with the heading and subtitle's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source credit is dark slate on the pale slide."
       }
     }
   }

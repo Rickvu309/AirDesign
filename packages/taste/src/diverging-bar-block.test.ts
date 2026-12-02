@@ -15,15 +15,15 @@ const fillOf = (chart: ReturnType<typeof drawn>, layer: string) => {
 }
 
 describe("the diverging bar block", () => {
-  it("runs negative answers left of the middle line and positive ones right, the neutral set apart at the right", () => {
+  it("runs the ordered scale through the neutral middle", () => {
     const chart = drawn("diverging-bar", {})
     const line = centre(chart.at("Middle line"))
     const at = (answer: string) => chart.at(`Segment: ${answer} in Digital`)
-    expect(right(at("Disagree"))).toBeCloseTo(line, 0)
+    expect(right(at("Disagree"))).toBeCloseTo(at("Neither").x, 0)
     expect(right(at("Strongly disagree"))).toBeCloseTo(at("Disagree").x)
-    expect(at("Agree").x).toBeCloseTo(line, 0)
+    expect(at("Agree").x).toBeCloseTo(right(at("Neither")), 0)
     expect(at("Strongly agree").x).toBeCloseTo(right(at("Agree")))
-    expect(at("Neither").x).toBeGreaterThan(right(at("Strongly agree")))
+    expect(centre(at("Neither"))).toBeCloseTo(line, 0)
     const unit = at("Agree").w / 46
     expect(at("Strongly disagree").w).toBeCloseTo(3 * unit)
     expect(at("Neither").w).toBeCloseTo(17 * unit)
@@ -37,12 +37,27 @@ describe("the diverging bar block", () => {
       expect(fillOf(chart, `Segment: ${answer} in Housing`)).toEqual(ramp(step))
   })
 
-  it("names the answers in a key above the bars in the order they run, the neutral last", () => {
+  it("names the answers in a key above the bars in scale order", () => {
     const chart = drawn("diverging-bar", {})
-    const order = ["Strongly disagree", "Disagree", "Agree", "Strongly agree", "Neither"]
+    const order = answers
     const across = order.map((answer) => chart.at(`Key: ${answer}`).x)
     expect(across).toEqual(across.toSorted((a, b) => a - b))
     for (const answer of answers) expect(chart.text(`Answer: ${answer}`).chars).toBe(answer)
+  })
+
+  it("reads a fallback key in the order of the supplied scale", () => {
+    const chart = drawn("diverging-bar", {
+      answers: ["Never", "Sometimes", "Regularly"],
+      neutral: "Sometimes",
+      rows: [
+        ["North", [1, 10, 89]],
+        ["South", [1, 40, 59]],
+      ],
+      total: "",
+    })
+    const order = ["Never", "Sometimes", "Regularly"]
+    const across = order.map((answer) => chart.at(`Key: ${answer}`).x)
+    expect(across).toEqual(across.toSorted((a, b) => a - b))
   })
 
   it("puts the total row first, set apart, and sorts the rest by their positive share", () => {
@@ -71,7 +86,7 @@ describe("the diverging bar block", () => {
     expect(chart.text("Value: Strongly disagree in Planning").chars).toBe("6%")
   })
 
-  it("draws a row with nothing on one side ending at the middle line, and notes shares that do not add to 100", () => {
+  it("draws a row with nothing on the negative side of the neutral, and notes shares that do not add to 100", () => {
     const chart = drawn("diverging-bar", {
       total: "",
       rows: [
@@ -80,7 +95,7 @@ describe("the diverging bar block", () => {
       ],
     })
     expect(chart.has("Segment: Disagree in Site A")).toBe(false)
-    expect(chart.at("Segment: Agree in Site A").x).toBeCloseTo(centre(chart.at("Middle line")), 0)
+    expect(chart.at("Segment: Agree in Site A").x).toBeCloseTo(right(chart.at("Segment: Neither in Site A")), 0)
     expect(chart.text("Note").chars.replace(/\s/g, " ")).toBe("Figures may not sum to 100% due to rounding.")
     expect(drawn("diverging-bar", {}).has("Note")).toBe(false)
   })

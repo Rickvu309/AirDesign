@@ -1,599 +1,767 @@
 {
   "block": "waffle",
-  "definition": "sha256:84ca294ffc56eb2c2c7f392d4420bc69f905891e017e7e55c345d7bd9b4bea60",
-  "checklist": "sha256:dda8506258bfb5b3a9e31fa5530cef5eb89cdfb7e0c4ad77e8c7a1853e3abbfd",
+  "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
+  "checklist": "sha256:61b8ecf755571641b3e56f32b0c5bacd4fedcf6dabb4c05c2f5e47a68d3d4132",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "answers": {
     "clinical": {
       "waf-one-share": {
         "answer": "yes",
-        "evidence": "Three waffles show 72%, 58% and 31% of homes, each a whole-number percentage under 100 of one whole (all homes in that type of area)."
+        "evidence": "Each grid shows one whole-number percentage of homes: 72%, 58%, 31%."
       },
       "waf-hundred-cells": {
         "answer": "yes",
-        "evidence": "Each waffle is a ten by ten grid of equal square cells, all three the same size."
+        "evidence": "Each waffle is a 10 by 10 grid of equal squares."
       },
       "waf-whole-cells": {
         "answer": "yes",
-        "evidence": "Every cell is solid blue or an empty outlined square; none is part filled."
+        "evidence": "Every square is fully blue or fully empty; none is partly filled."
       },
       "waf-fill-order": {
         "answer": "yes",
-        "evidence": "Blue fills row by row from the top left: Cities 7 full rows plus 2, Towns 5 rows plus 8, Rural areas 3 rows plus 1, one unbroken block each."
+        "evidence": "Blue runs row by row from top left: 7 rows plus 2 for 72, 5 rows plus 8 for 58, 3 rows plus 1 for 31."
       },
       "waf-few-categories": {
         "answer": "yes",
-        "evidence": "Two categories per grid, full fibre and no full fibre (the empty remainder)."
+        "evidence": "Two categories per waffle, filled and empty remainder."
       },
       "waf-same-grid": {
         "answer": "yes",
-        "evidence": "The three waffles use the same 10 by 10 grid, cell size, NHS blue for full fibre and white outlined empties, in the same fill order."
+        "evidence": "Three waffles share one grid size, one cell size and one blue, filled in the same order."
       },
       "waf-share-written": {
         "answer": "yes",
-        "evidence": "72%, 58% and 31% are printed in large type under each grid, with Cities, Towns and Rural areas below."
+        "evidence": "72%, 58% and 31% are written under their grids."
       },
       "waf-key-figure": {
         "answer": "yes",
-        "evidence": "The title names rural homes and only the Rural areas label is bold with its 31% in accent blue; the other two waffles are the comparison, not decoration."
+        "evidence": "The title names rural homes; the 31% figure and 'Rural areas' label are accented while Cities and Towns serve as comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; values are two digits anyway."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large near-black percentages, and blue 31% on white well above 3:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cities, Towns and Rural areas sit directly under their grids, and the legend names Full fibre and No full fibre."
+        "evidence": "'Cities', 'Towns' and 'Rural areas' sit directly under each grid with its percentage."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Legend 'Full fibre' and headline 'full-fibre broadband' use the same plain term."
+        "evidence": "'Rural areas' matches the title's 'rural homes' and the subtitle's 'type of area'."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels and legend text are horizontal."
+        "evidence": "All labels horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest label is 'Rural areas'; short and complete."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; the labels sit under square grids, so not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are in sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation beyond '%' and 'UK' in the subtitle."
+        "answer": "n/a",
+        "evidence": "Not technical; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels and the large 31% in strong blue on white are clearly readable."
+        "evidence": "Dark labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline 'Fewer than a third of rural homes can get full-fibre broadband' above the legend."
+        "evidence": "Bold title 'Fewer than a third of rural homes can get full-fibre broadband'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The grids show rural at 31%, under a third, against 72% and 58%, matching the headline."
+        "evidence": "31% is under a third and the Rural grid is the emptiest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is eleven words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with the finding, fewer than a third of rural homes."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle: UK homes that can get full-fibre broadband, by type of area, 2026, % of homes, giving measure, place, year and unit."
+        "evidence": "Subtitle gives measure (full-fibre availability), UK, by type of area, 2026, % of homes."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and slate subtitle on white have strong contrast."
+        "evidence": "Near-black title and slate subtitle on white."
       }
     },
     "consulting": {
       "waf-one-share": {
         "answer": "yes",
-        "evidence": "Waffles show 72%, 58% and 31%, whole numbers below 100, each a share of homes in one type of area."
+        "evidence": "Each grid shows one whole-number percentage: 72%, 58%, 31%."
       },
       "waf-hundred-cells": {
         "answer": "yes",
-        "evidence": "All three grids are ten by ten with identical square cells."
+        "evidence": "Each waffle is a 10 by 10 grid of equal squares."
       },
       "waf-whole-cells": {
         "answer": "yes",
-        "evidence": "Cells are either bright blue or empty with a grey outline; none is partly filled."
+        "evidence": "Every square fully filled or empty."
       },
       "waf-fill-order": {
         "answer": "yes",
-        "evidence": "Blue runs left to right, top to bottom from the top-left corner: 72 is seven rows and two cells, 58 is five rows and eight, 31 is three rows and one."
+        "evidence": "Blue runs row by row from top left: 72 = 7 rows + 2, 58 = 5 rows + 8, 31 = 3 rows + 1."
       },
       "waf-few-categories": {
         "answer": "yes",
-        "evidence": "Each grid holds only full fibre and the empty remainder."
+        "evidence": "Two categories per waffle."
       },
       "waf-same-grid": {
         "answer": "yes",
-        "evidence": "Same grid size, cell size and the same bright blue for full fibre in all three, same fill order."
+        "evidence": "Same grid, cell size and bright blue in all three, same fill order."
       },
       "waf-share-written": {
         "answer": "yes",
-        "evidence": "Serif numerals 72%, 58% and 31% are written under their grids."
+        "evidence": "72%, 58%, 31% written under the grids."
       },
       "waf-key-figure": {
         "answer": "yes",
-        "evidence": "Headline names rural homes; 'Rural areas' is bold and its 31% is in the accent blue while the others are black, so the key figure is marked."
+        "evidence": "Title names rural homes; 31% and 'Rural areas' are accented, the other two are comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; two-digit values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large black percentages; bright blue 31% on white is about 5.7:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each grid is named Cities, Towns or Rural areas right under its number, and the legend explains the fill."
+        "evidence": "Names sit directly under each grid."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Full fibre' in the legend matches 'full-fibre broadband' in title and subtitle."
+        "evidence": "'Rural areas' matches title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; 'Rural areas' is the longest."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide; not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels (Cities, Towns, Rural areas) are sans serif; only the big percentages use a serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations, only '%' and 'UK'."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on white; the 31% in bright blue on white is large text and clearly above 3:1."
+        "evidence": "Dark labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold sans-serif headline 'Fewer than a third of rural homes can get full-fibre broadband' sits at the top."
+        "evidence": "Bold title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rural grid fills 31 cells, under a third, which the headline states."
+        "evidence": "31% is under a third; the Rural grid is the emptiest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eleven words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The finding 'Fewer than a third of rural homes' opens the headline."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names UK homes, full-fibre broadband, type of area, 2026 and % of homes."
+        "evidence": "Subtitle gives measure, UK, type of area, 2026, % of homes."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy headline and grey subtitle on white read well."
+        "evidence": "Near-black title, grey subtitle on white."
       }
     },
     "editorial": {
       "waf-one-share": {
         "answer": "yes",
-        "evidence": "72%, 58% and 31% are whole-number shares of homes, all below 100%."
+        "evidence": "Each grid shows one whole-number percentage: 72%, 58%, 31%."
       },
       "waf-hundred-cells": {
         "answer": "yes",
-        "evidence": "Three ten by ten grids with equal square cells on the cream page."
+        "evidence": "Each waffle is a 10 by 10 grid of equal squares."
       },
       "waf-whole-cells": {
         "answer": "yes",
-        "evidence": "Each cell is either solid rust or an empty outlined square."
+        "evidence": "Every square fully rust or empty."
       },
       "waf-fill-order": {
         "answer": "yes",
-        "evidence": "Rust fills row by row from the top-left corner, giving one unbroken block per grid (7 rows plus 2, 5 plus 8, 3 plus 1)."
+        "evidence": "Rust runs row by row from top left: 72 = 7 rows + 2, 58 = 5 rows + 8, 31 = 3 rows + 1."
       },
       "waf-few-categories": {
         "answer": "yes",
-        "evidence": "Only two categories, full fibre and no full fibre."
+        "evidence": "Two categories per waffle."
       },
       "waf-same-grid": {
         "answer": "yes",
-        "evidence": "All three share grid size, cell size, rust fill and empty outline, in the same order."
+        "evidence": "Same grid, cell size and rust colour in all three."
       },
       "waf-share-written": {
         "answer": "yes",
-        "evidence": "The serif figures 72%, 58% and 31% are printed under each grid."
+        "evidence": "72%, 58%, 31% written under the grids."
       },
       "waf-key-figure": {
         "answer": "yes",
-        "evidence": "The title names rural homes; its 31% is in rust accent colour and the 'Rural areas' label is bold, unlike the other two."
+        "evidence": "Title names rural homes; 31% and 'Rural areas' are accented, the others are comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; two-digit values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large near-black percentages; rust 31% on cream about 5.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cities, Towns and Rural areas are written under each grid and the legend names the rust fill as Full fibre."
+        "evidence": "Names sit directly under each grid."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The legend's 'Full fibre' matches 'full-fibre broadband' in the headline and subtitle."
+        "evidence": "'Rural areas' matches title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text on the slide is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels are short, 'Rural areas' being longest."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars here; not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category labels are sans serif, even though the big percentages are serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations, only '%' and 'UK'."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark labels on cream; the rust 31% is large text with contrast well above 3:1."
+        "evidence": "Dark labels on cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline 'Fewer than a third of rural homes can get full-fibre broadband' at the top left."
+        "evidence": "Bold title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rural waffle shows 31 filled cells, fewer than a third, as the headline says."
+        "evidence": "31% is under a third; the Rural grid is the emptiest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eleven words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with the finding, fewer than a third of rural homes."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives the measure (homes that can get full-fibre broadband, % of homes), place (UK), split (type of area) and year 2026."
+        "evidence": "Subtitle gives measure, UK, type of area, 2026, % of homes."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and brown-grey subtitle on cream are clearly readable."
+        "evidence": "Near-black title, brown-grey subtitle on cream."
       }
     },
     "midnight": {
       "waf-one-share": {
         "answer": "yes",
-        "evidence": "Waffles read 72%, 58% and 31%, all whole numbers under 100, each a share of one area type's homes."
+        "evidence": "Each grid shows one whole-number percentage: 72%, 58%, 31%."
       },
       "waf-hundred-cells": {
         "answer": "yes",
-        "evidence": "Each waffle is ten by ten equal square cells; all three are the same size."
+        "evidence": "Each waffle is a 10 by 10 grid of equal squares."
       },
       "waf-whole-cells": {
         "answer": "yes",
-        "evidence": "Cells are fully periwinkle or fully empty with a dim outline; none is partly filled."
+        "evidence": "Every square fully light blue or empty."
       },
       "waf-fill-order": {
         "answer": "yes",
-        "evidence": "Periwinkle fills from the top-left, row by row, one unbroken block in each grid."
+        "evidence": "Blue runs row by row from top left: 72 = 7 rows + 2, 58 = 5 rows + 8, 31 = 3 rows + 1."
       },
       "waf-few-categories": {
         "answer": "yes",
-        "evidence": "Two categories only: full fibre and the empty remainder."
+        "evidence": "Two categories per waffle."
       },
       "waf-same-grid": {
         "answer": "yes",
-        "evidence": "All three share grid, cell size and the same periwinkle fill and dim outlined empties, in the same order."
+        "evidence": "Same grid, cell size and light blue in all three."
       },
       "waf-share-written": {
         "answer": "yes",
-        "evidence": "White 72% and 58% and periwinkle 31% are printed under their grids."
+        "evidence": "72%, 58%, 31% written under the grids."
       },
       "waf-key-figure": {
         "answer": "yes",
-        "evidence": "The headline names rural homes and the 31% is picked out in periwinkle with a bold 'Rural areas' label, unlike the white 72% and 58%."
+        "evidence": "Title names rural homes; 31% and 'Rural areas' are accented, the others are comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; two-digit values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages and light blue 31% on dark navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cities, Towns and Rural areas sit under their grids and the legend names Full fibre and No full fibre."
+        "evidence": "Names sit directly under each grid."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Full fibre' in the legend matches 'full-fibre broadband' in the title and subtitle."
+        "evidence": "'Rural areas' matches title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels; the longest is 'Rural areas'."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars on this slide; not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels and numerals are in a sans serif on the dark navy."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '%' and 'UK'; no invented abbreviations."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White and light grey text on near-black navy; the periwinkle 31% is large text with strong contrast."
+        "evidence": "White labels on dark navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold white headline 'Fewer than a third of rural homes can get full-fibre broadband' at the top."
+        "evidence": "Bold white title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rural grid fills 31 of 100 cells, under a third, matching the headline."
+        "evidence": "31% is under a third; the Rural grid is the emptiest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eleven words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The finding 'Fewer than a third of rural homes' comes first."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle states UK homes, full-fibre broadband, by type of area, 2026, % of homes."
+        "evidence": "Subtitle gives measure, UK, type of area, 2026, % of homes."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White headline and soft grey-blue subtitle on dark navy have strong contrast."
+        "evidence": "White title and light grey-blue subtitle on dark navy."
       }
     },
     "neutral": {
       "waf-one-share": {
         "answer": "yes",
-        "evidence": "72%, 58% and 31% are whole-number shares, each under 100%."
+        "evidence": "Each grid shows one whole-number percentage: 72%, 58%, 31%."
       },
       "waf-hundred-cells": {
         "answer": "yes",
-        "evidence": "Three ten by ten grids, same square cells throughout."
+        "evidence": "Each waffle is a 10 by 10 grid of equal squares."
       },
       "waf-whole-cells": {
         "answer": "yes",
-        "evidence": "Every cell is solid royal blue or empty with a grey outline; none is partly filled."
+        "evidence": "Every square fully blue or empty."
       },
       "waf-fill-order": {
         "answer": "yes",
-        "evidence": "The blue fills row by row from the top-left corner: 7 rows plus 2 cells, 5 rows plus 8, 3 rows plus 1, with no gaps."
+        "evidence": "Blue runs row by row from top left: 72 = 7 rows + 2, 58 = 5 rows + 8, 31 = 3 rows + 1."
       },
       "waf-few-categories": {
         "answer": "yes",
-        "evidence": "Two categories only, full fibre and no full fibre."
+        "evidence": "Two categories per waffle."
       },
       "waf-same-grid": {
         "answer": "yes",
-        "evidence": "Same grid, cell size, blue fill and outlined empties in all three waffles, filled in the same order."
+        "evidence": "Same grid, cell size and royal blue in all three."
       },
       "waf-share-written": {
         "answer": "yes",
-        "evidence": "72%, 58% and 31% are written in large sans numerals under their grids."
+        "evidence": "72%, 58%, 31% written under the grids."
       },
       "waf-key-figure": {
         "answer": "yes",
-        "evidence": "The title names rural homes; 31% is in blue and 'Rural areas' is bold, setting it apart from the black 72% and 58%."
+        "evidence": "Title names rural homes; 31% and 'Rural areas' are accented, the others are comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; two-digit values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large black percentages; royal blue 31% on white about 5.8:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cities, Towns and Rural areas under each grid, and a legend for the fill."
+        "evidence": "Names sit directly under each grid."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Full fibre' in the legend is the same term as 'full-fibre broadband' in the title and subtitle."
+        "evidence": "'Rural areas' matches title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All text is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "'Rural areas' is the longest label and shown in full."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars; not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are in a sans serif."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only '%' and 'UK'; none invented."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black labels on white and the large royal-blue 31% are clearly readable."
+        "evidence": "Dark labels on white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold black headline 'Fewer than a third of rural homes can get full-fibre broadband'."
+        "evidence": "Bold title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rural waffle holds 31 filled cells, less than a third, as the headline says."
+        "evidence": "31% is under a third; the Rural grid is the emptiest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eleven words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the finding, fewer than a third of rural homes."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle lists UK homes that can get full-fibre broadband, by type of area, 2026, % of homes."
+        "evidence": "Subtitle gives measure, UK, type of area, 2026, % of homes."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black headline and grey subtitle on white are easy to read."
+        "evidence": "Near-black title, grey subtitle on white."
       }
     },
     "technical": {
       "waf-one-share": {
         "answer": "yes",
-        "evidence": "Waffles show 72%, 58% and 31%, whole numbers between 0 and 100."
+        "evidence": "Each grid shows one whole-number percentage: 72%, 58%, 31%."
       },
       "waf-hundred-cells": {
         "answer": "yes",
-        "evidence": "Ten by ten grids with identical square cells on the off-white page."
+        "evidence": "Each waffle is a 10 by 10 grid of equal squares."
       },
       "waf-whole-cells": {
         "answer": "yes",
-        "evidence": "Each cell is solid steel-blue or empty with an outline; no half cells."
+        "evidence": "Every square fully dark blue or empty."
       },
       "waf-fill-order": {
         "answer": "yes",
-        "evidence": "Fills start top-left and run row by row, one unbroken block per grid (7 rows plus 2, 5 plus 8, 3 plus 1)."
+        "evidence": "Blue runs row by row from top left: 72 = 7 rows + 2, 58 = 5 rows + 8, 31 = 3 rows + 1."
       },
       "waf-few-categories": {
         "answer": "yes",
-        "evidence": "Two categories: full fibre and the empty remainder."
+        "evidence": "Two categories per waffle."
       },
       "waf-same-grid": {
         "answer": "yes",
-        "evidence": "Same grid size, cell size, fill colour and order across the three waffles."
+        "evidence": "Same grid, cell size and dark blue in all three."
       },
       "waf-share-written": {
         "answer": "yes",
-        "evidence": "72%, 58% and 31% are printed under their grids, with category names below."
+        "evidence": "72%, 58%, 31% written under the grids."
       },
       "waf-key-figure": {
         "answer": "yes",
-        "evidence": "Title names rural homes, and the 31% is in accent blue with a bold 'Rural areas' label, while the others are plain."
+        "evidence": "Title names rural homes; 31% and 'Rural areas' are accented, the others are comparison."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; no negatives."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not IBCS; two-digit values."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Large near-black percentages; dark blue 31% on near-white well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Cities, Towns and Rural areas under each grid; legend gives Full fibre and No full fibre."
+        "evidence": "Names sit directly under each grid."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Full fibre' in the legend matches 'full-fibre broadband' in the headline and subtitle."
+        "evidence": "'Rural areas' matches title and subtitle."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every label and legend entry is horizontal."
+        "evidence": "All horizontal."
       },
       "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; the longest, 'Rural areas', is short."
+        "answer": "n/a",
+        "evidence": "Short names."
       },
       "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "No horizontal bars here; not applicable."
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
       },
       "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Category labels are in a sans serif typeface."
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
       },
       "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations, only '%' and 'UK'."
+        "answer": "n/a",
+        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy labels on off-white and the large steel-blue 31% have strong contrast."
+        "evidence": "Dark labels on near-white."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold headline 'Fewer than a third of rural homes can get full-fibre broadband' at the top."
+        "evidence": "Bold navy title and subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The rural waffle shows 31 filled cells, under a third, matching the headline."
+        "evidence": "31% is under a third; the Rural grid is the emptiest."
       },
       "header-length": {
-        "answer": "yes",
-        "evidence": "Eleven words."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with the finding, fewer than a third of rural homes."
+        "answer": "n/a",
+        "evidence": "Not ONS-style."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives measure (homes that can get full-fibre broadband), place (UK), split (type of area), year (2026) and unit (% of homes)."
+        "evidence": "Subtitle gives measure, UK, type of area, 2026, % of homes."
       },
       "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
+        "answer": "n/a",
+        "evidence": "Not C4."
       },
       "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
+        "answer": "n/a",
+        "evidence": "Not IBCS financial."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline and slate subtitle on off-white read clearly."
+        "evidence": "Navy title and slate subtitle on near-white."
       }
     }
   }

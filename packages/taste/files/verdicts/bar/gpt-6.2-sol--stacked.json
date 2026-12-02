@@ -1,0 +1,913 @@
+{
+  "block": "bar",
+  "variant": "stacked",
+  "definition": "sha256:cb3286d0e9cf7056c6c3c0a4fd6def616d58e4834c447bc7a171f77f1a04689a",
+  "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Passenger classes use their natural First, Second, Third sequence, followed by Crew."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The four bars are flat horizontal rectangles with clearly bounded segments and ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The darker Died component gets the emphasis the mortality headline calls for."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "Died and Survived are segments in a stack rather than grouped bars."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "Each category has one stack and the chart has no clusters."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Died and Survived are distinct components, summing to 325, 285, 706 and 885 respectively."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Every dark Died segment starts at the common left baseline for the death-count comparison."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The row totals are person counts from 285 to 885, presented as absolute stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels sit beside their bars, the first stack names both series and totals sit beyond each stack."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Crew and Died match the headline and the class labels give the ticket classes described below it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category, segment and total labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "First class, Second class, Third class and Crew are all short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The right edges of all four category labels line up just left of the vertical baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no UK government publication framing."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a general-audience historical chart with words written out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The categories are slate on white and the series names are white on navy or dark on light blue."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The positive totals 325, 285, 706 and 885 each sit beyond the right edge of their stack."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no vertical IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The marks show counts rather than IBCS variances."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS line series in the stacked bar chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The chart reports positive historical counts outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The chart is a historical count exhibit outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The inside numbers are white on dark navy or near-black on light blue and the totals are dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold title above the chart makes the crew death comparison."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Crew deaths of 673 exceed 122, 167 and 528 for the three passenger classes."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The historical stacked bar has no identified ONS style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The slide has no ONS style identification."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives people aboard the Titanic by ticket class or crew status and survival outcome, April 1912."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title refers to a historical comparison outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title covers historical mortality outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The deep navy title and dark slate subtitle appear on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "No Urban Institute style is identified on this Titanic chart."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line names the British Board of Trade inquiry (1912) and the R datasets Titanic table."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The British Board of Trade appears as a cited source in a general historical chart."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no identified ONS style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS standalone identification."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer pairs a dark slate citation with a white background."
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "First through Third class are in class order, with Crew after the ticketed groups."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "All four horizontal stacks have straight rectangular edges and visible ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Deep blue distinguishes Died, the series called out by the title."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "The two outcomes appear in each single stack."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "The stacks appear one per row, without clusters of bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each stack adds Died and Survived to a total of 325, 285, 706 or 885 people."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The four deep blue Died marks begin at the same vertical baseline."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The stacks represent absolute totals, which are written as person counts."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "First class directly names the two color segments used in all four labeled rows."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Died, Crew and the class names match the terms in the title block."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The labels beside, inside and beyond the bars read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The four category labels are short class or role names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four row names end at a single right-hand alignment just before the bar starts."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The consulting style is outside UK government chart framing."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This general-audience Titanic chart uses plain spelled-out labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate row names stand on white and segment names use white on deep blue or dark navy on pale periwinkle."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The labels 325, 285, 706 and 885 all appear to the right of their positive bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The plot has horizontal stacks and no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The plot contains absolute survival counts without IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There are no IBCS line marks in the chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The historical population chart is outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The historical survival totals are outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The numbers are white on deep blue, dark navy on pale periwinkle, or dark navy on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold line about crew and passenger deaths is prominent over the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The crew death count of 673 is greater than the highest passenger-class death count of 528."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The consulting exhibit has no ONS style identification."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The historical comparison has no identified ONS style."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives counts aboard the Titanic by role or class and survival outcome in April 1912."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The headline gives a historical finding outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The measure is historical mortality outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large near-black title and dark gray subtitle sit on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The consulting chart has no Urban Institute style identification."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The footer cites a British inquiry in a general historical chart outside UK government framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS style identification."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The image is outside identified ONS standalone charts."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark gray source line is on the white footer."
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "First, Second and Third class appear in order, with Crew last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The brown and salmon segments are flat horizontal rectangles with clean edges."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Dark brown emphasizes Died across the four groups in the mortality headline."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "The outcomes share a single stack in each row, so there are no clusters."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "The bars are arranged as four stacked rows without grouped clusters."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "For each row the Died and Survived counts add to the positive total printed at right, including 673 + 212 = 885 for Crew."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The dark brown death segments all start flush against the left baseline."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The unequal stack widths encode absolute counts rather than row percentages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "First class identifies both outcome colors directly and every row name and total aligns with its own stack."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels show Crew, Died and passenger classes in the terms used by the heading and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The row labels and all printed counts read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The longest row label, Second class, readily fits on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Each row label ends on the same vertical alignment just left of the origin."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The editorial chart has no UK government identification."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The figure describes a historical topic for general readers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The category text is dark brown-gray on cream and outcome names contrast with their respective dark brown and salmon segments."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Every exterior total is visibly beyond the right end of its positive stack."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The chart contains horizontal stacks outside IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The counts are population totals and subsets without an IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The bar chart contains no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The positive historical counts are shown outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "These are historical event counts outside IBCS reporting."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White death counts on brown, dark survivor counts on salmon and dark totals on cream are legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The chart has a bold title stating the crew death comparison."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 673 crew deaths exceed all three class counts, whose largest is 528."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The cream editorial slide has no identified ONS style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The chart is outside identified ONS style."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies people aboard the Titanic by ticket class or crew and survival outcome, April 1912."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title describes historical population data outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The heading describes the Titanic death comparison outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black and dark brown-gray text contrast against the cream header."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The editorial slide has no Urban Institute style identification."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The 1912 British Board of Trade inquiry and Titanic table in R datasets appear in the source line."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The cited British provider supplies evidence for an exhibit outside UK government framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The historical chart has no identified ONS style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "This historical slide is outside identified ONS standalone charts."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer is dark brown-gray lettering on cream."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The ticket classes run first to third and Crew follows separately."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The four blue stacks are horizontal flat rectangles with sharp visible ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The brighter Died bars emphasize deaths, which the headline asks the reader to compare."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "Deaths and survivals are joined in four single stacks."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "There are no side-by-side clusters in the horizontal stack chart."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Each positive total consists of its Died and Survived segments, e.g. 528 + 178 = 706 for Third class."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "All four pale blue death segments begin on the same left baseline."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Varying stack lengths represent count totals, with no 100% presentation."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The first bar names each colored component and the four row names and totals align with the marks."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label Died and row name Crew agree with the headline's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The row names, series names and counts are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Each row name is one or two short words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Every category name ends on the same edge just left of the axis."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The dark Titanic exhibit is outside identified UK government framing."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This general historical visualization uses familiar class and outcome names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate row names sit on navy, and outcome names use dark on pale blue or white on dark blue."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The white totals 325, 285, 706 and 885 are right of their positive bar ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no vertical IBCS column marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The bars display counts, with no IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "There is no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The chart is a positive historical population exhibit outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The positive counts are published in a general historical chart outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers appear on pale blue, white numbers on dark blue and white totals on navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold white headline appears at the upper left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The bright crew death segment shows 673, greater than all three bright passenger-class counts."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The midnight palette has no ONS identification."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The chart is outside identified ONS style."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies people aboard the Titanic by survival outcome and class or crew status in April 1912."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The headline concerns a historical event outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The comparison measures deaths in people outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White and light slate header text stand out on deep navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "This dark historical exhibit has no Urban Institute style identification."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer specifies the British Board of Trade inquiry of 1912 and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The UK inquiry is cited in a historical exhibit with no UK government framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS style identification."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit is outside identified ONS standalone chart style."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light slate footer text contrasts with the deep navy background."
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The three ticket classes proceed in ordinal order and Crew follows."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Each stack has flat horizontal segments with crisp square ends."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "The deep blue Died marks emphasize the outcome in the title."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "The responses form colored slices of a single stack per category."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "The chart shows individual stacked rows and no grouped clusters."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "The labeled death and survival counts sum to each row's total, including 122 + 203 = 325 for First class."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The Died marks share the vertical origin at the left edge of the bars."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The numbers at the bar ends represent people in absolute stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The color meanings are written in the first stack and each category name and total sits beside its row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Died and Crew match the headline and the row names spell out the classes in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All chart labels and counts read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The row names are brief and fit in the left margin."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "First class, Second class, Third class and Crew share a right alignment immediately left of the baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This historical statistical slide is outside UK government chart framing."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The historical chart is for general readers, with familiar unabbreviated labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray category text is on white and white or dark lettering contrasts with the blue segment fills."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All four positive totals are placed just beyond their stack ends to the right."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical IBCS column marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The numbers are counts by outcome without an IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The chart contains no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The historical population totals are outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The Titanic survival counts are outside IBCS reporting."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White counts appear on deep blue, dark counts on periwinkle and dark totals on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A dark bold title about crew deaths sits above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The crew's 673 deaths top the passenger-class death counts of 122, 167 and 528."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The historical bar chart has no identified ONS style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The chart has no ONS style identification."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle specifies person counts aboard the Titanic by class or crew status and survival, April 1912."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title describes a historical finding outside C4 architecture."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The chart makes a historical death comparison outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heading and charcoal subtitle use a white background."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The historical slide has no identified Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation identifies the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The footer names a UK historical provider, with no UK government framing for the exhibit itself."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no identified ONS style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no ONS standalone identification."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is dark gray on white."
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "First, Second and Third class appear in ordinal order before Crew."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Each horizontal stack uses sharp-edged flat rectangles with visible endpoints."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Deep navy distinguishes the Died segments that support the death comparison."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "Each pair of outcomes is stacked horizontally on one row."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "The plot has four single stacks and no clustered bars."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "The two outcomes in each row sum to the adjacent total, including 167 + 118 = 285 in Second class."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "The navy Died components start at the same baseline across all classes and Crew."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "The numbers and extents are absolute counts, with no 100% claim."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The two outcome names appear inside the first row and the category names and totals sit next to their own bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Crew and Died reuse the title terms and the class names spell out the subtitle categories."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No label is rotated, including the category names, series names and counts."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All four category names are short and untruncated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Each left-hand category name ends at the same right alignment before the vertical baseline."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The pale blue-gray exhibit has no UK government identification."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The content is a general-audience historical chart using familiar outcome and class names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The row names are dark slate on pale blue-gray and outcome names use white on navy or near-black on light blue."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The four positive totals sit to the right of their respective stack ends."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No IBCS variance mark accompanies the survival counts."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The display has no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "This historical survival chart is outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The subject is historical person counts outside IBCS reporting."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The count text is white on navy, almost black on light blue, or dark on the pale canvas."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold navy line above the plot states the crew mortality comparison."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 673 shown in the Crew death segment is higher than the largest passenger-class count, 528."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "This chart has no identified ONS style."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The historical exhibit is outside identified ONS framing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies people aboard the Titanic by role or class and survival outcome in April 1912."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title states a historical finding outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The exhibit concerns mortality outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and dark slate header text contrast with pale blue-gray."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The citation belongs to a historical exhibit with no Urban Institute style identification."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names the inquiry, its 1912 date and the Titanic table in R datasets."
+      },
+      "source-line-organisation": {
+        "answer": "n/a",
+        "evidence": "The inquiry is cited as a historical data source on a slide outside UK government framing."
+      },
+      "source-line-below": {
+        "answer": "n/a",
+        "evidence": "The chart shows no identified ONS style."
+      },
+      "source-line-left-aligned": {
+        "answer": "n/a",
+        "evidence": "The chart shows no ONS standalone identification."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer uses dark slate text on pale blue-gray."
+      }
+    }
+  }
+}

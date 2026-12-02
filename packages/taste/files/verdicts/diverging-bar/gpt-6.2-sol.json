@@ -1,0 +1,888 @@
+{
+  "block": "diverging-bar",
+  "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+  "checklist": "sha256:5721b3d4cf4bbbedce4bce9b42137a3703d1a1c84aae5e31c65651025e5ae2c1",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "diverging-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "The chart orders a single agreement scale as Disagree, Neither and Agree, with the two directional answers on their respective sides."
+      },
+      "diverging-colour-ramp": {
+        "answer": "yes",
+        "evidence": "Each side has one strength group, shown in dark red or dark blue, with light gray between them."
+      },
+      "diverging-neutral-shown": {
+        "answer": "yes",
+        "evidence": "Neither appears as a light gray segment centered on the vertical line in every row."
+      },
+      "diverging-middle-named": {
+        "answer": "yes",
+        "evidence": "The visible vertical center line aligns with Neither and the headings name Disagree to its left and Agree to its right."
+      },
+      "diverging-answer-limit": {
+        "answer": "yes",
+        "evidence": "The key has three response groups."
+      },
+      "diverging-row-order": {
+        "answer": "yes",
+        "evidence": "All adults is separated at the top, followed by age order with disagreement falling from 65% to 64%, 57% and 52%."
+      },
+      "diverging-key-order": {
+        "answer": "yes",
+        "evidence": "The headings run Disagree, Neither, Agree in the same order as the red, gray and blue segments."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names line up with their bars and the three headings label the corresponding blocks of percentages."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Disagree, Neither and Agree directly express the subtitle's agreement measure."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The response, age and percentage text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The age groups and All adults fit as short single-line labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Every age label and All adults end on the same edge to the left of the chart."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The age-group and All adults labels use a sans serif face in the ONS survey exhibit."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The figure presents a public survey in ordinary language."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The response headings and row names are dark navy on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The ONS survey places percentages inside response segments and has no IBCS bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The survey uses horizontal bars and has no IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The bars display response shares, with no IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no IBCS line chart."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The ONS exhibit shows response shares outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The survey percentages are outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The numbers are white on dark red and dark blue and dark on the light gray center."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold upper-left line identifies the finding about adults under 50."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Disagreement is 65% and 64% in the two under-50 groups and 57% and 52% in the older groups."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The ONS-style headline has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title begins with the focal group, Adults under 50, and immediately states their greater pessimism."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the agreement measure, Great Britain and 7 January through 1 February 2026."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The heading covers public attitudes rather than C4 scope."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title covers an opinion survey outside IBCS reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black title and dark slate subtitle contrast with white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The slide follows ONS survey attribution and has no Urban Institute style identification."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Office for National Statistics precedes the Opinions and Lifestyle Survey and its bulletin in the attribution."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source is the first text directly below the plotted bars, above the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts at the left margin shared by the title and rounding note."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate footer letters sit on white."
+      }
+    },
+    "consulting": {
+      "diverging-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "One survey scale runs from Disagree on the left, through Neither, to Agree on the right."
+      },
+      "diverging-colour-ramp": {
+        "answer": "yes",
+        "evidence": "There is one group per side, with deep crimson and royal blue as the two hues and light gray at the center."
+      },
+      "diverging-neutral-shown": {
+        "answer": "yes",
+        "evidence": "The gray Neither segments all straddle the vertical center line."
+      },
+      "diverging-middle-named": {
+        "answer": "yes",
+        "evidence": "The thin center line is visible between rows under Neither, with Disagree left of it and Agree right of it."
+      },
+      "diverging-answer-limit": {
+        "answer": "yes",
+        "evidence": "The headings identify three response groups, below the limit of five."
+      },
+      "diverging-row-order": {
+        "answer": "yes",
+        "evidence": "A rule separates the first row, All adults, from the ascending age bands, which also descend in disagreement."
+      },
+      "diverging-key-order": {
+        "answer": "yes",
+        "evidence": "Disagree, Neither and Agree read in the same left-to-right order as crimson, gray and blue in the bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age names align with their rows and response headings sit over their segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Agree and Disagree use the agreement language of the survey prompt in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The key, row labels and percentages are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All ages and the All adults row fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The five left-side row labels share their right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The ONS survey age labels and total label are sans serif."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The image is a public-facing opinion survey using familiar response terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The row names and response headings appear near-black against white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The percentages sit inside ONS survey bars outside IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical IBCS columns in the exhibit."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The labels are response shares and there is no IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The chart has horizontal bars and no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a survey graphic outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The rounded shares are for an ONS chart outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages are on deep crimson and blue, and near-black percentages are on light gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A heavy dark line above the survey asks the reader to compare adults under 50 with older groups."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The 65% and 64% disagreement shares exceed both older shares, 57% and 52%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding headline has nine words, including the age cutoff."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title starts with Adults under 50 and their relative pessimism."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the question, Great Britain and 7 January to 1 February 2026."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The header reports an attitude comparison outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The subject is public opinion outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is near-black and the subtitle dark gray on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "Attribution is for an ONS survey exhibit outside identified Urban Institute style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source specifies the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "The source gives the Office for National Statistics and its named survey and bulletin."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The citation sits immediately under the plotted rows, ahead of the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The citation starts at the left edge shared with the heading and footnote."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark gray attribution lettering is on white."
+      }
+    },
+    "editorial": {
+      "diverging-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "One agreement scale runs from brown Disagree through gray Neither to dark teal Agree."
+      },
+      "diverging-colour-ramp": {
+        "answer": "yes",
+        "evidence": "The single negative and positive groups use deep brown and deep teal, with lighter gray at the center."
+      },
+      "diverging-neutral-shown": {
+        "answer": "yes",
+        "evidence": "A gray Neither segment appears centered in each of the five bars."
+      },
+      "diverging-middle-named": {
+        "answer": "yes",
+        "evidence": "A vertical line appears at the gray midpoint and the response headings name the two sides."
+      },
+      "diverging-answer-limit": {
+        "answer": "yes",
+        "evidence": "There are three labeled answer groups."
+      },
+      "diverging-row-order": {
+        "answer": "yes",
+        "evidence": "All adults appears in bold above a divider, with the four bands below in ascending age and descending disagreement."
+      },
+      "diverging-key-order": {
+        "answer": "yes",
+        "evidence": "The key lists Disagree, Neither and Agree over the matching brown, gray and teal order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The age-group names line up beside the rows and the text key spans the corresponding color regions."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The answer labels use agreement terms consistent with the prompt in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Response headings, row names and percentages all use horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The short labels fit, including 70 and over."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All five row labels end on the same right alignment next to the plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The ONS survey's category names have sans serif letterforms."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The exhibit is a public survey for general readers and uses familiar terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black response and age headings contrast with cream."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The labels appear inside survey response bars outside IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The survey uses horizontal bars without IBCS column marks."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The text gives response shares outside IBCS variances."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No IBCS line series is present."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The exhibit reports ONS opinion shares outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The survey percentages are outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages sit on deep brown and teal and dark percentages on light gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold dark headline identifies the focus on adults under 50."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Both under-50 groups disagree more often (65% and 64%) than either older group (57% and 52%)."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding is stated in a nine-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening words give the age group and comparative pessimism."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the agreement measure for Great Britain from 7 January to 1 February 2026."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The header describes a survey result outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The survey finding is outside financial reporting and IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark headline and brown-gray subtitle appear on cream."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The exhibit's identified style is based on an ONS survey, outside Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The attribution specifies the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "The Office for National Statistics is named along with the survey and bulletin."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line immediately follows the plot at the bottom before the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The citation starts flush with the shared left margin of the title and rounding note."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-gray attribution words sit against the cream footer."
+      }
+    },
+    "midnight": {
+      "diverging-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "The response headings give one agreement scale from coral Disagree left through gray Neither to blue Agree right."
+      },
+      "diverging-colour-ramp": {
+        "answer": "yes",
+        "evidence": "With one response strength per side, the extremes use contrasting saturated coral and blue and the center uses gray."
+      },
+      "diverging-neutral-shown": {
+        "answer": "yes",
+        "evidence": "Neither appears as a charcoal gray center segment in every row."
+      },
+      "diverging-middle-named": {
+        "answer": "yes",
+        "evidence": "The visible thin line between rows aligns with Neither, between the named Disagree and Agree regions."
+      },
+      "diverging-answer-limit": {
+        "answer": "yes",
+        "evidence": "The key lists exactly three answer groups."
+      },
+      "diverging-row-order": {
+        "answer": "yes",
+        "evidence": "The total row is bold above a divider and the four groups below run in age order and decreasing disagreement."
+      },
+      "diverging-key-order": {
+        "answer": "yes",
+        "evidence": "The top key reads Disagree, Neither, Agree in the same order as the colored bar segments."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The white category names and headings align with the rows and response regions they identify."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The chart uses plain agreement terms in both the subtitle and the key."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All chart labels, including the percentages, are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All five brief category names fit in a single line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The total and age labels end at a common right edge left of the plot."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The ONS survey's row labels use a sans serif face."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The image is a general-audience survey with plainly written labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white row and response labels appear on deep navy."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The ONS bars use internal percentage labels outside IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no IBCS columns in the horizontal survey."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The numbers give response shares without an IBCS variance mark."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The plot has no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The survey exhibits nonnegative shares outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The exhibit gives rounded survey percentages outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numerals appear on bright coral and blue, and white numerals on dark gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white finding sits above the survey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The under-50 disagreement shares, 65% and 64%, are above the 57% and 52% shown for older groups."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline uses nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Adults under 50 and their greater pessimism appear at the beginning of the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle defines the survey agreement measure, geography and 7 January to 1 February 2026 field dates."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title reports public opinion outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The heading reports an opinion result outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and light slate subtitle text stand out from deep navy."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The image shows an ONS survey exhibit outside identified Urban Institute style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation names the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "The Office for National Statistics is named as the provider alongside the survey and bulletin."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line is the first footer text below the bottom bar."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts on the same left margin as the heading and rounding note."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The light slate citation appears on the deep navy background."
+      }
+    },
+    "neutral": {
+      "diverging-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "All rows encode Disagree left, Neither across the center, and Agree right on one scale."
+      },
+      "diverging-colour-ramp": {
+        "answer": "yes",
+        "evidence": "The single group per side uses deep red for disagreement and deep blue for agreement, with pale gray between."
+      },
+      "diverging-neutral-shown": {
+        "answer": "yes",
+        "evidence": "All five bars show the gray Neither group centered on the line."
+      },
+      "diverging-middle-named": {
+        "answer": "yes",
+        "evidence": "A vertical reference appears at the Neither midpoint and the key identifies the left and right sides."
+      },
+      "diverging-answer-limit": {
+        "answer": "yes",
+        "evidence": "There are three response categories in the key and bars."
+      },
+      "diverging-row-order": {
+        "answer": "yes",
+        "evidence": "All adults is set apart at the top, then the age groups are ordered by age and declining disagreement."
+      },
+      "diverging-key-order": {
+        "answer": "yes",
+        "evidence": "Disagree, Neither, Agree gives the red, gray, blue order seen in every bar."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every age label and the total label line up with a row and the three headings align with response regions."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The responses use the same agreement language as the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Age bands, response headings and percentages all read horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The age labels and All adults are short and fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All categories terminate at one right edge to the left of the bars."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The ONS survey categories use sans serif text."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The chart is a public-facing opinion exhibit with plain response labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The row names and response headings are near-black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "All percentages appear inside ONS survey bars outside IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The exhibit contains no vertical IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The chart labels survey shares outside IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The chart uses bars, with no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The positive response shares are shown outside IBCS."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The rounded percentages are ONS survey values outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White values sit on the dark red and blue bars and dark values sit on light gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold finding about under-50 pessimism is visible above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two under-50 groups have the largest disagreement shares shown, at 65% and 64%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The ONS-style title has nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Adults under 50 opens the title, immediately followed by their greater pessimism."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the agreement question, Great Britain and 7 January–1 February 2026."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The title describes a survey result outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The title describes pessimism about the future outside IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title and subtitle are near-black and dark gray on white."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The chart follows an ONS survey exhibit and has no Urban Institute framing."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The citation identifies the survey, January 2026 bulletin and Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "The attribution gives the Office for National Statistics, Opinions and Lifestyle Survey and bulletin."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line appears below the last row and before the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The citation aligns at the exhibit's left margin with the title and note."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is charcoal on the white background."
+      }
+    },
+    "technical": {
+      "diverging-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "The ordered agreement answers run from red Disagree to gray Neither to blue Agree across the middle line."
+      },
+      "diverging-colour-ramp": {
+        "answer": "yes",
+        "evidence": "The negative and positive sides have one group each in dark red and navy, separated by light gray."
+      },
+      "diverging-neutral-shown": {
+        "answer": "yes",
+        "evidence": "The gray Neither segment is shown centered on the middle line for every age group and the total."
+      },
+      "diverging-middle-named": {
+        "answer": "yes",
+        "evidence": "A slim center line is visible in the gaps directly under Neither, with both sides named."
+      },
+      "diverging-answer-limit": {
+        "answer": "yes",
+        "evidence": "The key shows three answer groups, within the five-group limit."
+      },
+      "diverging-row-order": {
+        "answer": "yes",
+        "evidence": "All adults is bold at the top above its own separator, and ages then rise as disagreement falls."
+      },
+      "diverging-key-order": {
+        "answer": "yes",
+        "evidence": "The key headings run Disagree, Neither, Agree in the order used by the marks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each age label aligns with one horizontal bar and the three headings sit over their respective response regions."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Agree and Disagree directly reflect the agreement measure written underneath the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The chart's category, response and value text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All groups fit as short labels, including 70 and over."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "All adults and the age labels end at the same right edge."
+      },
+      "label-sans-serif": {
+        "answer": "yes",
+        "evidence": "The age bands in this ONS survey appear in sans serif type."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The chart is a plain-language public survey exhibit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The response and age labels are dark navy on pale blue-gray."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The percentages appear inside ONS survey bars outside IBCS."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "The slide contains no vertical IBCS columns."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The labels show survey shares without IBCS variance marks."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The survey chart has no IBCS line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "The displayed answer shares are outside IBCS reporting."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The rounded opinion shares belong to an ONS exhibit outside IBCS."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White shares are printed on dark red and navy and dark shares on light gray."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The large bold title is visible above the agreement subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The two under-50 groups have 65% and 64% disagreement compared with 57% and 52% for older groups."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline contains nine words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first phrase identifies the adults under 50 and immediately gives their relative pessimism."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle states the agreement proposition, Great Britain and 7 January to 1 February 2026."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The heading gives an opinion finding outside C4."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The heading concerns a public survey outside IBCS reporting."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and slate header text contrast with the pale blue-gray background."
+      },
+      "source-line-present": {
+        "answer": "n/a",
+        "evidence": "The visible citation belongs to an ONS survey graphic outside identified Urban Institute style."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies the Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
+      },
+      "source-line-organisation": {
+        "answer": "yes",
+        "evidence": "Office for National Statistics appears alongside the named survey and bulletin."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution is immediately below the last bar and precedes the rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts at the same left edge as the headline, subtitle and note."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer citation uses dark slate on a pale blue-gray field."
+      }
+    }
+  }
+}

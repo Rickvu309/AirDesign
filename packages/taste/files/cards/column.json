@@ -51,6 +51,9 @@
     },
     {
       "id": "column-series",
+      "exceptVariants": {
+        "grouped": "The grouped variant follows AF-C's IBCS scenario pair."
+      },
       "rule": "Does the chart show one series, or two with the second as a point marker?",
       "source": {
         "id": "ONS-COLUMN",

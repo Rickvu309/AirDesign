@@ -1,3 +1,4 @@
+import { sampleOf } from "./samples.js"
 import * as doom from "@airdesign/doom"
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -128,7 +129,9 @@ describe("a block's checklist", () => {
 
   it("takes a part's rules only from a part card, so a part named like a block adds none of that block's rules", () => {
     const checklist = checklistOf("column")
-    expect(new Set(checklist.map(({ card }) => card))).toEqual(new Set(["column", "header", "label", "value-label"]))
+    expect(new Set(checklist.map(({ card }) => card))).toEqual(
+      new Set(["column", "header", "label", "value-label", "source-line"]),
+    )
     expect(checklistOf("bar").filter(({ card }) => card === "bar")).toHaveLength(cards().get("bar")!.rules.length)
   })
 
@@ -186,6 +189,15 @@ describe("a block's checklist", () => {
     expect(ids).not.toContain("cell-missing")
     expect(ids).toContain("scorecard-complete-ratings")
     expect(ids).toContain("cell-contrast")
+  })
+
+  it("uses the scenario rule for grouped columns and keeps the general series rule on the default sheet", () => {
+    const all = cards()
+    const base = checklistOf("column", all)
+    const grouped = checklistOf("column", all, "grouped")
+    expect(base.map(({ id }) => id)).toContain("column-series")
+    expect(grouped.map(({ id }) => id)).not.toContain("column-series")
+    expect(grouped).toContainEqual(expect.objectContaining({ id: "column-grouped-time", variants: ["grouped"] }))
   })
 
   it("refuses an instead that names no part rule the block draws with", () => {
@@ -255,10 +267,11 @@ describe("a block's definition", () => {
   })
 })
 
-it("draws each declared pie variant on its own sheet and keeps the donut's filed drawing", () => {
+it("draws each declared pie variant on its own sheet and keeps the donut as the default", () => {
   const sheets = sheetsOf("pie")
   expect(sheets.map(({ variant }) => variant)).toEqual(["donut", "pie"])
-  expect(sheets.map(({ props }) => props)).toEqual([{}, { variant: "pie" }])
+  expect(sheets[0]?.props).toMatchObject({ source: expect.stringContaining("Titanic table") })
+  expect(sheets[1]?.props).toEqual({ ...sampleOf("pie", "pie"), variant: "pie" })
   expect(sheets[0]?.definition).toBe(sheetOf("pie").definition)
   expect(sheets[1]?.definition).not.toBe(sheets[0]?.definition)
 })
