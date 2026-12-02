@@ -1,10 +1,10 @@
 import { BlockPropertyError, keysOf, names, type Point, reference, series, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
-import type { LegendAnchor } from "../parts/legend.js"
+import type { LayoutFrame, PartNode } from "../block-tree.js"
+import type { LegendAnchor, LegendGroups } from "../parts/legend.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = counts({ fewest: 3, most: 8, rings: 4, spokeLabelClearance: 2 })
+const rules = counts({ fewest: 3, most: 8, rings: 4, spokeLabelClearance: 2, segmentDivisions: 3 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const middle = 1 / 2
@@ -15,6 +15,7 @@ const keyLine = [
 type Side = "left" | "right" | "above" | "below"
 type LabelBox = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type ProfileAnchor = LegendAnchor & { readonly box: LabelBox }
+type Segment = readonly [Point, Point]
 
 function labelBox(x: number, y: number, w: number, h: number, side: Side, gap: number): LabelBox {
   return {
@@ -25,18 +26,46 @@ function labelBox(x: number, y: number, w: number, h: number, side: Side, gap: n
   }
 }
 
-const overlaps = (a: LabelBox, b: LabelBox) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
-
 const distanceBetween = (a: LabelBox, b: LabelBox) =>
   Math.hypot(Math.max(0, a.x - b.x - b.w, b.x - a.x - a.w), Math.max(0, a.y - b.y - b.h, b.y - a.y - a.h))
+const distanceToBox = (box: LabelBox, [x, y]: Point) => distanceBetween(box, { x, y, w: 0, h: 0 })
 
-function crossesLabel(a: Point, b: Point, box: LabelBox): boolean {
+function crossesLabel([a, b]: Segment, box: LabelBox): boolean {
   const first = Math.max(box.y, Math.min(a[1], b[1]))
   const last = Math.min(box.y + box.h, Math.max(a[1], b[1]))
   if (first > last) return false
   const xAt = (y: number) => a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1])
   const [from, to] = a[1] === b[1] ? [a[0], b[0]] : [xAt(first), xAt(last)]
-  return Math.min(from, to) < box.x + box.w && Math.max(from, to) > box.x
+  return Math.min(from, to) <= box.x + box.w && Math.max(from, to) >= box.x
+}
+
+const between = ([a, b]: Segment, share: number): Point => [a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share]
+const delta = ([ax, ay]: Point, [bx, by]: Point): Point => [bx - ax, by - ay]
+const dot = ([ax, ay]: Point, [bx, by]: Point) => ax * bx + ay * by
+
+function lineClearance(segment: Segment, box: LabelBox): number {
+  if (crossesLabel(segment, box)) return 0
+  const [a, b] = segment
+  const along = delta(a, b)
+  const lengthSquared = dot(along, along)
+  const corners = [box.x, box.x + box.w].flatMap((x) =>
+    [box.y, box.y + box.h].map((y) => {
+      const share = lengthSquared === 0 ? 0 : Math.max(0, Math.min(1, dot(delta(a, [x, y]), along) / lengthSquared))
+      const [px, py] = between(segment, share)
+      return Math.hypot(px - x, py - y)
+    }),
+  )
+  return Math.min(distanceToBox(box, a), distanceToBox(box, b), ...corners)
+}
+
+function awayFrom(segment: Segment, at: Point, other: Point): Point | undefined {
+  const [dx, dy] = delta(...segment)
+  const length = Math.hypot(dx, dy)
+  if (length === 0) return undefined
+  const normal: Point = [dy / length, -dx / length]
+  const side = dot(normal, delta(other, at))
+  if (side === 0) return undefined
+  return side > 0 ? normal : [-normal[0], -normal[1]]
 }
 
 const advice = "Use aligned bars or a dot plot for more criteria or scores on different scales."
@@ -110,8 +139,8 @@ export const radar = defineBlock({
     const dialHeight = kit.number("{sizing.radar.dial.h}")
     const labelGap = kit.number("{sizing.radar.profileLabelGap}")
     const spokeGap = kit.number("{part.spoke-axis.gap}")
-    const clearance = kit.number("{sizing.radar.profileClearance}")
-    const labelReach = kit.number("{sizing.radar.profileLabelReach}")
+    const strokeRadius = kit.number("{part.line.weight.default}") / 2
+    const pointRadius = kit.number("{part.point.size}") / 2
     const spokes = angles.map((angle, at) => {
       const [x, y] = spot(angle, 1)
       const across = Math.abs(Math.cos(angle)) >= Math.abs(Math.sin(angle)) - Number.EPSILON
@@ -143,74 +172,91 @@ export const radar = defineBlock({
       angles.map((angle) => spot(angle, (at + 1) / rules.rings)),
     )
     const pixels = ([x, y]: Point): Point => [x * dialWidth, y * dialHeight]
-    const edges = [...rings, ...tracks].flatMap((track) =>
-      track.flatMap((a, at) => {
+    const profilePoints = tracks.map((track) => track.filter((point) => point !== null).map(pixels))
+    const edges = tracks.map((track) =>
+      track.map((a, at): Segment | undefined => {
         const b = track[(at + 1) % track.length]
-        return a === null || b == null ? [] : [[pixels(a), pixels(b)] as const]
+        return a === null || b == null ? undefined : [pixels(a), pixels(b)]
       }),
     )
-    const points = tracks.flatMap((track) => track.filter((point) => point !== null))
-    const candidates = profiles.map(([words, scores], at) => {
-      const strongest = Math.max(0, ...scores.map((score) => score ?? 0))
-      const spoke = scores.indexOf(strongest)
-      const point = tracks[at]?.[spoke]
-      if (strongest === 0 || point == null) return []
-      const [x, y] = point
-      const px = x * dialWidth
-      const py = y * dialHeight
-      const nearOther = tracks.some(
-        (track, i) =>
-          i !== at &&
-          track.some(
-            (other) =>
-              other !== null && Math.hypot((other[0] - x) * dialWidth, (other[1] - y) * dialHeight) < clearance,
-          ),
-      )
-      if (nearOther) return []
-      const side = x < middle ? "left" : "right"
+    const profileNames = profiles.map(([words]) => {
       const text = `**${words}**`
-      const { w, h } = kit.labelSize(text)
-      const labelX = px + (side === "left" ? -clearance : clearance) / 2
-      const away = y > middle ? 1 : -1
-      return [away, -away].flatMap<ProfileAnchor>((direction) => {
-        const labelY = py + direction * labelReach
-        const box = labelBox(labelX, labelY, w, h, side, labelGap)
-        if (
-          box.x < 0 ||
-          box.x + box.w > dialWidth ||
-          box.y < 0 ||
-          box.y + box.h > dialHeight ||
-          Math.hypot(labelX - px, Math.max(0, labelReach - h / 2)) > h ||
-          spokes.some((item) => distanceBetween(box, item.box) < rules.spokeLabelClearance * Math.max(h, item.box.h)) ||
-          edges.some(([a, b]) => crossesLabel(a, b, box)) ||
-          points.some(([pointX, pointY]) =>
-            overlaps(box, {
-              x: pointX * dialWidth - clearance,
-              y: pointY * dialHeight - clearance,
-              w: 2 * clearance,
-              h: 2 * clearance,
-            }),
-          )
-        )
-          return []
-        return [
-          {
-            box,
-            place: { plot: { x: labelX / dialWidth, y: 1 - labelY / dialHeight } },
-            side,
-            text,
-            ...(at === 0 ? { emphasis: "emphasised" } : {}),
-            w: side === "left" ? labelX - labelGap : dialWidth - labelX - labelGap,
-            h: 2 * Math.min(labelY, dialHeight - labelY),
-          },
-        ]
-      })
+      return { text, ...kit.labelSize(text) }
     })
-    const [first, second] = candidates
-    const groups = (first ?? []).flatMap((a) =>
-      second === undefined ? [[a]] : second.filter((b) => !overlaps(a.box, b.box)).map((b) => [a, b]),
-    )
-    const { key, labels } = kit.legendNames(entries, form === "legend" ? [] : groups, "diagram")
+    const anchor = (at: number, point: Point, [dx, dy]: Point): ProfileAnchor | undefined => {
+      const { text, w, h } = profileNames[at]!
+      const offset = (Math.abs(dx) * w + Math.abs(dy) * h) / 2 + labelGap
+      const x = point[0] + dx * offset
+      const y = point[1] + dy * offset
+      const box = { x: x - w / 2, y: y - h / 2, w, h }
+      if (
+        box.x < 0 ||
+        box.x + w > dialWidth ||
+        box.y < 0 ||
+        box.y + h > dialHeight ||
+        spokes.some((item) => distanceBetween(box, item.box) < rules.spokeLabelClearance * Math.max(h, item.box.h)) ||
+        profilePoints.some((points) => points.some((point) => distanceToBox(box, point) < pointRadius)) ||
+        edges.some((line, i) =>
+          line.some((edge) => edge !== undefined && lineClearance(edge, box) < strokeRadius + (i === at ? 0 : h)),
+        )
+      )
+        return undefined
+      return {
+        box,
+        place: { plot: { x: x / dialWidth, y: 1 - y / dialHeight } },
+        text,
+        ...(at === 0 ? { emphasis: "emphasised" } : {}),
+        w: 2 * Math.min(x, dialWidth - x),
+        h: 2 * Math.min(y, dialHeight - y),
+      }
+    }
+    const groups = (): LegendGroups => {
+      const [first, second] = edges
+      if (first === undefined) return []
+      if (second === undefined) {
+        const centre = pixels([middle, middle])
+        const points = (profilePoints[0] ?? []).toSorted(
+          (a, b) => Math.hypot(...delta(centre, b)) - Math.hypot(...delta(centre, a)),
+        )
+        const directions: readonly Point[] = [
+          [1, 0],
+          [-1, 0],
+          [0, -1],
+          [0, 1],
+        ]
+        return points.flatMap((point) =>
+          directions.flatMap((direction) => {
+            const label = anchor(0, point, direction)
+            return label === undefined ? [] : [[label]]
+          }),
+        )
+      }
+      const pairs = first.flatMap((a, at) => {
+        const b = second[at]
+        return a === undefined || b === undefined
+          ? []
+          : [{ a, b, gap: Math.hypot(...delta(between(a, middle), between(b, middle))) }]
+      })
+      return pairs
+        .sort((a, b) => b.gap - a.gap)
+        .flatMap(({ a, b }) =>
+          [middle, 1 / rules.segmentDivisions, 2 / rules.segmentDivisions].flatMap((share) => {
+            const firstPoint = between(a, share)
+            const secondPoint = between(b, share)
+            const firstSide = awayFrom(a, firstPoint, secondPoint)
+            const secondSide = awayFrom(b, secondPoint, firstPoint)
+            if (firstSide === undefined || secondSide === undefined) return []
+            const firstLabel = anchor(0, firstPoint, firstSide)
+            const secondLabel = anchor(1, secondPoint, secondSide)
+            return firstLabel !== undefined &&
+              secondLabel !== undefined &&
+              distanceBetween(firstLabel.box, secondLabel.box) >= labelGap
+              ? [[firstLabel, secondLabel]]
+              : []
+          }),
+        )
+    }
+    const { key, labels } = kit.legendNames(entries, form === "legend" ? [] : groups(), "diagram")
     const plot = { mode: "plot", x: unit, y: unit, padding: flat } as const
     const marks: LayoutFrame = {
       type: "frame",
@@ -273,7 +319,13 @@ export const radar = defineBlock({
         sizing: { w: "fixed", h: "fixed" },
         layout: plot,
       },
-      children: [marks, ...labels],
+      children: [
+        marks,
+        ...labels.map((label): PartNode => ({
+          ...label,
+          props: { ...label.props, fills: [{ kind: "solid", color: { var: "background" } }] },
+        })),
+      ],
     }
     return chartFrame(
       "Radar",
