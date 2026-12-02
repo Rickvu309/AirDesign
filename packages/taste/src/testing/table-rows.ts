@@ -21,8 +21,6 @@ const nonTables = new Map([
     "progress-bars",
     "Each goal has a progress plot. Its value and threshold labels follow marks along that plot's scale.",
   ],
-  ["before-and-after", "Arrow-linked before and after cards borrow a header-row for the column heads."],
-  ["findings-and-implications", "Arrow-linked finding and implication cards borrow a header-row for the column heads."],
   ["then-and-now", "Arrow-linked period cards use cells as card text, without rows or rules."],
   [
     "keyboard-shortcuts",
@@ -69,6 +67,12 @@ vi.mock("../blocks/table.js", async (original) => {
     tableRow: (...[kit, ...args]: Parameters<typeof actual.tableRow>) =>
       tableFrame(actual.tableRow(tableKit(kit), ...args)),
     tableGrid: (...args: Parameters<typeof actual.tableGrid>) => tableFrame(actual.tableGrid(...args)),
+    headedGrid: (...[kit, ...args]: Parameters<typeof actual.headedGrid>) => {
+      const built = actual.headedGrid(tableKit(kit), ...args)
+      const assembly = Symbol()
+      for (const frame of built) Object.assign(frame, { [fromTable]: assembly })
+      return built
+    },
     pairedFrame: (...[kit, ...args]: Parameters<typeof actual.pairedFrame>) =>
       tableFrame(actual.pairedFrame(tableKit(kit), ...args)),
     tableBlock: (...args: Parameters<typeof actual.tableBlock>) => tableBuilt(actual.tableBlock(...args)),
@@ -204,7 +208,45 @@ function stackedTableOutside(node: TemplateNode, axis: "row" | "col"): boolean {
   )
 }
 
-function tableViolations(node: TemplateNode): readonly string[] {
+function columnEdges(node: TemplateNode): string | undefined {
+  const layout = node.props?.layout
+  if (typeof layout !== "object") return
+  const fills = (child: TemplateNode) => {
+    const sizing = child.props?.sizing
+    return typeof sizing === "object" && sizing.w === "fill"
+  }
+  const columns =
+    layout.mode === "grid" && "columns" in layout
+      ? layout.columns
+      : layout.mode === "row" && !("wrap" in layout && layout.wrap === true) && node.children?.every(fills)
+        ? node.children.map(() => ({ fr: 1 }))
+        : undefined
+  if (columns === undefined || !("gap" in layout)) return
+  const padding = typeof layout.padding === "object" ? [layout.padding.l, layout.padding.r] : layout.padding
+  return JSON.stringify([columns, layout.gap, padding])
+}
+
+function splitGridOutside(node: TemplateNode): boolean {
+  const children = node.children ?? []
+  return children.some((head, at) => {
+    const body = children[at + 1]
+    if (body === undefined) return false
+    const assembly = fromTable in head ? head[fromTable] : undefined
+    if (typeof assembly === "symbol" && fromTable in body && body[fromTable] === assembly) return false
+    const entries = gridOf(body)
+    const labels = gridOf(head) ?? stripOf(head, "row")
+    if (labels === undefined || labels.some(({ row }) => row !== 0) || !entries?.some(({ row }) => row > 0))
+      return false
+    const edges = columnEdges(head)
+    return (
+      edges !== undefined &&
+      edges === columnEdges(body) &&
+      hasHeader([...labels, ...entries.map((entry) => ({ ...entry, row: entry.row + 1 }))], "row", false)
+    )
+  })
+}
+
+export function tableViolations(node: TemplateNode): readonly string[] {
   const part = partName in node ? node[partName] : undefined
   const children = node.children ?? []
   const grid = gridOf(node)
@@ -218,7 +260,9 @@ function tableViolations(node: TemplateNode): readonly string[] {
   const rule = !(fromTable in node) && (part === "header-row" || part === "row")
   const unownedGrid =
     !(fromTable in node) &&
-    ((grid !== undefined && isTable(grid, true)) || (axis !== undefined && stackedTableOutside(node, axis)))
+    ((grid !== undefined && isTable(grid, true)) ||
+      (axis !== undefined && stackedTableOutside(node, axis)) ||
+      (axis === "row" && splitGridOutside(node)))
   return [
     ...(rule ? [`${part} (${node.name})`] : []),
     ...(unownedGrid ? [`grid (${node.name})`] : []),
@@ -226,20 +270,24 @@ function tableViolations(node: TemplateNode): readonly string[] {
   ]
 }
 
+export function tableTestKit(block: Parameters<typeof kitFor>[0]): Kit {
+  const base = kitFor(block)
+  return {
+    ...base,
+    part: (name, props, place) => {
+      const node = base.part(name, props, place)
+      const isHeading = name === "header" || (name === "cell" && props?.role === "head")
+      const identifiesRule = name !== "row" || props?.rule !== "none"
+      return Object.assign(node, identifiesRule ? { [partName]: name } : {}, isHeading ? { [heading]: true } : {})
+    },
+  }
+}
+
 export function testTableRows(need: Need) {
   for (const block of blocksByNeed[need]) {
     const reason = nonTables.get(block.name)
     it.skipIf(reason !== undefined)(reason === undefined ? block.name : `${block.name}: ${reason}`, () => {
-      const base = kitFor(block)
-      const kit: Kit = {
-        ...base,
-        part: (name, props, place) => {
-          const node = base.part(name, props, place)
-          const isHeading = name === "header" || (name === "cell" && props?.role === "head")
-          const identifiesRule = name !== "row" || props?.rule !== "none"
-          return Object.assign(node, identifiesRule ? { [partName]: name } : {}, isHeading ? { [heading]: true } : {})
-        },
-      }
+      const kit = tableTestKit(block)
       for (const form of block.forms) {
         const { frame } = block.build({}, kit, form)
         expect(tableViolations(frame), `${block.name} (${form}) must assemble these tables through table.ts`).toEqual(

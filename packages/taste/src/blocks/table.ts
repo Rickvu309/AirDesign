@@ -6,7 +6,20 @@ import type { states } from "../parts/status-mark.js"
 import { defineBlock, type Laid, type Minimum } from "./define-block.js"
 import type { Need } from "./needs.js"
 import { sourceLine, sourceProperty } from "./source-line.js"
+import {
+  type Column,
+  type Grid,
+  type Padding,
+  type Space,
+  gridOf,
+  none,
+  shared,
+  stacked,
+  tableGrid,
+} from "./table-layout.js"
 import { isTextColumn, isTotal, numberColumn } from "./table-values.js"
+
+export { type Column, type Grid, gridOf, none, shared, stacked, tableGrid } from "./table-layout.js"
 
 const tableProps = (
   rows: readonly (readonly string[])[],
@@ -19,7 +32,6 @@ const tableProps = (
 })
 
 type TableProps = Values<ReturnType<typeof tableProps>>
-export type Grid = (kind: "head" | "body" | "last") => LayoutProps
 
 export function fitTableWidth({ doom, drawn, variables }: Laid, advice: string): void {
   const minimum = propOf(doom.nodes.get(nodeId(drawn.id)), "sizing")?.minW ?? 0
@@ -88,6 +100,8 @@ export function tableRow(
     : kit.part("row", { name, rule: separator === "space" ? "none" : "bottom" }, place)
 }
 
+type RowArrow = { readonly name: string; readonly from: string; readonly to: string }
+
 export function ruledRows(
   kit: Kit,
   {
@@ -99,6 +113,8 @@ export function ruledRows(
     heading,
     headingRule = "header-row",
     tableRules = false,
+    separator = "rule",
+    arrow,
   }: {
     readonly header: readonly Child[]
     readonly body: readonly (readonly Child[])[]
@@ -108,8 +124,10 @@ export function ruledRows(
     readonly heading?: (at: number) => boolean
     readonly headingRule?: "header-row" | "rule"
     readonly tableRules?: boolean
+    readonly separator?: "rule" | "space"
+    readonly arrow?: (at: number) => RowArrow
   },
-): readonly Child[] {
+): readonly [Child, ...Child[]] {
   const headingOf = (
     name: string,
     children: readonly Child[],
@@ -119,8 +137,10 @@ export function ruledRows(
     headingRule === "rule"
       ? kit.part("rule", { name, side, treatment: "table-heading" }, { ...layout, children })
       : ruledHeading(kit, name, children, layout, side)
-  const rowOf = (children: readonly Child[], at: number): Child => {
+  const rowOf = (cells: readonly Child[], at: number): Child => {
     const name = rowNames[at] ?? ""
+    const link = arrow?.(at)
+    const children = link === undefined ? cells : [...cells, kit.part("arrow", { ...link, ends: "clear" })]
     const last = at === body.length - 1
     if (heading?.(at) === true) return headingOf(name, children, grid("body"))
     if (total && last)
@@ -128,7 +148,7 @@ export function ruledRows(
         ? kit.part("rule", { name, treatment: "table total" }, { ...grid("body"), children })
         : headingOf(name, children, grid("body"), "top")
     if (last || (total && at === body.length - 2)) return { type: "frame", name, props: grid("last"), children }
-    return tableRow(kit, name, children, grid("body"))
+    return tableRow(kit, name, children, grid("body"), separator)
   }
   return [headingOf("Header", header, grid("head")), ...body.map(rowOf)]
 }
@@ -140,29 +160,24 @@ export type RuledRow = {
   readonly cells: (row: number) => readonly Child[]
 }
 
-type GridLayout = Extract<LayoutProps["layout"], { columns: unknown; rows: unknown }>
-
-export function tableGrid({
-  name,
-  columns,
-  rows,
-  gap = 0,
-  sizing = { w: "fill", h: "hug" },
-  cells,
-}: {
-  readonly name: string
-  readonly columns: GridLayout["columns"]
-  readonly rows: GridLayout["rows"]
-  readonly gap?: GridLayout["gap"]
-  readonly sizing?: LayoutProps["sizing"]
-  readonly cells: (row: number) => readonly Child[]
-}): LayoutFrame {
-  return {
-    type: "frame",
-    name,
-    props: { sizing, layout: { mode: "grid", columns, rows, gap, padding: none } },
-    children: rows.flatMap((_, row) => cells(row)),
-  }
+export function headedGrid(
+  kit: Kit,
+  {
+    columns,
+    gap,
+    header,
+    body,
+  }: {
+    readonly columns: readonly Column[]
+    readonly gap: Space
+    readonly header: { readonly name: string; readonly cells: readonly Child[] }
+    readonly body: Omit<Parameters<typeof tableGrid>[0], "columns" | "gap">
+  },
+): readonly [Child, LayoutFrame] {
+  return [
+    ruledHeading(kit, header.name, header.cells, gridOf(columns, gap, () => none)("head")),
+    tableGrid({ ...body, columns, gap }),
+  ]
 }
 
 export function ruledGrid(kit: Kit, name: string, columns: readonly Column[], rows: readonly RuledRow[]): LayoutFrame {
@@ -277,22 +292,7 @@ function tableFrame(
   }
 }
 
-export const none = { t: 0, r: 0, b: 0, l: 0 } as const
-export const stacked = { mode: "column", gap: 0, padding: none, align: "top-left" } as const
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
-
-type Space = 0 | `{${string}}`
-type Padding = { readonly t: Space; readonly r: Space; readonly b: Space; readonly l: Space }
-export type Column = { readonly fr: number | `{${string}}` } | "hug"
-
-export const gridOf =
-  (columns: readonly Column[], gap: Space, padding: (kind: Parameters<Grid>[0]) => Padding): Grid =>
-  (kind) => ({
-    sizing: { w: "fill", h: "hug" },
-    layout: { mode: "grid", columns, rows: ["hug"], gap, padding: padding(kind) },
-  })
-
-export const shared = (shares: readonly (number | `{${string}}`)[]): readonly Column[] => shares.map((fr) => ({ fr }))
 
 export const underRule = (kind: Parameters<Grid>[0]): Padding => ({
   t: 0,

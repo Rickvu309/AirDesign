@@ -4,7 +4,7 @@ import type { Child } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { dateOf } from "./gantt-calendar.js"
 import { monthOf } from "./month-periods.js"
-import { gridOf, none, ruledHeading, shared, stacked } from "./table.js"
+import { gridOf, headedGrid, none, shared, stacked } from "./table.js"
 
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const
 const monthName = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" })
@@ -134,6 +134,49 @@ export const calendar = defineBlock({
     const denseWeeks = new Set(
       slots.flatMap(({ lines }, at) => (lines >= rules.entries ? [Math.floor(at / fixedFacts.daysPerWeek)] : [])),
     )
+    const datesIn = (row: number) =>
+      slots.slice(row * fixedFacts.daysPerWeek, (row + 1) * fixedFacts.daysPerWeek).map(({ day, here }, col): Child => {
+        const key = keyOf(day)
+        const open = day >= scopeStart && day <= scopeEnd
+        const cell = { row, col }
+        const pitch =
+          week !== ""
+            ? "{sizing.calendar.weekDay}"
+            : count === rules.mostWeeks && !denseWeeks.has(row)
+              ? "{sizing.calendar.compactDay}"
+              : "{sizing.calendar.day}"
+        const name = `Day slot: ${key}`
+        const place = {
+          cell,
+          box: { x: 0, y: 0, w: 0, h: pitch, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fill", h: "fixed" },
+          layout: {
+            mode: "column",
+            gap: 0,
+            padding: { ...none, t: "{space.025}", l: dayInset, r: dayInset },
+            align: "top-left",
+          },
+        } as const
+        if (!open) return { type: "frame", name, props: place, children: [] }
+        return kit.part(
+          "cell",
+          { name, role: "calendar" },
+          {
+            ...place,
+            children: [
+              kit.part("label", { name: `Date: ${key}`, text: `**${String(day.getUTCDate())}**`, size: "small" }),
+              ...here.map(({ key: event, display, when, spans, featured }) =>
+                kit.part("label", {
+                  name: `${key}: ${event}`,
+                  text: `${spans ? "↔ " : ""}${featured ? `**${display}**` : display}${when === "" ? "" : `\n${when}`}`,
+                  emphasis: spans || featured ? "emphasised" : "default",
+                  size: "caption",
+                }),
+              ),
+            ],
+          },
+        )
+      })
     const finding = title.trim()
     const heading = kit.part("label", {
       name: "Title",
@@ -189,63 +232,16 @@ export const calendar = defineBlock({
               children: [titleBlock, ...legend],
             }
           : titleBlock,
-        ruledHeading(kit, "Weekday header", heads, gridOf(columns, gap, () => none)("head")),
-        {
-          type: "frame",
-          name: "Dates",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns,
-              rows: Array.from({ length: count }, () => "hug"),
-              gap,
-              padding: none,
-            },
+        ...headedGrid(kit, {
+          columns,
+          gap,
+          header: { name: "Weekday header", cells: heads },
+          body: {
+            name: "Dates",
+            rows: Array.from({ length: count }, () => "hug"),
+            cells: datesIn,
           },
-          children: slots.map(({ day, here }, at): Child => {
-            const key = keyOf(day)
-            const open = day >= scopeStart && day <= scopeEnd
-            const cell = { row: Math.floor(at / fixedFacts.daysPerWeek), col: at % fixedFacts.daysPerWeek }
-            const pitch =
-              week !== ""
-                ? "{sizing.calendar.weekDay}"
-                : count === rules.mostWeeks && !denseWeeks.has(cell.row)
-                  ? "{sizing.calendar.compactDay}"
-                  : "{sizing.calendar.day}"
-            const name = `Day slot: ${key}`
-            const place = {
-              cell,
-              box: { x: 0, y: 0, w: 0, h: pitch, rotation: 0, flipH: false, flipV: false },
-              sizing: { w: "fill", h: "fixed" },
-              layout: {
-                mode: "column",
-                gap: 0,
-                padding: { ...none, t: "{space.025}", l: dayInset, r: dayInset },
-                align: "top-left",
-              },
-            } as const
-            if (!open) return { type: "frame", name, props: place, children: [] }
-            return kit.part(
-              "cell",
-              { name, role: "calendar" },
-              {
-                ...place,
-                children: [
-                  kit.part("label", { name: `Date: ${key}`, text: `**${String(day.getUTCDate())}**`, size: "small" }),
-                  ...here.map(({ key: event, display, when, spans, featured }) =>
-                    kit.part("label", {
-                      name: `${key}: ${event}`,
-                      text: `${spans ? "↔ " : ""}${featured ? `**${display}**` : display}${when === "" ? "" : `\n${when}`}`,
-                      emphasis: spans || featured ? "emphasised" : "default",
-                      size: "caption",
-                    }),
-                  ),
-                ],
-              },
-            )
-          }),
-        },
+        }),
         ...(notesAbove ? [] : legend),
       ],
     }
