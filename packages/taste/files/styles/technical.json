@@ -138,6 +138,9 @@
   },
   "variants": {
     "dense": {
+      "variables": {
+        "inset.timeline.step": "{space.500}"
+      },
       "textStyles": {
         "heading": {
           "size": 32

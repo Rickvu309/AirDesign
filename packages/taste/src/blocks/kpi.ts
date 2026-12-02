@@ -6,7 +6,7 @@ export const kpi = defineBlock({
   need: "prove",
   purpose: "Benchmark a metric.",
   layout: "sequence",
-  minimum: blockRules({ w: 200 }),
+  minimum: blockRules({ w: 208 }),
   props: {
     value: text("41%"),
     label: text("Gross margin in the Nordics"),

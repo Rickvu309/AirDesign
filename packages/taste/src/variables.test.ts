@@ -67,7 +67,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
       2000,
     ]),
     ...each("gap", ["related", "group", "section"]),
-    ...each("inset", ["text", "card"]),
+    ...each("inset", ["text", "card", "timeline.step"]),
   ],
   sizing: namesIn("sizing"),
   layout: [

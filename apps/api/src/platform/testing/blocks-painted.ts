@@ -1,19 +1,18 @@
 import * as doom from "@airdesign/doom"
-import { resolveFont } from "@airdesign/fonts"
 import { block, blocks, formats, problemRules, styles, type Need } from "@airdesign/taste"
 import { expect, it } from "vitest"
+import { fontShelf, shelfFolder } from "../../../../../scripts/font-shelf.mjs"
 import { loadMeasure } from "../bake-measure.js"
 import { FontSource } from "../font-source.js"
 
-const local = new FontSource(undefined)
+const offlineFonts = new FontSource(fontShelf(shelfFolder), async (url) => {
+  throw new Error(`Missing offline font asset ${String(url)}`)
+})
 const estimate = doom.measureWith({})
-const offlineFonts: Pick<FontSource, "family" | "file"> = {
-  family: (name) =>
-    resolveFont(name)?.folder === "local"
-      ? local.family(name)
-      : Promise.resolve({ ok: false, refusal: "unknown", family: name }),
-  file: (name, file) => local.file(name, file),
-}
+const looks = styles.flatMap(({ id, theme, variants }) => [
+  { style: id, theme },
+  ...variants.map(({ name, theme }) => ({ style: `${id}/${name}`, theme })),
+])
 
 type ResolvedText = {
   readonly id: doom.NodeId
@@ -81,6 +80,7 @@ async function findingsAt(
     grown.doom,
     (measure) => doom.resolveSlide(grown.doom, slide, (...args) => measure(...args)),
     () => false,
+    { requireFonts: true },
   )
   if (measure === "fonts") throw fail("failed to load offline fonts")
   const planned = new Map(
@@ -120,7 +120,7 @@ type Block = ReturnType<typeof blocks>[number]
 
 async function sweep({ name, minimum }: Block): Promise<readonly string[]> {
   const findings: Finding[] = []
-  for (const { id: style, theme } of styles)
+  for (const { style, theme } of looks)
     for (const format of formats) {
       findings.push(...(await findingsAt(name, theme, style, format, minimum.w)))
       findings.push(...(await findingsAt(name, theme, style, format, undefined)))
@@ -128,12 +128,12 @@ async function sweep({ name, minimum }: Block): Promise<readonly string[]> {
   return findings.map(message)
 }
 
-const filesByNeed: Partial<Record<Need, number>> = { compare: 2, explain: 2, plan: 2, prove: 3, show: 2 }
-const maxBlocksPerFile = 24
+const filesByNeed: Record<Need, number> = { compare: 4, explain: 4, plan: 4, prove: 6, show: 4, state: 2 }
+const maxBlocksPerFile = 12
 
 export function testPaintedBlocks(need: Need, file = 1): void {
   const cases = blocks().filter((entry) => entry.need === need)
-  const files = filesByNeed[need] ?? 1
+  const files = filesByNeed[need]
   if (cases.length > files * maxBlocksPerFile) throw new Error(`Split the painted ${need} sweep into more files`)
   it.each(cases.filter((_, index) => (index % files) + 1 === file))(
     "paints $name with offline fonts at its minimum and default widths",
