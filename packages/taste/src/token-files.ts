@@ -95,7 +95,9 @@ export function tokensOf(theme: Theme, size: Size): TokenTree {
     const type = typeOf(name)
     if (type !== undefined) return type
     const alias = aliasOf(given[name])
-    return alias === undefined ? undefined : tokenType(oldVariableNames[alias] ?? alias)
+    if (alias !== undefined) return tokenType(oldVariableNames[alias] ?? alias)
+    if (categoryOf(name)?.name === "part") return typeof variables[name] === "number" ? "number" : "color"
+    return undefined
   }
 
   const em = (value: number, fontSize: number) => ({
@@ -161,9 +163,7 @@ export function tokensOf(theme: Theme, size: Size): TokenTree {
     const raw = given[name]
     const alias = aliasOf(raw)
     const source = alias === undefined ? name : (oldVariableNames[alias] ?? alias)
-    const type =
-      tokenType(source) ??
-      (categoryOf(name)?.name === "part" ? (typeof variables[name] === "number" ? "number" : "color") : undefined)
+    const type = tokenType(source)
     if (type === undefined || (type === "number" && Array.isArray(raw))) {
       untyped[name] = raw
       continue
