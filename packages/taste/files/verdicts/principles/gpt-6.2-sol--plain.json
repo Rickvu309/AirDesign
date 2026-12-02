@@ -1,0 +1,361 @@
+{
+  "block": "principles",
+  "variant": "plain",
+  "definition": "sha256:10698dd6027273e28da9c6fe1fa646e2d52123336ecbe87f7666086a6815b0f6",
+  "checklist": "sha256:fc3c71ff2f2980f72e84ea79a521488190d4b2ab340537b4c23e20ae21926c93",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four bold principles occupy the left column."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each row focuses on a separate decision about sites, investment, rotas or incentives."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "All four names are six words, in heavier weight than the text beside them."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "The explanations connect each choice to operating practice, including closure savings for new sites."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "The principles commit to closing before opening, funding delivery, local rotas and profit-based bonuses."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Close, Put, Let and Pay begin four imperatives."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The paired text is a set of principles without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Operational instructions and explanations appear without a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS chart or chart headline in the two-column block."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "There is no ONS headline to check above the principle rows."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The block starts with the first principle and contains no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The prose covers store decisions with no C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The profit example supports a policy rule and there is no financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy row headings and their supporting copy contrast with white."
+      }
+    },
+    "consulting": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "There are four rows, each pairing one name and one explanation."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "One decision per heading is expanded in the paragraph on the same row."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "The four six-word lines in the left column are bold while their explanations are regular."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each paragraph states how a choice works or why, such as allocating delivery funding because online orders grow 38% annually."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "The left column makes contestable operational choices, including local control over rotas."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "The names all take imperative form, starting Close, Put, Let and Pay."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The block contains four policy statements without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The supporting paragraphs contain individual facts but no finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The text pairs are not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS chart title appears above the four policy rows."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no subtitle for a statistical chart in the paired text."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The two text columns describe store management without architecture."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Store profit is mentioned as a bonus basis, with no IBCS exhibit title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headings and body copy appear on white."
+      }
+    },
+    "editorial": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four bold lead lines mark four principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Timing store replacement, prioritizing delivery, delegating rotas and basing bonuses on profit are four individually stated ideas."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Each bold name uses six words and is visibly distinct from its regular-weight explanation."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "The copy spells out each choice, including which decisions head office sets and which store managers make."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "A reader could disagree with the explicit preference for delivery spending and with the other operational choices."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Each left-column phrase is a command led by a base-form verb."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The cream slide holds rules and explanations without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No plotted exhibit accompanies the principles."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The four bold row heads have no ONS-style chart around them."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The slide contains no ONS chart title, only row headings."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "There is no chart subtitle attached to the policy text."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "The slide covers retail policy, with no C4 view."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The prose cites sales and margin but no IBCS exhibit appears."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black row headings and regular copy are clear against cream."
+      }
+    },
+    "midnight": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four white bold names sit one below the other."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Every name expresses one policy choice, such as when to close a store relative to opening its replacement."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Each name is six words and set in bold against the regular explanations."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Every right-hand paragraph adds rationale or specifics, including the two margin points lost under sales targets."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each heading chooses a side on store openings, use of space, staffing or bonus measures."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Close, Put, Let and Pay all introduce commands."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The dark slide shows a principles block with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "The white paragraphs give reasons instead of displaying a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "There is no ONS-style chart above or below the row labels."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "The four instructions are row labels rather than an ONS chart title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The block contains no general-audience statistical subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There are no C4 elements among the four retail principles."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "The slide sets policies with no IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headings and explanation text both contrast strongly with the dark navy ground."
+      }
+    },
+    "neutral": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "The block contains four name-and-explanation pairs."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each bold line states one decision, and the paragraph to its right elaborates that decision."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Each six-word heading is heavier than the explanation alongside it."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "All four explanations provide practical detail or rationale, including how head office sets staffing limits while managers schedule."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Each principle prescribes a choice someone could reject, such as tying bonuses to profit."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "All four start with command verbs and tell the reader what to do."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "A two-column policy block is visible without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "None of the text is presented as a finding-led chart."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The row headings do not belong to an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "An ONS chart title is inapplicable to these four management principles."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "The text starts directly with the first principle, with no chart subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "There is no architecture diagram in the policy list."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "An operational rule using store profit has no IBCS exhibit attached."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings and supporting text contrast against near-white."
+      }
+    },
+    "technical": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "The pale slide shows four separate principles."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "The names give one decision each, with the closing and opening language expressing a single ordering constraint."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Six-word, single-line headings in bold differ in weight from the paragraphs beside them."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Each right-hand explanation supplies practical detail, such as funding replacement sites from closure savings and citing the 2019 overspend."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "The headings take explicit positions on site replacement, investment, staffing authority and incentive design."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "The left column is uniformly imperative, from Close to Pay."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The technical visual treatment is applied to a prose block without a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "Facts such as 38% growth appear in explanations and no finding-led chart is shown."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "The block is a set of principles, without an ONS chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No ONS chart title appears in the pale slide."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No statistical subtitle accompanies the two columns."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Store operations are described without C4 architecture."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Profit and margin are mentioned in policy prose without an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text stands out on the pale blue-gray field."
+      }
+    }
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "block": "list",
+  "variant": "number",
+  "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
+  "checklist": "sha256:71f8ef5d2a8c89b32043875b1bc4018e04ddc73b17cbce21f756d597ec0247f3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items, 1 to 5, from 'Unclear delivery dates' to 'Late replies from live chat'."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All five items sit at one indent with no sub-items."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Shortest 'Slow postal returns · 35%' and longest 'Hard-to-find loyalty points · 21%' differ by about a third, well under double."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Items start Unclear, Slow, Different, Hard-to-find, Late: five different words, no leading articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items are short noun phrases with a percentage; no cause-and-effect claims."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide is a numbered list, not a statistical chart; there is no chart to title."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No chart or exhibit on the slide, only a list under a descriptive heading."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; it is a text list."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart; it is a text list."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No chart and no subtitle appear on the slide."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS financial exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal bold heading on a white background, far above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item is an adjective plus noun phrase (Unclear delivery dates, Slow postal returns, Late replies from live chat) followed by a percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Items are ranked by descending share (42, 35, 28, 21, 14%) and carry numerals 1. to 5."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The list is ranked, so order matters and bullets do not apply."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' sits directly above the items."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list; it is a numbered ranking (and items are fragments anyway)."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Items end in a percentage; no trailing semicolons, commas or 'and'/'or'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons are used, only numerals."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark charcoal item text on white, well above 4.5:1."
+      }
+    },
+    "consulting": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items, 1 to 5."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Single level, all items aligned at the same indent."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Items run from 'Slow postal returns · 35%' to 'Hard-to-find loyalty points · 21%'; the longest is about 1.3 times the shortest."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Starts are Unclear, Slow, Different, Hard-to-find, Late; no repeats and no articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Plain noun phrases with a share figure; nothing needs causal explanation."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Slide is a list, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No chart or exhibit is shown."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No chart and no subtitle on the slide."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy serif heading on white, high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are modifier-plus-noun phrases ending in a percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked 42% down to 14% and numbered 1. to 5. in order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Items are ranked, so bullets are not expected."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Serif heading 'Top complaints by share of customer interviews' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions; each line ends with a percentage."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons present."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black sans text on white, well above 4.5:1."
+      }
+    },
+    "editorial": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items on a cream background."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level only, no nested entries."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "'Slow postal returns · 35%' is shortest, 'Hard-to-find loyalty points · 21%' longest; ratio about 1.3."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Unclear, Slow, Different, Hard-to-find, Late: all distinct, no leading articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items are short labels with figures; no reasoning chain."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "No chart on the slide; only a numbered list with a heading."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No exhibit or chart is present."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No chart and no subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black serif heading on warm off-white, strong contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item is an adjective-led noun phrase followed by a percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Descending shares 42 to 14% with numerals 1. to 5. in sequence."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The order is a ranking, so bullets do not apply."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' leads in."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions on any line."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons used."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream, well above 4.5:1."
+      }
+    },
+    "midnight": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items, 1 to 5, on a dark navy slide."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "All items at a single indent, no sub-levels."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Shortest 'Slow postal returns · 35%', longest 'Hard-to-find loyalty points · 21%'; about 1.3 times."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Unclear, Slow, Different, Hard-to-find, Late: five different first words."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Fragments with percentages only; no causal statements."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide holds a list, not a statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No chart or exhibit to state a finding about."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No chart and no subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold heading on very dark navy, contrast well above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every item is a noun phrase with a leading modifier plus a percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked 42% to 14% and numbered 1. to 5."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Ranked list, so the bullet rule does not apply."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The heading 'Top complaints by share of customer interviews' sits above the items."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Lines end in percentages with no trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on the slide."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "White text on dark navy background, high contrast."
+      }
+    },
+    "neutral": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "One level, all items share the same left edge."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Item widths range from 'Slow postal returns · 35%' to 'Hard-to-find loyalty points · 21%', about 1.3 times."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Starts: Unclear, Slow, Different, Hard-to-find, Late; no articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Short labelled complaints with shares; no cause-and-effect text."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Slide is a numbered list, not a chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No chart or exhibit is shown."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No chart and no subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold heading on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each item is a modifier-plus-noun phrase followed by a percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Descending shares are numbered 1. to 5. in order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The items are ranked, so bullets are not needed."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' introduces the list."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No semicolons, commas or conjunctions at line ends."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons present."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white, well above 4.5:1."
+      }
+    },
+    "technical": {
+      "list-length": {
+        "answer": "yes",
+        "evidence": "Five numbered items on a pale blue-white slide."
+      },
+      "list-flat": {
+        "answer": "yes",
+        "evidence": "Single level, no nesting."
+      },
+      "list-similar-lengths": {
+        "answer": "yes",
+        "evidence": "Shortest 'Slow postal returns · 35%', longest 'Hard-to-find loyalty points · 21%'; about 1.3 times."
+      },
+      "list-varied-starts": {
+        "answer": "yes",
+        "evidence": "Unclear, Slow, Different, Hard-to-find, Late: no repeated start, no leading articles."
+      },
+      "list-no-argument": {
+        "answer": "yes",
+        "evidence": "Items are labels with percentages, no reasoning chain."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "No statistical chart on the slide; it is a list."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No chart or exhibit is present."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "Not an ONS-style chart."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No chart and no subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black heading on near-white background, high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are adjective-led noun phrases ending in a percentage."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Ranked 42% down to 14% with numerals 1. to 5."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Ranked list, so the bullet rule does not apply."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Heading 'Top complaints by share of customer interviews' precedes the items."
+      },
+      "list-item-one-sentence": {
+        "answer": "n/a",
+        "evidence": "Not a GOV.UK-style bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No trailing semicolons, commas or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons present."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on near-white, well above 4.5:1."
+      }
+    }
+  }
+}

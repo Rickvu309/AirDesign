@@ -4,7 +4,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
-import { CardError, cards, checklistOf, digest, drawingsOf, ownCode, parseCard, sheetOf } from "./cards.js"
+import { CardError, cards, checklistOf, digest, drawingsOf, ownCode, parseCard, sheetOf, sheetsOf } from "./cards.js"
 
 const register = new Map([
   ["READ", { id: "READ", read: "full" }],
@@ -197,5 +197,38 @@ describe("a block's definition", () => {
     expect(definitionWith({})).toBe(sheetOf("statement").definition)
     const kpiInstead: typeof ownCode.block = (_name, raw, deck) => ownCode.block("kpi", raw, deck)
     expect(definitionWith({ block: kpiInstead })).toBe(sheetOf("kpi").definition)
+  })
+})
+
+it("draws each declared pie variant on its own sheet and keeps the donut's filed drawing", () => {
+  const sheets = sheetsOf("pie")
+  expect(sheets.map(({ variant }) => variant)).toEqual(["donut", "pie"])
+  expect(sheets.map(({ props }) => props)).toEqual([{}, { variant: "pie" }])
+  expect(sheets[0]?.definition).toBe(sheetOf("pie").definition)
+  expect(sheets[1]?.definition).not.toBe(sheets[0]?.definition)
+})
+
+it("keeps the checklist hash when a rule gains an applicability tag", () => {
+  const all = new Map(cards())
+  const bar = all.get("bar")!
+  const before = sheetOf("bar", all).checklist
+  all.set("bar", { ...bar, rules: bar.rules.map((rule) => ({ ...rule, variants: ["grouped"] })) })
+  const after = sheetOf("bar", all)
+  expect(after.rules.find(({ card }) => card === "bar")?.variants).toEqual(["grouped"])
+  expect(after.checklist).toBe(before)
+})
+
+it("shows a ranked set of complaints on the numbered list sheet", () => {
+  expect(sheetOf("list").props).toEqual({})
+  expect(sheetOf("list", undefined, undefined, "number").props).toMatchObject({
+    heading: "Top complaints by share of customer interviews",
+    marker: "number",
+    items: [
+      "Unclear delivery dates · 42%",
+      "Slow postal returns · 35%",
+      "Different prices in the app · 28%",
+      "Hard-to-find loyalty points · 21%",
+      "Late replies from live chat · 14%",
+    ],
   })
 })

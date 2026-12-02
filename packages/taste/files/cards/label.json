@@ -61,6 +61,7 @@
     },
     {
       "id": "label-bar-category-alignment",
+      "variants": ["bar/grouped", "bar/stacked"],
       "rule": "For labels beside horizontal bars, do the label boxes share a right edge?",
       "source": {
         "id": "ONS-TYPE",

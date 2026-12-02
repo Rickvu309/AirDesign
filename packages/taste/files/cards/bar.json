@@ -59,6 +59,7 @@
     },
     {
       "id": "bar-grouped-comparison",
+      "variants": ["grouped"],
       "rule": "On a grouped chart, are the bars the audience is meant to compare most directly placed inside the same cluster?",
       "source": {
         "id": "ONS-CLUSTER-BAR",
@@ -68,6 +69,7 @@
     },
     {
       "id": "bar-grouped-spacing",
+      "variants": ["grouped"],
       "rule": "On a grouped chart, are gaps between clusters visibly wider than gaps within a cluster?",
       "source": {
         "id": "AF-C",
@@ -77,6 +79,7 @@
     },
     {
       "id": "bar-stack-meaning",
+      "variants": ["stacked"],
       "rule": "For a part-to-whole stack, does each segment represent a distinct component of the total stated for its row?",
       "source": {
         "id": "ONS-STACK-BAR",
@@ -86,6 +89,7 @@
     },
     {
       "id": "bar-stack-shared-edge",
+      "variants": ["stacked"],
       "rule": "When the takeaway compares a single component across stacks, is that component at the common baseline or at the common end of a 100% stack?",
       "source": {
         "id": "AF-C",
@@ -95,6 +99,7 @@
     },
     {
       "id": "bar-stack-normalised-extent",
+      "variants": ["stacked"],
       "rule": "For a chart presented as 100% stacked, do all stacks reach the same 100% endpoint?",
       "source": {
         "id": "ONS-STACK-BAR",

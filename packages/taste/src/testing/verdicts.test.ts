@@ -100,3 +100,12 @@ describe("a block's standing with its judges", () => {
     ])
   })
 })
+
+it("requires two vendors for the specific variant even when the default drawing hash matches", () => {
+  const variant = { ...sheet, variant: "row" }
+  const filed = [verdict("sonnet"), verdict("codex"), verdict("hunyuan", [], { variant: "row" })]
+  expect(standing(variant, filed)).toEqual([
+    "kpi (row) needs current verdicts from judges of two vendors; it has hy4-flash.",
+  ])
+  expect(standing(variant, [...filed, verdict("sonnet", [], { variant: "row" })])).toEqual([])
+})

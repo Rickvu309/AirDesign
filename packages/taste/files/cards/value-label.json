@@ -25,6 +25,7 @@
   "rules": [
     {
       "id": "value-label-exterior-bar",
+      "variants": ["bar/grouped", "bar/stacked"],
       "rule": "For outside labels on horizontal IBCS bars, are positive values to the right and negative values to the left of their bar ends?",
       "source": {
         "id": "IBCS",

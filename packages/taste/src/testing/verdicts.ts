@@ -1,10 +1,11 @@
 import { filesDir, fs, nodePath } from "../package-files.js"
 import type { Sheet } from "./cards.js"
 
-export type Answer = { readonly answer: "yes" | "no"; readonly evidence: string }
+export type Answer = { readonly answer: "yes" | "no" | "n/a"; readonly evidence: string }
 export type Verdict = {
   readonly block: string
   readonly format?: string
+  readonly variant?: string
   readonly definition: string
   readonly checklist: string
   readonly judge: { readonly vendor: string; readonly model: string }
@@ -32,7 +33,12 @@ const vendorsOf = (verdicts: readonly Verdict[]) => new Set(verdicts.map(({ judg
 const named = (verdicts: readonly Verdict[]) => verdicts.map(({ judge }) => judge.model).join(", ")
 
 export function standing(sheet: Sheet, filed: readonly Filed[]): readonly string[] {
-  const matching = filed.filter(({ verdict }) => (verdict.format ?? "wide") === sheet.format)
+  const matching = filed.filter(
+    ({ verdict }) =>
+      verdict.block === sheet.block &&
+      (verdict.format ?? "wide") === sheet.format &&
+      (verdict.variant === sheet.variant || (verdict.variant === undefined && sheet.defaultSample)),
+  )
   const stale = matching.filter(
     ({ verdict }) => verdict.definition !== sheet.definition || verdict.checklist !== sheet.checklist,
   )
@@ -44,17 +50,22 @@ export function standing(sheet: Sheet, filed: readonly Filed[]): readonly string
   if (vendorsOf(current).size < 2)
     return [
       ...problems,
-      `${sheet.block} needs current verdicts from judges of two vendors; it has ${named(current) || "none"}.`,
+      `${sheet.block}${sheet.variant === undefined ? "" : ` (${sheet.variant})`} needs current verdicts from judges of two vendors; it has ${named(current) || "none"}.`,
     ]
   for (const style of sheet.styles)
-    for (const { id } of sheet.rules) {
+    for (const { id, variants } of sheet.rules) {
       const given = current.map((verdict) => ({ verdict, answer: verdict.answers[style]?.[id] }))
-      const missing = given.filter(({ answer }) => answer?.answer !== "yes" && answer?.answer !== "no")
+      const required =
+        sheet.variant !== undefined &&
+        (variants?.includes(sheet.variant) || variants?.includes(`${sheet.block}/${sheet.variant}`))
+      const missing = given.filter(
+        ({ answer }) => answer?.answer !== "yes" && answer?.answer !== "no" && (required || answer?.answer !== "n/a"),
+      )
       if (missing.length > 0) {
         problems.push(`${named(missing.map(({ verdict }) => verdict))} gave no yes or no to ${id} in ${style}.`)
         continue
       }
-      const yes = given.filter(({ answer }) => answer?.answer === "yes").map(({ verdict }) => verdict)
+      const yes = given.filter(({ answer }) => answer?.answer !== "no").map(({ verdict }) => verdict)
       const no = given.filter(({ answer }) => answer?.answer === "no")
       const why = no.map(({ verdict, answer }) => `${verdict.judge.model}: ${answer?.evidence ?? ""}`).join("; ")
       if (vendorsOf(yes).size >= 2 && yes.length > no.length) continue

@@ -92,7 +92,7 @@ export default async function drive(kit) {
     for (const placed of blocks) {
       const landed = await call("execute", { deck, script: placing({ ...placed, props: await stored(placed.props) }) })
       expect(landed.ok, `${placed.block} in ${style}: ${JSON.stringify(landed).slice(0, 500)}`).toBe(true)
-      slides.push({ slide: landed.result, image: `${placed.block}-${style}.png` })
+      slides.push({ slide: landed.result, image: placed.images[style] })
     }
     const opened = await post(doomRoutes.open, { deck }, cookie)
     const fold = doom.readFold(opened.json.fold)

@@ -1,0 +1,601 @@
+{
+  "block": "pie",
+  "variant": "pie",
+  "definition": "sha256:5a74ef89ba0be226592ca69a690de0dc3905a5767604bc4579bb6c64dfa72169",
+  "checklist": "sha256:e1fe8bb5b22a314506da01c43176ebaa4c9b89a61668a61d4eb85b691ad650d3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Slices 54%, 21%, 15%, 10% sum to 100% of group revenue; all values are shares, none over 100%."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices: Cloud, Licences, Services, Support; no tiny parts dropped."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Blue Cloud slice at 54% is far larger than the grey 21/15/10% slices."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Cloud starts at 12 o'clock and runs clockwise to Licences, Services, Support in descending size; no Other needed."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Each slice has its name beside it on a leader line; there is no colour key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Bold 54%, 21%, 15% and 10% are printed beside each slice."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Share of group revenue by product line, 2026, %' giving whole, unit and period."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "One pie only on the slide."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels Cloud, Licences, Services, Support sit on leader lines touching their own slices."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain product-line terms consistent with the subtitle 'product line' and headline 'Cloud'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All category names are single short words, none long."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Pie chart, no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart; labels are sans serif anyway."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not a technical figure and no abbreviations in the labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black label text on white, well above 4.5:1; no text sits on slices."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cloud is now over half of revenue' above the pie."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states Cloud is over half, matching the 54% slice."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline has seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Title opens with the key subject 'Cloud'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (share of group revenue), breakdown, year 2026 and unit %."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate-grey subtitle on white clear 4.5:1."
+      }
+    },
+    "consulting": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "54+21+15+10 = 100% of group revenue, all shares."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices only."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Bright blue Cloud slice covers over half; others are small greys."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Cloud begins at 12 o'clock and slices descend clockwise: Cloud, Licences, Services, Support."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Names printed beside slices with leader lines, no legend."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Each label carries its bold percentage."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Share of group revenue by product line, 2026, %' names the whole, period and unit."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "A single pie."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leader lines connect each label to its slice."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms matching the subtitle and headline wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Not technical; no abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white background, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top-left of the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Cloud is now over half of revenue' matches the 54% slice."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject Cloud comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle states measure, split, 2026 and %."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and mid-grey subtitle on white are above 4.5:1."
+      }
+    },
+    "editorial": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Shares 54, 21, 15, 10 total 100% of group revenue."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Rust-red Cloud slice at 54% dominates three greys."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Cloud starts at 12 o'clock, then Licences, Services, Support clockwise in descending size."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Slices named on leader lines; no key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "54%, 21%, 15%, 10% shown with each name."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Subtitle gives group revenue, product line, 2026, %."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "One pie."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is joined to its slice by a leader line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain product names matching the subtitle's 'product line'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Only short single-word categories."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations, not technical."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on cream background, strong contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline says Cloud is over half, which the pie shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with 'Cloud'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle has measure, product-line split, 2026 and unit."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and brown-grey subtitle on cream stay above 4.5:1."
+      }
+    },
+    "midnight": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "54, 21, 15 and 10 percent add to 100% of group revenue."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Light blue Cloud slice dominates over dark grey slices."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Cloud from 12 o'clock clockwise, then Licences, Services, Support, largest to smallest."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Names beside slices with leader lines; no legend."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Each label has its bold percentage."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Share of group revenue by product line, 2026, %'."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "One pie."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leader lines tie each label to its slice."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain terms consistent with the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "All names are short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on navy background, very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title at top-left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states Cloud is over half, as the 54% slice shows."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key subject 'Cloud' first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, split, year and unit."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light grey-blue subtitle on dark navy exceed 4.5:1."
+      }
+    },
+    "neutral": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Four shares sum to 100% of group revenue."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Blue Cloud slice is more than half; others grey and small."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Cloud at 12 o'clock then clockwise Licences, Services, Support in descending order."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Names printed next to slices with leader lines."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "54%, 21%, 15%, 10% printed."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Subtitle names group revenue, 2026 and %."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "Single pie."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label has a leader line to its slice."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain product terms matching the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title at top-left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the visible 54% Cloud share."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Cloud' leads the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, split, period and unit."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title, grey subtitle on white, above 4.5:1."
+      }
+    },
+    "technical": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Shares 54, 21, 15, 10 add to 100% of group revenue."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "Dark blue Cloud slice dominates the grey slices."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Cloud starts at 12 o'clock; clockwise Licences, Services, Support descending."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Names on leader lines, no key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Every slice label includes its percentage."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Share of group revenue by product line, 2026, %'."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "One pie."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leader lines connect labels to slices."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms consistent with subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "Not a UK government chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "No abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title above subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states Cloud over half, shown by 54% slice."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with Cloud."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure, breakdown, 2026, %."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS exhibit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark title and slate subtitle on near-white above 4.5:1."
+      }
+    }
+  }
+}

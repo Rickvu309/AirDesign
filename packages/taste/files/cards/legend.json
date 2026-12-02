@@ -43,6 +43,7 @@
     },
     {
       "id": "legend-stack-order",
+      "variants": ["bar/stacked", "stacked-column/100%"],
       "rule": "If a stack uses a separate key, are its category entries in the order of the corresponding segments?",
       "source": {
         "id": "AF-C",

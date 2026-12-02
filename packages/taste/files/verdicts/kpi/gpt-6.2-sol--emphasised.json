@@ -1,0 +1,385 @@
+{
+  "block": "kpi",
+  "variant": "emphasised",
+  "definition": "sha256:2234c51de481c998f6fb2312cae43e24144cd033dc90600b21cec240ec1ba4a4",
+  "checklist": "sha256:ae0098dfe0815f48fcec44169eefc47c8b1a09cefa713f6c33f2194b03234130",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The comparison line gives +6 pts vs a 35% target and +12 pts vs FY25."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The percentage sign is part of the displayed 41%."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "One KPI has one value and label, with no peer tile to compare."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The oversized bold blue percentage sits above the two smaller lines."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Gross margin in the Nordics is immediately beneath 41% at the same left edge."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The KPI is presented as 41% in type without a gauge."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The group has a single main figure, 41%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The line under the number identifies gross margin and its Nordic scope."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The comparison line gives benchmarks but does not use a second name for gross margin."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both the label and benchmark line sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Gross margin in the Nordics fits on one line in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The KPI is a typographic stack with no horizontal bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This Nordic gross-margin figure has no UK government attribution or context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The slide uses a business KPI and conventional points and fiscal-year shorthand in the comparison."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy label and slate benchmark text are distinct against white, as is the large blue number."
+      }
+    },
+    "consulting": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "A line below the gross-margin label gives positive gaps to both target and FY25."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The large serif number has a percent symbol attached."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "Only one value-and-label pair appears in this block."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The large cobalt serif 41% draws attention before the smaller dark label."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The Nordic gross-margin label appears on the next line down from the value."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The value appears as large numerals with no dial or status indicator."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "There is one headline measure with two smaller comparisons."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The black label immediately below 41% tells what and where it measures."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "There is a single name for the measure and the supporting line only gives comparisons."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Gross margin in the Nordics and its benchmarks both read left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The complete five-word label fits without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The thin rule above the number is a divider and there are no data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The block gives a business margin without UK government context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The comparison uses fiscal-year shorthand in a financial KPI, with no technical figure or glossary shown."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bright cobalt is used at large size, and the dark label and gray comparison sit on white."
+      }
+    },
+    "editorial": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Positive point differences are printed against the 35% target and FY25."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The rust value reads 41% including its unit."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "There are no other KPI pairs to check alongside the rust 41%."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The large rust serif numerals visually lead the tile."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The gross-margin label sits directly below the large number and above the benchmark line."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The tile presents a percentage in text with no gauge or light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The cream slide shows one KPI."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The label explains that the 41% refers to Nordic gross margin."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The support contains benchmarks without another term for the measure itself."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All type runs along horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The full gross-margin label is short enough to fit."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars in the KPI tile."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The Nordics business measure is shown without UK government context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "This is a business KPI with standard comparison shorthand, without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark label, brown-gray support and large rust numeral all stand out from cream."
+      }
+    },
+    "midnight": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The blue 41% is followed by +6 pts to target and +12 pts to FY25."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The value ends with a percent sign in the same light blue."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "There is just one KPI tile, so cross-tile styles cannot differ here."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The large light-blue 41% is the largest text and precedes the white label."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The white Nordic gross-margin label is the line immediately below its value."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The value is written out without any gauge or traffic light."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One main number appears in the group."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The label gives the measure and region for the only main value."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No prose uses an alternate term for gross margin. The third line only compares benchmarks."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "White label and muted comparison both stay horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The gross-margin label appears in full and occupies one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars, only a divider over the metric."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "This is Nordic margin reporting without a UK government context."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The point differences and FY25 refer to regular business comparisons without a technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light-blue value, white label and pale blue-gray benchmark text all contrast with deep navy."
+      }
+    },
+    "neutral": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The KPI shows plus-signed changes against a 35% target and FY25."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The cobalt figure explicitly includes %."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "The tile contains one number and label, without another pair to compare."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "Large blue 41% has the strongest scale and colour emphasis in the tile."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The label starts at the value’s left edge on the next line."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The group shows the figure as a numeral without a pictorial instrument."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "Only gross margin is presented as a KPI."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gross margin in the Nordics identifies both the metric and scope."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "The measure is named only on the label and the supporting line gives comparisons."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The label and comparison each occupy a level line."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The full five-word label fits unobstructed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no horizontal bar chart in the block."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "No UK government context is visible around the company margin."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "Standard business shorthand appears only in the comparison line, with no technical figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The navy label and dark gray support contrast with near-white, and the large blue numeric text stands out."
+      }
+    },
+    "technical": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "The supporting line explicitly shows +6 pts vs 35% target and +12 pts vs FY25."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "41% is printed with the unit attached to the value."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "Only one KPI is visible, with no peer styling to check."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "The large dark-blue 41% dominates the label and comparison under it."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The text naming Nordic gross margin sits beneath its own 41% value."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The KPI is shown as text alone under the top rule."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "The block has one main value and no adjacent KPI tile."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The line between the value and comparisons identifies the 41% as gross margin in the Nordics."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No accompanying phrase renames the measure. The final line is just a benchmark comparison."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The label and its supporting line sit horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The metric name and region fit in full on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This block has a top rule and no horizontal data bars."
+      },
+      "label-sans-serif": {
+        "answer": "n/a",
+        "evidence": "The business margin figure does not identify a UK government publisher."
+      },
+      "label-new-abbreviations": {
+        "answer": "n/a",
+        "evidence": "The business KPI uses standard fiscal-year notation, with no technical figure indicated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark-blue number, navy label and slate comparison remain legible against the pale blue-gray background."
+      }
+    }
+  }
+}

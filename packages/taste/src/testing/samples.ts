@@ -1,4 +1,5 @@
 import { pairedCalendarSample } from "../blocks/calendar-heat-map.js"
+import { blocks } from "../blocks/index.js"
 import { samplePictures } from "./sample-pictures.js"
 
 const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
@@ -180,7 +181,45 @@ const samples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   },
 }
 
-export const sampleOf = (block: string): Readonly<Record<string, unknown>> => samples[block] ?? {}
+const variantSamples: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "list/number": {
+    heading: "Top complaints by share of customer interviews",
+    items: [
+      "Unclear delivery dates · 42%",
+      "Slow postal returns · 35%",
+      "Different prices in the app · 28%",
+      "Hard-to-find loyalty points · 21%",
+      "Late replies from live chat · 14%",
+    ],
+  },
+}
+
+const definitions = new Map(blocks().map((block) => [block.name, block]))
+const variantProperties: Readonly<Record<string, string>> = {
+  kpi: "emphasis",
+  list: "marker",
+  principles: "marker",
+  takeaways: "marker",
+}
+const variantPropertyOf = (block: string) => variantProperties[block] ?? "variant"
+
+export function defaultVariantOf(block: string): string | undefined {
+  const definition = definitions.get(block)
+  const property = variantPropertyOf(block)
+  const value = samples[block]?.[property] ?? definition?.props[property]?.default
+  return definition?.variants.find((variant) => variant === value)
+}
+
+export const variantsOf = (block: string) => definitions.get(block)?.variants ?? []
+
+export function sampleOf(block: string, variant?: string): Readonly<Record<string, unknown>> {
+  const sample = samples[block] ?? {}
+  if (variant === undefined || variant === defaultVariantOf(block)) return sample
+  const property = variantPropertyOf(block)
+  if (!variantsOf(block).includes(variant) || definitions.get(block)?.props[property] === undefined)
+    throw new Error(`${block}: no sample selector for variant ${variant}`)
+  return { ...sample, ...variantSamples[`${block}/${variant}`], [property]: variant }
+}
 
 export type Companion = {
   readonly block: string

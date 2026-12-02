@@ -93,6 +93,7 @@
     },
     {
       "id": "pie-names-whole",
+      "variants": ["donut"],
       "rule": "Does the header or the donut centre say what the whole is (the total, its unit and period)?",
       "source": {
         "id": "REF-MCK-UNCTAD-2018",

@@ -1,0 +1,385 @@
+{
+  "block": "takeaways",
+  "variant": "number",
+  "definition": "sha256:8d162d43b94c9aa5785dac60c9876ef5f2fa5e098fdbcc0608a702b3d132ee62",
+  "checklist": "sha256:b66e2a35a9c8949fa2df2f9d5891a6aaef7eec173dd493d45b4db896815cc334",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-02",
+  "answers": {
+    "clinical": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Leads are full conclusions, e.g. 'Demand in Benelux can carry 40 stores', not topic labels."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four numbered points."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Longest lead 'The stores pay back in 26 months, inside the 36-month limit' is 12 words."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Points run in a logical business-case order: demand, costs, competition, payback."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Each lead is bold and larger with a smaller regular grey support line beneath."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Four rows stacked in one column separated by rules."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No 'So what' label and no dark box under the points."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Numbered text takeaways with no statistical chart, so a chart title is not applicable."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline to judge."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No exhibit title and not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black leads and slate-grey support text on white both above 4.5:1."
+      }
+    },
+    "consulting": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each lead is a claim such as 'The market leaders leave online sales to us'."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "All leads are 12 words or fewer."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Sequence of demand, cost, competition, payback reads as a coherent case."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Bold navy leads over lighter regular grey supporting lines."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "One column of four rows."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No So-what label or dark takeaway box."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Four ruled rows of conclusions and support text; no chart is shown."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No exhibit title, not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark leads and mid-grey support text on white pass 4.5:1."
+      }
+    },
+    "editorial": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Leads state conclusions, e.g. 'Net store costs land within 2 points of the Nordic average'."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Longest lead is 12 words."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Demand, cost, competition, payback follow a logical order."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Bold larger leads with smaller regular brown-grey support."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Single column, one point per row."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No So-what label or dark box."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "The slide is a list of takeaways on cream with no statistical chart."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No exhibit title, not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black leads and grey-brown supporting text on cream clear 4.5:1."
+      }
+    },
+    "midnight": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Each lead is a conclusion such as 'The stores pay back in 26 months'."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Leads are 7 to 12 words."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Order follows a clear case: demand, costs, competition, payback."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "White bold leads above dimmer regular support lines."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "One column of rows."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No So-what label or box; the dark background is the whole slide, not an added box."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Takeaway rows on dark navy only; there is no statistical chart to carry a title."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No exhibit title, not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White leads and light grey-blue support text on dark navy exceed 4.5:1."
+      }
+    },
+    "neutral": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Leads such as 'Demand in Benelux can carry 40 stores' are conclusions."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "All leads 12 words or fewer."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Logical flow from demand to payback."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Bold black leads with smaller regular grey support beneath."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "Points stacked in one column."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No So-what label or dark box."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Numbered takeaway rows without any chart, so the rule's subject is absent."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No exhibit title, not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black and mid-grey text on white pass 4.5:1."
+      }
+    },
+    "technical": {
+      "takeaways-conclusions": {
+        "answer": "yes",
+        "evidence": "Leads like 'The market leaders leave online sales to us' state conclusions."
+      },
+      "takeaways-count": {
+        "answer": "yes",
+        "evidence": "Four points."
+      },
+      "takeaways-short": {
+        "answer": "yes",
+        "evidence": "Longest lead is 12 words."
+      },
+      "takeaways-ordered": {
+        "answer": "yes",
+        "evidence": "Demand, costs, competition, payback in logical order."
+      },
+      "takeaways-lead-then-support": {
+        "answer": "yes",
+        "evidence": "Bold navy leads, regular slate support lines beneath."
+      },
+      "takeaways-one-column": {
+        "answer": "yes",
+        "evidence": "One column, one point per row."
+      },
+      "takeaways-no-so-what": {
+        "answer": "yes",
+        "evidence": "No So-what label or dark box."
+      },
+      "header-present": {
+        "answer": "n/a",
+        "evidence": "Only text takeaways with supporting lines; no statistical chart appears."
+      },
+      "header-finding": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-length": {
+        "answer": "n/a",
+        "evidence": "No headline."
+      },
+      "header-front-loaded": {
+        "answer": "n/a",
+        "evidence": "No title."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle."
+      },
+      "header-scope": {
+        "answer": "n/a",
+        "evidence": "Not a C4 diagram."
+      },
+      "header-financial-subject": {
+        "answer": "n/a",
+        "evidence": "No exhibit title, not IBCS."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy leads and slate support text on near-white pass 4.5:1."
+      }
+    }
+  }
+}
