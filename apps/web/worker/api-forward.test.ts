@@ -4,21 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import worker from "./api-forward.js"
 import {
-  accountPaths,
   accountRoutes,
-  airaPaths,
+  browserApiPaths,
   countryHeader,
-  deckPaths,
-  doomPaths,
   deckRoutes,
-  fontRoutes,
+  feedbackRoute,
   forwardSecretHeader,
-  mcpPaths,
-  oauthPaths,
   oauthRoutes,
-  signInPaths,
   signInRoutes,
-  signOutPaths,
   signOutRoutes,
 } from "@airdesign/catalog"
 
@@ -138,19 +131,7 @@ describe("API forwarding", () => {
     const routed = (path: string) =>
       entries.some((entry) => !entry.startsWith("!") && matches(entry, path)) &&
       !entries.some((entry) => entry.startsWith("!") && matches(entry.slice(1), path))
-    expect(
-      [
-        ...signInPaths,
-        ...signOutPaths,
-        ...accountPaths,
-        ...deckPaths,
-        ...doomPaths,
-        ...oauthPaths,
-        ...mcpPaths,
-        ...airaPaths,
-        ...Object.values(fontRoutes).map((route) => route.path),
-      ].filter((path) => !routed(path)),
-    ).toEqual([])
+    expect(browserApiPaths.filter((path) => !routed(path))).toEqual([])
     expect(routed("/version")).toBe(true)
   })
 
@@ -165,10 +146,12 @@ describe("API forwarding", () => {
     expect(assets).toEqual([])
   })
 
-  it("forwards the commit request and returns the API response", async () => {
-    const body = '{"edits":["é"]}'
+  it.each([
+    { path: deckRoutes.star.path, body: '{"edits":["é"]}' },
+    { path: feedbackRoute.path, body: '{"text":"Merci pour le café"}' },
+  ])("forwards a signed-in POST to $path", async ({ path, body }) => {
     const response = await worker.fetch(
-      new Request("https://example.com/decks/star", {
+      new Request(`https://example.com${path}`, {
         method: "POST",
         headers: { cookie: "airdesign.session=abc", "content-type": "application/json" },
         body,
@@ -178,7 +161,7 @@ describe("API forwarding", () => {
     expect(seen).toEqual([
       {
         method: "POST",
-        url: "/decks/star",
+        url: path,
         cookie: "airdesign.session=abc",
         contentType: "application/json",
         country: undefined,
@@ -320,31 +303,7 @@ describe("API forwarding", () => {
     expect(assets).toEqual([])
   })
 
-  it.each([
-    "/sign-in/email",
-    "/sign-in/code",
-    "/sign-out",
-    "/account/delete",
-    "/account/agents",
-    "/account/agents/revoke",
-    "/decks/list",
-    "/decks/star",
-    "/decks/trash",
-    "/decks/restore",
-    "/decks/delete",
-    "/oauth/client",
-    "/oauth/approve",
-    "/oauth/register",
-    "/oauth/token",
-    "/oauth/revoke",
-    "/mcp",
-    "/mcp/server-card",
-    "/aira/turn",
-    "/aira/usage",
-    "/.well-known/oauth-protected-resource",
-    "/.well-known/oauth-protected-resource/mcp",
-    "/.well-known/oauth-authorization-server",
-  ])("forwards %s", async (path) => {
+  it.each(browserApiPaths)("forwards %s", async (path) => {
     await worker.fetch(new Request(`https://example.com${path}`, { method: "POST" }), env())
     expect(seen[0]?.url).toBe(path)
     expect(assets).toEqual([])

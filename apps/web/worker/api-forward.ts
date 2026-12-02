@@ -1,16 +1,4 @@
-import {
-  accountPaths,
-  fontRoutes,
-  airaPaths,
-  countryHeader,
-  deckPaths,
-  forwardSecretHeader,
-  mcpPaths,
-  oauthPaths,
-  doomPaths,
-  signInPaths,
-  signOutPaths,
-} from "@airdesign/catalog"
+import { browserApiPaths, countryHeader, forwardSecretHeader } from "@airdesign/catalog"
 
 type Env = {
   API_ORIGIN?: string
@@ -18,18 +6,6 @@ type Env = {
   COMMIT?: string
   ASSETS: { fetch(request: Request): Promise<Response> }
 }
-
-const apiPaths = [
-  ...Object.values(fontRoutes).map((route) => route.path),
-  ...accountPaths,
-  ...signInPaths,
-  ...signOutPaths,
-  ...deckPaths,
-  ...doomPaths,
-  ...oauthPaths,
-  ...mcpPaths,
-  ...airaPaths,
-]
 
 const wellKnown = "/.well-known/"
 
@@ -42,7 +18,7 @@ export default {
       const commit = env.COMMIT !== undefined && env.COMMIT.length > 0 ? env.COMMIT : "unknown"
       return Response.json({ commit })
     }
-    if (!apiPaths.includes(url.pathname)) {
+    if (!browserApiPaths.includes(url.pathname)) {
       return url.pathname.startsWith(wellKnown) ? new Response(null, { status: 404 }) : env.ASSETS.fetch(request)
     }
     if (!env.API_ORIGIN) return new Response(null, { status: 503 })
