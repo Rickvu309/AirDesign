@@ -1,13 +1,19 @@
 ---
 name: kit
-description: "Ready slide blocks and a cover template. Read it before you draw an exhibit from scratch."
+description: "Find editable slide blocks by job, with filled examples and a cover template."
 ---
 
 # Kit
 
-## Blocks
+## Choose by slide job
 
-Blocks are grouped by what the slide needs. Pick the need below and read its list with `airdesign_read_skill({ name: "kit/<need>" })`, then read one block's properties with `airdesign_read_skill({ name: "kit/<block>" })`. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. Text props accept Markdown. Structural edits inside the block detach it.
+Read `airdesign_read_skill({ name: "kit/jobs/<job>" })` for two layouts and a filled example for each. Pick the one that fits your evidence and label lengths.
+
+{{jobs}}
+
+## Browse all blocks
+
+Read `airdesign_read_skill({ name: "kit/<need>" })` for the full list for a need, then `airdesign_read_skill({ name: "kit/<block>" })` for a block's properties. In `airdesign_execute`, place it with `insert({ kind: "block", block, parent, box?, ...props })`. Use the returned layer id in `update({ target, props })` to change its data, or in `get({ target }).origin` to read its saved properties. Text props accept Markdown. Structural edits inside the block detach it.
 
 A legend pairs sample marks with labels when a block needs a separate key. A swatch is the small square of colour that keys a series.
 

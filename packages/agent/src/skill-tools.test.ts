@@ -103,6 +103,26 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
     expect(wrongType.fields).toMatchObject({ ok: false, refusal: "field", field: "name", fault: "form" })
   })
 
+  it("finds comparison blocks with filled examples through the existing kit guide path", async () => {
+    const session = sessionFor()
+    const host = memoryDecks(started)
+    const map = await callTool("airdesign_read_skill", { name: "kit" }, session, host)
+    expect(map.fields.text).toContain("kit/jobs/comparison")
+
+    const name = "kit/jobs/comparison"
+    const found = await callTool("airdesign_read_skill", { name }, session, host)
+    expect(found.fields).toMatchObject({
+      ok: true,
+      name,
+      text: expect.stringContaining("Shared services with manual triage"),
+    })
+    expect(found.fields.text).toContain('"block": "bar"')
+    expect(found.fields.text).toContain('"block": "comparison"')
+
+    const missing = await callTool("airdesign_read_skill", { name: "kit/jobs/anything" }, session, host)
+    expect(missing.fields).toMatchObject({ ok: false, refusal: "field", field: "name" })
+  })
+
   it("serves one style for every library theme, each naming only that theme's colours and text styles", async () => {
     const themeIds = styles.map(({ id }) => id).sort()
     const sections = ["Identity", "Layout", "Token map", "Decoration", "Hierarchy", "Typography", "Parameters"]
