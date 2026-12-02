@@ -47,7 +47,7 @@ export const catalog = {
     runsOn: "server",
     openWorld: true,
     read: readFeedbackText,
-    description: "Send feedback when the person asks or a fault blocks you.",
+    description: "Send only when the person asks or a fault blocks you. Describe the fault without deck content.",
   },
   stop_run: {
     title: "Finish run",

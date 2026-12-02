@@ -94,6 +94,12 @@ describe("projectTools", () => {
     }
   })
 
+  it("tells agents when to send feedback and what to leave out", () => {
+    const feedback = projectTools(catalog).find((tool) => tool.op === "send_feedback")
+    expect(feedback?.description).toContain("only when the person asks or a fault blocks you")
+    expect(feedback?.description).toContain("Describe the fault without deck content")
+  })
+
   it("gives every agent tool the JSON schema of its reader, a closed object that names its fields", () => {
     for (const tool of projectTools(catalog)) {
       expect(toolInputSchema(tool.op)).toMatchObject({ type: "object", additionalProperties: false })
