@@ -5,6 +5,7 @@ import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel, type AiraStart } from "@/aira/aira-panel"
 import { captureReviewSlides } from "@/editing/slide-capture"
 import { undoAgentRun } from "./agent-undo"
+import { Thumb } from "./thumb"
 import type { EditorClient } from "./use-deck"
 
 export function AgentPanel({
@@ -16,6 +17,8 @@ export function AgentPanel({
   hasSlides,
   onWorking,
   onFinishedAway,
+  slides = [],
+  onSlide,
 }: {
   readonly deck: Pick<EditorClient, "deck" | "undoRun" | "view" | "server">
   readonly view: doom.Doom
@@ -25,8 +28,11 @@ export function AgentPanel({
   readonly hasSlides?: boolean | undefined
   readonly onWorking?: (working: boolean) => void
   readonly onFinishedAway?: () => void
+  readonly slides?: readonly doom.NodeId[]
+  readonly onSlide?: (slide: doom.NodeId) => void
 }) {
   const undo = useMemo(() => undoAgentRun(deck), [deck])
+  const byId = new Map(slides.map((slide, at) => [String(slide), { slide, number: at + 1 }]))
   return (
     <AiraPanel
       key={deck.deck}
@@ -38,6 +44,30 @@ export function AgentPanel({
       pendingFonts={() => pendingDoomFonts(document)}
       captureReview={(options) => captureReviewSlides(deck.server(), assetUrl, options)}
       undoneRun={(run) => view.runs.get(run)?.undone}
+      runSlides={{
+        numberOf: (slide) => byId.get(slide)?.number,
+        paint: (id, width) => {
+          const slide = byId.get(id)?.slide
+          return slide === undefined ? null : <Thumb view={view} slide={slide} width={width} assetUrl={assetUrl} />
+        },
+        select: (id) => {
+          const slide = byId.get(id)?.slide
+          if (slide !== undefined) onSlide?.(slide)
+        },
+        changed: (runs) => {
+          const changed = new Set<doom.NodeId>()
+          let appearanceAt = 0
+          for (const id of runs) {
+            const run = view.runs.get(id)
+            if (run === undefined || run.undone) continue
+            for (const slide of run.changedSlides ?? []) changed.add(slide)
+            appearanceAt = Math.max(appearanceAt, run.deckAppearanceRev ?? 0)
+          }
+          return slides.filter(
+            (slide) => changed.has(slide) || (view.revs.get(slide)?.get("type") ?? Infinity) <= appearanceAt,
+          )
+        },
+      }}
       {...(start === undefined ? {} : { start })}
       {...(onWorking === undefined ? {} : { onWorking })}
       {...(onFinishedAway === undefined ? {} : { onFinishedAway })}

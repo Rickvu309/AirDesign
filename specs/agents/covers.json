@@ -10,14 +10,14 @@
     {
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
-      "digest": "16774c2103c2",
-      "blob": "2be23276628345a4ae2667e3d16d025f485a8ac1"
+      "digest": "d08d4547ac2e",
+      "blob": "fbabca817d70fae659312551572ffe4713fa8e10"
     },
     {
       "file": "packages/agent/src/execute-tool.ts",
       "names": ["executeTool"],
-      "digest": "ce4a562b55f6",
-      "blob": "f25f3c1671012bdeb3aca04c32b42aac29a98939"
+      "digest": "e8dd029267e0",
+      "blob": "802b7d960698d46a7624bbeaaae1210a77476000"
     },
     {
       "file": "packages/agent/src/stop-tool.ts",
@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/apply-edit.ts",
       "names": ["guardRun", "landEdit", "protect"],
-      "digest": "c8b57c043fa0",
-      "blob": "e0216732501ea74c6be3d3945eaef0d63bb0b60f"
+      "digest": "6267aa21faca",
+      "blob": "13eef53925858d341fa7ff401cabcd51c6e32ec6"
     },
     {
       "file": "apps/api/src/account/admit.ts",
@@ -47,13 +47,13 @@
       "file": "packages/agent/src/execute-ops.ts",
       "names": ["runOperation", "newPlan"],
       "digest": "a2d81b538131",
-      "blob": "8598e0f6a748f8fa1483d49e6c258b235c88015e"
+      "blob": "8a013554851eaf8c224c2ffeb046a143964529f3"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["lastAgentRead", "personRevs", "rememberAgentRead"],
       "digest": "8337baa545dc",
-      "blob": "4361b0cfc5caad71e29cf7a8553018cb373229fc"
+      "blob": "58dd20510b988b01dd37a7df6b327eda6da1769a"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",

@@ -1,62 +1,46 @@
 import type { Run } from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
-import { EditorIcon } from "@/components/ui/editor-icons"
-import { cn } from "@/lib/class-names"
 import { airaCopy } from "@/copy/aira-copy"
+import { checkedCount } from "@/aira/aira-run"
+import { RunThumbnails, type RunSlides } from "@/aira/aira-run-views"
+import "./aira-plan-dock.css"
 
-const mark = { planned: null, checking: "search", done: "check", left: "minus" } as const
-
-export function AiraPlanDock({ run, onNotify }: { readonly run: Run; readonly onNotify?: (() => void) | undefined }) {
-  const done = run.rows.filter((row) => row.state === "done").length
-
+export function AiraPlanDock({
+  run,
+  slides,
+  checking,
+  onNotify,
+}: {
+  readonly run: Run
+  readonly slides?: RunSlides | undefined
+  readonly checking?: string | undefined
+  readonly onNotify?: (() => void) | undefined
+}) {
+  const done = checkedCount(run)
+  const total = run.rows.length
+  const latest = run.rows.findIndex((row) => row.state === "checking" && row.key === checking)
+  const current = latest >= 0 ? latest : run.rows.findIndex((row) => row.state === "checking")
+  const planned = run.rows.findIndex((row) => row.state === "planned")
+  const label =
+    current >= 0
+      ? airaCopy.checkingSlide(current + 1)
+      : planned >= 0
+        ? airaCopy.buildingSlides(planned + 1, total)
+        : airaCopy.slidesChecked(done)
   return (
-    <details className="group/plan shrink-0 border-b border-line" open data-aira-plan>
-      <summary className="flex min-h-8 cursor-pointer list-none items-center gap-1 rounded-t-[var(--shape-dialog)] px-3 text-xs outline-offset-2 hover:bg-line/50 [&::-webkit-details-marker]:hidden">
-        <span className="font-medium">{airaCopy.plan}</span>
-        <span aria-hidden="true" className="text-muted-foreground tabular-nums">
-          ({done}/{run.rows.length})
-        </span>
-        <span className="sr-only">{airaCopy.rowsDone(done, run.rows.length)}</span>
-        <span className="ml-auto shrink-0 text-muted-foreground group-open/plan:rotate-180">
-          <EditorIcon name="chevu" size={12} />
-        </span>
-      </summary>
-      <ul
-        aria-label={airaCopy.plan}
-        className="max-h-[min(10rem,25dvh)] overflow-y-auto overscroll-contain px-2 pb-1 text-xs"
-      >
-        {run.rows.map(({ key, title, state, reason }) => {
-          const icon = mark[state]
-          return (
-            <li
-              key={key}
-              data-plan-state={state}
-              className={cn(
-                "flex min-h-6.5 items-start gap-1.5 rounded-[var(--shape-control)] px-1 py-1 leading-4",
-                state === "checking" && "bg-line/50",
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-4 shrink-0 items-center justify-center text-muted-foreground"
-              >
-                {icon === null ? (
-                  <span className="size-2 rounded-full border border-current" />
-                ) : (
-                  <EditorIcon name={icon} size={13} />
-                )}
-              </span>
-              <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-                <span>{title}</span>
-                {state === "left" && reason !== undefined && (
-                  <p className="text-muted-foreground">{airaCopy.rowLeftReason(reason)}</p>
-                )}
-              </div>
-              <span className="shrink-0 text-muted-foreground">{airaCopy.rowState[state]}</span>
-            </li>
-          )
-        })}
-      </ul>
+    <div className="flex min-w-0 shrink-0 flex-col gap-1.5 border-b border-line px-3 pt-2.5 pb-2" data-aira-plan>
+      <span className="text-xs font-medium tabular-nums">{label}</span>
+      <progress
+        className="aira-run-progress h-1 w-full appearance-none overflow-hidden rounded-full bg-line"
+        aria-label={airaCopy.checkedProgress}
+        value={done}
+        max={total}
+      />
+      <RunThumbnails
+        slides={slides}
+        current={run.rows[current]?.slide}
+        items={run.rows.flatMap(({ slide, state }) => (slide === undefined ? [] : [{ slide, state }]))}
+      />
       {onNotify === undefined ? null : (
         <div className="border-t border-line px-2 py-1">
           <Button type="button" variant="ghost" size="xs" onClick={onNotify}>
@@ -64,6 +48,6 @@ export function AiraPlanDock({ run, onNotify }: { readonly run: Run; readonly on
           </Button>
         </div>
       )}
-    </details>
+    </div>
   )
 }

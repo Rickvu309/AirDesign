@@ -1,0 +1,13 @@
+.aira-run-progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.aira-run-progress::-webkit-progress-value {
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.aira-run-progress::-moz-progress-bar {
+  border-radius: inherit;
+  background: var(--primary);
+}

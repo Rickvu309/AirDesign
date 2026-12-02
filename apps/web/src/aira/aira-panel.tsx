@@ -12,6 +12,7 @@ import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOpt
 import { resumeAira } from "@/aira/aira-resume"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
 import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
+import type { RunSlides } from "@/aira/aira-run-views"
 import { AiraPlanDock } from "@/aira/aira-plan-dock"
 import { AiraComposer } from "@/aira/aira-composer"
 import { AiraQueue, type QueuedRequest } from "@/aira/aira-queue"
@@ -56,6 +57,7 @@ export function AiraPanel({
   store = deviceChats,
   start = {},
   undoneRun = () => undefined,
+  runSlides,
   onWorking,
   target: selected,
   hasSlides = false,
@@ -73,6 +75,7 @@ export function AiraPanel({
   store?: ChatStore
   start?: AiraStart
   undoneRun?: (run: string) => boolean | undefined
+  runSlides?: RunSlides
   onWorking?: (working: boolean) => void
   target?: AiraTarget | undefined
   hasSlides?: boolean
@@ -94,6 +97,7 @@ export function AiraPanel({
   const [settling, setSettling] = useState(false)
   const [slow, setSlow] = useState(false)
   const [activity, setActivity] = useState<ReplyActivity>()
+  const [checking, setChecking] = useState<string>()
   const latest = useRef(chat)
   const waiting = useRef<readonly QueuedRequest[]>(start.queued ?? [])
   const queueId = useRef(start.queued?.length ?? 0)
@@ -106,7 +110,6 @@ export function AiraPanel({
   const returnToComposer = useRef(false)
   const sentOnce = useRef(false)
   const last = chat.exchanges.at(-1)
-  const latestExchange = last === undefined ? undefined : settledByRuns(last, undoneRun)
   const working = last?.end === "working"
   const busy = working || settling || undoing
   const lastStep = last?.steps.at(-1)
@@ -121,7 +124,7 @@ export function AiraPanel({
   const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !reading, attach)
   const empty = chat.exchanges.length === 0
   const asked = chat.exchanges[0]?.asked || chat.exchanges[0]?.files?.[0]?.name
-  const { viewport, content, away, toLatest, onScroll } = useConversationFollow(empty)
+  const { viewport, content, away, toLatest, readHere, onScroll } = useConversationFollow(empty)
   const history = useChatHistory({
     deck,
     now,
@@ -220,6 +223,8 @@ export function AiraPanel({
           onFinishedAway?.()
           notifyFinished()
         }
+        if (event?.type === "ask" || event?.type === "retry") setChecking(undefined)
+        if (event?.type === "plan-checking") setChecking(event.key)
       },
       onToolStart: ({ id, name }) => {
         if (stopper.current === controller)
@@ -458,6 +463,8 @@ export function AiraPanel({
                   key={index}
                   exchange={settledByRuns(exchange, undoneRun)}
                   resets={usage?.resets}
+                  runSlides={runSlides}
+                  onExpandOutline={readHere}
                   phase={index === chat.exchanges.length - 1 ? activity?.phase : undefined}
                   activeTool={index === chat.exchanges.length - 1 ? activity?.tool : undefined}
                   slow={slow && index === chat.exchanges.length - 1}
@@ -497,20 +504,18 @@ export function AiraPanel({
         }}
         answering={answering}
         plan={
-          latestExchange?.run === undefined || latestExchange.end === "undone" ? null : (
+          working && last.run !== undefined ? (
             <AiraPlanDock
-              key={`${history.openId}-${String(chat.exchanges.length)}`}
-              run={latestExchange.run}
+              run={last.run}
+              slides={runSlides}
+              checking={checking}
               onNotify={
-                working &&
-                isLongRun(latestExchange.run) &&
-                history.current?.notifyAsked !== true &&
-                requestNotification !== undefined
+                isLongRun(last.run) && history.current?.notifyAsked !== true && requestNotification !== undefined
                   ? offerNotifications
                   : undefined
               }
             />
-          )
+          ) : null
         }
         draft={draft}
         working={working}

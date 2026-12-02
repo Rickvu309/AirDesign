@@ -134,6 +134,17 @@ export function readRuns(raw: unknown, nodes?: ReadonlyMap<NodeId, Node>): Map<s
     const undone = run.undone ?? false
     if (typeof undone !== "boolean") return undefined
     const slide = run.slide === undefined ? undefined : readNodeId(run.slide)
+    const deckAppearanceRev = readRev(run.deckAppearanceRev)
+    if (run.deckAppearanceRev !== undefined && deckAppearanceRev === undefined) return undefined
+    const changedSlides: NodeId[] = []
+    if (run.changedSlides !== undefined) {
+      if (!Array.isArray(run.changedSlides)) return undefined
+      for (const raw of run.changedSlides) {
+        const changed = readNodeId(raw)
+        if (changed === undefined) return undefined
+        changedSlides.push(changed)
+      }
+    }
     if (typeof agent !== "string" || typeof named !== "string" || started === undefined || wrote === undefined)
       return undefined
     if (run.slide !== undefined && slide === undefined) return undefined
@@ -146,6 +157,8 @@ export function readRuns(raw: unknown, nodes?: ReadonlyMap<NodeId, Node>): Map<s
       started,
       wrote,
       ...(slide === undefined ? {} : { slide }),
+      ...(changedSlides.length === 0 ? {} : { changedSlides }),
+      ...(deckAppearanceRev === undefined ? {} : { deckAppearanceRev }),
     })
   }
   return runs

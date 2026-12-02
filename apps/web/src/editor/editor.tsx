@@ -446,6 +446,11 @@ function Editing({
               target={aira.target}
               hasSlides={aira.hasSlides}
               assetUrl={assets.assetUrl}
+              slides={slides}
+              onSlide={(next) => {
+                choose(next)
+                if (grid) closeGrid()
+              }}
               onWorking={setAiraWorking}
               onFinishedAway={finishAiraAway}
               {...(start.aira === undefined ? {} : { start: start.aira })}

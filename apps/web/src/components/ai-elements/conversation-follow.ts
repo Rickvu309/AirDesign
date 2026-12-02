@@ -15,12 +15,21 @@ export function useConversationFollow(key: unknown) {
     if (box !== null) box.scrollTop = box.scrollHeight
   }, [])
 
+  const readHere = useCallback(() => {
+    following.current = false
+  }, [])
+
   useEffect(() => {
     const box = viewport.current
     const inner = content.current
     if (box === null || inner === null) return
     const observer = new ResizeObserver(() => {
       if (following.current) box.scrollTop = box.scrollHeight
+      else {
+        const atLatest = box.scrollHeight - box.scrollTop - box.clientHeight <= latestSlack
+        following.current = atLatest
+        setAway(!atLatest)
+      }
     })
     observer.observe(box)
     observer.observe(inner)
@@ -35,5 +44,5 @@ export function useConversationFollow(key: unknown) {
     setAway(!atLatest)
   }, [])
 
-  return { viewport, content, away, toLatest, onScroll }
+  return { viewport, content, away, toLatest, readHere, onScroll }
 }

@@ -46,6 +46,8 @@ const buttonVariants = cva(
         "panel-tab":
           "rounded-[var(--shape-control)] text-quiet hover:text-foreground active:translate-y-0 aria-pressed:bg-white aria-pressed:text-foreground aria-pressed:shadow-[0px_1px_2px_var(--black-10)]",
         "slide-thumb": "rounded-[var(--shape-card)] hover:bg-black/4 active:translate-y-0",
+        "slide-preview":
+          "overflow-hidden rounded-[var(--shape-control)] border-line bg-background hover:border-muted-foreground active:translate-y-0 aria-[current=step]:border-primary aria-[current=step]:ring-1 aria-[current=step]:ring-primary data-[slide-state=left]:opacity-70",
         "slide-card": "rounded-xs border-0 active:translate-y-0",
         "editable-label":
           "block truncate rounded-md border-0 text-left text-[length:inherit] text-foreground hover:bg-black/4 active:not-aria-[haspopup]:translate-y-0",

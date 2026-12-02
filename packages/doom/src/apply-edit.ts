@@ -155,6 +155,19 @@ function lastSlide(work: Working, doom: Doom, landed: Landed): NodeId | undefine
   return undefined
 }
 
+function changedSlides(work: Working, before: Doom, previous: readonly NodeId[] = []) {
+  if (work.ownRevs.size === 0) return previous
+  const after = { ...before, nodes: work.nodes, children: work.children }
+  const slides = new Set(previous)
+  for (const node of work.ownRevs) {
+    const source = slideOf(before, node)
+    const destination = slideOf(after, node)
+    if (source !== undefined) slides.add(source)
+    if (destination !== undefined) slides.add(destination)
+  }
+  return [...slides]
+}
+
 function guardRun(work: Working, landed: Landed): Refusal | undefined {
   const { author, phase } = landed
   if (phase !== undefined && (author.kind !== "agent" || author.run === undefined)) return refuse("shape")
@@ -414,10 +427,19 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   const own = name === undefined ? undefined : work.runs.get(name)
   if (name !== undefined && own !== undefined) {
     const slide = lastSlide(work, doom, landed)
+    const changed = landed.runUndo === undefined ? changedSlides(work, doom, own.changedSlides) : []
+    const deckAppearance =
+      landed.runUndo === undefined &&
+      landed.writes.some(
+        ({ node, prop }) =>
+          work.nodes.get(node)?.type === "deck" && (prop === "size" || prop === "theme" || prop.startsWith("theme.")),
+      )
     work.runs.set(name, {
       ...own,
       ...(landed.writes.length > 0 && landed.runUndo?.run !== name ? { wrote: landed.rev, undone: false } : {}),
       ...(slide === undefined ? {} : { slide }),
+      ...(changed.length === 0 ? {} : { changedSlides: changed }),
+      ...(deckAppearance ? { deckAppearanceRev: landed.rev } : {}),
       ...(landed.phase === "stop" ? { phase: "stopped" as const } : {}),
     })
   }

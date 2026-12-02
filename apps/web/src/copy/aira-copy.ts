@@ -118,15 +118,12 @@ const englishNumber = new Intl.NumberFormat("en")
 const englishPlural = new Intl.PluralRules("en")
 
 export const airaCopy = {
-  plan: "Plan",
-  rowsDone: (done: number, total: number) => `${String(done)} of ${String(total)} done`,
   rowsLeft: (left: number, total: number) => `${String(left)} of ${String(total)} left`,
   buildPaused: "Build paused",
   continueBuilding: "Continue building",
   notifyWhenDone: "Notify me when done",
   finished: "Aira finished",
   finishedTab: (title: string) => `Aira finished · ${title}`,
-  rowState: { planned: "Planned", checking: "Checking", done: "Done", left: "Left" },
   targetSlide: (number: number) => `Slide ${String(number)}`,
   targetSlides: (count: number) => `${String(count)} slides`,
   targetLayers: (count: number, slide: number) =>
@@ -145,6 +142,20 @@ export const airaCopy = {
     selection: ["Make this clearer", "Simplify the layout", "Improve the visual hierarchy"],
   },
   rowLeftReason: (reason: string) => (reason === "not finished" ? "Not finished" : reason),
+  outline: "Outline",
+  outlineBrief: (audience: string, style: string) => `${audience} · ${style}`,
+  showAllRows: (total: number) => `Show all ${String(total)}`,
+  showFewerRows: "Show fewer",
+  buildingSlides: (current: number, total: number) => `Building ${String(current)} of ${String(total)}`,
+  checkingSlide: (number: number) => `Checking slide ${String(number)}`,
+  checkedProgress: "Slides checked",
+  slidesChecked: (checked: number) => (checked === 1 ? "1 slide checked" : `${String(checked)} slides checked`),
+  slidesUnfinished: (unfinished: number) => `${String(unfinished)} not finished`,
+  runSummary: "Run summary",
+  stoppedBeforeCheck: "Stopped before this slide was checked.",
+  uncheckedSlide: "This slide was not checked.",
+  openRunSlide: (number: number) => `Open slide ${String(number)}`,
+  rowState: { planned: "Planned", checking: "Checking", done: "Done", left: "Not finished" },
   reviewingSlides: (count: number) =>
     englishPlural.select(count) === "one" ? "Reviewing 1 slide" : `Reviewing ${englishNumber.format(count)} slides`,
   reviewFixes: (count: number) =>
