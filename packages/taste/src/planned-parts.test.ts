@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest"
 import { partNameOf, type TemplateNode } from "./block-tree.js"
 import { definitions } from "./blocks/block-list.js"
 import { kitFor, parts } from "./parts/index.js"
-import { movesInFamilyPr, planExceptions } from "./testing/planned-parts/debt.js"
+import { movesInFamilyPr } from "./testing/planned-parts/debt.js"
+import { planDeviations } from "./testing/planned-parts/deviations.js"
 import { plannedParts } from "./testing/planned-parts/plan.js"
 import { sampleOf } from "./testing/samples.js"
 
@@ -62,13 +63,20 @@ describe("the block parts plan", () => {
     ).toEqual([])
   })
 
-  it("places planned parts in a default sample, variant or form, up to the listed debt", () => {
+  it("places planned parts in a sample, variant or form unless listed as debt or a deviation", () => {
+    const missing = missingParts()
     const deferred = Object.entries(movesInFamilyPr).flatMap(([part, blocks]) =>
-      blocks.map((block) => `${part}: ${block}`),
+      blocks.map((entry) => `${part}: ${typeof entry === "string" ? entry : entry.block}`),
     )
-    const exceptions = Object.entries(planExceptions).flatMap(([part, blocks]) =>
-      Object.keys(blocks).map((block) => `${part}: ${block}`),
+    const deviations = new Set(
+      Object.entries(planDeviations).flatMap(([part, blocks]) =>
+        Object.keys(blocks).map((block) => `${part}: ${block}`),
+      ),
     )
-    expect(missingParts().sort()).toEqual([...deferred, ...exceptions].sort())
+    expect(
+      [...deviations].filter((pair) => !missing.includes(pair)),
+      "Remove deviations for parts the block now places or the plan no longer lists.",
+    ).toEqual([])
+    expect(missing.filter((pair) => !deviations.has(pair)).sort()).toEqual(deferred.sort())
   })
 })
