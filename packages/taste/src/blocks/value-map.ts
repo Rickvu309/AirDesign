@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, filled, reference, rows, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, filled, reference, rows, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { rampFill } from "../ramps.js"
@@ -7,20 +7,10 @@ import { defineBlock } from "./define-block.js"
 import { heatScale } from "./heat-scale.js"
 import { flat, geography, hug, mapExtent, mapFrame, mapPlot, regionMark, regionsOf } from "./map.js"
 
-const rules = blockRules({
-  ...counts({ least: 3 }),
-  digits: fixedFacts.valueMapFractionDigits,
-  largest: 1e9,
-  minAreaWidth: 180,
-})
-const mapSize = blockRules({ width: 700, height: 470, compactHeight: 306 })
-const rooms = {
-  regular: { w: mapSize.width, h: mapSize.height },
-  compact: { w: mapSize.width, h: mapSize.compactHeight },
-}
+const rules = counts({ least: 3 })
 
 function bandsOf(values: readonly number[], midpoint: number | null, suffix: string) {
-  const digits = Math.min(rules.digits, Math.max(1, digitsOf(values), digitsOf([midpoint])))
+  const digits = Math.min(fixedFacts.valueMapFractionDigits, Math.max(1, digitsOf(values), digitsOf([midpoint])))
   const { ramp, ranges, stepOf } = heatScale(values, midpoint, digits)
   const printed = (value: number) => shown(value, digits, suffix)
   const interval = ([low, high]: readonly [number, number]) =>
@@ -52,8 +42,8 @@ export const valueMap = defineBlock({
     "Use one standardized measure and name the geographic pattern in the title. For change across two periods, compute one rate of change per area and name the periods. UK maps show all 12 regions. For countries, list the areas to draw and use null for no data. Use a bar chart for fewer than three measured areas and a bubble map for raw counts.",
   layout: "plot",
   minimum: {
-    regular: blockRules({ w: 1248, h: 680 }),
-    compact: blockRules({ w: 1000, h: 600 }),
+    regular: { w: "{sizing.valueMap.minimum.regular.w}", h: "{sizing.valueMap.minimum.regular.h}" },
+    compact: { w: "{sizing.valueMap.minimum.compact.w}", h: "{sizing.valueMap.minimum.compact.h}" },
   },
   forms: ["regular", "compact"],
   props: {
@@ -94,7 +84,7 @@ export const valueMap = defineBlock({
     if (values.length < rules.least)
       throw new BlockPropertyError("rates", "Use a bar chart to compare fewer than three areas with data.")
     const pivot = midpoint ?? (quantity === "change" && Math.min(...values) < 0 && Math.max(...values) > 0 ? 0 : null)
-    if ([...values, pivot ?? 0].some((value) => Math.abs(value) > rules.largest))
+    if ([...values, pivot ?? 0].some((value) => Math.abs(value) > fixedFacts.valueMapMagnitudeLimit))
       throw new BlockPropertyError("rates", "Use a larger reporting unit, such as millions.")
     if (pivot !== null && (pivot <= Math.min(...values) || pivot >= Math.max(...values)))
       throw new BlockPropertyError(
@@ -106,8 +96,11 @@ export const valueMap = defineBlock({
       rates.map(([code]) => code),
       "rates",
     )
-    const extent = mapExtent(regions, rooms[form])
-    if (extent.w < rules.minAreaWidth)
+    const extent = mapExtent(regions, {
+      w: kit.number("{sizing.valueMap.map.w}"),
+      h: kit.number(form === "regular" ? "{sizing.valueMap.map.regular.h}" : "{sizing.valueMap.map.compact.h}"),
+    })
+    if (extent.w < kit.number("{sizing.valueMap.map.minimum.w}"))
       throw new BlockPropertyError("rates", "Choose a wider geography or use a bar chart so the areas remain clear.")
     const byCode = new Map(rates)
     const { ramp, labels, fillOf } = bandsOf(values, pivot, suffix)

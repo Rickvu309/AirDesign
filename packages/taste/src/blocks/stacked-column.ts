@@ -1,11 +1,10 @@
-import { BlockPropertyError, blockRules, names, series, text, keysOf } from "../block-props.js"
+import { BlockPropertyError, names, series, text, keysOf } from "../block-props.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
 const half = 1 / 2
-const rules = blockRules({ labelledShare: 0.07 })
 
 export const stackedColumn = defineBlock({
   name: "stacked-column",
@@ -14,7 +13,7 @@ export const stackedColumn = defineBlock({
   guidance:
     "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. The chart leaves room beside it for a takeaway.",
   layout: "plot",
-  minimum: blockRules({ w: 624, h: 620 }),
+  minimum: { w: "{sizing.stackedColumn.minimum.w}", h: "{sizing.stackedColumn.minimum.h}" },
   props: {
     title: text("Cloud grows to half of revenue as licences shrink", titleMeaning),
     subtitle: text("Group revenue by product line, 2022–2026E, $M (E: estimate)", subtitleMeaning),
@@ -48,6 +47,7 @@ export const stackedColumn = defineBlock({
         "focus",
         `stacked-column: focus must be one of ${given.map(([name]) => JSON.stringify(name)).join(", ")}`,
       )
+    const labelledShare = kit.number("{layout.region.stackedColumn.labelledShare}")
     const stack = given.toSorted(
       ([a], [b]) => Number(b === focus) - Number(a === focus) || Number(a === "Other") - Number(b === "Other"),
     )
@@ -97,7 +97,7 @@ export const stackedColumn = defineBlock({
                     },
                     { plot: { x: i, y: [from, from + value] } },
                   ),
-                  ...(value < top * rules.labelledShare
+                  ...(value < top * labelledShare
                     ? []
                     : [
                         kit.part(

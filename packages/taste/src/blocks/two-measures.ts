@@ -1,23 +1,27 @@
-import { blockRules } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { acrossLabels, chartFrame, type ExhibitText, valueLabels } from "./chart.js"
 
-const rules = blockRules({ near: 0.2, half: fixedFacts.half })
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
 
 export type Placed = { readonly name: string; readonly x: number; readonly y: number; readonly key: string }
 
-export function quieterSide(item: Placed, all: readonly Placed[], xs: Ticks, ys: Ticks): "left" | "right" {
+export function quieterSide(
+  item: Placed,
+  all: readonly Placed[],
+  xs: Ticks,
+  ys: Ticks,
+  near: number,
+): "left" | "right" {
   const span = { x: xs.high - xs.low, y: ys.high - ys.low }
   const around = all
     .filter((other) => other !== item)
     .map((other) => ({ dx: (other.x - item.x) / span.x, dy: (other.y - item.y) / span.y }))
-    .filter(({ dx, dy }) => Math.hypot(dx, dy) < rules.near)
+    .filter(({ dx, dy }) => Math.hypot(dx, dy) < near)
   const crowd = { right: around.filter(({ dx }) => dx >= 0).length, left: around.filter(({ dx }) => dx < 0).length }
-  const preferred = item.x <= xs.low + span.x * rules.half ? "right" : "left"
+  const preferred = item.x <= xs.low + span.x * fixedFacts.half ? "right" : "left"
   const other = preferred === "right" ? "left" : "right"
   return crowd[preferred] > crowd[other] ? other : preferred
 }

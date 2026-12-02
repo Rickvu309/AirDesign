@@ -1,22 +1,15 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  type Emphasis,
-  names,
-  series,
-  type Series,
-  text,
-  keysOf,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, type Emphasis, names, series, type Series, text, keysOf, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({ ...counts({ most: 15, lit: 4 }), ledFrom: 0.5 })
-const rooms = blockRules({ regular: 0.075, spread: 0.14 })
+const rules = counts({ most: 15, lit: 4 })
+const rooms = {
+  regular: "{layout.region.slope.regular.labelRoomShare}",
+  spread: "{layout.region.slope.spread.labelRoomShare}",
+} as const
 type Form = keyof typeof rooms
 const missing = "n/a"
 
@@ -43,11 +36,12 @@ function endLabels(
   kit: Kit,
 ): { readonly labels: readonly Child[]; readonly leaders: readonly Child[] } {
   const role = side === "start" ? "Start" : "End"
+  const leaderThreshold = kit.number("{layout.region.slope.leaderThresholdShare}")
   const drawn = ends.map((end) => {
     const y = placed.get(end.key)!
     const label = `${role} label: ${end.key}`
     const marked = light(end)
-    const led = pointed.has(end.key) && Math.abs(y - end.value) > rules.ledFrom * room
+    const led = pointed.has(end.key) && Math.abs(y - end.value) > leaderThreshold * room
     return {
       label: kit.part(
         "value-label",
@@ -86,7 +80,10 @@ export const slope = defineBlock({
   guidance:
     "Give each line exactly two values, one per end, in the same unit. Name in focus the lines the title is about; with more than four lines the rest are grey. Three or more points in time go to the line block.",
   layout: "plot",
-  minimum: { regular: blockRules({ w: 720, h: 560 }), spread: blockRules({ w: 720, h: 480 }) },
+  minimum: {
+    regular: { w: "{sizing.slope.minimum.regular.w}", h: "{sizing.slope.minimum.regular.h}" },
+    spread: { w: "{sizing.slope.minimum.spread.w}", h: "{sizing.slope.minimum.spread.h}" },
+  },
   props: {
     title: text("Customers now rate the app above branches", titleMeaning),
     subtitle: text("Share of customers satisfied by channel, 2023 and 2025, %", subtitleMeaning),
@@ -151,7 +148,7 @@ export const slope = defineBlock({
     const finishes = endsAt(1)
     const lonely = (side: 0 | 1): readonly End[] =>
       given.flatMap(([, row], at) => (row[side] === null ? [{ key: keys[at]!, value: row[1 - side]!, at }] : []))
-    const room = rooms[form] * span
+    const room = kit.number(rooms[form]) * span
     const left = spread([...starts, ...lonely(0)], room, low, high)
     const right = spread([...finishes, ...lonely(1)], room, low, high)
     const placed = [...left.values(), ...right.values()]

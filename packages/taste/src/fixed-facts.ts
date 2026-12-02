@@ -2,6 +2,10 @@ const facts = <const T extends Readonly<Record<string, number>>>(values: T): T =
 
 export const fixedFacts = facts({
   half: 0.5,
+  shareTotalTolerance: 1,
+  chartAxisLimit: 1e15,
+  survivalTimeLimit: 10_000,
+  valueMapMagnitudeLimit: 1e9,
   halfDecimalBase: 5,
   thirdsInWhole: 3,
   pathRoundingScale: 10_000,

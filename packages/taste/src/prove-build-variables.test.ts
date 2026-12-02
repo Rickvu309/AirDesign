@@ -25,6 +25,28 @@ vi.mock("../files/styles/technical.json", async (original) => {
         "layout.region.forestPlot.directionInset": 0.05,
         "layout.region.gauge.holeShare": 0.68,
         "layout.region.kpiWithTrend.headroomShare": 0.22,
+        "layout.region.intervalPlot.axisRoom": 0.4,
+        "layout.region.measureHistory.headroomShare": 0.3,
+        "layout.region.mekko.labelHeightShare": 0.4,
+        "layout.region.optionsTable.criteriaShare": 0.31,
+        "layout.region.pie.holeShare": 0.55,
+        "layout.region.pie.labelSpacingShare": 0.43,
+        "layout.region.rankedList.valueRoom": 0.2,
+        "layout.region.sankey.marginShare": 0.11,
+        "layout.region.sensitivityTable.stubShare": 0.24,
+        "layout.region.slope.regular.labelRoomShare": 0.11,
+        "layout.region.slope.spread.labelRoomShare": 0.19,
+        "layout.region.smallMultiples.axisRoom": 0.25,
+        "layout.region.stackedColumn.labelledShare": 0.23,
+        "layout.region.survivalCurve.riskPitch": 14,
+        "layout.region.targetAgainstActual.markReach": 0.32,
+        "layout.region.timeRooms.leastColumnShare": 9,
+        "layout.region.treemap.gapShare": 0.009,
+        "layout.region.twoMeasures.nearShare": 0.01,
+        "layout.region.waterfall.roomBelowZero": 0.22,
+        "sizing.radar.dialDiameter": 320,
+        "sizing.valueMap.map.w": 630,
+        "sizing.valueMap.map.regular.h": 420,
       },
     },
   }
@@ -48,13 +70,13 @@ function geometryOf(fold: doom.Doom) {
   const visit = (node: doom.Node): unknown => {
     const name = doom.propOf(node, "name")
     const geometry = doom.propOf(node, "geometry")
-    const box = name?.startsWith("Bubble:") ? doom.propOf(node, "box") : undefined
+    const box = name?.startsWith("Bubble:") || name === "Map" ? doom.propOf(node, "box") : undefined
     return {
       name,
       layout: doom.propOf(node, "layout"),
       plot: doom.propOf(node, "plot"),
       path: geometry?.kind === "path" ? geometry.d : undefined,
-      bubbleSize: box === undefined ? undefined : [box.w, box.h],
+      size: box === undefined ? undefined : [box.w, box.h],
       children: doom.childrenOf(fold, node.id).map(visit),
     }
   }
@@ -106,6 +128,54 @@ const cases = [
   { name: "forest-plot", props: {} },
   { name: "gauge", props: {} },
   { name: "kpi-with-trend", props: {} },
+  { name: "history-timeline", props: {} },
+  { name: "kpi-dashboard", props: {} },
+  { name: "mekko", props: {} },
+  { name: "milestones", props: {} },
+  { name: "options-table", props: {} },
+  { name: "pie", props: {} },
+  { name: "radar", props: {} },
+  { name: "range-chart", props: {} },
+  { name: "ranked-list", props: {} },
+  { name: "sankey", props: {} },
+  {
+    name: "scatter",
+    props: {
+      named: ["A"],
+      averages: "none",
+      items: [
+        ["A", 3, 3],
+        ["B", 4.4, 3],
+        ["C", 4.5, 3.3],
+        ["D", 0, 0],
+        ["E", 10, 10],
+        ["F", 6, 7],
+        ["G", 7, 8],
+        ["H", 8, 5],
+      ],
+    },
+  },
+  { name: "sensitivity-table", props: {} },
+  { name: "slope", props: {} },
+  { name: "small-multiples", props: {} },
+  { name: "sparkline-table", props: {} },
+  { name: "stacked-column", props: {} },
+  { name: "survival-curve", props: {} },
+  { name: "target-against-actual", props: {} },
+  { name: "tornado", props: {} },
+  { name: "treemap", props: {} },
+  { name: "value-map", props: {} },
+  {
+    name: "waterfall",
+    props: {
+      start: ["Opening", 10],
+      steps: [
+        ["Outflow", -24],
+        ["Inflow", 7],
+      ],
+      end: "Closing",
+    },
+  },
 ]
 
 it.each(cases)("$name rebuilds with the same geometry as a fresh block in the new style", ({ name, props }) => {

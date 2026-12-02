@@ -1,21 +1,17 @@
 import { propOf, readNodeId } from "@airdesign/doom"
-import { BlockPropertyError, blockRules, filled, keysOf, rows, text, level, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, rows, text, level, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { chartFrame, ordered, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const limits = blockRules({
-  ...counts({ most: 9 }),
-  pitch: 168,
-  gutters: 168,
-  minimumWidth: 1200,
-  ...counts({ defaultVital: 3 }),
-  height: 520,
-  ...counts({ ticks: 4 }),
-  percent: fixedFacts.percentPerWhole,
-})
+const limits = counts({ most: 9, baseWidthCauses: 6, defaultVital: 3, ticks: 4 })
+const widerMinimums = [
+  "{sizing.pareto.minimum.causes7.w}",
+  "{sizing.pareto.minimum.causes8.w}",
+  "{sizing.pareto.minimum.causes9.w}",
+] as const
 const half = 1 / 2
 const padding = { t: 0, r: 0, b: 0, l: 0 } as const
 const hug = { w: "hug", h: "hug" } as const
@@ -28,8 +24,8 @@ export const pareto = defineBlock({
     'Give 2 to 9 mutually exclusive causes, up to 6 on a 4:3 slide. Set vital to the number of leading causes to mark, or use 0 for up to three. Combine small causes as "Other" and use a ranked bar for unrelated quantities. If a cause is unknown, say what the known cases cover in note.',
   layout: "plot",
   minimum: ({ causes }) => ({
-    w: Math.max(limits.minimumWidth, causes.length * limits.pitch + limits.gutters),
-    h: limits.height,
+    w: widerMinimums[causes.length - limits.baseWidthCauses - 1] ?? "{sizing.pareto.minimum.w}",
+    h: "{sizing.pareto.minimum.h}",
   }),
   props: {
     title: text("Three causes account for 74% of late dispatches", titleMeaning),
@@ -110,7 +106,7 @@ export const pareto = defineBlock({
               "label",
               {
                 name: `Share tick ${String(i)}`,
-                text: `${String(share * limits.percent)}%`,
+                text: `${String(share * fixedFacts.percentPerWhole)}%`,
                 size: "caption",
                 side: "right",
               },

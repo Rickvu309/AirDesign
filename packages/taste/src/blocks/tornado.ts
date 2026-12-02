@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, keysOf, reference, series, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, keysOf, reference, series, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { digitsOf, shown, subtitleMeaning, suffixMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -7,7 +7,6 @@ import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 2, most: 6, fields: 4 })
 const half = 1 / 2
-const minimum = blockRules({ w: 1120, h: 464 })
 const advice =
   "Keep the assumptions that drive the outcome and move extra assumptions to a table. Use scenario comparison when several inputs change together."
 const tests = [
@@ -26,7 +25,7 @@ export const tornado = defineBlock({
   guidance:
     "Supply one base outcome and two tests per input, holding all other inputs at base. End labels are the tested input values, while bar edges locate the resulting outcomes on the shared axis. Use one outcome unit. Normalize tested inputs to percent of base if their units differ. Use scenario comparison when several inputs change together.",
   layout: "plot",
-  minimum,
+  minimum: { w: "{sizing.tornado.minimum.w}", h: "{sizing.tornado.minimum.h}" },
   props: {
     title: text("Passenger demand moves net present value the most", titleMeaning),
     subtitle: text(
@@ -81,7 +80,7 @@ export const tornado = defineBlock({
       .toSorted((a, b) => swing(b) - swing(a) || 0)
     const inputs = digitsOf(rows.flatMap((row) => row.inputs))
     const outcomes = [baseline, ...rows.flatMap((row) => row.outcomes)]
-    const ticks = intervalTicks(outcomes)
+    const ticks = intervalTicks(outcomes, kit.number("{layout.region.intervalPlot.axisRoom}"))
     const digits = digitsOf(outcomes)
     const marks = rows.flatMap(({ key, inputs: tested, outcomes: effects }, at): readonly Child[] => {
       const y = intervalRow(at)

@@ -1,27 +1,9 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  keysOf,
-  names,
-  type Point,
-  reference,
-  series,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, keysOf, names, type Point, reference, series, text, counts } from "../block-props.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 3, most: 8 }),
-  w: 940,
-  h: 680,
-  score: 100,
-  ...counts({ rings: 4 }),
-  dialWidthShare: 352 / 900,
-  dialHeightShare: 352 / 440,
-})
+const rules = counts({ fewest: 3, most: 8, rings: 4 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const middle = 1 / 2
@@ -38,7 +20,7 @@ export const radar = defineBlock({
   guidance:
     "List related criteria next to each other in clockwise order. Give one score per criterion, using the same scale throughout, and null for an unavailable score. Split extra profiles into panels with the same spoke order and scale.",
   layout: "plot",
-  minimum: blockRules({ w: rules.w, h: rules.h }),
+  minimum: { w: "{sizing.radar.minimum.w}", h: "{sizing.radar.minimum.h}" },
   props: {
     title: text("North leads on follow-up and referral closure", titleMeaning),
     subtitle: text("Care pathway audit scores, East Wharf clinics, 2025", subtitleMeaning),
@@ -55,7 +37,7 @@ export const radar = defineBlock({
       { min: 1, max: 2 },
       "one or two [profile, scores] pairs. Split extra profiles into panels with the same scale",
     ),
-    scaleMax: reference(rules.score, "the positive maximum score shared by every criterion"),
+    scaleMax: reference(100, "the positive maximum score shared by every criterion"),
   },
   variants: [],
   advice,
@@ -75,11 +57,14 @@ export const radar = defineBlock({
       )
 
     const angles = criteria.map((_, at) => (2 * Math.PI * at) / criteria.length)
+    const diameter = kit.number("{sizing.radar.dialDiameter}")
+    const widthShare = diameter / kit.number("{sizing.radar.dial.w}")
+    const heightShare = diameter / kit.number("{sizing.radar.dial.h}")
     const spot = (angle: number, share: number): Point => [
-      (1 + Math.cos(angle) * share * rules.dialWidthShare) / 2,
-      (1 + Math.sin(angle) * share * rules.dialHeightShare) / 2,
+      (1 + Math.cos(angle) * share * widthShare) / 2,
+      (1 + Math.sin(angle) * share * heightShare) / 2,
     ]
-    const [left, top] = [(1 - rules.dialWidthShare) / 2, (1 - rules.dialHeightShare) / 2]
+    const [left, top] = [(1 - widthShare) / 2, (1 - heightShare) / 2]
     const [right, bottom] = [1 - left, 1 - top]
     const inside = { plot: { x: [left, right], y: [top, bottom] } } as const
     const close = (track: readonly (Point | null)[]) =>

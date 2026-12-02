@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, keysOf, names, series, text, counts } from "../block-props.js"
+import { BlockPropertyError, choice, keysOf, names, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
 import { isStrong, rampFill, rampSteps } from "../ramps.js"
@@ -15,21 +15,14 @@ import {
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  ...counts({ fewest: 2, groups: 6, parts: 4, ordered: 5 }),
-  percent: fixedFacts.percentPerWhole,
-  ...counts({ tickCount: 4 }),
-  labelWidth: 0.14,
-  labelHeight: 0.12,
-})
-const minimum = blockRules({ w: 1224, h: 460 })
+const rules = counts({ fewest: 2, groups: 6, ordered: 5, parts: 4, tickCount: 4 })
 const half = 1 / 2
 const fractions = Array.from({ length: rules.tickCount + 1 }, (_, at) => at / rules.tickCount)
 const ticks = {
   low: 0,
   high: 1,
   at: fractions,
-  printed: fractions.map((value) => `${String(value * rules.percent)}%`),
+  printed: fractions.map((value) => `${String(value * fixedFacts.percentPerWhole)}%`),
 } as const
 const advice = "Combine small groups or components as Other, or use stacked columns when only the shares matter."
 
@@ -40,7 +33,7 @@ export const mekko = defineBlock({
   guidance:
     "Supply complete, nonnegative amounts in one unit. The width is the group total's share of the grand total and the height is the component's share of its group. Give components in the order they should appear from top to bottom. Use at most six groups, four components for categories or five for an ordered scale. Use a grouped bar for nonadditive inputs.",
   layout: "plot",
-  minimum,
+  minimum: { w: "{sizing.mekko.minimum.w}", h: "{sizing.mekko.minimum.h}" },
   props: {
     title: text("The East leads online sales, with half from home goods", titleMeaning),
     subtitle: text("Harbor Home online sales by region and category, United States, fiscal 2026, $M", subtitleMeaning),
@@ -62,6 +55,8 @@ export const mekko = defineBlock({
   advice,
   build: ({ source, title, subtitle, groups, components, scale, suffix }, kit) => {
     if (groups.length > rules.groups) throw new BlockPropertyError("groups", `mekko: use at most six groups. ${advice}`)
+    const labelHeight = kit.number("{layout.region.mekko.labelHeightShare}")
+    const labelWidth = kit.number("{layout.region.mekko.labelWidthShare}")
     const most = scale === "ordered" ? rules.ordered : rules.parts
     if (components.length > most)
       throw new BlockPropertyError(
@@ -137,14 +132,14 @@ export const mekko = defineBlock({
               const ramp = colors[j]!
               return [
                 kit.part("segment", { name: `Segment: ${part}`, ramp, on: "segment" }, { plot: { x, y: [top, high] } }),
-                ...(share < rules.labelHeight || left - from < rules.labelWidth
+                ...(share < labelHeight || left - from < labelWidth
                   ? []
                   : [
                       kit.part(
                         "value-label",
                         {
                           name: `Share: ${part}`,
-                          text: `${String(Math.round(share * rules.percent))}%`,
+                          text: `${String(Math.round(share * fixedFacts.percentPerWhole))}%`,
                           side: "inside",
                           on: isStrong(ramp) ? "accent" : "page",
                         },

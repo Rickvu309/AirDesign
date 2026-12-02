@@ -1,35 +1,11 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  filled,
-  items,
-  keysOf,
-  names,
-  text,
-  type Item,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, filled, items, keysOf, names, text, type Item, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child } from "../block-tree.js"
 import { chartFrame, digitsOf, shown, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  w: 1160,
-  h: 480,
-  wide: 1500,
-  tall: 650,
-  ...counts({ stages: 4, smallNodes: 4, nodes: 6, links: 16 }),
-  margin: 0.075,
-  labelInset: 0.005,
-  bar: 0.018,
-  top: 0.16,
-  bottom: 0.04,
-  flow: 0.35,
-  denseFlow: 0.31,
-  tolerance: fixedFacts.sankeyFlowTolerance,
-})
+const rules = counts({ stages: 4, smallNodes: 4, nodes: 6, links: 16 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const split = "Reorder the nodes or split the network."
@@ -83,7 +59,11 @@ function network(
       const stage = stageOf.get(name)!
       if (value === 0 || !Number.isFinite(value))
         refuse("flows", `Give ${name} a known, finite amount or leave that node out.`)
-      if (stage > 0 && stage < stages.length - 1 && Math.abs(incoming - outgoing) > value * rules.tolerance)
+      if (
+        stage > 0 &&
+        stage < stages.length - 1 &&
+        Math.abs(incoming - outgoing) > value * fixedFacts.sankeyFlowTolerance
+      )
         refuse(
           "flows",
           `Balance the incoming and outgoing amounts at ${name}. Give any loss or other exit its own node.`,
@@ -103,10 +83,10 @@ export const sankey = defineBlock({
     "Name two to four stages in process order. List nodes in top-to-bottom order within each stage, and use one unit for every amount. Balance each transfer, name losses as separate destinations, and use three stages at most in 4:3.",
   layout: "graph",
   minimum: ({ stages, nodes }) => ({
-    w: stages.length === rules.stages ? rules.wide : rules.w,
+    w: stages.length === rules.stages ? "{sizing.sankey.minimum.wide.w}" : "{sizing.sankey.minimum.w}",
     h: stages.some((stage) => nodes.filter((node) => node.stage === stage).length > rules.smallNodes)
-      ? rules.tall
-      : rules.h,
+      ? "{sizing.sankey.minimum.tall.h}"
+      : "{sizing.sankey.minimum.h}",
   }),
   props: {
     title: text("Space heating used most of the heat supplied", titleMeaning),
@@ -150,17 +130,24 @@ export const sankey = defineBlock({
   advice: split,
   build: ({ source, title, subtitle, measureUnit, stages, nodes, flows }, kit) => {
     const { byStage, links, totals } = network(stages, nodes, flows)
-    const width = 1 - 2 * rules.margin
-    const stageLeft = (at: number) => rules.margin + ((width - rules.bar) * at) / (stages.length - 1)
+    const margin = kit.number("{layout.region.sankey.marginShare}")
+    const labelInset = kit.number("{layout.region.sankey.labelInsetShare}")
+    const bar = kit.number("{layout.region.sankey.barShare}")
+    const top = kit.number("{layout.region.sankey.topShare}")
+    const bottom = kit.number("{layout.region.sankey.bottomShare}")
+    const flow = kit.number("{layout.region.sankey.flowShare}")
+    const denseFlow = kit.number("{layout.region.sankey.denseFlowShare}")
+    const width = 1 - 2 * margin
+    const stageLeft = (at: number) => margin + ((width - bar) * at) / (stages.length - 1)
     const mass = Math.max(...byStage.map((each) => each.reduce((sum, { name }) => sum + totals.get(name)!.value, 0)))
     if (!Number.isFinite(mass)) refuse("flows", "Use a larger unit for these amounts.")
-    const flowShare = byStage.some((each) => each.length >= rules.smallNodes) ? rules.denseFlow : rules.flow
+    const flowShare = byStage.some((each) => each.length >= rules.smallNodes) ? denseFlow : flow
     const thickness = (amount: number) => (amount / mass) * flowShare
     const bands = new Map(
       byStage.flatMap((each, stage) => {
         const filled = each.reduce((sum, { name }) => sum + thickness(totals.get(name)!.value), 0)
-        const gap = (1 - rules.top - rules.bottom - filled) / (each.length + 1)
-        let y = rules.top + gap
+        const gap = (1 - top - bottom - filled) / (each.length + 1)
+        let y = top + gap
         return each.map(({ name }) => {
           const total = totals.get(name)!
           const band = { ...total, x: stageLeft(stage), y, h: thickness(total.value) }
@@ -191,20 +178,19 @@ export const sankey = defineBlock({
           share: drawn,
           emphasis: "emphasised",
         },
-        { plot: { x: [source.x + rules.bar, target.x], y: [0, 1] } },
+        { plot: { x: [source.x + bar, target.x], y: [0, 1] } },
       )
     })
     const digits = digitsOf(links.map(({ value }) => value))
     const marks = nodes.flatMap(({ name }): readonly Child[] => {
       const { key, x, y, h, value } = bands.get(name)!
       const align = x === stageLeft(0) ? "left" : x === stageLeft(stages.length - 1) ? "right" : "center"
-      const labelAt =
-        x + (align === "left" ? rules.bar + rules.labelInset : align === "right" ? -rules.labelInset : rules.bar / 2)
+      const labelAt = x + (align === "left" ? bar + labelInset : align === "right" ? -labelInset : bar / 2)
       return [
         kit.part(
           "segment",
           { name: `Node: ${key}`, emphasis: "emphasised" },
-          { plot: { x: [x, x + rules.bar], y: [1 - y - h, 1 - y] }, sizing: { w: "fill", h: "fill" } },
+          { plot: { x: [x, x + bar], y: [1 - y - h, 1 - y] }, sizing: { w: "fill", h: "fill" } },
         ),
         kit.part(
           "label",
@@ -250,13 +236,7 @@ export const sankey = defineBlock({
               },
               {
                 plot: {
-                  x:
-                    stageLeft(at) +
-                    (at === 0
-                      ? rules.bar + rules.labelInset
-                      : at === stages.length - 1
-                        ? -rules.labelInset
-                        : rules.bar / 2),
+                  x: stageLeft(at) + (at === 0 ? bar + labelInset : at === stages.length - 1 ? -labelInset : bar / 2),
                   y: 1,
                   align: at === 0 ? "top-left" : at === stages.length - 1 ? "top-right" : "top-center",
                 },
@@ -269,7 +249,8 @@ export const sankey = defineBlock({
     )
   },
   fit: ({ drawn, variables }) => {
-    if (drawn.box.w >= rules.wide && Number(variables["layout.region.body.w"]) < rules.wide)
+    const wide = Number(variables["sizing.sankey.minimum.wide.w"])
+    if (drawn.box.w >= wide && Number(variables["layout.region.body.w"]) < wide)
       refuse("box", "A 4:3 slide fits three stages. Split a four-stage network across slides.")
   },
 })

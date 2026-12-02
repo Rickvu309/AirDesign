@@ -1,14 +1,4 @@
-import {
-  BlockPropertyError,
-  blockRules,
-  focusIn,
-  keysOf,
-  names,
-  type Series,
-  series,
-  text,
-  counts,
-} from "../block-props.js"
+import { BlockPropertyError, focusIn, keysOf, names, type Series, series, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
@@ -16,13 +6,7 @@ import { rampFill, type RampStep, rampSteps } from "../ramps.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, swatchKey, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = blockRules({
-  ...counts({ waffles: 4, roomy: 3, colours: 4, side: 10 }),
-  whole: fixedFacts.percentPerWhole,
-  least: 624,
-  between: 48,
-})
-const grids = blockRules({ large: 378, medium: 338, regular: 298, small: 258 })
+const rules = counts({ waffles: 4, roomy: 3, colours: 4, side: 10 })
 const cells = {
   large: "{sizing.waffle.large}",
   medium: "{sizing.waffle.medium}",
@@ -30,6 +14,12 @@ const cells = {
   small: "{sizing.waffle.small}",
 } as const
 type Form = keyof typeof cells
+const minimumWidths = {
+  large: ["{sizing.waffle.minimum.large2.w}", "{sizing.waffle.minimum.large3.w}"],
+  medium: ["{sizing.waffle.minimum.medium2.w}", "{sizing.waffle.minimum.medium3.w}"],
+  regular: ["{sizing.waffle.minimum.regular2.w}", "{sizing.waffle.minimum.regular3.w}"],
+  small: ["{sizing.waffle.minimum.w}", "{sizing.waffle.minimum.small3.w}", "{sizing.waffle.minimum.small4.w}"],
+} as const
 const formFor = (count: number, form: Form): Form => (count > rules.roomy ? "small" : form)
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const strongest = rampSteps.at(-1)!
@@ -74,7 +64,7 @@ function checked(categories: readonly string[], given: readonly Series[], rest: 
       )
     const shares = values as readonly number[]
     const total = sum(shares)
-    if (Math.round(total) > rules.whole)
+    if (Math.round(total) > fixedFacts.percentPerWhole)
       throw new BlockPropertyError(
         "waffles",
         `waffle: ${JSON.stringify(name)} adds up to ${percent(total)}, more than one whole. A waffle shows whole-number percentages of one whole: show a share above 100% with a KPI or a bar, and give a count of items, such as 56 states, as a percent of its whole or with a pictogram`,
@@ -87,7 +77,7 @@ function checked(categories: readonly string[], given: readonly Series[], rest: 
       )
     return { name, shares: wholePoints(shares) }
   })
-  const remainder = waffles.some(({ shares }) => shares !== null && sum(shares) < rules.whole)
+  const remainder = waffles.some(({ shares }) => shares !== null && sum(shares) < fixedFacts.percentPerWhole)
   if (categories.length + (remainder ? 1 : 0) > rules.colours)
     throw new BlockPropertyError(
       "categories",
@@ -109,7 +99,7 @@ function checked(categories: readonly string[], given: readonly Series[], rest: 
 function cellsOf(kit: Kit, key: string, waffle: Waffle, steps: readonly RampStep[], cell: `{${string}}`) {
   const fills = waffle.shares?.flatMap((share, k) => Array<RampStep>(share).fill(steps[k]!)) ?? []
   const box = { x: 0, y: 0, w: cell, h: cell, rotation: 0, flipH: false, flipV: false }
-  return Array.from({ length: rules.whole }, (_, at) =>
+  return Array.from({ length: fixedFacts.percentPerWhole }, (_, at) =>
     kit.part(
       "heat-cell",
       waffle.shares === null
@@ -164,7 +154,7 @@ export const waffle = defineBlock({
   layout: "grid",
   minimum: ({ waffles }, form) => {
     const count = waffles.length
-    return { w: Math.max(rules.least, count * grids[formFor(count, form)] + (count - 1) * rules.between) }
+    return { w: minimumWidths[formFor(count, form)][count - 2] ?? "{sizing.waffle.minimum.w}" }
   },
 
   props: {

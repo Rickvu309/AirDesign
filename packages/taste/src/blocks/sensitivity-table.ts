@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, filled, list, reference, text, counts } from "../block-props.js"
+import { BlockPropertyError, filled, list, reference, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { number } from "../number-property.js"
@@ -6,18 +6,14 @@ import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, none, ruledHeading, ruledRows, shared, stacked } from "./table.js"
 
-const rules = blockRules({
-  minW: 1000,
-  minH: 475,
-  rowH: 51,
-  ...counts({ smallRows: 3 }),
-  wideW: 1214,
-  ...counts({ wideFrom: 7, fewest: 2, most: 7 }),
-  stub: 0.2,
-  cents: fixedFacts.currencyFractionDigits,
-  digits: fixedFacts.sensitivityDisplayFractionDigits,
-  fractionLimit: fixedFacts.numberFormatMaxFractionDigits,
-})
+const rules = counts({ smallRows: 3, wideFrom: 7, fewest: 2, most: 7 })
+const minimumHeights = [
+  "{sizing.sensitivityTable.minimum.rows3.h}",
+  "{sizing.sensitivityTable.minimum.rows4.h}",
+  "{sizing.sensitivityTable.minimum.rows5.h}",
+  "{sizing.sensitivityTable.minimum.rows6.h}",
+  "{sizing.sensitivityTable.minimum.rows7.h}",
+] as const
 const advice =
   "Hold other assumptions fixed, split the scenarios across slides, or use a one-variable table for one changing assumption."
 const assumption = number(0, "a numeric assumption")
@@ -30,7 +26,7 @@ function assumptionNumbers(values: readonly number[]) {
     return (mantissa.split(".")[1]?.length ?? 0) - Number(exponent)
   })
   const digits = Math.max(0, ...places)
-  if (digits > rules.fractionLimit)
+  if (digits > fixedFacts.numberFormatMaxFractionDigits)
     throw new BlockPropertyError("outcomes", "Use units that let the assumptions fit as decimals.")
   return new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })
 }
@@ -43,8 +39,8 @@ export const sensitivityTable = defineBlock({
     "Name each assumption and its unit. Give increasing row and column values, plus one result per intersection in that order. Use null for an unavailable result. Name the result and unit in the subtitle. Supply the two numeric assumptions for the base case, or set both to null if there is no base case.",
   layout: "grid",
   minimum: ({ columnValues, rowValues }) => ({
-    w: columnValues.length >= rules.wideFrom ? rules.wideW : rules.minW,
-    h: rules.minH + Math.max(0, rowValues.length - rules.smallRows) * rules.rowH,
+    w: columnValues.length >= rules.wideFrom ? "{sizing.sensitivityTable.w}" : "{sizing.sensitivityTable.minimum.w}",
+    h: minimumHeights[Math.max(0, rowValues.length - rules.smallRows)]!,
   }),
   props: {
     title: text("Northwind’s base case is $39.20 a share, falling to $36.18 at an 8.5% discount rate", titleMeaning),
@@ -93,8 +89,10 @@ export const sensitivityTable = defineBlock({
 
     const rowNumber = assumptionNumbers(rowValues)
     const columnNumber = assumptionNumbers(columnValues)
-    const digits = Math.max(rules.cents, digitsOf(outcomes.flat()))
-    const resultNumber = new Intl.NumberFormat("en-US", { minimumFractionDigits: Math.min(digits, rules.digits) })
+    const digits = Math.max(fixedFacts.currencyFractionDigits, digitsOf(outcomes.flat()))
+    const resultNumber = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: Math.min(digits, fixedFacts.sensitivityDisplayFractionDigits),
+    })
     const reading = (column: number, child: Child, header = false): LayoutFrame => ({
       type: "frame",
       name: `Reading: ${column}`,
@@ -170,8 +168,12 @@ export const sensitivityTable = defineBlock({
         }),
       ]
     })
+    const stubShare = kit.number("{layout.region.sensitivityTable.stubShare}")
     const grid = gridOf(
-      shared([rules.stub, ...columnValues.map(() => (1 - rules.stub) / columnValues.length)]),
+      shared([
+        "{layout.region.sensitivityTable.stubShare}",
+        ...columnValues.map(() => (1 - stubShare) / columnValues.length),
+      ]),
       0,
       (kind) => ({ ...none, b: kind === "head" ? "{space.075}" : 0 }),
     )

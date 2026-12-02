@@ -1,16 +1,17 @@
-import { BlockPropertyError, blockRules, counts } from "../block-props.js"
+import { BlockPropertyError, counts } from "../block-props.js"
+import { fixedFacts } from "../fixed-facts.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { niceTicks, type Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, type ExhibitText, valueLabels } from "./chart.js"
 
 const half = 1 / 2
-const rules = blockRules({ axisLimit: 1e15, ...counts({ labelledTicks: 4 }) })
+const rules = counts({ labelledTicks: 4 })
 
 type Group = { readonly name: string; readonly key: string; readonly sampleSize?: string }
 
 export function groupTicks(values: readonly number[]): Ticks {
-  if (values.some((value) => Math.abs(value) >= rules.axisLimit))
+  if (values.some((value) => Math.abs(value) >= fixedFacts.chartAxisLimit))
     throw new BlockPropertyError("groups", "Use a larger reporting unit so the values fit on the common axis.")
   return niceTicks(values, false)
 }

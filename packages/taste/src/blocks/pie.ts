@@ -1,4 +1,4 @@
-import { BlockPropertyError, blockRules, choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
+import { BlockPropertyError, choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -7,15 +7,7 @@ import { donutCentre } from "./donut-centre.js"
 import { type Part, partOrder, wholeOf } from "./whole.js"
 import { sourceProperty } from "./source-line.js"
 
-const rules = blockRules({
-  ...counts({ most: 5 }),
-  hole: 0.42,
-  centre: 0.3,
-  dominant: 1.25,
-  spread: 2,
-  spacing: 0.36,
-  edge: 0.18,
-})
+const rules = counts({ most: 5 })
 const half = 1 / 2
 const turn = Math.PI * 2
 const unit = { kind: "linear", min: -1, max: 1 } as const
@@ -25,25 +17,31 @@ const disc = { x: 0, y: 0, w: "{sizing.pie}", h: "{sizing.pie}", rotation: 0, fl
 
 type Placed = Part & { readonly at: number; readonly middle: number }
 
-function settled(wanted: readonly number[]): readonly number[] {
-  const top = 1 - rules.edge
-  const low = rules.edge - 1
+function settled(
+  wanted: readonly number[],
+  { edge, spacing }: { readonly edge: number; readonly spacing: number },
+): readonly number[] {
+  const top = 1 - edge
+  const low = edge - 1
   const placed: number[] = []
-  for (const y of wanted) placed.push(Math.min(y, placed.at(-1) === undefined ? top : placed.at(-1)! - rules.spacing))
+  for (const y of wanted) placed.push(Math.min(y, placed.at(-1) === undefined ? top : placed.at(-1)! - spacing))
   for (let at = placed.length - 1; at >= 0; at -= 1)
-    placed[at] = Math.max(placed[at]!, at === placed.length - 1 ? low : placed[at + 1]! + rules.spacing)
+    placed[at] = Math.max(placed[at]!, at === placed.length - 1 ? low : placed[at + 1]! + spacing)
   return placed
 }
 
-function heightsOf(side: readonly Placed[]): ReadonlyMap<number, number> {
+function heightsOf(side: readonly Placed[], labelRoom: Parameters<typeof settled>[1]): ReadonlyMap<number, number> {
   const fromTop = side.toSorted((a, b) => Math.cos(b.middle * turn) - Math.cos(a.middle * turn))
-  const ys = settled(fromTop.map(({ middle }) => Math.cos(middle * turn)))
+  const ys = settled(
+    fromTop.map(({ middle }) => Math.cos(middle * turn)),
+    labelRoom,
+  )
   return new Map(fromTop.map(({ at }, i) => [at, ys[i]!]))
 }
 
-function similar(parts: readonly Part[]): boolean {
+function similar(parts: readonly Part[], dominant: number, spread: number): boolean {
   const sizes = parts.map(({ share }) => share).toSorted((a, b) => b - a)
-  return sizes[0]! < sizes[1]! * rules.dominant && sizes[0]! < sizes.at(-1)! * rules.spread
+  return sizes[0]! < sizes[1]! * dominant && sizes[0]! < sizes.at(-1)! * spread
 }
 
 export const pie = defineBlock({
@@ -53,7 +51,7 @@ export const pie = defineBlock({
   guidance:
     'Give two to five parts as shares in percent that add up to 100, with one part clearly larger than the rest. Combine the smallest parts as Other and name an unknown share "Not stated". Parts of similar size, rates and answers that can fall in more than one part go to a bar block. The donut centre names the whole.',
   layout: "plot",
-  minimum: blockRules({ w: 728, h: 560 }),
+  minimum: { w: "{sizing.pie.minimum.w}", h: "{sizing.pie.minimum.h}" },
   props: {
     title: text("Cloud is now over half of revenue", titleMeaning),
     subtitle: text("Share of group revenue by product line, 2026, %", subtitleMeaning),
@@ -81,14 +79,18 @@ export const pie = defineBlock({
       order,
       other: "combine the smallest parts as Other, placed last",
     })
-    if (similar(parts))
+    if (similar(parts, kit.number("{layout.region.pie.dominantRatio}"), kit.number("{layout.region.pie.spreadRatio}")))
       throw new BlockPropertyError("parts", "pie: the parts are of similar size; compare them in a bar block")
-    const hole = variant === "donut" ? rules.hole : 0
+    const hole = variant === "donut" ? kit.number("{layout.region.pie.holeShare}") : 0
     const keys = keysOf(parts.map(({ name }) => name))
     const placed = parts.map((part, at) => ({ ...part, at, middle: (part.from + part.to) * half }))
     const right = placed.filter(({ middle }) => middle <= half)
     const left = placed.filter(({ middle }) => middle > half)
-    const heights = new Map([...heightsOf(right), ...heightsOf(left)])
+    const labelRoom = {
+      edge: kit.number("{layout.region.pie.labelEdgeShare}"),
+      spacing: kit.number("{layout.region.pie.labelSpacingShare}"),
+    }
+    const heights = new Map([...heightsOf(right, labelRoom), ...heightsOf(left, labelRoom)])
     const unlit = placed.filter(({ name }) => name !== focus)
     const named = (side: readonly Placed[], beside: "left" | "right"): LayoutFrame => ({
       type: "frame",
@@ -140,7 +142,9 @@ export const pie = defineBlock({
           },
           children: [],
         })),
-        ...(hole === 0 || centre === "" ? [] : [donutCentre(kit, centre, rules.centre)]),
+        ...(hole === 0 || centre === ""
+          ? []
+          : [donutCentre(kit, centre, kit.number("{layout.region.pie.centreLabelShare}"))]),
       ],
     }
     return chartFrame(

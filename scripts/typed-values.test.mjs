@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
-import { findingsByFile, guideValues, kitValues, todoProblems, typedValues } from "./typed-values.mjs"
+import { guideValues, kitValues, typedValues } from "./typed-values.mjs"
 
 const plantedHex = ["#", "16191d"].join("")
 
@@ -137,15 +137,15 @@ it("reads a repo's kit, guides, definitions and Doom forms together", (what) => 
   )
 })
 
-it("finds geometry in block rules and inside a property constructor callback", (what) => {
+it("finds geometry in definitions and inside a property constructor callback", (what) => {
   const root = mkdtempSync(path.join(tmpdir(), "typed-values-"))
   const blocks = path.join(root, "packages/taste/src/blocks")
   mkdirSync(blocks, { recursive: true })
   writeFileSync(
     path.join(blocks, "sample.ts"),
-    `import { blockRules, counts as itemCounts, items } from "../block-props.js"
+    `import { counts as itemCounts, items } from "../block-props.js"
 import { number } from "../number-property.js"
-const box = blockRules({ ...itemCounts({ swatches: 6 }), w: 294 })
+const box = { ...itemCounts({ swatches: 6 }), w: 294 }
 const input = number(42, "sample", (value) => value < room(38))
 const list = items([], [], { min: 4, max: 9, width: 125 })
 `,
@@ -175,23 +175,4 @@ const fixedFacts = facts({ precision: 10000 })
     typedValues(root).map(({ value }) => value),
     [294, 37],
   )
-})
-
-it("enforces the todo for new files, excess values and stale allowances", (what) => {
-  const files = findingsByFile([
-    { where: "extra.ts:3" },
-    { where: "extra.ts:9" },
-    { where: "new.json" },
-    { where: "matching.ts:4" },
-  ])
-  const todo = { "extra.ts": 1, "fixed.ts": 2, "matching.ts": 1 }
-  same(what, todoProblems(files, todo), [
-    { file: "extra.ts", message: "2 typed values, 1 allowed", show: true },
-    { file: "new.json", message: "1 typed values, 0 allowed", show: true },
-    { file: "fixed.ts", message: "reduce the todo from 2 to 0" },
-  ])
-  same(what, todoProblems(files, { "extra.ts": 2, "new.json": 1, "matching.ts": 1 }, todo), [
-    { file: "extra.ts", message: "the todo may not grow from 1 to 2" },
-    { file: "new.json", message: "the todo may not grow from 0 to 1" },
-  ])
 })
