@@ -1,0 +1,31 @@
+{
+  "brief": "restyle",
+  "sample": 1,
+  "requirement": {
+    "minSlides": 2,
+    "maxSlides": 2,
+    "long": true,
+    "preserve": [{ "slide": "s:1", "text": ["Revenue rose", "Source: Q3 close"], "data": ["$4.2M"] }]
+  },
+  "timing": { "sentAt": 1000, "endedAt": 9000, "first": null },
+  "slides": [
+    {
+      "id": "s:1",
+      "blank": false,
+      "problems": [],
+      "looked": false,
+      "changed": true,
+      "created": false,
+      "text": ["Revenue rose", "Source: Q3 close", "$4.20M"]
+    },
+    {
+      "id": "s:2",
+      "blank": false,
+      "problems": [],
+      "looked": true,
+      "changed": true,
+      "created": false,
+      "text": ["Next steps"]
+    }
+  ]
+}

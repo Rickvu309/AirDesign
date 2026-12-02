@@ -1,0 +1,26 @@
+Make an 11-slide working deck for the VP of Customer Operations and Finance. We need to decide how to protect the 4-hour support SLA during the January billing migration. Recommend one staffing option and a trigger to switch options. Show what the data can support and give us a week-by-week rollout. Keep all source figures traceable to these notes.
+
+Trailing eight weeks, resolved tickets and first human response by queue
+Queue | Tickets/week | Avg handle min | Median first reply | p90 first reply | Reopen rate
+Billing | 1,360 | 14 | 2.7 h | 8.1 h | 12%
+Account access | 820 | 11 | 1.2 h | 3.5 h | 8%
+Product help | 940 | 19 | 1.8 h | 5.4 h | 10%
+Integrations | 280 | 32 | 2.5 h | 8.8 h | 15%
+
+Migration forecast
+Week | Incremental billing tickets, low/base/high | Existing staffed hours available for billing
+Jan 4 | 190 / 320 / 540 | 362
+Jan 11 | 410 / 690 / 1,080 | 374
+Jan 18 | 320 / 550 / 870 | 374
+Jan 25 | 140 / 260 / 460 | 362
+Feb 1 | 70 / 130 / 240 | 350
+
+The SLA means 90% of tickets get a first human reply within 4 hours. Weekly hours include meetings and breaks. Planning assumes 82% of staffed hours are available for ticket handling. Staffing accuracy is only within 10% because January PTO is provisional. The migration adds no integrations volume in the current estimate. Templates could cut billing handle time from 14 to 12 minutes, based on a 210-ticket training sample.
+
+Options
+Flex partner: 160 incremental staffed hours/week, $9,600/week, minimum two weeks, start Jan 11, rookie agents handle only payment-method and invoice-copy tickets.
+Cross-train access team: 74 incremental staffed hours/week from Jan 4, $4,800 one-time training and $2,900/week backfill, access p90 can rise by 0.8 h if migration tickets spill over.
+Overtime: 58 incremental staffed hours/week, $3,700/week, can begin within 48 hours, cap of three consecutive weeks.
+No standing commitment for overtime. Finance has a $35,000 incremental budget through Feb 1.
+
+Roles: Ava owns queue routing; Marcus owns macros; Sofia publishes the hourly board; Ibrahim manages the vendor. The migration can pause if the billing backlog exceeds 300 open tickets for two hours. Daily decisions at 10 a.m. and 3 p.m.

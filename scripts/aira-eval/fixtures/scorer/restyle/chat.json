@@ -1,0 +1,13 @@
+{
+  "exchanges": [
+    {
+      "end": "done",
+      "run": {
+        "rows": [
+          { "key": "one", "slide": "s:1", "state": "left", "reason": "Still checking source", "looked": false },
+          { "key": "two", "slide": "s:2", "state": "done", "looked": true }
+        ]
+      }
+    }
+  ]
+}

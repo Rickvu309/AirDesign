@@ -1,0 +1,14 @@
+{
+  "exchanges": [
+    {
+      "end": "done",
+      "run": {
+        "rows": [
+          { "key": "one", "slide": "s:1", "state": "done", "looked": true },
+          { "key": "two", "slide": "s:2", "state": "done", "looked": false },
+          { "key": "three", "state": "planned", "looked": false }
+        ]
+      }
+    }
+  ]
+}

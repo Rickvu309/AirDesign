@@ -1,0 +1,18 @@
+Build a 15-slide pitch for Tidepool, aimed at seed investors who back industrial software. Lead with the buyer's problem and make the product legible to a non-energy specialist. Include traction, the market wedge, alternatives, business model, team, risks and what this round will buy. Avoid invented numbers and make pilot outcomes easy to distinguish from projections.
+
+Tidepool gives refrigeration operators an hour-by-hour map of when they can shift compressor load without breaking temperature limits. It reads existing sensor and tariff data; operators keep control and can override. The first customer is a cold storage network with hourly electricity prices at three facilities. Energy teams currently set monthly schedules manually, while facility managers get uncomfortable if adjustments are made remotely.
+
+Product flow: import a week of temperature and runtime data, estimate each room's thermal buffer, show a next-day operating schedule, alert if the buffer changes, and keep a log for quality audits. The pilot only recommends actions. Automated controls are a later product.
+
+Pilot, nine weeks last summer
+Facility | Eligible compressor load | Recommendation acceptance | Estimated demand-charge reduction
+Dayton | 1.8 MW | 79% | 11%
+Toledo | 1.1 MW | 63% | 7%
+Akron | 0.8 MW | 56% | 4%
+We estimated reduction from metered intervals versus the customer's old schedule reconstructed at the same tariffs. There was no parallel control. One site had a sensor outage and was excluded for two weeks. There were no temperature incidents during accepted shifts.
+
+Customers: one signed annual contract, $72,000 recurring, across the three pilot facilities. Two other regional operators are in procurement and neither has signed. The customer pays $24,000 per facility per year, with a minimum of two facilities. Integrations now take 3 weeks on average. Current gross margin modeled at 74%, based on one customer and current cloud costs. Planned installation channel is refrigeration service firms. A small operator offered to introduce us to 12 sites if we build audit exports.
+
+Alternatives are energy consultants, the building controls team, and general demand-response aggregators. Cold stores need per-room constraints and control of who can act. Main risks are seasonal evidence, willingness to hand over control, and the time to integrate old sensors.
+
+Team: Casey, former refrigeration controls engineer; Rohit, built anomaly detection at a utility; Tess, sold facility software to mid-market operators. Raising $3.5M for 20 months. Milestones are 25 paid facilities, an integration that takes 5 business days, and one repeatable distribution partner. We don't have a defensible market-size number yet.

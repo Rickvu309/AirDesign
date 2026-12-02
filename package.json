@@ -31,7 +31,8 @@
     "test:production": "playwright test -c playwright.production.config.ts",
     "test:journeys": "pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build && playwright test -c playwright.journeys.config.mts",
     "build:browser": "pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build",
-    "build": "pnpm -r --if-present run build"
+    "build": "pnpm -r --if-present run build",
+    "aira-eval": "node scripts/aira-eval.mjs"
   },
   "devDependencies": {
     "@astrojs/compiler": "^4.0.0",
