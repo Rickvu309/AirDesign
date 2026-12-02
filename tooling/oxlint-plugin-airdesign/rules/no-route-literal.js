@@ -1,5 +1,6 @@
 export const routePaths = [
   "/decks/list",
+  "/decks/export",
   "/decks/media",
   "/decks/media/upload",
   "/decks/star",
@@ -18,8 +19,7 @@ export const routePaths = [
 
 const routeFamilies = ["/decks", "/oauth"]
 
-const message =
-  "Take an API path from deckRoutes, signInRoutes or oauthRoutes in @airdesign/catalog, never spell it by hand."
+const message = "Take an API path from @airdesign/catalog, never spell it by hand."
 
 const filenameOf = (context) => String(context.filename ?? context.getFilename?.() ?? "").replaceAll("\\", "/")
 

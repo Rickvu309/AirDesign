@@ -1,7 +1,11 @@
+import { limits } from "@airdesign/doom"
+import * as z from "zod/v4"
 import { creditsRoutes } from "./credits-routes.js"
 import {
+  fieldRefusal,
   readCapture,
   readDecks,
+  readInput,
   readNoFields,
   readMediaRequest,
   readMediaUpload,
@@ -169,6 +173,12 @@ export const deckRoutes = {
   media: { path: "/decks/media", read: readMediaRequest, result: decode(mediaAnswer) },
 } as const
 
+export const deckExportRoute = {
+  path: "/decks/export",
+  method: "POST",
+  read: readInput(z.strictObject({ slides: z.number().int().min(1).max(limits.slides) }), () => fieldRefusal),
+} as const
+
 export const airaRoutes = {
   turn: { path: "/aira/turn", method: "POST" },
   usage: { path: "/aira/usage", method: "POST" },
@@ -208,7 +218,7 @@ export const oauthRoutes = {
 export const signInPaths: readonly string[] = Object.values(signInRoutes).map((route) => route.path)
 export const signOutPaths: readonly string[] = Object.values(signOutRoutes).map((route) => route.path)
 export const accountPaths: readonly string[] = Object.values(accountRoutes).map((route) => route.path)
-export const deckPaths: readonly string[] = Object.values(deckRoutes).map((route) => route.path)
+export const deckPaths: readonly string[] = [...Object.values(deckRoutes), deckExportRoute].map((route) => route.path)
 export const oauthPaths: readonly string[] = Object.values(oauthRoutes).map((route) => route.path)
 export const airaPaths: readonly string[] = [...Object.values(airaRoutes), ...Object.values(creditsRoutes)].map(
   (route) => route.path,

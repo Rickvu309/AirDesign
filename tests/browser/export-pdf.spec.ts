@@ -98,6 +98,53 @@ test("Export prints every slide on its own 16:9 page under the deck's name, with
   await expect(page).not.toHaveTitle("Q3 Board final")
 })
 
+test("counts each PDF export whose print dialog closes, including Cancel, and keeps exporting when reporting fails", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const { deckExportRoute } = await import("../../packages/catalog/src/index.ts")
+  const reports: unknown[] = []
+  const errors: Error[] = []
+  page.on("pageerror", (error) => errors.push(error))
+  await recordPrints(page)
+  const opened = await openEditor(page, context, stack)
+  await page.route(
+    (url) => url.pathname === deckExportRoute.path,
+    async (route) => {
+      reports.push(route.request().postDataJSON())
+      await route.fulfill({ status: 503 })
+    },
+  )
+  await deckOfSlides(page, stack, opened, 2)
+
+  await exportButton(page).click()
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
+  await dialog(page).getByRole("button", { name: exportCopy.action }).click()
+  await expect(printPages(page)).toHaveCount(2)
+  await expect.poll(() => printTitles(page)).toHaveLength(1)
+  expect(reports).toEqual([])
+
+  const pages = pdfPages(await page.pdf({ preferCSSPageSize: true }))
+  expect(pages).toHaveLength(2)
+  await expect.poll(() => reports).toEqual([{ slides: 2 }])
+  await expect(printPages(page)).toHaveCount(0)
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
+
+  await page.keyboard.press("ControlOrMeta+p")
+  await page.getByText(editorCopy.exportPdf, { exact: true }).click()
+  await choose(page, exportCopy.slides, exportCopy.currentSlide)
+  await dialog(page).getByRole("button", { name: exportCopy.action }).click()
+  await expect.poll(() => printTitles(page)).toHaveLength(2)
+  expect(reports).toEqual([{ slides: 2 }])
+
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
+  await expect.poll(() => reports).toEqual([{ slides: 2 }, { slides: 1 }])
+  await expect(printPages(page)).toHaveCount(0)
+  await expect(page.getByRole("alert")).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
 test("a library theme repaints every page of a PDF", async ({ page, context, stack }) => {
   await recordPrints(page)
   const opened = await openEditor(page, context, stack)

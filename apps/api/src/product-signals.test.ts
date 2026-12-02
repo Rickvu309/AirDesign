@@ -1,8 +1,10 @@
 import { createHmac } from "node:crypto"
+import { limits } from "@airdesign/doom"
 import {
   airaRoutes,
   countryHeader,
   creditsRoutes,
+  deckExportRoute,
   doomRoutes,
   mcpRoutes,
   oauthRoutes,
@@ -105,6 +107,21 @@ function events(event: string, email: string, properties: object[]) {
     })),
   )
 }
+
+it("reports only the slide count for a signed-in PDF print session", async () => {
+  const email = "exporter@example.com"
+  const cookie = await sign(email)
+
+  expect((await post(deckExportRoute, undefined, { slides: 3 })).status).toBe(401)
+  for (const body of [{}, { slides: 0 }, { slides: 1.5 }, { slides: "3" }, { slides: limits.slides + 1 }]) {
+    expect((await post(deckExportRoute, cookie, body)).status).toBe(400)
+  }
+  expect((await post(deckExportRoute, cookie, { slides: 3, title: "Private" })).status).toBe(400)
+  events("deck_exported", email, [])
+
+  expect((await post(deckExportRoute, cookie, { slides: 3 })).status).toBe(200)
+  events("deck_exported", email, [{ slides: 3 }])
+})
 
 it("counts the first verified code as a signup, once across sign-ins", async () => {
   const first = await post(signInRoutes.email, undefined, { email: owner })
